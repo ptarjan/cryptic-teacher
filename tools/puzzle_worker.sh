@@ -340,6 +340,9 @@ worker_annotate() {   # id log sidfile task [note] [fill]
       else
         packet=""
       fi
+      if worker_kept_fill "$id" && cp "${CT_MAIN_CHECKOUT:-.}/.failed_fills/$id.json" "$fill"; then
+        packet+=$'\n\n'"An earlier run already solved this and then withdrew; its fill is at $fill. Do not solve it again: check it with tools/apply_solution.py, mend only what that refuses or what does not parse, then go on to the annotations. This replaces the cold pass."
+      fi
       prompt="Solve the cryptic crossword $id cold first: its answers have not all been published, so there is no key. $how, writing your fill to $fill; WebSearch and WebFetch are refused in this run, and the puzzle file the task names does not exist until the solve is applied: call neither, and do not Read it before then. It ends by handing you this task: $prompt$packet"
     else
       prompt=$(worker_with_view "$prompt" "tools/_bag_${bag%%[[:space:]]*}.txt" "tools/_puzzle_$id.json")
@@ -510,6 +513,7 @@ worker_apply() {   # id fill log verdict sidfile [notefile]
       return 4
     fi
     if [ "$rc" -eq 0 ]; then
+      rm -f "${CT_MAIN_CHECKOUT:-.}/.failed_fills/$id.reuse"
       # The solver's own account outlives the run, for the miss diagnosis to
       # read when the paper's key grades it.
       python3 tools/solve_misses.py keep-log "$id" "$log"
@@ -1297,6 +1301,13 @@ worker_keep_fill() {   # id fill
     cp "$2" "${CT_MAIN_CHECKOUT:-.}/.failed_fills/$1.json" || true
 }
 
+# Whether puzzle $1 holds a withdrawn run's fill: the next solve starts from it
+# (worker_annotate), so a solve already paid for is not bought again.
+worker_kept_fill() {   # id
+  local d="${CT_MAIN_CHECKOUT:-.}/.failed_fills"
+  [ -e "$d/$1.reuse" ] && [ -s "$d/$1.json" ]
+}
+
 # Undo everything a withdrawn run wrote for puzzle $1 ($2: why, from
 # worker_withdrawn): the puzzle file and its rows go back as committed
 # (discard_puzzle, which salvages them first) and its annotation file goes, so
@@ -1305,11 +1316,16 @@ worker_keep_fill() {   # id fill
 # same work is not bought again until its clues change or its key is filed.
 worker_withdraw() {   # id why [fill]
   echo "  [$1] the run withdrew its own work, so nothing it wrote ships — $2"
+  local kept=""
   worker_keep_fill "$1" "${3:-}"
+  if [ -s "${3:-}" ]; then
+    : >"${CT_MAIN_CHECKOUT:-.}/.failed_fills/$1.reuse"
+    kept=" (its fill is kept at .failed_fills/$1.json, and the next solve starts from it)"
+  fi
   discard_puzzle "$1"
   rm -f "tools/_ann_$1.json" "tools/_withdrawn_$1.txt"
   python3 tools/failed_inputs.py record annotate "$1" --judged --withdrawn \
-    --reason "the run withdrew its own work: $2" || true
+    --reason "the run withdrew its own work: $2$kept" || true
 }
 
 # A run that failed or was stopped. One cut off by a lockout usually leaves

@@ -2063,12 +2063,49 @@ def digits_stated(puzzle):
     return not digits_waived(p) and p.get("numeric") is not True and bool(DIGITS_STATED.search(p.get("preamble") or ""))
 
 
+#: The printed keyboard symbols a themed puzzle's square may hold (`symbols: true`), each with the words it
+#: stands for in an answer (RE#ED is REHASHED): what puzzle_integrity's `symbol` alteration step reads. A
+#: fixed set, never any character. No "!": the app's save marks a revealed letter with it. app-core.js
+#: SYMBOL_CLASS is the same characters (tests/test_symbols_waiver.py).
+SYMBOL_NAMES = {
+    "#": ("HASH", "SHARP", "NUMBER", "POUND"), "/": ("SLASH", "STROKE", "SOLIDUS", "OBLIQUE"),
+    "£": ("POUND",), "€": ("EURO",), "$": ("DOLLAR",), ":": ("COLON",), ";": ("SEMICOLON",),
+    "@": ("AT",), ",": ("COMMA",), ".": ("DOT", "STOP", "POINT", "PERIOD"), "?": ("QUERY",),
+    "~": ("TILDE",), "^": ("CARET",), "&": ("AND", "AMPERSAND"), "-": ("MINUS", "DASH", "HYPHEN"),
+    "+": ("PLUS",), "%": ("PERCENT",), "*": ("STAR", "ASTERISK"), "=": ("EQUALS",),
+}
+
+#: A preamble that says squares hold symbols: Genius 185 "each square contains only one character",
+#: Listener 3697 "the symbolic replacement needed to resolve the grid".
+SYMBOLS_STATED = re.compile(
+    r"(?i)\b(?:squares?|cells?)\s+(?:contains?|holds?)\s+(?:only\s+)?(?:one|a(?:\s+single)?)\s+(?:character|symbol)\b"
+    r"|\bsymbolic\s+replacement\b[^.]*\bgrid\b"
+    r"|\b(?:entered|written)\s+as\s+(?:a\s+)?symbols?\b")
+
+
+def symbols_waived(puzzle):
+    """digits_waived for printed symbols: `symbols: true` beside the preamble that explains them."""
+    p = puzzle or {}
+    return p.get("symbols") is True and bool((p.get("preamble") or "").strip())
+
+
+def symbols_stated(puzzle):
+    """digits_stated for symbols: the preamble's own words say squares hold them, and the puzzle does not
+    yet file `symbols: true`."""
+    p = puzzle or {}
+    return (not symbols_waived(p) and p.get("numeric") is not True
+            and bool(SYMBOLS_STATED.search(p.get("preamble") or "")))
+
+
 def grid_alphabet(puzzle=None):
     """The characters a solution may hold in `puzzle`, as a regex of the
     forbidden ones: 0-9 only (numerical), A-Z and 0-9 (digits waived by a
     preamble), else A-Z."""
     if (puzzle or {}).get("numeric") is True:
         return NOT_A_DIGIT
+    if symbols_waived(puzzle):
+        return re.compile("[^A-Z" + ("0-9" if digits_waived(puzzle) else "")
+                          + re.escape("".join(SYMBOL_NAMES)) + "]")
     return NOT_LETTER_OR_DIGIT if digits_waived(puzzle) else NOT_A_LETTER
 
 
@@ -3253,16 +3290,25 @@ def merge_annotations(new_puzzle, old_puzzle):
                 and clue_words(held["clue"].get("text", "")) == clue_words(e["clue"].get("text", ""))):
             e["annotation"] = held["annotation"]
 
+    # A waiver a solve filed (`digits`, `symbols`) and the preamble it stands on: no fetch states the flag,
+    # and the kept fill is refused without it.
+    for key in ("digits", "symbols"):
+        if old_puzzle.get(key) and not puzzle_is_solved(new_puzzle):
+            new_puzzle[key] = old_puzzle[key]
+            new_puzzle["preamble"] = new_puzzle.get("preamble") or old_puzzle.get("preamble")
+
     was_model = "model" in provenance.solution_detail(old_puzzle)
     if not was_model:
         return None
     official = puzzle_is_solved(new_puzzle)
     if not official:
         # Paper still silent — keep the fill and stay flagged.
-        held = {entry_id(e): e.get("solution") for e in old_puzzle.get("entries", [])}
         for e in new_puzzle["entries"]:
-            if not e.get("solution") and held.get(entry_id(e)):
-                e["solution"] = held[entry_id(e)]
+            kept = old.get(entry_id(e)) or {}
+            if not e.get("solution") and kept.get("solution"):
+                e["solution"] = kept["solution"]
+                if kept.get("alteration"):
+                    e["alteration"] = kept["alteration"]
         new_puzzle["solutions"] = old_puzzle["solutions"]
         return None
     return grade_model_fill(new_puzzle, provenance.model_answers(old_puzzle), held=old_puzzle)

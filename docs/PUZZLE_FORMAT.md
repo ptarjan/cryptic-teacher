@@ -48,6 +48,12 @@ has no `bars`, and its black squares are the cells that no entry covers.
 
 An `alteration` step `replacement` puts a whole other word in the clue's word's place (Genius 105's other partner of a pairing, 212's switched word); `check_alterations` accepts it only where the preamble says so (`puzzle_integrity.replaces_word`). A linked answer with an altered light is counted light by light: the altered one by its `alteration.from`, the rest by their cells. `apply_solution` files `digits: true` itself when the preamble says figures are entered (`fetch_puzzle.digits_stated`) and the fill holds a digit.
 
+A themed puzzle whose preamble says squares hold printed keyboard symbols files `symbols: true`, the same
+waiver for the characters of `fetch_puzzle.SYMBOL_NAMES` (not any character). `apply_solution` sets it itself
+when the preamble's words say so (`fetch_puzzle.SYMBOLS_STATED`) and the fill holds a symbol; an entry whose
+answer differs takes an `alteration` with the `symbol` step (REHASHED to RE#ED), checked against the words each
+symbol stands for.
+
 A themed puzzle whose setter's preamble explains digits or numerals in the grid files `digits: true`
 (the preamble waiver): solutions may then hold 0-9 beside A-Z, and the app takes digit keys. It needs the
 preamble, kept verbatim, and a solution with a digit; a preamble alone never waives the letters-only rule,

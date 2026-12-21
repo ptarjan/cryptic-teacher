@@ -57,8 +57,8 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-from fetch_puzzle import (WITHHELD, withheld_note, digits_stated, digits_waived, read_puzzle_file, reindex,
-                          resolve_puzzle, write_puzzle_file)
+from fetch_puzzle import (SYMBOL_NAMES, WITHHELD, withheld_note, digits_stated, digits_waived, read_puzzle_file,
+                          reindex, resolve_puzzle, symbols_stated, symbols_waived, write_puzzle_file)
 from grid_fill import MIN_CHECKED_RATIO  # the authoring rulebook's floor
 from series import official_key, of as series_of
 import clues_only
@@ -74,13 +74,23 @@ import groups
 from groups import entry_id
 
 
-def normalise(answer, numeric=False, digits=False):
+def normalise(answer, numeric=False, digits=False, symbols=False):
     """"POPULAR FRONT" -> "POPULARFRONT". Solutions are stored as bare letters;
     the word breaks live in the clue's separators, which come from the paper.
     A numerical puzzle's (`numeric: true`) are bare digits instead, and a
     themed puzzle whose preamble waives digits (`digits`, see
-    fetch_puzzle.digits_waived) keeps its digits beside the letters."""
-    return re.sub(r"[^0-9]" if numeric else r"[^A-Z0-9]" if digits else r"[^A-Z]", "", str(answer).upper())
+    fetch_puzzle.digits_waived) keeps its digits beside the letters, and one
+    that waives symbols (`symbols`, fetch_puzzle.symbols_waived) those of
+    SYMBOL_NAMES."""
+    if numeric:
+        return re.sub(r"[^0-9]", "", str(answer).upper())
+    kept = "A-Z" + ("0-9" if digits else "") + (re.escape("".join(SYMBOL_NAMES)) if symbols else "")
+    return re.sub(f"[^{kept}]", "", str(answer).upper())
+
+
+def as_held(puzzle, answer):
+    """normalise() as this puzzle's grid holds it."""
+    return normalise(answer, puzzle.get("numeric") is True, digits_waived(puzzle), symbols_waived(puzzle))
 
 
 def off_board(entry, cols, rows):
@@ -233,7 +243,7 @@ def check_fill(puzzle, fill):
         if raw is None or not str(raw).strip():
             problems.append(f"{entry_id(entry)}: no answer given")
             continue
-        answer = normalise(raw, puzzle.get("numeric") is True, digits_waived(puzzle))
+        answer = as_held(puzzle, raw)
         if not answer:
             problems.append(f"{entry_id(entry)}: {raw!r} has no letters in it")
             continue
@@ -268,7 +278,7 @@ def check_off_grid(puzzle, fill):
     is all there is to check."""
     problems = []
     for cid, _ in groups.off_grid(puzzle):
-        answer = normalise(fill.get(cid) or "", digits=digits_waived(puzzle))
+        answer = as_held(puzzle, fill.get(cid) or "")
         want = groups.as_entry(puzzle, cid)["length"]
         if len(answer) != want:
             problems.append(f"{cid}: {fill.get(cid)!r} is {len(answer)} letters, its clue counts {want}")
@@ -404,7 +414,7 @@ def check_sources(puzzle, fill, sources=None, typos=()):
     blog when corroborate settles the two, so a disagreement is refused here,
     before it is written, or it ships. A blog answer the fill's own crossings
     rule out (corroborate's grid rule) is the blog's misparse and is let go."""
-    filled = {**puzzle, "entries": [{**e, "solution": normalise(fill.get(entry_id(e), ""), digits=digits_waived(puzzle))}
+    filled = {**puzzle, "entries": [{**e, "solution": as_held(puzzle, fill.get(entry_id(e), ""))}
                                     for e in puzzle["entries"]]}
     problems = []
     for d in corroborate.resolve(filled, sources):
@@ -610,7 +620,7 @@ def check_hidden(puzzle, fill, defs, cells, rejects=None, skip=()):
                 # Starting mid-word and running past a word's end: whole words are not hidden.
                 if (word == answer or k in starts or not any(k < b < k + size for b in starts)
                         or any(c and a != b for a, b, c in zip(word, answer, checked))
-                        or word == normalise((rejects or {}).get(eid) or "")):
+                        or word in {normalise(w) for w in re.split(r"[,/]", str((rejects or {}).get(eid) or ""))}):
                     continue
                 if lexicon is None:
                     path = Path(__file__).resolve().parent / "data" / "lexicon.tsv"
@@ -928,6 +938,9 @@ def main():
     # (the flag a run may not hand-edit), so the checks below read the grid with digits.
     if digits_stated(puzzle) and any(re.search(r"[0-9]", str(v)) for v in fill.values()):
         puzzle["digits"] = True
+    # The same for printed symbols (`symbols: true`, fetch_puzzle.SYMBOLS_STATED).
+    if symbols_stated(puzzle) and any(c in SYMBOL_NAMES for v in fill.values() for c in str(v)):
+        puzzle["symbols"] = True
 
     cells, crossings, problems = check_fill(puzzle, fill)
     # The grid before the fill: a fill that agrees with an incoherent grid has
@@ -990,7 +1003,7 @@ def main():
         if (entry.get(WITHHELD) or {}).get("why") == PARTIAL_WHY:
             entry.pop(WITHHELD)     # the retry filled the blank light: it is hinted like any other
         # Read as check_fill read it: a numerical's digits passed there and were stripped here (listener-1996).
-        new = normalise(fill[entry_id(entry)], puzzle.get("numeric") is True, digits_waived(puzzle))
+        new = as_held(puzzle, fill[entry_id(entry)])
         # A hint explains the answer it was written for (a reopened puzzle
         # keeps its other clues'), so one whose answer this fill changes goes,
         # and the annotation run writes it again.
@@ -1009,7 +1022,7 @@ def main():
             entry["alteration"] = {"from": frm, "steps": steps,
                                    **({"builds": "entered"} if builds else {})}
     for cid, item in groups.off_grid(puzzle):
-        item["solution"] = normalise(fill[cid], digits=digits_waived(puzzle))
+        item["solution"] = as_held(puzzle, fill[cid])
     answer_rows = file_typos(puzzle, typos) if typos else None
     kept.update({eid: fixed for eid, (_, fixed, _) in typos.items()})
     # A "See N" light whose answer joins its leader's into a phrase the corpus holds is linked to it

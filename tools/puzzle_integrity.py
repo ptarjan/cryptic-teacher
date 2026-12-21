@@ -250,6 +250,9 @@ from fetch_puzzle import (
     is_continuation,
     is_grid_answer,
     digits_waived,
+    symbols_waived,
+    grid_alphabet,
+    SYMBOL_NAMES,
     held_book_yields,
     prints_own_count,
     read_puzzle_file,  # the tests read raw fixtures through this module
@@ -670,9 +673,10 @@ def check_shape(puzzle, today, flags):
         if not is_grid_answer(solution, puzzle):
             flags.append(("SHAPE", pid, f"{eid}: solution {solution!r} is not bare "
                           + ("digits" if puzzle.get("numeric") is True
+                             else "letters or the printed symbols" if symbols_waived(puzzle)
                              else "letters or digits" if digits_waived(puzzle)
                              else "letters (a themed puzzle whose preamble explains "
-                                  "its digits files `digits: true`)")))
+                                  "its digits files `digits: true`, its symbols `symbols: true`)")))
             continue
         checkable.append(e)
     return checkable
@@ -743,7 +747,7 @@ def check_length(puzzle, checkable, flags):
         legs = [by_id.get(gid, {}).get("solution") for gid in group]
         if any(not s for s in legs):
             continue  # part of the answer is unpublished; nothing to compare yet
-        held = sum(len(normalise(s, digits=digits_waived(puzzle))) for s in legs)
+        held = sum(len(normalise(s, digits=digits_waived(puzzle), symbols=symbols_waived(puzzle))) for s in legs)
         # A counted continuation counts its own light, in any paper. "See 2 (6)"
         # has no wordplay to count anything else with: cryptic-23578's 7-down is
         # that exactly, six cells of IGNATIUS LOYOLA whose "(8,6)" is printed
@@ -792,7 +796,8 @@ def check_length(puzzle, checkable, flags):
         # held to the cells as before.
         if any(by_id.get(gid, {}).get("alteration") for gid in group):
             counted = sum(len(_alpha(by_id[gid]["alteration"].get("from"))) if by_id[gid].get("alteration")
-                          else len(normalise(by_id[gid]["solution"], digits=digits_waived(puzzle)))
+                          else len(normalise(by_id[gid]["solution"], digits=digits_waived(puzzle),
+                                             symbols=symbols_waived(puzzle)))
                           for gid in group)
             if sum(counts) == counted:
                 continue
@@ -1180,13 +1185,24 @@ def _subsequence(short, long):
     return all(ch in it for ch in short)
 
 
-#: Each op of an entry's alteration: does it turn `before` into `after`? Both A-Z.
+def _symbolised(before, after):
+    """Is `after` the word `before` with each symbol standing where a word it names stood (RE#ED from
+    REHASHED, fetch_puzzle.SYMBOL_NAMES)?"""
+    if not any(c in SYMBOL_NAMES for c in after):
+        return False
+    return bool(re.fullmatch("".join("(?:" + "|".join(SYMBOL_NAMES[c]) + ")" if c in SYMBOL_NAMES
+                                     else re.escape(c) for c in after), before))
+
+
+#: Each op of an entry's alteration: does it turn `before` into `after`? Both A-Z (but for `symbol`, whose
+#: `after` holds the symbols of a puzzle that waives them).
 #: The one list of ops: the schema's alterationOp enum is checked against it
 #: (puzzle_schema.py). An alteration maps letters to letters, one per cell, so a
 #: puzzle with multi-letter cells, numerical entries, or a grid altered after
 #: the fill (Listener 3975's moved answers, 4554's final change) files its fill
 #: before that change, or is not filed.
 ALTERATION_OPS = {
+    "symbol": _symbolised,
     "reversal": lambda before, after: before[::-1] == after != before,
     "anagram": lambda before, after: sorted(before) == sorted(after) and before != after,
     "move": _moved,
@@ -1237,7 +1253,8 @@ def check_alterations(puzzle, flags):
                 flags.append(("ALTERED", pid, (f"{where}: step {n} of {len(steps)} has no "
                               f"`gives`")))
                 break
-            after = _alpha(e["solution"] if last else step["gives"])
+            after = e["solution"] if last else step["gives"]
+            after = grid_alphabet(puzzle).sub("", str(after).upper()) if symbols_waived(puzzle) else _alpha(after)
             op = ALTERATION_OPS.get(step.get("op"))
             if step.get("op") == "replacement" and not replaces_word(puzzle):
                 flags.append(("ALTERED", pid, (f"{where}: step {n} is a `replacement`, but the preamble does "
@@ -1427,6 +1444,22 @@ def check_digits(puzzle, flags):
         flags.append(("SHAPE", pid, "digits: true but no solution holds a digit: drop the flag"))
 
 
+def check_symbols(puzzle, flags):
+    """check_digits for `symbols: true`, the waiver for printed keyboard symbols."""
+    if "symbols" not in puzzle:
+        return
+    pid = puzzle.get("id")
+    if puzzle["symbols"] is not True:
+        flags.append(("SHAPE", pid, f"symbols is true or absent, never {puzzle['symbols']!r}"))
+    elif puzzle.get("numeric") is True:
+        flags.append(("SHAPE", pid, "symbols beside numeric: a numerical's squares are all digits"))
+    elif not (puzzle.get("preamble") or "").strip():
+        flags.append(("SHAPE", pid, "symbols: true with no preamble to explain them: file "
+                      "the setter's preamble verbatim, or drop the flag"))
+    elif not any(c in SYMBOL_NAMES for e in puzzle.get("entries") or [] for c in e.get("solution") or ""):
+        flags.append(("SHAPE", pid, "symbols: true but no solution holds a symbol: drop the flag"))
+
+
 def check_theme_clue(puzzle, flags):
     """`themeClue` names the entry whose clue states the theme (a themed
     puzzle that prints its gimmick in a clue, not a preamble), so it must be
@@ -1486,6 +1519,7 @@ def check_puzzle(puzzle, today, flags):
     check_puzzle_text(puzzle, flags)
     check_preamble(puzzle, flags)
     check_digits(puzzle, flags)
+    check_symbols(puzzle, flags)
     check_theme_clue(puzzle, flags)
     check_duplicated_clues(puzzle, flags)
     check_annotation_quotes(puzzle, flags)

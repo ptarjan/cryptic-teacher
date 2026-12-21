@@ -41,7 +41,7 @@ def check_answer_matches_separators(tag, ann, entry, errors):
     for ch in answer:
         if ch in "'\u2019":
             continue
-        if ch in " -\u2013":
+        if ch in " -\u2013" and ch not in str(entry.get("solution") or ""):
             breaks.append(letters)
         else:
             letters += 1

@@ -237,7 +237,7 @@ def display_answer(entry, puzzle=None):
         for s in (entry.get("clue") or {}).get("separators") or []:
             marks[s["at"]] = marks.get(s["at"], "") + MARK_TEXT.get(s["mark"], " ")
         sol = str(entry.get("solution") or "")
-        return "".join(ch + marks.get(k, "") for k, ch in enumerate(sol, 1)).strip(" -")
+        return "".join(ch + marks.get(k, "") for k, ch in enumerate(sol, 1)).strip(" " if "-" in sol else " -")
     marks = group_marks(lights)
     if marks is not None:
         whole = "".join(str(lt.get("solution") or "") for lt in lights)
@@ -316,8 +316,15 @@ def answer_marks(entry, puzzle=None):
         marks = {}
         for s in clue["separators"]:
             marks[s["at"]] = marks.get(s["at"], "") + MARK_TEXT.get(s["mark"], " ")
-        return marks, len(_letters(entry["solution"]))
+        return marks, len(_letters(entry["solution"])) + sum(c in _symbols(entry["solution"])
+                                                             for c in str(entry["solution"]))
     return _enum_marks(clue.get("enumeration"))
+
+
+def _symbols(*solutions):
+    """The printed symbols those solutions hold in squares of their own (`symbols: true`, fetch_puzzle
+    SYMBOL_NAMES): counted as squares, and never a word break. Empty for any answer of letters."""
+    return {c for s in solutions for c in str(s or "") if not c.isalnum() and not c.isspace()}
 
 
 def spaced(text, entry, puzzle=None):
@@ -330,19 +337,20 @@ def spaced(text, entry, puzzle=None):
     if not text or got is None:
         return text
     marks, total = got
-    if len(_letters(text)) != total:
+    held = _symbols((entry or {}).get("solution"))
+    if len(_letters(text)) + sum(c in held for c in str(text)) != total:
         return text
     out, n = [], 0
     for ch in str(text):
-        if ch in " -–—":
+        if ch in " -–—" and ch not in held:
             continue
-        if _letters(ch):
+        if _letters(ch) or ch in held:
             if n in marks and n:
                 mark = marks[n]
                 out.append(mark if not (mark == "'" and out and out[-1] in "'’") else "")
             n += 1
         out.append(ch)
-    return "".join(out).strip(" -")
+    return "".join(out).strip(" " if "-" in held else " -")
 
 
 def _walk(node, parent=None):

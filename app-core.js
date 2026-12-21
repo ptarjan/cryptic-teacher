@@ -56,8 +56,17 @@
   // never a wrong square.
   const isNumeric = () => !!(P && P.numeric);
   const hasDigits = () => !!(P && P.digits === true && P.preamble);
-  const squareKey = (k) => (isNumeric() ? /^[0-9]$/ : hasDigits() ? /^[a-zA-Z0-9]$/ : /^[a-zA-Z]$/).test(k);
-  const squareChars = (s) => (s || "").toUpperCase().replace(isNumeric() ? /[^0-9]/g : hasDigits() ? /[^A-Z0-9]/g : /[^A-Z]/g, "");
+  // `symbols: true`, the same waiver for printed keyboard symbols (Genius 185's
+  // RE#ED): the characters of fetch_puzzle.SYMBOL_NAMES, typed from the
+  // keyboard's own symbol pages.
+  const hasSymbols = () => !!(P && P.symbols === true && P.preamble);
+  const SYMBOL_CLASS = "#\\/£€$:;@,.?~^&+%*=\\-";
+  const squareClass = () => (isNumeric() ? "0-9"
+    : "A-Z" + (hasDigits() ? "0-9" : "") + (hasSymbols() ? SYMBOL_CLASS : ""));
+  const squareKey = (k) => new RegExp(`^[${squareClass()}]$`, "i").test(k);
+  // A phone's smart punctuation may turn the hyphen typed into a dash.
+  const squareChars = (s) => (hasSymbols() ? (s || "").replace(/[\u2013\u2014\u2212]/g, "-") : s || "")
+    .toUpperCase().replace(new RegExp(`[^${squareClass()}]`, "g"), "");
 
   /* Every read and write of browser storage goes through here, so what a failed
      one means is decided once. Storage that is simply not there (private mode,
