@@ -169,6 +169,26 @@ def quote(phrase, clue):
     return phrase
 
 
+#: A dash the readers give twice where a printed line ends on it or it stands wide ("revolt \u2014\u2014 it's",
+#: "leaf \u2014\u2014' that's"): the page prints one.
+_TWICE = re.compile("\\s*\u2014\\s*\u2014['\u2019-]?(?=\\s|$)")
+
+
+def once(text):
+    """`text` with a dash given twice given once."""
+    return _TWICE.sub(" \u2014", text)
+
+
+def bare(text):
+    """`text` without spaces or em dashes: a key for comparing two readings, never written back."""
+    return re.sub("[\\s\u2014]", "", text)
+
+
+def spaced(text):
+    """`text` with every em dash set as the house does."""
+    return re.sub("\\s*\u2014\\s*", HOUSE, text)
+
+
 def stale(entry):
     """[(holder, key)] of each annotation string in `entry` that quotes its
     clue with a dash or ellipsis spelt other than the clue spells it."""

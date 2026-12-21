@@ -33,6 +33,7 @@ import os
 import re
 import sys
 from pathlib import Path
+import dashes
 import downloads
 import gale_inbox as gi
 import file_archive_org_puzzles as fa
@@ -2329,10 +2330,6 @@ def page_foreign(laid, lists):
             if (text or "").strip() and concise_line(int(lid.split("-")[0]), text, lists)}
 
 
-#: A dash the readers give twice where a printed line ends on it or it stands wide ("revolt —— it's", "leaf ——' that's"): the Jumbo prints one.
-TWICE_DASHED = re.compile(r"\s*—\s*—['’-]?(?=\s|$)")
-
-
 def page_worded(laid, lengths, lists):
     """(laid, {light: text was}): a clue whose dash is given twice has it once; one the page's cryptic list prints whole under the
     light's number (its letters the clue's, its count filling the light) takes the dash it lacks ("Dress part of it is in church"), or
@@ -2342,10 +2339,9 @@ def page_worded(laid, lengths, lists):
     for lid, (text, enum, group) in laid.items():
         if not (text or "").strip():
             continue
-        now = TWICE_DASHED.sub(" —", text).strip()
+        now = dashes.once(text).strip()
         near, printed, count = page_match(int(lid.split("-")[0]), now, lists[0])
         mine, theirs = _letters(now), _letters(printed)
-        bare = lambda t: re.sub(r"[\s—]", "", t)
         if near >= 0.5 and mine != theirs and theirs.startswith(mine) and len(group or ()) < 2 and not re.search(r"[?!]\W*$", now) \
                 and count and clue_text.count_total(count) == lengths.get(lid):
             words = printed.split()
@@ -2354,8 +2350,8 @@ def page_worded(laid, lengths, lists):
             whole = f"{now} {tail}"
             if re.search(r"[A-Za-z]{2}", tail) and not re.search(r"[\d(]", tail) and not fa.ocr_clues.suspect(whole):
                 now = whole
-        elif mine == theirs and bare(now) == bare(printed) and printed.count("—") > now.count("—"):
-            now = re.sub(r"\s*—\s*", " — ", printed).strip()
+        elif mine == theirs and dashes.bare(now) == dashes.bare(printed) and printed.count("—") > now.count("—"):
+            now = dashes.spaced(printed).strip()
         if now != text:
             laid[lid] = (now, enum, group)
             changed[lid] = text
