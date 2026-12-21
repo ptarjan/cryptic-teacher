@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-16",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed; printed-crossing fills: 2-down",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "CHAMBER",
    "1-down": "COLOURS",
@@ -46,8 +46,28 @@
    "26-across": "NOBLE",
    "27-across": "ENCASED",
    "28-across": "RINGERS"
+  },
+  "looked": {
+   "15-across": {
+    "answer": "OPERATION",
+    "sure": 93,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "BEAUTEOUS",
+    "sure": 99,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "ONTHEBEAT",
+    "sure": 88,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +81,48 @@
     "text": "Distinction precedes caution in this room",
     "enumeration": "7"
    },
-   "solution": "CHAMBER"
+   "solution": "CHAMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this room",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "precedes",
+       "at": 12,
+       "note": "to precede is to go in front, so what is named first is written first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Distinction",
+       "at": 0,
+       "gives": "CH",
+       "note": "a CH, Companion of Honour, is a British award given for distinction"
+      },
+      {
+       "words": "caution",
+       "at": 21,
+       "gives": "AMBER",
+       "note": "the amber traffic light tells drivers to take care"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Good manners and care go together when entering a particular room.",
+     "walkthrough": "CH is the Companion of Honour, a British decoration; crosswords use it for any honour or award.",
+     "definitionFit": "Judges and councils meet in one, and older English used the word for a bedroom."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Distinction"
+    }
+   }
   },
   {
    "number": 1,
@@ -75,7 +136,29 @@
     "text": "Standard for team member",
     "enumeration": "7"
    },
-   "solution": "COLOURS"
+   "solution": "COLOURS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Standard",
+      "at": 0,
+      "meaning": "a flag, especially one carried by a regiment"
+     },
+     {
+      "text": "for team member",
+      "at": 9,
+      "meaning": "what a sportsman is awarded on being picked for a school or university side"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Standard' looks like a level of quality; it is a flag. British schools and universities award sporting honours under this name.",
+     "definitionFit": "A regiment's flag goes by this name, and so does the award for representing a school at sport."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Standard"
+    }
+   }
   },
   {
    "number": 2,
@@ -89,7 +172,64 @@
     "text": "Single light blow over the man with convulsion is indifferent",
     "enumeration": "9"
    },
-   "solution": "APATHETIC"
+   "solution": "APATHETIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "indifferent",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 18,
+       "note": "in a down entry, what is over something else is written above it"
+      },
+      {
+       "text": "with",
+       "at": 31,
+       "note": "with means together with, so the next part is added"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Single",
+       "at": 0,
+       "gives": "A",
+       "note": "a or an means one, a single thing"
+      },
+      {
+       "words": "light blow",
+       "at": 7,
+       "gives": "PAT",
+       "note": "a pat is a gentle tap"
+      },
+      {
+       "words": "the man",
+       "at": 23,
+       "gives": "HE",
+       "note": "he is the pronoun for the man"
+      },
+      {
+       "words": "convulsion",
+       "at": 36,
+       "gives": "TIC",
+       "note": "a tic is an involuntary twitch of the muscles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gentle tap on somebody having a fit makes no difference.",
+     "definitionFit": "Someone who is indifferent shows no interest or feeling either way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "light"
+    }
+   }
   },
   {
    "number": 3,
@@ -103,7 +243,48 @@
     "text": "There's surety about money for plant",
     "enumeration": "5"
    },
-   "solution": "BASIL"
+   "solution": "BASIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plant",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 15,
+       "note": "about can mean surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "surety",
+       "at": 8,
+       "gives": "BAIL",
+       "note": "bail is security given for a prisoner's release"
+      },
+      {
+       "words": "money",
+       "at": 21,
+       "gives": "S",
+       "note": "S is the abbreviation for shilling, a British coin still in use when this puzzle appeared in 1970"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Funding for a factory is guaranteed.",
+     "walkthrough": "'Plant' looks like a factory that needs finance; it grows in the herb garden.",
+     "definitionFit": "It is a herb whose leaves are used in Italian cooking and in pesto."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plant"
+    }
+   }
   },
   {
    "number": 4,
@@ -123,7 +304,43 @@
      }
     ]
    },
-   "solution": "RIGHTNOTE"
+   "solution": "RIGHTNOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "encourage harmony",
+      "at": 21,
+      "note": "the clue says what this thing can do, though the answer names the thing itself"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "correct",
+       "at": 4,
+       "gives": "RIGHT",
+       "note": "right means free from error"
+      },
+      {
+       "words": "currency",
+       "at": 12,
+       "gives": "NOTE",
+       "note": "a banknote is a piece of paper money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Could sound money bring people together?",
+     "walkthrough": "The clue asks whether the answer 'can encourage harmony': in music it does, by being in tune with the others.",
+     "definitionFit": "Striking it sets a suitable tone, and in music it keeps the chord in tune."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "currency"
+    }
+   }
   },
   {
    "number": 5,
@@ -137,7 +354,59 @@
     "text": "Undertake to favour the road going to London district",
     "enumeration": "7"
    },
-   "solution": "PROMISE"
+   "solution": "PROMISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Undertake",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "going to",
+       "at": 29,
+       "note": "one thing going to another runs up against it, so the parts join end to end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "favour",
+       "at": 13,
+       "gives": "PRO",
+       "note": "to be pro something is to be in favour of it"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "the road",
+         "at": 20,
+         "gives": "MI",
+         "note": "the M1 is the motorway from London to Leeds, with its figure read as a letter I"
+        },
+        {
+         "words": "London district",
+         "at": 38,
+         "gives": "SE",
+         "note": "SE is the postal district covering south-east London"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone agrees to prefer a particular route into part of the capital.",
+     "walkthrough": "The M1 is Britain's oldest long motorway; crosswords write its figure one as I.",
+     "definitionFit": "To undertake to do something is to give your word that you will."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Undertake"
+    }
+   }
   },
   {
    "number": 5,
@@ -151,7 +420,52 @@
     "text": "Put Dad on for each article",
     "enumeration": "5"
    },
-   "solution": "PAPER"
+   "solution": "PAPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "article",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Put",
+       "at": 0,
+       "note": "to put something somewhere is to place it, so one part is set beside another"
+      },
+      {
+       "text": "on",
+       "at": 8,
+       "note": "in a down entry, what is on something else is written above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dad",
+       "at": 4,
+       "gives": "PA",
+       "note": "pa is an informal word for father"
+      },
+      {
+       "words": "for each",
+       "at": 11,
+       "gives": "PER",
+       "note": "per means for each, as in miles per hour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Every single item is to be charged to Father.",
+     "definitionFit": "A scholar's article in a learned journal, or a talk read to a conference, goes by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 6,
@@ -165,7 +479,40 @@
     "text": "Yea, go next in order to get gas treatment",
     "enumeration": "9"
    },
-   "solution": "OXYGENATE"
+   "solution": "OXYGENATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "get gas treatment",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in order",
+       "at": 13,
+       "note": "putting things in order means arranging them, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Yea, go next",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The dentist tells a patient that it is their turn to be put under.",
+     "walkthrough": "'Gas treatment' suggests a dentist's anaesthetic; the gas is the one we breathe. The verb usually means to give this treatment, though the clue says 'get'.",
+     "definitionFit": "Blood does this in the lungs, taking up the gas we need to live."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 7,
@@ -179,7 +526,29 @@
     "text": "Restraints for clubs",
     "enumeration": "5"
    },
-   "solution": "IRONS"
+   "solution": "IRONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Restraints",
+      "at": 0,
+      "meaning": "metal shackles or fetters fastened on a prisoner"
+     },
+     {
+      "text": "clubs",
+      "at": 15,
+      "meaning": "golfers carry a set of these, with metal heads, numbered by their loft"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Together it sounds like rules imposed on societies; the clubs are in a golfer's bag.",
+     "definitionFit": "Shackles for a prisoner go by this name, and so do the metal-headed clubs in golf."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clubs"
+    }
+   }
   },
   {
    "number": 8,
@@ -193,7 +562,33 @@
     "text": "A ladder formation",
     "enumeration": "7"
    },
-   "solution": "ECHELON"
+   "solution": "ECHELON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A ladder formation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A ladder formation",
+       "at": 0,
+       "note": "a military arrangement in which each unit stands a step to one side of the next, like rungs"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The word comes from French for a rung, and its root also gives the French for a ladder.",
+     "definitionFit": "Troops or aircraft arranged in a stepped line take this name, from the French for a rung."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ladder"
+    }
+   }
   },
   {
    "number": 9,
@@ -207,7 +602,34 @@
     "text": "Yearly jumps",
     "enumeration": "5"
    },
-   "solution": "LEAPS"
+   "solution": "LEAPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yearly jumps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Yearly jumps",
+       "at": 0,
+       "note": "jumps of the kind that give their name to a year with an extra day in it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Yearly' looks like 'annual', as if a horse-race fence came round each season; it points to the word that goes in front of 'year' every fourth year.",
+     "definitionFit": "Bounds or springs, linked with the calendar through the year that has a 29 February."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Yearly"
+    }
+   }
   },
   {
    "number": 10,
@@ -227,7 +649,54 @@
      }
     ]
    },
-   "solution": "GIPSYMOTH"
+   "solution": "GIPSYMOTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flier",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes on",
+       "at": 30,
+       "note": "to take on something is to add it, so another part is joined at the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nomadic",
+       "at": 0,
+       "gives": "GIPSY",
+       "note": "a word for travelling people, used here as an adjective"
+      },
+      {
+       "words": "Government department",
+       "at": 8,
+       "gives": "MOT",
+       "note": "MOT is the Ministry of Transport, a British department when this puzzle appeared in 1970"
+      },
+      {
+       "words": "gas",
+       "at": 39,
+       "gives": "H",
+       "note": "H is the chemical symbol for hydrogen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A roving ministry fills up with fuel for its pilot.",
+     "walkthrough": "The flier is an aeroplane, not a pilot or an insect: a de Havilland light biplane of the 1920s.",
+     "definitionFit": "It is a British light aircraft of the 1920s, the type Amy Johnson flew to Australia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flier"
+    }
+   }
   },
   {
    "number": 11,
@@ -241,7 +710,41 @@
     "text": "Raise the gun carrier to cover",
     "enumeration": "9"
    },
-   "solution": "UPHOLSTER"
+   "solution": "UPHOLSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cover",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Raise",
+       "at": 0,
+       "gives": "UP",
+       "note": "to up a price or a bet is to raise it"
+      },
+      {
+       "words": "the gun carrier",
+       "at": 6,
+       "gives": "HOLSTER",
+       "note": "a leather case for a pistol, worn on a belt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Soldiers are told to lift a weapon-bearing vehicle out of the line of fire.",
+     "walkthrough": "'Gun carrier' suggests an armoured vehicle; it is worn on the hip.",
+     "definitionFit": "To fit a chair or sofa with padding and fabric is to put a covering on it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "carrier"
+    }
+   }
   },
   {
    "number": 12,
@@ -255,7 +758,48 @@
     "text": "Leisure comes before fifty stand",
     "enumeration": "5"
    },
-   "solution": "EASEL"
+   "solution": "EASEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stand",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "comes before",
+       "at": 8,
+       "note": "coming before means being in front, so what is named first is written first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Leisure",
+       "at": 0,
+       "gives": "EASE",
+       "note": "ease is freedom from work, a state of rest"
+      },
+      {
+       "words": "fifty",
+       "at": 21,
+       "gives": "L",
+       "note": "L is the Roman numeral for 50"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Relaxation has to happen ahead of fifty people getting to their feet.",
+     "walkthrough": "'Stand' reads as a verb on the surface, but it is a noun here.",
+     "definitionFit": "It is the wooden frame that holds up an artist's canvas or a blackboard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stand"
+    }
+   }
   },
   {
    "number": 13,
@@ -269,7 +813,35 @@
     "text": "Protested against the material, perhaps",
     "enumeration": "5"
    },
-   "solution": "SATIN"
+   "solution": "SATIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the material, perhaps",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SAT IN",
+     "parts": [
+      {
+       "words": "Protested against",
+       "at": 0,
+       "note": "occupied a building and refused to leave, as student demonstrators did in the 1960s"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone objected to the evidence, or possibly to the cloth.",
+     "walkthrough": "The cut falls after 'against': the first two words describe a form of demonstration, and the rest is a fabric.",
+     "definitionFit": "It is a glossy fabric, one example of a material, hence 'perhaps'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "material"
+    }
+   }
   },
   {
    "number": 14,
@@ -283,7 +855,41 @@
     "text": "Silent refusal has no point",
     "enumeration": "9"
    },
-   "solution": "NOISELESS"
+   "solution": "NOISELESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Silent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "refusal",
+       "at": 7,
+       "gives": "NO",
+       "note": "no is the word used in refusing"
+      },
+      {
+       "words": "has no point",
+       "at": 15,
+       "gives": "ISELESS",
+       "note": "read as 'is E-less': E is east, a point of the compass, and '-less' means without"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Saying nothing is a useless way to turn something down.",
+     "walkthrough": "'Has no point' does not mean futile here: read it as 'is without a compass point'.",
+     "definitionFit": "A machine that is silent makes no sound at all."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 15,
@@ -296,6 +902,34 @@
    "clue": {
     "text": "Could be a theatrical campaign",
     "enumeration": "9"
+   },
+   "solution": "OPERATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Could be a theatrical campaign",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Could be a theatrical campaign",
+       "at": 0,
+       "note": "the theatre may be the one in a hospital, and a campaign may be a military one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Theatrical' suggests actors and a stage. A surgeon also works in a theatre, and generals speak of a theatre of war.",
+     "definitionFit": "Surgery takes place in a hospital theatre, and a military campaign goes by the same name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "theatrical"
+    }
    }
   },
   {
@@ -309,6 +943,54 @@
    "clue": {
     "text": "Old pamphlet on alternative for taking out",
     "enumeration": "9"
+   },
+   "solution": "EXTRACTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for taking out",
+      "at": 28,
+      "note": "this phrase says what the thing is used for, while the answer is a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 13,
+       "note": "in a down entry, what is on something else is written above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Old",
+       "at": 0,
+       "gives": "EX",
+       "note": "ex means former, as in an old boyfriend"
+      },
+      {
+       "words": "pamphlet",
+       "at": 4,
+       "gives": "TRACT",
+       "note": "a tract is a short printed work, often religious"
+      },
+      {
+       "words": "alternative",
+       "at": 16,
+       "gives": "OR",
+       "note": "or is the word that introduces an alternative"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dated leaflet offers a different choice of takeaway.",
+     "definitionFit": "It is a device that removes things, such as a kitchen fan drawing out stale air."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "taking"
+    }
    }
   },
   {
@@ -328,6 +1010,64 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "INTROUBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "appear to have a problem",
+      "at": 34,
+      "note": "a verb phrase in the clue, though the answer describes the person's state"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Put",
+       "at": 0,
+       "note": "to put something somewhere is to place it, so one part is set beside another"
+      },
+      {
+       "text": "over",
+       "at": 13,
+       "note": "in a down entry, what is over something else is written above it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "bent",
+         "at": 4,
+         "note": "something bent has been forced out of shape, so the letters change their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tin",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "100 kopecks",
+       "at": 18,
+       "gives": "ROUBLE",
+       "note": "a hundred kopecks make up the main unit of Russian money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hiding Russian change under a battered can looks suspicious.",
+     "walkthrough": "The clue describes how someone in this state seems, so the definition is looser than a straight swap.",
+     "definitionFit": "Someone in difficulties or facing punishment has a problem."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bent"
+    }
    }
   },
   {
@@ -342,7 +1082,33 @@
     "text": "Wren one of the greatest, said Barham",
     "enumeration": "9"
    },
-   "solution": "ARCHITECT"
+   "solution": "ARCHITECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wren one of the greatest, said Barham",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wren one of the greatest, said Barham",
+       "at": 0,
+       "note": "Wren is Sir Christopher Wren, and the clue asks for his profession"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Wren may suggest a small bird or a member of the women's naval service; it is the man who rebuilt St Paul's Cathedral in London. Barham is presumably R. H. Barham, author of The Ingoldsby Legends.",
+     "definitionFit": "Sir Christopher Wren designed St Paul's Cathedral and many London churches after the Great Fire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wren"
+    }
+   }
   },
   {
    "number": 18,
@@ -353,10 +1119,60 @@
    },
    "length": 7,
    "clue": {
-    "text": "Let strange name precede single 20 flower",
+    "text": "Let strange name precede single flower",
     "enumeration": "7"
    },
-   "solution": "ANEMONE"
+   "solution": "ANEMONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flower",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "precede",
+       "at": 17,
+       "note": "to precede is to go in front, so what is named first is written first"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Let strange",
+         "at": 0,
+         "note": "letting something be strange allows it to look unfamiliar, so its letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "name",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "words": "single",
+       "at": 25,
+       "gives": "ONE",
+       "note": "one means a single thing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An odd title is to come ahead of a lone bloom.",
+     "definitionFit": "It is a garden plant with bright petals, also known as the windflower."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "single"
+    }
+   }
   },
   {
    "number": 19,
@@ -370,7 +1186,40 @@
     "text": "Topes all around the bar",
     "enumeration": "5"
    },
-   "solution": "ESTOP"
+   "solution": "ESTOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bar",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "all around",
+       "at": 6,
+       "note": "things thrown all around are scattered, so the letters land in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Topes",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is drinking heavily in every corner of the pub.",
+     "walkthrough": "'Topes' means drinks to excess, which makes 'bar' look like a pub; it is a verb from the law.",
+     "definitionFit": "In law, it means to prevent someone from asserting something that contradicts their earlier conduct."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bar"
+    }
+   }
   },
   {
    "number": 20,
@@ -381,10 +1230,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "\" thing rank and gross in nature — it merely.\" (Hamlet)",
+    "text": "\"… thing rank and gross in nature —— it merely.\" (Hamlet)",
     "enumeration": "7"
    },
-   "solution": "POSSESS"
+   "solution": "POSSESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"… thing rank and gross in nature —— it merely.\" (Hamlet)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"… thing rank and gross in nature —— it merely.\" (Hamlet)",
+       "at": 0,
+       "note": "a quotation with one word missing, from Hamlet's first soliloquy"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Hamlet calls the world 'an unweeded garden', and says that rank things have it entirely: 'merely' meant 'completely' in Shakespeare's day.",
+     "definitionFit": "The missing verb says that the weeds own or occupy the whole garden."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "merely"
+    }
+   }
   },
   {
    "number": 21,
@@ -398,7 +1273,61 @@
     "text": "Point after the foreigner returning to make runaway match.",
     "enumeration": "5"
    },
-   "solution": "ELOPE"
+   "solution": "ELOPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make runaway match",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 6,
+       "note": "after means behind, so another part is written in front of this one"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 26,
+         "note": "returning means going back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the foreigner",
+         "at": 12,
+         "gives": "POLE",
+         "note": "a Pole is a person from Poland, a foreigner to the British setter"
+        }
+       ]
+      },
+      {
+       "words": "Point",
+       "at": 0,
+       "gives": "E",
+       "note": "E is east, one of the points of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tip for an overseas player coming back to win a one-sided game.",
+     "walkthrough": "'Match' suggests sport, with a runaway win; it is a marriage.",
+     "definitionFit": "To run off in secret and marry is to make a match by running away."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "match"
+    }
+   }
   },
   {
    "number": 22,
@@ -412,7 +1341,48 @@
     "text": "Eye a hundred leaving eastern church",
     "enumeration": "5"
    },
-   "solution": "OPTIC"
+   "solution": "OPTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eye",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "leaving",
+       "at": 14,
+       "note": "leaving means going away, so something is taken out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "eastern church",
+       "at": 22,
+       "gives": "COPTIC",
+       "note": "the Coptic Church is the ancient Christian church of Egypt"
+      },
+      {
+       "words": "a hundred",
+       "at": 4,
+       "gives": "C",
+       "note": "C is the Roman numeral for 100"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Watch a crowd of worshippers coming out after an Orthodox service.",
+     "walkthrough": "'Eye' reads as a verb, 'watch'; it is a noun here.",
+     "definitionFit": "It is an old or humorous noun for the organ of sight, more familiar now as an adjective."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Eye"
+    }
+   }
   },
   {
    "number": 23,
@@ -423,8 +1393,35 @@
    },
    "length": 9,
    "clue": {
-    "text": "\"I love all things \" (Bridges)",
+    "text": "\"I love all —— things\" (Bridges)",
     "enumeration": "9"
+   },
+   "solution": "BEAUTEOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"I love all —— things\" (Bridges)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"I love all —— things\" (Bridges)",
+       "at": 0,
+       "note": "a quotation with one word missing, from a short poem by Robert Bridges"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Bridges is Robert Bridges, British Poet Laureate from 1913 to 1930. The poem goes on 'I seek and adore them'.",
+     "definitionFit": "The missing word is a poetic adjective for things that are lovely to look at."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bridges"
+    }
    }
   },
   {
@@ -439,7 +1436,46 @@
     "text": "Raised about a loaf",
     "enumeration": "5"
    },
-   "solution": "BREAD"
+   "solution": "BREAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "loaf",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 7,
+       "note": "about can mean surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Raised",
+       "at": 0,
+       "gives": "BRED",
+       "note": "bred means reared, as animals are on a farm"
+      },
+      {
+       "words": "a",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody kicked up a fuss over something from the bakery.",
+     "walkthrough": "'Raised' fits the surface neatly, since dough is raised by yeast; here it is about bringing up animals.",
+     "definitionFit": "A loaf is what a baker makes from dough, sliced for toast and sandwiches."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Raised"
+    }
+   }
   },
   {
    "number": 24,
@@ -453,7 +1489,42 @@
     "text": "Group of nine turn up for projection",
     "enumeration": "5"
    },
-   "solution": "TENON"
+   "solution": "TENON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "projection",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turn up",
+       "at": 14,
+       "note": "in a down entry, something turned up is read from the bottom to the top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Group of nine",
+       "at": 0,
+       "gives": "NONET",
+       "note": "a nonet is a group of nine musicians"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nine people arrive to see a film show.",
+     "walkthrough": "'Projection' suggests a film on a screen; this one belongs to carpentry.",
+     "definitionFit": "In a carpenter's joint it is the piece that sticks out and fits into the mortise."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "projection"
+    }
+   }
   },
   {
    "number": 25,
@@ -476,6 +1547,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ONTHEBEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where one would hope to find the police band?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where one would hope to find the police band?",
+       "at": 0,
+       "note": "good musicians keep time, and constables walk a regular round"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Band' brings in the music: a constable's regular round and a musician's rhythm share one word.",
+     "definitionFit": "Police officers patrol a regular route known by this phrase, and musicians in time are there too."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "band"
+    }
    }
   },
   {
@@ -490,7 +1589,29 @@
     "text": "A fine coin?",
     "enumeration": "5"
    },
-   "solution": "NOBLE"
+   "solution": "NOBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fine",
+      "at": 2,
+      "meaning": "admirable or splendid, as in a fine character"
+     },
+     {
+      "text": "coin",
+      "at": 7,
+      "meaning": "an old English gold piece, worth six shillings and eightpence when first struck"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Fine' and 'coin' run together as if praising a piece of money; each word is a separate meaning.",
+     "definitionFit": "A fine character is a lofty one, and medieval England had a gold coin of this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fine"
+    }
+   }
   },
   {
    "number": 27,
@@ -504,7 +1625,48 @@
     "text": "In the finish the investigation is closed up",
     "enumeration": "7"
    },
-   "solution": "ENCASED"
+   "solution": "ENCASED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "closed up",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in tells you that one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the finish",
+       "at": 3,
+       "gives": "END",
+       "note": "the end is where something finishes"
+      },
+      {
+       "words": "the investigation",
+       "at": 14,
+       "gives": "CASE",
+       "note": "a case is a matter that detectives investigate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Detectives finally shut down their inquiry.",
+     "walkthrough": "'Closed up' sounds like a file being shut; it means wrapped in a covering.",
+     "definitionFit": "Something shut inside a covering on all sides is closed up in it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "closed"
+    }
+   }
   },
   {
    "number": 28,
@@ -518,7 +1680,34 @@
     "text": "Are they engaged in pulling a fraud?",
     "enumeration": "7"
    },
-   "solution": "RINGERS"
+   "solution": "RINGERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Are they engaged in pulling a fraud?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Are they engaged in pulling a fraud?",
+       "at": 0,
+       "note": "some of these people pull ropes in a church tower; others are impostors, such as a horse run under another's name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Pulling' has two meanings: church bells are sounded by pulling ropes, and a racing swindle can be pulled with a substitute horse.",
+     "definitionFit": "People who pull bell ropes share this name with fraudulent substitutes in a race or contest."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pulling"
+    }
+   }
   }
  ]
 }
