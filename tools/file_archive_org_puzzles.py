@@ -9277,7 +9277,7 @@ def tele_sol_titled(d, found):
         top = min(across, key=lambda b: b[1])
         return {**stamped, "puzzles": [{"number": agreed[0], "leaf": leaf, "box": top, "titleReadBy": ["solution"]}],
                 "solutions": [s for s in found.get("solutions") or () if s["number"] != agreed[0]]}
-    found = tele_head_titled(d, {**stamped, TELE_HEAD_LOOKED: True, TELE_NEAR_LOOKED: True}, leaves)
+    found = tele_head_titled(d, {**stamped, TELE_HEAD_LOOKED: True, TELE_NEAR_LOOKED: True, TELE_PUZZLE_LOOKED: True}, leaves)
     if found.get("puzzles"):
         return found
     found = tele_loose_titled(d, {**found, TELE_LOOSE_LOOKED: True}, leaves)
@@ -9293,7 +9293,15 @@ def tele_sol_titled(d, found):
 TELE_HEAD_LOOKED = "teleHeadLooked"
 #: A heading number as one page reader read it, the "No" before it misread ("Ne.19,152") or lost.
 TELE_HEAD_NUMBER = r"([\dTIl]\d?[,.\-\s]?\d{3})(?![\d,])"
-TELE_HEAD_SOLUTION = re.compile(r"^\W*s\w?[l1]ut[il1]on\s*n\w{0,2}\W{0,3}\s*" + TELE_HEAD_NUMBER, re.IGNORECASE)
+#: (the 1930s print it "Solution OF PUZZLE No. 4,072", at times with no "No": TELE_HEAD_OF_PUZZLE)
+TELE_HEAD_OF_PUZZLE = r"o\w?\s*pu\w{1,3}le\s*(?:n\w{0,2}\W{0,3})?"
+TELE_HEAD_SOLUTION = re.compile(r"^\W*s\w?[l1]ut[il1]on\s*(?:n\w{0,2}\W{0,3}|" + TELE_HEAD_OF_PUZZLE + r")\s*" + TELE_HEAD_NUMBER, re.IGNORECASE)
+#: The 1930s cryptic's own title line, "To-day's Puzzle No. 4,073" or "Daily Telegraph and Morning Post Crossword Puzzle No. 4,292" (its figures
+#: end the line): the word "puzzle", then "No", then the number. The prize form ("Crossword Puzzle Prize Competition No. 4,068": a
+#: puzzle of the Saturday before), the day before's solution heading and the Quick's have other words in front of the number
+#: (TELE_PUZZLE_NOT), so only the daily's own line matches.
+TELE_PUZZLE_TITLE = re.compile(r"pu\w{1,3}le\W{0,3}\s*n\w{0,2}\W{0,3}\s*" + TELE_HEAD_NUMBER + r"\W*$", re.IGNORECASE)
+TELE_PUZZLE_NOT = re.compile(r"s\w?[l1]ut|prize|compet|quick|concise|winners|solved", re.IGNORECASE)
 #: A line that is a number alone ("19,153", "No.19,153") or a themed title's end ("ALL SAINTS DAY CROSSWORD-No.17,668").
 TELE_HEAD_TITLE = re.compile(r"^\W*(?:n\w{0,2}\W{0,3}\s*)?" + TELE_HEAD_NUMBER + r"\W*$|cr[o0]ssw[o0]rd\W{0,4}(?:n\w{0,2}\W{0,3}\s*)?"
                              + TELE_HEAD_NUMBER + r"\W*$", re.IGNORECASE)
@@ -9340,7 +9348,7 @@ def tele_head_titled(d, stamped, leaves):
                     continue
                 reads.append([(*w[:4], mend_misreads(w[4])) for w in words if len(w) == 5])
                 break
-        votes, across, counts, blocks = {}, [], [], []
+        votes, across, counts, blocks, titles, pairs, anyacross = {}, [], [], [], [], [], []
         for ri, words in enumerate(reads):
             lines = printed_lines(words)
             counts.append(sum(1 for w in words if CLUE_COUNT_WORD.search(w[4])))
@@ -9348,32 +9356,51 @@ def tele_head_titled(d, stamped, leaves):
             block = clue_block_heading(lines, quick) if quick else None
             if block is not None:
                 blocks.append(block)
+            kinds = {}
             for ws in lines:
                 if len(ws) == 1 and ACROSS_LINE.match(ws[0][4]) \
                         and not on_quick_row_or_under(tuple(ws[0][:4]), quick):
                     across.append(tuple(ws[0][:4]))
-                heads = [(m.group(1) or m.group(2), 0) for m in [TELE_HEAD_TITLE.search(" ".join(w[4] for w in ws))] if m]
+                if len(ws) == 1 and ACROSS_LINE.match(ws[0][4]):
+                    anyacross.append(tuple(ws[0][:4]))
+                text = " ".join(w[4] for w in ws)
+                heads = [(m.group(1) or m.group(2), 0, "") for m in [TELE_HEAD_TITLE.search(text)] if m]
+                # TELE_PUZZLE_TITLE: the 1930s daily's own title line, its box the page's title box
+                own = None if heads or TELE_PUZZLE_NOT.search(text) else TELE_PUZZLE_TITLE.search(text)
+                if own:
+                    heads.append((own.group(1), 0, "title"))
                 for k in range(len(ws)):
                     if not re.match(r"^\W*s\w?[l1]ut", ws[k][4], re.IGNORECASE):
                         continue
                     m = TELE_HEAD_SOLUTION.match(" ".join(w[4] for w in ws[k:]))
                     if m:
-                        heads.append((m.group(1), 1))
+                        heads.append((m.group(1), 1, "solution"))
                         break
-                for digits, plus in heads:
+                for digits, plus, kind in heads:
                     figures = clue_text.number_figures(digits)
                     if figures.isdigit() and (abs(int(figures) + plus - want) <= GALE_TELEGRAPH.slack or int(figures) + plus == near):
                         votes.setdefault(int(figures) + plus, []).append(ri)
-        if len(votes) != 1 or not (across or blocks) or not counts \
-                or max(counts) < (TELE_NEAR_CLUES if next(iter(votes)) == near else TELE_SOL_CLUES):
+                        kinds.setdefault(int(figures) + plus, set()).add(kind)
+                        if kind == "title":
+                            titles.append(tuple(box_of(ws)))
+            # TELE_COUNTLESS: a reader that read the daily's own title line AND the day before's solution heading, both giving this number
+            pairs.extend(n for n, ks in kinds.items() if {"title", "solution"} <= ks)
+        # (the 1930s print no clue counts and put the Quick's caption over the cryptic: the page's own title line and the day
+        # before's solution heading giving one number in one reader, a news page printing neither, stand for the counts and the ACROSS)
+        paired = len(votes) == 1 and next(iter(votes)) in pairs
+        # (an ACROSS under the Quick's caption counts when the page's own title line is read: that line is the box)
+        if len(votes) != 1 or not paired and (not (across or blocks or titles and anyacross) or not counts
+                                              or max(counts) < (TELE_NEAR_CLUES if next(iter(votes)) == near else TELE_SOL_CLUES)):
             continue
         number, seen = next(iter(votes.items()))
         if len(seen) < 2:
             continue
         # (no cryptic ACROSS read: the clue block's heading over the Quick's caption, which both readers find or neither)
-        top = min(across, key=lambda b: b[1]) if across else blocks[0]
-        if not across and (len(blocks) < len(reads) or any(abs(b[1] - blocks[0][1]) > TELE_QUICK_AGREE
-                                                          or abs(b[0] - blocks[0][0]) > TELE_QUICK_AGREE for b in blocks)):
+        top = min(across, key=lambda b: b[1]) if across else blocks[0] if blocks else None
+        if titles:
+            top = min(titles, key=lambda b: b[1])
+        elif not across and (len(blocks) < len(reads) or any(abs(b[1] - blocks[0][1]) > TELE_QUICK_AGREE
+                                                            or abs(b[0] - blocks[0][0]) > TELE_QUICK_AGREE for b in blocks)):
             continue
         return {**stamped, "puzzles": [{"number": number, "leaf": leaf, "box": top, "titleReadBy": ["solution"]}],
                 "solutions": [s for s in stamped.get("solutions") or () if s["number"] != number]}
@@ -9425,6 +9452,23 @@ def tele_near_stale(row):
     the filed neighbours imply (TELE_HEAD_LOOKED, no TELE_NEAR_LOOKED), and tele_head_titled would title it now: scanned again once."""
     scan = (row or {}).get("scan") or {}
     return bool(scan.get(WHOLE_UNTITLED)) and bool(scan.get(TELE_HEAD_LOOKED)) and not scan.get(TELE_NEAR_LOOKED) \
+        and not scan.get("failed") and "inputs" in row and not row.get("verdicts") \
+        and not any(not p.get("fromSolutions") for p in scan.get("puzzles") or ()) \
+        and str(scan.get("item", "")).startswith("GaleTelegraph") and row.get("scanKey") in current_keys(GALE_TELEGRAPH) \
+        and tele_head_would_title(row)
+
+
+#: The key of a Gale Telegraph scan tele_head_titled looked over with its puzzle title line ("To-day's Puzzle No. N", TELE_PUZZLE_TITLE) and
+#: the "Solution OF PUZZLE No. N" heading read (tele_puzzle_stale).
+TELE_PUZZLE_LOOKED = "telePuzzleLooked"
+
+
+def tele_puzzle_stale(row):
+    """Whether Gale Telegraph ledger `row` is tele_near_stale's shape (current key, read whole, no title, no verdict) looked over by
+    tele_head_titled before it read a puzzle title line (TELE_HEAD_LOOKED, no TELE_PUZZLE_LOOKED), and tele_head_titled would title it
+    now off the cached page reads: scanned again once."""
+    scan = (row or {}).get("scan") or {}
+    return bool(scan.get(WHOLE_UNTITLED)) and bool(scan.get(TELE_HEAD_LOOKED)) and not scan.get(TELE_PUZZLE_LOOKED) \
         and not scan.get("failed") and "inputs" in row and not row.get("verdicts") \
         and not any(not p.get("fromSolutions") for p in scan.get("puzzles") or ()) \
         and str(scan.get("item", "")).startswith("GaleTelegraph") and row.get("scanKey") in current_keys(GALE_TELEGRAPH) \
