@@ -21,10 +21,11 @@ EVIDENCE_FLOOR = 40
 def misread_fits(served, corrected, refuted):
     """Whether a scan's `served` may be a misread of `corrected` past TYPO_LETTERS: `refuted` is
     how many of its changed letters a crossing light contradicts. Two contradictions show the
-    held word cannot stand (HANOI for MAHDI); one is enough when most letters still agree
-    (ARAKING for DRIVING). None, or one with most letters changed, is another answer."""
+    held word cannot stand (HANOI for MAHDI); one is enough when at least half the letters still agree
+    (ARAKING for DRIVING, REEMERGE for REELECTS). None, or one with more than half the letters
+    changed, is another answer."""
     kept = sum(a == b for a, b in zip(served, corrected, strict=True))
-    return refuted >= 2 or (refuted == 1 and 2 * kept > len(served))
+    return refuted >= 2 or (refuted == 1 and 2 * kept >= len(served))
 
 
 def answer_typo_problems(puzzle, eid, corrected, served, fixes, misread=False):
