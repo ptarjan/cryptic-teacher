@@ -15,8 +15,50 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
+  "printed": {
+   "1-down": "SPORTS",
+   "2-down": "COSTUME",
+   "4-down": "STOKER",
+   "5-down": "POUNDAGE",
+   "6-down": "BASIN",
+   "7-down": "INDULGES",
+   "8-across": "PROPERTY",
+   "9-across": "OUTSIDE",
+   "10-across": "RATEL",
+   "11-across": "EVIDENTLY",
+   "12-down": "VET",
+   "13-across": "SAMPHIRE",
+   "14-across": "GASHES",
+   "15-down": "ASSERTION",
+   "16-down": "LEVELLER",
+   "18-down": "ANALYSTS",
+   "19-across": "YES",
+   "21-down": "CUT",
+   "22-down": "UTOPIAN",
+   "23-across": "UNSEATED",
+   "24-down": "NESTOR",
+   "25-down": "DRILLS",
+   "26-across": "VENTILATE",
+   "27-down": "TAROT",
+   "29-across": "FLORIST",
+   "30-across": "MONORAIL",
+   "31-across": "CRATES"
+  },
+  "looked": {
+   "3-down": {
+    "answer": "REALTHING",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +72,48 @@
     "text": "Left in ship games",
     "enumeration": "6"
    },
-   "solution": "SPORTS"
+   "solution": "SPORTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "games",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in says that one piece sits within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ship",
+       "at": 8,
+       "gives": "SS",
+       "note": "SS, for steamship, is the prefix to a vessel's name"
+      },
+      {
+       "words": "Left",
+       "at": 0,
+       "gives": "PORT",
+       "note": "port is the nautical word for left"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some deck games have been left behind on board.",
+     "walkthrough": "'Left' reads as abandoned, but on a ship it is a direction, and 'ship games' has to be split.",
+     "definitionFit": "Football, tennis and the like are organised physical contests played for recreation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Left"
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +127,57 @@
     "text": "Strange custom associated with Eastern dress",
     "enumeration": "7"
    },
-   "solution": "COSTUME"
+   "solution": "COSTUME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dress",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "associated with",
+       "at": 15,
+       "note": "two things associated with each other are joined, so the pieces stand together"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Strange",
+         "at": 0,
+         "note": "something strange is odd or out of order, so these letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "custom",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "Eastern",
+       "at": 31,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Oriental clothing goes with a peculiar tradition.",
+     "walkthrough": "'Eastern dress' looks like a kimono or a sari; split it, and only 'dress' is the definition.",
+     "definitionFit": "Both words can mean a set of clothes in a particular style, as in national dress."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Eastern"
+    }
+   }
   },
   {
    "number": 3,
@@ -63,6 +196,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "REALTHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The genuine product",
+      "at": 0,
+      "meaning": "the authentic item, not an imitation"
+     },
+     {
+      "text": "clearly an article that isn't fancied",
+      "at": 23,
+      "meaning": "an object that has not merely been imagined"
+     }
+    ],
+    "explanation": {
+     "surface": "An authentic item in the shop is plainly one that nobody wants.",
+     "walkthrough": "'Fancied' suggests liked or desired; here it means imagined, so an article that isn't fancied actually exists.",
+     "definitionFit": "The phrase is an idiom for the authentic item, and taken literally it is an object that exists rather than an imaginary one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fancied"
+    }
    }
   },
   {
@@ -77,7 +235,31 @@
     "text": "One paid to fire a teller of horrifying tales",
     "enumeration": "6"
    },
-   "solution": "STOKER"
+   "solution": "STOKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One paid to fire",
+      "at": 0,
+      "meaning": "a worker who feeds coal to a furnace or boiler"
+     },
+     {
+      "text": "a teller of horrifying tales",
+      "at": 17,
+      "meaning": "Bram, the Irish author of Dracula"
+     }
+    ],
+    "explanation": {
+     "surface": "A bank clerk with a taste for ghost stories is to be dismissed by a hired hand.",
+     "walkthrough": "'Fire' suggests a gun or a dismissal; it is the furnace of a ship or steam engine.",
+     "definitionFit": "The first is the man who shovels coal on a steamship or locomotive; the second is Bram, who wrote Dracula."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fire"
+    }
+   }
   },
   {
    "number": 5,
@@ -88,7 +270,7 @@
    },
    "length": 6,
    "clue": {
-    "text": "Something we all in common",
+    "text": "Something we all have in common",
     "enumeration": "6,8",
     "separators": [
      {
@@ -97,10 +279,39 @@
      }
     ]
    },
+   "solution": "PUBLIC",
    "group": [
     "5-across",
     "8-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something we all have in common",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Something we all have in common",
+       "at": 0,
+       "note": "'in common' is meant as jointly owned, like land or buildings held by the state for everyone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "All human beings share some characteristic.",
+     "walkthrough": "'In common' suggests a shared trait; read 'have in common' as joint ownership.",
+     "definitionFit": "What the state holds for the whole community belongs to every citizen jointly."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "common"
+    }
+   }
   },
   {
    "number": 5,
@@ -114,7 +325,48 @@
     "text": "American poet on a long-time commission, maybe",
     "enumeration": "8"
    },
-   "solution": "POUNDAGE"
+   "solution": "POUNDAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "commission, maybe",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 14,
+       "note": "in a down answer, a piece that is on another stands above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "American poet",
+       "at": 0,
+       "gives": "POUND",
+       "note": "Ezra Pound was an American modernist poet"
+      },
+      {
+       "words": "a long-time",
+       "at": 17,
+       "gives": "AGE",
+       "note": "an age is a very long period"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A US writer has perhaps spent years over one piece of ordered work.",
+     "walkthrough": "'Commission' looks like a work ordered from the poet; it is a payment. 'Maybe' marks it as one example.",
+     "definitionFit": "It is a charge of so much per pound sterling, which is one form an agent's commission can take."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "commission"
+    }
+   }
   },
   {
    "number": 6,
@@ -128,7 +380,53 @@
     "text": "Sailor returned to wrong dock?",
     "enumeration": "5"
    },
-   "solution": "JASON"
+   "solution": "BASIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dock?",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 7,
+         "note": "something returned is sent back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sailor",
+         "at": 0,
+         "gives": "AB",
+         "note": "AB is the abbreviation for able seaman, a rank of sailor"
+        }
+       ]
+      },
+      {
+       "words": "wrong",
+       "at": 19,
+       "gives": "SIN",
+       "note": "a sin is a wrong, a wicked act"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman has come back to a different berth from the one he left.",
+     "walkthrough": "'Wrong' looks like an adjective describing the dock; it is a noun, a wicked deed.",
+     "definitionFit": "An enclosed area of water in a harbour where ships berth can be called by either word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wrong"
+    }
+   }
   },
   {
    "number": 7,
@@ -142,7 +440,30 @@
     "text": "Spoils what the tippler does all too frequently!",
     "enumeration": "8"
    },
-   "solution": "INDULGES"
+   "solution": "INDULGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spoils",
+      "at": 0,
+      "meaning": "a verb here: pampers, as with a favourite child"
+     },
+     {
+      "text": "what the tippler does all too frequently!",
+      "at": 7,
+      "meaning": "drinks too much alcohol"
+     }
+    ],
+    "explanation": {
+     "surface": "The drunkard keeps on ruining things.",
+     "walkthrough": "'Spoils' looks like ruins, or a robber's plunder; here it is what doting parents do.",
+     "definitionFit": "Doting parents do it when they pamper a child, and a drinker does it by taking alcohol too freely."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spoils"
+    }
+   }
   },
   {
    "number": 8,
@@ -166,10 +487,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "O, what a goodly falsehood hath!\" (The Merchant of Venice)",
+    "text": "\"O, what a goodly —— falsehood hath!\" (The Merchant of Venice)",
     "enumeration": "7"
    },
-   "solution": "OUTSIDE"
+   "solution": "OUTSIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "O, what a goodly —— falsehood hath!\" (The Merchant of Venice",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "O, what a goodly —— falsehood hath!\" (The Merchant of Venice",
+       "at": 1,
+       "note": "a quotation with one word left out: Antonio is remarking how fair a liar's appearance can be"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Shakespearean character exclaims at how attractive a lie can be.",
+     "walkthrough": "The clue is a quotation to complete, from Act 1 Scene 3, where Antonio compares Shylock to 'a goodly apple rotten at the heart'.",
+     "definitionFit": "The missing word is a noun meaning the outer appearance, the fair surface that falsehood shows the world."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -180,10 +527,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "Unusually alert little lover",
+    "text": "Unusually alert little honey-lover",
     "enumeration": "5"
    },
-   "solution": "RATEL"
+   "solution": "RATEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "little honey-lover",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Unusually",
+       "at": 0,
+       "note": "unusually means not in the normal way, so the letters take another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "alert",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small creature with a sweet tooth is remarkably wide awake.",
+     "walkthrough": "A bee or a bear comes to mind first; this one is a badger-like animal of Africa and Asia.",
+     "definitionFit": "It is another name for the honey badger, a small mammal that raids bees' nests."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "honey-lover"
+    }
+   }
   },
   {
    "number": 11,
@@ -194,10 +574,74 @@
    },
    "length": 9,
    "clue": {
-    "text": "See about six and for change. Obviously!",
+    "text": "See about six and tenpence for change. Obviously!",
     "enumeration": "9"
    },
-   "solution": "EVIDENTLY"
+   "solution": "EVIDENTLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Obviously!",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 4,
+       "note": "about can mean surrounding, so one piece goes round the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "See",
+       "at": 0,
+       "gives": "ELY",
+       "note": "Ely is a cathedral city in eastern England, and so the see of a bishop"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "six",
+         "at": 10,
+         "gives": "VI",
+         "note": "VI is six in Roman numerals"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "for change",
+           "at": 27,
+           "note": "something for change is due to be altered, so the letters are put in a new order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "tenpence",
+           "at": 18,
+           "gives": "TEND",
+           "note": "in old British money d stood for pence, so tenpence is TEN and D"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to deal with a sum of old money needing coins.",
+     "walkthrough": "'Six and tenpence' looks like one sum, six shillings and tenpence in pre-decimal British money, but it splits in two, and only the pence are changed.",
+     "definitionFit": "Both adverbs mean in a way that is plain to see."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "See"
+    }
+   }
   },
   {
    "number": 12,
@@ -211,7 +655,40 @@
     "text": "Part of the forest we have to examine carefully",
     "enumeration": "3"
    },
-   "solution": "VET"
+   "solution": "VET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "examine carefully",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Part of",
+       "at": 0,
+       "note": "only a part of these words is wanted, a run of letters inside them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the forest we have to",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We are obliged to inspect one area of the woodland closely.",
+     "walkthrough": "'We have to examine' reads as an obligation, so the break before 'examine' is easy to miss.",
+     "definitionFit": "Both mean to check something or someone thoroughly, as with candidates for a sensitive job."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "forest"
+    }
+   }
   },
   {
    "number": 13,
@@ -222,10 +699,51 @@
    },
    "length": 8,
    "clue": {
-    "text": "Short measure for the electricians in a county cliff",
+    "text": "Short measure for the electrician in a county cliff plant",
     "enumeration": "8"
    },
-   "solution": "SAMPHIRE"
+   "solution": "SAMPHIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cliff plant",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 34,
+       "note": "in says that one piece sits within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a county",
+       "at": 37,
+       "gives": "SHIRE",
+       "note": "a shire is a county in England"
+      },
+      {
+       "words": "Short measure for the electrician",
+       "at": 0,
+       "gives": "AMP",
+       "note": "amp is the shortened form of ampere, the unit of electric current"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An electrician is given less than the full amount at some factory on the coast.",
+     "walkthrough": "'Short measure' suggests a cheated customer; it is a unit with its name cut short. In King Lear, gathering this plant from the cliffs of Dover is called a 'dreadful trade'.",
+     "definitionFit": "It is an edible, fleshy-leaved herb that grows on rocks and cliffs by the sea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "measure"
+    }
+   }
   },
   {
    "number": 14,
@@ -236,10 +754,51 @@
    },
    "length": 6,
    "clue": {
-    "text": "He's after fuel cuts in way!",
+    "text": "He's after fuel cuts in a big way!",
     "enumeration": "6"
    },
-   "solution": "GASHES"
+   "solution": "GASHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cuts in a big way!",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 5,
+       "note": "after says that one piece follows the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fuel",
+       "at": 11,
+       "gives": "GAS",
+       "note": "gas is a fuel for heating and cooking"
+      },
+      {
+       "words": "He's",
+       "at": 0,
+       "gives": "HES",
+       "note": "the word as it stands, without its apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is seeking large reductions in the price of petrol.",
+     "walkthrough": "'Fuel cuts' looks like one phrase, a reduction in supply; the break comes between the two words.",
+     "definitionFit": "To slash someone deeply is to make long, severe wounds, which is cutting on a large scale."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "cuts"
+    }
+   }
   },
   {
    "number": 15,
@@ -250,10 +809,71 @@
    },
    "length": 9,
    "clue": {
-    "text": "A lock-up one takes on air affirmation",
+    "text": "A lock-up one takes on affirmation",
     "enumeration": "9"
    },
-   "solution": "ASSERTION"
+   "solution": "ASSERTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "affirmation",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 14,
+       "note": "one piece takes the next, so the two are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 7,
+         "note": "in a down answer, up means the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lock",
+         "at": 2,
+         "gives": "TRESS",
+         "note": "a tress is a lock of hair"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 10,
+       "gives": "I",
+       "note": "I is one in Roman numerals"
+      },
+      {
+       "words": "on",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody accepts a garage, or a prison cell, by way of confirmation.",
+     "walkthrough": "'Lock-up' looks like a garage or a cell, but the hyphen joins two separate instructions, and the lock is of hair.",
+     "definitionFit": "Both nouns mean a confident statement that something is true."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lock-up"
+    }
+   }
   },
   {
    "number": 16,
@@ -267,7 +887,31 @@
     "text": "Flatter someone opposed to social privileges?",
     "enumeration": "8"
    },
-   "solution": "LEVELLER"
+   "solution": "LEVELLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flatter",
+      "at": 0,
+      "meaning": "a comparative adjective: more even, with fewer bumps"
+     },
+     {
+      "text": "someone opposed to social privileges?",
+      "at": 8,
+      "meaning": "a radical who wants all ranks made equal"
+     }
+    ],
+    "explanation": {
+     "surface": "Pay compliments to a person who dislikes the class system.",
+     "walkthrough": "'Flatter' looks like a verb, to praise; it is the comparative of 'flat'. The original radicals were a movement of the English Civil War.",
+     "definitionFit": "A more even surface is described by the comparative adjective; the noun names a radical who wants rank abolished, as in the English Civil War."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Flatter"
+    }
+   }
   },
   {
    "number": 17,
@@ -278,8 +922,50 @@
    },
    "length": 3,
    "clue": {
-    "text": "No one in New 19 … on the contrary!",
+    "text": "No one in New York? …",
     "enumeration": "3"
+   },
+   "solution": "NAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in says that one piece sits within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "New York",
+       "at": 10,
+       "gives": "NY",
+       "note": "NY is the postal abbreviation for New York"
+      },
+      {
+       "words": "one",
+       "at": 3,
+       "gives": "A",
+       "note": "a is the indefinite article, meaning one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The American city is completely deserted.",
+     "walkthrough": "'No one' looks like nobody; the break comes between the two words. The dots lead on to the next clue.",
+     "definitionFit": "It is an old or dialect way of refusing, and still a vote against a motion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "No"
+    }
    }
   },
   {
@@ -294,7 +980,35 @@
     "text": "Breakdown specialists",
     "enumeration": "8"
    },
-   "solution": "ANALYSTS"
+   "solution": "ANALYSTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Breakdown specialists",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Breakdown specialists",
+       "at": 0,
+       "note": "a breakdown can be a division into parts, or a mental collapse, and not only a car's failure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mechanics come out to a car stranded at the roadside.",
+     "walkthrough": "The garage mechanic is the first thought; think of figures broken down into parts, or of the psychiatrist's couch.",
+     "definitionFit": "They break down data into its parts, and those of the Freudian kind treat people with mental troubles."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Breakdown"
+    }
+   }
   },
   {
    "number": 19,
@@ -308,7 +1022,32 @@
     "text": "… on the contrary!",
     "enumeration": "3"
    },
-   "solution": "YES"
+   "solution": "YES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the contrary!",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "on the contrary!",
+       "at": 2,
+       "note": "the dots carry on from the clue before, whose first word was a refusal, so what is wanted is its opposite"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The dots matter: this clue answers the previous one, which began with 'No'.",
+     "definitionFit": "It is the reply that contradicts a refusal, the opposite of the word that opened the previous clue."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -319,8 +1058,42 @@
    },
    "length": 6,
    "clue": {
-    "text": "A singer reformed only to up",
+    "text": "A singer reformed only to give up",
     "enumeration": "6"
+   },
+   "solution": "RESIGN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "give up",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reformed",
+       "at": 9,
+       "note": "something reformed is made into a new shape, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "singer",
+       "at": 2
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vocalist mends their ways but then loses heart.",
+     "walkthrough": "'Reformed' suggests someone who has given up bad habits. 'Only to' just leads from the wordplay into the definition.",
+     "definitionFit": "To leave a post voluntarily is to give up the job."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reformed"
+    }
    }
   },
   {
@@ -335,7 +1108,30 @@
     "text": "Unrecognised clothing style",
     "enumeration": "3"
    },
-   "solution": "CUT"
+   "solution": "CUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unrecognised",
+      "at": 0,
+      "meaning": "deliberately ignored by an acquaintance, as if a stranger"
+     },
+     {
+      "text": "clothing style",
+      "at": 13,
+      "meaning": "the way a garment is shaped by the tailor"
+     }
+    ],
+    "explanation": {
+     "surface": "Nobody has noticed this new fashion in dress.",
+     "walkthrough": "'Unrecognised' sounds like unknown or unnoticed; here it is a deliberate social snub.",
+     "definitionFit": "To snub an acquaintance is to pretend not to know them, and a tailor's shaping of a suit gives it its style."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Unrecognised"
+    }
+   }
   },
   {
    "number": 22,
@@ -349,7 +1145,40 @@
     "text": "I put on a disguise too good to be true",
     "enumeration": "7"
    },
-   "solution": "UTOPIAN"
+   "solution": "UTOPIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "too good to be true",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disguise",
+       "at": 11,
+       "note": "a disguise changes how something looks, so these letters appear in another arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I put on a",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's false identity is so perfect that it is suspicious.",
+     "walkthrough": "'I put on a disguise' reads as one act of dressing up; its first four words are the raw material.",
+     "definitionFit": "The adjective comes from Thomas More's imaginary perfect island, so it describes something ideal but unrealistic."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "disguise"
+    }
+   }
   },
   {
    "number": 23,
@@ -364,7 +1193,35 @@
     "enumeration": "8",
     "countFrom": "grid"
    },
-   "solution": "UNSEATED"
+   "solution": "UNSEATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thrown out of the house?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Thrown out of the house?",
+       "at": 0,
+       "note": "the house is Parliament, the House of Commons, and the throwing out is done by voters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tenant or a drunken guest is ejected from the premises.",
+     "walkthrough": "It looks like an eviction, but the page prints 'House' with a capital: this is the House of Commons, the elected chamber of the British Parliament.",
+     "definitionFit": "A Member of Parliament who loses an election loses their place in the Commons."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "house"
+    }
+   }
   },
   {
    "number": 24,
@@ -378,7 +1235,48 @@
     "text": "A wise old Greek is in France and not 9 across",
     "enumeration": "6"
    },
-   "solution": "NESTOR"
+   "solution": "NESTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A wise old Greek",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "9 across",
+       "at": 38,
+       "note": "the solution there says that one piece is on the exterior of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "and not",
+       "at": 30,
+       "gives": "NOR",
+       "note": "nor means and not"
+      },
+      {
+       "words": "is in France",
+       "at": 17,
+       "gives": "EST",
+       "note": "est is the French for is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly Greek sage is staying abroad in France.",
+     "walkthrough": "'9 across' sends you to another answer in the grid, which is used as an instruction. He is the aged counsellor of the Greeks in Homer's Iliad.",
+     "definitionFit": "He was the elderly king of Pylos, famous in Homer for giving advice at Troy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "France"
+    }
+   }
   },
   {
    "number": 25,
@@ -392,7 +1290,48 @@
     "text": "Bores not fit to work among members of the medical profession",
     "enumeration": "6"
    },
-   "solution": "DRILLS"
+   "solution": "DRILLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bores",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 22,
+       "note": "among means in the middle of, so one piece is set within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "members of the medical profession",
+       "at": 28,
+       "gives": "DRS",
+       "note": "Drs is the abbreviation for doctors"
+      },
+      {
+       "words": "not fit to work",
+       "at": 6,
+       "gives": "ILL",
+       "note": "someone ill is not fit to work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some tedious people should not be employed as doctors.",
+     "walkthrough": "'Bores' looks like dull people; it is a verb, and what a dentist or an oilman does.",
+     "definitionFit": "Both verbs mean makes a hole with a rotating tool."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bores"
+    }
+   }
   },
   {
    "number": 26,
@@ -403,10 +1342,34 @@
    },
    "length": 9,
    "clue": {
-    "text": "What fans should do-to a grievance known",
+    "text": "What fans should do to make a grievance known",
     "enumeration": "9"
    },
-   "solution": "VENTILATE"
+   "solution": "VENTILATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What fans should do",
+      "at": 0,
+      "meaning": "keep fresh air moving through a room"
+     },
+     {
+      "text": "to make a grievance known",
+      "at": 20,
+      "meaning": "bring a complaint into the open, to air it"
+     }
+    ],
+    "explanation": {
+     "surface": "Unhappy football supporters are told how to complain.",
+     "walkthrough": "'Fans' look like supporters with a complaint; they are the machines that move air.",
+     "definitionFit": "Machines that circulate fresh air do this to a room, and a person who airs a complaint does it to a grievance."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fans"
+    }
+   }
   },
   {
    "number": 27,
@@ -420,7 +1383,58 @@
     "text": "Old playing-card the mariner has to turn up",
     "enumeration": "5"
    },
-   "solution": "TAROT"
+   "solution": "TAROT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old playing-card",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 29,
+       "note": "one piece has the next one attached to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the mariner",
+       "at": 17,
+       "gives": "TAR",
+       "note": "tar is an informal word for a sailor"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn up",
+         "at": 36,
+         "note": "in a down answer, turning up makes the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 33
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor must reveal an ancient card from the pack.",
+     "walkthrough": "'Has to turn up' reads as an obligation; here 'to' is a word to be used letter by letter.",
+     "definitionFit": "The pack was used for games in fifteenth-century Italy, long before fortune-tellers took it up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "to"
+    }
+   }
   },
   {
    "number": 28,
@@ -431,8 +1445,60 @@
    },
    "length": 5,
    "clue": {
-    "text": "It finally returns to broach Indian river",
+    "text": "It finally returns to broach an Indian river",
     "enumeration": "5"
+   },
+   "solution": "TAPTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an Indian river",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "finally",
+       "at": 3,
+       "note": "finally says that this piece comes at the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to broach",
+       "at": 19,
+       "gives": "TAP",
+       "note": "to tap a barrel is to broach it, opening it to draw off the drink"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returns",
+         "at": 11,
+         "note": "something that returns goes back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "It",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something comes back at last to raise the subject of a waterway in India.",
+     "walkthrough": "'Broach' suggests raising a subject; think of a beer barrel instead.",
+     "definitionFit": "It is a waterway of central India, also spelt Tapi, that flows west to the sea near Surat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "broach"
+    }
    }
   },
   {
@@ -444,10 +1510,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "Revised list for one likely benefit from blooming big sions!",
+    "text": "Revised list for one likely to benefit from blooming big occasions!",
     "enumeration": "7"
    },
-   "solution": "FLORIST"
+   "solution": "FLORIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one likely to benefit from blooming big occasions!",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Revised",
+       "at": 0,
+       "note": "something revised is altered, so these letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "list for",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An updated guest list names somebody who will profit from enormous parties.",
+     "walkthrough": "'Blooming' looks like a mild British oath, as in 'blooming big'; here it is literal, about flowers. 'For' belongs with 'list', not with the definition.",
+     "definitionFit": "This shopkeeper does well when weddings and funerals call for bouquets and wreaths."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blooming"
+    }
+   }
   },
   {
    "number": 30,
@@ -461,7 +1561,35 @@
     "text": "One line that tomorrow's commuter may have to take",
     "enumeration": "8"
    },
-   "solution": "MONORAIL"
+   "solution": "MONORAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One line that tomorrow's commuter may have to take",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One line that tomorrow's commuter may have to take",
+       "at": 0,
+       "note": "a transport system of the future, as people in 1967 imagined it, whose trains run on a single track"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone travelling to work the next day has only one route open.",
+     "walkthrough": "'Tomorrow' is the future in general, not the next day, and 'one line' is to be taken literally.",
+     "definitionFit": "It is a railway whose carriages run along a single track, once widely forecast as the future of city travel."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tomorrow's"
+    }
+   }
   },
   {
    "number": 31,
@@ -476,7 +1604,62 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "CRATES"
+   "solution": "CRATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cases",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 23,
+       "note": "before says that this piece comes ahead of the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "little credit",
+       "at": 9,
+       "gives": "CR",
+       "note": "cr is the short form of credit, as used in accounts"
+      },
+      {
+       "words": "a",
+       "at": 30
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 36,
+         "note": "back says that a piece is read from its last letter to its first"
+        }
+       ],
+       "parts": [
+        {
+         "words": "set",
+         "at": 32
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people were scarcely praised until things went wrong.",
+     "walkthrough": "'Set-back' looks like a misfortune, but the hyphen joins two separate items: a word and an instruction.",
+     "definitionFit": "Both are containers in which goods such as bottles are packed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set-back"
+    }
+   }
   }
  ]
 }
