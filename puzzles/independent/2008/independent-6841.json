@@ -30,6 +30,11 @@
     "answer": "OUTFOX",
     "sure": 98,
     "flag": false
+   },
+   "25-down": {
+    "answer": "RIDER",
+    "sure": 95,
+    "flag": false
    }
   }
  },
@@ -500,14 +505,59 @@
    },
    "length": 6,
    "clue": {
-    "text": "Light pudding timid ECUSEME person's to swallow N C A slowly at first",
+    "text": "Light pudding timid person's to swallow slowly at first",
     "enumeration": "6"
    },
    "solution": "MOUSSE",
-   "annotationWithheld": {
-    "why": "Held as 'Light pudding timid ECUSEME person's to swallow N C A slowly at first': stray letters 'ECUSEME' and 'N C A' are mixed into the clue; likely 'Light pudding timid person's to swallow slowly at first', but no scan confirms it",
-    "clue": "Light pudding timid ECUSEME person's to swallow N C A slowly at first",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Light pudding",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to swallow",
+       "at": 29,
+       "note": "to swallow is to take something inside, so this piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "timid person",
+       "at": 14,
+       "gives": "MOUSE",
+       "note": "a shy, quiet person is called a mouse"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "at first",
+         "at": 47,
+         "note": "at first points to the opening letter only"
+        }
+       ],
+       "parts": [
+        {
+         "words": "slowly",
+         "at": 40
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nervous diner has a delicate dessert to eat, taking it gently to begin with.",
+     "definitionFit": "It is a dessert made airy with whipped cream or beaten egg whites."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "swallow"
+    }
    }
   },
   {
@@ -1448,14 +1498,32 @@
    },
    "length": 5,
    "clue": {
-    "text": "Condition on Across, Across or Across",
+    "text": "Condition on 4 Across, 28 Across or 29 Across",
     "enumeration": "5"
    },
    "solution": "RIDER",
-   "annotationWithheld": {
-    "why": "Held as 'Condition on Across, Across or Across': the clue numbers before each 'Across' are missing; likely 4, 28 and 29 (the horses), but no scan confirms it",
-    "clue": "Condition on Across, Across or Across",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Condition",
+      "at": 0,
+      "meaning": "an extra clause or proviso added to an agreement"
+     },
+     {
+      "text": "on 4 Across, 28 Across or 29 Across",
+      "at": 10,
+      "meaning": "the three answers referred to are all names of horses, so this is someone sitting on one"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'On' looks like a dull link to the cross-references; it is meant physically. Solve any of the three lights and you find a famous horse, real or mythical, waiting for a jockey.",
+     "definitionFit": "One sense is a clause attached to a contract or verdict; the other is a person on horseback."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "on"
+    }
    }
   },
   {
