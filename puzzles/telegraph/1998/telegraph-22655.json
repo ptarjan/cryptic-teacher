@@ -438,9 +438,9 @@
    },
    "solution": "REQUIRED",
    "annotationWithheld": {
-    "why": "Clue held as 'A1 lot of brightly-coloured paper 1 needed': OCR has garbled it ('A1', '1'); the parse is QUIRE inside RED, but the container indicator and word order cannot be recovered",
+    "why": "Scan reads 'A lot of brightly-coloured paper is needed'. The parts are QUIRE (a lot of paper) inside RED (brightly-coloured), but no word of the clue signals the insertion, and the words for QUIRE are split by those for RED.",
     "clue": "A1 lot of brightly-coloured paper 1 needed",
-    "recheck": "the page scan is now shown"
+    "answer": "REQUIRED"
    }
   },
   {
@@ -462,10 +462,33 @@
     ]
    },
    "solution": "RUNUP",
-   "annotationWithheld": {
-    "why": "Clue held as 'Approach railwaymen's union': NUR reversed gives RUN but nothing in the held text supplies UP or a reversal indicator; the clue looks cut short",
-    "clue": "Approach railwaymen's union",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Approach",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reverse",
+     "reading": "RUN UP",
+     "parts": [
+      {
+       "words": "railwaymen's union",
+       "at": 9,
+       "note": "the National Union of Railwaymen was the NUR, which is what the first word becomes when it is turned upwards"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes contact with the organisation for train workers.",
+     "walkthrough": "The NUR was the British rail workers' trade union until 1990. The answer itself is the instruction that yields those initials.",
+     "definitionFit": "A bowler or a jumper takes this approach before letting go or taking off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Approach"
+    }
    }
   },
   {
