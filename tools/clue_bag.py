@@ -145,10 +145,28 @@ def row_is_tail(row, redo=True):
     return not (row.get("clues") or row.get("awaitsPreamble") or row.get("numeric")) and bool(row.get("hasSolutions"))
 
 
+def row_outdated(row):
+    """Whether a queued puzzle's index row calls it finished: nothing missing, nothing on the redo list.
+    A finished puzzle is not queued, so its file changed after the index was written (12-21: 8,465
+    puzzles marked for a recheck under a burn that indexes only at its start ran one a session, at
+    four times the cost a clue). The file decides, as due_clues reads it."""
+    return bool(row and row.get("annotated") and row.get("hasSolutions")
+                and not row.get("awaitsPreamble") and not row.get("numeric") and not redo_due(row.get("id")))
+
+
+def file_due(pid):
+    """due_clues of pid's file, None when it will not read."""
+    from fetch_puzzle import read_puzzle_file, resolve_puzzle
+    try:
+        return due_clues(read_puzzle_file(resolve_puzzle(pid)))
+    except (SystemExit, OSError, ValueError, KeyError):
+        return None
+
+
 def tail_due(pid, row, runs, resume_dir):
     """due_clues for queued id pid, or None when it is not bagged: not a tail
     on the index, a run already holds it, or its file will not read."""
-    if not row_is_tail(row):
+    if not row_is_tail(row) and not row_outdated(row):
         return None
     if (runs / f"{pid}.sid").exists() or (resume_dir / f"ct-prereset-{pid}.resume").exists():
         return None
@@ -287,7 +305,8 @@ def tail_ids(ids):
     (bag_of would return just [leader]) costs no clue_bag start of its own."""
     import prereset_plan
     rows = {r["id"]: r for r in prereset_plan.index_rows()}
-    return [pid for pid in ids if row_is_tail(rows.get(pid))]
+    return [pid for pid in ids if row_is_tail(rows.get(pid))
+            or (row_outdated(rows.get(pid)) and file_due(pid) is not None)]
 
 
 def main(argv):

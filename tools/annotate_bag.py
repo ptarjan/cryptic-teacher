@@ -96,6 +96,9 @@ def puzzle_block(pid, view):
         out.append("lacks a field its hint must have (ourAnnotations, below), clue by clue: "
                    + " ## ".join(f"{c}: {w}" for c, w in missing.items())
                    + ". Write the hint on file again with that added and nothing else changed")
+    again = view.get("recheck")
+    if again:  # clues withheld for their text, looked at once more with the scan (annotate_check.recheck_view)
+        out.append("recheck, clue by clue: " + " ## ".join(f"{c}: {w}" for c, w in again.items()))
     keep = view.get("keepWords")
     if keep:  # the words the redo gate refuses to lose (annotate_check.keep_words)
         out.append("keep these words in the new tree unless wrong: "

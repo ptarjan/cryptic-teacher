@@ -129,6 +129,22 @@ check("missing plus redo add up", clue_bag.row_is_tail({**base, "id": "r1", "una
       and not clue_bag.row_is_tail({**base, "id": "r1", "unannotated": 9}))
 check("a preamble-awaiting redo row stays whole", not clue_bag.row_is_tail({**base, "id": "r1", "awaitsPreamble": True}))
 
+print("a queued puzzle the index calls finished is judged by its file: the index is older")
+old = {"id": "s1", "hasSolutions": True, "annotated": True}
+check("a finished row is outdated", clue_bag.row_outdated(old))
+check("not one with redo clues, awaiting a preamble, numerical, or unfinished",
+      not any(clue_bag.row_outdated(r) for r in ({**old, "id": "r1"}, {**old, "awaitsPreamble": True},
+                                                 {**old, "numeric": True}, {**old, "annotated": False}, None)))
+import prereset_plan
+was = clue_bag.file_due, prereset_plan.index_rows
+clue_bag.file_due = {"s1": 1}.get
+prereset_plan.index_rows = lambda *a: [old, {**old, "id": "s2"}]
+check("--tails keeps the one whose file has a clue due, not the one with none", clue_bag.tail_ids(["s1", "s2"]) == ["s1"])
+clue_bag.file_due, prereset_plan.index_rows = was
+import annotate_bag
+block = annotate_bag.puzzle_block("s1", {"entries": [], "recheck": {"5-down": "Open the scan first"}})
+check("a bagged recheck clue is told to open the scan first", "5-down: Open the scan first" in block)
+
 print("the blog re-check bags the puzzles blog_compare.py --due flags, 1..MAX_DUE clues each")
 table = {"b1": ["1-across", "2-down"], "b2": ["3-down"], "b3": ["4-across"] * 1, "big": [f"{i}-across" for i in range(11)]}
 blogdue = lambda pid, row, runs, resume: clue_bag.blog_tail_due(pid, row, runs, resume, table)
