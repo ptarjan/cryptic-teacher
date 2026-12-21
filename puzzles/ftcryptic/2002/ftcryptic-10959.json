@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -115,14 +116,47 @@
    },
    "length": 6,
    "clue": {
-    "text": "John, for example, says being kept apart is torture copper on the way up?",
+    "text": "John, for example, says being kept apart is torture for some",
     "enumeration": "6"
    },
    "solution": "ARTIST",
-   "annotationWithheld": {
-    "why": "Clue as held, 'John, for example, says being kept apart is torture copper on the way up?', is OCR garble mixing other clues (30-across, 26-down); only 'John, for example' (a painter) survives, no wordplay for ARTIST.",
-    "clue": "John, for example, says being kept apart is torture copper on the way up?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "John, for example",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "says being kept",
+       "at": 19,
+       "note": "being kept means held, so the letters are held within the words that are said"
+      },
+      {
+       "text": "for some",
+       "at": 52,
+       "note": "for some says that only some of the letters are wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "apart is torture",
+       "at": 35
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called John finds separation from his loved ones agonising.",
+     "walkthrough": "John looks like any man of that name; he is Augustus John, the Welsh painter, or his sister Gwen.",
+     "definitionFit": "Augustus John and Gwen John were both painters, so either is an example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "John"
+    }
    }
   },
   {
@@ -510,10 +544,84 @@
     "enumeration": "8"
    },
    "solution": "BOTANIST",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Flower person is to return during prohibition and organise a sit-in? No, sit out!', looks merged with other text: 'to return during prohibition' gives BOTAN but no parse gives the rest of BOTANIST from the remaining words.",
-    "clue": "Flower person is to return during prohibition and organise a sit-in? No, sit out!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flower person",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "during",
+         "at": 27,
+         "note": "during means in the course of, so one piece goes inside the other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "prohibition",
+         "at": 34,
+         "gives": "BAN",
+         "note": "a ban is a prohibition"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "return",
+           "at": 20,
+           "note": "return means go back, so what it points at is read backwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "to",
+           "at": 17,
+           "note": "the clue's own word, used as it stands"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "organise a sit-in? No",
+         "at": 50,
+         "note": "organise is an order to arrange something, and the 'No' turns down the version with 'in'"
+        },
+        {
+         "text": "out",
+         "at": 77,
+         "note": "out can mean astray or in disarray, so the letters are put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sit",
+         "at": 73
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hippie comes back while protest is banned and calls for sunbathing instead.",
+     "walkthrough": "'Flower person' suggests a hippie of the 1960s; it is a scientist. The sit-in is rejected for 'sit out', which is the piece to use.",
+     "definitionFit": "This is a scientist who studies plants, so a person concerned with flowers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Flower"
+    }
    }
   },
   {
@@ -1459,14 +1567,62 @@
    },
    "length": 5,
    "clue": {
-    "text": "Like a peer at boy catching being kept apart is torture copper on the way up?",
+    "text": "Like a peer at boy catching copper on the way up?",
     "enumeration": "5"
    },
    "solution": "DUCAL",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Like a peer at boy catching being kept apart is torture copper on the way up?', is OCR garble with text from other clues inside; the wordplay LAD catching CU, reversed, is clear but 'at' and 'being kept apart is torture' cannot be placed.",
-    "clue": "Like a peer at boy catching being kept apart is torture copper on the way up?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like a peer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "on the way up",
+       "at": 35,
+       "note": "on the way up means rising, and in a down light that makes the letters run from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "catching",
+         "at": 19,
+         "note": "catching means getting hold of, so one piece is held inside the other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "boy",
+         "at": 15,
+         "gives": "LAD",
+         "note": "a lad is a boy"
+        },
+        {
+         "words": "copper",
+         "at": 28,
+         "gives": "CU",
+         "note": "Cu is the chemical symbol for copper"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A youth nabs a policeman while climbing, with the air of a lord.",
+     "walkthrough": "'Copper' looks like a police officer; it is the metal.",
+     "definitionFit": "It is the adjective for the highest rank of the British peerage, just below a prince."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "copper"
+    }
    }
   },
   {

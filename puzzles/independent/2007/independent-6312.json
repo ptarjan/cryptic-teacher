@@ -59,7 +59,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -451,14 +452,32 @@
    },
    "length": 7,
    "clue": {
-    "text": "Important part in APPEAR hospital drama",
+    "text": "Important part in hospital drama",
     "enumeration": "7"
    },
    "solution": "THEATRE",
-   "annotationWithheld": {
-    "why": "Held as 'Important part in APPEAR hospital drama': the OCR has the stray word APPEAR from neighbouring text inside the clue (probably 'Important part in hospital drama'), and there is no scan to confirm it.",
-    "clue": "Important part in APPEAR hospital drama",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Important part in hospital",
+      "at": 0,
+      "meaning": "the room where surgeons carry out operations"
+     },
+     {
+      "text": "drama",
+      "at": 27,
+      "meaning": "plays and the stage, taken as an art form"
+     }
+    ],
+    "explanation": {
+     "surface": "An actor has landed a leading role in a medical series.",
+     "walkthrough": "'Hospital drama' looks like a television series, and 'part' like a role; the clue divides between those two words.",
+     "definitionFit": "Surgeons operate in one, and the same word covers plays and the stage in general."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
    }
   },
   {

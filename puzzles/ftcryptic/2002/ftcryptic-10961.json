@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -319,14 +320,42 @@
    },
    "length": 7,
    "clue": {
-    "text": "It's true — fish produces a E O A G A pigment",
+    "text": "It's true — fish produces a pigment",
     "enumeration": "7"
    },
    "solution": "REALGAR",
-   "annotationWithheld": {
-    "why": "Held as \"It's true — fish produces a E O A G A pigment (7)\": 'E O A G A' is a row of the solution grid run into the clue by OCR; likely \"It's true — fish produces a pigment\" (REAL + GAR), but no scan confirms it.",
-    "clue": "It's true — fish produces a E O A G A pigment",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pigment",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "It's true",
+       "at": 0,
+       "gives": "REAL",
+       "note": "something true is real"
+      },
+      {
+       "words": "fish",
+       "at": 12,
+       "gives": "GAR",
+       "note": "a gar is a long slender fish with needle-like teeth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Believe it or not, a sea creature is the source of a colouring.",
+     "definitionFit": "It is an orange-red arsenic mineral once ground up by painters for its colour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fish"
+    }
    }
   },
   {

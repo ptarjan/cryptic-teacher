@@ -56,7 +56,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -236,7 +237,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Substantial part got with Solution pride?",
+    "text": "Substantial part got with pride?",
     "enumeration": "5,5",
     "separators": [
      {
@@ -246,10 +247,30 @@
     ]
    },
    "solution": "LIONSSHARE",
-   "annotationWithheld": {
-    "why": "Held as 'Substantial part got with Solution pride?': the word 'Solution' is stray page text run into the clue, and no scan shows the clue as printed.",
-    "clue": "Substantial part got with Solution pride?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Substantial part",
+      "at": 0,
+      "meaning": "the biggest portion of something, when it is divided up"
+     },
+     {
+      "text": "got with pride?",
+      "at": 17,
+      "meaning": "a pride is a family group of big cats, so this is what one of them takes when the kill is divided"
+     }
+    ],
+    "spelling": "LION'S SHARE",
+    "explanation": {
+     "surface": "Someone is pleased to have landed a big role.",
+     "walkthrough": "'Pride' looks like satisfaction, but it is the group of big cats; the second half takes the everyday phrase literally.",
+     "definitionFit": "The idiom means the largest portion, and it comes from the big cat that dominates its group at a kill."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pride"
+    }
    }
   },
   {
@@ -261,14 +282,60 @@
    },
    "length": 7,
    "clue": {
-    "text": "Theatre in Rome put up by SISUED Roman leader",
+    "text": "Theatre in Rome put up by Roman leader",
     "enumeration": "7"
    },
    "solution": "EMPEROR",
-   "annotationWithheld": {
-    "why": "Held as 'Theatre in Rome put up by SISUED Roman leader': 'SISUED' is stray page text run into the clue, and no scan shows the clue as printed (REP in ROME, reversed).",
-    "clue": "Theatre in Rome put up by SISUED Roman leader",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Roman leader",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "put up by",
+       "at": 16,
+       "note": "put up means raised, and in a down light that makes the letters run from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 8,
+         "note": "in says that one piece sits within the other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Rome",
+         "at": 11
+        },
+        {
+         "words": "Theatre",
+         "at": 0,
+         "gives": "REP",
+         "note": "rep, short for repertory, is a kind of theatre company"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient ruler builds a playhouse in the Italian capital.",
+     "walkthrough": "'Put up' suggests building, but in a down clue it can be a matter of direction.",
+     "definitionFit": "Augustus and Nero held this title as rulers of ancient Rome."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "put"
+    }
    }
   },
   {
