@@ -9960,7 +9960,12 @@ def tele_quick_set_due(row):
 #: by them or not: the scan is current for it (sunday_stale) once it holds this.
 SUNDAY_LOOKED = "sundayLooked"
 #: A number a Sunday Times heading prints, as the readers give it ("2601", "2,601", "2 601").
-SUNDAY_HEAD_NUMBER = re.compile(r"(?<![\d,.])(\d[,.\s]?\d{3})(?![\d,])")
+#: A Sunday Times number's figures: four with a thousands mark possible ("2,601"), or three (the 1930s' 396..775: SUNDAY_THREE).
+SUNDAY_FIGURES = r"(?:\d[,.\s]?\d{3}|\d{3})"
+SUNDAY_LABEL_FIGURES = r"(?:\d[,.]?\d{3}|\d{3})"
+SUNDAY_HEAD_NUMBER = re.compile(r"(?<![\d,.])(" + SUNDAY_FIGURES + r")(?![\d,])")
+#: SUNDAY_THREE: a three-figure number stands as a title only where the weeks' run implies it or Gale's citation names it too.
+SUNDAY_THREE = 1000
 #: How like "crossword" a heading's word reads (SequenceMatcher ratio of its letters), "rossword", "CROSSWDRD", "Crosword".
 SUNDAY_HEAD_LIKE = 0.7
 
@@ -10002,7 +10007,8 @@ def sunday_headings_loose(words, want, slack):
                 if "ossw" in t or len(t) >= 4 and difflib.SequenceMatcher(None, t, "crossword").ratio() >= SUNDAY_HEAD_LIKE]
         if not word:
             continue
-        for m in SUNDAY_HEAD_NUMBER.finditer(text):
+        # ("No.460": the full stop of the label would bar the figures)
+        for m in SUNDAY_HEAD_NUMBER.finditer(re.sub(r"\b(n[o0])\.(?=\d)", r"\1 ", text, flags=re.IGNORECASE)):
             n = int(re.sub(r"\D", "", m.group(1)))
             # the box: the heading's word and the words that spell its number, not the block's other lines
             digits = [w for w in toks if re.search(r"\d", str(w[4])) and re.sub(r"\D", "", str(w[4])) in str(n)]
@@ -10070,7 +10076,7 @@ def sunday_across_labels(words, want, slack):
         toks = list(line)
         for i, w in enumerate(toks):
             text = " ".join(str(t[4]) for t in toks[i:i + 3])
-            m = re.match(r"[^A-Za-z]*across\W{0,3}(?:n[o0]\W{0,3})?(\d[,.]?\d{3})(?!\d)", text, re.IGNORECASE)
+            m = re.match(r"[^A-Za-z]*across\W{0,3}(?:n[o0]\W{0,3})?(" + SUNDAY_LABEL_FIGURES + r")(?!\d)", text, re.IGNORECASE)
             if not m:
                 continue
             n = int(re.sub(r"\D", "", m.group(1)))
@@ -10092,7 +10098,7 @@ def sunday_no_labels(words, want, slack):
         text = " ".join(str(w[4]) for w in toks)
         if re.search(r"solut|sol\w*\s+t[o0]", re.sub(r"[^a-z ]", "", text.lower())):
             continue
-        for m in re.finditer(r"(?:across|crossword|word|\bno)\W{0,3}(?:no\W{0,3})?(\d[,.]?\d{3})(?![\d,])", text, re.IGNORECASE):
+        for m in re.finditer(r"(?:across|crossword|word|\bno)\W{0,3}(?:no\W{0,3})?(" + SUNDAY_LABEL_FIGURES + r")(?![\d,])", text, re.IGNORECASE):
             n = int(re.sub(r"\D", "", m.group(1)))
             digits = [w for w in toks if re.search(r"\d", str(w[4])) and re.sub(r"\D", "", str(w[4])) in str(n)]
             if abs(n - want) <= slack and digits:
@@ -10152,7 +10158,8 @@ def sunday_read_title(d, found, held=None):
                     seen.setdefault(n, (box, how))
             if how == "loose":
                 loose = votes
-                agreed = [n for n, v in votes.items() if len(v) >= len(reads)]
+                agreed = [n for n, v in votes.items() if len(v) >= len(reads)
+                          and (n >= SUNDAY_THREE or n == page_citation(d)[0])]
                 if len(agreed) == 1 and len(votes) == 1:
                     return agreed[0], leaf, boxes[agreed[0]], how
         if fixed_held is None:
@@ -10173,6 +10180,31 @@ def sunday_read_title(d, found, held=None):
         if fixed in seen:
             return fixed, leaf, seen[fixed][0], "weeklyRun"
     return None
+
+
+_SUNDAY_THREE_WOULD = {}
+
+
+def sunday_three_would_title(row):
+    """Whether sunday_titled would title Gale Sunday Times ledger `row`'s page, which holds no title, off the cached page reads
+    (memoized by edition and the row's read stamp)."""
+    rel = (row or {}).get("edition") or ""
+    if rel not in _SUNDAY_THREE_WOULD:
+        try:
+            got = sunday_read_title(CACHE / rel, {"puzzles": [], "solutions": []})
+        except (OSError, ValueError, KeyError, TypeError):
+            return False
+        _SUNDAY_THREE_WOULD[rel] = got is not None
+    return _SUNDAY_THREE_WOULD[rel]
+
+
+def sunday_three_stale(row):
+    """Whether Gale Sunday Times ledger `row` holds a scan (current key, read whole, no title, no verdict) that sunday_titled
+    would title now (a heading whose figures SUNDAY_FIGURES now reads: three-figure numbers): scanned again once."""
+    scan = (row or {}).get("scan") or {}
+    return bool(scan.get(WHOLE_UNTITLED)) and not scan.get("failed") and "inputs" in row and not row.get("verdicts") \
+        and str(scan.get("item", "")).startswith("GaleSundayTimes") and not scan.get("puzzles") \
+        and row.get("scanKey") in current_keys(GALE_SUNDAY_TIMES) and sunday_three_would_title(row)
 
 
 def sunday_near_titled(found):
