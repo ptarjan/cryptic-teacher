@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -853,7 +854,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "About work record, BUSMANS smart to argue S pedantically?",
+    "text": "About work record, smart to argue pedantically?",
     "enumeration": "4,5",
     "separators": [
      {
@@ -863,10 +864,57 @@
     ]
    },
    "solution": "CHOPLOGIC",
-   "annotationWithheld": {
-    "why": "Clue as held, 'About work record, BUSMANS smart to argue S pedantically?', carries OCR garbage (BUSMANS, S); no scan to confirm the printed clue, though CHIC around OP + LOG is the likely parse.",
-    "clue": "About work record, BUSMANS smart to argue S pedantically?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to argue pedantically",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "About",
+       "at": 0,
+       "note": "about can mean surrounding, so one piece goes round others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "smart",
+       "at": 19,
+       "gives": "CHIC",
+       "note": "chic means stylish or smartly dressed"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "work",
+         "at": 6,
+         "gives": "OP",
+         "note": "op. is the abbreviation for opus, a musical work"
+        },
+        {
+         "words": "record",
+         "at": 11,
+         "gives": "LOG",
+         "note": "a log is a written record, such as a ship's"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "On the subject of employment files, it is clever to quibble over details.",
+     "walkthrough": "'About' looks like 'concerning', and 'smart' like 'clever'; here it means well dressed.",
+     "definitionFit": "It is an old expression for quibbling with hair-splitting reasoning."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "smart"
+    }
    }
   },
   {

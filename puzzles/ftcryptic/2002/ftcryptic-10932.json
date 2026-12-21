@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1247,14 +1248,69 @@
    },
    "length": 6,
    "clue": {
-    "text": "A heartless minister of gion has a number like other numbers",
+    "text": "A heartless minister of religion has a number like other numbers",
     "enumeration": "6"
    },
    "solution": "ARABIC",
-   "annotationWithheld": {
-    "why": "Clue held as 'A heartless minister of gion has a number like other numbers': OCR dropped letters (likely 'religion'); wordplay A + RA(B)BI + C needs them, no scan available",
-    "clue": "A heartless minister of gion has a number like other numbers",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like other numbers",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 33,
+       "note": "has means possesses, so what comes next is joined on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "heartless",
+         "at": 2,
+         "note": "something heartless has lost its centre, so a middle letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "minister of religion",
+         "at": 12,
+         "gives": "RABBI",
+         "note": "a rabbi is a Jewish religious leader"
+        },
+        {
+         "gives": "B"
+        }
+       ]
+      },
+      {
+       "words": "a number",
+       "at": 37,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cruel clergyman holds a number that is no different from any other.",
+     "walkthrough": "The 'number' is a Roman one, while the definition points to the everyday digits.",
+     "definitionFit": "Our ordinary digits, 0 to 9, are called by this name to tell them from Roman numerals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heartless"
+    }
    }
   },
   {

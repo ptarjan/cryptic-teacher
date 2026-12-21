@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -826,14 +827,52 @@
    },
    "length": 8,
    "clue": {
-    "text": "One who gives evidence at or after he",
+    "text": "One who gives evidence at or after the trial",
     "enumeration": "8"
    },
    "solution": "ATTESTOR",
-   "annotationWithheld": {
-    "why": "'One who gives evidence at or after he' (8): ATTESTOR is AT + TEST + OR, but nothing in the clue gives TEST ('he' cannot); the clue looks misprinted and no source gives the original",
-    "clue": "One who gives evidence at or after he",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who gives evidence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 29,
+       "note": "after means following, so one piece comes behind another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "at",
+       "at": 23
+      },
+      {
+       "words": "the trial",
+       "at": 35,
+       "gives": "TEST",
+       "note": "a test is a trial, a try-out"
+      },
+      {
+       "words": "or",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A witness speaks either during the court case or once it is over.",
+     "walkthrough": "'At or after the trial' sounds like a choice of times; take 'at' and 'or' as bare letters instead.",
+     "definitionFit": "To attest is to bear witness, so this is a person who does that."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trial"
+    }
    }
   },
   {
@@ -1201,10 +1240,46 @@
     "enumeration": "6"
    },
    "solution": "DREARY",
-   "annotationWithheld": {
-    "why": "'Dull air will take in just one listener' (6): DREARY is DRY around EAR, but 'air' gives no DRY and nothing else does; the clue seems misprinted and no source gives the original",
-    "clue": "Dull air will take in just one listener",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dull",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "will take in",
+       "at": 9,
+       "note": "to take in is to admit, so one piece has another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "air",
+       "at": 5,
+       "gives": "DRY",
+       "note": "to air washing is to dry it"
+      },
+      {
+       "words": "just one listener",
+       "at": 22,
+       "gives": "EAR",
+       "note": "an ear is an organ that listens, and most people have two"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boring tune will fool only a single member of the audience.",
+     "walkthrough": "'Air' is a verb here, as in airing the laundry, not a tune.",
+     "definitionFit": "Both words describe something gloomy and without interest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "air"
+    }
    }
   },
   {

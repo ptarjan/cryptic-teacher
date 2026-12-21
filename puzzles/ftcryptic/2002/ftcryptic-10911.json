@@ -60,7 +60,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1614,14 +1615,50 @@
    },
    "length": 8,
    "clue": {
-    "text": "Unit leaving regulation 121 Slip out of Spain bearing munitions",
+    "text": "Unit leaving regulation munitions",
     "enumeration": "8"
    },
    "solution": "ORDNANCE",
-   "annotationWithheld": {
-    "why": "Held as 'Unit leaving regulation 121 Slip out of Spain bearing munitions': the middle is the 21-down clue run in by the OCR; probably 'Unit leaving regulation munitions', but no scan to confirm.",
-    "clue": "Unit leaving regulation 121 Slip out of Spain bearing munitions",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "munitions",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "leaving",
+       "at": 5,
+       "note": "leaving means going away, so something drops out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "regulation",
+       "at": 13,
+       "gives": "ORDINANCE",
+       "note": "an ordinance is a rule made by an authority"
+      },
+      {
+       "words": "Unit",
+       "at": 0,
+       "gives": "I",
+       "note": "a unit is one, which is I as a Roman numeral"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A military unit moves out and abandons its standard-issue weapons.",
+     "walkthrough": "'Unit' and 'regulation' both look military, but the unit is a number and the regulation a law.",
+     "definitionFit": "Both words cover military supplies such as weapons and ammunition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Unit"
+    }
    }
   }
  ]

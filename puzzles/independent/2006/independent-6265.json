@@ -52,7 +52,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -426,7 +427,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Monday's solute Liberal praise, without — a conversion, not a A A virtue",
+    "text": "Liberal praise, without a conversion, not a virtue",
     "enumeration": "3,7",
     "separators": [
      {
@@ -436,10 +437,73 @@
     ]
    },
    "solution": "LIPSERVICE",
-   "annotationWithheld": {
-    "why": "Held as \"Monday's solute Liberal praise, without — a conversion, not a A A virtue\": the OCR has run in words and letters from the neighbouring Monday's solution panel, and no scan is available to show the clue as printed",
-    "clue": "Monday's solute Liberal praise, without — a conversion, not a A A virtue",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Liberal praise, without a conversion, not a virtue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Liberal",
+       "at": 0,
+       "gives": "L",
+       "note": "L is the abbreviation for Liberal, the British political party"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "conversion",
+         "at": 26,
+         "note": "a conversion is a change of form, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "without",
+           "at": 16,
+           "note": "without means lacking, so something is taken away"
+          }
+         ],
+         "parts": [
+          {
+           "words": "praise",
+           "at": 8
+          },
+          {
+           "words": "a",
+           "at": 24,
+           "gives": "A"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "not a virtue",
+       "at": 38,
+       "gives": "VICE",
+       "note": "a vice is the opposite of a virtue"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Generous compliments from someone whose mind has not been changed are nothing to admire.",
+     "walkthrough": "Every word builds the answer, and the whole sentence also describes it.",
+     "definitionFit": "It is generous talk of support from someone who has not really been won over, which is no credit to them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Liberal"
+    }
    }
   },
   {
