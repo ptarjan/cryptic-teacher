@@ -48,7 +48,9 @@ BUCKET_DEFAULT = 5000
 #: file nears check_file_sizes' 512 KB: cutting only the shards that had filled let five fill in
 #: turn, and each time the burn's commits went out without their rows. To change it, load() and
 #: save() every table with the old rule's files in place; a commit made before the change is
-#: folded into the new files where it replays (tools/legacy_table.py).
+#: folded into the new files where it replays (tools/legacy_table.py), but only by a tree on the
+#: new code: reload the burn first thing after the push. One commit replayed by the old code (12-21,
+#: 8cb4e517150) put 88 emptied files back whole beside the new ones; save(name, load(name)) drops them.
 PART = 250
 _ID = re.compile(r"([a-z][a-z0-9]*)-(\d+)")
 
