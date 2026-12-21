@@ -1703,11 +1703,26 @@ def check_new_bleed(old, new, flags):
                           f"or file the clue blank", [entry_id(e)], {entry_id(e): f"{text!r}: {why}"})))
 
 
+def printed_reference(pid, lid, texts, printed=None):
+    """Whether clue `lid` of `texts` ({light: clue text}) is the text its source_clue_wrong row reads off the page
+    (`printed`, looked up when not given) and each number inside it names a light of the puzzle by number and direction:
+    a reference the setter prints ("Reduce 6D first to extract gunge", independent-8221 21-down), not a neighbour's number."""
+    printed = corrected_clue(pid, lid) if printed is None else printed
+
+    def house(text):
+        return dashes.normal(quotes.straight(" ".join(text.split())))
+    if not printed or house(printed) != house(texts[lid]):
+        return False
+    marks = re.findall(r"\b(\d{1,2})([AD]?)(?![\dAD])", texts[lid])
+    return bool(marks) and all(d and f"{n}-{'down' if d == 'D' else 'across'}" in texts for n, d in marks)
+
+
 def check_new_interleaved(old, new, flags):
     """SHAPE: a clue an OCR channel's write brings that holds another light's clue as a run of five words or more, a clue
     number inside its text, a whole other clue at its start or end (clue_repair.edge_run_in), words past its count or a stray mark (file_archive_org_puzzles.interleaved_clues: the lines of
     two neighbouring narrow columns laid as one clue, Gale Times 1931-39). A clue the held file already had as it is stays
-    for the re-read (COLUMN_GLUE's glue_dropped replaces it)."""
+    for the re-read (COLUMN_GLUE's glue_dropped replaces it), and so does a correction read off the page whose number
+    names a light (printed_reference)."""
     if (new.get("source") or {}).get("retrievedFrom") not in provenance.OCR_CHANNELS:
         return
     import file_archive_org_puzzles as fa
@@ -1725,7 +1740,8 @@ def check_new_interleaved(old, new, flags):
             if lid != other and lid not in found and (edge := clue_repair.edge_run_in(toks[lid], toks[other])):
                 found[lid] = f"{'opens' if edge == 'start' else 'ends'} on the whole of {other}'s clue"
     for lid, why in found.items():
-        if was.get(lid) != texts[lid]:
+        if was.get(lid) != texts[lid] and not (why.startswith("holds a clue number inside its text")
+                                               and printed_reference(new.get("id"), lid, texts)):
             flags.append(("SHAPE", new.get("id"), Finding(f"{lid}: clue {why}; file the clue blank for the re-read", [lid],
                           {lid: f"{texts[lid]!r}: {why}"})))
 

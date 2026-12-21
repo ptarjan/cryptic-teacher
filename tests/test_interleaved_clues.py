@@ -4,6 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import file_archive_org_puzzles as fa
+import puzzle_integrity as pi
 
 fails = 0
 
@@ -33,5 +34,21 @@ clean = {
     "9d": "Famous female linguist.",
 }
 check("clean clues not flagged", {}, fa.interleaved_clues(clean))
+
+# A number inside a clue passes the write gate only as a printed reference: the text its page-read correction gives, naming a light.
+lights = {"21-down": "Reduce 6D first to extract gunge", "6-down": "Furious with Port Corporation"}
+said = lights["21-down"]
+check("a corrected clue's reference to a light passes", True, pi.printed_reference("x-1", "21-down", lights, said))
+check("the same words with no such correction do not", False, pi.printed_reference("x-1", "21-down", lights, "Reduce it"))
+check("nor with no correction at all", False, pi.printed_reference("x-1", "21-down", lights))
+check("nor when no light has that number", False, pi.printed_reference("x-1", "21-down", {"21-down": said}, said))
+glue = "Look at 24To have done this"
+check("nor a number glued to a word", False, pi.printed_reference("x-1", "9-across", {"9-across": glue, "24-across": "To"}, glue))
+for corrected, want in ((said, 0), (None, 1)):
+    pi.corrected_clue = lambda pid, lid, c=corrected: c if lid == "21-down" else None
+    flags = []
+    pi.check_new_interleaved(None, {"id": "x-1", "source": {"retrievedFrom": sorted(pi.provenance.OCR_CHANNELS)[0]}, "entries": [
+        {"number": int(k.split("-")[0]), "direction": k.split("-")[1], "clue": {"text": t}} for k, t in lights.items()]}, flags)
+    check(f"the gate's flags with the correction {corrected!r}", want, len(flags))
 print("FAILED" if fails else "ok")
 sys.exit(1 if fails else 0)
