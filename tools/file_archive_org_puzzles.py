@@ -31351,7 +31351,7 @@ def prize_rescan(paper, key, rel):
                         _WINNERS_NUMBER_FIX["gale"][2], _WINNERS_1996_FIX["gale"][2],
                         _SUNDAY_WEEKLY_FIX["gale"][2], _FT_SMALL_FIX["gale"][2], _SUNTEL_BARE_FIX["gale"][2],
                         _PLANES_FIX["gale"][2], _GRIDS_CLOSE_FIX["gale"][2], _TESS_WIDE_FIX["gale"][2],
-                        _GREY_PLANE_FIX["gale"][2])
+                        _GREY_PLANE_FIX["gale"][2], _TESS_BAND_FIX["gale"][2])
             and BAND_RESCAN[0] <= day <= BAND_RESCAN[1])
 
 
@@ -31509,6 +31509,30 @@ _GREY_PLANE_FIX = {
     "times1930": ("594b48dd7eb72556", "5da4d0da225d59be", "66e0de96e3b06af5"),
 }
 for _paper, _pins in _GREY_PLANE_FIX.items():
+    for _keys in CORPUS_KEYS.values():
+        if _keys.get(_paper) == _pins[0]:
+            _keys[_paper] = _pins[2]
+    CORPUS_KEYS.update({old: {_paper: _pins[2]} for old in _pins[:2]})
+
+#: {paper key: (scan_key, sized_scan_key, scan_key after)} before read_words made a Tesseract read that ran out of time again in
+#: bands (ocr_clues.raw_words_banded): a read that ends in time is the same one, so the scans under the old keys stand.
+_TESS_BAND_FIX = {
+    "ft": ("c945bc73cae93ee8", "6591f1d2cf33dd93", "9587be07d531e83a"),
+    "gale": ("37b3d04efdf3c607", "89b0ef4a3403995d", "df0e272c77952193"),
+    "galeft": ("c718878be5995647", "1adf51ecb3305198", "c6f1c0e498a7db7b"),
+    "galeindependent": ("d684a902a55b09b6", "4859abee61ccf48f", "d99fc7efd8ce3b24"),
+    "galeindysunday": ("91d28ebf49e4fb61", "34bd5d2d9fe83641", "18b16b79e245c3ac"),
+    "galesundaytelegraph": ("a08ea3618577ee02", "a514c12bbf8ee07f", "5dafc1ad581c3a78"),
+    "galesundaytimes": ("5ea2a4767e834bdf", "9fdc71b8610427cb", "95f07a136068d601"),
+    "galetelegraph": ("956300664ddf22e6", "153c5441867a3575", "263dde7c6956644a"),
+    "galetls": ("1d83ab549b79c7cd", "dcc7b12d9d569546", "e2f5d6e6b13f4e95"),
+    "guardian": ("0e2adeb3fdf6a848", "ef89295c4c006bd1", "c1f57e580ddd57d4"),
+    "nationmag": ("eb96175501d753e0", "812040a795d533a4", "80412bb4e97ce990"),
+    "telegraph": ("617088e09db5289a", "57c52227ef758449", "502911a4e22301c0"),
+    "times": ("b7364ba4efc3bc69", "4413d5e4aeabb57d", "3014b037161e5124"),
+    "times1930": ("66e0de96e3b06af5", "3f96c3daa0759769", "639b41ee67f5bc6b"),
+}
+for _paper, _pins in _TESS_BAND_FIX.items():
     for _keys in CORPUS_KEYS.values():
         if _keys.get(_paper) == _pins[0]:
             _keys[_paper] = _pins[2]
