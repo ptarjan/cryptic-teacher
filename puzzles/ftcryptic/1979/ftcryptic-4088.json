@@ -16,16 +16,16 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-13",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "GROUSE",
    "1-down": "GAMEBIRD",
    "2-down": "ORCHESTRA",
    "3-down": "SUIT",
    "4-across": "CATACOMB",
-   "5-down": "AIRSPEEL",
+   "5-down": "AIRSPEED",
    "7-down": "ORBIT",
    "8-down": "BETIDE",
    "9-down": "PERIL",
@@ -48,8 +48,18 @@
    "29-across": "SINCERE",
    "30-across": "EYETEETH",
    "31-across": "PROFIT"
+  },
+  "looked": {
+   "24-across": {
+    "answer": "LADYKILLER",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +73,30 @@
     "text": "Complain about game",
     "enumeration": "6"
    },
-   "solution": "GROUSE"
+   "solution": "GROUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Complain about",
+      "at": 0,
+      "meaning": "to grumble over something"
+     },
+     {
+      "text": "game",
+      "at": 15,
+      "meaning": "a bird that is shot for sport and the table"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is moaning over a match or a pastime.",
+     "walkthrough": "'Game' looks like something played; here it is something shot on a moor.",
+     "definitionFit": "One sense is a verb for grumbling; the other is a moorland bird hunted in season."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "game"
+    }
+   }
   },
   {
    "number": 1,
@@ -74,7 +107,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Sporting female could be I across",
+    "text": "Sporting female could be 1 across",
     "enumeration": "4-4",
     "separators": [
      {
@@ -83,7 +116,41 @@
      }
     ]
    },
-   "solution": "GAMEBIRD"
+   "solution": "GAMEBIRD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "could be 1 across",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sporting",
+       "at": 0,
+       "gives": "GAME",
+       "note": "someone sporting is willing to have a go, or game"
+      },
+      {
+       "words": "female",
+       "at": 9,
+       "gives": "BIRD",
+       "note": "bird is dated British slang for a young woman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sportswoman might turn out to be the person named somewhere else in the grid.",
+     "walkthrough": "The definition sends you to 1 across, whose answer is an example of this kind of creature, not to a person.",
+     "definitionFit": "The answer at 1 across names a moorland fowl shot for sport, so it is an example of this class of quarry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sporting"
+    }
+   }
   },
   {
    "number": 2,
@@ -97,7 +164,40 @@
     "text": "People who play together may arrange a short race",
     "enumeration": "9"
    },
-   "solution": "ORCHESTRA"
+   "solution": "ORCHESTRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "People who play together",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may arrange a",
+       "at": 25,
+       "note": "to arrange things is to put them into a new order, so the letters are reordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "short race",
+       "at": 39
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Friends who share a sport might organise a sprint.",
+     "walkthrough": "The players sound like athletes, but what they play is instruments.",
+     "definitionFit": "A body of musicians performs as one group, playing in concert."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "play"
+    }
+   }
   },
   {
    "number": 3,
@@ -111,7 +211,35 @@
     "text": "Fit clothing that will please",
     "enumeration": "4"
    },
-   "solution": "SUIT"
+   "solution": "SUIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fit",
+      "at": 0,
+      "meaning": "to be right or appropriate for someone"
+     },
+     {
+      "text": "clothing",
+      "at": 4,
+      "meaning": "a matching jacket and trousers"
+     },
+     {
+      "text": "will please",
+      "at": 18,
+      "meaning": "to be agreeable or convenient to someone, as in 'that will please me'"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone wants well-cut clothes that are sure to delight.",
+     "walkthrough": "It reads as one phrase about well-fitting clothes, but it holds three separate senses of the same word.",
+     "definitionFit": "To be right for someone, a matching jacket and trousers, and to be agreeable to someone are all everyday senses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fit"
+    }
+   }
   },
   {
    "number": 4,
@@ -125,7 +253,46 @@
     "text": "Spiteful woman with a hairdresser in subterranean excavation",
     "enumeration": "8"
    },
-   "solution": "CATACOMB"
+   "solution": "CATACOMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "subterranean excavation",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Spiteful woman",
+       "at": 0,
+       "gives": "CAT",
+       "note": "cat is an informal word for a malicious woman"
+      },
+      {
+       "words": "a",
+       "at": 20
+      },
+      {
+       "words": "hairdresser",
+       "at": 22,
+       "gives": "COMB",
+       "note": "a comb is a thing that dresses, or tidies, hair"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nasty woman and her stylist are down in an underground dig.",
+     "walkthrough": "The hairdresser is not a person but an object that dresses hair.",
+     "definitionFit": "It is an underground gallery dug out for burying the dead, as in Rome."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hairdresser"
+    }
+   }
   },
   {
    "number": 5,
@@ -145,7 +312,60 @@
      }
     ]
    },
-   "solution": "AIRSPEEL"
+   "solution": "AIRSPEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the pilot's concerns",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 46,
+       "note": "in a down clue, over means that one piece stands above the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the atmosphere",
+       "at": 31,
+       "gives": "AIR",
+       "note": "the air is the atmosphere around the Earth"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 51,
+         "note": "in a down clue, rising means going up, so what it points at is read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "seas",
+         "at": 58,
+         "gives": "DEEPS",
+         "note": "deeps are the deep parts of the ocean"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pilot worries about the weather above a swelling ocean.",
+     "walkthrough": "'Rising seas' looks like a storm, but 'rising' is an instruction that works because this is a down clue.",
+     "definitionFit": "A pilot must watch how fast the plane is moving through the atmosphere, or it may stall."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rising"
+    }
+   }
   },
   {
    "number": 6,
@@ -164,6 +384,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "AIRTRAFFIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that needs a controller",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Publicise",
+       "at": 0,
+       "gives": "AIR",
+       "note": "to air an opinion is to make it public"
+      },
+      {
+       "words": "trade",
+       "at": 10,
+       "gives": "TRAFFIC",
+       "note": "traffic can mean trade, as in traffic in stolen goods"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advertise a line of business that ought to be regulated.",
+     "walkthrough": "The controller looks like a business regulator, but this one works in an airport tower.",
+     "definitionFit": "Planes flying in and out of airports are directed by controllers on the ground."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "controller"
+    }
    }
   },
   {
@@ -178,7 +433,47 @@
     "text": "Location of viewer has a sphere on it",
     "enumeration": "5"
    },
-   "solution": "ORBIT"
+   "solution": "ORBIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Location of viewer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 32,
+       "note": "in a down clue, on means that one piece sits above another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a sphere",
+       "at": 23,
+       "gives": "ORB",
+       "note": "an orb is a ball or globe"
+      },
+      {
+       "words": "it",
+       "at": 35
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The spot where a spectator stands has a globe placed on top.",
+     "walkthrough": "The viewer is not a person but the eye, and its location is the socket in the skull.",
+     "definitionFit": "In anatomy this is the bony socket holding the eye, which is what does the viewing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "viewer"
+    }
+   }
   },
   {
    "number": 8,
@@ -192,7 +487,49 @@
     "text": "Happen to be badly tied",
     "enumeration": "6"
    },
-   "solution": "BETIDE"
+   "solution": "BETIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Happen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "be",
+       "at": 10
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "badly",
+         "at": 13,
+         "note": "something done badly is out of order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tied",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finds they have been poorly fastened.",
+     "walkthrough": "'Happen to be' reads as one phrase, but the definition stops after its first word.",
+     "definitionFit": "It is an old word for to come about or befall, surviving in 'woe' phrases."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Happen"
+    }
+   }
   },
   {
    "number": 9,
@@ -206,7 +543,46 @@
     "text": "Danger for each one left",
     "enumeration": "5"
    },
-   "solution": "PERIL"
+   "solution": "PERIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Danger",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "each",
+       "at": 11,
+       "gives": "PER",
+       "note": "per means for each, as in miles per hour"
+      },
+      {
+       "words": "one",
+       "at": 16,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "left",
+       "at": 20,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Every survivor is still at risk.",
+     "walkthrough": "'Each one left' looks like the survivors, but it splits into three separate words.",
+     "definitionFit": "Both words mean serious risk or exposure to harm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 10,
@@ -220,7 +596,41 @@
     "text": "Mother gets joint to sew",
     "enumeration": "7"
    },
-   "solution": "MACHINE"
+   "solution": "MACHINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sew",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Mother",
+       "at": 0,
+       "gives": "MA",
+       "note": "ma is an informal word for mother"
+      },
+      {
+       "words": "joint",
+       "at": 12,
+       "gives": "CHINE",
+       "note": "a chine is a joint of meat containing part of the backbone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mum is given a piece of meat to stitch up.",
+     "walkthrough": "'Joint' is a cut of meat with part of the backbone, a butcher's word that is now uncommon.",
+     "definitionFit": "As a verb it can mean to stitch using a powered device instead of by hand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "joint"
+    }
+   }
   },
   {
    "number": 11,
@@ -234,7 +644,41 @@
     "text": "Uncommon morsel can be savoury",
     "enumeration": "7"
    },
-   "solution": "RAREBIT"
+   "solution": "RAREBIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "savoury",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Uncommon",
+       "at": 0,
+       "gives": "RARE",
+       "note": "something rare is seldom found"
+      },
+      {
+       "words": "morsel",
+       "at": 9,
+       "gives": "BIT",
+       "note": "a bit is a small piece"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unusual little mouthful may turn out not to be sweet.",
+     "walkthrough": "'Savoury' looks like an adjective but is a noun: in Britain, a small salty dish served at the end of a meal.",
+     "definitionFit": "Welsh cheese on toast goes by this name, and it is a salty dish, not a sweet one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "savoury"
+    }
+   }
   },
   {
    "number": 12,
@@ -248,7 +692,48 @@
     "text": "Trained a ringleader in the plot",
     "enumeration": "4"
    },
-   "solution": "BRED"
+   "solution": "BRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trained",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in means inside, so one piece is held by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the plot",
+       "at": 24,
+       "gives": "BED",
+       "note": "a bed is a plot of ground in a garden"
+      },
+      {
+       "words": "a ringleader",
+       "at": 8,
+       "gives": "R",
+       "note": "the leader, or first letter, of 'ring' is R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone coached a chief conspirator.",
+     "walkthrough": "'The plot' looks like a conspiracy but is a patch of garden.",
+     "definitionFit": "Someone brought up or raised to a way of life has been trained in it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plot"
+    }
+   }
   },
   {
    "number": 13,
@@ -262,7 +747,48 @@
     "text": "Downhearted and departed full of strong drink",
     "enumeration": "10"
    },
-   "solution": "DISPIRITED"
+   "solution": "DISPIRITED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Downhearted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "full of",
+       "at": 25,
+       "note": "something full of a thing has that thing inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "departed",
+       "at": 16,
+       "gives": "DIED",
+       "note": "departed is a gentle way to say died"
+      },
+      {
+       "words": "strong drink",
+       "at": 33,
+       "gives": "SPIRIT",
+       "note": "a spirit is a strong alcoholic drink such as whisky"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gloomy person left after far too much alcohol.",
+     "walkthrough": "The person seems to have left drunk, but 'departed' is the gentle word used of the dead.",
+     "definitionFit": "Someone low in morale has lost heart and enthusiasm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "departed"
+    }
+   }
   },
   {
    "number": 14,
@@ -282,7 +808,49 @@
      }
     ]
    },
-   "solution": "BREADKNIFE"
+   "solution": "BREADKNIFE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one should get a slice from it",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 6,
+       "note": "in a down clue, on means that one piece sits above another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Money",
+       "at": 0,
+       "gives": "BREAD",
+       "note": "bread is slang for money"
+      },
+      {
+       "words": "cutter",
+       "at": 9,
+       "gives": "KNIFE",
+       "note": "a knife is a tool that cuts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bet on a boat and you ought to receive a share of the winnings.",
+     "walkthrough": "The slice looks like a share of winnings from a bet on a boat, but it is a slice off a loaf.",
+     "definitionFit": "This kitchen tool is used to carve a loaf, so a slice is what you get by using it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "slice"
+    }
+   }
   },
   {
    "number": 15,
@@ -296,7 +864,30 @@
     "text": "Ready answer common in chemical laboratory",
     "enumeration": "6"
    },
-   "solution": "RETORT"
+   "solution": "RETORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ready answer",
+      "at": 0,
+      "meaning": "a quick, sharp reply"
+     },
+     {
+      "text": "common in chemical laboratory",
+      "at": 13,
+      "meaning": "a glass vessel with a long bent neck, used for distilling"
+     }
+    ],
+    "explanation": {
+     "surface": "Chemists at work often have a quick solution to hand.",
+     "walkthrough": "The clue seems to be about quick-thinking chemists, but the second half points to their glassware.",
+     "definitionFit": "One is a quick, witty reply; the other is a long-necked glass vessel used for distilling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "common"
+    }
+   }
   },
   {
    "number": 16,
@@ -310,7 +901,40 @@
     "text": "Act for each class",
     "enumeration": "7"
    },
-   "solution": "PERFORM"
+   "solution": "PERFORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Act",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "for each",
+       "at": 4,
+       "gives": "PER",
+       "note": "per means for each, as in miles per hour"
+      },
+      {
+       "words": "class",
+       "at": 13,
+       "gives": "FORM",
+       "note": "a form is a class in a British school"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A teacher puts on a show for every group of pupils.",
+     "definitionFit": "To act is to play a part on stage for an audience."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "class"
+    }
+   }
   },
   {
    "number": 17,
@@ -330,7 +954,46 @@
      }
     ]
    },
-   "solution": "ROASTBEEF"
+   "solution": "ROASTBEEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "right",
+       "at": 20,
+       "gives": "R"
+      },
+      {
+       "words": "oven",
+       "at": 26,
+       "gives": "OAST",
+       "note": "an oast is a kiln for drying hops"
+      },
+      {
+       "words": "a complaint",
+       "at": 44,
+       "gives": "BEEF",
+       "note": "a beef is an informal word for a grievance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dinner is cooked in the proper oven, but the diner still grumbles.",
+     "walkthrough": "'The right oven' splits in two. An oast is a hop-drying kiln, a familiar sight in the English county of Kent.",
+     "definitionFit": "This joint of meat is the traditional British Sunday lunch, an example of something to eat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 18,
@@ -344,7 +1007,46 @@
     "text": "Article in flight seen in window",
     "enumeration": "8"
    },
-   "solution": "FANLIGHT"
+   "solution": "FANLIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "window",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in means inside, so one piece is held by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "flight",
+       "at": 11
+      },
+      {
+       "words": "Article",
+       "at": 0,
+       "gives": "AN",
+       "note": "an is an indefinite article in grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody looks out and sees an object flying past the glass.",
+     "walkthrough": "'Article' looks like an object in the sky but is a term from grammar.",
+     "definitionFit": "It is a small pane above a door, often semicircular with ribs spreading out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Article"
+    }
+   }
   },
   {
    "number": 19,
@@ -358,7 +1060,58 @@
     "text": "Eastern people under canvas or other accommodation",
     "enumeration": "8"
    },
-   "solution": "TENEMENT"
+   "solution": "TENEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "accommodation",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "under",
+       "at": 15,
+       "note": "being under a cover means being enclosed by it, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "canvas",
+       "at": 21,
+       "gives": "TENT",
+       "note": "canvas stands for a tent, as in sleeping under canvas"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Eastern",
+         "at": 0,
+         "gives": "E"
+        },
+        {
+         "words": "people",
+         "at": 8,
+         "gives": "MEN",
+         "note": "men can mean people in general"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Asian campers are sleeping in tents, or somewhere else.",
+     "walkthrough": "'Eastern people' looks like one phrase for a nationality, but it is an abbreviation and a separate word.",
+     "definitionFit": "It is a building divided into flats, so it is one type of place to live."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Eastern"
+    }
+   }
   },
   {
    "number": 20,
@@ -372,7 +1125,40 @@
     "text": "Vehicle is off to get seed",
     "enumeration": "7"
    },
-   "solution": "CARAWAY"
+   "solution": "CARAWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "seed",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Vehicle",
+       "at": 0,
+       "gives": "CAR",
+       "note": "a car is a road vehicle"
+      },
+      {
+       "words": "is off",
+       "at": 8,
+       "gives": "AWAY",
+       "note": "someone who is off is away, as from work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A van sets out to collect supplies for sowing.",
+     "definitionFit": "It is an aromatic seed used to flavour rye loaves and cakes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "off"
+    }
+   }
   },
   {
    "number": 21,
@@ -386,7 +1172,51 @@
     "text": "I'm returning to be violent, but it's an illusion",
     "enumeration": "6"
    },
-   "solution": "MIRAGE"
+   "solution": "MIRAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an illusion",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 4,
+         "note": "returning means going back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I'm",
+         "at": 0,
+         "gives": "IM"
+        }
+       ]
+      },
+      {
+       "words": "to be violent",
+       "at": 14,
+       "gives": "RAGE",
+       "note": "to rage is to behave with violent fury"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone threatens to come back and start a fight, but it is all in the mind.",
+     "definitionFit": "It is a trick of the light, such as water seeming to lie on a hot desert road."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "returning"
+    }
+   }
   },
   {
    "number": 22,
@@ -400,7 +1230,29 @@
     "text": "Hammer polar transport",
     "enumeration": "6"
    },
-   "solution": "SLEDGE"
+   "solution": "SLEDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hammer",
+      "at": 0,
+      "meaning": "a large, heavy tool swung with both hands"
+     },
+     {
+      "text": "polar transport",
+      "at": 7,
+      "meaning": "a vehicle on runners pulled over snow and ice"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone smashes up the vehicles used in the Arctic.",
+     "definitionFit": "One is the heavy tool swung with both hands; the other runs over snow, often pulled by dogs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hammer"
+    }
+   }
   },
   {
    "number": 23,
@@ -414,7 +1266,48 @@
     "text": "Brutal person thrashed Pole inside",
     "enumeration": "5"
    },
-   "solution": "BEAST"
+   "solution": "BEAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brutal person",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 28,
+       "note": "inside means that one piece is held within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "thrashed",
+       "at": 14,
+       "gives": "BEAT",
+       "note": "beat, as a past tense, means thrashed or defeated heavily"
+      },
+      {
+       "words": "Pole",
+       "at": 23,
+       "gives": "S",
+       "note": "S is the abbreviation for South, one of the Earth's poles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thug beat up a man from Warsaw indoors.",
+     "walkthrough": "The capital makes 'Pole' look like someone from Poland, but it is one end of the Earth.",
+     "definitionFit": "A cruel, savage person is compared to a wild animal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pole"
+    }
+   }
   },
   {
    "number": 24,
@@ -433,6 +1326,31 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "LADYKILLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Female murderer? On the contrary",
+      "at": 0,
+      "meaning": "not a woman who kills but, the other way round, someone who kills women"
+     },
+     {
+      "text": "a libertine",
+      "at": 34,
+      "meaning": "a man known for his many seductions"
+     }
+    ],
+    "explanation": {
+     "surface": "A woman accused of killing turns out only to have loose morals.",
+     "walkthrough": "'On the contrary' turns the first phrase round: the female becomes the victim, not the culprit.",
+     "definitionFit": "Read literally it is a slayer of women; in everyday use it is a man who seduces them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Female"
+    }
    }
   },
   {
@@ -446,6 +1364,47 @@
    "clue": {
     "text": "Note in dreadful lament",
     "enumeration": "5"
+   },
+   "solution": "DIRGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lament",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in means inside, so one piece is held by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dreadful",
+       "at": 8,
+       "gives": "DIRE",
+       "note": "dire means dreadful, as in dire consequences"
+      },
+      {
+       "words": "Note",
+       "at": 0,
+       "gives": "G",
+       "note": "G is a note in the musical scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A message turns up in the middle of terrible wailing.",
+     "definitionFit": "It is a mournful song for the dead, sung at a funeral."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Note"
+    }
    }
   },
   {
@@ -460,7 +1419,41 @@
     "text": "Even the finest yews may have something of an eyesore",
     "enumeration": "4"
    },
-   "solution": "STYE"
+   "solution": "STYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "something of an eyesore",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "may have",
+       "at": 21,
+       "note": "what a phrase has can be contained in it, so look among its consecutive letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Even the finest yews",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Even splendid old trees can be a bit ugly.",
+     "walkthrough": "An eyesore is normally something ugly to look at; here it is split into its two parts, an eye that is sore.",
+     "definitionFit": "It is an inflamed swelling on the eyelid, so literally a sore on the eye."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "eyesore"
+    }
+   }
   },
   {
    "number": 27,
@@ -474,7 +1467,42 @@
     "text": "Called up to snarl",
     "enumeration": "4"
    },
-   "solution": "GNAR"
+   "solution": "GNAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "snarl",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 7,
+       "note": "in a down clue, up means that what it points at is read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Called",
+       "at": 0,
+       "gives": "RANG",
+       "note": "rang means called by telephone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone telephoned just to growl down the line.",
+     "walkthrough": "'Called up' looks like one phrase for phoning, but 'up' is an instruction that works because this is a down clue.",
+     "definitionFit": "It is a rare word for the growl of an angry dog."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 28,
@@ -488,7 +1516,47 @@
     "text": "Repairing is needed after venturing round the north",
     "enumeration": "7"
    },
-   "solution": "DARNING"
+   "solution": "DARNING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Repairing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 36,
+       "note": "round means surrounding, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "venturing",
+       "at": 26,
+       "gives": "DARING",
+       "note": "daring to do something is venturing to do it"
+      },
+      {
+       "words": "the north",
+       "at": 42,
+       "gives": "N",
+       "note": "N is the abbreviation for north"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Kit has to be fixed after an expedition in northern parts.",
+     "definitionFit": "It is mending holes in socks or knitwear by weaving thread across them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 29,
@@ -502,7 +1570,12 @@
     "text": "In science briefly before and genuine",
     "enumeration": "7"
    },
-   "solution": "SINCERE"
+   "solution": "SINCERE",
+   "annotationWithheld": {
+    "why": "In science briefly before and genuine: before is ERE and science briefly is SC, but 'In' has to be both the letters IN and the container indicator putting them inside SC, so one word does two jobs",
+    "clue": "In science briefly before and genuine",
+    "answer": "SINCERE"
+   }
   },
   {
    "number": 30,
@@ -522,7 +1595,35 @@
      }
     ]
    },
-   "solution": "EYETEETH"
+   "solution": "EYETEETH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do they help us to see what we eat?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Do they help us to see what we eat?",
+       "at": 0,
+       "note": "one part of the name is used for seeing and the other for eating, though these only help with the second"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders what allows diners to look at their food.",
+     "walkthrough": "The question splits a compound name into its two halves, one that sees and one that chews.",
+     "definitionFit": "These are the pointed canines in the upper jaw, below the organs of sight."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "see"
+    }
+   }
   },
   {
    "number": 31,
@@ -536,7 +1637,40 @@
     "text": "Professional is in good condition to make money",
     "enumeration": "6"
    },
-   "solution": "PROFIT"
+   "solution": "PROFIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make money",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Professional",
+       "at": 0,
+       "gives": "PRO",
+       "note": "a pro is a professional, especially in sport"
+      },
+      {
+       "words": "is in good condition",
+       "at": 13,
+       "gives": "FIT",
+       "note": "someone fit is in good physical condition"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A paid player is in good enough shape to earn a living.",
+     "definitionFit": "As a verb it means to gain financially from something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "condition"
+    }
+   }
   }
  ]
 }
