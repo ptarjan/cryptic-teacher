@@ -28,7 +28,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -435,23 +436,68 @@
    },
    "length": 9,
    "clue": {
-    "text": "Soldiers turning up to Thursday's solu get award now",
+    "text": "Soldiers turning up to get award now",
     "enumeration": "2,7",
     "separators": [
      {
       "at": 2,
       "mark": ","
      }
-    ],
-    "asPrinted": [
-     "solu"
     ]
    },
    "solution": "ATPRESENT",
-   "annotationWithheld": {
-    "why": "Held as \"Soldiers turning up to Thursday's solu get award now\": \"Thursday's solu\" is text from the neighbouring solution box run into the clue by OCR; likely \"Soldiers turning up to get award now\", but no scan confirms it.",
-    "clue": "Soldiers turning up to Thursday's solu get award now",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "now",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to get",
+       "at": 20,
+       "note": "to get something is to gain it, so the next part is added on"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning up",
+         "at": 9,
+         "note": "in a down answer, turning up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Soldiers",
+         "at": 0,
+         "gives": "TA",
+         "note": "TA is the Territorial Army, Britain's former name for its volunteer reserve"
+        }
+       ]
+      },
+      {
+       "words": "award",
+       "at": 27,
+       "gives": "PRESENT",
+       "note": "to award a prize is to present it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops are arriving to be given a medal immediately.",
+     "walkthrough": "'Turning up' sounds like arriving, but in a down clue it is a direction. The Territorial Army was Britain's part-time volunteer force.",
+     "definitionFit": "Both expressions mean currently, or at this moment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turning"
+    }
    }
   },
   {
@@ -1100,14 +1146,59 @@
    },
    "length": 6,
    "clue": {
-    "text": "Two thirds of A R S radioactive unit HI transposed in a M — province",
+    "text": "Two thirds of radioactive unit transposed in a province",
     "enumeration": "6"
    },
    "solution": "QUEBEC",
-   "annotationWithheld": {
-    "why": "Held as \"Two thirds of A R S radioactive unit HI transposed in a M — province\": stray letters of the neighbouring solution grid are mixed into the clue by OCR; likely \"Two thirds of radioactive unit transposed in a province\", but no scan confirms it.",
-    "clue": "Two thirds of A R S radioactive unit HI transposed in a M — province",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a province",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "cycling",
+     "indicators": [
+      {
+       "text": "transposed in",
+       "at": 31,
+       "note": "to transpose is to change places, so the front letters move round to the back"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Two thirds of",
+         "at": 0,
+         "note": "two thirds of a nine-letter word is its opening six letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "radioactive unit",
+         "at": 14,
+         "gives": "BECQUEREL",
+         "note": "the becquerel is the SI unit of radioactivity, named after the French physicist"
+        },
+        {
+         "gives": "REL"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Most of some nuclear equipment has been moved to another region.",
+     "walkthrough": "The unit has nine letters, so two thirds of it is six, and its two groups of three then change places.",
+     "definitionFit": "It is the mainly French-speaking part of Canada, one of the country's ten provinces."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unit"
+    }
    }
   },
   {

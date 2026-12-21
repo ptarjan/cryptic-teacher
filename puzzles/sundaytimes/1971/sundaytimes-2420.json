@@ -48,7 +48,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -572,14 +573,56 @@
    },
    "length": 6,
    "clue": {
-    "text": "Without ingenuity 't this. 5 bird would become a 1- delta.",
+    "text": "Without ingenuity this bird would become a deity.",
     "enumeration": "6"
    },
    "solution": "GODWIT",
-   "annotationWithheld": {
-    "why": "Held as 'Without ingenuity 't this. 5 bird would become a 1- delta.': OCR garble, probably 'this bird would become a deity', more than three characters off",
-    "clue": "Without ingenuity 't this. 5 bird would become a 1- delta.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this bird",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Without",
+       "at": 0,
+       "note": "without tells you a part is missing from the answer, so it must be put back"
+      },
+      {
+       "text": "would become",
+       "at": 28,
+       "note": "would become states what is left once that part has gone"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a deity",
+       "at": 41,
+       "gives": "GOD",
+       "note": "a deity is a god"
+      },
+      {
+       "words": "ingenuity",
+       "at": 8,
+       "gives": "WIT",
+       "note": "wit can mean cleverness or inventiveness"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "If it were less clever, a certain bird would be worshipped.",
+     "walkthrough": "The clue works backwards: it says what remains of the bird when its ingenuity is taken away.",
+     "definitionFit": "It is a long-billed wading bird, related to the curlew."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Without"
+    }
    }
   },
   {
@@ -1007,14 +1050,59 @@
    },
    "length": 12,
    "clue": {
-    "text": "Successful thrusts give one L food supplies. .",
+    "text": "Successful thrusts give one half a hope to capture the food supplies.",
     "enumeration": "12"
    },
    "solution": "PENETRATIONS",
-   "annotationWithheld": {
-    "why": "Held as 'Successful thrusts give one L food supplies.': RATIONS is 'food supplies' but the words giving PENET are lost or garbled at 'give one L'",
-    "clue": "Successful thrusts give one L food supplies. .",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Successful thrusts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "one half a",
+         "at": 24,
+         "note": "one half of a four-letter word is two of its letters, here the closing pair"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hope",
+         "at": 35
+        }
+       ]
+      },
+      {
+       "words": "to capture",
+       "at": 40,
+       "gives": "NET",
+       "note": "to net something is to catch it"
+      },
+      {
+       "words": "the food supplies",
+       "at": 51,
+       "gives": "RATIONS",
+       "note": "rations are allowances of food, especially those issued to soldiers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Winning attacks raise a little optimism that the enemy's provisions may be seized.",
+     "walkthrough": "'Half a hope' does not say which half: it is the second.",
+     "definitionFit": "Attacks that break through the enemy's lines or pierce a target have succeeded."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hope"
+    }
    }
   },
   {

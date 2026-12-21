@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -83,7 +84,6 @@
      "definitionFit": "A hinged hatch set in a floor or stage gives access through an opening below."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -97,14 +97,32 @@
    },
    "length": 6,
    "clue": {
-    "text": "For instance, Swedish complex mouth organ",
+    "text": "For instance, Swedish mouth organ",
     "enumeration": "6"
    },
    "solution": "TONGUE",
-   "annotationWithheld": {
-    "why": "Clue as held, 'For instance, Swedish complex mouth organ (6)', reads as a double definition (language, mouth organ) but 'complex' does no job; likely an OCR or scrape insertion, and no source gives the printed clue.",
-    "clue": "For instance, Swedish complex mouth organ",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For instance, Swedish",
+      "at": 0,
+      "meaning": "Swedish is an example of a language"
+     },
+     {
+      "text": "mouth organ",
+      "at": 22,
+      "meaning": "a part of the body found in the mouth"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "A 'mouth organ' is normally a harmonica; here 'organ' has its bodily sense.",
+     "definitionFit": "One sense is a language that people speak, and the other is the muscular body part used for tasting and speaking."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "organ"
+    }
    }
   },
   {
@@ -157,7 +175,6 @@
      "definitionFit": "An acclivity is an upward incline, the opposite of a declivity."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -171,14 +188,32 @@
    },
    "length": 5,
    "clue": {
-    "text": "Having lost one's marbles, Solution I like dominoes?",
+    "text": "Having lost one's marbles, like dominoes?",
     "enumeration": "5"
    },
    "solution": "DOTTY",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Having lost one's marbles, Solution I like dominoes? (5)', is a double definition (mad; spotted like dominoes) but 'Solution I' does no job and looks garbled; no source gives the printed clue.",
-    "clue": "Having lost one's marbles, Solution I like dominoes?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having lost one's marbles",
+      "at": 0,
+      "meaning": "to lose your marbles is to go mad"
+     },
+     {
+      "text": "like dominoes",
+      "at": 27,
+      "meaning": "domino tiles are marked with spots"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Marbles and dominoes are both games, so the clue seems to be about toys; the first half is an idiom for madness.",
+     "definitionFit": "It is an informal word for slightly crazy, and it also describes anything covered in spots."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "marbles"
+    }
    }
   },
   {
@@ -217,7 +252,6 @@
      "definitionFit": "A one-volume collection of several works is so called, and the word was the original full name of the bus."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -254,7 +288,6 @@
      "definitionFit": "The verb means both to wolf food down and to jeer or ridicule."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Bolts"
     }
@@ -307,7 +340,6 @@
      "definitionFit": "A self-service restaurant or canteen is a place where tea is made and drunk."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "brewed"
     }
@@ -344,7 +376,6 @@
      "definitionFit": "The word means a mistake, as in a fumbled line, and also soft light fibres such as down."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "down"
@@ -437,7 +468,6 @@
      "definitionFit": "The addictive alkaloid in tobacco is a stimulant drug."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -511,7 +541,6 @@
      "definitionFit": "To effuse is to pour forth or diffuse, as liquid or light does."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -547,7 +576,6 @@
      "definitionFit": "The word means both to grumble or nag and a freshwater fish."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Beef"
     }
@@ -605,7 +633,6 @@
      "definitionFit": "Unity is oneness, the state of being one whole."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "complex"
     }
@@ -624,10 +651,74 @@
     "enumeration": "9"
    },
    "solution": "BEAUTIFUL",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Pretty alarming fault I discovered around bend, touching \"live\" (9)', is garbled: no parse of these words gives the answer, and no source gives the printed clue.",
-    "clue": "Pretty alarming fault I discovered around bend, touching \"live\"",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pretty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "touching",
+       "at": 48,
+       "note": "things that touch are next to each other, so two parts sit side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "live",
+       "at": 58,
+       "gives": "BE",
+       "note": "to live is to exist, or be"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "discovered around",
+         "at": 24,
+         "note": "found around something means surrounding it, so one part encloses another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "alarming",
+           "at": 7,
+           "note": "alarming suggests a disturbing effect, and disturbed letters end up in a new order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "fault I",
+           "at": 16
+          }
+         ]
+        },
+        {
+         "words": "bend",
+         "at": 42,
+         "gives": "U",
+         "note": "a U-bend is a curved piece of pipe, so the letter's shape stands for a bend"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finds a rather worrying electrical defect in a wire that is dangerously connected.",
+     "walkthrough": "'Pretty' looks like an adverb meaning 'rather', going with 'alarming'; it is an adjective standing alone.",
+     "definitionFit": "Both adjectives describe someone or something very attractive to look at."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pretty"
+    }
    }
   },
   {
@@ -673,7 +764,6 @@
      "definitionFit": "The muscle at the front of the upper arm is the one people flex to show strength."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Writer"
     }
@@ -734,7 +824,6 @@
      "definitionFit": "To harbour an idea is to entertain it, hold or consider it in the mind."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "harbour"
     }
@@ -783,7 +872,6 @@
      "definitionFit": "A low protective wall along a rampart or roof edge shields those on the front line of a defence."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -867,7 +955,6 @@
      "definitionFit": "Hollands gin and similar strong clear spirits from the Low Countries go by this name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "rider"
     }
@@ -922,7 +1009,6 @@
      "definitionFit": "A puzzling, hidden-meaning clue is what this kind of crossword offers."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true
     }
    }
@@ -977,7 +1063,6 @@
      "definitionFit": "Felines such as tabbies and moggies are animals."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "rabbits"
     }
@@ -1014,7 +1099,6 @@
      "definitionFit": "The word names a commemorative wall tablet and also the bacterial film on teeth."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Tablet"
     }
@@ -1057,7 +1141,6 @@
      "definitionFit": "The phrase is rhyming slang for a fib and also a flat-crowned hat."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -1116,7 +1199,6 @@
      "definitionFit": "A shooting star burning up in the atmosphere is a heavenly body."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1167,7 +1249,6 @@
      "definitionFit": "In a fraction the number written above the line is the top figure."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "ground"
     }
@@ -1204,7 +1285,6 @@
      "definitionFit": "The word names a low-powered motorbike and also means sulked or was gloomy."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "blue"
     }
@@ -1255,7 +1335,6 @@
      "definitionFit": "The largest deer, called elk in Europe, roams northern forests."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -1303,7 +1382,6 @@
      "definitionFit": "A juicy tropical stone fruit with orange flesh."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "bananas"
     }
@@ -1356,7 +1434,6 @@
      "definitionFit": "A tall fast-growing tree of the willow family, often lining roads."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1398,7 +1475,6 @@
      "definitionFit": "The phrase is a command to begin shooting and also a hearth blaze that roars."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "roaring"
@@ -1473,7 +1549,6 @@
      "definitionFit": "A short stretch of railway line off the main track where trains are shunted."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Manx"
     }
@@ -1488,14 +1563,44 @@
    },
    "length": 8,
    "clue": {
-    "text": "One trying to restore Whistler's \"finally, to drug\"",
+    "text": "One trying to restore Whistler's \"Shell\"",
     "enumeration": "8"
    },
    "solution": "REFORMER",
-   "annotationWithheld": {
-    "why": "Clue as held, 'One trying to restore Whistler's \"finally, to drug\" (8)', is garbled: REF (whistler) is visible but '\"finally, to drug\"' repeats part of another clue and gives no ORMER; no source gives the printed clue.",
-    "clue": "One trying to restore Whistler's \"finally, to drug\"",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One trying to restore",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Whistler's",
+       "at": 22,
+       "gives": "REF",
+       "note": "the whistler is the referee, the match official with the whistle"
+      },
+      {
+       "words": "Shell",
+       "at": 34,
+       "gives": "ORMER",
+       "note": "an ormer is an edible shellfish, the abalone, found around the Channel Islands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A conservator works on a painting called 'Shell' by the artist Whistler.",
+     "walkthrough": "The capital W and the quoted title suggest the American painter James Whistler, but this whistler works on a sports field.",
+     "definitionFit": "Such a person campaigns to put right what has gone wrong in an institution or in society."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Whistler's"
+    }
    }
   }
  ]
