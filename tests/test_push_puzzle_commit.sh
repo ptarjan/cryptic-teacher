@@ -296,20 +296,20 @@ EOF
 }
 mkdir -p puzzles/kk tools/data/source_answer_wrong
 key_puzzle puzzles/kk/kk-1.json unsolved "" CAT ""
-printf '{\n "kk-0/1-down": ["A", "B", "why"]\n}\n' >tools/data/source_answer_wrong/kk.json
+printf '{\n "kk-0/1-down": ["A", "B", "why"]\n}\n' >tools/data/source_answer_wrong/kk-00.json
 g add puzzles/kk tools/data/source_answer_wrong && g commit -qm "File kk-1" -- puzzles/kk tools/data/source_answer_wrong && "$push" 2>/dev/null
 g -C "$tmp/other" pull -q --rebase origin master 2>/dev/null
 key_puzzle "$tmp/other/puzzles/kk/kk-1.json" published TASK COD ""
 g -C "$tmp/other" commit -qam "Key kk-1" && g -C "$tmp/other" push -q origin HEAD:master
 key_puzzle puzzles/kk/kk-1.json model TACK COD Fish
-printf '{\n "kk-0/1-down": ["A", "B", "why"],\n "kk-1/1-down": ["TASK", "TACK", "why"],\n "kk-1/2-down": ["CAT", "COD", "why"]\n}\n' >tools/data/source_answer_wrong/kk.json
+printf '{\n "kk-0/1-down": ["A", "B", "why"],\n "kk-1/1-down": ["TASK", "TACK", "why"],\n "kk-1/2-down": ["CAT", "COD", "why"]\n}\n' >tools/data/source_answer_wrong/kk-00.json
 g commit -qm "Annotate kk-1" -- puzzles/kk tools/data/source_answer_wrong
 "$push" 2>"$tmp/rows.err" || { echo "FAIL: kk-1's hints were refused over origin's key:"; cat "$tmp/rows.err"; rc=1; }
 git fetch -q origin master
 python3 - <<EOF || rc=1
 import json, subprocess
 def at(p): return json.loads(subprocess.check_output(["git", "show", "origin/master:" + p]))
-p, rows = at("puzzles/kk/kk-1.json"), at("tools/data/source_answer_wrong/kk.json")
+p, rows = at("puzzles/kk/kk-1.json"), at("tools/data/source_answer_wrong/kk-00.json")
 bad = []
 if [e.get("solution") for e in p["entries"]] != ["TASK", "COD"]: bad.append("origin's key lost")
 if ["annotation" in e for e in p["entries"]] != [False, True]: bad.append("wrong lights annotated")
@@ -327,15 +327,15 @@ g -C "$tmp/other" pull -q --rebase origin master 2>/dev/null
 g -C "$tmp/other" rm -q puzzles/mm/mm-5.json
 g -C "$tmp/other" commit -qm "Delete mm-5" && g -C "$tmp/other" push -q origin HEAD:master
 for n in 4 5; do ann_puzzle "puzzles/mm/mm-$n.json" 2011-07-02 "" "Fish$n"; done
-printf '{\n "mm-4/1-across": ["A", "COD", "why"],\n "mm-5/1-across": ["A", "COD", "why"]\n}\n' >tools/data/source_answer_wrong/mm.json
-g add tools/data/source_answer_wrong/mm.json
-g commit -qm "Annotate 2 puzzles: mm-4 mm-5" -- puzzles/mm tools/data/source_answer_wrong/mm.json
+printf '{\n "mm-4/1-across": ["A", "COD", "why"],\n "mm-5/1-across": ["A", "COD", "why"]\n}\n' >tools/data/source_answer_wrong/mm-00.json
+g add tools/data/source_answer_wrong/mm-00.json
+g commit -qm "Annotate 2 puzzles: mm-4 mm-5" -- puzzles/mm tools/data/source_answer_wrong/mm-00.json
 "$push" 2>"$tmp/batch2.err"
 [ $? = 3 ] || { echo "FAIL: a batch with a conflicting puzzle did not exit CONFLICT"; cat "$tmp/batch2.err"; rc=1; }
 git fetch -q origin master
 git cat-file -p origin/master:puzzles/mm/mm-4.json | grep Fish4 >/dev/null ||
   { echo "FAIL: the conflicting puzzle held back the batch's other puzzle"; cat "$tmp/batch2.err"; rc=1; }
-case "$(git cat-file -p origin/master:tools/data/source_answer_wrong/mm.json)" in
+case "$(git cat-file -p origin/master:tools/data/source_answer_wrong/mm-00.json)" in
   *mm-5*) echo "FAIL: the left-out mm-5's row was published without it"; rc=1 ;;
   *mm-4*) ;;
   *) echo "FAIL: mm-4's row was left out with mm-5's"; rc=1 ;;
