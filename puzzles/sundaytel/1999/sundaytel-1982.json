@@ -52,7 +52,14 @@
   },
   "partial": [
    "20-down"
-  ]
+  ],
+  "looked": {
+   "25-down": {
+    "answer": "NOTE",
+    "sure": 88,
+    "flag": false
+   }
+  }
  },
  "annotatedBy": [
   "claude-opus-5-5"
@@ -801,14 +808,63 @@
    },
    "length": 9,
    "clue": {
-    "text": "Cures a patchy can it does work",
+    "text": "Cures a patchy tan — it does work",
     "enumeration": "9"
    },
    "solution": "ANTIDOTES",
-   "annotationWithheld": {
-    "why": "Held as 'Cures a patchy can it does work': 'Cures' defines the answer, but the rest is garbled in the scan text and 'a patchy can it does work' does not give its letters.",
-    "clue": "Cures a patchy can it does work",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "patchy",
+         "at": 8,
+         "note": "patchy means uneven or irregular, so the letters it describes are not in their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tan",
+         "at": 15
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "work",
+         "at": 29,
+         "note": "to work something is to knead or manipulate it, so letters being worked are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it does",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A treatment sorts out someone's uneven suntan, and it really is effective.",
+     "walkthrough": "Read 'it does work' as a sentence and it only praises the cure; here 'it does' is raw material and 'work' an instruction. Each half has its own indicator.",
+     "definitionFit": "Remedies that counteract a poison or some other ill can be called cures."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "work"
+    }
    }
   },
   {
@@ -909,14 +965,48 @@
    },
    "length": 6,
    "clue": {
-    "text": "Neglected to go into the stronghold does work.",
+    "text": "Neglected to go into the stronghold",
     "enumeration": "6"
    },
    "solution": "FORGOT",
-   "annotationWithheld": {
-    "why": "Held as 'Neglected to go into the stronghold does work.': GO in FORT fits, but the stray words 'does work' belong to another clue in the scan text, and there is no scan to confirm the printed clue.",
-    "clue": "Neglected to go into the stronghold does work.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Neglected",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 16,
+       "note": "going into something means ending up inside it, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stronghold",
+       "at": 25,
+       "gives": "FORT",
+       "note": "a fort is a fortified place, a stronghold"
+      },
+      {
+       "words": "go",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone failed to enter the fortress.",
+     "walkthrough": "The surface runs 'Neglected to go' together as one phrase; the definition stops after its first word.",
+     "definitionFit": "If you neglected to do something, it may have slipped your mind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "go"
+    }
    }
   },
   {
@@ -1074,14 +1164,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "On the subject of moth. 500,00 young people currently experience the ers stifling aspirations fun and friendship of Scou",
+    "text": "On the subject of mothers stifling aspirations",
     "enumeration": "6"
    },
    "solution": "DREAMS",
-   "annotationWithheld": {
-    "why": "Held as 'On the subject of moth. 500,00 young people currently experience the ers stifling aspirations fun and friendship of Scou': an advertisement is mixed into the clue in the scan text, and there is no scan to confirm the printed words.",
-    "clue": "On the subject of moth. 500,00 young people currently experience the ers stifling aspirations fun and friendship of Scou",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "aspirations",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "stifling",
+       "at": 26,
+       "note": "stifling means smothering, so one piece closes in around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mothers",
+       "at": 18,
+       "gives": "DAMS",
+       "note": "dams are mothers, a word used mostly of animals"
+      },
+      {
+       "words": "On the subject of",
+       "at": 0,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the head of a business letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The topic is parents who crush their children's ambitions.",
+     "walkthrough": "'Stifling aspirations' reads as one phrase, but the two words do separate jobs.",
+     "definitionFit": "Both words can mean cherished hopes or ambitions for the future."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stifling"
+    }
    }
   },
   {
@@ -1111,14 +1237,32 @@
    },
    "length": 6,
    "clue": {
-    "text": "Squeal when there's a making a donation. 4 rene bang",
+    "text": "Squeal when there's a bang",
     "enumeration": "6"
    },
    "solution": "REPORT",
-   "annotationWithheld": {
-    "why": "Held as 'Squeal when there's a making a donation. 4 rene bang': text from an advertisement is mixed into the clue in the scan text, and there is no scan to confirm the printed words.",
-    "clue": "Squeal when there's a making a donation. 4 rene bang",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Squeal",
+      "at": 0,
+      "meaning": "slang for informing on someone to the authorities"
+     },
+     {
+      "text": "bang",
+      "at": 22,
+      "meaning": "the loud noise of a gun going off"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone shrieks in fright at a sudden loud noise.",
+     "walkthrough": "The squeal is not a noise here: it is what an informer does. The noise comes in the other half.",
+     "definitionFit": "To squeal on someone is to tell the authorities about them, and the bang of a gun has the same name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Squeal"
+    }
    }
   },
   {
@@ -1200,15 +1344,33 @@
    },
    "length": 4,
    "clue": {
-    "text": "It may be played for",
+    "text": "It may be played for money",
     "enumeration": "4",
     "countFrom": "grid"
    },
    "solution": "NOTE",
-   "annotationWithheld": {
-    "why": "Held as 'It may be played for': the clue is cut short in the scan text, and the missing words would hold the rest of the definition or wordplay.",
-    "clue": "It may be played for",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may be played",
+      "at": 0,
+      "meaning": "a single musical sound, such as a pianist produces by pressing a key"
+     },
+     {
+      "text": "money",
+      "at": 21,
+      "meaning": "a piece of paper currency, such as a fiver"
+     }
+    ],
+    "explanation": {
+     "surface": "A game such as poker can involve betting for cash.",
+     "walkthrough": "'Played for money' suggests a gambling game, but the clue divides at 'for': the playing is musical, and the money is paper.",
+     "definitionFit": "A musician plays one as a single sound, and a banknote is a piece of paper money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "played"
+    }
    }
   },
   {
