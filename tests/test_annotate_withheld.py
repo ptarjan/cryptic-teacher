@@ -177,11 +177,13 @@ check("and stands after a correction (as before)", F.withheld_stands(e2))
 # "No word defines it" is no reason to withhold where the source's era allows wordplayOnly (12-20, times-6817).
 UNDEFINED = ["'A fleet getting old' builds A + RN + OLD but no clue word defines ARNOLD",
              "an anagram of NAIAD, but nothing defines the girl's name; the clue has no definition",
-             "PLA + I'D gives PLAID, but no clue word is left to define the answer"]
+             "PLA + I'D gives PLAID, but no clue word is left to define the answer",
+             "A + RN + OLD: a defining word is missing, so nothing defines the answer"]
 OTHER = [WHY, "an anagram of ITS A STOUT ONE with no anagram indicator and no definition of OSTENTATIOUS",
          "'defines' the answer, but no word signals the anagram",
          "no other word defines the answer, so 'Slightly' would do two jobs",
-         "SOLE round IT + AIR gives SOLITAIRE, but 'Give' has no job in the wordplay"]
+         "SOLE round IT + AIR gives SOLITAIRE, but 'Give' has no job in the wordplay",
+         "a word such as 'saying' or 'putting' is missing after 'of', and without it the clue does not define the answer"]
 for why in UNDEFINED:
     check(f"undefined only: {why[:40]}", V.withheld_undefined({"1-across": why}) == ["1-across"])
 for why in OTHER:

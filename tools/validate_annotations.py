@@ -586,7 +586,10 @@ def wordplay_only_errors(tag, ann, clue):
 NO_DEFINITION_WHY = re.compile(
     r"\b(?:no|nothing|not)\b[^.;:]{0,30}\bdefin(?:es?|ing|ition)\b|wordplay[- ](?:only|alone)", re.IGNORECASE)
 OTHER_WITHHELD_WHY = re.compile(
-    r"\b(?:signals?|indicators?|two jobs|no job|no parse|garbled|cut short|misread|OCR|supplies)\b", re.IGNORECASE)
+    r"\b(?:signals?|indicators?|two jobs|no job|no parse|garbled|cut short|misread|OCR|supplies)\b"
+    # words lost from the clue: "a word such as 'saying' is missing after 'of', and without it ..."
+    r"|(?<!defining )(?<!definition )\b(?:words?|verb|noun|text|letters?)\b[^.;:]{0,60}\b(?:is|are|was|were) (?:missing|lost)\b"
+    r"|\bmissing (?:a )?words?\b|\b(?:incomplete|truncated|cut off)\b", re.IGNORECASE)
 
 
 def withheld_undefined(withheld):
