@@ -46569,7 +46569,13 @@ def decide(verdict, puzzle, series, puzzles, held, commit, path=filer_path, befo
             verdict["cutMendFailed"] = True
         if cut is not None:
             verdict["cutMended"] = cut[1]
-            commit(held_at, cut[0], verdict)
+            if not commit(held_at, cut[0], verdict):
+                # cut_mended filed the rows before this write (the mend's own reads need them live): a write the gate refused, a
+                # dry run, or a failure leaves the file as it was, and its rows would name words it does not hold (12-21:
+                # sundaytimes-1921/-1941, four rows committed with the feed's text in the files, master red).
+                import discard_clue_rows
+                for eid in discard_clue_rows.drop_unshown(puzzle["id"]):
+                    verdict.setdefault("cutRowsDropped", []).append(eid)
     elif CUT_UNFILED and puzzles and not held_path.exists() and not verdict.get("answersOnly") and verdict.get("cutReply"):
         # CUT_UNFILED: the page's unfiled copy mended the same way, before join_copy lays it under the reading.
         try:
