@@ -28,12 +28,21 @@ TABLE = "source_clue_wrong"
 DATA = Path(fetcher.__file__).resolve().parent / "data"
 
 
-def shown_texts(pid):
+def shown_texts(pid, staged=None):
     """{entry id: clue text} as the puzzle file on disk holds them; {} when
-    there is no file."""
+    there is no file. With `staged` (a tree root), the file as that tree's
+    index holds it, the version a commit would carry."""
     path = fetcher.puzzle_paths.find(pid)
     if path is None:
         return {}
+    if staged is not None:
+        import json
+        import subprocess
+        rel = Path(path).resolve().relative_to(Path(staged).resolve()).as_posix()
+        out = subprocess.run(["git", "-C", str(staged), "show", f":{rel}"], capture_output=True, text=True)
+        if out.returncode:
+            return {}
+        return {entry_id(e): e["clue"].get("text") or "" for e in json.loads(out.stdout)["entries"]}
     return {entry_id(e): e["clue"].get("text") or ""
             for e in fetcher.read_puzzle_file(path)["entries"]}
 

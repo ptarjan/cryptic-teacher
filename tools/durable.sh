@@ -63,6 +63,7 @@ durable_checkpoint() {  # durable_checkpoint <what>: commit what is filed, push 
   fi
   ct_unstage_unparsable .
   ct_unstage_refused .
+  ct_unstage_rows .
   if ! git diff --cached --quiet; then
     # One commit per puzzle or clues-only file (a rename's two paths
     # together), then one for whatever else is staged (ledgers, series files).

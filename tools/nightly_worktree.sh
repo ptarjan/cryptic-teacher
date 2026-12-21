@@ -285,6 +285,7 @@ _ct_salvage() {
   done
   ct_unstage_unparsable "$tree"
   ct_unstage_refused "$tree"
+  ct_unstage_rows "$tree"
   if ! git -C "$tree" diff --cached --quiet; then
     (cd "$tree" && ct_commit_puzzles "$job: salvaged from a run that was dropped") || return 1
   fi

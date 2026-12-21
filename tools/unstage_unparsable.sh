@@ -47,3 +47,16 @@ ct_unstage_refused() {
     (cd "$1" && python3 tools/replace_held_pair.py . <<<"$out" >/dev/null) || true
   fi
 }
+
+# ct_unstage_rows <tree>: take out of the index each source_clue_wrong row
+# whose puzzle file, as staged, does not show the row's printed text
+# (tools/hold_rows_without_file.py), so a row is committed only together with
+# its file. The working tree keeps the row; the next checkpoint stages it
+# again, and it goes in once the file shows the text. A row that never will
+# is named in the log at every checkpoint until discard_clue_rows.py drops
+# it. Cheap: no staged shard, no python.
+ct_unstage_rows() {
+  [ -f "$1/tools/hold_rows_without_file.py" ] || return 0
+  git -C "$1" diff --cached --quiet -- 'tools/data/source_clue_wrong/*.json' && return 0
+  (cd "$1" && python3 tools/hold_rows_without_file.py .) || true
+}
