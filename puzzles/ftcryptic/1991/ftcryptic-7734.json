@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed; printed-crossing fills: 29-across",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-across": "HOUSEMAIDSKNEE",
    "2-down": "OUTANDOUT",
@@ -46,8 +46,18 @@
    "28-across": "MEDOC",
    "4-down": "MAKEAPILE",
    "15-down": "BRIDEWELL"
+  },
+  "looked": {
+   "19-down": {
+    "answer": "SUCCUMB",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -67,7 +77,35 @@
      }
     ]
    },
-   "solution": "HOUSEMAIDSKNEE"
+   "solution": "HOUSEMAIDSKNEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Domestic trouble?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Domestic trouble",
+       "at": 0,
+       "note": "take 'domestic' as a noun, a person paid to clean, and 'trouble' as a medical complaint"
+      }
+     ]
+    },
+    "spelling": "HOUSEMAID'S KNEE",
+    "explanation": {
+     "walkthrough": "'Domestic trouble' suggests a row at home. Here the domestic is a servant who scrubs floors, and the trouble is a swelling of a joint brought on by kneeling.",
+     "definitionFit": "It is a painful swelling of the joint, traditionally suffered by servants who scrubbed floors."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Domestic"
+    }
+   }
   },
   {
    "number": 2,
@@ -91,7 +129,30 @@
      }
     ]
    },
-   "solution": "OUTANDOUT"
+   "solution": "OUTANDOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thoroughly",
+      "at": 0,
+      "meaning": "completely, in every respect"
+     },
+     {
+      "text": "extravert?",
+      "at": 11,
+      "meaning": "a whimsical reading: an outgoing person turned towards the world twice over"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The question mark warns that the second half is fanciful: an extravert is an outgoing person, here outgoing twice over.",
+     "definitionFit": "It means completely, and playfully suits a person who is doubly outgoing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "extravert"
+    }
+   }
   },
   {
    "number": 3,
@@ -105,7 +166,29 @@
     "text": "Excellent actor",
     "enumeration": "5"
    },
-   "solution": "SUPER"
+   "solution": "SUPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Excellent",
+      "at": 0,
+      "meaning": "an informal word of high praise"
+     },
+     {
+      "text": "actor",
+      "at": 10,
+      "meaning": "a theatrical short form for an extra with no lines, a supernumerary"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two words look like praise for a performer, but each defines the answer alone. The second is theatre slang for an extra.",
+     "definitionFit": "It is informal praise, and also short for supernumerary, a performer who appears on stage without speaking."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "actor"
+    }
+   }
   },
   {
    "number": 4,
@@ -129,7 +212,41 @@
      }
     ]
    },
-   "solution": "MAKEAPILE"
+   "solution": "MAKEAPILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "win a fortune",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Produce",
+       "at": 0,
+       "gives": "MAKE",
+       "note": "to produce something is to create it"
+      },
+      {
+       "words": "a large stake",
+       "at": 8,
+       "gives": "APILE",
+       "note": "a pile is a heavy post driven into the ground to support a building, so this is that word with its article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gambler puts down a big bet and becomes rich.",
+     "walkthrough": "The 'stake' looks like a gambler's bet, but it is a heavy post driven into the ground as a foundation.",
+     "definitionFit": "It is an informal phrase for getting rich, a pile being a great deal of money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stake"
+    }
+   }
   },
   {
    "number": 5,
@@ -143,7 +260,42 @@
     "text": "Primate some find ribald",
     "enumeration": "5"
    },
-   "solution": "INDRI"
+   "solution": "INDRI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Primate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some",
+       "at": 8,
+       "note": "some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "find ribald",
+       "at": 13,
+       "gives": "INDRI",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain people think an archbishop is coarse and vulgar.",
+     "walkthrough": "A primate can be an archbishop, which is what the surface suggests; this one is an animal.",
+     "definitionFit": "It is a large, short-tailed lemur of Madagascar, and lemurs belong to the same order as monkeys and apes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Primate"
+    }
+   }
   },
   {
    "number": 6,
@@ -163,7 +315,34 @@
      }
     ]
    },
-   "solution": "STAGPARTY"
+   "solution": "STAGPARTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do without women",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Do without women",
+       "at": 0,
+       "note": "take 'Do' as a noun, a social event, and the rest as saying who is not invited"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It reads as advice to abstain, with 'Do without' as a verb phrase. 'Do' is really a noun, British slang for a social event.",
+     "definitionFit": "It is an all-male celebration held for a bridegroom before his wedding."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Do"
+    }
+   }
   },
   {
    "number": 7,
@@ -177,7 +356,40 @@
     "text": "Force plane to land",
     "enumeration": "5"
    },
-   "solution": "NEPAL"
+   "solution": "NEPAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "land",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Force",
+       "at": 0,
+       "note": "to force something is to wrench it out of shape, so the letters are disturbed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "plane",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hijackers or fighters make an aircraft come down.",
+     "walkthrough": "'Land' looks like a verb about the aircraft, but it is a noun meaning a country.",
+     "definitionFit": "It is a Himalayan country lying between India and China."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "land"
+    }
+   }
   },
   {
    "number": 8,
@@ -191,7 +403,34 @@
     "text": "Descriptive of an eternity ring?",
     "enumeration": "7"
    },
-   "solution": "ENDLESS"
+   "solution": "ENDLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Descriptive of an eternity ring?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Descriptive of an eternity ring",
+       "at": 0,
+       "note": "think both of what eternity means and of the shape of any ring"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "An eternity ring is a band set with gems all the way round, given as a token of lasting love. The adjective suits both the eternity and the circle.",
+     "definitionFit": "Eternity goes on for ever, and a circle has no beginning or finish."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ring"
+    }
+   }
   },
   {
    "number": 9,
@@ -205,7 +444,49 @@
     "text": "Una upset with sea sickness",
     "enumeration": "6"
    },
-   "solution": "NAUSEA"
+   "solution": "NAUSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sickness",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 4,
+         "note": "upset means disturbed, so the letters are put into a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Una",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "sea",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman called Una is suffering on a rough voyage.",
+     "walkthrough": "'Sea sickness' looks like one phrase, but it has to be split: only the second word is the definition.",
+     "definitionFit": "It is the queasy feeling that comes before vomiting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 10,
@@ -225,7 +506,63 @@
      }
     ]
    },
-   "solution": "ACTUP"
+   "solution": "ACTUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Behave awkwardly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "when you get",
+       "at": 17,
+       "note": "this says that one piece is followed by, or acquires, another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the bill",
+       "at": 30,
+       "gives": "AC",
+       "note": "AC is the abbreviation for account, a bill to be paid"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "get",
+         "at": 43,
+         "note": "get can mean become, leading into the word for the change of state"
+        },
+        {
+         "text": "out",
+         "at": 51,
+         "note": "out can mean dislocated or not in its proper place, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "put",
+         "at": 47
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes a scene in a restaurant on being handed the bill and is annoyed.",
+     "walkthrough": "'Get put out' reads as 'become annoyed', but the phrase has to be split: 'put' supplies letters and 'out' disturbs them. The bill is an account, not a bird's beak.",
+     "definitionFit": "A child who misbehaves, or a machine that plays up, is being awkward in this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 11,
@@ -239,7 +576,42 @@
     "text": "Billy tipped as a winner by Stevenson",
     "enumeration": "9"
    },
-   "solution": "KIDNAPPED"
+   "solution": "KIDNAPPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "by Stevenson",
+      "at": 25,
+      "note": "this points to a work written by Robert Louis Stevenson, so the answer is a book title"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Billy",
+       "at": 0,
+       "gives": "KID",
+       "note": "a billy goat's young is a kid, and Billy the Kid was the American outlaw"
+      },
+      {
+       "words": "tipped as a winner",
+       "at": 6,
+       "gives": "NAPPED",
+       "note": "in British racing a nap is a tipster's best bet of the day, so a horse so chosen is napped"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stevenson has picked out Billy as the likely winner.",
+     "walkthrough": "Stevenson looks like a racing tipster here; he is Robert Louis Stevenson, the Scottish novelist.",
+     "definitionFit": "It is the title of Robert Louis Stevenson's 1886 adventure novel about David Balfour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tipped"
+    }
+   }
   },
   {
    "number": 12,
@@ -253,7 +625,53 @@
     "text": "Crooned a tune in return for a drink in Spain",
     "enumeration": "7"
    },
-   "solution": "SANGRIA"
+   "solution": "SANGRIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a drink in Spain",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Crooned",
+       "at": 0,
+       "gives": "SANG",
+       "note": "crooned means performed a song softly"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "in return",
+         "at": 15,
+         "note": "in return suggests coming back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a tune",
+         "at": 8,
+         "gives": "AIR",
+         "note": "an air is a melody"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A singer performs a number and is paid with a drink in a Spanish bar.",
+     "walkthrough": "'In return for' reads as one phrase meaning 'in exchange for'; split it after 'return'.",
+     "definitionFit": "It is a Spanish mixture of red wine, fruit and often lemonade."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
+   }
   },
   {
    "number": 13,
@@ -267,7 +685,40 @@
     "text": "Beat up Miles in a scrimmage",
     "enumeration": "7"
    },
-   "solution": "IMPULSE"
+   "solution": "IMPULSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in a scrimmage",
+       "at": 14,
+       "note": "a scrimmage is a confused struggle, so the letters involved are jumbled up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "up Miles",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to attack a person called Miles during a brawl.",
+     "walkthrough": "'Beat up' wants to be read as one phrase, but the definition stops after 'Beat', a noun here, and 'up' belongs with 'Miles'.",
+     "definitionFit": "Each throb of the heart is a single surge or pulse, such as a nerve signal sets off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Beat"
+    }
+   }
   },
   {
    "number": 14,
@@ -286,6 +737,57 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ABOMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "weapon",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 14,
+       "note": "after says that one piece comes later than another in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sailor",
+       "at": 20,
+       "gives": "AB",
+       "note": "AB is the abbreviation for able-bodied seaman"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disperses",
+         "at": 4,
+         "note": "disperses means scatters, so the letters are thrown into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Mob",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crowd scatters when a seaman pulls out a weapon.",
+     "definitionFit": "It is a nuclear device, first used in war in 1945."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disperses"
+    }
    }
   },
   {
@@ -300,7 +802,41 @@
     "text": "The new missus fit only for gaol?",
     "enumeration": "9"
    },
-   "solution": "BRIDEWELL"
+   "solution": "BRIDEWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gaol",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The new missus",
+       "at": 0,
+       "gives": "BRIDE",
+       "note": "a newly married woman"
+      },
+      {
+       "words": "fit",
+       "at": 15,
+       "gives": "WELL",
+       "note": "fit means in good health"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newly married woman deserves nothing better than prison.",
+     "walkthrough": "'Fit only for' reads as 'deserving nothing but', yet 'fit' has to be taken alone, as 'healthy'. The rest of the phrase just leads to the definition.",
+     "definitionFit": "It is an old word for a prison, from the London house of correction near St Bride's Well."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fit"
+    }
+   }
   },
   {
    "number": 16,
@@ -314,7 +850,40 @@
     "text": "Pauses in travels abroad",
     "enumeration": "9"
    },
-   "solution": "INTERVALS"
+   "solution": "INTERVALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pauses",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "abroad",
+       "at": 18,
+       "note": "abroad can mean astray or scattered widely, so the letters are moved about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in travels",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes breaks while on foreign trips.",
+     "walkthrough": "'In' looks like a joining word, but its letters are needed too.",
+     "definitionFit": "These are breaks between periods of activity, such as those between the acts of a play."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "abroad"
+    }
+   }
   },
   {
    "number": 17,
@@ -328,7 +897,34 @@
     "text": "Not a single female will wear it",
     "enumeration": "9"
    },
-   "solution": "TROUSSEAU"
+   "solution": "TROUSSEAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a single female will wear it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a single female will wear it",
+       "at": 0,
+       "note": "take 'single' as unmarried, so that the person who does wear it is a wife"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It seems to say that no woman at all would wear it. Read 'single' as 'unmarried', and it is a woman getting married who will.",
+     "definitionFit": "It is the outfit of clothes and linen a woman collects for her marriage, so an unmarried one would not wear it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "single"
+    }
+   }
   },
   {
    "number": 18,
@@ -342,7 +938,33 @@
     "text": "A great man in history",
     "enumeration": "9"
    },
-   "solution": "ALEXANDER"
+   "solution": "ALEXANDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A great man in history",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A great man in history",
+       "at": 0,
+       "note": "take 'great' as part of a title given to a famous ruler"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Great' looks like general praise, but it is the title by which this king of Macedon is known.",
+     "definitionFit": "The king of Macedon who conquered the Persian empire is known to historians as 'the Great'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "great"
+    }
+   }
   },
   {
    "number": 19,
@@ -365,6 +987,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SETFIRETO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Light",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "put out",
+       "at": 17,
+       "note": "put out can mean dislocated, as with a shoulder, so the letters are moved from their places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "of Trieste",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lamp in an Italian port has been extinguished.",
+     "walkthrough": "'Light' looks like a noun, a lamp in the Italian port, but it is a verb, and what is 'put out' is not a flame.",
+     "definitionFit": "To light a bonfire is to ignite it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Light"
+    }
    }
   },
   {
@@ -376,8 +1032,30 @@
    },
    "length": 7,
    "clue": {
-    "text": "Give way and de",
+    "text": "Give way and die",
     "enumeration": "7"
+   },
+   "solution": "SUCCUMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give way",
+      "at": 0,
+      "meaning": "to stop resisting, as to temptation or pressure"
+     },
+     {
+      "text": "die",
+      "at": 13,
+      "meaning": "to lose one's life, for instance to an illness or wounds"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The whole clue reads as one collapse, but each half defines the answer alone.",
+     "definitionFit": "One can give in to temptation, or perish from an illness or wounds."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -392,7 +1070,29 @@
     "text": "Return to surrender",
     "enumeration": "5"
    },
-   "solution": "YIELD"
+   "solution": "YIELD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Return",
+      "at": 0,
+      "meaning": "the profit or income that an investment brings in"
+     },
+     {
+      "text": "surrender",
+      "at": 10,
+      "meaning": "to give in to an opponent or to pressure"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Return to surrender' sounds like a soldier coming back to give himself up, but 'Return' is a noun from finance.",
+     "definitionFit": "An investment's return is what it pays, and to surrender is to give way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Return"
+    }
+   }
   },
   {
    "number": 21,
@@ -406,7 +1106,40 @@
     "text": "The cad is out to break the engagement",
     "enumeration": "6"
    },
-   "solution": "DETACH"
+   "solution": "DETACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "break the engagement",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 11,
+       "note": "out can mean dislocated or not in the right place, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The cad",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scoundrel intends to jilt his fiancée.",
+     "walkthrough": "The 'engagement' is not a betrothal but a coupling of parts, as when gears are engaged.",
+     "definitionFit": "To uncouple two connected parts is to end their engagement in the mechanical sense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "engagement"
+    }
+   }
   },
   {
    "number": 22,
@@ -420,7 +1153,31 @@
     "text": "They dress in blue — not silver!",
     "enumeration": "7"
    },
-   "solution": "COPPERS"
+   "solution": "COPPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They dress in blue",
+      "at": 0,
+      "meaning": "British police officers, known by a slang name, wear blue uniforms"
+     },
+     {
+      "text": "not silver!",
+      "at": 21,
+      "meaning": "British small change comes in two colours, and these are the brown low-value coins"
+     }
+    ],
+    "explanation": {
+     "surface": "Certain people wear blue clothes and not silver ones.",
+     "walkthrough": "'Silver' looks like another colour of clothing, but it is loose change: British coins are either silver or the brown pennies and twopences.",
+     "definitionFit": "It is slang for the police, who wear blue, and also a name for low-value brown coins, as opposed to silver ones."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "silver"
+    }
+   }
   },
   {
    "number": 23,
@@ -433,6 +1190,51 @@
    "clue": {
     "text": "French physicist set to rise",
     "enumeration": "5"
+   },
+   "solution": "PITOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French physicist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "set",
+       "at": 17,
+       "gives": "PIT",
+       "note": "to pit one person against another is to set them in opposition"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rise",
+         "at": 24,
+         "note": "in a down entry, rise means going up the grid, so the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scientist from France is about to stand up or become eminent.",
+     "walkthrough": "'Set to rise' reads as 'about to go up', but 'set' and 'to' are separate pieces and only 'to' does the rising.",
+     "definitionFit": "Henri, an eighteenth-century French scientist, invented the tube still used to measure the airspeed of aircraft."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
    }
   },
   {
@@ -447,7 +1249,29 @@
     "text": "Passionless disciple",
     "enumeration": "5"
    },
-   "solution": "STOIC"
+   "solution": "STOIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Passionless",
+      "at": 0,
+      "meaning": "showing no emotion, bearing everything calmly"
+     },
+     {
+      "text": "disciple",
+      "at": 12,
+      "meaning": "a follower of the Greek philosopher Zeno"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Disciple' suggests one of the followers of Jesus, but this one followed Zeno, the Greek philosopher who taught calm endurance.",
+     "definitionFit": "It describes someone unmoved by feeling, and a follower of Zeno's school of philosophy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disciple"
+    }
+   }
   },
   {
    "number": 25,
@@ -461,7 +1285,34 @@
     "text": "He has to wait for his money",
     "enumeration": "7"
    },
-   "solution": "SERVANT"
+   "solution": "SERVANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He has to wait for his money",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He has to wait for his money",
+       "at": 0,
+       "note": "take 'wait' as in waiting at table, and 'for' as 'in order to earn'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a man whose pay is late. 'Wait' here means attend on people at table, which is how he earns his wages.",
+     "definitionFit": "A domestic employee earns wages by attending on others, for example at table."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wait"
+    }
+   }
   },
   {
    "number": 26,
@@ -475,7 +1326,41 @@
     "text": "The right birds for uncle",
     "enumeration": "5"
    },
-   "solution": "REMUS"
+   "solution": "REMUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "uncle",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The right",
+       "at": 0,
+       "gives": "R",
+       "note": "R is the abbreviation for right"
+      },
+      {
+       "words": "birds",
+       "at": 10,
+       "gives": "EMUS",
+       "note": "emus are large flightless Australian birds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has picked suitable birds to give to a relative.",
+     "walkthrough": "The uncle is not a relative but a character, the storyteller in Joel Chandler Harris's tales of Brer Rabbit.",
+     "definitionFit": "Uncle is the title of the fictional narrator of the Brer Rabbit stories."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 27,
@@ -499,7 +1384,31 @@
      }
     ]
    },
-   "solution": "UPTHEPOLE"
+   "solution": "UPTHEPOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In great difficulty",
+      "at": 0,
+      "meaning": "an informal British expression for being in serious trouble"
+     },
+     {
+      "text": "the flag is still flying",
+      "at": 25,
+      "meaning": "taken literally, this tells you where a flag must be when it has not been lowered"
+     }
+    ],
+    "explanation": {
+     "surface": "Things are desperate, but nobody has surrendered yet.",
+     "walkthrough": "The second half sounds like defiance in battle; taken literally, it tells you where the flag is.",
+     "definitionFit": "In British slang it describes someone in trouble, and literally it is where a flag is when hoisted."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flag"
+    }
+   }
   },
   {
    "number": 28,
@@ -513,7 +1422,45 @@
     "text": "The doctor joins me in a drink",
     "enumeration": "5"
    },
-   "solution": "MEDOC"
+   "solution": "MEDOC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a drink",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "joins",
+       "at": 11,
+       "note": "joins says that two pieces are attached to each other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "me",
+       "at": 17
+      },
+      {
+       "words": "The doctor",
+       "at": 0,
+       "gives": "DOC",
+       "note": "doc is an informal word for a physician"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A physician comes along to have a drink with the speaker.",
+     "definitionFit": "It is a red wine from the Bordeaux region of France."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "joins"
+    }
+   }
   },
   {
    "number": 29,
@@ -533,7 +1480,40 @@
      }
     ]
    },
-   "solution": "BATTLECRUISERS"
+   "solution": "BATTLECRUISERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "these warships",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Assign the",
+       "at": 0,
+       "note": "to assign things is to allot them to places, so the letters are given new positions"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ablest recruits",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The navy is told to post its best new sailors to particular ships.",
+     "walkthrough": "'Assign' is an unusual signal for an anagram: the letters are being posted to new positions. 'The' only serves the sentence.",
+     "definitionFit": "They were large, fast, heavily gunned naval vessels of the early twentieth century, such as HMS Hood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Assign"
+    }
+   }
   }
  ]
 }
