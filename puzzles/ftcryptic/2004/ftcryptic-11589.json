@@ -75,6 +75,11 @@
     "answer": "MEANS",
     "sure": 95,
     "flag": false
+   },
+   "8-down": {
+    "answer": "SPENDER",
+    "sure": 98,
+    "flag": false
    }
   }
  },
@@ -417,14 +422,32 @@
    },
    "length": 7,
    "clue": {
-    "text": "Poet with money to burn? AICICIRIE",
+    "text": "Poet with money to burn?",
     "enumeration": "7"
    },
    "solution": "SPENDER",
-   "annotationWithheld": {
-    "why": "Held as 'Poet with money to burn? AICICIRIE': the last string is solution-grid OCR run into the clue, which likely ends at 'burn?' (double definition, SPENDER), but no scan confirms the print",
-    "clue": "Poet with money to burn? AICICIRIE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poet",
+      "at": 0,
+      "meaning": "Stephen, the English writer of the 1930s and a friend of W. H. Auden"
+     },
+     {
+      "text": "with money to burn",
+      "at": 5,
+      "meaning": "describes a person who has plenty of cash and gets through it freely; the question mark allows a description to stand for the person"
+     }
+    ],
+    "explanation": {
+     "surface": "A wealthy writer of verse has more cash than sense.",
+     "walkthrough": "It reads as one rich writer, but the clue splits after 'Poet': a surname comes first, then a person free with cash. Stephen Spender was an English poet of the 1930s, in Auden's circle.",
+     "definitionFit": "One half is the surname of an English writer of verse, the other a person who gets through cash freely."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Poet"
+    }
    }
   },
   {
@@ -1054,14 +1077,62 @@
    },
    "length": 6,
    "clue": {
-    "text": "He admits a ship left to cause trouble cause trouble",
+    "text": "He admits a ship left to cause trouble",
     "enumeration": "6"
    },
    "solution": "HASSLE",
-   "annotationWithheld": {
-    "why": "Held as 'He admits a ship left to cause trouble cause trouble': the closing words are printed twice, likely an OCR repeat (H(A SS L)E), but no scan confirms the print",
-    "clue": "He admits a ship left to cause trouble cause trouble",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cause trouble",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "admits",
+       "at": 3,
+       "note": "to admit is to let in, so one piece opens up and takes others inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "He",
+       "at": 0
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 10
+        },
+        {
+         "words": "ship",
+         "at": 12,
+         "gives": "SS",
+         "note": "SS stands for steamship, the prefix to many a vessel's name"
+        },
+        {
+         "words": "left",
+         "at": 17,
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man confesses that a vessel set sail in order to stir things up.",
+     "walkthrough": "'Admits' looks like a confession and 'left' like a departure; here the first means 'lets in' and the second is only a direction.",
+     "definitionFit": "To pester or bother someone is to make difficulties for them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "admits"
+    }
    }
   },
   {
