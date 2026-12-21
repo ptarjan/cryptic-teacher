@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-15",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "BLAMEWORTHY",
    "2-down": "ACRIMONY",
@@ -50,8 +50,18 @@
    "27-across": "ARIEL",
    "28-across": "TOY",
    "29-across": "CLOTHESPEGS"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "BEARSOUT",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +75,40 @@
     "text": "By law mother might be culpable",
     "enumeration": "11"
    },
-   "solution": "BLAMEWORTHY"
+   "solution": "BLAMEWORTHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "culpable",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might be",
+       "at": 14,
+       "note": "might be suggests these letters could become something else once rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "By law mother",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parent may be to blame in the eyes of the courts.",
+     "walkthrough": "'By law mother' hints at a mother-in-law or a legal guilty party, but the three words are only there for their eleven letters.",
+     "definitionFit": "Someone culpable deserves censure for what went wrong."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "law"
+    }
+   }
   },
   {
    "number": 1,
@@ -85,7 +128,31 @@
      }
     ]
    },
-   "solution": "BEARSOUT"
+   "solution": "BEARSOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Confirms",
+      "at": 0,
+      "meaning": "supports a story or shows it to be true, as evidence does"
+     },
+     {
+      "text": "what Goldilocks found",
+      "at": 9,
+      "meaning": "the fairy-tale girl entered a cottage whose furry owners were not at home"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone verifies the discovery Goldilocks made in the fairy tale.",
+     "walkthrough": "In the story the three owners of the cottage had gone for a walk, so the discovery was that they were not in.",
+     "definitionFit": "Evidence that confirms a claim supports it; and Goldilocks came upon a house whose three furry owners were away."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "found"
+    }
+   }
   },
   {
    "number": 2,
@@ -99,7 +166,44 @@
     "text": "Bitterness shown by Army CO, in trouble",
     "enumeration": "8"
    },
-   "solution": "ACRIMONY"
+   "solution": "ACRIMONY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bitterness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "trouble",
+       "at": 32,
+       "note": "trouble is disturbance or disorder, so these letters are thrown out of their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Army CO",
+       "at": 20
+      },
+      {
+       "words": "in",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A commanding officer facing problems reveals some resentment.",
+     "walkthrough": "'In trouble' looks like one phrase signalling the anagram, but 'in' is needed for its letters. CO is a commanding officer, used here just as printed.",
+     "definitionFit": "Both nouns name ill feeling or harshness, as in a divorce full of rancour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 3,
@@ -113,7 +217,44 @@
     "text": "Dis duck — or dat?",
     "enumeration": "5"
    },
-   "solution": "EIDER"
+   "solution": "EIDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dis duck",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "EIDER",
+     "indicators": [
+      {
+       "text": "dat",
+       "at": 14,
+       "note": "dat is 'that' in an accent that turns 'th' into 'd', so a word is to be spoken the same way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "or",
+       "at": 11,
+       "gives": "EITHER",
+       "note": "or offers a choice between two things, as does the word that usually partners it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speaker with a strong accent asks which of two ducks is meant.",
+     "walkthrough": "The speaker says 'dis' and 'dat' for 'this' and 'that', and would treat the 'th' of any other word the same way.",
+     "definitionFit": "It is a sea duck whose soft down fills quilts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dat"
+    }
+   }
   },
   {
    "number": 4,
@@ -127,7 +268,35 @@
     "text": "A plot that should ultimately bear fruit",
     "enumeration": "7"
    },
-   "solution": "ORCHARD"
+   "solution": "ORCHARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A plot that should ultimately bear fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A plot that should ultimately bear fruit",
+       "at": 0,
+       "note": "the plot is a piece of ground, and the fruit is the kind that is picked and eaten"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A conspiracy ought to succeed in the end.",
+     "walkthrough": "A scheme that bears fruit is one that succeeds; take both 'plot' and 'fruit' literally and it is a piece of land.",
+     "definitionFit": "Land planted with apple or cherry trees should yield a crop in time."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "plot"
+    }
+   }
   },
   {
    "number": 5,
@@ -141,7 +310,47 @@
     "text": "I am included in exchanges of invective",
     "enumeration": "7"
    },
-   "solution": "TIRADES"
+   "solution": "TIRADES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "invective",
+      "at": 30,
+      "note": "invective is abusive language in general; the answer is plural, outbursts of it"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "am included in",
+       "at": 2,
+       "note": "being included in something means sitting inside it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "exchanges",
+       "at": 17,
+       "gives": "TRADES",
+       "note": "to exchange goods is to trade them, so exchanges are trades"
+      },
+      {
+       "words": "I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker is caught up in a slanging match.",
+     "walkthrough": "'Exchanges of invective' sounds like one phrase, a slanging match; split it, and the exchanges are commercial.",
+     "definitionFit": "Long, angry, abusive speeches are what invective consists of."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "exchanges"
+    }
+   }
   },
   {
    "number": 6,
@@ -155,7 +364,35 @@
     "text": "A shaver of today-or tomorrow?",
     "enumeration": "9"
    },
-   "solution": "YOUNGSTER"
+   "solution": "YOUNGSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A shaver of today-or tomorrow?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A shaver of today-or tomorrow?",
+       "at": 0,
+       "note": "a shaver is an old informal word for a lad, and a lad will in time need a razor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is putting off using a razor until the next day.",
+     "walkthrough": "'Shaver' is used twice over: 'young shaver' is an old-fashioned name for a boy, who is too young for a razor today but will use one later.",
+     "definitionFit": "A boy is called a 'young shaver' now, and will be shaving his chin when he grows up."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shaver"
+    }
+   }
   },
   {
    "number": 7,
@@ -169,7 +406,35 @@
     "text": "Blade used by a cutter perhaps",
     "enumeration": "3"
    },
-   "solution": "OAR"
+   "solution": "OAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blade used by a cutter perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Blade used by a cutter perhaps",
+       "at": 0,
+       "note": "a cutter is a kind of boat, and a blade is the flat part that goes in the water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person who cuts things for a living uses a sharp knife.",
+     "walkthrough": "'Blade' and 'cutter' suggest knives and tailors; both belong on the water, a cutter being a ship's boat that may be rowed.",
+     "definitionFit": "Rowers call it a blade, and a crew uses it to pull a boat such as a cutter through the water."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cutter"
+    }
+   }
   },
   {
    "number": 7,
@@ -183,7 +448,46 @@
     "text": "Hungry boy-or about to be",
     "enumeration": "6"
    },
-   "solution": "OLIVER"
+   "solution": "OLIVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hungry boy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 14,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "or",
+       "at": 11
+      },
+      {
+       "words": "to be",
+       "at": 20,
+       "gives": "LIVE",
+       "note": "to be is to exist, or to live"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boy is starving, or will be before long.",
+     "walkthrough": "'About to be' reads as 'on the point of being'; break it after 'about'. The boy is the workhouse orphan in Dickens who asks for more.",
+     "definitionFit": "Dickens's orphan Twist is famously hungry, asking for more gruel in the workhouse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 8,
@@ -197,7 +501,50 @@
     "text": "Black rock from Reg of uncertain age",
     "enumeration": "6"
    },
-   "solution": "REGGAE"
+   "solution": "REGGAE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Black rock",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Reg",
+       "at": 16
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "uncertain",
+         "at": 23,
+         "note": "uncertain means not fixed or settled, so the order of these letters is open to change"
+        }
+       ],
+       "parts": [
+        {
+         "words": "age",
+         "at": 33
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man named Reg, whose years are unknown, supplies a dark stone.",
+     "walkthrough": "'Black rock' suggests basalt or coal; the rock here is music.",
+     "definitionFit": "It is popular music with a strong beat, created by black musicians in Jamaica."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rock"
+    }
+   }
   },
   {
    "number": 9,
@@ -211,7 +558,45 @@
     "text": "A creditor I would shortly make bitter",
     "enumeration": "5"
    },
-   "solution": "ACRID"
+   "solution": "ACRID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bitter",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "creditor",
+       "at": 2,
+       "gives": "CR",
+       "note": "CR is the bookkeeping abbreviation for creditor"
+      },
+      {
+       "words": "I would shortly",
+       "at": 11,
+       "gives": "ID",
+       "note": "'I would' in its short form is I'd"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker would soon cause resentment in someone who is owed money.",
+     "walkthrough": "'Shortly' looks like 'soon', but it asks for the contracted form of the words before it.",
+     "definitionFit": "Both describe a sharp, harsh taste or smell, or a sharp tone of voice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shortly"
+    }
+   }
   },
   {
    "number": 10,
@@ -225,7 +610,41 @@
     "text": "Many awakening us with their revels",
     "enumeration": "9"
    },
-   "solution": "CAROUSING"
+   "solution": "CAROUSING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "their revels",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Many",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred, which stands for many"
+      },
+      {
+       "words": "awakening us",
+       "at": 5,
+       "gives": "AROUSING",
+       "note": "awakening people is rousing them from sleep"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Noisy partygoers are waking the neighbours.",
+     "walkthrough": "The surface fits the answer well: the revellers are the ones who wake us. 'Us' only completes the phrase and gives no letters of its own.",
+     "definitionFit": "Revels are noisy, drunken merrymaking."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Many"
+    }
+   }
   },
   {
    "number": 11,
@@ -239,7 +658,48 @@
     "text": "Soviet city may be just a spot in the desert",
     "enumeration": "9"
    },
-   "solution": "SAMARKAND"
+   "solution": "SAMARKAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soviet city",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "in says that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the desert",
+       "at": 34,
+       "gives": "SAND",
+       "note": "sand is what a desert is largely made of, and the sands is a name for one"
+      },
+      {
+       "words": "just a spot",
+       "at": 19,
+       "gives": "AMARK",
+       "note": "a spot is a mark, here with its article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A city in the USSR might be a mere dot in a vast dry region.",
+     "walkthrough": "The puzzle dates from the 1980s, when this Silk Road city in Uzbekistan was still in the USSR.",
+     "definitionFit": "This ancient Silk Road city in Uzbekistan belonged to the USSR when the clue was written."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spot"
+    }
+   }
   },
   {
    "number": 12,
@@ -253,7 +713,39 @@
     "text": "Miss Garbo was unusually great",
     "enumeration": "5"
    },
-   "solution": "GRETA"
+   "solution": "GRETA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Miss Garbo",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unusually",
+       "at": 15,
+       "note": "unusually means not in the normal way, so these letters are not in their normal order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "great",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The film star Garbo was exceptionally good.",
+     "definitionFit": "Garbo, the Swedish star of silent and early sound films, had this first name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unusually"
+    }
+   }
   },
   {
    "number": 13,
@@ -267,7 +759,71 @@
     "text": "Anonymous male making a come-back in nude variety",
     "enumeration": "7"
    },
-   "solution": "UNNAMED"
+   "solution": "UNNAMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anonymous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 34,
+       "note": "in says that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "variety",
+         "at": 42,
+         "note": "variety suggests a different version, so these letters appear in a varied order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nude",
+         "at": 37
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "making a come-back",
+         "at": 15,
+         "note": "coming back is returning the way one went, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "male",
+         "at": 10,
+         "gives": "MAN",
+         "note": "a male person is a man"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unidentified man returns to the stage in a naked revue.",
+     "walkthrough": "'Variety' suggests a music-hall show, the old British theatre of mixed acts, but it only signals an anagram.",
+     "definitionFit": "Someone anonymous has not had their identity given."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "variety"
+    }
+   }
   },
   {
    "number": 14,
@@ -281,7 +837,51 @@
     "text": "Roman ruin with style of kings",
     "enumeration": "9"
    },
-   "solution": "MONARCHIC"
+   "solution": "MONARCHIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of kings",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ruin",
+         "at": 6,
+         "note": "a ruin is something that has collapsed, so these letters have fallen out of place"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Roman",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "style",
+       "at": 16,
+       "gives": "CHIC",
+       "note": "chic is stylishness, especially in dress"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient building in Rome has a regal look.",
+     "walkthrough": "'Style of kings' reads as one phrase, a regal manner; the style and the kings do separate jobs.",
+     "definitionFit": "The adjective describes what belongs to a sovereign or to rule by one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ruin"
+    }
+   }
   },
   {
    "number": 15,
@@ -295,7 +895,30 @@
     "text": "Gets harder scenes to play",
     "enumeration": "4"
    },
-   "solution": "SETS"
+   "solution": "SETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gets harder",
+      "at": 0,
+      "meaning": "becomes firm, as jelly or concrete does"
+     },
+     {
+      "text": "scenes to play",
+      "at": 12,
+      "meaning": "the scenery built for actors to perform in"
+     }
+    ],
+    "explanation": {
+     "surface": "An actor is given more difficult parts of the drama to perform.",
+     "walkthrough": "It reads as one sentence about a struggling actor; divide it after 'harder', which means more solid, not more difficult.",
+     "definitionFit": "Concrete that hardens does this; and stage scenery, where a play is acted, goes by the same word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "harder"
+    }
+   }
   },
   {
    "number": 16,
@@ -309,7 +932,41 @@
     "text": "Two music-makers dance",
     "enumeration": "8"
    },
-   "solution": "HORNPIPE"
+   "solution": "HORNPIPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dance",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Two music-makers",
+       "at": 0,
+       "gives": "HORN",
+       "note": "a horn is a brass or animal-horn instrument that makes music"
+      },
+      {
+       "words": "Two music-makers",
+       "at": 0,
+       "gives": "PIPE",
+       "note": "a pipe is a simple wind instrument"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pair of musicians take to the floor.",
+     "walkthrough": "The music-makers are instruments, not players, and 'dance' is a noun.",
+     "definitionFit": "It is a lively solo dance traditionally associated with sailors."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "music-makers"
+    }
+   }
   },
   {
    "number": 17,
@@ -323,7 +980,40 @@
     "text": "Doesn't play for a new flat, sued",
     "enumeration": "8"
    },
-   "solution": "DEFAULTS"
+   "solution": "DEFAULTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Doesn't play",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "new",
+       "at": 19,
+       "note": "new suggests a fresh version, so these letters are given a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "flat, sued",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician goes to court over an apartment instead of performing.",
+     "walkthrough": "The comma splits the letters needed, and the 'a' before 'new' adds nothing to them.",
+     "definitionFit": "A player who fails to turn up for a match forfeits it by not playing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flat"
+    }
+   }
   },
   {
    "number": 18,
@@ -337,7 +1027,31 @@
     "text": "A complication that naturally goes against the grain",
     "enumeration": "4"
    },
-   "solution": "KNOT"
+   "solution": "KNOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A complication",
+      "at": 0,
+      "meaning": "a tangle or a problem that is hard to undo"
+     },
+     {
+      "text": "that naturally goes against the grain",
+      "at": 15,
+      "meaning": "a hard lump in timber, where a branch grew and the lines of the wood are interrupted"
+     }
+    ],
+    "explanation": {
+     "surface": "A difficulty arises that is contrary to one's nature.",
+     "walkthrough": "'Goes against the grain' usually means 'is contrary to one's instincts'; here the grain is that of real wood, and 'naturally' means by growth.",
+     "definitionFit": "A tangle is a complication, and the hard patch where a branch joined the trunk crosses the wood's natural lines."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "grain"
+    }
+   }
   },
   {
    "number": 19,
@@ -351,7 +1065,40 @@
     "text": "Storm ruined a party",
     "enumeration": "7"
    },
-   "solution": "TORNADO"
+   "solution": "TORNADO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Storm",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "ruined",
+       "at": 6,
+       "gives": "TORN",
+       "note": "something torn is ripped, and so spoiled"
+      },
+      {
+       "words": "a party",
+       "at": 13,
+       "gives": "ADO",
+       "note": "a do is an informal British term for a party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bad weather spoiled a celebration.",
+     "definitionFit": "It is a violent storm with a funnel of whirling wind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "party"
+    }
+   }
   },
   {
    "number": 20,
@@ -365,7 +1112,35 @@
     "text": "He reformed under the influence of spirits",
     "enumeration": "7"
    },
-   "solution": "SCROOGE"
+   "solution": "SCROOGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He reformed under the influence of spirits",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He reformed under the influence of spirits",
+       "at": 0,
+       "note": "the spirits are ghosts, who visit a miser at Christmas and change his ways"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man mends his ways while drunk.",
+     "walkthrough": "'Under the influence' suggests drink, the last thing to reform anyone. The spirits are the ghosts in Dickens's 'A Christmas Carol'.",
+     "definitionFit": "Dickens's miser became generous after Christmas ghosts visited him."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spirits"
+    }
+   }
   },
   {
    "number": 20,
@@ -379,7 +1154,31 @@
     "text": "Make your mark as a non runner?",
     "enumeration": "7"
    },
-   "solution": "SCRATCH"
+   "solution": "SCRATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make your mark",
+      "at": 0,
+      "meaning": "to leave a line on a surface with something sharp, such as a nail"
+     },
+     {
+      "text": "a non runner",
+      "at": 18,
+      "meaning": "a horse withdrawn from a race before the start"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is urged to succeed despite not taking part in the race.",
+     "walkthrough": "'Make your mark' usually means to become a success; here it is a literal mark on a surface. The other sense is from horse racing.",
+     "definitionFit": "To mark a surface with a nail is one sense; a horse withdrawn before the race is another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mark"
+    }
+   }
   },
   {
    "number": 21,
@@ -393,7 +1192,35 @@
     "text": "Lot of Arabs",
     "enumeration": "6"
    },
-   "solution": "KISMET"
+   "solution": "KISMET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lot of Arabs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lot of Arabs",
+       "at": 0,
+       "note": "a lot here is what fortune hands out to a person, not a large number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a large crowd of people from Arabia.",
+     "walkthrough": "'Lot' means destiny, as in 'one's lot in life'. The word wanted reached English through Turkish from Arabic.",
+     "definitionFit": "It is a word of Arabic origin for fate, one's lot in life."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Lot"
+    }
+   }
   },
   {
    "number": 22,
@@ -407,7 +1234,29 @@
     "text": "Contemptible disease",
     "enumeration": "6"
    },
-   "solution": "SCURVY"
+   "solution": "SCURVY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Contemptible",
+      "at": 0,
+      "meaning": "mean and worthy of scorn, as in a low trick"
+     },
+     {
+      "text": "disease",
+      "at": 13,
+      "meaning": "an illness caused by lack of vitamin C, once common among sailors"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one description of a nasty illness; cut it in two and each word means the same thing.",
+     "definitionFit": "A mean trick can be called this, and so is the illness sailors suffered for want of fresh fruit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Contemptible"
+    }
+   }
   },
   {
    "number": 23,
@@ -421,7 +1270,41 @@
     "text": "Risk having a dog at home",
     "enumeration": "5"
    },
-   "solution": "INCUR"
+   "solution": "INCUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Risk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "at home",
+       "at": 18,
+       "gives": "IN",
+       "note": "someone who is at home is in"
+      },
+      {
+       "words": "a dog",
+       "at": 12,
+       "gives": "CUR",
+       "note": "a cur is a mongrel or bad-tempered dog"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Keeping a pet in the house may be dangerous.",
+     "walkthrough": "'Risk' looks like a noun here, but the definition is the verb.",
+     "definitionFit": "To risk a penalty or someone's anger is to make oneself liable to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Risk"
+    }
+   }
   },
   {
    "number": 24,
@@ -434,6 +1317,12 @@
    "clue": {
     "text": "Organ rota for Pacific Isle",
     "enumeration": "9"
+   },
+   "solution": "RAROTONGA",
+   "annotationWithheld": {
+    "why": "Organ rota for Pacific Isle (9): the scan prints exactly this. The answer is an anagram of 'Organ rota' defined by 'Pacific Isle', but no word signals the anagram; 'for' only links.",
+    "clue": "Organ rota for Pacific Isle",
+    "answer": "RAROTONGA"
    }
   },
   {
@@ -448,7 +1337,41 @@
     "text": "Groups of mates",
     "enumeration": "5"
    },
-   "solution": "TEAMS"
+   "solution": "TEAMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Groups of mates",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Groups of",
+       "at": 0,
+       "note": "groups of letters can be put together in different arrangements, so these are regrouped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mates",
+       "at": 10
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Several bands of friends are gathered.",
+     "walkthrough": "The whole clue does two jobs: it describes the answer, while its last word also supplies the letters.",
+     "definitionFit": "People on the same side are mates, and together they form a side."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Groups"
+    }
+   }
   },
   {
    "number": 26,
@@ -468,7 +1391,31 @@
      }
     ]
    },
-   "solution": "MARCHPAST"
+   "solution": "MARCHPAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hold a parade",
+      "at": 0,
+      "meaning": "to have troops file in front of a saluting officer; the answer is the noun for such an event"
+     },
+     {
+      "text": "now that April's here",
+      "at": 14,
+      "meaning": "once April has begun, the month before it is over"
+     }
+    ],
+    "explanation": {
+     "surface": "Spring has arrived, so it is time for a procession.",
+     "walkthrough": "'Now that April's here' echoes Browning's 'Oh, to be in England now that April's there'. Think which month has just ended.",
+     "definitionFit": "Troops file by a saluting officer at such a parade; and once April comes, the previous month is over."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "April's"
+    }
+   }
   },
   {
    "number": 27,
@@ -482,7 +1429,58 @@
     "text": "A character in \"The Tempest\"-or one in \"Lear\" perhaps",
     "enumeration": "5"
    },
-   "solution": "ARIEL"
+   "solution": "ARIEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A character in \"The Tempest\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 36,
+       "note": "in says that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 46,
+         "note": "perhaps suggests one possibility among several, so these letters may be arranged another way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lear",
+         "at": 40
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 32,
+       "gives": "I",
+       "note": "the Roman numeral for one is I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Shakespearean figure appears in one play or possibly another.",
+     "walkthrough": "'Lear' looks like a second Shakespeare play in which the character appears, but only its letters matter.",
+     "definitionFit": "This airy spirit serves the magician Prospero in Shakespeare's play."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lear"
+    }
+   }
   },
   {
    "number": 28,
@@ -496,7 +1494,44 @@
     "text": "An amusing letter from Toby",
     "enumeration": "3"
    },
-   "solution": "TOY"
+   "solution": "TOY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An amusing",
+      "at": 0,
+      "note": "a noun such as 'thing' has to be understood after these words"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "letter from",
+       "at": 11,
+       "note": "a letter is taken away from the word that comes next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Toby",
+       "at": 23
+      },
+      {
+       "gives": "B"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Toby has written something funny to a friend.",
+     "walkthrough": "'Letter' looks like correspondence, but it is one of the alphabet. The clue does not say which one goes, and 'An amusing' is a loose definition, wanting a noun such as 'thing'.",
+     "definitionFit": "A plaything is an object meant for amusing a child."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 29,
@@ -516,7 +1551,35 @@
      }
     ]
    },
-   "solution": "CLOTHESPEGS"
+   "solution": "CLOTHESPEGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clippers of the line?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Clippers of the line?",
+       "at": 0,
+       "note": "the line is one hung with washing, and the clippers are things that clip on to it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fast sailing ships belong to a shipping company.",
+     "walkthrough": "'Clippers' and 'line' suggest sailing ships and a shipping company; the line is in the garden on washing day.",
+     "definitionFit": "They clip wet laundry to a washing line so that it can dry."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Clippers"
+    }
+   }
   }
  ]
 }
