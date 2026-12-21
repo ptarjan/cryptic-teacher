@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-08",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 24 answers the paper printed; printed-crossing fills: 13-across",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "29 entries, 52 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "1-across": "PURITY",
    "2-down": "REREDOS",
@@ -46,6 +46,9 @@
    "26-across": "ATTACH"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,7 +62,48 @@
     "text": "Shame about the old City of Innocence",
     "enumeration": "6"
    },
-   "solution": "PURITY"
+   "solution": "PURITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Innocence",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Shame",
+       "at": 0,
+       "gives": "PITY",
+       "note": "a pity is a shame, as in 'what a shame'"
+      },
+      {
+       "words": "the old City",
+       "at": 12,
+       "gives": "UR",
+       "note": "Ur was an ancient city of Mesopotamia, a crossword regular"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is sad what became of an ancient town once known for its goodness.",
+     "walkthrough": "'City of Innocence' reads like a grand title for a place; cut it after 'City', and the last word stands alone as the definition.",
+     "definitionFit": "Someone innocent is unstained by sin, which is moral cleanness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 1,
@@ -72,6 +116,49 @@
    "clue": {
     "text": "Lady Swan takes church money",
     "enumeration": "5"
+   },
+   "solution": "PENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "money",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 10,
+       "note": "taking something on means gaining it, so the next piece is added"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lady Swan",
+       "at": 0,
+       "gives": "PEN",
+       "note": "a female swan is called a pen"
+      },
+      {
+       "words": "church",
+       "at": 16,
+       "gives": "CE",
+       "note": "CE is the abbreviation for Church of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A titled woman steals from the collection plate.",
+     "walkthrough": "'Lady Swan' looks like an aristocrat, but it means the female bird, whose mate is a cob.",
+     "definitionFit": "Small British coins, a hundred to the pound."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Lady"
+    }
    }
   },
   {
@@ -86,7 +173,58 @@
     "text": "Revolutionary rambling rose covering screen",
     "enumeration": "7"
    },
-   "solution": "REREDOS"
+   "solution": "REREDOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "screen",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "covering",
+       "at": 28,
+       "note": "covering means enclosing, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rambling",
+         "at": 14,
+         "note": "rambling means wandering about, so letters stray from their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rose",
+         "at": 23
+        }
+       ]
+      },
+      {
+       "words": "Revolutionary",
+       "at": 0,
+       "gives": "RED",
+       "note": "a red is a communist or left-wing revolutionary"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An extraordinary new climbing plant spreads over a garden partition.",
+     "walkthrough": "A rambling rose is a climbing garden plant, so 'screen' suggests a trellis; the one wanted stands in a church.",
+     "definitionFit": "An ornamental partition of stone or wood behind a church altar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rambling"
+    }
+   }
   },
   {
    "number": 3,
@@ -100,7 +238,58 @@
     "text": "Bore informed about a tree that's crooked",
     "enumeration": "9"
    },
-   "solution": "TOLERATED"
+   "solution": "TOLERATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bore",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 14,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "informed",
+       "at": 5,
+       "gives": "TOLD",
+       "note": "to have informed someone is to have told them"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "that's crooked",
+         "at": 27,
+         "note": "something crooked is bent out of shape, so letters are put out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a tree",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tedious person has been given news of a bent trunk.",
+     "walkthrough": "'Bore' looks like a dull person, but it is the past tense of 'bear', as in 'she bore the pain'.",
+     "definitionFit": "To have borne something is to have put up with it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bore"
+    }
+   }
   },
   {
    "number": 4,
@@ -113,6 +302,39 @@
    "clue": {
     "text": "Awful rotter gives sharp reply",
     "enumeration": "6"
+   },
+   "solution": "RETORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sharp reply",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Awful",
+       "at": 0,
+       "note": "something awful is in a bad state, so the letters are thrown into disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rotter",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thoroughly nasty man answers someone curtly.",
+     "definitionFit": "A quick, cutting answer to a remark or accusation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rotter"
+    }
    }
   },
   {
@@ -127,7 +349,57 @@
     "text": "Expel about six, etc., stupidly",
     "enumeration": "5"
    },
-   "solution": "EVICT"
+   "solution": "EVICT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Expel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "stupidly",
+         "at": 23,
+         "note": "stupidly suggests that something is done wrongly, so letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "etc.",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "words": "six",
+       "at": 12,
+       "gives": "VI",
+       "note": "VI is the Roman numeral for six"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A school foolishly throws out around half a dozen pupils and others.",
+     "definitionFit": "To throw someone out, especially a tenant from a property."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 6,
@@ -141,7 +413,58 @@
     "text": "Observe it's freely admitted to be corpulence",
     "enumeration": "7"
    },
-   "solution": "OBESITY"
+   "solution": "OBESITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "corpulence",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "admitted",
+       "at": 20,
+       "note": "admitted means let in, so one piece is allowed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Observe",
+       "at": 0,
+       "gives": "OBEY",
+       "note": "to observe a rule or law is to obey it"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "freely",
+         "at": 13,
+         "note": "freely suggests no fixed order, so letters may move around"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it's",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Note that people openly confess that this is fatness.",
+     "walkthrough": "'Observe' suggests looking or remarking; the sense needed is the one in 'observe the speed limit'.",
+     "definitionFit": "The condition of being extremely overweight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "admitted"
+    }
+   }
   },
   {
    "number": 7,
@@ -155,7 +478,66 @@
     "text": "Provisional bazaars one dropped in to test",
     "enumeration": "9"
    },
-   "solution": "TEMPORARY"
+   "solution": "TEMPORARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Provisional",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in to",
+       "at": 32,
+       "note": "going in to something means ending up inside it, so one piece holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "test",
+       "at": 38,
+       "gives": "TRY",
+       "note": "to try something is to test it"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "dropped",
+         "at": 24,
+         "note": "dropped means let go, so something is left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bazaars",
+         "at": 12,
+         "gives": "EMPORIA",
+         "note": "emporia are large shops or markets, the plural of emporium"
+        },
+        {
+         "words": "one",
+         "at": 20,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called at a few makeshift markets to try them out.",
+     "walkthrough": "'One dropped in to test' reads as a casual visit; break it after 'dropped', since 'in to' does a separate job.",
+     "definitionFit": "Something provisional is meant to serve only for the time being."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dropped"
+    }
+   }
   },
   {
    "number": 8,
@@ -169,7 +551,57 @@
     "text": "Some silly girl enters, furiously",
     "enumeration": "7"
    },
-   "solution": "ANGRILY"
+   "solution": "ANGRILY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "furiously",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "enters",
+       "at": 16,
+       "note": "entering means going inside, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Some",
+       "at": 0,
+       "gives": "ANY",
+       "note": "any can stand for some, as in 'have you any money?'"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "silly",
+         "at": 5,
+         "note": "silly suggests a muddled state, so letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "girl",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A foolish young woman storms into the room in a temper.",
+     "definitionFit": "Both adverbs describe acting in a rage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "silly"
+    }
+   }
   },
   {
    "number": 9,
@@ -183,7 +615,58 @@
     "text": "Delia involved Messrs. French in predicament",
     "enumeration": "7"
    },
-   "solution": "DILEMMA"
+   "solution": "DILEMMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "predicament",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 30,
+       "note": "in tells us that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "involved",
+         "at": 6,
+         "note": "involved can mean complicated or tangled, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Delia",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "Messrs. French",
+       "at": 15,
+       "gives": "MM",
+       "note": "MM is the French abbreviation for Messieurs, the equivalent of Messrs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Delia has landed some men named French in an awkward situation.",
+     "walkthrough": "'Messrs. French' looks like a pair of men with that surname, but it asks for the abbreviation used in France.",
+     "definitionFit": "An awkward situation, strictly one with a choice between two unwelcome options."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 10,
@@ -197,7 +680,41 @@
     "text": "Compel to study tax",
     "enumeration": "9"
    },
-   "solution": "CONSTRAIN"
+   "solution": "CONSTRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Compel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "study",
+       "at": 10,
+       "gives": "CON",
+       "note": "to con is an old verb meaning to study or learn by heart"
+      },
+      {
+       "words": "tax",
+       "at": 16,
+       "gives": "STRAIN",
+       "note": "to tax someone's patience is to strain it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is forced to learn about the revenue system.",
+     "walkthrough": "'Tax' suggests the Revenue, but it is the verb meaning to make heavy demands on.",
+     "definitionFit": "To force someone into a course of action."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tax"
+    }
+   }
   },
   {
    "number": 11,
@@ -211,7 +728,69 @@
     "text": "Newcomer in marquee rings Fred back",
     "enumeration": "10"
    },
-   "solution": "TENDERFOOT"
+   "solution": "TENDERFOOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Newcomer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in tells us that something is placed inside another piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "marquee",
+       "at": 12,
+       "gives": "TENT",
+       "note": "a marquee is a large tent used for outdoor events"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "back",
+           "at": 31,
+           "note": "back signals that a piece is read from right to left"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Fred",
+           "at": 26
+          }
+         ]
+        },
+        {
+         "words": "rings",
+         "at": 20,
+         "gives": "OO",
+         "note": "two letters O look like a pair of rings"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A new arrival at an outdoor event telephones Fred, returning his call.",
+     "walkthrough": "'Rings' looks like a verb, someone returning a telephone call; it is a plural noun describing the shape of two letters.",
+     "definitionFit": "A word from the American West for a novice not yet hardened to ranch life."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rings"
+    }
+   }
   },
   {
    "number": 12,
@@ -224,6 +803,54 @@
    "clue": {
     "text": "Figure one gets cold before performing",
     "enumeration": "4"
+   },
+   "solution": "ICON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Figure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 21,
+       "note": "before gives the order, so what precedes it is written first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 7,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "cold",
+       "at": 16,
+       "gives": "C",
+       "note": "C is the abbreviation for cold, as on a tap"
+      },
+      {
+       "words": "performing",
+       "at": 28,
+       "gives": "ON",
+       "note": "an actor who is performing is on, that is, on stage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person the performer resembles catches a chill just ahead of a show.",
+     "walkthrough": "'Figure one' looks like a caption under a diagram; separate the two words, as only the first is the definition.",
+     "definitionFit": "A sacred image or statue, such as a painted saint in an Orthodox church."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Figure"
+    }
    }
   },
   {
@@ -238,7 +865,58 @@
     "text": "Start touching sweetheart in street",
     "enumeration": "5"
    },
-   "solution": "ONSET"
+   "solution": "ONSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Start",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "touching",
+       "at": 6,
+       "gives": "ON",
+       "note": "touching can mean concerning, and so can on"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 26,
+         "note": "in tells us that one piece is placed inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "street",
+         "at": 29,
+         "gives": "ST"
+        },
+        {
+         "words": "sweetheart",
+         "at": 15,
+         "gives": "E",
+         "note": "the heart, or middle letter, of the word 'sweet' is E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone begins to caress a loved one in public.",
+     "walkthrough": "'Sweetheart' has to be split as 'sweet heart', a crossword convention for the central letter of 'sweet'.",
+     "definitionFit": "The beginning of something, such as winter or an illness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sweetheart"
+    }
+   }
   },
   {
    "number": 13,
@@ -252,7 +930,58 @@
     "text": "Grenada cocktail found in Old English drink",
     "enumeration": "9"
    },
-   "solution": "ORANGEADE"
+   "solution": "ORANGEADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drink",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 17,
+       "note": "found in tells us that one piece is located inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Old English",
+       "at": 26,
+       "gives": "OE",
+       "note": "OE is the abbreviation for Old English, the language of Beowulf"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "cocktail",
+         "at": 8,
+         "note": "a cocktail is a mixture, so letters are mixed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Grenada",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Caribbean mixture turns up in a traditional tipple from England.",
+     "walkthrough": "'Old English drink' suggests mead or ale; 'Old English' is the language, and the drink is a soft one.",
+     "definitionFit": "A fizzy or still soft beverage flavoured with citrus fruit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cocktail"
+    }
+   }
   },
   {
    "number": 14,
@@ -266,7 +995,39 @@
     "text": "Dog leash may tangle",
     "enumeration": "8"
    },
-   "solution": "SEALYHAM"
+   "solution": "SEALYHAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dog",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "tangle",
+       "at": 14,
+       "note": "things that tangle get twisted together, so letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "leash may",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The lead used for walking a pet is liable to get knotted.",
+     "definitionFit": "A small, short-legged white terrier breed that comes from Wales."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tangle"
+    }
+   }
   },
   {
    "number": 15,
@@ -280,7 +1041,48 @@
     "text": "One attacking fool has trouble with six-footer",
     "enumeration": "9"
    },
-   "solution": "ASSAILANT"
+   "solution": "ASSAILANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One attacking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fool",
+       "at": 14,
+       "gives": "ASS",
+       "note": "an ass is a foolish person"
+      },
+      {
+       "words": "trouble",
+       "at": 23,
+       "gives": "AIL",
+       "note": "to ail is to trouble, as in 'what ails you?'"
+      },
+      {
+       "words": "six-footer",
+       "at": 36,
+       "gives": "ANT",
+       "note": "an ant is an insect, so it has six feet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An idiot who picks a fight finds a very tall man hard to handle.",
+     "walkthrough": "'Six-footer' looks like a tall person; count the feet, not the height.",
+     "definitionFit": "A person who sets upon someone else violently."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "six-footer"
+    }
+   }
   },
   {
    "number": 16,
@@ -294,7 +1096,58 @@
     "text": "Stop Ravel moving round perfume",
     "enumeration": "8"
    },
-   "solution": "LAVENDER"
+   "solution": "LAVENDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "perfume",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 18,
+       "note": "round means surrounding, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "moving",
+         "at": 11,
+         "note": "moving means changing position, so letters are shifted about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ravel",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "words": "Stop",
+       "at": 0,
+       "gives": "END",
+       "note": "to stop something is to end it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone must prevent the French composer from passing scent about.",
+     "walkthrough": "Ravel was the French composer of Bolero, but here his name is only a supply of letters.",
+     "definitionFit": "The scent made from the oil of a purple-flowered shrub."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 17,
@@ -308,7 +1161,59 @@
     "text": "Dear me, cook, that's about a pound a stone!",
     "enumeration": "7"
    },
-   "solution": "EMERALD"
+   "solution": "EMERALD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a stone",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "that's about",
+       "at": 15,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "cook",
+         "at": 9,
+         "note": "to cook the books is to falsify them, so letters are tampered with"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dear me",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "a pound",
+       "at": 28,
+       "gives": "L",
+       "note": "L is the abbreviation for a pound, from the Latin libra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopper complains to the kitchen staff about the price per fourteen pounds.",
+     "walkthrough": "A stone is a British weight of fourteen pounds, so 'a pound a stone' sounds like a price; the one wanted is a jewel.",
+     "definitionFit": "A precious green gem, a variety of beryl."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stone"
+    }
+   }
   },
   {
    "number": 18,
@@ -322,7 +1227,30 @@
     "text": "Wretched word of apology",
     "enumeration": "5"
    },
-   "solution": "SORRY"
+   "solution": "SORRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wretched",
+      "at": 0,
+      "meaning": "in a miserable or pitiful condition, as in 'a wretched state'"
+     },
+     {
+      "text": "word of apology",
+      "at": 9,
+      "meaning": "what you say to express regret for something you did"
+     }
+    ],
+    "explanation": {
+     "surface": "An apology is offered in poor, miserable terms.",
+     "walkthrough": "It reads as one phrase about a feeble apology; cut it after the first word and each part defines the answer.",
+     "definitionFit": "Someone in a pitiful condition is in this kind of state, and it is also what you say when expressing regret."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wretched"
+    }
+   }
   },
   {
    "number": 19,
@@ -336,7 +1264,70 @@
     "text": "Teachers' union backs new road round building",
     "enumeration": "7"
    },
-   "solution": "ROTUNDA"
+   "solution": "ROTUNDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "building",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 31,
+       "note": "round means surrounding, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 22,
+         "note": "new suggests a fresh version, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "road",
+         "at": 26
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backs",
+         "at": 16,
+         "note": "backs signals that a piece goes backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Teachers' union",
+         "at": 0,
+         "gives": "NUT",
+         "note": "the NUT was the National Union of Teachers, a British trade union"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "School staff support a plan for a bypass circling some premises.",
+     "walkthrough": "'Backs' looks like giving support, and 'new road round building' like a planning scheme.",
+     "definitionFit": "A circular structure, usually topped with a dome."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "backs"
+    }
+   }
   },
   {
    "number": 20,
@@ -350,7 +1341,60 @@
     "text": "Returning to operate on the Parisian's eye",
     "enumeration": "4"
    },
-   "solution": "OGLE"
+   "solution": "OGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "eye",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 21,
+       "note": "on shows that one piece is set directly against another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Returning",
+         "at": 0,
+         "note": "returning means coming back, so a piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to operate",
+         "at": 10,
+         "gives": "GO",
+         "note": "a machine that operates is one that goes, so the verbs match"
+        }
+       ]
+      },
+      {
+       "words": "the Parisian's",
+       "at": 24,
+       "gives": "LE",
+       "note": "le is a French word for 'the', as someone in Paris would say it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A surgeon goes back to perform another procedure on a French patient's sight.",
+     "walkthrough": "'Eye' looks like the organ awaiting surgery, but it is a verb here.",
+     "definitionFit": "To eye someone can be to stare at them with obvious desire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "eye"
+    }
+   }
   },
   {
    "number": 21,
@@ -364,7 +1408,40 @@
     "text": "Arranging help, I sit in for a smug boor",
     "enumeration": "10"
    },
-   "solution": "PHILISTINE"
+   "solution": "PHILISTINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a smug boor",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Arranging",
+       "at": 0,
+       "note": "arranging means putting things into a new order, here letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "help, I sit in",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "While organising some assistance, I stand in for a conceited lout.",
+     "walkthrough": "'Sit in for' reads as deputising for someone; 'for' is only the link between the wordplay and the definition.",
+     "definitionFit": "A person complacently indifferent to art and culture, after the biblical enemies of Israel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Arranging"
+    }
+   }
   },
   {
    "number": 21,
@@ -377,6 +1454,40 @@
    "clue": {
     "text": "Among the apres-ski crowd",
     "enumeration": "5"
+   },
+   "solution": "PRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "crowd",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Among",
+       "at": 0,
+       "note": "among means in the midst of, so look inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the apres-ski",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is mingling with holidaymakers relaxing after a day on the slopes.",
+     "walkthrough": "'Apres-ski crowd' reads as one group of people; only the final word is the definition.",
+     "definitionFit": "An old word for a throng of people packed close together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crowd"
+    }
    }
   },
   {
@@ -391,7 +1502,56 @@
     "text": "Right (not without getting hard) way",
     "enumeration": "5"
    },
-   "solution": "NORTH"
+   "solution": "NORTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "way",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 11,
+         "note": "without can mean outside, the opposite of within, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "not",
+         "at": 7
+        },
+        {
+         "words": "Right",
+         "at": 0,
+         "gives": "R"
+        }
+       ]
+      },
+      {
+       "words": "hard",
+       "at": 27,
+       "gives": "H",
+       "note": "H is the abbreviation for hard, as on pencils"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The proper method is bound to become difficult.",
+     "walkthrough": "'Not without' looks like a double negative; 'without' has its old sense of outside, as in 'There is a green hill far away, without a city wall'.",
+     "definitionFit": "A direction you might travel in, one of the compass points."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 23,
@@ -405,7 +1565,47 @@
     "text": "Man in car getting stiff",
     "enumeration": "7"
    },
-   "solution": "CADAVER"
+   "solution": "CADAVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stiff",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 4,
+       "note": "in tells us that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "car",
+       "at": 7
+      },
+      {
+       "words": "Man",
+       "at": 0,
+       "gives": "DAVE",
+       "note": "Dave is a man's name, short for David"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver has been sitting in his vehicle so long that his muscles ache.",
+     "walkthrough": "'Stiff' looks like an adjective for aching limbs; here it is a noun, slang for a dead body.",
+     "definitionFit": "Slang for a corpse, from the rigidity that sets in after death."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stiff"
+    }
+   }
   },
   {
    "number": 24,
@@ -419,7 +1619,47 @@
     "text": "Shout when girl enters factory",
     "enumeration": "7"
    },
-   "solution": "CANNERY"
+   "solution": "CANNERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "factory",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "enters",
+       "at": 16,
+       "note": "entering means going inside, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Shout",
+       "at": 0,
+       "gives": "CRY",
+       "note": "to cry, or cry out, is to shout"
+      },
+      {
+       "words": "girl",
+       "at": 11,
+       "gives": "ANNE",
+       "note": "Anne is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Workers are told to call out as soon as a young woman walks into the plant.",
+     "definitionFit": "A plant where food is sealed in tins is one example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shout"
+    }
+   }
   },
   {
    "number": 25,
@@ -433,7 +1673,68 @@
     "text": "Senior director started in steel production",
     "enumeration": "6"
    },
-   "solution": "ELDEST"
+   "solution": "ELDEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Senior",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in tells us that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "production",
+         "at": 33,
+         "note": "production is the making of something, here a new arrangement of letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "steel",
+         "at": 27
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "started",
+         "at": 16,
+         "note": "started points to the beginning of a word, so take its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "director",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A top executive began a career in the metal industry.",
+     "walkthrough": "'Senior director' reads as one job title; separate the words, because only the first is the definition.",
+     "definitionFit": "Senior means older, and in a family the most senior child is the one born first."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Senior"
+    }
+   }
   },
   {
    "number": 26,
@@ -447,7 +1748,89 @@
     "text": "Couple put first aid key in that new box",
     "enumeration": "6"
    },
-   "solution": "ATTACH"
+   "solution": "ATTACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Couple",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put",
+       "at": 7,
+       "note": "put says that something is to be placed somewhere, here inside another piece"
+      },
+      {
+       "text": "in",
+       "at": 25,
+       "note": "in tells us that one piece goes inside another"
+      },
+      {
+       "text": "box",
+       "at": 37,
+       "note": "a box is a container, so one piece serves as the holder for the rest"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 33,
+         "note": "new suggests a fresh version, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "that",
+         "at": 28
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "first",
+           "at": 11,
+           "note": "first asks for the opening letter of a word"
+          }
+         ],
+         "parts": [
+          {
+           "words": "aid",
+           "at": 17
+          }
+         ]
+        },
+        {
+         "words": "key",
+         "at": 21,
+         "gives": "C",
+         "note": "C is one of the musical keys"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people store the opener for their medical kit in a fresh container.",
+     "walkthrough": "'First aid' looks like bandages and plasters, and 'couple' like two people; the phrase must be split, and 'couple' is a verb.",
+     "definitionFit": "To couple railway carriages is to join or fasten them together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Couple"
+    }
+   }
   }
  ]
 }
