@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-15",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "29 entries, 52 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "THRIFT",
    "1-down": "TONIC",
@@ -50,6 +50,9 @@
    "26-across": "BERLIN"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +66,31 @@
     "text": "Saving for growth",
     "enumeration": "6"
    },
-   "solution": "THRIFT"
+   "solution": "THRIFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Saving",
+      "at": 0,
+      "meaning": "the habit of being careful with money"
+     },
+     {
+      "text": "growth",
+      "at": 11,
+      "meaning": "something that grows: a low plant with pink flowers, also called sea pink"
+     }
+    ],
+    "explanation": {
+     "surface": "Money is put away so that it will increase.",
+     "walkthrough": "'Growth' looks like interest on an investment; it is a seaside plant.",
+     "definitionFit": "Careful economy is a saving habit, and the same word names sea pink, a small coastal plant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "growth"
+    }
+   }
   },
   {
    "number": 1,
@@ -77,7 +104,30 @@
     "text": "The key note of medicine",
     "enumeration": "5"
    },
-   "solution": "TONIC"
+   "solution": "TONIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The key note",
+      "at": 0,
+      "meaning": "in music, the first note of a scale, which gives the key its name"
+     },
+     {
+      "text": "medicine",
+      "at": 16,
+      "meaning": "something taken to restore strength or energy"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone states the central theme of the medical profession.",
+     "walkthrough": "'Key note' looks like a main theme, but it is a musical term.",
+     "definitionFit": "The first note of a musical scale has this name, and so does a pick-me-up from the chemist."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 2,
@@ -91,7 +141,45 @@
     "text": "Horsemen surround a group of attackers",
     "enumeration": "7"
    },
-   "solution": "RAIDERS"
+   "solution": "RAIDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "group of attackers",
+      "at": 20,
+      "note": "a singular phrase for a band, standing for the several people in it"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "surround",
+       "at": 9,
+       "note": "to surround is to be on all sides, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Horsemen",
+       "at": 0,
+       "gives": "RIDERS",
+       "note": "riders are people on horseback"
+      },
+      {
+       "words": "a",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cavalry encircle an enemy band.",
+     "definitionFit": "People who make a sudden assault on a place form a band of attackers."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -105,7 +193,35 @@
     "text": "Countries may share them between them",
     "enumeration": "9"
    },
-   "solution": "FRONTIERS"
+   "solution": "FRONTIERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Countries may share them between them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Countries may share them between them",
+       "at": 0,
+       "note": "think of what lies between two neighbouring states and belongs to both"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nations divide up some goods among themselves.",
+     "walkthrough": "'Share between them' suggests dividing something up; here 'between' is literal and geographical.",
+     "definitionFit": "Neighbouring states have a common border, which lies between the two."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "share"
+    }
+   }
   },
   {
    "number": 4,
@@ -119,7 +235,60 @@
     "text": "Knock back drink after drink: result -uproar",
     "enumeration": "6"
    },
-   "solution": "RUMPUS"
+   "solution": "RUMPUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "uproar",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 17,
+       "note": "after puts one piece later in the answer than the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drink",
+       "at": 23,
+       "gives": "RUM",
+       "note": "rum is a spirit distilled from sugar cane"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Knock back",
+         "at": 0,
+         "note": "to knock something back can be to send it the other way, so letters run in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "drink",
+         "at": 11,
+         "gives": "SUP",
+         "note": "to sup is to drink, especially in sips"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Downing one drink after another ends in a noisy scene.",
+     "walkthrough": "'Knock back' reads naturally as swallowing quickly, but it is an instruction about direction.",
+     "definitionFit": "Both words describe a noisy commotion or disturbance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Knock"
+    }
+   }
   },
   {
    "number": 5,
@@ -133,7 +302,35 @@
     "text": "Relative connected with pop in two ways",
     "enumeration": "5"
    },
-   "solution": "UNCLE"
+   "solution": "UNCLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Relative connected with pop in two ways",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Relative connected with pop in two ways",
+       "at": 0,
+       "note": "pop is an informal word for father, and to pop something is also British slang for to pawn it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A family member has two links with fizzy drink or chart music.",
+     "walkthrough": "'Pop' has two senses here: one is dad, whose brother this is; the other is to pawn, and a pawnbroker is traditionally called by this name.",
+     "definitionFit": "He may be your father's brother, and the word is also slang for a pawnbroker, to whom goods are popped."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pop"
+    }
+   }
   },
   {
    "number": 6,
@@ -147,7 +344,35 @@
     "text": "There are many sides to it",
     "enumeration": "7"
    },
-   "solution": "POLYGON"
+   "solution": "POLYGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There are many sides to it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There are many sides to it",
+       "at": 0,
+       "note": "take sides as the straight lines round a flat shape, not as opinions"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An argument is complicated, with several points of view.",
+     "walkthrough": "'Many sides' suggests a debate; the sides are geometrical.",
+     "definitionFit": "It is a flat figure bounded by several straight lines, such as a pentagon or hexagon."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sides"
+    }
+   }
   },
   {
    "number": 7,
@@ -161,7 +386,42 @@
     "text": "Not enough money even for a brief trip",
     "enumeration": "9"
    },
-   "solution": "SHORTFALL"
+   "solution": "SHORTFALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not enough money",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "brief",
+       "at": 28,
+       "gives": "SHORT",
+       "note": "something brief is short in time"
+      },
+      {
+       "words": "trip",
+       "at": 34,
+       "gives": "FALL",
+       "note": "a trip can be a stumble, which leads to a fall"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is too broke to afford a weekend away.",
+     "walkthrough": "'Trip' reads as a holiday, but it is a stumble.",
+     "definitionFit": "A deficit is the amount by which funds are less than what is needed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "trip"
+    }
+   }
   },
   {
    "number": 8,
@@ -175,7 +435,54 @@
     "text": "Article on Rodin's mongrel dog",
     "enumeration": "7"
    },
-   "solution": "ANDIRON"
+   "solution": "ANDIRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dog",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Article",
+       "at": 0,
+       "gives": "AN",
+       "note": "an is the indefinite article used before a vowel"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mongrel",
+         "at": 19,
+         "note": "a mongrel is a mixed breed, so the letters are mixed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Rodin's",
+         "at": 11,
+         "gives": "RODIN",
+         "note": "the 's only shows possession or stands for 'is', so it adds no letters: the word before it gives these letters as it is written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of journalism discusses the sculptor's crossbred pet.",
+     "walkthrough": "'Mongrel dog' wants to be read as one animal; split it. The dog is metal: a firedog, one of a pair of supports for logs in a hearth.",
+     "definitionFit": "A firedog, or dog for short, is a metal support for burning logs in a fireplace."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dog"
+    }
+   }
   },
   {
    "number": 9,
@@ -189,7 +496,31 @@
     "text": "Shellfish on edge",
     "enumeration": "7"
    },
-   "solution": "SCALLOP"
+   "solution": "SCALLOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shellfish",
+      "at": 0,
+      "meaning": "an edible mollusc with a ribbed, fan-shaped shell"
+     },
+     {
+      "text": "edge",
+      "at": 13,
+      "meaning": "as a verb, to finish a border with a row of small curves"
+     }
+    ],
+    "explanation": {
+     "surface": "A nervous sea creature is feeling tense.",
+     "walkthrough": "'On edge' suggests nerves; 'edge' here is about decorative trimming, as on a hem.",
+     "definitionFit": "It is a mollusc with a fan-shaped shell, and to trim cloth with a row of curves like that shell's rim."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "edge"
+    }
+   }
   },
   {
    "number": 10,
@@ -209,7 +540,35 @@
      }
     ]
    },
-   "solution": "ONHOLIDAY"
+   "solution": "ONHOLIDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Away from work for the rest of the year",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Away from work for the rest of the year",
+       "at": 0,
+       "note": "rest can mean relaxation as well as remainder, so think of the main annual break"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An employee will not be back until January.",
+     "walkthrough": "'The rest of the year' looks like the remaining months; it is the year's period of relaxation.",
+     "definitionFit": "Someone taking annual leave is off work and having their yearly break."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rest"
+    }
+   }
   },
   {
    "number": 11,
@@ -223,7 +582,33 @@
     "text": "Gaining a favourable reputation",
     "enumeration": "10"
    },
-   "solution": "ACCEPTANCE"
+   "solution": "ACCEPTANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gaining a favourable reputation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gaining a favourable reputation",
+       "at": 0,
+       "note": "think of someone or something coming to be approved of and welcomed by others"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is becoming well thought of.",
+     "walkthrough": "This is close to a straight definition: there are no separate pieces to assemble.",
+     "definitionFit": "An idea or person that wins general approval is being received favourably by others."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -237,7 +622,42 @@
     "text": "Money taken at gun-point?",
     "enumeration": "4"
    },
-   "solution": "GATE"
+   "solution": "GATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Money taken",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "gun",
+       "at": 15,
+       "gives": "GAT",
+       "note": "gat is old American slang for a pistol, from the Gatling gun"
+      },
+      {
+       "words": "point",
+       "at": 19,
+       "gives": "E",
+       "note": "E is east, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An armed robber makes off with the cash.",
+     "walkthrough": "The hyphenated 'gun-point' must be split into a weapon and a compass direction. The money is honest: ticket receipts at a sports ground.",
+     "definitionFit": "The total paid by spectators for admission to a sporting event goes by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 13,
@@ -251,7 +671,58 @@
     "text": "She has no right to leave scene of Hamlet",
     "enumeration": "5"
    },
-   "solution": "ELSIE"
+   "solution": "ELSIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "to leave",
+       "at": 17,
+       "note": "leaving means going away, so some letters depart from a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "scene of Hamlet",
+       "at": 26,
+       "gives": "ELSINORE",
+       "note": "Elsinore is the Danish castle where Shakespeare's play is set"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "no",
+         "at": 8,
+         "gives": "NO",
+         "note": "no is used here just as it is spelt"
+        },
+        {
+         "words": "right",
+         "at": 11,
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actress is forbidden to walk off during a Shakespeare play.",
+     "walkthrough": "'No right' looks like a lack of permission, but it is two separate items that go together.",
+     "definitionFit": "The pronoun stands for any female, and this is a woman's name, a pet form of Elizabeth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 13,
@@ -265,7 +736,41 @@
     "text": "Newspaper boss put thought into words",
     "enumeration": "9"
    },
-   "solution": "EXPRESSED"
+   "solution": "EXPRESSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "put thought into words",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Newspaper",
+       "at": 0,
+       "gives": "EXPRESS",
+       "note": "the Express is a British daily paper"
+      },
+      {
+       "words": "boss",
+       "at": 10,
+       "gives": "ED",
+       "note": "ed is short for editor, the person in charge of a paper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Fleet Street chief wrote down an idea.",
+     "walkthrough": "'Newspaper boss' reads as one person, but it splits into a title and a job. 'Put' is in the past tense.",
+     "definitionFit": "Someone who voiced an idea stated it in language."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "put"
+    }
+   }
   },
   {
    "number": 14,
@@ -279,7 +784,39 @@
     "text": "Eastern trail one meandered",
     "enumeration": "8"
    },
-   "solution": "ORIENTAL"
+   "solution": "ORIENTAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eastern",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "meandered",
+       "at": 18,
+       "note": "to meander is to wander about, so the letters stray from their original order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "trail one",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wandered along a path in Asia.",
+     "definitionFit": "Both adjectives describe things from Asia, the lands where the sun rises."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trail"
+    }
+   }
   },
   {
    "number": 15,
@@ -293,7 +830,41 @@
     "text": "Trace fine difference between a computer and a printer, for example",
     "enumeration": "9"
    },
-   "solution": "INTERFACE"
+   "solution": "INTERFACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "between a computer and a printer, for example",
+      "at": 22,
+      "note": "a phrase of position, standing for the thing found in that position"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "difference",
+       "at": 11,
+       "note": "difference means being unlike, so the letters appear in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Trace fine",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone looks for a subtle distinction between two pieces of office equipment.",
+     "walkthrough": "'Fine difference' reads as a subtle distinction, but 'fine' belongs with 'Trace' instead.",
+     "definitionFit": "The connection that lets two devices communicate sits between them, as with a PC and its peripheral."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fine"
+    }
+   }
   },
   {
    "number": 16,
@@ -313,7 +884,63 @@
      }
     ]
    },
-   "solution": "APRESSKI"
+   "solution": "APRESSKI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "social activity",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returns",
+         "at": 7,
+         "note": "returning means going back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Father",
+         "at": 0,
+         "gives": "PA",
+         "note": "pa is an informal word for father"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 27,
+         "note": "out can mean wrong or not in place, so letters need rearranging"
+        }
+       ],
+       "parts": [
+        {
+         "words": "skiers",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dad comes back with winter sports fans who are off to a party.",
+     "walkthrough": "The surface hints at the setting: the phrase is French for 'after skiing'.",
+     "definitionFit": "The evening entertainment enjoyed at a winter resort, once the slopes close, is a form of socialising."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 17,
@@ -327,7 +954,35 @@
     "text": "Unwanted gas-pipe?",
     "enumeration": "7"
    },
-   "solution": "EXHAUST"
+   "solution": "EXHAUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unwanted gas-pipe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unwanted gas-pipe",
+       "at": 0,
+       "note": "it is the gas that is unwanted, and the pipe carries it away from an engine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A householder has a spare piece of plumbing for the cooker.",
+     "walkthrough": "'Unwanted' seems to describe the pipe, but it describes the gas.",
+     "definitionFit": "A car's waste fumes leave through this pipe at the back."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Unwanted"
+    }
+   }
   },
   {
    "number": 18,
@@ -341,7 +996,58 @@
     "text": "The whole lot returned, but with thanks included",
     "enumeration": "5"
    },
-   "solution": "TOTAL"
+   "solution": "TOTAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The whole",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "included",
+       "at": 40,
+       "note": "something included is contained within something else, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 14,
+         "note": "returned means sent back, so letters run in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lot",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "thanks",
+       "at": 33,
+       "gives": "TA",
+       "note": "ta is an informal British word for thanks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everything was sent back, with a polite note enclosed.",
+     "walkthrough": "'The whole lot' reads as one phrase; it must be split, because only part of it is the definition.",
+     "definitionFit": "The entire amount, with nothing left out, is what a sum adds up to."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lot"
+    }
+   }
   },
   {
    "number": 19,
@@ -355,7 +1061,35 @@
     "text": "Alice's top drawer?",
     "enumeration": "7"
    },
-   "solution": "TENNIEL"
+   "solution": "TENNIEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Alice's top drawer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Alice's top drawer",
+       "at": 0,
+       "note": "a drawer can be a person who draws, and Alice is Lewis Carroll's heroine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl keeps her things in the upper part of a chest.",
+     "walkthrough": "The 'drawer' is not furniture but an artist: Sir John, whose pictures appeared in the original Alice books.",
+     "definitionFit": "Sir John was the leading illustrator of Lewis Carroll's 'Alice's Adventures in Wonderland'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drawer"
+    }
+   }
   },
   {
    "number": 20,
@@ -369,7 +1103,39 @@
     "text": "Me and mum work together",
     "enumeration": "4"
    },
-   "solution": "MESH"
+   "solution": "MESH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "work together",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Me",
+       "at": 0
+      },
+      {
+       "words": "mum",
+       "at": 7,
+       "gives": "SH",
+       "note": "mum can mean silent, as in 'keep mum', and sh is a call for silence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A child and mother cooperate on a job.",
+     "walkthrough": "'Mum' wants to be a mother; it is the 'mum' of 'mum's the word', a request to be quiet.",
+     "definitionFit": "Gear wheels whose teeth engage operate in unison, and so do ideas or people that fit well."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mum"
+    }
+   }
   },
   {
    "number": 21,
@@ -383,7 +1149,53 @@
     "text": "Prison dispute heard in the exercise area?",
     "enumeration": "10"
    },
-   "solution": "QUADRANGLE"
+   "solution": "QUADRANGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the exercise area",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Prison",
+       "at": 0,
+       "gives": "QUAD",
+       "note": "quad is an old slang word for jail, a variant of quod"
+      },
+      {
+       "op": "homophone",
+       "spelt": "RANGLE",
+       "indicators": [
+        {
+         "text": "heard",
+         "at": 15,
+         "note": "heard means a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dispute",
+         "at": 7,
+         "gives": "WRANGLE",
+         "note": "a wrangle is a long, noisy argument"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Inmates can be overheard arguing in the yard.",
+     "walkthrough": "The surface keeps you in jail throughout, but the definition works equally well for a school or college.",
+     "definitionFit": "An enclosed courtyard with buildings on four sides is where inmates or pupils might take the air."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -397,7 +1209,29 @@
     "text": "Wait in line for a hair style",
     "enumeration": "5"
    },
-   "solution": "QUEUE"
+   "solution": "QUEUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wait in line",
+      "at": 0,
+      "meaning": "to stand behind others until your turn comes"
+     },
+     {
+      "text": "a hair style",
+      "at": 17,
+      "meaning": "a plait or pigtail worn at the back of the head"
+     }
+    ],
+    "explanation": {
+     "surface": "Customers stand patiently at a busy salon.",
+     "walkthrough": "The hairdressing sense is less familiar: it is a pigtail, from the French word for a tail.",
+     "definitionFit": "To stand one behind another for a turn, and a pigtail hanging down the back, share this word."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -411,7 +1245,39 @@
     "text": "Beginner to make money and gain experience",
     "enumeration": "5"
    },
-   "solution": "LEARN"
+   "solution": "LEARN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gain experience",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Beginner",
+       "at": 0,
+       "gives": "L",
+       "note": "L is on the plates shown on a car by a new driver in Britain"
+      },
+      {
+       "words": "to make money",
+       "at": 9,
+       "gives": "EARN",
+       "note": "to earn is to be paid for work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A novice hopes to get paid and pick up skills.",
+     "definitionFit": "To pick up knowledge or skill by doing something is to profit from experience."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -425,7 +1291,30 @@
     "text": "Put it on without being told?",
     "enumeration": "7"
    },
-   "solution": "ASSUMED"
+   "solution": "ASSUMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put it on",
+      "at": 0,
+      "meaning": "adopted something, such as an air, a disguise or a role"
+     },
+     {
+      "text": "without being told",
+      "at": 10,
+      "meaning": "took something as true though nobody had said so"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone got dressed without needing to be nagged.",
+     "walkthrough": "'It' reads as a garment that a child should wear, but the two halves are separate senses of one verb.",
+     "definitionFit": "Someone who adopted a manner put it on, and someone who took a fact for granted believed it without being informed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Put"
+    }
+   }
   },
   {
    "number": 24,
@@ -438,6 +1327,51 @@
    "clue": {
     "text": "Hail new machine for linking businesses in Yorkshire and Canada",
     "enumeration": "7"
+   },
+   "solution": "HALIFAX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Yorkshire and Canada",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 5,
+         "note": "new can mean fresh or changed, so the letters take on a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Hail",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "machine for linking businesses",
+       "at": 9,
+       "gives": "FAX",
+       "note": "a fax machine sends copies of documents between offices by telephone line"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People welcome an invention that connects firms in England and overseas.",
+     "walkthrough": "'Hail' reads as 'welcome', and 'businesses in Yorkshire and Canada' as one phrase; cut it after 'businesses'. Yorkshire is a county in northern England.",
+     "definitionFit": "A town in northern England shares its name with the capital of Nova Scotia, so it is found in both places."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hail"
+    }
    }
   },
   {
@@ -452,7 +1386,58 @@
     "text": "Be unsure of key in third movement",
     "enumeration": "6"
    },
-   "solution": "DITHER"
+   "solution": "DITHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Be unsure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in means one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "movement",
+         "at": 26,
+         "note": "movement means shifting about, so the letters change their positions"
+        }
+       ],
+       "parts": [
+        {
+         "words": "third",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "words": "key",
+       "at": 13,
+       "gives": "E",
+       "note": "E is one of the musical keys"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician hesitates over how to play part of a symphony.",
+     "walkthrough": "The musical phrase 'third movement' has to be split, as only one of its words supplies letters.",
+     "definitionFit": "Someone who cannot make up their mind hesitates and wavers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "movement"
+    }
+   }
   },
   {
    "number": 26,
@@ -466,7 +1451,35 @@
     "text": "Capital example of a once-walled city",
     "enumeration": "6"
    },
-   "solution": "BERLIN"
+   "solution": "BERLIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Capital example of a once-walled city",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Capital example of a once-walled city",
+       "at": 0,
+       "note": "capital can mean a seat of government as well as excellent, and this wall came down from 1989"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A guide praises a splendid old town that used to have ramparts.",
+     "walkthrough": "'Capital' looks like 'first-rate', and the wall like a medieval one; both are to be taken from modern European history.",
+     "definitionFit": "Germany's seat of government was divided by a wall from 1961 to 1989."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Capital"
+    }
+   }
   }
  ]
 }
