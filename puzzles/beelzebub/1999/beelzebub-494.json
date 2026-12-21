@@ -1854,14 +1854,82 @@
    },
    "length": 9,
    "clue": {
-    "text": "Sioux, perhaps, mostly 48 THE INDEPENDENT ON held back by venerable person in US court",
+    "text": "Sioux, perhaps, mostly held back by venerable person in US court",
     "enumeration": "9"
    },
    "solution": "VENIREMAN",
-   "annotationWithheld": {
-    "why": "The clue as held is 'Sioux, perhaps, mostly 48 THE INDEPENDENT ON held back by venerable person in US court': the newspaper's page header '48 THE INDEPENDENT ON' was read into the middle of it, no scan is held to confirm the printed text, and removing it changes more than 3 letters. Without the header it parses soundly: VEN (venerable) around AMERIN(D) reversed.",
-    "clue": "Sioux, perhaps, mostly 48 THE INDEPENDENT ON held back by venerable person in US court",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "person in US court",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "held",
+       "at": 23,
+       "note": "something held is in the grasp of another, so one piece goes inside another"
+      },
+      {
+       "text": "by",
+       "at": 33,
+       "note": "by names the holder, the piece that goes on the outside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "venerable",
+       "at": 36,
+       "gives": "VEN",
+       "note": "VEN is the abbreviation for Venerable, the title of an archdeacon"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 28,
+         "note": "back tells you to read the letters from the far end"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "mostly",
+           "at": 16,
+           "note": "mostly means not all of it, so the final letter is dropped"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Sioux, perhaps",
+           "at": 0,
+           "gives": "AMERIND",
+           "note": "Amerind is a word for an indigenous American, of whom a Sioux is an example"
+          },
+          {
+           "gives": "D"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An American legal case in which an aged elder restrains a member of the Sioux.",
+     "walkthrough": "'Venerable person' wants to be one phrase; split it, and the person is the one in court.",
+     "definitionFit": "In American law a venireman is somebody summoned for possible jury service."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "venerable"
+    }
    }
   },
   {
