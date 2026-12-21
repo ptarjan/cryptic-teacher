@@ -95,6 +95,7 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+from typing import NamedTuple
 
 import awake
 import check_slot
@@ -252,7 +253,14 @@ BRIDGE_MEAN_WINDOW_S = 7 * 24 * 3600
 BRIDGE_MEAN_TTL_S = 24 * 3600
 BRIDGE_MEAN_RETRY_S = 1800
 BRIDGE_MEAN_FILE = ".prereset.bridge_mean"
+# The bridge samples the meter every 5 minutes, with gaps of up to hours. Past this age the
+# last six hours cannot be measured: the week's mean on file stands for both rates
+# (bridge_spend). 12-21: a gap read as 0.5 pts/h to the reset and none overnight, so the
+# width jumped as samples stopped and came back, and nothing was kept for his night.
 METER_STALE_S = 900
+# Everybody else's points an hour with no sample and no mean ever measured: the highest
+# weekly mean on record (12-09).
+OTHER_USE_DEFAULT = 5.0
 # The burn's per-run rate from the transcripts needs this many run-hours in
 # the window, else the log's rate below stands.
 RUN_HOURS_MIN = 0.25
@@ -1333,12 +1341,11 @@ def cpu_load(state_path):
 
 def spend_marks(now, window):
     """(meter_rise, transcript_marks' marks, its run-hours) over the last `window`
-    seconds; None when the meter is unread."""
+    seconds; the rise is None when the meter was not sampled lately."""
     rise = meter_rise(_read(weekly_usage.SAMPLE_CSV_PATH), now - window, now)
-    if not rise:
-        return None
+    span = rise[1] * 3600 if rise else window
     config = Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude")
-    return (rise, *transcript_marks(config / "projects", REPO, now - rise[1] * 3600, now))
+    return (rise, *transcript_marks(config / "projects", REPO, now - span, now))
 
 
 def burn_marks(marks):
@@ -1346,26 +1353,50 @@ def burn_marks(marks):
     return [(t, w) for b, w, t in marks if b]
 
 
-def bridge_spend(home, lines, now=None, hours=None):
-    """(points an hour everything but the burn spends, over SPEND_WINDOW_S; points
-    an hour a slot of the pool spends, to hold for the next `hours`; whether both
-    come from the fit). With the week's fit_spend in home's BRIDGE_MEAN_FILE the
+class Spend(NamedTuple):
+    """Weekly points an hour: everything but the burn now (`short`, the night's) and to the
+    reset (`mean`), and a slot of the pool (`rate`)."""
+    short: float
+    mean: float
+    rate: float
+    fit: bool    # they come from the week's fit_spend
+    stale: bool  # the meter has no recent sample: short is the mean
+
+
+def bridge_spend(home, lines, now=None, hours=None, spawn=True):
+    """The Spend at `now`: `short` over SPEND_WINDOW_S, `mean` bridge_mean's, and `rate` to
+    hold for the next `hours`. With the week's fit_spend in home's BRIDGE_MEAN_FILE the
     burn's share is its tokens at the fitted points each, and the rest of the rise
     is everybody else's. Before the first fit, or with no slot_weight yet, the old
-    split: (None, the log's rate) when the meter is unread."""
+    split. With no recent sample (METER_STALE_S) short and mean are both the last mean
+    measured (other_mean), and the rate still the fit's, so the width holds as samples
+    stop and come back."""
     now = now or time.time()
-    read = spend_marks(now, SPEND_WINDOW_S)
-    if not read:
-        return None, per_run_rate(lines), False
-    rise, marks, run_hours = read
+    rise, marks, run_hours = spend_marks(now, SPEND_WINDOW_S)
     burn = burn_marks(marks)
-    per_weight, week_slot = fitted(_read(Path(home) / BRIDGE_MEAN_FILE))
+    text = _read(Path(home) / BRIDGE_MEAN_FILE)
+    per_weight, week_slot = fitted(text)
     slot = slot_weight(lines, burn, now, hours) or week_slot
-    if per_weight and slot and rise[1] > 0:
+    fit = bool(per_weight and slot)
+    if not rise:
+        mean = other_mean(text, now)
+        return Spend(mean, mean, per_weight * slot if fit else per_run_rate(lines), fit, True)
+    fit = fit and rise[1] > 0
+    if fit:
         spent = per_weight * sum(w for _, w in burn)
-        return max(0.0, rise[0] - spent) / rise[1], per_weight * slot, True
-    bridge, rate = local_split(rise, marks, run_hours)
-    return bridge, capped_rate(rate, per_run_rate(lines)), False
+        short, rate = max(0.0, rise[0] - spent) / rise[1], per_weight * slot
+    else:
+        short, rate = local_split(rise, marks, run_hours)
+        rate = capped_rate(rate, per_run_rate(lines))
+    mean = bridge_mean(home, now, short, spawn, "rest" if fit else "rate")
+    return Spend(short, mean, rate, fit, False)
+
+
+def other_mean(text, now):
+    """The last measured mean of everything but the burn, from a BRIDGE_MEAN_FILE's text
+    whatever its age: the fit's, else the local split's; OTHER_USE_DEFAULT with neither."""
+    got = mean_fresh(text, now, "rest") or mean_fresh(text, now)
+    return got[0] if got else OTHER_USE_DEFAULT
 
 
 def local_split(rise, marks, run_hours):
@@ -1476,11 +1507,10 @@ def refresh_bridge_mean(home):
     except OSError:
         pass
     now = time.time()
-    read = spend_marks(now, BRIDGE_MEAN_WINDOW_S)
-    if not read:
+    rise, marks, run_hours = spend_marks(now, BRIDGE_MEAN_WINDOW_S)
+    if not rise:
         print("bridge mean: meter unread", file=sys.stderr)
         return 1
-    rise, marks, run_hours = read
     burn = burn_marks(marks)
     rows = meter_rows(_read(weekly_usage.SAMPLE_CSV_PATH), now - BRIDGE_MEAN_WINDOW_S, now)
     rate, _ = local_split(rise, marks, run_hours)
@@ -1521,8 +1551,9 @@ def show_resets():
     anchor = known_left(_read(anchor_path()), used, now)
     slots = [] if natural else spendable(capped_slots(reset_slots(used, now), anchor),
                                         reserve_at(now))
-    bridge, rate, fit = bridge_spend(home, (_read(home / ".prereset.debug.log") or "").splitlines(),
-                                     now, hours_left)
+    spend = bridge_spend(home, (_read(home / ".prereset.debug.log") or "").splitlines(),
+                         now, hours_left, spawn=False)
+    bridge, rate = spend.short, spend.rate
     cap = capacity_rate(mem_cap(room_meminfo(_read("/proc/meminfo")), burn_rss_kb(),
                                 check_slot.reserve_kb()), rate, bridge)
     sleep = awake.load(home, now)
@@ -1550,9 +1581,8 @@ def show_resets():
               f"planned, the meter fills to {EXHAUSTED:g}% at the natural reset, no night guard")
     print(f"plan: {k} manual resets, meter to {EXHAUSTED:g}% by {at(fill)} at "
           f"{need_rate:.2f} pts/h (capacity {cap if cap is None else round(cap, 2)} pts/h, "
-          f"bridge {bridge if bridge is None else round(bridge, 2)} pts/h)")
-    proj = bridge_mean(home, now, bridge, spawn=False, key="rest" if fit else "rate")
-    runs = paced_need(pct, max(AIM_MIN_H, (fill - now) / 3600), rate, proj or 0.0)
+          f"bridge {bridge:.2f} pts/h{', its mean: no recent sample' if spend.stale else ''})")
+    runs = paced_need(pct, max(AIM_MIN_H, (fill - now) / 3600), rate, spend.mean)
     if night is not None and runs is not None:
         runs = min(runs, night[0])
     print(f"next fill: {at(fill)}, burn width now {runs} runs"
@@ -1664,7 +1694,7 @@ def width(arg=None, floor=1):
     current = current_width(arg, lines)
     runs_needed = bridge = rate = proj = pct = hours_left = plan = night = None
     slots = []
-    rushing = natural = fit = False
+    rushing = natural = fit = stale = False
     choice = None
     rss = burn_rss_kb()
     meminfo = room_meminfo(_read("/proc/meminfo"))
@@ -1673,7 +1703,7 @@ def width(arg=None, floor=1):
         now = time.time()
         pct = weekly_usage.usage_pct("weekly")
         hours_left, _ = weekly_usage.resets_in_hours("weekly")
-        bridge, rate, fit = bridge_spend(home, lines, now, hours_left)
+        bridge, proj, rate, fit, stale = bridge_spend(home, lines, now, hours_left)
         sleep = awake.load(home, now)
         renews = None
         if hours_left is not None and hours_left > 0 and pct is not None:
@@ -1709,8 +1739,7 @@ def width(arg=None, floor=1):
                     f"The burn has spent the weekly meter ({pct:g}%) and a reset is free: "
                     f"reset it now ({plan[0] if plan else 0} planned before the natural reset). "
                     f"The burn resumes by itself once it falls.", sleep)
-        proj = bridge_mean(home, now, bridge, key="rest" if fit else "rate")
-        runs_needed = paced_need(pct, aim_h, rate, proj or 0.0)
+        runs_needed = paced_need(pct, aim_h, rate, proj)
         night = night_guard(pct, now, hours_left, plan, rate, bridge, sleep, natural,
                             capacity_rate(mem, rate, bridge) if rushing else None)
         if night is not None and runs_needed is not None and night[0] < runs_needed:
@@ -1741,7 +1770,9 @@ def width(arg=None, floor=1):
            why_width(w, runs_needed, mem, cpu, busy, held, night, detail))
     publish(home / mem_gate.BURN_STATE, runs_needed, mem, cpu, w, why)
     shown = (f"{bridge:.1f} pts/h" if bridge is not None else "unread")
-    if proj is not None and proj != bridge:
+    if stale:
+        shown += " (its mean: no recent sample)"
+    elif proj is not None and proj != bridge:
         shown += f" (projected at {proj:.1f} pts/h)"
     if rate:
         shown += f", a run {rate:.2f} pts/h{' (fitted)' if fit else ''}"
@@ -2391,7 +2422,7 @@ def renewal_self_test():
     # none left. 80 points less 20 h of the others' spend is 4 runs; to the natural reset, 0.
     stand_ins = {
         "usage_pct": lambda _g: meter["pct"], "resets_in_hours": lambda _g: ((until - meter["now"]) / hour, None)}
-    planner = {"cpu_load": lambda _path: None, "bridge_spend": lambda *_a: (meter["short"], 0.43, True), "bridge_mean": lambda *_a, **_k: meter["mean"],
+    planner = {"cpu_load": lambda _path: None, "bridge_spend": lambda *_a: Spend(meter["short"], meter["mean"], 0.43, True, False),
                "_read": lambda path, real=_read: "" if str(path) == str(weekly_usage.SAMPLE_CSV_PATH) else real(path)}
     meter = {}
     saved = {k: getattr(weekly_usage, k) for k in stand_ins}, {k: globals()[k] for k in planner}

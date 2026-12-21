@@ -5,7 +5,11 @@
 #
 #     python3 tests/test_bridge_mean.py
 import _path  # puts tools/ on sys.path
+import contextlib
+import io
 import json
+import os
+import re
 import sys
 import tempfile
 from pathlib import Path
@@ -116,5 +120,59 @@ with tempfile.TemporaryDirectory() as tmp:
           P.fitted(json.dumps({k: v for k, v in json.loads(path.read_text()).items() if k != "prices"})) == (None, None))
 check("no fit in an older file", P.fitted(json.dumps({"at": now, "rate": mean})) == (None, None))
 check("nor in no file", P.fitted(None) == (None, None))
+
+# 12-21: samples stopped for 15 minutes and more several times a day. Each time the others were
+# read as 0.5 pts/h to the reset and as nothing overnight, so the width jumped, then fell back.
+HOUR, renews = 3600, P.RESET_RENEWS
+state = {}
+
+
+def plan(home, at, last, pct, short):
+    """(runs needed, runs the night allows, the width line) at `at`, the newest sample at
+    `last` and the others at `short` an hour in the samples: width() itself."""
+    rows = range(int(last) - 7 * HOUR, int(last) + 1, 300)
+    Path(P.weekly_usage.SAMPLE_CSV_PATH).write_text("".join(
+        f"{t},seven_day,{round(pct - short * (last - t) / HOUR)},{renews + 15 * HOUR}\n" for t in rows))
+    state.update(at=at, pct=pct)
+    err = io.StringIO()
+    with contextlib.redirect_stderr(err):
+        P.width("5")
+    line = next(ln for ln in err.getvalue().splitlines() if ln.startswith("width "))
+    cap = re.search(r"overnight cap (\d+)", line)
+    return json.loads((home / P.mem_gate.BURN_STATE).read_text())["need"], cap and int(cap[1]), line
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    home = Path(tmp)
+    os.environ.update(CT_MAIN_CHECKOUT=tmp, RESET_ANCHOR=str(home / "anchor.json"), OWNER_AWAY=str(home / "away.json"))
+    (home / "anchor.json").write_text(json.dumps({"left": 0, "at": renews - 5 * 86400}))
+    P.weekly_usage.SAMPLE_CSV_PATH = str(home / "usage.csv")
+    P.weekly_usage.usage_pct = lambda _group: state["pct"]
+    P.weekly_usage.resets_in_hours = lambda _group: ((renews + 15 * HOUR - state["at"]) / HOUR, None)
+    P.transcript_marks = lambda *_a: ([], 0.0)
+    P.cpu_load = lambda _path: None
+    P.awake.load = lambda *_a, **_k: {"span": (22.5, 30.5), "last": None}
+    P.time.time = lambda: state["at"]
+    measured = {"at": renews - 21 * HOUR, "rate": 0.54, "rest": 2.2, "per_weight": 4.25e-7, "slot_weight": 1e6,
+                "prices": P.token_prices.STAMP}
+    for name, start, pct, short, want in [("the afternoon", renews - 20 * HOUR, 20, 0.3, 4),
+                                          ("his night", renews - 13 * HOUR, 60, 2.2, 2)]:
+        (home / P.BRIDGE_MEAN_FILE).write_text(json.dumps(measured))
+        # minutes on, minutes at the newest sample: sampled, 16 and 30 minutes without, sampled again
+        got = [plan(home, start + at * 60, start + last * 60, pct, short) for at, last in [(0, 0), (16, 0), (30, 0), (35, 35)]]
+        check(f"{name}: the pace holds as samples stop and come back ({[g[0] for g in got]})", [g[0] for g in got] == [want] * 4)
+        check("the line says which plans had no recent sample",
+              ["no recent sample" in g[2] for g in got] == [False, True, True, False])
+        if name == "his night":
+            sampled = [plan(home, start + at * 60, start + at * 60, pct, short)[1] for at in (0, 16, 30, 35)]
+            check(f"the overnight cap is the one unbroken samples give ({[g[1] for g in got]}, {sampled})",
+                  [g[1] for g in got] == sampled and None not in sampled)
+    stale = P.bridge_spend(home, [], start + 30 * 60 + 35 * 60)
+    check(f"stale: both rates are the mean on file ({stale})", (stale.short, stale.mean, stale.stale) == (2.2, 2.2, True))
+    (home / P.BRIDGE_MEAN_FILE).write_text(json.dumps(dict(measured, rest=None, per_weight=None)))
+    check("no fit on file: the mean it holds", P.bridge_spend(home, [], start + 65 * 60)[:2] == (0.54, 0.54))
+    (home / P.BRIDGE_MEAN_FILE).unlink()
+    check("never measured: the conservative default",
+          P.bridge_spend(home, [], start + 65 * 60)[:2] == (P.OTHER_USE_DEFAULT, P.OTHER_USE_DEFAULT))
 
 sys.exit(1 if fails else 0)
