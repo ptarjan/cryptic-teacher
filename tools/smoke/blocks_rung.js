@@ -3,7 +3,7 @@
 "use strict";
 const T = require("./harness");
 const { APP_BLOCKS, ROOT, assert, clueText, defTexts, dismissNext, docListeners, entryId, ev, fs,
-  isAsking, kd, panelHTML, path, pickerRowFor, registry, shape, storage, stripTags } = T;
+  isAsking, kd, panelHTML, path, pickerRowFor, registry, settledWords, shape, storage, stripTags } = T;
 // --- point at the words before the rung names them ---
 // Three rungs ask first and tell second. Two things have to hold and they pull
 // apart: the rung must still arrive whatever you answer (this is a lesson, not
@@ -122,8 +122,19 @@ const { APP_BLOCKS, ROOT, assert, clueText, defTexts, dismissNext, docListeners,
   const graded = panelHTML();
   assert(graded.includes("guess-verdict right"), "a correct guess is told so: " + graded);
   if (graded.includes("guess-clue ask")) {
-    assert((graded.match(/class="gw known"/g) || []).length === found.words,
-      `every word of a right answer is marked right on the clue itself: ${graded}`);
+    const settled = settledWords(registry["hint-clue"].innerHTML);
+    assert(settled.filter((w) => w.i < found.words).length === found.words,
+      `${found.id}: every word of a right answer is marked right on the clue itself: ${graded}`);
+    // Any other settled word was given by the step now asked: a piece before the
+    // one in question whose letters the clue prints as they are ("a" for A) is
+    // free (pieceFree), so there is nothing to ask about its words.
+    const piece = /pick-blocks/.test(graded) ? +(/\((\d+) of \d+\)/.exec(graded) || [0, 1])[1] : 1;
+    const given = APP_BLOCKS.buildingBlocks(found.e.annotation).slice(0, piece - 1)
+      .flatMap((b) => (b.clueFragment || "").match(/[A-Za-z0-9]+/g) || []);
+    const stray = settled.filter((w) => w.i >= found.words
+      && !(w.text.match(/[A-Za-z0-9]+/g) || []).some((x) => given.includes(x)));
+    assert(!stray.length, `${found.id}: and no word that nothing has named is: `
+      + `${stray.map((w) => w.text).join(", ")}: ${graded}`);
     for (let i = 0; i < found.words; i++) {
       assert(!graded.includes(`id="gw-${i}"`),
         `and the graded words stop being buttons rather than stopping taps: ${graded}`);

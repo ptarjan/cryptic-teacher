@@ -139,6 +139,11 @@ const dismissNext = () => {
   const tab = open.find((b) => name && (b.textContent || "").replace(/^\u2713 /, "") === name) || open[open.length - 1];
   if (tab) tab.onclick();
 };
+// The words of a clue being asked about that are settled (named already, so no
+// longer buttons), in clue order: { i, text }, i counting every word of the clue.
+const settledWords = (html) => [...html.matchAll(/<(span|button)\b[^>]*class="(gw[^"]*)"[^>]*>([\s\S]*?)<\/\1>/g)]
+  .map((m, i) => ({ i, known: /\bknown\b/.test(m[2]), text: stripTags(m[3], "") }))
+  .filter((w) => w.known).map(({ i, text }) => ({ i, text }));
 // What the page reported since a mark, in order. Sliced rather than read whole:
 // the harness opens a great many puzzles over a run, and the rule under test is
 // "at most once per puzzle per session", not "at most once ever".
@@ -199,4 +204,4 @@ const rowHasNumber = (html, num) => html.includes(`data-number="${num}"`);
 Object.assign(T, { CTQuotes, EVENTS, LADDER, ROOT, appSrc, assert, beacons, canonicalLink, clueText,
   cpToIdx, defTexts, dismissNext, docListeners, document, entryId, fs, groupsOf, htmlEsc, numberOf,
   nuxLine, panelHTML, path, pp, printedClue, readBuilt, registry, reported, rowHasNumber,
-  rungTemplateProse, saveFromAnotherTab, storage, stripTags });
+  rungTemplateProse, saveFromAnotherTab, settledWords, storage, stripTags });

@@ -3,7 +3,8 @@
 // Part of tools/smoke_test.js: required in order, on the harness' shared object.
 "use strict";
 const T = require("./harness");
-const { assert, clueText, confirmArmed, entryId, isAsking, panelHTML, pickerRowFor, registry, shape, stripTags } =
+const { assert, clueText, confirmArmed, entryId, isAsking, panelHTML, pickerRowFor, registry, settledWords, shape,
+  stripTags } =
   T;
 // --- a numerical puzzle takes digits ---
 // Listener No 111 (`numeric: true`): every light is a number. The grid takes
@@ -91,13 +92,42 @@ const { assert, clueText, confirmArmed, entryId, isAsking, panelHTML, pickerRowF
     global.flushTimers(1000);
     const saved = d.storage["ct:" + id] || "";
     assert(saved.includes('"#"') && saved.includes('":"'), "the symbols are saved: " + saved.slice(0, 300));
-    const after = boot({ ["ct:" + id]: saved }).registry;
+    const d2 = boot({ ["ct:" + id]: saved });
+    const after = d2.registry;
+    const press = (k) => d2.docListeners["keydown"][0]({ key: k, preventDefault() {}, shiftKey: false, target: after["kbd"] });
     assert(shown(after, hash) === hash.solution && shown(after, colon) === colon.solution,
       `the symbols survive a reload: ${shown(after, hash)} ${shown(after, colon)}`);
-    // Reveal letter puts the symbol in the one square that is wrong.
+    // The wrong symbol is the only square left, and a light's last square is the
+    // Solution's (letterTargets): Reveal letter is not offered and gives nothing.
     after["clue-" + entryId(plus)].listeners.click[0]();
-    for (let i = 0; i < 3 && shown(after, plus) !== plus.solution; i++) after["hx-letter"].onclick();
-    assert(shown(after, plus) === plus.solution, "reveal letter gives the + symbol: " + shown(after, plus));
+    assert(after["hx-letter"].hidden === true, `${id}: reveal letter is not offered for a light's last square`);
+    after["hx-letter"].onclick();
+    assert(shown(after, plus) === "NON&", `${id}: nor does it fill one: ` + shown(after, plus));
+    // With another square to find it is offered, and puts the symbol over the
+    // wrong one under the cursor.
+    press("X");
+    for (let i = 0; i < 4 && !at(after, plus, 3).classList.contains("sel"); i++) press("ArrowDown");
+    assert(after["hx-letter"].hidden === false, `${id}: reveal letter is offered with two squares wrong`);
+    after["hx-letter"].onclick();
+    assert(shown(after, plus) === "XON+", `${id}: reveal letter gives the + symbol: ` + shown(after, plus));
+  }
+}
+
+// --- a right definition, then a piece the clue prints ---
+// Azed 2,032 2 down, "Secret poison made by a former pipsqueak ...": the piece
+// before the first one asked is the clue's own "a", which is free, so its word is
+// settled beside the definition's two. blocks_rung.js holds the rule on whichever
+// clue its run loaded first; this is the clue it once failed on.
+{
+  const id = "azed-2032";
+  const reg = require("../fake_dom.js").boot({ query: "?p=" + id }).registry;
+  if (assert((global.window.CRYPTIC_PUZZLES || {})[id], `${id} loads`)) {
+    reg["clue-2-down"].listeners.click[0]();
+    reg["hint-rungs"].children.find((b) => /definition/i.test(b.textContent || "") && !b.disabled).onclick();
+    ["gw-0", "gw-1", "guess-tell"].forEach((b) => reg[b].onclick());
+    const words = settledWords(reg["hint-clue"].innerHTML).map((w) => w.text).join("|");
+    assert(words === "Secret|poison|a",
+      `${id}: the definition and the free piece are settled, and nothing else: ${words}`);
   }
 }
 
