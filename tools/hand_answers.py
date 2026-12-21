@@ -76,6 +76,7 @@ def fill(puzzle, number, direction, word, replace=False, today=None, together=()
     if was != word:
         light["solution"] = word
         light.pop("annotation", None)
+        light.pop("annotationWithheld", None)  # argued against the old answer; an older note names none, so would stand
     solutions = puzzle.setdefault("solutions", {})
     solutions.setdefault("hand", {})[lid] = today or datetime.date.today().isoformat()
     if solutions.get("origin") == "unsolved":

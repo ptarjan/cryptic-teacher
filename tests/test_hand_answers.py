@@ -53,6 +53,13 @@ check("a fit is taken", H.fill(p, 2, "down", "TEA", today="2026-11-06") is None)
 check("the light is filled and marked", p["entries"][2]["solution"] == "TEA"
       and p["solutions"]["hand"] == {"2-down": "2026-11-06"})
 check("a held answer is not replaced", "already holds" in (H.fill(p, 1, "across", "CUT", today="2026-11-06") or ""))
+noted = copy.deepcopy(p)
+noted["entries"][0]["annotationWithheld"] = {"why": "no wordplay for CAT", "clue": "clue 1"}
+check("the same answer keeps its withheld note", H.fill(noted, 1, "across", "CAT", replace=True, today="2026-11-06") is None
+      and "annotationWithheld" in noted["entries"][0])
+check("a replaced answer drops the note argued against the old one",
+      H.fill(noted, 1, "across", "COT", replace=True, today="2026-11-06") is None
+      and "annotationWithheld" not in noted["entries"][0])
 check("provenance passes", not [f for f in provenance.check(p) if "hand" in f])
 
 bad = copy.deepcopy(p)
