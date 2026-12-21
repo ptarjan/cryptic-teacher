@@ -21,6 +21,8 @@ import os
 import re
 import subprocess
 import sys
+import threading
+import time
 
 SLICES = 3
 
@@ -46,15 +48,32 @@ def start(path, namespace):
         return  # the script's own copy of the call, run again inside the slice
     spec = os.environ.get("CI_SLICE", "")
     if not spec:
+        began = time.monotonic()
         procs = [subprocess.Popen([sys.executable, "-u", path], env={**os.environ, "CI_SLICE": f"{i}/{SLICES}"},
                                   stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace")
                  for i in range(SLICES)]
-        worst = 0
+        worst, outs = 0, [None] * SLICES
+
+        def drain(i):  # every slice's pipe is read as it fills, and its own end is timed
+            outs[i] = (procs[i].communicate()[0], time.monotonic() - began)
+        readers = [threading.Thread(target=drain, args=(i,)) for i in range(SLICES)]
+        for t in readers:
+            t.start()
+        for t in readers:
+            t.join()
         for i, proc in enumerate(procs):
-            out = proc.communicate()[0]
+            out = outs[i][0]
             print(f"===== slice {i}/{SLICES} (exit {proc.returncode})")
             print(out, end="")
             worst = max(worst, proc.returncode)
+        # The runner keeps the last 20,000 characters of a script's output: each slice's seconds and where
+        # it waited go last, so a log shows every slice's, not only the final one's.
+        for i, (out, secs) in enumerate(outs):
+            print(f"===== slice {i}/{SLICES}: ended {secs:.0f}s in")
+            lines = out.splitlines()
+            if "slowest stretches before a check (s):" in lines:
+                at = lines.index("slowest stretches before a check (s):")
+                print("\n".join(lines[at:at + 43]))
         sys.exit(worst)
     i, n = (int(x) for x in spec.split("/"))
     source = open(path, encoding="utf-8").read()

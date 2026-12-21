@@ -80,8 +80,10 @@ def _slowest():
     if os.getpid() != _owner:
         return  # the stretches that took longest between two checks, so a slow script shows where it waits
     sys.__stdout__.write("slowest stretches before a check (s):\n")
-    for gap, what in sorted(_slow, reverse=True)[:25]:
-        sys.__stdout__.write(f"  {gap:7.1f}  {what}\n")
+    sys.__stdout__.write(f"  {sum(g for g, _ in _slow):7.1f}  all {len(_slow)} stretches; {time.process_time():.1f} s of this process's CPU "
+                         f"({os.environ.get('CI_SLICE', 'unsliced')})\n")
+    for gap, what in sorted(_slow, reverse=True)[:40]:
+        sys.__stdout__.write(f"  {gap:7.1f}  {what[:90]}\n")
     sys.__stdout__.flush()
 atexit.register(_slowest)
 def check(what, want, got, seen=None):  # seen: shown on a failure, where `got` is only True or False

@@ -35,12 +35,14 @@ import io
 import os
 import re
 import sys
+import zlib
 from contextlib import redirect_stderr
 from datetime import datetime, timezone
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 os.chdir(REPO)
+import _slices; _slices.start(__file__, globals())  # three slices side by side; each reads its own third of the puzzles
 import _path  # puts tools/ on sys.path
 
 import fetch_puzzle as fetcher
@@ -51,6 +53,30 @@ from check_source_answer_table import row_problems
 from groups import entry_id, is_pointer
 
 fails = 0
+# The tables name ~28,000 puzzles and each is read off disk once, by one of the slices (_slices.py): a
+# slice holds the puzzles whose id's checksum is its number, so every puzzle is checked by exactly one.
+SLICE, SLICES = (int(x) for x in os.environ.get("CI_SLICE", "0/1").split("/"))
+
+
+def mine(pid):
+    return zlib.crc32(pid.encode()) % SLICES == SLICE
+
+
+def rows_by_puzzle(table):
+    """{puzzle id: [(entry id, row)]} of this slice's puzzles, in id order."""
+    held = {}
+    for (pid, eid), row in table.items():
+        if mine(pid):
+            held.setdefault(pid, []).append((eid, row))
+    return dict(sorted(held.items()))
+
+
+def held_puzzles(by_pid):
+    """(puzzle id, its JSON or None when no file holds it) for each id of `by_pid`, one read a puzzle: a
+    listing of the corpus once finds the files, not a stat per year folder for each of 76,000 rows."""
+    paths = fetcher.puzzle_paths.find_many(list(by_pid))
+    for pid in by_pid:
+        yield pid, (fetcher.read_puzzle_file(paths[pid]) if pid in paths else None)
 
 
 def same(what, got, want):
@@ -65,9 +91,10 @@ def same(what, got, want):
 print("every key names a real entry whose stored answer is the corrected one")
 table = fetcher.SOURCE_ANSWER_WRONG
 bad = []
-for (pid, eid), row in table.items():
-    path = fetcher.puzzle_paths.find(pid)
-    bad += row_problems(pid, eid, row, None if path is None else fetcher.read_puzzle_file(path))
+answer_rows = rows_by_puzzle(table)
+for pid, puzzle in held_puzzles(answer_rows):
+    for eid, row in answer_rows[pid]:
+        bad += row_problems(pid, eid, row, puzzle)
 same("the table is not empty", "some" if table else "none", "some")
 same("every entry checks out against the file on disk", "; ".join(bad) or "none", "none")
 
@@ -219,25 +246,27 @@ def cut_pointer(served, printed):
 
 print("every SOURCE_CLUE_WRONG key holds its printed clue on disk")
 bad = []
-for (pid, eid), (served_clue, printed, why) in fetcher.SOURCE_CLUE_WRONG.items():
-    path = fetcher.puzzle_paths.find(pid)
-    ent = path and {entry_id(e): e for e in fetcher.read_puzzle_file(path)["entries"]}.get(eid)
-    if not ent:
-        bad.append(f"{pid} {eid}: no such entry")
-    else:
-        # One rule with tools/discard_clue_rows.py, which drops such a row
-        # before the burn commits it: the file holds the printed clue, the
-        # text changes, and the note is evidence.
-        for problem in V.clue_row_disk_problems(ent["clue"].get("text"), served_clue, printed, why):
-            bad.append(f"{pid} {eid}: {problem}")
-    # An OCR'd clue's correction mends a misread, never rewords the clue,
-    # unless it was read off the scan.
-    puz = path and fetcher.read_puzzle_file(path)
-    if puz and puz["source"].get("retrievedFrom") in provenance.OCR_CHANNELS and \
-            not V.page_read(why) and not V.web_page_read(served_clue, printed, why) and not doubled_start(served_clue, printed, why) and \
-            not cut_pointer(served_clue, printed) and \
-            V.ocr_misread_edits(served_clue, printed) > V.OCR_MISREAD_EDITS:
-        bad.append(f"{pid} {eid}: an OCR clue reworded, not a misread mended")
+clue_rows = rows_by_puzzle(fetcher.SOURCE_CLUE_WRONG)
+for pid, puz in held_puzzles(clue_rows):
+    entries = {entry_id(e): e for e in puz["entries"]} if puz else {}
+    ocr = bool(puz) and puz["source"].get("retrievedFrom") in provenance.OCR_CHANNELS
+    for eid, (served_clue, printed, why) in clue_rows[pid]:
+        ent = entries.get(eid)
+        if not ent:
+            bad.append(f"{pid} {eid}: no such entry")
+        else:
+            # One rule with tools/discard_clue_rows.py, which drops such a row
+            # before the burn commits it: the file holds the printed clue, the
+            # text changes, and the note is evidence.
+            for problem in V.clue_row_disk_problems(ent["clue"].get("text"), served_clue, printed, why):
+                bad.append(f"{pid} {eid}: {problem}")
+        # An OCR'd clue's correction mends a misread, never rewords the clue,
+        # unless it was read off the scan.
+        if ocr and \
+                not V.page_read(why) and not V.web_page_read(served_clue, printed, why) and not doubled_start(served_clue, printed, why) and \
+                not cut_pointer(served_clue, printed) and \
+                V.ocr_misread_edits(served_clue, printed) > V.OCR_MISREAD_EDITS:
+            bad.append(f"{pid} {eid}: an OCR clue reworded, not a misread mended")
 same("every clue key holds on disk and corrects something", "; ".join(bad) or "none", "none")
 # A row read off the page, by eye (Scan reads: ) or by the page's line readers (Page readings: , what
 # tools/mend_garbled_clues.py writes for words a column cut dropped), may change more than a misread;
