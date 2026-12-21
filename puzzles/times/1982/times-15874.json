@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -186,9 +187,9 @@
    },
    "solution": "STANNIC",
    "annotationWithheld": {
-    "why": "Clue held as 'man upset conspirator' Ith this acid': the answer is ST + CINNA reversed, but the word giving ST appears cut or garbled and no scan or reprint confirms it",
+    "why": "Clue held as 'man upset conspirator' Ith this acid': CINNA reversed after ST gives the answer, but the word for ST is lost before 'man' (perhaps 'Good' or 'Holy'), and no scan or web page shows it.",
     "clue": "man upset conspirator' Ith this acid",
-    "recheck": "the page scan is now shown"
+    "answer": "STANNIC"
    }
   },
   {
@@ -301,14 +302,70 @@
    },
    "length": 7,
    "clue": {
-    "text": "Opposed to last of spae-invaders possibly? .",
+    "text": "Opposed to last of space-invaders possibly?",
     "enumeration": "7"
    },
    "solution": "ADVERSE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Opposed to last of spae-invaders possibly? .': garbled OCR, and no parse found that builds the answer from the words as held",
-    "clue": "Opposed to last of spae-invaders possibly? .",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opposed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "the word says that one piece lies within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "possibly",
+         "at": 34,
+         "note": "possibly means it may be so, so these letters may take another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "vaders",
+         "at": 27
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "last of",
+         "at": 11,
+         "note": "the last of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "space",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is against the final alien in an arcade game, perhaps.",
+     "walkthrough": "The hyphenated name has to be cut up: 'invaders' splits into 'in' and 'vaders', so the word hides its own container signal. Space Invaders is a famous arcade game.",
+     "definitionFit": "Conditions that work against someone are hostile or contrary to them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "invaders"
+    }
    }
   },
   {

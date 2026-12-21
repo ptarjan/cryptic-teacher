@@ -55,7 +55,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -67,7 +68,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Old country rich in beaches one",
+    "text": "Old country rich in beaches",
     "enumeration": "4,5",
     "separators": [
      {
@@ -77,10 +78,28 @@
     ]
    },
    "solution": "GOLDCOAST",
-   "annotationWithheld": {
-    "why": "Held as 'Old country rich in beaches one': a stray or cut-short 'one' ends the clue and has no job, so the printed ending is missing.",
-    "clue": "Old country rich in beaches one",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old country",
+      "at": 0,
+      "meaning": "the colonial name of Ghana in West Africa, dropped at independence in 1957"
+     },
+     {
+      "text": "rich in beaches",
+      "at": 12,
+      "meaning": "describes the Queensland resort city in Australia known for its miles of sand"
+     }
+    ],
+    "explanation": {
+     "surface": "A nation from the past has plenty of seaside.",
+     "walkthrough": "The same name belongs to two places: the British colony that became Ghana, and an Australian resort city. The second half describes that city without naming it.",
+     "definitionFit": "Ghana had this name under British rule, and the Queensland surfing resort that shares it is famous for its sands."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rich"
+    }
    }
   },
   {
@@ -92,14 +111,45 @@
    },
    "length": 5,
    "clue": {
-    "text": "Some horses eat grass we're getting in round",
+    "text": "Some horses eat grass we're told",
     "enumeration": "5"
    },
    "solution": "GREYS",
-   "annotationWithheld": {
-    "why": "Held as 'Some horses eat grass we're getting in round': the homophone indicator after 'we're' is missing, overwritten by words from 9-across.",
-    "clue": "Some horses eat grass we're getting in round",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some horses",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "GREYS",
+     "indicators": [
+      {
+       "text": "we're told",
+       "at": 22,
+       "note": "what we are told reaches us by ear, so a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "eat grass",
+       "at": 12,
+       "gives": "GRAZE",
+       "note": "to graze is to feed on growing grass, as cattle do"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain horses, according to report, feed in the field.",
+     "walkthrough": "The surface runs straight on from the horses to their dinner, so the join between definition and wordplay is easy to miss.",
+     "definitionFit": "Horses are often named by their colour, and these have white or silvery coats."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "told"
+    }
    }
   },
   {
@@ -169,14 +219,57 @@
    },
    "length": 7,
    "clue": {
-    "text": "A leading entertainer val in down",
+    "text": "A leading entertainer values fans",
     "enumeration": "7"
    },
    "solution": "AERATES",
-   "annotationWithheld": {
-    "why": "Held as 'A leading entertainer val in down': the text is cut short after 'val' and the definition is missing.",
-    "clue": "A leading entertainer val in down",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fans",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leading",
+         "at": 2,
+         "note": "the leading letter of a word is the one at its front"
+        }
+       ],
+       "parts": [
+        {
+         "words": "entertainer",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "values",
+       "at": 22,
+       "gives": "RATES",
+       "note": "to rate something is to value it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A star performer appreciates his admirers.",
+     "walkthrough": "'Fans' looks like a noun, the star's admirers, but it is a verb here, and 'leading' belongs to spelling, not to fame.",
+     "definitionFit": "To fan something is to drive air at it or through it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fans"
+    }
    }
   },
   {
@@ -349,14 +442,53 @@
    },
    "length": 5,
    "clue": {
-    "text": "It affects runners having to enter Goodwood, initially cockney's",
+    "text": "It affects runners having to enter Goodwood, initially",
     "enumeration": "5"
    },
    "solution": "GOING",
-   "annotationWithheld": {
-    "why": "Held as 'It affects runners having to enter Goodwood, initially cockney's': 'cockney's' has no job in GO IN + G and is stray from another clue.",
-    "clue": "It affects runners having to enter Goodwood, initially cockney's",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It affects runners",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to enter",
+       "at": 26,
+       "gives": "GOIN",
+       "note": "to go in is to enter"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 45,
+         "note": "initially means at the start, so only the opening letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Goodwood",
+         "at": 35
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Racehorses are bothered by having to take part at a Sussex racecourse.",
+     "walkthrough": "Goodwood is an English racecourse. In racing the state of the ground has its own name, and the 'runners' are horses.",
+     "definitionFit": "In horse racing this is the condition of the ground, firm or soft, which suits some horses and not others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "runners"
+    }
    }
   },
   {
@@ -553,10 +685,57 @@
     "enumeration": "10"
    },
    "solution": "SUPPERTIME",
-   "annotationWithheld": {
-    "why": "Held as 'Wonderful occasion with quiet meal': SUPER + TIME holds P, but no word signals the insertion and 'meal' does not define a time, so words are missing.",
-    "clue": "Wonderful occasion with quiet meal",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "meal",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "with",
+         "at": 19,
+         "note": "with can mean having or including, so one piece is taken into the rest"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Wonderful",
+         "at": 0,
+         "gives": "SUPER",
+         "note": "super is an informal word for wonderful"
+        },
+        {
+         "words": "quiet",
+         "at": 24,
+         "gives": "P",
+         "note": "P is the musical abbreviation for piano, meaning quiet"
+        }
+       ]
+      },
+      {
+       "words": "occasion",
+       "at": 10,
+       "gives": "TIME",
+       "note": "a time can be an occasion, as in 'the last time we met'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A splendid event is celebrated with a hushed dinner.",
+     "walkthrough": "'Quiet meal' looks like one phrase, but the first word is a musical abbreviation. The definition is loose: strictly the answer is the hour, not the food.",
+     "definitionFit": "The word names the hour of the evening when people sit down to eat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quiet"
+    }
    }
   },
   {
@@ -617,14 +796,42 @@
    },
    "length": 10,
    "clue": {
-    "text": "Isn't a groom retrainable as little boat",
+    "text": "Isn't a groom retrainable as farming expert?",
     "enumeration": "10"
    },
    "solution": "AGRONOMIST",
-   "annotationWithheld": {
-    "why": "Held as 'Isn't a groom retrainable as little boat': the anagram is sound but the definition is missing, overwritten by 'little boat' from 22-across.",
-    "clue": "Isn't a groom retrainable as little boat",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "farming expert",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "retrainable",
+       "at": 14,
+       "note": "something retrainable can be taught new ways, so these letters can be drilled into another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Isn't a groom",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Could a stable hand not take a course and become an authority on agriculture?",
+     "walkthrough": "The apostrophe and the spaces drop out of 'Isn't a groom', leaving ten letters to rework.",
+     "definitionFit": "This is a scientist who studies crops and soil management."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "groom"
+    }
    }
   },
   {
@@ -762,14 +969,37 @@
    },
    "length": 9,
    "clue": {
-    "text": "He clearly has an interest hospital in life",
+    "text": "He clearly has an interest in life",
     "enumeration": "9"
    },
    "solution": "BIOLOGIST",
-   "annotationWithheld": {
-    "why": "Held as 'He clearly has an interest hospital in life': 'hospital' has strayed in from 26-across and has no job, so the clue as printed is not known.",
-    "clue": "He clearly has an interest hospital in life",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He clearly has an interest in life",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He clearly has an interest in life",
+       "at": 0,
+       "note": "read 'life' as living things, a subject to be studied, and the interest is professional"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cheerful man enjoys being alive and has plenty to live for.",
+     "walkthrough": "Having 'an interest in life' normally means not being bored; here life is the scientist's subject.",
+     "definitionFit": "This scientist studies living things, plants and animals alike, so life is the job."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "life"
+    }
    }
   },
   {
@@ -785,10 +1015,61 @@
     "enumeration": "7"
    },
    "solution": "NESTLED",
-   "annotationWithheld": {
-    "why": "Held as 'Enlisted without one, oddly; settled in however': 'however' has no job after the definition 'settled in' and looks strayed from another clue.",
-    "clue": "Enlisted without one, oddly; settled in however",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "settled in",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "oddly",
+       "at": 22,
+       "note": "oddly means in a strange way, so these letters fall into an unusual order"
+      },
+      {
+       "text": "however",
+       "at": 40,
+       "note": "however can mean in whatever way, so it adds to the signal that any order will do"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 9,
+         "note": "being without something means lacking it, so a letter is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Enlisted",
+         "at": 0
+        },
+        {
+         "words": "one",
+         "at": 17,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Recruits joined up one short, which was strange, but they made themselves at home.",
+     "walkthrough": "'However' reads as a mere 'but'; it is best taken as 'in whatever way', backing up 'oddly'.",
+     "definitionFit": "Someone who has snuggled down comfortably, as in a bed or an armchair, has done this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Enlisted"
+    }
    }
   },
   {
@@ -835,14 +1116,65 @@
    },
    "length": 7,
    "clue": {
-    "text": "Couple of numbers on enter Goodwood, initially Cockney's birthplace",
+    "text": "Couple of numbers on Cockney's birthplace",
     "enumeration": "7"
    },
    "solution": "TWOSOME",
-   "annotationWithheld": {
-    "why": "Held as 'Couple of numbers on enter Goodwood, initially Cockney's birthplace': most of it belongs to 7-down and another clue, and the rest of this one is missing.",
-    "clue": "Couple of numbers on enter Goodwood, initially Cockney's birthplace",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Couple",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 18,
+       "note": "one thing put on another is joined to it, so the pieces sit side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "numbers",
+       "at": 10,
+       "gives": "TWOS",
+       "note": "twos are numbers, the plural of a digit"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Cockney's",
+         "at": 21,
+         "note": "a Cockney, a working-class Londoner, traditionally drops the aitch at the front of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "birthplace",
+         "at": 31,
+         "gives": "HOME",
+         "note": "a person's home can be the place they come from"
+        },
+        {
+         "gives": "H"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plaque on an East Ender's old house carries a pair of figures.",
+     "walkthrough": "'Couple of numbers' looks like one phrase, but the definition is only its first word.",
+     "definitionFit": "Two people together, in golf or in love, are often called this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "numbers"
+    }
    }
   },
   {
