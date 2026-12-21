@@ -15,8 +15,59 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "32 entries, 52 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
+  "printed": {
+   "1-across": "COMEON",
+   "1-down": "COCKER",
+   "2-down": "MANSION",
+   "5-down": "RAPS",
+   "6-down": "CAUTION",
+   "8-down": "DEPRESSEDAREA",
+   "9-down": "PERFECTFOURTH",
+   "10-across": "CONDONE",
+   "11-across": "ESPOUSE",
+   "12-across": "EXIT",
+   "13-across": "DRIFT",
+   "15-down": "PENNY",
+   "16-down": "MIDAS",
+   "17-across": "INTERSECTIONS",
+   "18-across": "PRINCEOFWALES",
+   "19-down": "RETURNS",
+   "20-down": "ELEMENT",
+   "21-down": "SHOWER",
+   "23-across": "HATE",
+   "24-across": "MAGUS",
+   "26-down": "FALL",
+   "27-down": "BRIE",
+   "28-across": "WARFARE",
+   "29-across": "TORPEDO",
+   "30-across": "RUSTLE",
+   "31-across": "CENTRE"
+  },
+  "looked": {
+   "4-across": {
+    "answer": "TRACER",
+    "sure": 96,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "REEFER",
+    "sure": 96,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "LINE",
+    "sure": 85,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,7 +87,30 @@
      }
     ]
    },
-   "solution": "COMEON"
+   "solution": "COMEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hurry up",
+      "at": 0,
+      "meaning": "said to someone dawdling, to make them move faster"
+     },
+     {
+      "text": "take the stage",
+      "at": 13,
+      "meaning": "to make an entrance as an actor in front of the audience"
+     }
+    ],
+    "explanation": {
+     "surface": "A dawdling actor is being urged to get out in front of the audience.",
+     "walkthrough": "It reads as one command to an actor; cut it at 'and' and each half means the same phrase.",
+     "definitionFit": "It is what you call to a dawdler, and what an actor does when making an entrance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stage"
+    }
+   }
   },
   {
    "number": 1,
@@ -50,7 +124,31 @@
     "text": "A ready gunman and his dog",
     "enumeration": "6"
    },
-   "solution": "COCKER"
+   "solution": "COCKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A ready gunman",
+      "at": 0,
+      "meaning": "someone who pulls back the hammer of a gun so that it can fire"
+     },
+     {
+      "text": "his dog",
+      "at": 19,
+      "meaning": "a spaniel bred to flush woodcock for people shooting game"
+     }
+    ],
+    "explanation": {
+     "surface": "A man with a gun waits with his faithful hound.",
+     "walkthrough": "It paints one scene of a sportsman and his spaniel; each half gives the same word.",
+     "definitionFit": "One who cocks a gun has made it ready to fire, and the spaniel of this name is a gundog."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ready"
+    }
+   }
   },
   {
    "number": 2,
@@ -64,7 +162,59 @@
     "text": "House suitable for father and about one child?",
     "enumeration": "7"
    },
-   "solution": "MANSION"
+   "solution": "MANSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "House",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "father",
+       "at": 19,
+       "gives": "MAN",
+       "note": "man stands for the adult male of the family, the father"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 30,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "child",
+         "at": 40,
+         "gives": "SON",
+         "note": "a son is a male child"
+        },
+        {
+         "words": "one",
+         "at": 36,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A home would do nicely for a dad with roughly a single youngster.",
+     "walkthrough": "'About one child' reads as 'roughly one child', but 'about' belongs to the wordplay.",
+     "definitionFit": "It is a large and stately residence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 3,
@@ -77,6 +227,42 @@
    "clue": {
     "text": "Beef is being served for graduates",
     "enumeration": "4"
+   },
+   "solution": "OXON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "graduates",
+      "at": 25,
+      "note": "the Latin abbreviation for 'of Oxford' written after a degree marks that university's graduates"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Beef",
+       "at": 0,
+       "gives": "OX",
+       "note": "an ox is an animal that supplies beef"
+      },
+      {
+       "words": "is being served",
+       "at": 5,
+       "gives": "ON",
+       "note": "a dish that is on is available from the menu"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Former students are sitting down to a roast dinner.",
+     "walkthrough": "The definition is loose: the word is what Oxford graduates put after their degree, as in 'MA'.",
+     "definitionFit": "Short for Oxoniensis, it follows the degrees of people who studied at Oxford."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Beef"
+    }
    }
   },
   {
@@ -90,6 +276,31 @@
    "clue": {
     "text": "Plagiaristic draughtsman gets the bullet",
     "enumeration": "6"
+   },
+   "solution": "TRACER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plagiaristic draughtsman",
+      "at": 0,
+      "meaning": "someone who copies another's drawing by following its lines through thin paper"
+     },
+     {
+      "text": "the bullet",
+      "at": 30,
+      "meaning": "a round that leaves a visible trail of light or smoke in flight"
+     }
+    ],
+    "explanation": {
+     "surface": "An artist who copies other people's drawings is given the sack.",
+     "walkthrough": "'Gets the bullet' is slang for being sacked; here the bullet is real ammunition.",
+     "definitionFit": "One copies drawings through thin paper; the other is ammunition that shows its path as it flies."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bullet"
+    }
    }
   },
   {
@@ -104,7 +315,42 @@
     "text": "Weird noises from an upturned box?",
     "enumeration": "4"
    },
-   "solution": "RAPS"
+   "solution": "RAPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weird noises",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "upturned",
+       "at": 21,
+       "note": "something upturned is inverted, so in a down entry it is read from the bottom up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "box",
+       "at": 30,
+       "gives": "SPAR",
+       "note": "to spar is to box in practice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Strange sounds are coming out of a crate lying the wrong way up.",
+     "walkthrough": "'Box' looks like a container, but it is the boxer's verb.",
+     "definitionFit": "Sharp knocks are the eerie sounds spirits are said to make at a seance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "box"
+    }
+   }
   },
   {
    "number": 6,
@@ -118,7 +364,30 @@
     "text": "Care for a light let-off",
     "enumeration": "7"
    },
-   "solution": "CAUTION"
+   "solution": "CAUTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Care",
+      "at": 0,
+      "meaning": "prudence in the face of danger"
+     },
+     {
+      "text": "a light let-off",
+      "at": 9,
+      "meaning": "a formal police warning given in place of a prosecution"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody might like a firework or lamp to be set off.",
+     "walkthrough": "'Care for' seems to mean 'would you like', but 'for' only joins the two halves.",
+     "definitionFit": "Prudent people act with it, and an offender given a police warning has escaped lightly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Care"
+    }
+   }
   },
   {
    "number": 7,
@@ -131,6 +400,31 @@
    "clue": {
     "text": "A potty midshipman!",
     "enumeration": "6"
+   },
+   "solution": "REEFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A potty",
+      "at": 0,
+      "meaning": "pot is cannabis, so this is a cigarette with pot in it"
+     },
+     {
+      "text": "midshipman",
+      "at": 8,
+      "meaning": "an old naval nickname for a junior officer, linked with the close-fitting jacket he wore"
+     }
+    ],
+    "explanation": {
+     "surface": "A young naval officer has gone a little mad.",
+     "walkthrough": "'Potty' normally means crazy; here it is a playful adjective from 'pot', the drug.",
+     "definitionFit": "It is slang for a cannabis cigarette and an old nickname for a midshipman."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "potty"
+    }
    }
   },
   {
@@ -151,7 +445,35 @@
      }
     ]
    },
-   "solution": "DEPRESSEDAREA"
+   "solution": "DEPRESSEDAREA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A dent-at least that's what it makes in the Government's relief budget",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A dent-at least that's what it makes in the Government's relief budget",
+       "at": 0,
+       "note": "a dent is a place pushed in, and a region of high unemployment makes a hole in the money set aside for state aid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has knocked a hole in the state's funds for helping people.",
+     "walkthrough": "A dent is literally a surface pressed down. The phrase was the British term for a region of high unemployment needing state aid.",
+     "definitionFit": "It is a region of high unemployment that costs the state money in aid, and a dent is a sunken patch."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dent"
+    }
+   }
   },
   {
    "number": 9,
@@ -171,7 +493,41 @@
      }
     ]
    },
-   "solution": "PERFECTFOURTH"
+   "solution": "PERFECTFOURTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an interval",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ideal",
+       "at": 0,
+       "gives": "PERFECT",
+       "note": "something ideal is without any fault"
+      },
+      {
+       "words": "player to complete the bridge hand",
+       "at": 6,
+       "gives": "FOURTH",
+       "note": "bridge needs four people, so three players look for one more"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is just right to sit in at a card table during a break.",
+     "walkthrough": "'Interval' looks like a break in play, but it is the musical kind, a distance between two notes.",
+     "definitionFit": "In music it is the gap between two notes five semitones apart, such as C up to F."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "interval"
+    }
+   }
   },
   {
    "number": 10,
@@ -185,7 +541,42 @@
     "text": "Wink at a swindler treated to a dose of his own medicine",
     "enumeration": "7"
    },
-   "solution": "CONDONE"
+   "solution": "CONDONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wink at",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a swindler",
+       "at": 8,
+       "gives": "CON",
+       "note": "con is short for con man, a trickster"
+      },
+      {
+       "words": "treated to a dose of his own medicine",
+       "at": 19,
+       "gives": "DONE",
+       "note": "a cheated person has been done, which is what a swindler does to others"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to flirt with a cheat who has been cheated in turn.",
+     "walkthrough": "'Wink at' looks like flirting, but to wink at an offence is to let it pass.",
+     "definitionFit": "To wink at wrongdoing is to overlook it, pretending not to notice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Wink"
+    }
+   }
   },
   {
    "number": 11,
@@ -199,7 +590,41 @@
     "text": "Marry initial psychic phenomenon with a flower in East Anglia",
     "enumeration": "7"
    },
-   "solution": "ESPOUSE"
+   "solution": "ESPOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Marry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "initial psychic phenomenon",
+       "at": 6,
+       "gives": "ESP",
+       "note": "ESP is the set of initials for extrasensory perception"
+      },
+      {
+       "words": "flower in East Anglia",
+       "at": 40,
+       "gives": "OUSE",
+       "note": "a flower can be something that flows, and the Great Ouse is a river of eastern England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wedding combines a first supernatural event with a bloom from Norfolk.",
+     "walkthrough": "'Flower' is the old crossword trick for a river, a thing that flows. East Anglia is the bulge of eastern England.",
+     "definitionFit": "To take someone as husband or wife is to wed them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flower"
+    }
+   }
   },
   {
    "number": 12,
@@ -213,7 +638,31 @@
     "text": "The last to Brooklyn is certainly way out!",
     "enumeration": "4"
    },
-   "solution": "EXIT"
+   "solution": "EXIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The last to Brooklyn",
+      "at": 0,
+      "meaning": "Hubert Selby Jr's 1964 novel is called Last ... to Brooklyn, and this supplies its missing word"
+     },
+     {
+      "text": "certainly way out",
+      "at": 24,
+      "meaning": "a sign over a door marks the way to leave"
+     }
+    ],
+    "explanation": {
+     "surface": "The final person to reach Brooklyn is a decidedly eccentric character.",
+     "walkthrough": "'Way out' was slang for eccentric. Selby's novel was the subject of a famous British obscenity trial in the late 1960s.",
+     "definitionFit": "It completes the title of Selby's Brooklyn novel, and a door for leaving is the way out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 13,
@@ -227,7 +676,30 @@
     "text": "Rorke's aimless wandering?",
     "enumeration": "5"
    },
-   "solution": "DRIFT"
+   "solution": "DRIFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rorke's",
+      "at": 0,
+      "meaning": "the name comes first in that of a mission station in Natal, defended by British troops against the Zulus in 1879"
+     },
+     {
+      "text": "aimless wandering",
+      "at": 8,
+      "meaning": "movement with no fixed course, like that of a boat without power"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone named Rorke roams about with no purpose.",
+     "walkthrough": "The battle of 1879, in the Anglo-Zulu War, is the one shown in the film Zulu.",
+     "definitionFit": "It follows Rorke's in the name of the 1879 battle, and to move without purpose is to be carried along."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wandering"
+    }
+   }
   },
   {
    "number": 14,
@@ -240,6 +712,34 @@
    "clue": {
     "text": "A lot of ships must cross it",
     "enumeration": "4"
+   },
+   "solution": "LINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A lot of ships must cross it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A lot of ships must cross it",
+       "at": 0,
+       "note": "sailors have a short name for the equator, which vessels cross between hemispheres; the same word is used of a shipping company's fleet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Many vessels have to get over some stretch of water.",
+     "walkthrough": "'Crossing' it is a sailors' occasion, traditionally marked by a ceremony with King Neptune. 'A lot of ships' also hints at a shipping company.",
+     "definitionFit": "Sailors use this name for the equator, which vessels pass over on the way between hemispheres."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lot"
+    }
    }
   },
   {
@@ -254,7 +754,34 @@
     "text": "A bad one turns up, new or old",
     "enumeration": "5"
    },
-   "solution": "PENNY"
+   "solution": "PENNY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bad one turns up, new or old",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A bad one turns up, new or old",
+       "at": 0,
+       "note": "a proverb says that a bad one of these coins always turns up, and Britain had old and new versions around decimalisation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unpleasant character arrives, whatever their age.",
+     "walkthrough": "Britain was changing to decimal money when this appeared: the old coin was 1/240 of a pound, the new one 1/100.",
+     "definitionFit": "The proverb says a bad coin of this kind always turns up, and Britain had both old and new ones."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 16,
@@ -268,7 +795,35 @@
     "text": "He made money but was a bit of an ass",
     "enumeration": "5"
    },
-   "solution": "MIDAS"
+   "solution": "MIDAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He made money but was a bit of an ass",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He made money but was a bit of an ass",
+       "at": 0,
+       "note": "a king of legend turned things to gold by touch, and Apollo gave him the ears of a donkey"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wealthy businessman was rather a fool.",
+     "walkthrough": "'A bit of an ass' is literal: part of him was donkey, since Apollo gave him ass's ears for preferring Pan's music.",
+     "definitionFit": "The legendary king of Phrygia turned all he touched to gold and was given donkey's ears."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ass"
+    }
+   }
   },
   {
    "number": 17,
@@ -282,7 +837,40 @@
     "text": "Bury groups of soldiers at the crossroads",
     "enumeration": "13"
    },
-   "solution": "INTERSECTIONS"
+   "solution": "INTERSECTIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "crossroads",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bury",
+       "at": 0,
+       "gives": "INTER",
+       "note": "to inter is to place in a grave"
+      },
+      {
+       "words": "groups of soldiers",
+       "at": 5,
+       "gives": "SECTIONS",
+       "note": "a section is a small subdivision of an army platoon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops are being laid to rest where two roads meet.",
+     "definitionFit": "Places where roads meet and cut across one another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bury"
+    }
+   }
   },
   {
    "number": 18,
@@ -306,7 +894,35 @@
      }
     ]
    },
-   "solution": "PRINCEOFWALES"
+   "solution": "PRINCEOFWALES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He succeeds, God bless him!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He succeeds, God bless him!",
+       "at": 0,
+       "note": "succeeding can mean following somebody to a throne, and the blessing recalls a loyal song about the British heir"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is cheered on for doing well in life.",
+     "walkthrough": "'Succeeds' suggests doing well, but it is meant as inheriting the crown. 'God Bless' him is a patriotic song and a loyal toast.",
+     "definitionFit": "This title is given to the heir to the British throne, who will succeed the monarch."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "succeeds"
+    }
+   }
   },
   {
    "number": 19,
@@ -320,7 +936,31 @@
     "text": "Creates more revolutions, not without profit",
     "enumeration": "7"
    },
-   "solution": "RETURNS"
+   "solution": "RETURNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Creates more revolutions",
+      "at": 0,
+      "meaning": "read the prefix as 'again': something that spins once more"
+     },
+     {
+      "text": "not without profit",
+      "at": 26,
+      "meaning": "the clue's phrase points to gains, the money that comes back from an investment"
+     }
+    ],
+    "explanation": {
+     "surface": "An agitator stirs up further uprisings and makes money from it.",
+     "walkthrough": "'Revolutions' are not uprisings but spins. The second half is loosely phrased: it points to the noun for profit.",
+     "definitionFit": "Something that spins again re-turns, and profits on an investment are what it yields."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "revolutions"
+    }
+   }
   },
   {
    "number": 20,
@@ -334,7 +974,29 @@
     "text": "An essential part in any electric radiator",
     "enumeration": "7"
    },
-   "solution": "ELEMENT"
+   "solution": "ELEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An essential part",
+      "at": 0,
+      "meaning": "a basic component of something"
+     },
+     {
+      "text": "in any electric radiator",
+      "at": 18,
+      "meaning": "the wire that heats up when current passes through it"
+     }
+    ],
+    "explanation": {
+     "surface": "An electric heater cannot work without a certain component.",
+     "walkthrough": "The clue also reads straight through as one description, since the heating wire is the vital part of an electric fire.",
+     "definitionFit": "It is a basic constituent of anything, and the wire that gives out heat in an electric fire."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -348,7 +1010,42 @@
     "text": "To reveal hesitation spells downfall",
     "enumeration": "6"
    },
-   "solution": "SHOWER"
+   "solution": "SHOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "downfall",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "To reveal",
+       "at": 0,
+       "gives": "SHOW",
+       "note": "to show something is to let it be seen"
+      },
+      {
+       "words": "hesitation",
+       "at": 10,
+       "gives": "ER",
+       "note": "er is a sound made by a speaker who pauses"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Letting others see your doubts will lead to ruin.",
+     "walkthrough": "'Downfall' looks like ruin, but take it literally as something that falls down.",
+     "definitionFit": "Rain is a fall of water coming down from the sky."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "downfall"
+    }
+   }
   },
   {
    "number": 22,
@@ -361,6 +1058,40 @@
    "clue": {
     "text": "Disturbed, more so, gloomy",
     "enumeration": "6"
+   },
+   "solution": "MOROSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gloomy",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Disturbed",
+       "at": 0,
+       "note": "something disturbed has been moved out of its proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "more so",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is upset, increasingly so, and in low spirits.",
+     "walkthrough": "The commas make three descriptions of one mood, but only the last is the definition.",
+     "definitionFit": "A sullen, ill-tempered person is gloomy in mood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Disturbed"
+    }
    }
   },
   {
@@ -375,7 +1106,39 @@
     "text": "Thea improperly displays an inappropriate sentiment",
     "enumeration": "4"
    },
-   "solution": "HATE"
+   "solution": "HATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an inappropriate sentiment",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "improperly displays",
+       "at": 5,
+       "note": "to display something improperly is to show it in the wrong arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Thea",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman called Thea shows a feeling she ought to keep to herself.",
+     "definitionFit": "Intense dislike is a feeling, and one generally thought unfitting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "displays"
+    }
+   }
   },
   {
    "number": 24,
@@ -389,7 +1152,40 @@
     "text": "Wise man of a smug disposition",
     "enumeration": "5"
    },
-   "solution": "MAGUS"
+   "solution": "MAGUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wise man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disposition",
+       "at": 19,
+       "note": "a disposition is an arrangement, so the letters concerned are set out in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a smug",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sage has a rather self-satisfied temperament.",
+     "walkthrough": "'Disposition' reads as temperament, but its other sense is the way things are arranged.",
+     "definitionFit": "The Magi of the Nativity were wise men, and this is the singular."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disposition"
+    }
+   }
   },
   {
    "number": 25,
@@ -402,6 +1198,48 @@
    "clue": {
     "text": "Greek philosopher who adds appeal to a Buddhist school",
     "enumeration": "4"
+   },
+   "solution": "ZENO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Greek philosopher",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "adds",
+       "at": 22,
+       "note": "adding means one part is joined on to the end of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Buddhist school",
+       "at": 39,
+       "gives": "ZEN",
+       "note": "Zen is a school of Buddhism that stresses meditation"
+      },
+      {
+       "words": "appeal",
+       "at": 27,
+       "gives": "O",
+       "note": "O is the word that opens an address or entreaty, as in 'O Lord'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thinker from Greece makes a school of Buddhism more attractive.",
+     "walkthrough": "'Appeal' looks like charm; here it is a cry of entreaty.",
+     "definitionFit": "Two ancient thinkers had this name: the one from Elea with the paradoxes, and the founder of Stoicism."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "appeal"
+    }
    }
   },
   {
@@ -416,7 +1254,31 @@
     "text": "Come a cropper when the croppers come",
     "enumeration": "4"
    },
-   "solution": "FALL"
+   "solution": "FALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Come a cropper",
+      "at": 0,
+      "meaning": "to take a tumble"
+     },
+     {
+      "text": "when the croppers come",
+      "at": 15,
+      "meaning": "the season of harvest, by its American name"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone has an accident just as the harvesters arrive.",
+     "walkthrough": "The clue turns one phrase round to make the other. The season is what the British call autumn.",
+     "definitionFit": "To come a cropper is to tumble, and crops are gathered in the American autumn."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "croppers"
+    }
+   }
   },
   {
    "number": 27,
@@ -430,7 +1292,44 @@
     "text": "Cheese-fly leaves briefly",
     "enumeration": "4"
    },
-   "solution": "BRIE"
+   "solution": "BRIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cheese",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "leaves",
+       "at": 11,
+       "note": "leaving means going away, so some letters depart from a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "briefly",
+       "at": 18
+      },
+      {
+       "words": "fly",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An insect that lives on cheese goes away for a short time.",
+     "walkthrough": "A cheese-fly is a real insect, but the hyphen has to be ignored: the two words do separate jobs.",
+     "definitionFit": "A soft, white-rinded French variety from the region east of Paris."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leaves"
+    }
+   }
   },
   {
    "number": 28,
@@ -444,7 +1343,36 @@
     "text": "Strife resulting from army food?",
     "enumeration": "7"
    },
-   "solution": "WARFARE"
+   "solution": "WARFARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strife",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "WAR FARE",
+     "parts": [
+      {
+       "words": "army food",
+       "at": 22,
+       "note": "split the answer in two and it describes what troops might eat in a campaign"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bad rations have caused trouble among the troops.",
+     "walkthrough": "The question mark flags the fanciful reading, in which 'fare' has its sense of food.",
+     "definitionFit": "Armed conflict between enemies is strife of the most violent sort."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "food"
+    }
+   }
   },
   {
    "number": 29,
@@ -458,7 +1386,35 @@
     "text": "Moving mine",
     "enumeration": "7"
    },
-   "solution": "TORPEDO"
+   "solution": "TORPEDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Moving mine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Moving mine",
+       "at": 0,
+       "note": "a mine here is an explosive device against ships, and this one travels to its target instead of waiting for it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A colliery is being relocated.",
+     "walkthrough": "'Mine' suggests a pit, but it is the naval weapon. Floating mines were once called by this same name.",
+     "definitionFit": "It is an underwater explosive weapon that travels towards a ship under its own power."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mine"
+    }
+   }
   },
   {
    "number": 30,
@@ -472,7 +1428,31 @@
     "text": "Breezy suggestion to acquire stock illegally",
     "enumeration": "6"
    },
-   "solution": "RUSTLE"
+   "solution": "RUSTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Breezy suggestion",
+      "at": 0,
+      "meaning": "the soft sound of leaves that hints at a wind"
+     },
+     {
+      "text": "acquire stock illegally",
+      "at": 21,
+      "meaning": "to steal cattle or other farm animals"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone cheerfully proposes a crooked deal on the stock market.",
+     "walkthrough": "'Stock' looks like shares, but it is livestock. 'Breezy' is not cheerful but to do with the wind.",
+     "definitionFit": "It is the whisper of leaves that suggests a breeze, and also to steal cattle."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stock"
+    }
+   }
   },
   {
    "number": 31,
@@ -486,7 +1466,40 @@
     "text": "Hub of recent disturbance",
     "enumeration": "6"
    },
-   "solution": "CENTER"
+   "solution": "CENTRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hub",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disturbance",
+       "at": 14,
+       "note": "a disturbance upsets the settled order of things, here the order of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "recent",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This is the focal point of some trouble that broke out lately.",
+     "walkthrough": "The printed solution has the American spelling, but the British one is needed for the crossing with 22 down.",
+     "definitionFit": "The hub is the middle point of a wheel, or of any activity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disturbance"
+    }
+   }
   }
  ]
 }
