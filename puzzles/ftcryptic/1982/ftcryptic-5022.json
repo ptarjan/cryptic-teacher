@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-13",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 23 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
   "printed": {
    "1-across": "HARLEYSTREET",
    "2-down": "ARRIVED",
@@ -45,6 +45,9 @@
    "27-across": "ABETTOR"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +67,35 @@
      }
     ]
    },
-   "solution": "HARLEYSTREET"
+   "solution": "HARLEYSTREET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Well, you needn't visit this part of London",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Well, you needn't visit this part of London",
+       "at": 0,
+       "note": "Well opens the clue like a throat-clearing remark, but it describes your health: if you are not ill, you have no call to go to this address"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Londoner casually tells a tourist which district to skip.",
+     "walkthrough": "'Well' looks like a filler word; it means 'in good health'. This London address is known for its private doctors.",
+     "definitionFit": "The road is famous for its medical consultants, so healthy people have no reason to go there."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Well"
+    }
+   }
   },
   {
    "number": 2,
@@ -78,7 +109,53 @@
     "text": "A right rough drive, but reached the place",
     "enumeration": "7"
    },
-   "solution": "ARRIVED"
+   "solution": "ARRIVED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "reached the place",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "right",
+       "at": 2,
+       "gives": "R"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rough",
+         "at": 8,
+         "note": "rough means not smooth or orderly, so the letters it goes with are disarranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "drive",
+         "at": 14
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A journey was bumpy all the way, yet the travellers got there.",
+     "definitionFit": "Someone who has reached the place has got to their destination."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drive"
+    }
+   }
   },
   {
    "number": 3,
@@ -89,7 +166,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Number get help for employ ment in embroidery",
+    "text": "Number get help for employment in embroidery",
     "enumeration": "4,4",
     "separators": [
      {
@@ -98,7 +175,47 @@
      }
     ]
    },
-   "solution": "LAIDWORK"
+   "solution": "LAIDWORK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "embroidery",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Number",
+       "at": 0,
+       "gives": "L",
+       "note": "L is the Roman numeral for 50"
+      },
+      {
+       "words": "get help",
+       "at": 7,
+       "gives": "AID",
+       "note": "aid is help or assistance"
+      },
+      {
+       "words": "employment",
+       "at": 20,
+       "gives": "WORK",
+       "note": "employment is paid work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several people find assistance in getting jobs in the needlework trade.",
+     "walkthrough": "'Number' could be any of many letters; here it is a Roman numeral. The answer is a needlework term met mostly in dictionaries.",
+     "definitionFit": "It is a kind of needlework in which threads are placed on the surface and stitched down."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Number"
+    }
+   }
   },
   {
    "number": 4,
@@ -112,7 +229,42 @@
     "text": "Spanish painter converted to Hindu practice",
     "enumeration": "4"
    },
-   "solution": "YOGA"
+   "solution": "YOGA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hindu practice",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "converted",
+       "at": 16,
+       "note": "converted means changed into another form, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Spanish painter",
+       "at": 0,
+       "gives": "GOYA",
+       "note": "Francisco Goya was a Spanish painter (1746-1828)"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist from Spain takes up an Indian religion.",
+     "walkthrough": "'Converted to' suggests a change of faith; it is only the letters of the artist's name that change.",
+     "definitionFit": "It is a discipline of posture, breathing and meditation that comes from Hinduism."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "converted"
+    }
+   }
   },
   {
    "number": 5,
@@ -126,7 +278,54 @@
     "text": "Girl lifted up we hear to do mosaic work",
     "enumeration": "10"
    },
-   "solution": "TESSELLATE"
+   "solution": "TESSELLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "do mosaic work",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "TESS",
+       "note": "Tess is a girl's name, as in Hardy's novel"
+      },
+      {
+       "op": "homophone",
+       "spelt": "ELLATE",
+       "indicators": [
+        {
+         "text": "we hear",
+         "at": 15,
+         "note": "we hear means a word is taken by its sound, not by its spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lifted up",
+         "at": 5,
+         "gives": "ELATE",
+         "note": "elate is an old adjective meaning lifted up or exalted, as well as a verb for raising the spirits"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl is hoisted up, apparently so that she can lay tiles.",
+     "walkthrough": "'Lifted up' in a down clue suggests a reversal, but it describes raised spirits.",
+     "definitionFit": "The verb means to fit small tiles together into a pattern without gaps, as mosaic makers do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lifted"
+    }
+   }
   },
   {
    "number": 6,
@@ -139,6 +338,57 @@
    "clue": {
     "text": "Ale without head that is fearful",
     "enumeration": "5"
+   },
+   "solution": "EERIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fearful",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without head",
+         "at": 4,
+         "note": "the head of a word is its first letter, so being without it means that letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ale",
+         "at": 0,
+         "gives": "BEER",
+         "note": "ale is a kind of beer"
+        },
+        {
+         "gives": "B"
+        }
+       ]
+      },
+      {
+       "words": "that is",
+       "at": 17,
+       "gives": "IE",
+       "note": "i.e. is short for the Latin id est, meaning that is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinker is alarmed by a pint that has no froth on it.",
+     "walkthrough": "A 'head' on ale is its froth, but here it is the opening letter of a word.",
+     "definitionFit": "Something spooky or uncanny fills people with fear; the word once also meant timid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -153,7 +403,31 @@
     "text": "Ambassadors for example at scene of operations",
     "enumeration": "7"
    },
-   "solution": "THEATRE"
+   "solution": "THEATRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ambassadors for example",
+      "at": 0,
+      "meaning": "the Ambassadors is a playhouse in London's West End, long the home of The Mousetrap"
+     },
+     {
+      "text": "scene of operations",
+      "at": 27,
+      "meaning": "the hospital room where surgeons work, or the area where a military campaign is fought"
+     }
+    ],
+    "explanation": {
+     "surface": "Diplomats are present where a military campaign is being fought.",
+     "walkthrough": "'Ambassadors' reads as diplomats; it is the name of a London playhouse. 'Operations' can be surgical or military.",
+     "definitionFit": "The Ambassadors is a London playhouse, and surgeons operate in a room of the same name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Ambassadors"
+    }
+   }
   },
   {
    "number": 8,
@@ -176,6 +450,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "CHANGEOFHEART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Different attitude",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reverse",
+     "reading": "CHANGE OF HEART",
+     "parts": [
+      {
+       "words": "Earth",
+       "at": 24,
+       "note": "these five letters are themselves a rearrangement of another word, so the clue prints the result and the solver supplies the instruction"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone off the planet sees life in another way.",
+     "walkthrough": "'Earth' is the result of the wordplay, not its raw material: ask which phrase would tell you to make it.",
+     "definitionFit": "Someone who alters their opinion or feelings about a matter now takes a different attitude to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Earth"
+    }
    }
   },
   {
@@ -200,7 +503,34 @@
      }
     ]
    },
-   "solution": "ASTRANGESTORY"
+   "solution": "ASTRANGESTORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lytton's odd tale",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lytton's odd tale",
+       "at": 0,
+       "note": "a novel by the Victorian writer Edward Bulwer-Lytton, whose title is a plain paraphrase of the words odd tale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Lytton tells a peculiar anecdote.",
+     "walkthrough": "Edward Bulwer-Lytton was a Victorian novelist; the clue wants the title of his 1862 book about the occult.",
+     "definitionFit": "It is the title of Bulwer-Lytton's 1862 novel of the supernatural, and the title itself means an odd tale."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "odd"
+    }
+   }
   },
   {
    "number": 10,
@@ -214,7 +544,42 @@
     "text": "Female's jewellery may be a catch",
     "enumeration": "7"
    },
-   "solution": "HERRING"
+   "solution": "HERRING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a catch",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Female's",
+       "at": 0,
+       "gives": "HER",
+       "note": "her means belonging to a female"
+      },
+      {
+       "words": "jewellery",
+       "at": 9,
+       "gives": "RING",
+       "note": "a ring is a piece of jewellery"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman's jewels could have a snag, or a clasp.",
+     "walkthrough": "'Catch' suggests a snag or the clasp of a necklace, but it is what a fishing boat brings home.",
+     "definitionFit": "It is a sea fish, so it may be what a trawler catches."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "catch"
+    }
+   }
   },
   {
    "number": 11,
@@ -228,7 +593,41 @@
     "text": "Writer on French river",
     "enumeration": "7"
    },
-   "solution": "SURTEES"
+   "solution": "SURTEES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Writer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "on French",
+       "at": 7,
+       "gives": "SUR",
+       "note": "sur is the French word for on"
+      },
+      {
+       "words": "river",
+       "at": 17,
+       "gives": "TEES",
+       "note": "the Tees is a river in north-east England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author is working on the Seine or the Loire.",
+     "walkthrough": "'French river' wants to be the Seine or the Loire, but 'French' belongs with 'on' and the river is English.",
+     "definitionFit": "R. S. Surtees was the Victorian novelist who created the sporting grocer Jorrocks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 12,
@@ -242,7 +641,48 @@
     "text": "Road in the north west with wild turnip",
     "enumeration": "5"
    },
-   "solution": "NAVEW"
+   "solution": "NAVEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wild turnip",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in means one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the north west",
+       "at": 8,
+       "gives": "NW",
+       "note": "NW is the compass abbreviation for north west"
+      },
+      {
+       "words": "Road",
+       "at": 0,
+       "gives": "AVE",
+       "note": "ave. is short for avenue, a kind of road"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lane somewhere around Lancashire has rough vegetables growing beside it.",
+     "walkthrough": "'The north west' suggests a region of England; it is just a compass point.",
+     "definitionFit": "It is an old dialect name for the wild turnip or rape plant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "north"
+    }
+   }
   },
   {
    "number": 13,
@@ -256,7 +696,35 @@
     "text": "He doesn't wait to be asked to leave",
     "enumeration": "8"
    },
-   "solution": "DESERTER"
+   "solution": "DESERTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He doesn't wait to be asked to leave",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He doesn't wait to be asked to leave",
+       "at": 0,
+       "note": "leave sounds like a guest going home, but this is a soldier who goes off without permission"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tactful guest goes home before the host drops a hint.",
+     "walkthrough": "The picture is of a guest who knows when to go; the person meant is in the army.",
+     "definitionFit": "A soldier who runs away from the army goes without waiting for anyone's permission."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "leave"
+    }
+   }
   },
   {
    "number": 14,
@@ -270,7 +738,54 @@
     "text": "Naturally, at home with lyre, then disturbed",
     "enumeration": "10"
    },
-   "solution": "INHERENTLY"
+   "solution": "INHERENTLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Naturally",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "at home",
+       "at": 11,
+       "gives": "IN",
+       "note": "in means at home, as in 'is she in?'"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disturbed",
+         "at": 35,
+         "note": "disturbed means put out of its settled order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lyre",
+         "at": 24
+        },
+        {
+         "words": "then",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone playing music at home is, of course, interrupted.",
+     "definitionFit": "Something that is so by its very nature or essence is naturally so."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disturbed"
+    }
+   }
   },
   {
    "number": 15,
@@ -284,7 +799,40 @@
     "text": "How you put up with underlying problem?",
     "enumeration": "10"
    },
-   "solution": "ENDURINGLY"
+   "solution": "ENDURINGLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How you put up with",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "problem",
+       "at": 31,
+       "note": "a problem is something in a tangle that has to be worked out, so the letters are to be sorted into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "underlying",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked how they tolerate a deep-seated difficulty.",
+     "walkthrough": "'Underlying problem' is a stock phrase; split it, and one word is raw material while the other works on it.",
+     "definitionFit": "To put up with something is to bear it patiently, and the adverb says how that is done."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "underlying"
+    }
+   }
   },
   {
    "number": 16,
@@ -298,7 +846,41 @@
     "text": "Came and went a bit tight",
     "enumeration": "4"
    },
-   "solution": "MEAN"
+   "solution": "MEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tight",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "a bit",
+       "at": 14,
+       "note": "a bit asks for only a part of something, so a stretch of the neighbouring text is all you need"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Came and went",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone turned up and left again slightly drunk.",
+     "walkthrough": "'A bit tight' reads as slightly drunk; split it, and 'tight' is about money, not drink.",
+     "definitionFit": "Both words describe someone stingy, who hates to part with money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tight"
+    }
+   }
   },
   {
    "number": 17,
@@ -318,7 +900,58 @@
      }
     ]
    },
-   "solution": "TITYRETU"
+   "solution": "TITYRETU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a hooligan",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Odd",
+       "at": 0,
+       "note": "odd means strange or irregular, so the letters are put into an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 23,
+         "note": "out means these letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "yet it's true",
+         "at": 5
+        },
+        {
+         "words": "'es",
+         "at": 19,
+         "gives": "ES",
+         "note": "the two letters are used just as they are printed"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Strangely, it is a fact that he has turned out to be a lout.",
+     "walkthrough": "''Es' looks like a Cockney dropping the h of 'he's'; it is really two letters to discard.",
+     "definitionFit": "It was a 17th-century name for a member of a gang of rowdy young men who roamed London."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "'es"
+    }
+   }
   },
   {
    "number": 18,
@@ -332,7 +965,56 @@
     "text": "Angle is in fourth extremes",
     "enumeration": "4"
    },
-   "solution": "FISH"
+   "solution": "FISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Angle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in means one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "extremes",
+         "at": 19,
+         "note": "the extremes of a word are its first and last letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fourth",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "words": "is",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A geometry student finds an angle at the far ends of a quarter.",
+     "walkthrough": "'Angle' looks like geometry, but here it is a verb.",
+     "definitionFit": "To angle is to try to catch something with a rod and line."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Angle"
+    }
+   }
   },
   {
    "number": 19,
@@ -346,7 +1028,31 @@
     "text": "A stage in development at Wembley?",
     "enumeration": "7"
    },
-   "solution": "STADIUM"
+   "solution": "STADIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A stage in development",
+      "at": 0,
+      "meaning": "a phase in the course of something, especially of a disease, as medical writers use the word"
+     },
+     {
+      "text": "at Wembley?",
+      "at": 23,
+      "meaning": "Wembley in London is the home of English football's national ground, so this is what you would find there"
+     }
+    ],
+    "explanation": {
+     "surface": "Building work on part of the famous football ground is under way.",
+     "walkthrough": "The clue reads as one phrase about building work. The first part is a technical, mostly medical, sense; Wembley in London has the national football ground.",
+     "definitionFit": "In medicine it means a phase of a disease, and Wembley is England's national football ground."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stage"
+    }
+   }
   },
   {
    "number": 20,
@@ -360,7 +1066,40 @@
     "text": "Curing feet possibly by machine",
     "enumeration": "10"
    },
-   "solution": "CENTRIFUGE"
+   "solution": "CENTRIFUGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "machine",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 12,
+       "note": "possibly says that this is only one way the letters could be arranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Curing feet",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mechanical device might treat people's sore soles.",
+     "definitionFit": "It is a device that spins at high speed to separate substances of different densities."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Curing"
+    }
+   }
   },
   {
    "number": 21,
@@ -374,7 +1113,41 @@
     "text": "Get level with upstart — surprise.",
     "enumeration": "7"
    },
-   "solution": "UPCATCH"
+   "solution": "UPCATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get level with",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "upstart",
+       "at": 15,
+       "gives": "UP",
+       "note": "split it as up start: the word up stands at the start"
+      },
+      {
+       "words": "surprise",
+       "at": 25,
+       "gives": "CATCH",
+       "note": "to catch someone doing something is to surprise them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "To draw equal with a pushy newcomer would be a shock.",
+     "walkthrough": "'Upstart' looks like an arrogant newcomer; cut it into 'up' and 'start' and it is an instruction.",
+     "definitionFit": "It is a rare word for drawing level with someone ahead of you, with the familiar verb's two parts swapped."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upstart"
+    }
+   }
   },
   {
    "number": 22,
@@ -387,6 +1160,54 @@
    "clue": {
     "text": "Late worker on edge gets skin trouble",
     "enumeration": "8"
+   },
+   "solution": "EXANTHEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "skin trouble",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 12,
+       "note": "on simply sets one piece next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Late",
+       "at": 0,
+       "gives": "EX",
+       "note": "ex means former, as late does in 'the late chairman'"
+      },
+      {
+       "words": "worker",
+       "at": 5,
+       "gives": "ANT",
+       "note": "an ant is a worker insect"
+      },
+      {
+       "words": "edge",
+       "at": 15,
+       "gives": "HEM",
+       "note": "a hem is the edge of a garment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nervous employee on the night shift comes out in a rash.",
+     "walkthrough": "'Late worker' and 'on edge' look like phrases about a nervous night-shift employee; each has to be split.",
+     "definitionFit": "It is the medical word for a rash that breaks out during a disease such as measles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Late"
+    }
    }
   },
   {
@@ -401,7 +1222,55 @@
     "text": "Article I start reading belonging to them",
     "enumeration": "5"
    },
-   "solution": "THEIR"
+   "solution": "THEIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "belonging to them",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Article",
+       "at": 0,
+       "gives": "THE",
+       "note": "the is the definite article"
+      },
+      {
+       "words": "I",
+       "at": 8
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start",
+         "at": 10,
+         "note": "the start of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "reading",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone picks up a magazine piece in a publication other people own.",
+     "walkthrough": "'Article' looks like a piece in a newspaper, but it is the grammatical kind.",
+     "definitionFit": "It is the possessive word for something owned by those people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Article"
+    }
+   }
   },
   {
    "number": 24,
@@ -415,7 +1284,56 @@
     "text": "At first you're against child having toy boat",
     "enumeration": "5"
    },
-   "solution": "YACHT"
+   "solution": "YACHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "boat",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "At first",
+       "at": 0,
+       "note": "at first points to the opening letter of each word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "you're",
+       "at": 9
+      },
+      {
+       "words": "against",
+       "at": 16
+      },
+      {
+       "words": "child",
+       "at": 24
+      },
+      {
+       "words": "having",
+       "at": 30
+      },
+      {
+       "words": "toy",
+       "at": 37
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You begin by objecting to a youngster sailing a model on the pond.",
+     "walkthrough": "'Toy boat' looks like one thing, but only 'boat' is the definition.",
+     "definitionFit": "It is a sailing or motor vessel used for cruising or racing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "toy"
+    }
+   }
   },
   {
    "number": 25,
@@ -429,7 +1347,33 @@
     "text": "Himself the primrose ——— of dalliance treads (Hamlet)",
     "enumeration": "4"
    },
-   "solution": "PATH"
+   "solution": "PATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Himself the primrose ——— of dalliance treads (Hamlet)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Himself the primrose ——— of dalliance treads (Hamlet)",
+       "at": 0,
+       "note": "a line of Shakespeare with one word left out: Ophelia tells Laertes not to preach virtue while he takes the pleasant way himself"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ophelia warns her brother about preaching virtue while he enjoys himself.",
+     "walkthrough": "This is a straight quotation with a gap, from Hamlet, Act 1 Scene 3; there is no wordplay.",
+     "definitionFit": "It is the missing word in Ophelia's line, the way strewn with flowers that a pleasure-seeker walks."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -443,7 +1387,43 @@
     "text": "Lad intended it seems to make clothing",
     "enumeration": "7"
    },
-   "solution": "RAIMENT"
+   "solution": "RAIMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "clothing",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "RAIMENT",
+     "indicators": [
+      {
+       "text": "it seems",
+       "at": 13,
+       "note": "it seems says this is only what the words appear to be when spoken, not how they are spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lad intended",
+       "at": 0,
+       "gives": "RAYMEANT",
+       "note": "Ray is a boy's name, and meant is intended"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boy apparently had plans to become a tailor.",
+     "walkthrough": "'It seems' is a loose signal for a sound-alike.",
+     "definitionFit": "It is an old or literary word for clothes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lad"
+    }
+   }
   },
   {
    "number": 27,
@@ -457,7 +1437,68 @@
     "text": "Pussyfoot in a new robe aids criminal",
     "enumeration": "7"
    },
-   "solution": "ABETTOR"
+   "solution": "ABETTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "aids criminal",
+      "at": 24,
+      "note": "the clue gives the verb phrase for what this person does: one who aids a criminal"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in means one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 13
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "new",
+           "at": 15,
+           "note": "new means made afresh, so the letters are put in a different order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "robe",
+           "at": 19
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "Pussyfoot",
+       "at": 0,
+       "gives": "TT",
+       "note": "a pussyfoot is a teetotaller, abbreviated to TT, after the American prohibitionist 'Pussyfoot' Johnson"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cat's paw, dressed in a fresh gown, helps a crook.",
+     "walkthrough": "'Pussyfoot' suggests a cat or creeping about, but it is an old nickname for someone who does not drink. The definition says what the person does.",
+     "definitionFit": "It is the legal word for someone who helps or encourages another to commit a crime."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pussyfoot"
+    }
+   }
   },
   {
    "number": 28,
@@ -470,6 +1511,40 @@
    "clue": {
     "text": "Wishbone prompts happy idea",
     "enumeration": "12"
+   },
+   "solution": "MERRYTHOUGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wishbone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "happy",
+       "at": 17,
+       "gives": "MERRY",
+       "note": "merry means happy"
+      },
+      {
+       "words": "idea",
+       "at": 23,
+       "gives": "THOUGHT",
+       "note": "a thought is an idea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pulling the chicken bone at dinner gives someone a cheerful notion.",
+     "definitionFit": "It is an old name for the forked bone of a fowl that two people pull apart for a wish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "prompts"
+    }
    }
   }
  ]
