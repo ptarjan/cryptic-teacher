@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-13",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "2-down": "OUTOFFORM",
    "4-down": "HARDTIMES",
@@ -46,8 +46,23 @@
    "27-across": "ITINERARY",
    "28-across": "LATIN",
    "29-across": "HEALTHYRESPECT"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "MORETHANENOUGH",
+    "sure": 98,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "HOLDSUP",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -70,6 +85,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MORETHANENOUGH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quantity surplus to requirements",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Quantity surplus to requirements",
+       "at": 0,
+       "note": "an amount that goes beyond what is needed, put as a stock-keeper might write it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A storekeeper's report notes goods that nobody needs.",
+     "walkthrough": "The stiff official wording stands for an everyday phrase; there are no separate pieces to assemble.",
+     "definitionFit": "A surplus is an excess: the amount in hand is greater than will suffice."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -94,7 +136,30 @@
      }
     ]
    },
-   "solution": "OUTOFFORM"
+   "solution": "OUTOFFORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Distorted",
+      "at": 0,
+      "meaning": "bent away from its proper shape"
+     },
+     {
+      "text": "explanation of why a player was dropped",
+      "at": 10,
+      "meaning": "a selector's reason for leaving someone out of the team: they have been playing badly"
+     }
+    ],
+    "explanation": {
+     "surface": "A team gives a misleading account of why somebody lost their place.",
+     "walkthrough": "'Distorted' seems to describe the explanation; split the clue after it and each part stands alone.",
+     "definitionFit": "Something that has lost its shape is distorted, and a sportsperson playing below their best may lose a place in the team."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Distorted"
+    }
+   }
   },
   {
    "number": 3,
@@ -108,7 +173,40 @@
     "text": "Eastern lake found in the West? Strange",
     "enumeration": "5"
    },
-   "solution": "EERIE"
+   "solution": "EERIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strange",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Eastern",
+       "at": 0,
+       "gives": "E"
+      },
+      {
+       "words": "lake found in the West",
+       "at": 8,
+       "gives": "ERIE",
+       "note": "Erie is one of the Great Lakes of North America, in the western hemisphere"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lake that belongs in the East has oddly turned up in the West.",
+     "walkthrough": "'Eastern lake' looks like one phrase, but the lake is a North American one and 'Eastern' is separate.",
+     "definitionFit": "Something uncanny or weird is strange in an unsettling way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Eastern"
+    }
+   }
   },
   {
    "number": 4,
@@ -128,7 +226,40 @@
      }
     ]
    },
-   "solution": "HARDTIMES"
+   "solution": "HARDTIMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A Dickens book",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "shattered",
+       "at": 15,
+       "note": "shattered means broken into bits, so the letters are scattered and put together differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "this dream",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Reading a Victorian novel destroyed somebody's cherished hope.",
+     "walkthrough": "'Shattered this dream' reads as a dashed hope, but the dream itself is only a supply of letters.",
+     "definitionFit": "This is Charles Dickens's 1854 novel set in the industrial Coketown."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dream"
+    }
+   }
   },
   {
    "number": 5,
@@ -142,7 +273,40 @@
     "text": "Many a safari includes this African lake",
     "enumeration": "5"
    },
-   "solution": "NYASA"
+   "solution": "NYASA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this African lake",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 14,
+       "note": "includes means has within it, so the wanted letters sit inside the words themselves"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Many a safari",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wildlife tours often stop at a particular stretch of water in Africa.",
+     "walkthrough": "The lake is now usually called Lake Malawi; the older name was common when this puzzle appeared.",
+     "definitionFit": "It is the former name of Lake Malawi, in the East African Rift."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "includes"
+    }
+   }
   },
   {
    "number": 6,
@@ -156,7 +320,30 @@
     "text": "In an unaffected way, of course",
     "enumeration": "9"
    },
-   "solution": "NATURALLY"
+   "solution": "NATURALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In an unaffected way",
+      "at": 0,
+      "meaning": "without pretence or artificial manners"
+     },
+     {
+      "text": "of course",
+      "at": 22,
+      "meaning": "as anyone would expect; said to agree with something obvious"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody behaves without any airs, as one would expect.",
+     "walkthrough": "'Of course' looks like a casual aside, but it is a complete second definition.",
+     "definitionFit": "Someone acting without pretence behaves this way, and the same word answers a question with 'certainly'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 7,
@@ -176,7 +363,31 @@
      }
     ]
    },
-   "solution": "USEUP"
+   "solution": "USEUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fully employ",
+      "at": 0,
+      "meaning": "to consume the whole of something until none is left"
+     },
+     {
+      "text": "an umbrella for example?",
+      "at": 15,
+      "meaning": "a thing you put into service by raising it, so it does its job when open overhead"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is urged to get full value from an item such as an umbrella.",
+     "walkthrough": "The second half takes the same two words literally: an umbrella is of service only when raised.",
+     "definitionFit": "To employ something fully is to exhaust it, and an umbrella is a thing whose service comes when it is raised."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "employ"
+    }
+   }
   },
   {
    "number": 8,
@@ -195,6 +406,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HOLDSUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Supports",
+      "at": 0,
+      "meaning": "bears the weight of something so that it does not fall"
+     },
+     {
+      "text": "delays",
+      "at": 12,
+      "meaning": "makes something late, as traffic does to a driver"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is either backing a project or slowing it down.",
+     "walkthrough": "The two halves seem to be opposites, helping and hindering, yet one phrase covers both.",
+     "definitionFit": "A pillar bears a roof, and an accident makes traffic late: the same phrase describes each."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Supports"
+    }
    }
   },
   {
@@ -209,7 +444,35 @@
     "text": "Cultural centre?",
     "enumeration": "6"
    },
-   "solution": "GARDEN"
+   "solution": "GARDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cultural centre?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cultural centre?",
+       "at": 0,
+       "note": "culture here is the growing of plants, so this is a place where things are cultivated"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It looks like a venue for the arts.",
+     "walkthrough": "Museums and theatres come to mind, but the culture meant is horticulture.",
+     "definitionFit": "Plants are cultivated there, so it is a centre of culture in the growing sense."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Cultural"
+    }
+   }
   },
   {
    "number": 10,
@@ -223,7 +486,48 @@
     "text": "Bustling atmosphere around the street",
     "enumeration": "5"
    },
-   "solution": "ASTIR"
+   "solution": "ASTIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bustling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 20,
+       "note": "around means on both sides of, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "atmosphere",
+       "at": 9,
+       "gives": "AIR",
+       "note": "air is the atmosphere we breathe"
+      },
+      {
+       "words": "the street",
+       "at": 27,
+       "gives": "ST",
+       "note": "ST is the abbreviation for street"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a lively feeling in the neighbourhood.",
+     "walkthrough": "'Bustling atmosphere' reads as one phrase, but the definition stops after its first word.",
+     "definitionFit": "A place full of movement and activity is bustling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "atmosphere"
+    }
+   }
   },
   {
    "number": 11,
@@ -242,6 +546,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ROASTVEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "meat dish",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Sprinkles",
+       "at": 0,
+       "note": "sprinkles means scatters about, so the letters are thrown into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "salt over a",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook seasons the dinner.",
+     "walkthrough": "The salt is not a seasoning but part of the letters to be scattered, and 'a' belongs with it rather than with the dish.",
+     "definitionFit": "It is a joint of calf's flesh cooked in the oven."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sprinkles"
+    }
    }
   },
   {
@@ -256,7 +594,48 @@
     "text": "Glance shows a novice in fault",
     "enumeration": "7"
    },
-   "solution": "DEFLECT"
+   "solution": "DEFLECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Glance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fault",
+       "at": 25,
+       "gives": "DEFECT",
+       "note": "a defect is a fault or flaw"
+      },
+      {
+       "words": "a novice",
+       "at": 13,
+       "gives": "L",
+       "note": "L is for learner, from the L-plates that British learner drivers must display"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One look reveals that a beginner is to blame.",
+     "walkthrough": "'Glance' suggests a quick look, but here it is to bounce off at an angle, as a ball glances off a post.",
+     "definitionFit": "To glance off something is to be turned aside from a straight course."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Glance"
+    }
+   }
   },
   {
    "number": 13,
@@ -270,7 +649,57 @@
     "text": "A support thus returned is appropriate",
     "enumeration": "7"
    },
-   "solution": "APROPOS"
+   "solution": "APROPOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "appropriate",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "support",
+       "at": 2,
+       "gives": "PROP",
+       "note": "a prop is something that holds a thing up"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 15,
+         "note": "returned means sent back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "thus",
+         "at": 10,
+         "gives": "SO",
+         "note": "so can mean thus, in this way"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is only right that somebody's backing should be repaid.",
+     "walkthrough": "'Appropriate' is the adjective, suitable, not the verb meaning to seize.",
+     "definitionFit": "A remark that is fitting or pertinent to the moment is appropriate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "support"
+    }
+   }
   },
   {
    "number": 14,
@@ -284,7 +713,58 @@
     "text": "One is confused in two ways by the lights",
     "enumeration": "5"
    },
-   "solution": "NEONS"
+   "solution": "NEONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the lights",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "two ways",
+       "at": 19,
+       "gives": "NS",
+       "note": "N and S are north and south, two directions one may go"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is confused",
+         "at": 4,
+         "note": "confused means muddled, so the letters are mixed into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "One",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is doubly bewildered by the illuminations.",
+     "walkthrough": "'In two ways' sounds like 'doubly', but the ways are compass directions.",
+     "definitionFit": "Glowing gas-filled tubes of this kind make up the bright signs of a city at night."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ways"
+    }
+   }
   },
   {
    "number": 15,
@@ -298,7 +778,54 @@
     "text": "Emotion impelled men into it",
     "enumeration": "9"
    },
-   "solution": "SENTIMENT"
+   "solution": "SENTIMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Emotion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "impelled",
+       "at": 8,
+       "gives": "SENT",
+       "note": "sent can mean driven or propelled"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "into",
+         "at": 21,
+         "note": "into means entering, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 26
+        },
+        {
+         "words": "men",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Strong feeling drove some people to act.",
+     "definitionFit": "It is a feeling, often a tender or nostalgic one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "impelled"
+    }
+   }
   },
   {
    "number": 16,
@@ -318,7 +845,35 @@
      }
     ]
    },
-   "solution": "MUFFLESUP"
+   "solution": "MUFFLESUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quietly prepares for cold weather?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Quietly prepares for cold weather?",
+       "at": 0,
+       "note": "a verb for wrapping in scarves and coats that is also used of deadening a sound, which is why it is done quietly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody gets ready for winter without making a fuss.",
+     "walkthrough": "'Quietly' hints at the verb's other sense, to deaden a noise.",
+     "definitionFit": "To wrap oneself in warm clothes is to get ready for the cold, and the verb also means to deaden noise."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Quietly"
+    }
+   }
   },
   {
    "number": 17,
@@ -338,7 +893,35 @@
      }
     ]
    },
-   "solution": "FREESTYLE"
+   "solution": "FREESTYLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There's no set way to win this race",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There's no set way to win this race",
+       "at": 0,
+       "note": "the contest lays down no particular stroke, so competitors may choose their own"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A contest seems to have no reliable winning formula.",
+     "walkthrough": "'No set way' sounds like advice on tactics; it describes the rules of a swimming event.",
+     "definitionFit": "In this swimming event the competitors may pick any stroke, though nearly all choose front crawl."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "set"
+    }
+   }
   },
   {
    "number": 18,
@@ -352,7 +935,40 @@
     "text": "Catechism arranged according to plan",
     "enumeration": "9"
    },
-   "solution": "SCHEMATIC"
+   "solution": "SCHEMATIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "according to plan",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arranged",
+       "at": 10,
+       "note": "arranged means put into order, so the letters are set out in a new sequence"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Catechism",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Religious instruction has been organised just as intended.",
+     "walkthrough": "'Arranged according to plan' reads as one phrase, but it divides after its first word.",
+     "definitionFit": "Something laid out as a diagram or systematic design follows a plan."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arranged"
+    }
+   }
   },
   {
    "number": 19,
@@ -366,7 +982,61 @@
     "text": "Talk of past crimes in Egyptian capital, perhaps",
     "enumeration": "9"
    },
-   "solution": "REMINISCE"
+   "solution": "REMINISCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Talk of past",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 41,
+         "note": "perhaps suggests other possibilities, so the letters may be arranged in another way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "crimes in",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "capital",
+         "at": 32,
+         "note": "a capital is the large letter that begins a name, so take the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Egyptian",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Old offences in Cairo may be the subject of conversation.",
+     "walkthrough": "'Egyptian capital' wants to be Cairo, and 'past crimes' wants to stay together; the definition ends between those two words.",
+     "definitionFit": "To chat fondly about old times is to talk of the past."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 19,
@@ -380,7 +1050,56 @@
     "text": "Arch is rough cast on the outside",
     "enumeration": "7"
    },
-   "solution": "ROGUISH"
+   "solution": "ROGUISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "on the outside",
+       "at": 19,
+       "note": "on the outside means surrounding, so one piece is wrapped about another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "cast",
+         "at": 14,
+         "note": "cast means thrown, so the letters are tossed into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rough",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "is",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A curved stone structure has a coarse finish on its exterior.",
+     "walkthrough": "'Arch' looks like masonry and 'rough cast' like its plaster; here 'arch' is the adjective, playfully knowing.",
+     "definitionFit": "An arch look is a playfully mischievous one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Arch"
+    }
+   }
   },
   {
    "number": 20,
@@ -394,7 +1113,35 @@
     "text": "Swift portrayal of a brutish lout",
     "enumeration": "5"
    },
-   "solution": "YAHOO"
+   "solution": "YAHOO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swift portrayal of a brutish lout",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Swift portrayal of a brutish lout",
+       "at": 0,
+       "note": "Swift is the author Jonathan Swift, who drew such creatures in Gulliver's Travels"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist dashes off a quick picture of a thug.",
+     "walkthrough": "The capital at the start of the clue hides a name: it is Jonathan Swift, not a word for 'quick'.",
+     "definitionFit": "In Gulliver's Travels these are the coarse, human-shaped beasts ruled by horses, and the name came to mean any oaf."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Swift"
+    }
+   }
   },
   {
    "number": 21,
@@ -408,7 +1155,48 @@
     "text": "Admitting poet drops opening lines",
     "enumeration": "6"
    },
-   "solution": "OWNING"
+   "solution": "OWNING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Admitting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "drops opening",
+       "at": 15,
+       "note": "to drop the opening is to lose what comes at the start"
+      }
+     ],
+     "parts": [
+      {
+       "words": "poet",
+       "at": 10,
+       "gives": "BROWNING",
+       "note": "Robert Browning and Elizabeth Barrett Browning were Victorian poets"
+      },
+      {
+       "words": "lines",
+       "at": 29,
+       "gives": "BR",
+       "note": "BR is British Rail, which ran Britain's railway lines when the puzzle appeared"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer confesses and cuts the start of a poem.",
+     "walkthrough": "'Opening lines' suggests the start of a poem, but the lines are railway ones.",
+     "definitionFit": "To own to a fault is to confess it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lines"
+    }
+   }
   },
   {
    "number": 22,
@@ -422,7 +1210,48 @@
     "text": "Workman less industrious after midnight",
     "enumeration": "7"
    },
-   "solution": "GLAZIER"
+   "solution": "GLAZIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Workman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 25,
+       "note": "after means this piece comes behind the other one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "midnight",
+       "at": 31,
+       "gives": "G",
+       "note": "read as 'mid-night', the middle letter of the word 'night'"
+      },
+      {
+       "words": "less industrious",
+       "at": 8,
+       "gives": "LAZIER",
+       "note": "lazier means less inclined to work hard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An employee on the night shift slackens off in the small hours.",
+     "walkthrough": "'Midnight' is not a time here: split it as 'mid night'.",
+     "definitionFit": "This tradesman fits panes in windows."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "midnight"
+    }
+   }
   },
   {
    "number": 23,
@@ -436,7 +1265,49 @@
     "text": "Tina comes up with a new name",
     "enumeration": "5"
    },
-   "solution": "ANITA"
+   "solution": "ANITA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "new name",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "comes up",
+         "at": 5,
+         "note": "in a down clue, something that comes up is read from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tina",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman thinks of something different to be called.",
+     "walkthrough": "'Comes up with' sounds like inventing; in a down entry it is about direction.",
+     "definitionFit": "It is a woman's first name, different from the one the clue begins with."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "comes"
+    }
+   }
   },
   {
    "number": 24,
@@ -450,7 +1321,51 @@
     "text": "Prompt about going on day-shift",
     "enumeration": "5"
    },
-   "solution": "READY"
+   "solution": "READY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prompt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 7,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the head of a business letter"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "shift",
+         "at": 26,
+         "note": "shift means move, so the letters change their places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "day",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is punctual when starting daytime work.",
+     "walkthrough": "'Day-shift' looks like a spell of work; split at the hyphen, its second half is an instruction.",
+     "definitionFit": "Someone prompt to act is willing and quick, with no delay needed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shift"
+    }
+   }
   },
   {
    "number": 25,
@@ -464,7 +1379,35 @@
     "text": "He will run away when the sun comes out",
     "enumeration": "7"
    },
-   "solution": "SNOWMAN"
+   "solution": "SNOWMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He will run away when the sun comes out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He will run away when the sun comes out",
+       "at": 0,
+       "note": "the running is that of a liquid, by a winter figure who melts in the warmth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shy fellow flees at the first sign of daylight.",
+     "walkthrough": "'Run' suggests fleeing, or a vampire; here it is what water does.",
+     "definitionFit": "This figure built by children in winter melts and trickles off in sunshine."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "run"
+    }
+   }
   },
   {
    "number": 26,
@@ -478,7 +1421,39 @@
     "text": "Deck or dock",
     "enumeration": "5"
    },
-   "solution": "ORLOP"
+   "solution": "ORLOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deck",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "or",
+       "at": 5
+      },
+      {
+       "words": "dock",
+       "at": 8,
+       "gives": "LOP",
+       "note": "to lop is to cut short, as an animal's tail may be docked"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has to choose between staying on the ship and going to the quay.",
+     "walkthrough": "'Or' looks like a plain joining word, but it supplies letters; 'dock' is a verb, not a harbour.",
+     "definitionFit": "It is the lowest floor of a ship with at least four of them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dock"
+    }
+   }
   },
   {
    "number": 27,
@@ -492,7 +1467,50 @@
     "text": "I can time railway route",
     "enumeration": "9"
    },
-   "solution": "ITINERARY"
+   "solution": "ITINERARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "route",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 0
+      },
+      {
+       "words": "can",
+       "at": 2,
+       "gives": "TIN",
+       "note": "a tin is a can, the metal food container"
+      },
+      {
+       "words": "time",
+       "at": 6,
+       "gives": "ERA",
+       "note": "an era is a long period of time"
+      },
+      {
+       "words": "railway",
+       "at": 11,
+       "gives": "RY"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trainspotter boasts of being able to clock a journey.",
+     "walkthrough": "'I can time' reads as a boast with two verbs, but 'can' and 'time' are both nouns.",
+     "definitionFit": "It is the planned course of a journey, stop by stop."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "can"
+    }
+   }
   },
   {
    "number": 28,
@@ -506,7 +1524,35 @@
     "text": "Students may decline to learn it",
     "enumeration": "5"
    },
-   "solution": "LATIN"
+   "solution": "LATIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Students may decline to learn it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Students may decline to learn it",
+       "at": 0,
+       "note": "to decline is to recite the case endings of a noun, as pupils of an ancient language do"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pupils might refuse to study a subject.",
+     "walkthrough": "'Decline' looks like 'refuse', but in grammar it is to list a noun's endings.",
+     "definitionFit": "Pupils of this ancient language have to decline its nouns, such as mensa, mensa, mensam."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "decline"
+    }
+   }
   },
   {
    "number": 29,
@@ -526,7 +1572,35 @@
      }
     ]
    },
-   "solution": "HEALTHYRESPECT"
+   "solution": "HEALTHYRESPECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Esteem shown for those who are fit?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Esteem shown for those who are fit?",
+       "at": 0,
+       "note": "a stock phrase for strong regard, whose adjective can be taken literally as being in good physical condition"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Athletes in good shape are admired.",
+     "walkthrough": "The question mark warns that 'fit' plays on the adjective in a common phrase for a proper degree of regard.",
+     "definitionFit": "Esteem is high regard, and people who are fit are in good physical condition."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fit"
+    }
+   }
   }
  ]
 }
