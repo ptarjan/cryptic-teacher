@@ -479,7 +479,9 @@ def _new_state():
             "t_prev": None, "active_s": 0.0, "active_after_check_s": 0.0}
 
 
-RESUME_MARK = "You were stopped from outside"
+# A bag's notice (puzzle_worker.sh) heads the same words with a line and a puzzle id.
+RESUME_LEAD = re.compile(r"\s*(?:This session holds several puzzles; for each one:\s*)?(?:\[[\w-]+\]\s*)?"
+                         r"You were stopped from outside")
 
 
 def parse_ts(t):
@@ -491,7 +493,7 @@ def _is_resume(rec):
     message carrying the restart notice. The idle gap before it is not work."""
     c = rec.get("content") if rec.get("type") == "queue-operation" else (rec.get("message") or {}).get("content")
     return rec.get("type") in ("queue-operation", "user") and isinstance(c, (str, list)) \
-        and text_of(c).lstrip().startswith(RESUME_MARK)
+        and RESUME_LEAD.match(text_of(c)) is not None
 
 
 def _advance(st, path, offset, kind):
@@ -704,7 +706,7 @@ def bag_reports(out):
 _CACHE_DIR = pathlib.Path(os.environ.get("CT_MTIME_CACHE_DIR") or pathlib.Path.home() / ".cache" / "ct-mtime")
 _SESSION_CACHE_FILE = _CACHE_DIR / "audit-sessions.pickle"
 _LOCK_FILE = _CACHE_DIR / "annotate_audit.lock"
-_CACHE_VERSION = 4
+_CACHE_VERSION = 5
 KEEP_CACHE_DAYS = 10
 _SESSION_CACHE = {}     # (path, kind) -> (mtime, packed entry), or the unpacked {"ino", "size", "offset", "mtime", "state"}
 _cache_loaded = False

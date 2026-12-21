@@ -283,6 +283,7 @@ class Log:
         when the history cannot say."""
         if not self.repo:
             return None
+        import annotation  # here, not at the top: most log lines never need it
         try:
             git = ["git", "-C", self.repo]
             log = subprocess.run(git + ["log", "-n", "40", "--format=%H%x1f%s%x1f%b%x1e"], capture_output=True, text=True,
@@ -299,7 +300,9 @@ class Log:
             def entries(rev):
                 raw = subprocess.run(git + ["show", f"{rev}:{path}"], capture_output=True, text=True,
                                      timeout=30, check=True).stdout
-                return {(e["number"], e["direction"]): e for e in json.loads(raw)["entries"]}
+                puzzle = json.loads(raw)
+                annotation.drop_retired_flags(puzzle)  # landing drops them from every clue: not a hint written
+                return {(e["number"], e["direction"]): e for e in puzzle["entries"]}
             before, after = entries(sha + "^"), entries(sha)
             keys = sorted(k for k in after if after[k] != before.get(k))
             return [f"{n}{d[:1].upper()}" for n, d in keys]
@@ -790,7 +793,9 @@ class Log:
                 return self.nothing(now, pid, rule, allowed)
             n = len(labels) if labels else allowed
             where = f" in {plural(n, 'clue')}" if n else ""
-            if what == "wrote hints" and n:  # "wrote 28 hints", not "hints written in 28 clues"
+            if what == "wrote hints" and labels == []:
+                what, where = "kept its hints", ""
+            elif what == "wrote hints" and n:  # "wrote 28 hints", not "hints written in 28 clues"
                 what, where = f"wrote {plural(n, 'hint')}", ""
             if labels and len(labels) <= 8:
                 where += f" ({', '.join(labels)})"

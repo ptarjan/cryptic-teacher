@@ -156,6 +156,8 @@ log.touched = lambda subject, pid: ["1A", "3D"]
 check(bare(log.feed("committed Backfill wordplay.anagramCharade for azed-1759", T + 31)),
       ["✓ Azed 1759 re-shaped anagram fodder filed as a charade in 2 clues (1A, 3D)"], "several clues")
 log.touched = lambda subject, pid: []
+check(bare(log.feed("committed Annotate azed-2689", T + 31.5)), ["✓ Azed 2689 kept its hints"],
+      "a run whose commit changed no hint does not claim to have written them")
 check(bare(log.feed("committed Backfill wordplay.anagramCharade for azed-2689", T + 32)),
       ["· Azed 2689 nothing to change (1 clue) [re-shape anagram fodder filed as a charade]"], "a run that changed nothing is quiet")
 check(bare(run(["  [azed-2422] skipped: already fully hinted and nothing is due on it"])),

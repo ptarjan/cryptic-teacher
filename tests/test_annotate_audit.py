@@ -303,6 +303,9 @@ with tempfile.TemporaryDirectory() as d:
     st = a._new_state()
     a._advance(st, f, 0, "annotate")
     check(round(a._finish(st, {}, ())["wall_min"], 2), 8.0, "wall time skips the idle gap before a resume")
+for text, want in ((stop, True), ("This session holds several puzzles; for each one:\n[a-1] " + stop, True),
+                   ("[a-1] " + stop, True), ("The note said: " + stop, False)):
+    check(a._is_resume({"type": "queue-operation", "content": text}), want, f"a resume notice is known by its lead: {text[:40]!r}")
 
 # A check the run did not type, run by its hook on the Write of its file, is the run's first check.
 solo_task = "Annotate the crossword foo-1 in this repo, whose clues and answers are in tools/_puzzle_foo-1.json."
