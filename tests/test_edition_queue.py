@@ -1795,6 +1795,7 @@ check("rank 0 first (Gale by hand), then never read, then the rest",
 check("edition_queue takes no --newer-than: one queue, the fresh ones first", False,
       "--newer-than" in Path(eq.__file__).read_text())
 
+# ci-part: 4
 # ---- fresh(): the editions just laid out, found without a plan
 fc = T / "fresh-cache"
 now = time.time()
@@ -1854,7 +1855,9 @@ eq.SLOW_PLAN = was
 check("a slow plan names the papers it spent its seconds on",
       (1, True), (len([n for n in notes if n.startswith("slow plan: papers took")]),
                   all(p in notes[-1] for p in ("gale", "times"))))
+# ci-part-end
 
+# ci-part: 2
 # ---- the queue is built once and consumed: a plan whose inputs did not move is the last one's lists
 # themselves, and one after units finish or inputs change equals the whole plan derived afresh
 # (Paul 10-17: "Don't we just have a queue to burn through").
@@ -1937,6 +1940,7 @@ f.vlm.reachable = real_reachable
 f.edition_dirs = real_dirs
 eq.media_manifest.downloads.ROOT = real_root
 eq.media_manifest.DIR = real_mm
+# ci-part-end
 
 # ---- the units: each appends its own row, never another's
 calls = []
@@ -2116,6 +2120,7 @@ def run_until(done, linger=0.5, limit=120, **kw):
         return eq.dispatch(["times"], cache, seconds=300, **kw)
     finally:
         eq.time = time
+# ci-part: 3
 _release_timer = threading.Timer(RELEASE_AFTER, slow_released.touch)
 _release_timer.daemon = True
 _release_timer.start()
@@ -2140,6 +2145,7 @@ check("the unit killed at its limit is noted once for the overrun hold, with its
 # The cases below run "slow" again: the note is this case's, not theirs (11-22: it held their "slow" too,
 # and "a TERM ends the running units" got rc 0 from a dispatch with nothing to start).
 eq.overrun_path().unlink(missing_ok=True)
+# ci-part-end
 # ci-part: 4
 log.unlink(missing_ok=True)
 fake(sleep={"n1": 1.0})
@@ -2608,6 +2614,7 @@ downloads.disk_missing = lambda: True
 check("the probe: the media root listing without its disk is down", False, eq.media_reachable(downloads.ROOT))
 downloads.disk_missing, eq.plan_forked = real_missing, real_forked
 
+# ci-part: 2
 # The dispatcher: a read ends deferred for the share; no unit starts until a probe finds it back,
 # then the queue goes on. m1 always meets it: past MEDIA_TRIES it fails, the run ends 0.
 real_reachable, real_nap = eq.media_reachable, eq.MEDIA_NAP
@@ -2674,6 +2681,7 @@ except PermissionError as e:
     raised = e.errno
 check("mirror: the plan's EACCES off the share is raised, not waited out", errno.EACCES, raised)
 eq.media_reachable, eq.MEDIA_NAP, eq.MEDIA_PROBE_EVERY = real_reachable, real_nap, 20
+# ci-part-end
 log.unlink(missing_ok=True)
 fake()
 
@@ -3049,6 +3057,7 @@ check("a listener unit reads its page and appends its row; the old ledger still 
 with contextlib.redirect_stdout(io.StringIO()):
     check("read, it is current", "current", gl.read_unit("1930-04-02.pdf", inbox, store, file_it=False))
 
+# ci-part: 3
 # ---- Trove's pace: units at once still ask at most once a `delay`
 import fetch_trove
 pace_dir = T / "pace"
@@ -3072,6 +3081,7 @@ ts = sorted(float(x) for x in stamps.read_text().split())
 # together; the nine together still take eight gaps.
 check("three processes' nine requests are paced 0.3s apart between them", (9, True),
       (len(ts), ts[-1] - ts[0] >= 8 * 0.3 - 0.05))
+# ci-part-end
 
 # ---- the memory gate: no start without room, running units untouched
 import mem_gate as mg
@@ -4200,6 +4210,7 @@ for kind, paper, fn in (("scan", "gale", "scan_unit"),):  # the read unit goes t
 for (what, want, _), got in zip(probe_jobs, run_probes([code for _, _, code in probe_jobs])):
     check(what, want, got.split(":")[0] if "not installed" in what else got)
 # ci-part-end
+# ci-part: 3
 # The queue process leaves the blog filers' modules unloaded (their pushes reload nothing) and the static closure free of them.
 _skipped = eq.never_loaded(code_reach.modules("edition_queue"))
 check("the queue does not load the blog filers' modules, so a push to them is no reload",
@@ -4221,6 +4232,7 @@ check("code_reach answers again from its store, and anew after an edit",
       ({"ra", "rb"}, True, 1, {"ra", "rb", "rc"}, True),
       (first[0], again[:2] == first, again[2], edited[0], edited[1] != first[1]))
 code_reach.TOOLS, code_reach.STORE = saved
+# ci-part-end
 # count_left_requests finds each id off one listing of its series' year
 # folders and parses a file again only once its stat moves (a plan's ~8k
 # files took two minutes a plan); save/load carries the parses to a re-exec.
