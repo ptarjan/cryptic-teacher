@@ -76,6 +76,10 @@ const { BACKLOG, CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, a
     }
     return null;
   };
+  // Every slice holds the sample, so a sweep of every clue of a kind climbs only
+  // those of the slice's own puzzles: together the slices climb each clue once.
+  // sync_optin.js records a pass only for a slice's own puzzles.
+  const mine = ({ id }) => inSlice(id);
   const openClue = ({ id, e }) => {
     // Searched for rather than scanned out of the default list: the default list
     // is annotated-only, and a puzzle can carry annotated clues while its index
@@ -197,7 +201,7 @@ const { BACKLOG, CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, a
       // CRYPT or PLAY (in "playful") would read as a leak that is not there.
       // The track's chip names are not in #hint-body, so they are not listed.
       .sort((a, b) => b.length - a.length);
-    for (const cd of cds) {
+    for (const cd of cds.filter(mine)) {
       const ans = (cd.e.annotation.answer || "").replace(/[^A-Za-z]/g, "").toUpperCase();
       const where = `${cd.id} ${entryId(cd.e)} (${ans})`;
       // Under four letters the answer turns up in the ladder's own fixed prose —
@@ -268,7 +272,7 @@ const { BACKLOG, CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, a
       }
     }
     shape("a clue whose answer is a word of its own family or type prose", hits.length);
-    for (const h of hits) {
+    for (const h of hits.filter(mine)) {
       openClue(h);
       for (let i = 0; i < 8; i++) {
         const btn = registry["hint-rungs"].children[0];
@@ -302,7 +306,7 @@ const { BACKLOG, CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, a
       }
     }
     shape("a block whose letters are the whole answer", risky.length);
-    for (const r of risky) {
+    for (const r of risky.filter(mine)) {
       openClue(r);
       for (let i = 0; i < 8; i++) {
         const btn = registry["hint-rungs"].children[0];
@@ -345,7 +349,7 @@ const { BACKLOG, CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, a
   {
     const bare = (s) => (s || "").replace(/[^A-Za-z]/g, "").toUpperCase();
     const anas = [];
-    for (const id of Object.keys(puzzles).filter(inSlice).sort()) {   // each slice its share, as below
+    for (const id of Object.keys(puzzles).sort()) {
       for (const e of puzzles[id].entries || []) {
         const a = e.annotation || {};
         const whole = ((a.assembly || {}).anagrams || []).find((x) => bare(x.gives) === bare(a.answer));
@@ -357,7 +361,7 @@ const { BACKLOG, CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, a
     }
     assert(enough(anas.length, 300), "the corpus has anagram fodder to ring: " + anas.length);
     let drawn = 0;
-    for (const r of anas) {
+    for (const r of anas.filter(mine)) {
       openClue(r);
       let bought = false;
       for (let i = 0; i < 8; i++) {
@@ -704,8 +708,7 @@ const { BACKLOG, CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, a
       }
     };
     const repeatedDefs = [];
-    // Every slice holds the sample, so each sweeps its own share of it (sync_optin.js
-    // records a pass only for a slice's own). The backlog last, so that what a slow run sheds is never the sample's.
+    // The slice's own puzzles (mine, above), the backlog last: what a slow run sheds is never the sample's.
     const order = Object.keys(puzzles).filter(inSlice).sort((a, b) => BACKLOG.has(a) - BACKLOG.has(b) || (a < b ? -1 : 1));
     for (const [n, id] of order.entries()) {
       if (BACKLOG.has(id) && late(0.6)) { shed(order.slice(n), "in the sweep of every rung"); break; }
@@ -888,7 +891,7 @@ const { BACKLOG, CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, a
       }
     }
     assert(enough(sound.length, 20), "the corpus still has sound clues to check: " + sound.length);
-    for (const s of sound) {
+    for (const s of sound.filter(mine)) {
       const heard = (s.e.annotation.blocks || []).filter((b) => b.soundsLike);
       openClue(s);
       // Climb until the blocks rung has been bought.

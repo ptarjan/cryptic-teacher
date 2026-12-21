@@ -203,6 +203,20 @@ jobs:
     steps:
       - *restore-git
       - *checkout
+      # The smoke test takes these before the backlog. Against the push's parent, or the
+      # commit's own (a dispatch, a forced push). `shell: bash`: it needs the network.
+      - name: List the puzzles this push changed
+        shell: bash
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          base=$BEFORE
+          if [ "${BEFORE//0/}" = "" ] || ! git fetch -q --no-tags --depth=1 origin "$BEFORE"; then
+            git fetch -q --no-tags --depth=2 origin "$GITHUB_SHA"; base=$GITHUB_SHA^
+          fi
+          git diff --name-only --diff-filter=d "$base" "$GITHUB_SHA" -- puzzles \
+            | sed -E 's#.*/##; s#\.[a-z]+$##' | sort -u > "$RUNNER_TEMP/changed-puzzles"
+          echo "$(wc -l < "$RUNNER_TEMP/changed-puzzles") puzzle(s) changed since $base"
       - uses: ./.github/actions/setup
         with:
           node-version: "20"
@@ -240,7 +254,7 @@ jobs:
       - name: Build the pages
         run: |
           bash tools/cache_tar.sh unpack .page-cache.tar
-          node tools/smoke_run.js plan --cache "$HOME/smoke-push.json,$HOME/smoke-night.json" --procs 4 --owed 15 > "$RUNNER_TEMP/first-ids"
+          node tools/smoke_run.js plan --cache "$HOME/smoke-push.json,$HOME/smoke-night.json" --procs 4 --owed 15 --first "$RUNNER_TEMP/changed-puzzles" > "$RUNNER_TEMP/first-ids"
           python3 tools/build_seo_pages.py --reuse-first --render-limit 4000 --first-ids "$RUNNER_TEMP/first-ids"
       # --deadline: the report and the cache save after it always run, so what the
       # slices that finished passed is kept even when one is cut off.
@@ -249,7 +263,7 @@ jobs:
           fails=()
           before=$(git status --porcelain)   # the index build restamped index.html
           node tests/test_og_tags.js > "$RUNNER_TEMP/og.log" 2>&1 & og=$!
-          node tools/smoke_run.js run "$RUNNER_TEMP/smoke" --cache "$HOME/smoke-push.json,$HOME/smoke-night.json" --procs 4 --owed 15 --deadline 420
+          node tools/smoke_run.js run "$RUNNER_TEMP/smoke" --cache "$HOME/smoke-push.json,$HOME/smoke-night.json" --procs 4 --owed 15 --first "$RUNNER_TEMP/changed-puzzles" --deadline 420
           wait "$og" || fails+=("tests/test_og_tags.js")
           cat "$RUNNER_TEMP/og.log"
           node tools/smoke_run.js report "$RUNNER_TEMP/smoke" --slices 4 \

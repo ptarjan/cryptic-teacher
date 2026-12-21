@@ -410,15 +410,10 @@
   // Kept because it is the search: rebuilding one per puzzle in the index on
   // every keystroke and every chip tap would cost tens of ms before a single row
   // was drawn, a quarter of it the `new Date` in puzzleDate.
-  // A plain object, not a Map, though it holds every id in the index and that
-  // puts it in dictionary mode — which is the argument for a Map, and the
-  // measurement goes the other way: 20M lookups cost 423 ms against the object
-  // and 991 ms against the Map. It is read once per row per render, so that IS
-  // the search.
-  let staticHay = {};
+  // An array beside pickerPuzzles(), read in step with it, not a table by id: at a
+  // hundred thousand puzzles the lookups cost more than the matching.
+  let staticHays = [];
   function pickerStaticHay(p) {
-    const had = staticHay[p.id];
-    if (had !== undefined) return had;
     const dd = puzzleDate(p);
     // Both spellings of the number: the site writes "No 30,074" everywhere, and
     // a solver copying that in shouldn't get nothing back.
@@ -429,11 +424,11 @@
     // the file is called, "guardian" is what the paper is, and the one the row
     // shows has to be the one that matches.
     const series = p.series || "cryptic";
-    return (staticHay[p.id] = [p.number, String(p.number).replace(/(\d)(\d{3})$/, "$1,$2"),
+    return [p.number, String(p.number).replace(/(\d)(\d{3})$/, "$1,$2"),
       displayNumber(p), p.setter, dd.iso, dd.words, dd.day,
       series, (SERIES_BADGE[series] || [""])[0],
       p.difficulty ? p.difficulty.band : "", p.joy || "",
-      ...(p.tags || []).map((k) => ((INDEX.tags || {})[k] || {}).label || "")].join(" ").toLowerCase());
+      ...(p.tags || []).map((k) => ((INDEX.tags || {})[k] || {}).label || "")].join(" ").toLowerCase();
   }
   // "solved" and "started" are searchable for the same reason the row shows
   // them: "which ones have I already done" is a filter, not just a thing to read
@@ -441,8 +436,8 @@
   // while the page is open, so they are added here instead of being baked into
   // the cache above — and only for the puzzles that have letters saved, which is
   // a handful, rather than asked of every puzzle in the index.
-  function pickerHaystack(p) {
-    if (!savedProgress()[p.reprintOf || p.id]) return pickerStaticHay(p);
+  function pickerHaystack(p, i, saves) {
+    if (!saves[p.reprintOf || p.id]) return staticHays[i] || (staticHays[i] = pickerStaticHay(p));
     const st = pickerStatus(p);
     return pickerStaticHay(p) + (st.done ? " solved done" : " started unfinished");
   }
@@ -582,32 +577,38 @@
   }
   // The list grew: every memo above was made from the shorter one.
   function resetListCaches() {
-    staticHay = {};
+    staticHays = [];
     pickerTerms = null;
     pickerBands = null;
     pickable = null;
     paperMenu = null;
+    joyMenu = null;
+    tagMenu = null;
   }
   function bandMenuHTML() {
     return `<option value="">Difficulty</option>`
       + pickerBandList().map((b) => `<option value="${esc(b)}">${esc(titleCase(b))}</option>`).join("");
   }
   // Only the words some listed puzzle carries.
+  let joyMenu = null;
   function joyMenuHTML() {
+    if (joyMenu !== null) return joyMenu;
     const counted = (headCounts() || {}).joy || {};
-    return `<option value="">Enjoyment</option>`
+    return joyMenu = `<option value="">Enjoyment</option>`
       + Object.keys(JOY).filter((j) => counted[j] > 0 || INDEX.puzzles.some((p) => p.joy === j))
         .map((j) => `<option value="${j}">${titleCase(j)}</option>`).join("");
   }
   // Only the tags some listed puzzle carries, in the index's order: an option
   // that matches nothing is a dead end. Each reads as its /showcase/ heading
   // does (tools/showcase.feature_spec): the label with a capital first letter.
+  let tagMenu = null;
   function tagMenuHTML() {
+    if (tagMenu !== null) return tagMenu;
     const info = INDEX.tags || {};
     const counted = headCounts() ? headCounts().tags || {} : null;
     const used = Object.keys(info).filter((t) => (counted ? counted[t] > 0 : false) || INDEX.puzzles.some((p) => hasTag(p, t)));
     const name = (s) => s[0].toUpperCase() + s.slice(1);
-    return `<option value="">Feature</option>`
+    return tagMenu = `<option value="">Feature</option>`
       + used.map((t) => `<option value="${esc(t)}">${esc(name(info[t].label))}</option>`).join("");
   }
   // The rows the menus allow, or null when all say "all".
@@ -646,12 +647,13 @@
       // "imogen" inside a setter's name is exactly what a search is for.
       const matchers = terms.map((t) => (/^\d+$/.test(t)
         ? new RegExp("(^|[^\\d])" + t) : null));
-      const hits = pickerPuzzles().filter((p) => {
+      const saves = savedProgress();
+      const hits = pickerPuzzles().filter((p, i) => {
         if (keep && !keep(p)) return false;
         if (heldOnly && !heldOnly(p)) return false;
-        const hay = pickerHaystack(p);
-        return terms.every((t, i) => (matchers[i] ? matchers[i].test(hay)
-                                                  : hay.includes(t)));
+        const hay = pickerHaystack(p, i, saves);
+        // includes first: it is the cheap test, and most rows fail it.
+        return terms.every((t, n) => hay.includes(t) && (!matchers[n] || matchers[n].test(hay)));
       });
       // Taught first, and the index's own order within each half. The default
       // view lists only annotated puzzles, so a filtered view that buries them

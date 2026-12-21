@@ -7,7 +7,7 @@
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
-const { codeFiles, owed, readCaches } = require("../tools/ci_cache.js");
+const { codeFiles, owed, readCaches, taken } = require("../tools/ci_cache.js");
 const { grouped, lostShapes, merge } = require("../tools/smoke_run.js");
 
 let failures = 0;
@@ -17,6 +17,13 @@ const check = (cond, msg) => { if (!cond) { failures++; console.error("FAIL:", m
 const cache = { shapes: {}, done: { ok: ["h", "code", 9], old: ["h", "was", 2], late: ["h", "was", 8], edited: ["h0", "code", 9] } };
 const order = () => owed(cache, [["ok", "h"], ["late", "h"], ["old", "h"], ["edited", "h"], ["new", "h"]], "code").map(([id]) => id).join();
 check(order() === "edited,new,old,late", "new and edited puzzles first, then the longest unchecked: " + order());
+
+// What the push changed comes before everything else owed, and past the cap too, up to four times it.
+const first = new Set(["late", "old"]);
+const mine = owed(cache, [["ok", "h"], ["late", "h"], ["old", "h"], ["edited", "h"], ["new", "h"]], "code", first);
+check(mine.map(([id]) => id).join() === "late,old,edited,new", "the push's own puzzles first: " + mine.map(([id]) => id));
+check(taken(mine, first, 1).length === 2, "the cap does not put off what the push changed: " + taken(mine, first, 1));
+check(taken(mine, new Set(), 1).length === 1, "and holds for the rest");
 
 // A failure puts a passed puzzle back at the front, and a pass settles the rest.
 merge(cache, [{ code: "code", passed: [["old", "h"], ["new", "h"]], failed: [{ site: "a.js:1", id: "ok", msg: "m" }], shapes: { rare: false, common: true } }], 20);

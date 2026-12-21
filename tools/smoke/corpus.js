@@ -49,22 +49,23 @@ const ciCache = require("../ci_cache.js");
 const inSlice = (key) => ciCache.inSlice(key, SLICE.i, SLICE.n);
 // tools/smoke_run.js runs the slices through a result cache (tools/ci_cache.js):
 // CT_CACHE names its files, comma-separated, and a slice sweeps the sample below
-// PLUS up to CT_OWED puzzles of its own with no standing pass: new, edited and
-// failing ones first, then the longest unchecked. What it checked goes to
+// PLUS up to CT_OWED puzzles of its own with no standing pass: those this push
+// changed (CT_FIRST names the file listing them) and failing ones first, then new
+// and edited ones, then the longest unchecked. What it checked goes to
 // $CT_RESULTS_OUT (sync_optin.js). Under CT_FULL with no cache it sweeps every
 // puzzle of its slice.
 const CACHED = process.env.CT_CACHE !== undefined;
 const cache = ciCache.readCaches((process.env.CT_CACHE || "").split(","));
 const mine = !CACHED ? [] : global.CRYPTIC_INDEX.puzzles.concat(global.CRYPTIC_INDEX.unlisted || [])
   .filter((p) => inSlice(p.id)).map((p) => [p.id, ciCache.shimHash(p.file)]);
-const OWED = CACHED ? ciCache.owed(cache, mine, ciCache.codeKey()) : [];
+const FIRST = ciCache.readIds(process.env.CT_FIRST);
+const OWED = CACHED ? ciCache.owed(cache, mine, ciCache.codeKey(), FIRST) : [];
 // The least recent pass in this slice, 0 when a puzzle has none (tools/smoke_run.js lostShapes).
 const OLDEST = mine.reduce((t, [id, hash]) => Math.min(t, cache.done[id] && cache.done[id][0] === hash ? cache.done[id][2] : 0), Infinity);
-const CHANGED = new Set(OWED.slice(0, process.env.CT_OWED === undefined ? 25 : +process.env.CT_OWED).map(([id]) => id));
-// Those of CHANGED whose content passed before: only the code moved since. They may
-// wait for a later run (shed, below); a new, edited or failing puzzle may not, nor
-// one the sample holds.
-const BACKLOG = new Set(OWED.filter(([id, hash]) => CHANGED.has(id) && (cache.done[id] || [])[0] === hash).map(([id]) => id));
+const CHANGED = new Set(ciCache.taken(OWED, FIRST, process.env.CT_OWED === undefined ? 25 : +process.env.CT_OWED).map(([id]) => id));
+// Those of CHANGED that may wait for a later run (shed, below): not one this push
+// changed, nor one that failed last time, nor one the sample holds.
+const BACKLOG = new Set([...CHANGED].filter((id) => !ciCache.urgent(cache, id, FIRST)));
 // A run that dies without a FAIL line (killed for memory, a runner torn down)
 // leaves nothing to read; this says how far it got and how much it held.
 const stage = { at: "booting" };
@@ -135,7 +136,7 @@ assert(Object.keys(global.window.CRYPTIC_PUZZLES).length >= (FULL ? 25 : 5),
   "the corpus is loaded for the checks below");
 if (!FULL || CACHED) console.log(`(sweeping ${corpus.length} puzzles of ${global.CRYPTIC_INDEX.puzzles.length}: `
   + `the sample and ${CHANGED.size} of the ${OWED.length} slice ${SLICE.i}/${SLICE.n} owes, `
-  + `${OWED.filter(([id, hash]) => (cache.done[id] || [])[0] !== hash).length} of those for their content; rss ${mb()} MB)`);
+  + `${[...CHANGED].filter((id) => FIRST.has(id)).length} of them changed by this push; rss ${mb()} MB)`);
 // A floor under how much a sweep found is a statement about the CORPUS, and a
 // sample cannot make it. What the floor is really guarding against is a sweep
 // that quietly stopped finding anything — a filter that matches nothing passes

@@ -27,8 +27,8 @@ function section(name, load, first) {
   }
   times.push([name, (Date.now() - began) / 1000]);
 }
-// A slow section that no swept puzzle is part of (it reads the index, or frozen
-// fixtures): one slice runs it, a different slice for each.
+// A slow section that sweeps no puzzles (it reads the index, frozen fixtures, or
+// the first example it finds): one slice runs it, the slices taking turns.
 let alone = 0;
 function inOneSlice(name, load) {
   if (alone++ % T.SLICE.n === T.SLICE.i) section(name, load);
@@ -42,7 +42,7 @@ section("newcomer", () => require("./smoke/newcomer"));
 section("ladder_typing", () => require("./smoke/ladder_typing"));
 section("picker", () => require("./smoke/picker"));
 section("degraded_open", () => require("./smoke/degraded_open"));
-section("blog_hints", () => require("./smoke/blog_hints"));
+inOneSlice("blog_hints", () => require("./smoke/blog_hints"));
 section("links", () => require("./smoke/links"));
 section("reset_scroll", () => require("./smoke/reset_scroll"));
 section("sync_merge", () => require("./smoke/sync_merge"));
@@ -54,8 +54,8 @@ section("blocks_rung", () => require("./smoke/blocks_rung"));
 (T.FULL ? section : inOneSlice)("search_menus", () => require("./smoke/search_menus"));
 section("type_rung", () => require("./smoke/type_rung"));
 section("rung_rules", () => require("./smoke/rung_rules"));
-section("typing_reports", () => require("./smoke/typing_reports"));
-section("stats", () => require("./smoke/stats"));
+inOneSlice("typing_reports", () => require("./smoke/typing_reports"));
+inOneSlice("stats", () => require("./smoke/stats"));
 section("linked_answers", () => require("./smoke/linked_answers"));
 inOneSlice("puzzle_format", () => require("./smoke/puzzle_format"));
 inOneSlice("puzzle_switch", () => require("./smoke/puzzle_switch"));

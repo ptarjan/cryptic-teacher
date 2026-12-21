@@ -98,10 +98,12 @@ function readCaches(files) {
 }
 
 /* The puzzles ([id, shim hash]) with no standing pass, in the order a capped run
-   takes them: first content no run has passed (new, edited or failing), then the
-   longest since its last pass, so successive runs work through a code change. */
-function owed(cache, puzzles, code) {
+   takes them: those this push changed (`first`), then those that failed, then
+   content no run has passed, then the longest since its last pass, so successive
+   runs work through a code change. */
+function owed(cache, puzzles, code, first = new Set()) {
   const rank = ([id, hash]) => {
+    if (urgent(cache, id, first)) return first.has(id) ? -2 : -1;
     const row = cache.done[id];
     return row && row[0] === hash ? row[2] : 0;
   };
@@ -110,4 +112,14 @@ function owed(cache, puzzles, code) {
     .map((p, n) => [rank(p), n, p]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((r) => r[2]);
 }
 
-module.exports = { inSlice, codeFiles, codeKey, shimHash, readCaches, owed };
+/* Whether a run may not put this owed puzzle off: the push changed it, or it failed last time. */
+const urgent = (cache, id, first) => first.has(id) || (cache.done[id] || [])[0] === "";
+
+/* The puzzles of `list` (owed(), above) one run takes: `cap` of them, and past it
+   what the push changed, up to four times the cap (a bulk sweep's are too many). */
+const taken = (list, first, cap) => list.filter(([id], n) => n < cap || (first.has(id) && n < 4 * cap));
+
+/* The ids in `file`, one a line: what .github/workflows/tests.yml says the push changed. */
+const readIds = (file) => new Set(file && fs.existsSync(file) ? fs.readFileSync(file, "utf8").split(/\s+/).filter(Boolean) : []);
+
+module.exports = { inSlice, codeFiles, codeKey, shimHash, readCaches, readIds, owed, taken, urgent };

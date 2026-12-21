@@ -1,9 +1,10 @@
 /* Run tools/smoke_test.js as slices side by side, and report on them all at once.
 
-     node tools/smoke_run.js run DIR --cache A,B [--procs 4] [--owed 25] [--shard 0/1] [--profile 1]
+     node tools/smoke_run.js run DIR --cache A,B [--procs 4] [--owed 25] [--shard 0/1] [--first FILE] [--profile 1]
        Starts `procs` slices of this shard's share of the corpus. Each checks the
        sample and up to `owed` puzzles the cache (tools/ci_cache.js) has no
        standing pass for, and leaves its results in DIR. Exits 0: report judges.
+       --first: the ids this push changed, taken before any other.
        --profile: each also prints and saves where its time went (tools/smoke_profile.js).
      node tools/smoke_run.js report DIR --slices N --cache A,B --save OUT
        One line per failing assertion, with a count and example puzzles, then
@@ -13,12 +14,12 @@
 const fs = require("fs");
 const path = require("path");
 const { spawn } = require("child_process");
-const { codeKey, inSlice, owed, readCaches, shimHash } = require("./ci_cache.js");
+const { codeKey, inSlice, owed, readCaches, readIds, shimHash, taken } = require("./ci_cache.js");
 
 const EXAMPLES = 5;
 
 /* The ids `run` with these options takes from the cache's owed list, slice by
-   slice, as tools/smoke/corpus.js takes them (the same owed(), the same cap):
+   slice, as tools/smoke/corpus.js takes them (the same owed() and taken()):
    what tools/build_seo_pages.py --first-ids renders whatever its limit, so a new
    or edited puzzle is swept on a page made by this push's code. */
 function plan(opt) {
@@ -27,11 +28,11 @@ function plan(opt) {
   const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "puzzles", "index.json"), "utf8"));
   const all = (manifest.puzzles || []).concat(manifest.unlisted || []).filter((p) => p.file).map((p) => [p.id, shimHash(p.file)]);
   const cache = readCaches((opt.cache || "").split(","));
-  const code = codeKey();
+  const code = codeKey(), first = readIds(opt.first);
   const ids = [];
   for (let k = 0; k < procs; k++) {
     const mine = all.filter(([id]) => inSlice(id, shard * procs + k, shards * procs));
-    ids.push(...owed(cache, mine, code).slice(0, +opt.owed || 25).map(([id]) => id));
+    ids.push(...taken(owed(cache, mine, code, first), first, +opt.owed || 25).map(([id]) => id));
   }
   return ids;
 }
@@ -58,7 +59,7 @@ function run(dir, opt) {
     const child = spawn(process.execPath, ["--max-old-space-size=3000", ...profiled, path.join(__dirname, "smoke_test.js")], {
       stdio: ["ignore", fd, fd],
       env: { ...process.env, CI: "1", CI_SLICE: `${i}/${shards * procs}`, CT_CACHE: opt.cache || "",
-        CT_OWED: opt.owed || "25", CT_DEADLINE: opt.deadline || "", CT_RESULTS_OUT: out },
+        CT_OWED: opt.owed || "25", CT_DEADLINE: opt.deadline || "", CT_FIRST: opt.first || "", CT_RESULTS_OUT: out },
     });
     children.push(child);
     child.on("close", (code, signal) => {
