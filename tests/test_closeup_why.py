@@ -17,7 +17,7 @@ def check(name, ok):
 lengths = {f"{n}-down": 5 for n in range(1, 6)}
 stray = {"3-down": "'c': a stray letter"}
 for blank, want in (({f"{n}-down": "'c': a stray letter" for n in range(1, 5)}, "page not asked: 4 blanks, at most 3"),
-                    ({"3-down": "'c': a stray letter", "4-down": "the same clue as 5-down"}, "page not asked: a blank of another kind")):
+                    ({"3-down": "'c': a stray letter", "4-down": "no two readers printed it"}, "page not asked: a blank of another kind")):
     notes = {}
     out = fa.garbled_lines(None, {}, {}, dict(blank), lengths, {}, notes=notes)
     check("a page the gate turns away says so: " + want, notes.get("3-down") == want and out[1] == blank)
