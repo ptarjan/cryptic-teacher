@@ -281,6 +281,36 @@ def read_scale(width, height, which):
     return UPSCALE
 
 
+#: Rows of a Tesseract crop read in one call when its whole read ran out of time, and the rows two bands share (a band's
+#: words are kept from the band their middle sits in). 12-21: a whole Telegraph page's window (8584x11954 px, 102M) costs
+#: Tesseract 110-130 s of CPU on a quiet host and 350 s on a loaded one; three page reads crashed at the 300 s limit.
+TESS_BAND_ROWS = 3000
+TESS_BAND_OVERLAP = 120
+
+
+def raw_words_banded(crop, which):
+    """raw_words(crop, which); a Tesseract read that ran out of time (subprocess.TimeoutExpired) is made again band by band
+    (TESS_BAND_ROWS rows, TESS_BAND_OVERLAP shared), each with its own time. A band that runs out of time too raises again, the
+    reader absent for this crop: nothing is kept for it, as no empty reading. A crop no taller than a band raises at once."""
+    import subprocess
+    try:
+        return raw_words(crop, which)
+    except subprocess.TimeoutExpired:
+        if which not in TESS_MODELS or crop.height <= TESS_BAND_ROWS:
+            raise
+    found, y = [], 0
+    while y < crop.height:
+        y1 = min(crop.height, y + TESS_BAND_ROWS)
+        for x0, y0, x1, yy1, t in raw_words(crop.crop((0, y, crop.width, y1)), which):
+            mid = y + (y0 + yy1) / 2
+            if (y == 0 or mid >= y + TESS_BAND_OVERLAP / 2) and (y1 == crop.height or mid < y1 - TESS_BAND_OVERLAP / 2):
+                found.append((x0, y0 + y, x1, yy1 + y, t))
+        if y1 == crop.height:
+            break
+        y = y1 - TESS_BAND_OVERLAP
+    return found
+
+
 def read_words(img, which):
     """[(x0, y0, x1, y1, word)] reader `which` reads in the PIL image `img`,
     read at UPSCALE times its size (read_scale), in `img`'s own pixels: none in an image
@@ -311,7 +341,7 @@ def read_words(img, which):
             if which not in TESS_MODELS:
                 crop = None
             with ocr_remote.local_slot():
-                words = planes_words(planes, which) if crop is None else raw_words(crop, which)
+                words = planes_words(planes, which) if crop is None else raw_words_banded(crop, which)
         words_cache_put(path, words)
     return [(int(x0 / scale), int(y0 / scale), int(x1 / scale), int(y1 / scale), t)
             for x0, y0, x1, y1, t in words]
