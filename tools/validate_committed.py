@@ -15,6 +15,7 @@ import heading_words
 import label_words
 import provenance
 import sharded_table
+import web_clue_proof
 from fetch_puzzle import clue_words, corrected_clue, has_words, leaders_named, source_clue, SOURCE_CLUE_WRONG
 from groups import entry_id
 
@@ -398,6 +399,19 @@ PAGE_READINGS = "Page readings: "
 PAGE_TEXT = "Page text: "
 
 
+#: How the evidence opens of a row whose clue was read off a web page by code (tools/web_clue_proof.py), which wrote
+#: the page's own words after it: "Web page: <url> prints: <words>". It may change more than OCR_MISREAD_EDITS
+#: letters only when web_page_read finds the words prove it, which needs no network.
+WEB_PAGE = web_clue_proof.WEB_PAGE
+
+
+def web_page_read(served, printed, why):
+    """Whether a SOURCE_CLUE_WRONG row [served, printed, why] is proved by the web page its evidence names
+    (web_clue_proof.proof_problems, from the words the row holds), and so is no OCR misread to hold to
+    OCR_MISREAD_EDITS."""
+    return why.startswith(WEB_PAGE) and not web_clue_proof.proof_problems(served, printed, why)
+
+
 def page_read(why):
     """Whether a SOURCE_CLUE_WRONG row's evidence says its clue was read off the printed page (SCAN_READ, by eye
     off the crop; PAGE_READINGS, by the page's line readers; PAGE_TEXT, in archive.org's text of the page), and so
@@ -498,14 +512,16 @@ def check_clue_unchanged(puzzle, path, errors):
             # Measured on the committed clue's text, as the row's printed words are: its count's digits
             # are no letter the correction changes ("Pnde" for "Pride" under (6,4) is 2, not 4).
             misread = ocr_misread_edits(committed[entry_id(e)]["clue"].get("text") or was[entry_id(e)], filed)
-            if not ocr or misread <= OCR_MISREAD_EDITS or scan_read(puzzle.get("id"), entry_id(e)):
+            if (not ocr or misread <= OCR_MISREAD_EDITS or scan_read(puzzle.get("id"), entry_id(e))
+                    or web_page_read(*SOURCE_CLUE_WRONG.get((puzzle.get("id"), entry_id(e)), ("", "", "")))):
                 continue
             errors.append(
                 f"{entry_id(e)}: SOURCE_CLUE_WRONG changes {misread} letters of the "
                 f"OCR's {was[entry_id(e)]!r}; a misread is at most {OCR_MISREAD_EDITS} "
                 f"(judge for fudge). A clue that needs more is not the OCR's to mend: "
                 f"put it back and leave the entry null, unless the puzzle has a scan "
-                f"(tools/scan_crop.py) and the row's evidence opens {SCAN_READ!r}")
+                f"(tools/scan_crop.py) and the row's evidence opens {SCAN_READ!r}, or a web page holds the clue "
+                f"whole ({WEB_PAGE!r} + its URL in `printedClue`, which code fetches)")
             continue
         errors.append(
             f"{entry_id(e)}: clue changed from {was[entry_id(e)]!r} to {now!r} "

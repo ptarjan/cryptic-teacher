@@ -80,6 +80,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 from annotate_audit import HOOK_CLEAN, HOOK_REPORT, rule_name, validator_templates
 import annotation
@@ -107,6 +108,7 @@ from groups import entry_id
 import series
 import style_profile
 import validate_annotations
+import web_clue_proof
 import validate_definition
 import validate_features
 from validate_walkthrough import walkthrough_hedges
@@ -1025,7 +1027,7 @@ def drop_unread_rewords(path, pending, data=DATA):
         if not (isinstance(v, list) and len(v) == 2 and all(isinstance(x, str) for x in v) and eid in by_id):
             continue
         shown = clue_as_shown(clue_rows.get(f"{puzzle['id']}/{eid}"), by_id[eid], committed)
-        if (not V.is_blank_clue(shown) and not v[1].startswith(V.SCAN_READ)
+        if (not V.is_blank_clue(shown) and not v[1].startswith((V.SCAN_READ, V.WEB_PAGE))
                 and V.ocr_misread_edits(shown, v[0]) > V.OCR_MISREAD_EDITS):
             out[eid] = (shown, v)
     if not out or not scan_state(puzzle)[1]:
@@ -1048,7 +1050,7 @@ def drop_unread_rewords(path, pending, data=DATA):
     return done
 
 
-def file_rows(path, pending, data=DATA):
+def file_rows(path, pending, data=DATA, page_get=None):
     """Move each entry's `printedClue`, `setterError` and `answerTypo` in `pending` into
     their tables (FILED); returns (["<field> <entry id>" filed], what is wrong
     or None).
@@ -1057,7 +1059,11 @@ def file_rows(path, pending, data=DATA):
     answerTypo's [answer printed, letters corrected, evidence]. What was shown
     or printed is the row's own when the key is already filed, so a re-run does
     not record the mended text as what the source served. An answerTypo's
-    letters go into the puzzle file's grid."""
+    letters go into the puzzle file's grid.
+
+    A printedClue whose evidence opens "Web page: <url>" is judged by fetching that page here
+    (web_clue_proof: the clue whole in a listing or post for the answer, ours a damaged copy of it)
+    and files the proof in the row's evidence; `page_get(url)` stands in for the fetch in tests."""
     try:
         ann = json.loads(pending.read_text(encoding="utf-8"))
     except ValueError:
@@ -1091,6 +1097,7 @@ def file_rows(path, pending, data=DATA):
     crossing_fixes = {**apply_annotations.model_corrections(puzzle, ann)[0], **fixes}
     served = {}
     wrong = []
+    proved = {}     # entry id -> the evidence code wrote after reading the web page it names
     for field, eid, v in wants:
         if field == "blogDisagree":
             problems = [f"names {f!r}; the fields are {', '.join(validate_annotations.BLOG_FIELDS)}"
@@ -1106,8 +1113,26 @@ def file_rows(path, pending, data=DATA):
         elif field == "printedClue":
             key = f"{puzzle['id']}/{eid}"
             shown = clue_as_shown(clue_rows.get(key), by_id[eid], committed)
+            why = v[1]
+            if why.startswith(validate_annotations.WEB_PAGE):
+                if validate_annotations.web_page_read(shown, v[0], why):
+                    pass        # the proof is in the row already (a filed row, sent again)
+                elif validate_annotations.is_blank_clue(shown):
+                    wrong.append(f"{eid}: printedClue cites a web page for a clue we hold blank: nothing of ours "
+                                 f"to show it is this clue's text, so withhold the clue")
+                    continue
+                else:
+                    url = (why[len(validate_annotations.WEB_PAGE):].split() or [""])[0]
+                    why, refused = web_clue_proof.evidence(
+                        url, shown, v[0], str(by_id[eid].get("solution") or ""), get=page_get,
+                        sleep=(lambda _s: None) if page_get else time.sleep)
+                    if refused:
+                        wrong.append(f"{eid}: printedClue is not proved by the web page: {refused}. "
+                                     f"Withhold the clue now ({{\"withheld\": \"<why>\"}}); do not search again")
+                        continue
+                    proved[eid] = why
             problems = validate_annotations.clue_row_problems(
-                "" if validate_annotations.is_blank_clue(shown) else shown, v[0], v[1])
+                "" if validate_annotations.is_blank_clue(shown) else shown, v[0], why)
             # A fixed clue is the words the file holds: a stray digit still
             # glued to a short word ("2as") is a scan speck left in.
             glued = re.search(r"\b\d(?:as|so|in|on|to|of|or|an|at|is|it|be|by|he|me|we)\b", v[0])
@@ -1121,15 +1146,19 @@ def file_rows(path, pending, data=DATA):
                         and V.ocr_misread_edits(shown, v[0]) > V.OCR_MISREAD_EDITS)
             # The validator must open the scan to accept such a row, and ends the whole run without a
             # verdict while the media disk is away (times-20658, 12-05: 29 checked clues put back).
-            if reworded and v[1].startswith(V.SCAN_READ) and downloads.disk_missing():
+            if reworded and why.startswith(V.WEB_PAGE):
+                pass            # proved above, from the page itself
+            elif reworded and v[1].startswith(V.SCAN_READ) and downloads.disk_missing():
                 problems.append("cites the scan, which cannot be opened now (the media disk is away): drop the row, "
                                 "put the clue's text back as it was and leave the entry null")
             elif reworded and not v[1].startswith(V.SCAN_READ):
                 problems.append(
                     f"changes more than {V.OCR_MISREAD_EDITS} letters of the OCR's {shown!r}: "
-                    f"a misread is a letter or two (judge for fudge), not a reword; withhold "
-                    f"the clue ({{\"withheld\": \"<why>\"}}) unless the scan (`python3 tools/scan_crop.py {puzzle['id']}`) shows the clue "
-                    f"and the evidence opens {V.SCAN_READ!r}")
+                    f"a misread is a letter or two (judge for fudge), not a reword. Either the scan "
+                    f"(`python3 tools/scan_crop.py {puzzle['id']}`) shows the clue and the evidence opens {V.SCAN_READ!r}, "
+                    f"or a web page lists the whole clue for this answer and the evidence is "
+                    f"\"{V.WEB_PAGE}<its https URL>\" (code fetches it; a page that refuses code cannot be cited), "
+                    f"or withhold the clue ({{\"withheld\": \"<why>\"}}). Do not search for more")
         else:
             continue
         if problems:
@@ -1142,6 +1171,7 @@ def file_rows(path, pending, data=DATA):
         key = f"{puzzle['id']}/{eid}"
         row = [x.strip() for x in v]
         if field == "printedClue":
+            row[1] = proved.get(eid, row[1])
             shown = clue_as_shown(clue_rows.get(key), by_id[eid], committed)
             row = ["" if validate_annotations.is_blank_clue(shown) else shown] + row
             fetch_puzzle.SOURCE_CLUE_WRONG[(puzzle["id"], eid)] = tuple(row)
@@ -2440,7 +2470,7 @@ def main(argv):
             how = {"withheld": "withheld in", "kept": "left null (the committed hint stays) in",
                    "row": "taken out of the withheld clue in"}
             print(f"printedClue that rewords the OCR's clue by more than {validate_annotations.OCR_MISREAD_EDITS} "
-                  f"letters with no \"{validate_annotations.SCAN_READ}\" evidence, and this puzzle has no scan to read "
+                  f"letters with no \"{validate_annotations.SCAN_READ}\" or \"{validate_annotations.WEB_PAGE}\" evidence, and this puzzle has no scan to read "
                   f"it off, so the row is not filed (the clue's text is unchanged, the rest of the puzzle is checked): "
                   + "; ".join(f"{eid} {how[w]} {pending.name}" for eid, w in unread.items())
                   + ". Do not file them again.\n")

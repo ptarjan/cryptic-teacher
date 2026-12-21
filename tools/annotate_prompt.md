@@ -50,6 +50,9 @@ a clue not done yet, `{"withheld": "<why>"}` for one you cannot annotate honestl
 - A `scan` is the printed page (one starting `none:` means no page image exists: do not ask `tools/scan_crop.py`; a page cut round the grid may miss part of the clues: the zoom its `scan` names shows the rest). For a clue that looks cut short, garbled, blank or wrong
   for its answer, give `printedClue` as the page prints it, evidence
   `"Scan reads: <what the page shows>"`; any number of letters may differ.
+  No scan shows it but a web page already in your search results lists the whole clue for this answer:
+  evidence `"Web page: <its https URL>"` (code fetches it and refuses what it does not hold; wordplays.com
+  refuses code). No such page: withhold; do not search further for the text.
 - A clue shown exactly as printed whose anagram still cannot give the answer is the
   setter's slip: `"setterError": ["<fodder words as printed>", "<letters the anagram should give>", "<evidence>"]`,
   `wp` with the fodder as it should be, and what is wrong in `walkthrough`.

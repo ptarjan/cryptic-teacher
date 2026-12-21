@@ -401,7 +401,13 @@ tree.
   `definitions.set_clue_text`, which places every `at` again (and moves italics)
   or refuses naming the clue; to correct a typo run
   `tools/fix_clue_text.py <puzzle> <clue-id> <text> <evidence>`, which also
-  files the `source_clue_wrong` row.
+  files the `source_clue_wrong` row. An OCR'd clue's row may change more than 3
+  letters only with evidence read off the page (`Scan reads: `, `Page readings: `,
+  `Page text: `) or `Web page: <url> prints: <words>`, which code writes after
+  fetching the page (`tools/web_clue_proof.py`): the page holds the whole clue (or
+  the words the change touches, with a word of ours beside them) for the same
+  answer, and our copy reads as a damaged copy of it. The row is rechecked
+  offline from its own words.
 - `indicators` holds one object per indicator phrase: `text`, `for` (the one
   type from the annotation's own `type` that the words signal) and `note` (why
   they signal it in this clue). New annotations need `for` and `note`; older

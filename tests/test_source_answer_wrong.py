@@ -234,7 +234,7 @@ for (pid, eid), (served_clue, printed, why) in fetcher.SOURCE_CLUE_WRONG.items()
     # unless it was read off the scan.
     puz = path and fetcher.read_puzzle_file(path)
     if puz and puz["source"].get("retrievedFrom") in provenance.OCR_CHANNELS and \
-            not V.page_read(why) and not doubled_start(served_clue, printed, why) and \
+            not V.page_read(why) and not V.web_page_read(served_clue, printed, why) and not doubled_start(served_clue, printed, why) and \
             not cut_pointer(served_clue, printed) and \
             V.ocr_misread_edits(served_clue, printed) > V.OCR_MISREAD_EDITS:
         bad.append(f"{pid} {eid}: an OCR clue reworded, not a misread mended")
