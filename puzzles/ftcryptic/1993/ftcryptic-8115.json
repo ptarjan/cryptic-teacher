@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-11",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed; printed-crossing fills: 9-down",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-across": "PROTESTMARCH",
    "2-down": "REALLOT",
@@ -48,6 +48,9 @@
    "28-across": "TRENDSETTING"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -67,7 +70,58 @@
      }
     ]
    },
-   "solution": "PROTESTMARCH"
+   "solution": "PROTESTMARCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "demo on foot",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to cover",
+       "at": 17,
+       "note": "covering something means surrounding it, so one piece is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "off",
+         "at": 13,
+         "note": "food that is off has gone wrong, so the letters are no longer in their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Others tramp",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "Conservative",
+       "at": 26,
+       "gives": "C",
+       "note": "C is the abbreviation for Conservative, the British political party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Other people set off walking to report on a Tory demonstration.",
+     "walkthrough": "'Tramp off' reads as one action, walking away, and 'cover' as what a journalist does; both phrases have to be split up.",
+     "definitionFit": "A demo is a public demonstration, and on foot tells you the demonstrators walk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cover"
+    }
+   }
   },
   {
    "number": 2,
@@ -81,7 +135,40 @@
     "text": "Genuine chance to undertake distribution again",
     "enumeration": "7"
    },
-   "solution": "REALLOT"
+   "solution": "REALLOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "undertake distribution again",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Genuine",
+       "at": 0,
+       "gives": "REAL",
+       "note": "genuine means real"
+      },
+      {
+       "words": "chance",
+       "at": 8,
+       "gives": "LOT",
+       "note": "a lot is an object drawn to decide something by chance, and so one's fortune"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a real opportunity to take on delivery work once more.",
+     "definitionFit": "To share something out a second time is to distribute it again."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "chance"
+    }
+   }
   },
   {
    "number": 3,
@@ -95,7 +182,67 @@
     "text": "First sailor in the past in the navy to make seasoning",
     "enumeration": "8"
    },
-   "solution": "TARRAGON"
+   "solution": "TARRAGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "seasoning",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "First",
+       "at": 0,
+       "note": "first means at the start, so one piece leads the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sailor",
+       "at": 6,
+       "gives": "TAR",
+       "note": "tar is an old informal word for a sailor"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 25,
+         "pick": 2,
+         "note": "in means inside, so one piece is placed within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the navy",
+         "at": 28,
+         "gives": "RN",
+         "note": "RN is the abbreviation for the Royal Navy, Britain's navy"
+        },
+        {
+         "words": "in the past",
+         "at": 13,
+         "gives": "AGO",
+         "note": "ago means in the past, as in 'years ago'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The earliest naval cook to flavour the food.",
+     "walkthrough": "The word 'in' appears twice with different jobs: once as part of a phrase about time, once as an instruction.",
+     "definitionFit": "It is an aromatic herb used to flavour food, as in Béarnaise sauce."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "First"
+    }
+   }
   },
   {
    "number": 4,
@@ -109,7 +256,41 @@
     "text": "Fighting fund — nil",
     "enumeration": "4"
    },
-   "solution": "SUMO"
+   "solution": "SUMO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fighting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fund",
+       "at": 9,
+       "gives": "SUM",
+       "note": "a fund is a sum of money"
+      },
+      {
+       "words": "nil",
+       "at": 16,
+       "gives": "O",
+       "note": "nil is zero, written as a letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is no money left to pay for the war.",
+     "walkthrough": "'Fighting fund' is a set phrase for money raised for a campaign; it must be split.",
+     "definitionFit": "It is a Japanese style of wrestling, so an example of fighting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fighting"
+    }
+   }
   },
   {
    "number": 5,
@@ -123,7 +304,39 @@
     "text": "Soup distributed by men in store",
     "enumeration": "10"
    },
-   "solution": "MINESTRONE"
+   "solution": "MINESTRONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soup",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "distributed by",
+       "at": 5,
+       "note": "distributed means spread around, so the letters are scattered into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "men in store",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shop staff hand out free broth to the customers.",
+     "definitionFit": "It is a thick Italian soup of vegetables with pasta or rice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "distributed"
+    }
+   }
   },
   {
    "number": 6,
@@ -137,7 +350,66 @@
     "text": "Heads of many badly affected after rugby dance",
     "enumeration": "5"
    },
-   "solution": "RUMBA"
+   "solution": "RUMBA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dance",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 29,
+       "note": "after means later than, so what is written ahead of it comes later in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rugby",
+       "at": 35,
+       "gives": "RU",
+       "note": "RU is the abbreviation for Rugby Union, one form of the game"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Heads of",
+         "at": 0,
+         "note": "the head of a word is its front, so each word gives its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "many",
+         "at": 9
+        },
+        {
+         "words": "badly",
+         "at": 14
+        },
+        {
+         "words": "affected",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Plenty of people have sore heads following the club's party.",
+     "walkthrough": "'Rugby dance' looks like a club's social evening, but the two words belong to different parts of the clue.",
+     "definitionFit": "It is a rhythmic Cuban dance, also performed in ballroom competitions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Heads"
+    }
+   }
   },
   {
    "number": 7,
@@ -151,7 +423,56 @@
     "text": "His score at Twickers. holds old record",
     "enumeration": "7"
    },
-   "solution": "HISTORY"
+   "solution": "HISTORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "record",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "His",
+       "at": 0
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "holds",
+         "at": 23,
+         "note": "holding something means having it within, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "score at Twickers",
+         "at": 4,
+         "gives": "TRY",
+         "note": "Twickers is a nickname for Twickenham, the London home of English rugby, where a try is a score"
+        },
+        {
+         "words": "old",
+         "at": 29,
+         "gives": "O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rugby player's points tally at Twickenham has never been beaten.",
+     "walkthrough": "'Holds old record' looks like a sporting feat; 'holds' is an instruction, and the record is a written one.",
+     "definitionFit": "Both can mean an account of past events, or someone's past conduct, as in medical notes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    }
+   }
   },
   {
    "number": 8,
@@ -165,7 +486,66 @@
     "text": "Holiday maker said \"No, register first.\" Rings a bell!",
     "enumeration": "13"
    },
-   "solution": "CAMPANOLOGIST"
+   "solution": "CAMPANOLOGIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rings a bell",
+      "at": 41,
+      "note": "a verb phrase where a noun is wanted: understand it as one who does this"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "CAMPA",
+       "indicators": [
+        {
+         "text": "said",
+         "at": 14,
+         "note": "said means spoken, so a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Holiday maker",
+         "at": 0,
+         "gives": "CAMPER",
+         "note": "a camper is someone on holiday in a tent"
+        }
+       ]
+      },
+      {
+       "words": "No",
+       "at": 20
+      },
+      {
+       "words": "register",
+       "at": 24,
+       "gives": "LOG",
+       "note": "a log is a register, an official record of events"
+      },
+      {
+       "words": "first",
+       "at": 33,
+       "gives": "IST",
+       "note": "1st is a short way to write first, with the figure 1 looking like a capital I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A guest refuses to go in before signing at reception, and pings the desk bell.",
+     "walkthrough": "'Rings a bell' usually means sounds familiar; here it is literal, and describes the person by what they do.",
+     "definitionFit": "Someone who practises bell-ringing, often in a church tower, literally does this."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Rings"
+    }
+   }
   },
   {
    "number": 9,
@@ -179,7 +559,47 @@
     "text": "Being confident and talented, is capable of being determined",
     "enumeration": "13"
    },
-   "solution": "ASCERTAINABLE"
+   "solution": "ASCERTAINABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "capable of being determined",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Being",
+       "at": 0,
+       "gives": "AS",
+       "note": "as can mean being or in the role of, for example 'as a doctor, I advise rest'"
+      },
+      {
+       "words": "confident",
+       "at": 6,
+       "gives": "CERTAIN",
+       "note": "confident means certain, sure"
+      },
+      {
+       "words": "talented",
+       "at": 20,
+       "gives": "ABLE",
+       "note": "talented means able"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with self-belief and ability can show real determination.",
+     "walkthrough": "'Determined' suggests a strong-willed person, but here it means found out.",
+     "definitionFit": "To determine a fact is to find it out for sure, and the ending means that this can be done."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "determined"
+    }
+   }
   },
   {
    "number": 10,
@@ -193,7 +613,55 @@
     "text": "Sheep following a horse could provide a clue",
     "enumeration": "7"
    },
-   "solution": "ANAGRAM"
+   "solution": "ANAGRAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "could provide a clue",
+      "at": 24,
+      "note": "a loose description: the thing sought is one that could supply a crossword clue"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 6,
+       "note": "following means coming behind, so the piece named first goes later in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 16,
+       "gives": "A"
+      },
+      {
+       "words": "horse",
+       "at": 18,
+       "gives": "NAG",
+       "note": "a nag is a horse, often a worn-out one"
+      },
+      {
+       "words": "Sheep",
+       "at": 0,
+       "gives": "RAM",
+       "note": "a ram is a male sheep"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sheep trailing behind a horse might help a detective.",
+     "walkthrough": "The definition is about crosswords themselves: 'clue' is the kind you are solving, not evidence for a detective.",
+     "definitionFit": "Rearranging letters is a standard device of crossword setters, so it could be the basis of a clue."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "clue"
+    }
+   }
   },
   {
    "number": 11,
@@ -207,7 +675,40 @@
     "text": "Fate seems indifferent",
     "enumeration": "7"
    },
-   "solution": "NEMESIS"
+   "solution": "NEMESIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "different",
+       "at": 13,
+       "note": "different means not the same as before, so the letters are to be put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "seems in",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Destiny does not appear to care about us.",
+     "walkthrough": "'Indifferent' has to be cut into 'in' and 'different', which the printed clue gives no sign of.",
+     "definitionFit": "Both can mean an inescapable doom; the Greek goddess of that name dealt out retribution."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "indifferent"
+    }
+   }
   },
   {
    "number": 12,
@@ -221,7 +722,35 @@
     "text": "Dotty dance?",
     "enumeration": "5"
    },
-   "solution": "POLKA"
+   "solution": "POLKA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dotty dance?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dotty dance?",
+       "at": 0,
+       "note": "dotty usually means a little mad, but here it means covered in dots: the dance shares its name with a pattern of spots"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dance that is slightly crazy.",
+     "walkthrough": "The dance itself has no dots; the pattern on ties and dresses borrowed its name.",
+     "definitionFit": "It is a lively Bohemian dance, and its name goes before 'dot' for a pattern of round spots."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Dotty"
+    }
+   }
   },
   {
    "number": 13,
@@ -235,7 +764,48 @@
     "text": "Look in, get free piece of veal",
     "enumeration": "8"
    },
-   "solution": "ESCALOPE"
+   "solution": "ESCALOPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "piece of veal",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "get free",
+       "at": 9,
+       "gives": "ESCAPE",
+       "note": "to get free is to escape"
+      },
+      {
+       "words": "Look",
+       "at": 0,
+       "gives": "LO",
+       "note": "lo is an old word meaning look or behold"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drop by and be given some meat at no charge.",
+     "walkthrough": "'Look in' suggests a visit and 'get free' a giveaway; the comma marks where the instruction ends, and 'free' belongs with 'get', not with the veal.",
+     "definitionFit": "It is a thin boneless slice of meat, typically veal, often fried in breadcrumbs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "free"
+    }
+   }
   },
   {
    "number": 14,
@@ -249,7 +819,40 @@
     "text": "One landing complex that's Independently neutral",
     "enumeration": "10"
    },
-   "solution": "NONALIGNED"
+   "solution": "NONALIGNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Independently neutral",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "complex",
+       "at": 12,
+       "note": "complex means intricate or tangled, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One landing",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single airport site that belongs to no country.",
+     "walkthrough": "'Landing complex' suggests an airport or space base; 'complex' is an adjective giving an instruction.",
+     "definitionFit": "During the Cold War it described countries that supported neither superpower bloc."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "complex"
+    }
+   }
   },
   {
    "number": 15,
@@ -273,7 +876,40 @@
      }
     ]
    },
-   "solution": "NOTTOWORRY"
+   "solution": "NOTTOWORRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "no need for concern",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "rent",
+       "at": 14,
+       "note": "rent is also the past tense of rend, so the letters are torn apart and rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Try to own or",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Buy a home or lease one: either way it will be fine.",
+     "walkthrough": "'Rent' looks like the alternative to owning; it is the past tense of 'rend', to tear.",
+     "definitionFit": "Both are reassurances telling someone they can stop being anxious."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rent"
+    }
+   }
   },
   {
    "number": 16,
@@ -287,7 +923,51 @@
     "text": "Unfilled-in country road raises blister",
     "enumeration": "4"
    },
-   "solution": "CYST"
+   "solution": "CYST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "blister",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "Unfilled-in",
+         "at": 0,
+         "note": "something not filled in has nothing in the middle, so only the outside letters are kept"
+        }
+       ],
+       "parts": [
+        {
+         "words": "country",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "words": "road",
+       "at": 20,
+       "gives": "ST",
+       "note": "St is the abbreviation for street, a road"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Walking a rural lane full of holes gives someone a sore foot.",
+     "walkthrough": "'Country road' looks like a rural lane; the two words do separate jobs.",
+     "definitionFit": "Both are swellings, a sac under or on the skin containing fluid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "country"
+    }
+   }
   },
   {
    "number": 17,
@@ -306,6 +986,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "ILLTREAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "misuse",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I shall shortly",
+       "at": 0,
+       "gives": "ILL",
+       "note": "shortly here means in shortened form: I shall is contracted to I'll"
+      },
+      {
+       "words": "deal with",
+       "at": 16,
+       "gives": "TREAT",
+       "note": "to treat something is to deal with it, as a doctor does an ailment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "I will soon tackle the problem of abuse.",
+     "walkthrough": "'Shortly' reads as 'soon'; it really says that 'I shall' is contracted.",
+     "definitionFit": "Both mean to handle someone or something badly or cruelly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shortly"
+    }
    }
   },
   {
@@ -320,7 +1035,40 @@
     "text": "Left the old boat for a bit of fun",
     "enumeration": "4"
    },
-   "solution": "LARK"
+   "solution": "LARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bit of fun",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Left",
+       "at": 0,
+       "gives": "L"
+      },
+      {
+       "words": "the old boat",
+       "at": 5,
+       "gives": "ARK",
+       "note": "the ark is Noah's vessel in the Bible, a very old boat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone abandoned an ageing vessel to go and enjoy themselves.",
+     "walkthrough": "'Left' reads as 'departed from'; it is the direction.",
+     "definitionFit": "To do something for amusement, or as a prank, is to do it for a ... of this kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Left"
+    }
+   }
   },
   {
    "number": 19,
@@ -334,7 +1082,48 @@
     "text": "Plan to hire out old clothing",
     "enumeration": "7"
    },
-   "solution": "RAIMENT"
+   "solution": "RAIMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old clothing",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 13,
+       "note": "out here means on the outside, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hire",
+       "at": 8,
+       "gives": "RENT",
+       "note": "to hire something is to rent it"
+      },
+      {
+       "words": "Plan",
+       "at": 0,
+       "gives": "AIM",
+       "note": "a plan is an aim, something intended"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone intends to start a costume rental business.",
+     "walkthrough": "'Hire out' wants to be a single phrase; 'out' has a job of its own. 'Old' signals that the word is archaic, not that the garments are worn.",
+     "definitionFit": "It is an archaic or literary word for clothes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "old"
+    }
+   }
   },
   {
    "number": 20,
@@ -348,7 +1137,65 @@
     "text": "Pasta course — not hot — left on one",
     "enumeration": "10"
    },
-   "solution": "CANNELLONI"
+   "solution": "CANNELLONI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pasta",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not hot",
+         "at": 15,
+         "note": "H is the abbreviation for hot, as on taps, and not tells you to take it away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "course",
+         "at": 6,
+         "gives": "CHANNEL",
+         "note": "a channel is the course that a river or other flow runs along"
+        },
+        {
+         "gives": "H"
+        }
+       ]
+      },
+      {
+       "words": "left",
+       "at": 25,
+       "gives": "L"
+      },
+      {
+       "words": "on",
+       "at": 30
+      },
+      {
+       "words": "one",
+       "at": 33,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plate of pasta has gone cold and been abandoned on top of another.",
+     "walkthrough": "'Pasta course' looks like part of an Italian meal; the course is one for water.",
+     "definitionFit": "It is a type of pasta: large tubes that are stuffed and baked in sauce."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 21,
@@ -362,7 +1209,41 @@
     "text": "He supervises some deliveries to the island",
     "enumeration": "7"
    },
-   "solution": "OVERMAN"
+   "solution": "OVERMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He supervises",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "some deliveries",
+       "at": 14,
+       "gives": "OVER",
+       "note": "an over is a set of six deliveries, or balls bowled, in cricket"
+      },
+      {
+       "words": "the island",
+       "at": 33,
+       "gives": "MAN",
+       "note": "Man is the Isle of Man, between England and Ireland"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A manager looks after some of the parcels bound for an offshore community.",
+     "walkthrough": "The deliveries are balls bowled in cricket, not parcels.",
+     "definitionFit": "It is a word for a foreman or supervisor, especially in a colliery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "deliveries"
+    }
+   }
   },
   {
    "number": 22,
@@ -376,7 +1257,40 @@
     "text": "Denied profits relief",
     "enumeration": "8"
    },
-   "solution": "GAINSAID"
+   "solution": "GAINSAID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Denied",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "profits",
+       "at": 7,
+       "gives": "GAINS",
+       "note": "profits are gains"
+      },
+      {
+       "words": "relief",
+       "at": 15,
+       "gives": "AID",
+       "note": "relief is aid, as sent to a disaster area"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The firm was refused any financial respite.",
+     "definitionFit": "Both mean contradicted, declared to be untrue, as in a fact that cannot be disputed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "relief"
+    }
+   }
   },
   {
    "number": 23,
@@ -390,7 +1304,48 @@
     "text": "Married quarters outside vegetable plant",
     "enumeration": "5"
    },
-   "solution": "SWEDE"
+   "solution": "SWEDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vegetable plant",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 17,
+       "note": "outside means surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "quarters",
+       "at": 8,
+       "gives": "SE",
+       "note": "S and E stand for south and east, two quarters of the compass"
+      },
+      {
+       "words": "Married",
+       "at": 0,
+       "gives": "WED",
+       "note": "wed can mean married"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Army family housing stands beyond a food-processing factory.",
+     "walkthrough": "'Married quarters' is housing for service families; the phrase must be split. The plant is one that grows, not a factory.",
+     "definitionFit": "It is a root vegetable related to the turnip, called rutabaga in America."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quarters"
+    }
+   }
   },
   {
    "number": 24,
@@ -404,7 +1359,56 @@
     "text": "Foreign character back at the front",
     "enumeration": "5"
    },
-   "solution": "THETA"
+   "solution": "THETA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foreign character",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "front",
+       "at": 30,
+       "note": "front marks the leading position, so one piece stands ahead of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the",
+       "at": 26
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 18,
+         "note": "back tells you to read a piece from its end to its beginning"
+        }
+       ],
+       "parts": [
+        {
+         "words": "at",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strange overseas person has returned to the head of the queue.",
+     "walkthrough": "The character is a written one, not a person. Read 'back at' as one instruction and 'the front' as another.",
+     "definitionFit": "It is a letter of the Greek alphabet, so a written character from another language."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "character"
+    }
+   }
   },
   {
    "number": 25,
@@ -418,7 +1422,41 @@
     "text": "Swelling on pen point",
     "enumeration": "4"
    },
-   "solution": "STYE"
+   "solution": "STYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swelling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "pen",
+       "at": 12,
+       "gives": "STY",
+       "note": "a sty is a pen for pigs"
+      },
+      {
+       "words": "point",
+       "at": 16,
+       "gives": "E",
+       "note": "E is the abbreviation for east, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The nib of a writing instrument has a bulge.",
+     "walkthrough": "'Pen point' suggests a nib, but the pen is for animals and the point is on a compass.",
+     "definitionFit": "It is an inflamed swelling on the edge of the eyelid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pen"
+    }
+   }
   },
   {
    "number": 26,
@@ -431,6 +1469,48 @@
    "clue": {
     "text": "Polish live in drinking joint",
     "enumeration": "7"
+   },
+   "solution": "SHEBEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drinking joint",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Polish",
+       "at": 0,
+       "gives": "SHEEN",
+       "note": "polish as a noun is a shine or sheen on a surface"
+      },
+      {
+       "words": "live",
+       "at": 7,
+       "gives": "BE",
+       "note": "to live is to be, to exist"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People from Warsaw have made their home in a bar.",
+     "walkthrough": "The capital at the start of the clue disguises 'polish', the shine on a surface, as the nationality.",
+     "definitionFit": "It is a place selling alcohol without a licence, a word from Ireland also used in South Africa."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Polish"
+    }
    }
   },
   {
@@ -445,7 +1525,61 @@
     "text": "Generating heat: with the railway man there's no end to it",
     "enumeration": "7"
    },
-   "solution": "THERMAL"
+   "solution": "THERMAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Generating heat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the",
+       "at": 22,
+       "gives": "THE"
+      },
+      {
+       "words": "railway",
+       "at": 26,
+       "gives": "R",
+       "note": "R is an abbreviation for railway, as in BR for British Rail"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "there's no end to it",
+         "at": 38,
+         "note": "having no end means the final letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "man",
+         "at": 34,
+         "gives": "MALE",
+         "note": "a man is a male"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The man from the railway company argues endlessly and tempers rise.",
+     "walkthrough": "'There's no end to it' looks like a complaint about something going on for ever; it is a literal instruction.",
+     "definitionFit": "Used of vests, springs or insulation, it describes what produces or keeps in warmth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "end"
+    }
+   }
   },
   {
    "number": 28,
@@ -465,7 +1599,48 @@
      }
     ]
    },
-   "solution": "TRENDSETTING"
+   "solution": "TRENDSETTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "launching a new fashion",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 6,
+       "note": "going into something means running on to it, so one piece leads to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Drift",
+       "at": 0,
+       "gives": "TREND",
+       "note": "a drift is a trend, a general tendency in one direction"
+      },
+      {
+       "words": "the background",
+       "at": 11,
+       "gives": "SETTING",
+       "note": "the background to a scene or story is its setting"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A designer slips quietly out of view despite starting a new style.",
+     "walkthrough": "'Drift' is a noun here, a general tendency, though the surface makes it a verb.",
+     "definitionFit": "Someone who does this starts a style that other people then copy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Drift"
+    }
+   }
   }
  ]
 }
