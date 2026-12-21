@@ -2209,27 +2209,37 @@ log.unlink(missing_ok=True)
 fake()
 calls = []
 replan_returned = []
+# The dispatcher's own start of a unit (its process spawned), noted at the seam: a unit's own first log line
+# comes after its interpreter has loaded, which on a loaded runner is seconds of the machine's, not the
+# dispatcher's, and the case asks whether the dispatcher is held up by the plan.
+unit_spawns = {}
+real_spawn_unit = eq.spawn_unit
+def recording_spawn_unit(unit, argv, env):
+    pid = real_spawn_unit(unit, argv, env)
+    unit_spawns.setdefault(unit["rel"], time.monotonic())
+    return pid
+eq.spawn_unit = recording_spawn_unit
 def slow_replan_until(rels, limit=60):
-    """The planner whose second plan is slow by an event: it returns only once each of `rels` has logged its
-    start (or after `limit` s, which fails the case), so a dispatcher held up by the plan starts them after
-    it returned, and one that is not has started them before."""
+    """The planner whose second plan is slow by an event: it returns only once the dispatcher has spawned each of
+    `rels` (or after `limit` s, which fails the case), so a dispatcher held up by the plan spawns them after
+    it returned, and one that is not has spawned them before."""
     def plan(papers, cache=None, reread=None, out=None):
         calls.append(time.monotonic())
         if len(calls) == 2:
             until = time.monotonic() + limit
-            while time.monotonic() < until and not (
-                    log.exists() and all(f" start read {r} " in log.read_text() for r in rels)):
-                time.sleep(0.05)
+            while time.monotonic() < until and not all(r in unit_spawns for r in rels):
+                time.sleep(0.01)
             replan_returned.append(time.monotonic())
         return [], [{"kind": "read", "paper": "times", "rel": f"q{k}", "rank": 1, "reason": "never read", "needs": []}
                     for k in range(3)]
     return plan
+unit_spawns.clear()
 eq.plan = slow_replan_until([f"q{k}" for k in range(3)])
 with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
     eq.dispatch(["times"], cache, workers=1, replan=0.1)
 starts = [float(line.split()[0]) for line in log.read_text().splitlines() if line.split()[1] == "start"]
-check("a slow replan does not hold up starts from the plan before it", (3, True),
-      (len(starts), bool(replan_returned) and max(starts) < replan_returned[0]))
+check("a slow replan does not hold up starts from the plan before it", (3, 3, True),
+      (len(starts), len(unit_spawns), bool(replan_returned) and max(unit_spawns.values()) < replan_returned[0]))
 log.unlink(missing_ok=True)
 fresh_unit = {"kind": "read", "paper": "times", "rel": "f1", "rank": 0, "reason": "just laid out", "needs": []}
 eq.plan = units([], [("b1", []), ("b2", [])])
@@ -2241,6 +2251,7 @@ check("an edition just laid out starts before the planned backlog, once", ["f1",
 log.unlink(missing_ok=True)
 calls = []
 replan_returned.clear()
+unit_spawns.clear()
 eq.plan = slow_replan_until(["f1"])
 t_fresh = time.monotonic() + 0.5
 eq.fresh = lambda papers, cache=None: ([], [fresh_unit] if time.monotonic() > t_fresh else [])
@@ -2248,7 +2259,8 @@ with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.St
     eq.dispatch(["times"], cache, workers=1, replan=0.1)
 starts = {line.split()[3]: float(line.split()[0]) for line in log.read_text().splitlines() if line.split()[1] == "start"}
 check("one laid out mid-plan starts while the planner thread is still at it", (True, True),
-      ("f1" in starts, bool(replan_returned) and starts.get("f1", 1e12) < replan_returned[0]))
+      ("f1" in starts, bool(replan_returned) and unit_spawns.get("f1", 1e12) < replan_returned[0]))
+eq.spawn_unit = real_spawn_unit
 eq.fresh = lambda papers, cache=None: ([], [])
 log.unlink(missing_ok=True)
 kept_ho = Path(os.environ["TMP"]) / "kept-handoff.json"
