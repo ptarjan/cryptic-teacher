@@ -29,7 +29,7 @@
 "use strict";
 const fs = require("fs");
 const path = require("path");
-const { shards, lateSet } = require("../tools/ci_shards.js");
+const { parts, lateSet } = require("../tools/ci_shards.js");
 const ROOT = path.join(__dirname, "..");
 const WORKFLOWS = path.join(ROOT, ".github/workflows");
 
@@ -148,8 +148,8 @@ if (shardIds.length >= 2) {
   const late = lateSet();
   late.forEach((f) => assert(files.includes(f),
     `tests/needs_index.txt names ${f}, which is not a corpus-tier test entry point`));
-  const early = shards(files.filter((f) => !late.has(f)), shardIds.length);
-  const lateSplit = shards(files.filter((f) => late.has(f)), shardIds.length);
+  const { early, late: lateSplit } = parts(files, shardIds.length);
+  early.forEach((s) => s.forEach((f) => assert(!late.has(f), `${f} reads the index and would start before it is built`)));
   early.forEach((s, i) => assert(s.length > 0,
     `shard ${i} of ${shardIds.length} is handed no tests — drop a shard rather ` +
     "than paying for a job that passes by running nothing"));

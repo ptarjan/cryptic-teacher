@@ -1278,6 +1278,21 @@ try:
     pi.check_new_foreign_answers(thief, thief, fl)
     same("answers the file already held are not asked again", [], fl)
 
+    print("a row of a source table re-makes the cached row of its own puzzle, and no other's")
+    import sharded_table
+    tables = scratch / "tables"
+    sharded_table.update("source_answer_wrong", {"times-1/1-across": ["A", "B"], "times-2/1-across": ["C", "D"]}, tables)
+    first = pi._own_rows(tables)
+    same("each puzzle with a row has a digest", sorted(first), ["times-1", "times-2"])
+    for table, change in (("source_answer_wrong", {"times-1/1-across": ["A", "E"]}),
+                          ("source_clue_wrong", {"times-1/2-down": ["old", "new"]}),
+                          ("source_answer_wrong", {"times-1/1-across": None})):
+        held = pi._own_rows(tables)
+        sharded_table.update(table, change, tables)
+        now = pi._own_rows(tables)
+        same(f"{table}: {change} moves times-1 alone",
+             (now.get("times-1") != held["times-1"], now["times-2"] == held["times-2"]), (True, True))
+
     print("puzzle_integrity: all checks passed" if not fails else f"puzzle_integrity: {fails} FAILED")
 
 finally:

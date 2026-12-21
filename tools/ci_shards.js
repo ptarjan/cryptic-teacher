@@ -15,55 +15,50 @@
 // Runner seconds of the slow scripts. Written by tools/ci_costs.py from a run's
 // log, never by hand. Re-measure when a shard drifts from its siblings.
 const COST = {
-  "tests/test_edition_queue.py": 435,
-  "tests/test_source_answer_wrong.py": 424,
-  "tests/test_file_archive_org_puzzles.py": 401,
-  "tests/test_reconstruct_grid.py": 234,
-  "tests/test_no_media_scans.py": 231,
-  "tests/test_formula_math.js": 212,
-  "tests/test_shim_annotated_stamp.py": 192,
-  "tests/test_repair_fetched.py": 148,
-  "tests/test_file_trove_puzzles.sh": 128,
-  "tests/test_validate_scope.py": 122,
-  "tests/test_scan_reread.py": 111,
-  "tests/test_og_alt_from_puzzle.py": 93,
-  "tests/test_acquire_book.py": 88,
-  "tests/test_hint_ledger.js": 86,
-  "tests/test_puzzle_invariants.py": 79,
-  "tests/test_prereset_pool.sh": 72,
-  "tests/test_clues_only.py": 70,
-  "tests/test_puzzle_rows.sh": 70,
-  "tests/test_paper_mode.js": 66,
-  "tests/test_free_elimination_blocks.js": 65,
-  "tests/test_blog_clues_only.py": 63,
-  "tests/test_reframed_grid.py": 60,
-  "tests/test_block_confirm.js": 57,
+  "tests/test_edition_queue.py": 328,
+  "tests/test_file_archive_org_puzzles.py": 229,
+  "tests/test_reconstruct_grid.py": 174,
+  "tests/test_validate_scope.py": 165,
+  "tests/test_scan_reread.py": 162,
+  "tests/test_formula_math.js": 153,
+  "tests/test_acquire_book.py": 140,
+  "tests/test_repair_fetched.py": 114,
+  "tests/test_puzzle_rows.sh": 111,
+  "tests/test_file_trove_puzzles.sh": 100,
+  "tests/test_og_alt_from_puzzle.py": 100,
+  "tests/test_no_media_scans.py": 95,
+  "tests/test_prereset_pool.sh": 78,
+  "tests/test_shim_format.py": 74,
+  "tests/test_shim_annotated_stamp.py": 70,
+  "tests/test_paper_mode.js": 69,
+  "tests/test_puzzle_invariants.py": 65,
+  "tests/test_reframed_grid.py": 65,
   "tests/test_failed_inputs.sh": 57,
-  "tests/test_solution_serving.py": 55,
-  "tests/test_letter_facts.sh": 52,
-  "tests/test_not_due_yield.py": 52,
-  "tests/test_indy_head_wide.py": 51,
-  "tests/test_indy_under_left.py": 50,
-  "tests/test_warm_first.py": 50,
-  "tests/test_shim_format.py": 47,
-  "tests/test_scan_queue.py": 46,
-  "tests/test_reason_changes.py": 45,
+  "tests/test_free_elimination_blocks.js": 54,
+  "tests/test_clues_only.py": 51,
+  "tests/test_blog_clues_only.py": 49,
+  "tests/test_letter_facts.sh": 44,
+  "tests/test_page_cache.py": 41,
+  "tests/test_hint_ledger.js": 37,
   "tests/test_corpus_queue.py": 36,
-  "tests/test_page_cache.py": 36,
-  "tests/test_blog_facts.sh": 34,
-  "tests/test_solve_feedback.py": 34,
+  "tests/test_scan_queue.py": 31,
+  "tests/test_block_confirm.js": 30,
   "tests/test_durable.sh": 30,
-  "tests/test_ocr_remote.py": 30,
-  "tests/test_hidden_function.py": 28,
-  "tests/test_plan_parallel.py": 26,
-  "tests/test_plan_per_paper.py": 22,
-  "tests/test_times_grids.py": 21,
+  "tests/test_source_answer_wrong.py": 30,
+  "tests/test_plan_parallel.py": 25,
+  "tests/test_row_cache.py": 24,
+  "tests/test_blog_facts.sh": 23,
+  "tests/test_hidden_function.py": 22,
+  "tests/test_ocr_remote.py": 22,
+  "tests/test_solve_feedback.py": 22,
 };
 const DEFAULT_COST = 3;
 
-function shards(files, count) {
-  const cost = (f) => COST[f] || DEFAULT_COST;
-  const bins = Array.from({ length: count }, () => ({ cost: 0, files: [] }));
+const cost = (f) => COST[f] || DEFAULT_COST;
+
+// `load`: what each shard already carries.
+function shards(files, count, load = []) {
+  const bins = Array.from({ length: count }, (_, i) => ({ cost: load[i] || 0, files: [] }));
   for (const f of [...files].sort((a, b) => cost(b) - cost(a) || (a < b ? -1 : 1))) {
     const bin = bins.reduce((least, b) => (b.cost < least.cost ? b : least));
     bin.cost += cost(f);
@@ -78,7 +73,16 @@ function lateSet() {
   return new Set(text.split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#")));
 }
 
-module.exports = { shards, lateSet };
+// The two parts of tests.yml's shards. The late one is dealt first, since those scripts wait for the
+// index and end last; the early ones then level the shards.
+function parts(files, count) {
+  const set = lateSet();
+  const late = shards(files.filter((f) => set.has(f)), count);
+  const load = late.map((s) => s.reduce((sum, f) => sum + cost(f), 0));
+  return { late, early: shards(files.filter((f) => !set.has(f)), count, load) };
+}
+
+module.exports = { shards, parts, lateSet };
 
 if (require.main === module) {
   const [index, count] = process.argv.slice(2).map(Number);
@@ -87,20 +91,15 @@ if (require.main === module) {
     process.exit(2);
   }
   const fs = require("fs");
-  let files = fs.readFileSync(0, "utf8").split("\n").map((l) => l.trim()).filter(Boolean);
+  const files = fs.readFileSync(0, "utf8").split("\n").map((l) => l.trim()).filter(Boolean);
   if (!files.length) {
     // A job that silently runs nothing reports success. Say so instead.
     console.error("ci_shards: no test files on stdin: the globs matched nothing");
     process.exit(2);
   }
-  // `early` or `late` as a third argument: only the scripts off, or on, tests/needs_index.txt,
-  // split by cost among themselves, so each part is balanced on its own.
+  // `early` or `late` as a third argument: only the scripts off, or on, tests/needs_index.txt.
   const part = process.argv[4];
-  if (part) {
-    if (part !== "early" && part !== "late") { console.error("ci_shards: the part is early or late"); process.exit(2); }
-    const late = lateSet();
-    files = files.filter((f) => late.has(f) === (part === "late"));
-  }
-  const mine = files.length ? shards(files, count)[index] : [];
+  if (part && part !== "early" && part !== "late") { console.error("ci_shards: the part is early or late"); process.exit(2); }
+  const mine = (part ? parts(files, count)[part] : shards(files, count))[index];
   if (mine.length) console.log(mine.join("\n"));
 }

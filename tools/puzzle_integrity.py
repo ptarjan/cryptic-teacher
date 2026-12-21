@@ -2476,19 +2476,19 @@ def _today_deps(path, row):
 ROW_CACHE_MIN = 500
 
 
-def _table_salt():
-    """A hash of the tools/data tables that fetch_puzzle.load_source_table
-    reads by a computed name, which row_cache.data_files() cannot follow;
-    _one_file reaches SOURCE_ANSWER_WRONG and SOURCE_CLUE_WRONG."""
-    data = Path(__file__).resolve().parent / "data"
+def _own_rows(data=None):
+    """{puzzle id: a digest of its rows} in the tools/data tables that fetch_puzzle.load_source_table reads by a
+    computed name, which row_cache.data_files() cannot follow; _one_file reaches SOURCE_ANSWER_WRONG and
+    SOURCE_CLUE_WRONG, and asks each only of the puzzle's own id (corrected_clue, provenance.key_corrected). So a row of
+    these keys its own puzzle's cached row alone: hashed whole into the code key, as they were, one correction filed
+    (most of the annotator's commits hold one) voided all ~111k rows, 8 minutes of every CI run."""
+    data = data or Path(__file__).resolve().parent / "data"
     src = (Path(__file__).resolve().parent / "fetch_puzzle.py").read_text(encoding="utf-8")
-    h = hashlib.sha1()
+    own = {}
     for name in sorted(set(re.findall(r'load_source_table\("(\w+)"\)', src))):
-        # a sharded ledger is every shard, in name order
-        body = b"\0".join(f.name.encode() + b"\0" + f.read_bytes()
-                          for f in sharded_table.files(name, data)) or b"absent"
-        h.update(name.encode() + b"\0" + body + b"\0")
-    return h.hexdigest()[:16]
+        for key, row in sorted(sharded_table.load(name, data).items()):
+            own.setdefault(key.split("/", 1)[0], []).append((name, key, row))
+    return {pid: hashlib.sha1(repr(rows).encode()).hexdigest()[:16] for pid, rows in own.items()}
 
 
 def _judge(paths, files=None):
@@ -2499,8 +2499,12 @@ def _judge(paths, files=None):
     if len(paths) < ROW_CACHE_MIN:
         return parallel.pmap(_one_file, paths)
     import row_cache
-    rows = row_cache.cached_map("puzzle_integrity", _file_row, paths, salt=_table_salt(), deps=_today_deps,
-                                listed=files, stale_ok=True)
+    own = _own_rows()
+    # A store of CI's own (row_cache.STORE_ENV) keeps no row older code made: with no deadline none is ever used there,
+    # and three days of them were 1.9 GB for each job to restore.
+    rows = row_cache.cached_map("puzzle_integrity", _file_row, paths, listed=files,
+                                deps=lambda path, row: (_today_deps(path, row), own.get(row[1][0])),
+                                stale_ok=not os.environ.get(row_cache.STORE_ENV))
     return [([f for f in flags if not _forgiven(f)], row) for flags, row, _ in rows]
 
 
@@ -2623,11 +2627,6 @@ def _fingerprint():
     return h.hexdigest()
 
 
-#: The name (in CACHE's folder) of the store CI keeps the per-puzzle rows in (row_cache's CT_ROWS_STORE): it
-#: matches the workflows' cache glob, and _prune leaves it to row_cache's own pruning.
-JUDGED_STORE = "integrity-rows-judged"
-
-
 def cache_path(fp):
     return CACHE.with_name(f"{CACHE.stem}-{fp[:16]}{CACHE.suffix}")
 
@@ -2637,7 +2636,7 @@ def _prune(keep, days=3):
     old single-file cache."""
     cutoff = time.time() - days * 86400
     for old in [CACHE, *CACHE.parent.glob(f"{CACHE.stem}-*{CACHE.suffix}*")]:
-        if old.name.startswith(keep.name) or old.name.startswith(JUDGED_STORE):
+        if old.name.startswith(keep.name):
             continue
         try:
             if old == CACHE or old.stat().st_mtime < cutoff:

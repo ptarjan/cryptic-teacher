@@ -1,14 +1,14 @@
 # Corpus-tier scripts that read what the index step builds (puzzles/index.json,
-# the puzzles/<id>.js shims, the glossary), so tests.yml runs them after it.
-# Every script that boots the app (tools/fake_dom.js) is one of them.
+# the puzzles/<id>.js shims, the glossary): tools/run_scripts.py starts them once it
+# is built. Every script that boots the app (tools/fake_dom.js) is one of them.
 # Every other corpus-tier script starts as soon as the checkout is ready, while the
 # index builds beside it (cold, that is ten minutes). One path per line.
 #
-# A script left off this list that needs the index fails the early pass (tools/reindex.js
-# refuses to start a second build there), is run
-# again after the index, and when it passes then, the run says so in a warning
-# annotation ("list it in tests/needs_index.txt"): the cost of a miss is the
-# script's early seconds, not a red run. A script that fails both passes is red.
+# A script left off this list that needs the index fails if it runs before it is there
+# (tools/reindex.js refuses to start a second build), is run again after, and when it
+# passes then, the run says so in a warning annotation ("list it in tests/needs_index.txt"):
+# the cost of a miss is the script's early seconds, not a red run. One that fails both
+# times is red.
 tests/test_anagram_line.js
 tests/test_app_tab_pages.js
 tests/test_block_confirm.js

@@ -131,9 +131,8 @@ function requireCorpus() {
   if (!fs.existsSync(PUZZLES)) throw new Error(`${PUZZLES} does not exist: this checkout has no puzzle corpus`);
 }
 
-// CI's early pass (tools/run_scripts.py --early) runs scripts while the index builds beside
-// them. A rebuild here would be a second whole-corpus build on the same cores and the same row
-// store: 26 scripts did that on 12-04, each until its 600s limit. So the script fails at once,
+// CI (tools/run_scripts.py --build) runs scripts while the index builds beside them. A rebuild
+// here would be a second whole-corpus build on the same cores and the same row store: 26 scripts did that on 12-04, each until its 600s limit. So the script fails at once,
 // and runs again when the index is there.
 function refuseWhileBuilding(why) {
   if (process.env.CT_INDEX_BUILDING)

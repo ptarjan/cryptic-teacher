@@ -10,9 +10,11 @@ import sys
 from pathlib import Path
 
 import _path  # puts tools/ on sys.path
+import annotation
 import fetch_puzzle as fp
 
 STRIDE = 25
+view_puzzle = annotation.view_puzzle
 
 
 def main():
@@ -20,8 +22,13 @@ def main():
     bad = []
     seen = {True: 0, False: 0}
     for f in files:
-        stamp = fp.browser_puzzle(fp.read_puzzle_file(f)).get("annotated")
+        # One read and one view of each file, handed to both.
+        puzzle = fp.read_puzzle_file(f)
+        view = view_puzzle(puzzle)
+        fp.read_puzzle_view = lambda path, view=view: view
+        annotation.view_puzzle = lambda p, view=view: view
         row = fp.corpus_row(f)[1]
+        stamp = fp.browser_puzzle(puzzle).get("annotated")
         seen[row] += 1
         if stamp is not row:
             bad.append(f"{Path(f).name}: shim says {stamp!r}, index row says {row!r}")

@@ -165,7 +165,7 @@ def check(root=ROOT):
     for name in TABLES:
         ids |= {key_id(k) for k in load_table(name, root)}
     ids |= light_ids((Path(root) / LIGHT_TABLE).read_text(encoding="utf-8"))
-    bad = sorted(i for i in ids if puzzle_paths.find(i) is None)
+    bad = sorted(ids - puzzle_paths.find_many(ids).keys())
     for i in bad:
         print(f"puzzle_rows: rows keyed {i}, which has no puzzle file", file=sys.stderr)
     return 1 if bad else 0

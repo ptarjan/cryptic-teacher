@@ -15,10 +15,12 @@ import site
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parent.parent / "tools"
 os.chdir(TOOLS)
+import _facts_home
 import _path  # puts tools/ on sys.path
 
 # Each section below ran as its own python3 in the shell, with its own
@@ -440,11 +442,12 @@ SECTIONS = {"scheduled": section_scheduled, "trove_plan": section_trove_plan, "g
 
 
 def run(section, arg="", **env):
-    """One section in a fresh interpreter, as the shell's python3 was; the first failure ends the run."""
+    """One section in a fresh interpreter, as the shell's python3 was; raises with its output when it fails."""
     r = subprocess.run([sys.executable, str(Path(__file__).resolve()), "--section", section, arg],
-                       env={**os.environ, **env})
+                       env={**os.environ, **env}, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     if r.returncode:
-        sys.exit(r.returncode)
+        raise subprocess.CalledProcessError(r.returncode, section, r.stdout)
+    return r.stdout
 
 
 def write(path, text):
@@ -454,7 +457,8 @@ def write(path, text):
 
 
 def main():
-    run("scheduled")
+    # A row's sections share a downloads folder and run in turn; the rows, each with its own, run side by side.
+    rows = [[("scheduled", "", {})]]
 
     # file_trove_puzzles plan and _run, with nothing new, stat no article dir
     # and no zone dir: each article's inputs come from the trove-inputs manifest
@@ -472,16 +476,17 @@ def main():
             write(t / f"dl/.manifest/{m}.complete", "{}\n")
         env = {"CT_DOWNLOADS": str(t / "dl"), "VLM_READER_URL": ""}
         # The first run after this lands takes each article's inputs off the disk once.
-        run("prepare_trove", **env)
-        run("trove_plan", str(t / "puzzles"), **env)
+        trove = [("prepare_trove", "", env)]
+        trove.append(("trove_plan", str(t / "puzzles"), env))
 
         # gale_listener.wanted (gale_fetch plan, each pass): once the memos are warm it
         # touches nothing under the downloads root but the SSD manifests.
-        run("gale_listener", str(t), **env)
+        trove.append(("gale_listener", str(t), env))
 
         # fetch_telegraph.repeated (blog:telegraph, every 3 h): the cached calendars'
         # rows come from the telegraph-calendar manifest, not a glob of the calendar folder.
-        run("telegraph", str(t), **env)
+        trove.append(("telegraph", str(t), env))
+        rows.append(trove)
 
         # trove_solution_ocr._articles (every Trove read unit and --fill) and
         # file_trove_puzzles.rekey_unchanged (every ledger_upkeep slice), once the
@@ -496,8 +501,9 @@ def main():
         write(t2 / "dl/.manifest/trove-titles.jsonl", '{"article": "8", "title": "SOLUTION - Trove"}\n')
         write(t2 / "dl/.manifest/trove-titles.complete", "{}\n")
         # From here on the shell's HOME was the scratch one, its user site the real one.
-        env.update(PYTHONUSERBASE=site.getuserbase(), HOME=str(t2 / "home"))
-        run("trove_solution", str(t2 / "puzzles"), **{**env, "CT_DOWNLOADS": str(t2 / "dl")})
+        env = {**env, "PYTHONUSERBASE": site.getuserbase(), "HOME": str(t2 / "home")}
+        _facts_home.seed(t2 / "home")
+        rows.append([("trove_solution", str(t2 / "puzzles"), {**env, "CT_DOWNLOADS": str(t2 / "dl")})])
 
         # The archive.org side: edition_queue.fresh (every 30 s), the filer's plan
         # (each replan), match_canberra (each OCR pass) and the fetcher's plan, their
@@ -506,13 +512,13 @@ def main():
         # the readings off archiveorg-source and its SSD store, the group listings
         # and item editions off ia-groups and ia-items.
         (t / "canberra").mkdir()
-        run("archive_org", str(t), **{**env, "CT_DOWNLOADS": str(t / "ao")})
+        rows.append([("archive_org", str(t), {**env, "CT_DOWNLOADS": str(t / "ao")})])
 
         # fetch_archive_org_editions.load_done (the fetcher's plan, each replan): the
         # done editions and their stale verdicts come off archiveorg-done and the
         # archiveorg-pages memo; it agrees with the verdicts worked out off the dirs,
         # and warm it opens, lists and stats nothing under the archive.org root.
-        run("load_done", "", **{**env, "CT_DOWNLOADS": str(t / "ld"), "XDG_CACHE_HOME": str(t / "ld-cache")})
+        rows.append([("load_done", "", {**env, "CT_DOWNLOADS": str(t / "ld"), "XDG_CACHE_HOME": str(t / "ld-cache")})])
 
         # corpus_queue's checks (every tick of the corpus queue) look for a filer's
         # ledger lock on the SSD (scan_queue.lock_path), take the fetch marks off the
@@ -521,7 +527,18 @@ def main():
         # the stamps exist, and a writer's append moves the mark.
         (t / "cq/.manifest").mkdir(parents=True)
         write(t / "cq/archive_org_editions/filed.jsonl", "")
-        run("corpus_queue", "", **{**env, "CT_DOWNLOADS": str(t / "cq"), "HOME": str(t / "cq-home")})
+        rows.append([("corpus_queue", "", {**env, "CT_DOWNLOADS": str(t / "cq"), "HOME": str(t / "cq-home")})])
+        with ThreadPoolExecutor(len(rows)) as pool:
+            done = [pool.submit(lambda row: [run(name, arg, **env) for name, arg, env in row], row) for row in rows]
+        failed = 0
+        for row in done:
+            try:
+                print("".join(row.result()), end="")
+            except subprocess.CalledProcessError as err:
+                failed = err.returncode
+                print(f"{err.output}FAIL section {err.cmd} exited {err.returncode}")
+        if failed:
+            sys.exit(failed)
     finally:
         shutil.rmtree(t, ignore_errors=True)
         shutil.rmtree(t2, ignore_errors=True)

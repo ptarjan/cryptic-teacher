@@ -443,6 +443,15 @@ def _check_file(path):
     return Path(path).stem, validate(puzzle)
 
 
+def _checked(paths, pool):
+    """_check_file of each path. A whole-corpus run in CI (row_cache.STORE_ENV names its store) keeps each file's answer by
+    its content, its path and the code and schema _check_file reaches, so a push checks the files it changed."""
+    if len(paths) < 500 or not os.environ.get("CT_ROWS_STORE"):
+        return pool.map(_check_file, map(str, paths), chunksize=64)
+    import row_cache
+    return row_cache.cached_map("puzzle_schema", _check_file, paths)
+
+
 def _laps():
     """lap(what): with CT_CHECK_TIMES set, prints the seconds since the last lap on
     stderr (tests.yml sets it, so its log shows where the check's time goes)."""
@@ -470,7 +479,7 @@ def main(argv):
         failed += 1
     lap("enums and the file listing")
     with ProcessPoolExecutor() as pool:
-        for pid, problems in pool.map(_check_file, map(str, paths), chunksize=64):
+        for pid, problems in _checked(paths, pool):
             if problems:
                 failed += 1
                 shown = problems[:5] + ([f"... {len(problems) - 5} more"]

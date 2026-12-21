@@ -102,8 +102,48 @@ try:
             held[pid] = sh(["python3", "tools/puzzle_paths.py", pid], work)
         return held[pid]
 
+    # The tool's imports (~2s) are made once, in one process; each run is a fork of it, so it starts from
+    # freshly imported modules and what it sets is gone with it. No case edits the scratch tools/.
+    FORKS = r"""
+import json, os, sys
+sys.path.insert(0, "tools")
+from pathlib import Path
+import fetch_puzzle as fetcher
+import repair_fetched
+from groups import entry_id
+for line in sys.stdin:
+    job = json.loads(line)
+    pid = os.fork()
+    if not pid:
+        break
+    os.waitpid(pid, 0)
+    print("ran", flush=True)
+else:
+    sys.exit()
+out = os.open(job["out"], os.O_WRONLY | os.O_CREAT | os.O_TRUNC)
+os.dup2(os.open(os.devnull, os.O_RDONLY), 0)
+os.dup2(out, 1)
+os.dup2(out, 2)
+if "groups" in job:
+    puzzle = fetcher.read_puzzle_file(Path(job["groups"]))
+    print(json.dumps([[entry_id(e), e.get("group")] for e in puzzle["entries"]]))
+    sys.exit()
+sys.argv = ["tools/repair_fetched.py", *job["argv"]]
+sys.exit(repair_fetched.main(job["argv"]))
+"""
+    forks = subprocess.Popen(["python3", "-c", FORKS], cwd=work, text=True,
+                             stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+
+    def forked(**job):
+        """What the job prints, stdout and stderr together, trailing newlines stripped, as sh() gives it."""
+        out = work / ".forked.out"
+        print(json.dumps({**job, "out": str(out)}), file=forks.stdin, flush=True)
+        if forks.stdout.readline() != "ran\n":
+            sys.exit("FAIL: the process that holds the tool's imports died")
+        return out.read_text().rstrip("\n")
+
     def run(*a):
-        return sh(["python3", "tools/repair_fetched.py", *a], work)
+        return forked(argv=[str(x) for x in a])
 
     def one(n, *a):
         # One fixture at a time: a --apply over the whole scratch tree would repair
@@ -111,16 +151,8 @@ try:
         series, num = n.split("-", 1)[0], n.rsplit("-", 1)[1]
         return run("--series", series, "--from", num, "--to", num, *a)
 
-    GROUPS_PY = """
-import json, sys, fetch_puzzle as fetcher
-from pathlib import Path
-from groups import entry_id
-puzzle = fetcher.read_puzzle_file(Path(sys.argv[1]))
-print(json.dumps([[entry_id(e), e.get("group")] for e in puzzle["entries"]]))"""
-
     def groups(path):
-        env = dict(os.environ, PYTHONPATH="tools")
-        return sh(["python3", "-c", GROUPS_PY, path], work, env=env)
+        return forked(groups=str(path))
 
     def cksum(pid):
         return hashlib.sha256((work / at(pid)).read_bytes()).hexdigest()
@@ -514,6 +546,9 @@ for n in range(200, 207):
     out = run("--apply", "--dry-run")
     check(out, "--apply and --dry-run say opposite things", "and so is asking for both")
 finally:
+    if "forks" in globals():
+        forks.kill()
+        forks.wait()
     shutil.rmtree(work, ignore_errors=True)
 
 print("a scan's slips in a clue's text are mended in place, annotation offsets moved with the words")

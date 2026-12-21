@@ -7,7 +7,8 @@ The fast tier of tests.yml: scripts that run on fixtures alone, in a checkout
 that has no puzzle corpus. They are independent of each other (each writes only
 inside its own TMPDIR, which is a directory of its own here), so N of them run
 at once; the corpus tier's serial loop is the opposite and stays in the
-workflow. Each script's output is printed as one `::group::` when it ends, with
+workflow. (tests.yml's corpus tier runs here too, with --late and --build below.)
+Each script's output is printed as one `::group::` when it ends, with
 its seconds, so a failure's log is whole and the slow scripts are visible. The
 exit status is 1 when any failed, with each named on a FAILED line, and the
 tree is checked once at the end: a script that left a tracked or untracked file
@@ -18,9 +19,9 @@ run, and OUT gets the scripts that passed, one per line. A script that fails
 here needs something this checkout lacks (the corpus, the index, the pages).
 """
 import argparse
-import concurrent.futures
 import os
 import re
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -34,13 +35,15 @@ TIMEOUT_SECONDS = 600
 RUNNING, RUNNING_LOCK = set(), threading.Lock()
 
 
-def run(item):
-    """(item, exit status, seconds, output) for one script."""
+def run(item, building=False):
+    """(item, exit status, seconds, output) for one script; `building` while the index is being built beside it."""
     script = item.split(" ")[0]
     cmd = RUNNERS[Path(script).suffix] + [script]
     env = dict(os.environ)
     if " " in item:
         env["CI_SLICE"] = item.split(" ", 1)[1]
+    if building:
+        env["CT_INDEX_BUILDING"] = "1"  # tools/reindex.js: fail, never start a second build
     began = time.monotonic()
     with RUNNING_LOCK:
         RUNNING.add(script)
@@ -80,38 +83,96 @@ def annotate(item, lines):
     print(f"::error::{text}")
 
 
-def tree_state(early=False):
+def tree_state(building=False):
     # While the index builds beside the scripts, index.html (the one tracked file the build
     # restamps) changes under them; everything else the build writes is ignored by git.
-    cmd = ["git", "status", "--porcelain"] + (["--", ".", ":!index.html"] if early else [])
+    cmd = ["git", "status", "--porcelain"] + (["--", ".", ":!index.html"] if building else [])
     return subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True).stdout
+
+
+class Turns:
+    """Which script a free worker runs next.
+
+    `early` scripts do not read the index and run from the start. `late` ones wait for it, and go
+    first once it is there. An early script that fails while the index is still being built has given
+    no verdict (it may have needed it): it runs again after the build, and a script that really
+    fails fails that time too. One worker's core is left to the build while it runs."""
+
+    def __init__(self, early, late, build=None):
+        self.early, self.late = list(early), list(late)
+        self.building, self.broken = build is not None, False
+        self.log, self.page = "", None   # the build's output, and index.html as the build left it
+        self.again = set()
+        self.running = 0                 # scripts at work
+        self.unsure = 0                  # of those, ones started before the build was done
+        self.turn = threading.Condition()
+        if build:
+            threading.Thread(target=self._build, args=(build,), daemon=True).start()
+
+    def _build(self, command):
+        began = time.monotonic()
+        try:
+            done = subprocess.run(command, cwd=ROOT, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                                  stderr=subprocess.STDOUT, text=True, errors="replace")
+            status, out = done.returncode, done.stdout
+        except OSError as err:
+            status, out = 127, str(err)
+        with self.turn:
+            self.log = f"::group::the index build ({time.monotonic() - began:.0f}s, exit {status})\n{out.rstrip()}\n::endgroup::"
+            self.page = page_bytes()
+            self.building, self.broken = False, status != 0
+            self.turn.notify_all()
+
+    def take(self, jobs):
+        """(script, started while building), or None when there is nothing more to run."""
+        with self.turn:
+            while True:
+                room = self.running < jobs - 1 or jobs == 1 or not self.building
+                ready = self.late if not self.building and not self.broken and self.late else self.early
+                if ready and room:
+                    self.running += 1
+                    self.unsure += self.building
+                    return ready.pop(0), self.building
+                if not self.building and not self.unsure and not ready:
+                    return None
+                self.turn.wait()
+
+    def ended(self, item, building, status):
+        """Whether that run was the script's verdict; if not, it runs again after the build."""
+        with self.turn:
+            self.running -= 1
+            self.unsure -= building
+            retry = bool(building and status and item not in self.again)
+            if retry:
+                self.again.add(item)
+                self.late.append(item)
+            self.turn.notify_all()
+            return not retry
+
+
+def page_bytes():
+    page = ROOT / "index.html"
+    return page.read_bytes() if page.exists() else None
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--probe", metavar="OUT")
-    # tests.yml's corpus tier builds the index beside the scripts that do not read it
-    # (tests/needs_index.txt lists the ones that do). --early FILE is that first pass: a
-    # failing script is not a verdict, it is listed in FILE to run again once the index is
-    # built (a script that really fails fails the second time too).
-    # --rerun FILE is the second pass's side of it: a script from that list that passes now
-    # but failed early needs the index and is not in tests/needs_index.txt.
-    ap.add_argument("--early", metavar="FILE")
-    ap.add_argument("--rerun", metavar="FILE")
+    # tests.yml's corpus tier: --build COMMAND makes the index beside the scripts on stdin, which do
+    # not read it; the ones in FILE (tests/needs_index.txt) start as soon as it is made.
+    ap.add_argument("--late", metavar="FILE")
+    ap.add_argument("--build", metavar="COMMAND")
     args = ap.parse_args()
-    if args.early:
-        os.environ["CT_INDEX_BUILDING"] = "1"  # tools/reindex.js: fail, never start a second build
+    if bool(args.late) != bool(args.build):
+        ap.error("--late and --build go together")
     items = [line.strip() for line in sys.stdin if line.strip()]
-    rerun = set(Path(args.rerun).read_text(encoding="utf-8").split("\n")) - {""} if args.rerun else set()
-    if args.early and not items:
-        Path(args.early).write_text("", encoding="utf-8")
-        return 0
-    if not items:
+    late = [x.strip() for x in Path(args.late).read_text(encoding="utf-8").splitlines() if x.strip()] if args.late else []
+    if not items and not late:
         sys.exit("run_scripts: no scripts on stdin: a job that runs nothing would pass for nothing")
     corpus = ROOT / "puzzles"
     had_corpus = corpus.exists()
-    before = tree_state(bool(args.early))
+    before = tree_state(bool(args.build))
     failed, passed, why = [], [], {}
     # A script that makes a puzzles/ directory in a checkout that has none lets
     # every script after it read an empty corpus and pass. Which one did it
@@ -128,17 +189,45 @@ def main():
 
     watcher = threading.Thread(target=watch, daemon=True)
     watcher.start()
-    with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as pool:
-        for item, status, secs, out in pool.map(run, items):
-            note = ", failed before the index: run again after it" if args.early and status else ""
-            print(f"::group::{item} ({secs:.0f}s, exit {status}{note})")
-            print(out.rstrip()[-20000:])
-            print("::endgroup::", flush=True)
-            (passed if status == 0 else failed).append(item)
-            if status == 0 and item in rerun:
-                print(f"::warning::{item} failed without the index and passes with it: list it in tests/needs_index.txt")
-            if status:
-                why[item] = why_failed(out)
+    turns, say = Turns(items, late, args.build and shlex.split(args.build)), threading.Lock()
+
+    def work():
+        while got := turns.take(args.jobs):
+            item, building = got
+            status = 1
+            try:
+                _, status, secs, out = run(item, building)
+            finally:  # the turn is given back even when the run itself raised (counted below as never run)
+                verdict = turns.ended(item, building, status)
+            with say:
+                note = "" if verdict else ", failed before the index: run again after it"
+                print(f"::group::{item} ({secs:.0f}s, exit {status}{note})")
+                print(out.rstrip()[-20000:])
+                print("::endgroup::", flush=True)
+                if not verdict:
+                    continue
+                (passed if status == 0 else failed).append(item)
+                if status == 0 and item in turns.again:
+                    print(f"::warning::{item} failed without the index and passes with it: list it in tests/needs_index.txt")
+                if status:
+                    why[item] = why_failed(out)
+
+    began = time.monotonic()
+    workers = [threading.Thread(target=work) for _ in range(args.jobs)]
+    for one in workers:
+        one.start()
+    for one in workers:
+        one.join()
+    print(f"({len(passed) + len(failed)} script(s) in {time.monotonic() - began:.0f}s, {args.jobs} at a time)")
+    lost = sorted({*items, *late} - {*passed, *failed} - ({*turns.late} if turns.broken else set()))
+    failed += [f"{item} (never ran to an end: see the error above)" for item in lost]
+    if args.build:
+        print(turns.log)
+        if turns.broken:
+            failed.append("(the index build)")
+            why["(the index build)"] = why_failed(turns.log) + [f"not run without it: {len(turns.late)} script(s)"]
+        elif page_bytes() != turns.page:
+            failed.append("(a script changed index.html after the index build)")
     stop.set()
     if not args.probe and not had_corpus and corpus.exists():
         print("puzzles/ appeared in a checkout that has none, so later scripts read an empty corpus. "
@@ -150,11 +239,7 @@ def main():
         for item in failed:
             print(f"  needs: {item}")
         return 0
-    if args.early:
-        Path(args.early).write_text("".join(f"{i}\n" for i in failed if not i.startswith("(")), encoding="utf-8")
-        failed = [i for i in failed if i.startswith("(")]
-        print("failures above are run again after the index is built")
-    after = tree_state(bool(args.early))
+    after = tree_state(bool(args.build))
     if after != before:
         print("the scripts left the working tree changed:")
         print(after)
@@ -167,7 +252,7 @@ def main():
                 print(f"      {line}")
             annotate(item, why.get(item, ()))
         return 1
-    print(f"{len(items)} script(s) passed")
+    print(f"{len(passed)} script(s) passed")
     return 0
 
 

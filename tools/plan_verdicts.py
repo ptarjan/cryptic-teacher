@@ -87,8 +87,12 @@ def _path(paper_key):
 
 def _reach_facts(module, roots, memo):
     """(a digest of the definitions `roots` reach in `module`, the data file names those definitions name). `memo` keeps each
-    definition's own hash and names ({(module, name): (sha1, names)}), so the ~2,000 a reason reaches are hashed once for all."""
+    definition's own hash and names ({(module, name): (sha1, names)}), so the ~2,000 a reason reaches are hashed once for all,
+    and each answer (under "reach"): many reasons take the same few names of a module."""
     import code_reach
+    asked, ask = memo.setdefault("reach", {}), (module, frozenset(roots))
+    if ask in asked:
+        return asked[ask]
     h, names = hashlib.sha256(), set()
     got = code_reach.reach(module, sorted(roots))
     for k in sorted(got):
@@ -97,7 +101,16 @@ def _reach_facts(module, roots, memo):
             facts = memo[k] = (hashlib.sha1(got[k].encode()).hexdigest()[:16], frozenset(_DATA.findall(got[k])))
         h.update(f"{k}\n{facts[0]}\n".encode())
         names |= facts[1]
-    return h.hexdigest()[:16], names
+    asked[ask] = h.hexdigest()[:16], frozenset(names)
+    return asked[ask]
+
+
+def _top(tools, module, memo):
+    """plan_saved._top_level(tools, module), asked of the store once for all the reasons `memo` serves."""
+    tops = memo.setdefault("top", {})
+    if module not in tops:
+        tops[module] = plan_saved._top_level(tools, module)
+    return tops[module]
 
 
 def _core(tools, memo):
@@ -106,7 +119,7 @@ def _core(tools, memo):
     tools = Path(tools)
     digest, names = _reach_facts(FA, ROOTS, memo)
     h = hashlib.sha256(digest.encode())
-    h.update(plan_saved._top_level(tools).encode())
+    h.update(_top(tools, FA, memo).encode())
     h.update(hashlib.sha1((tools / "fix_reasons.py").read_bytes()).digest())
     return {"key": h.hexdigest()[:16], "data": sorted(names)}
 
@@ -119,7 +132,7 @@ def _reason(tools, stem, memo):
     data = set(_DATA.findall(raw.decode(errors="replace")))
     h = hashlib.sha256(raw)
     try:
-        mods = {p.stem for p in tools.glob("*.py")}
+        mods = memo.get("mods") or memo.setdefault("mods", {p.stem for p in tools.glob("*.py")})
         fa_names, modules = plan_saved._reason_facts(tools, mods, {stem})
         uses = plan_saved._module_uses(tools, mods, modules, {stem})
         digest, found = _reach_facts(FA, fa_names, memo)
@@ -132,7 +145,7 @@ def _reason(tools, stem, memo):
                 data.update(_DATA.findall(whole.decode(errors="replace")))
             else:
                 digest, found = _reach_facts(m, uses[m], memo)
-                h.update(m.encode() + b"\0reach\0" + digest.encode() + plan_saved._top_level(tools, m).encode())
+                h.update(m.encode() + b"\0reach\0" + digest.encode() + _top(tools, m, memo).encode())
                 data |= found
     except Exception:
         # What this reason reaches cannot be told (a star import, a module that does not parse): its key moves with fa's bytes.
@@ -174,20 +187,25 @@ def identity(tools=TOOLS):
     by its own bytes too (tools/reasons/ is no part of code_reach's tree): a push moves a few, a reach worked out once."""
     if not _ID:
         try:
+            import code_facts
             import code_reach
             import fix_reasons
             if Path(tools).resolve() != Path(code_reach.TOOLS).resolve():
                 raise ValueError("not code_reach's tree")
+            code_facts.seed()
             memo = {}
             core = code_reach._kept(["plan_verdicts.core", VERSION], lambda: _core(tools, memo))
-            reasons = {stem: code_reach._kept(["plan_verdicts.reason", VERSION, stem, sha], lambda stem=stem: _reason(tools, stem, memo))
-                       for stem, sha in plan_saved.reasons_state(Path(tools)).items()}
+            state = plan_saved.reasons_state(Path(tools))
+            stems = list(state)
+            reasons = dict(zip(stems, code_facts.kept_many([["plan_verdicts.reason", VERSION, stem, state[stem]] for stem in stems],
+                                                           lambda i: _reason(tools, stems[i], memo))))
             got = {"core": core["key"], "core_data": core["data"], "reasons": reasons,
                    "texts": {stem: r.text for stem, r in fix_reasons.registered().items()}}
             got["data0"] = data_now(_names(got), tools)
             _ID.append(got)
             if memo:  # a reach was worked out here: the parsed modules are no use to this process, which only starts units
                 code_reach._PARSED.clear()
+                code_facts.seed()
         except Exception:
             _ID.append(None)
     return _ID[0]

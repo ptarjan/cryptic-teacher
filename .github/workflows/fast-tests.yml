@@ -76,7 +76,7 @@ jobs:
             !/clues_only/
       - uses: ./.github/actions/setup
         with:
-          node-version: "20"
+          node-version: "24"
           pip: numpy pillow pypdf opencv-python-headless setproctitle pyyaml ruff
       - name: Run this shard's scripts side by side
         env:

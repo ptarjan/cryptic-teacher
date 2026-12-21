@@ -10,7 +10,7 @@ and fences the self-contained clusters of its top-level code with comment lines
     ...statements...
     # ci-part-end
 
-Run plain, it starts SLICES copies of itself (CI_SLICE=i/n), prints each one's output whole and
+Run plain, it starts SLICES copies of itself (or `slices=`) (CI_SLICE=i/n), prints each one's output whole and
 exits with the worst status. A copy with CI_SLICE=i/n runs the whole script except the fenced
 parts whose number is not i (mod n): part 1 runs only in slice 1, part 2 only in slice 2, and
 slice 0 runs every unfenced statement alone. Unfenced code runs in every slice, so a fenced
@@ -43,33 +43,33 @@ def fences(lines):
     return out
 
 
-def start(path, namespace):
+def start(path, namespace, slices=SLICES):
     if namespace.get("_CI_SLICED"):
         return  # the script's own copy of the call, run again inside the slice
     spec = os.environ.get("CI_SLICE", "")
     if not spec:
         began = time.monotonic()
-        procs = [subprocess.Popen([sys.executable, "-u", path], env={**os.environ, "CI_SLICE": f"{i}/{SLICES}"},
+        procs = [subprocess.Popen([sys.executable, "-u", path], env={**os.environ, "CI_SLICE": f"{i}/{slices}"},
                                   stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace")
-                 for i in range(SLICES)]
-        worst, outs = 0, [None] * SLICES
+                 for i in range(slices)]
+        worst, outs = 0, [None] * slices
 
         def drain(i):  # every slice's pipe is read as it fills, and its own end is timed
             outs[i] = (procs[i].communicate()[0], time.monotonic() - began)
-        readers = [threading.Thread(target=drain, args=(i,)) for i in range(SLICES)]
+        readers = [threading.Thread(target=drain, args=(i,)) for i in range(slices)]
         for t in readers:
             t.start()
         for t in readers:
             t.join()
         for i, proc in enumerate(procs):
             out = outs[i][0]
-            print(f"===== slice {i}/{SLICES} (exit {proc.returncode})")
+            print(f"===== slice {i}/{slices} (exit {proc.returncode})")
             print(out, end="")
             worst = max(worst, proc.returncode)
         # The runner keeps the last 20,000 characters of a script's output: each slice's seconds and where
         # it waited go last, so a log shows every slice's, not only the final one's.
         for i, (out, secs) in enumerate(outs):
-            print(f"===== slice {i}/{SLICES}: ended {secs:.0f}s in")
+            print(f"===== slice {i}/{slices}: ended {secs:.0f}s in")
             lines = out.splitlines()
             if "slowest stretches before a check (s):" in lines:
                 at = lines.index("slowest stretches before a check (s):")

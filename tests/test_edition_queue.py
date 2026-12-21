@@ -14,7 +14,7 @@
 # Temp dirs only; no OCR, no VLM, no network.
 import atexit
 import os
-import _slices; _slices.start(__file__, globals())  # three slices side by side; the fenced "ci-part" clusters run in one each
+import _slices; _slices.start(__file__, globals(), slices=4)  # four slices side by side; the fenced "ci-part" clusters run in one each
 os.environ.setdefault("CT_VLM_BLIP_SECONDS", "0")  # no link-blip waits on a fake unreachable VLM
 
 # The desktop the code reaches is a fake one: the real addresses live in an untracked local config.
@@ -39,6 +39,10 @@ os.environ["TMP"] = _tmp
 # held-series lists came from that live cache, so "no scan for a blanket reread" and the fix-reason cases
 # passed or failed with what ran before them in the CI shard.
 os.makedirs(os.path.join(_tmp, "home"))
+# But for what tools/code_facts.py keeps of each tools/ file, keyed by the file's bytes: with none, every slice parsed ~200
+# modules before its first queue process was up.
+import _facts_home
+_facts_home.seed(os.path.join(_tmp, "home"))
 os.environ["HOME"] = os.path.join(_tmp, "home")
 os.chdir(REPO / "tools")
 import _path  # puts tools/ on sys.path
@@ -2136,6 +2140,7 @@ check("the unit killed at its limit is noted once for the overrun hold, with its
 # The cases below run "slow" again: the note is this case's, not theirs (11-22: it held their "slow" too,
 # and "a TERM ends the running units" got rc 0 from a dispatch with nothing to start).
 eq.overrun_path().unlink(missing_ok=True)
+# ci-part: 4
 log.unlink(missing_ok=True)
 fake(sleep={"n1": 1.0})
 eq.plan = lambda papers, cache=None, reread=None, out=None: (
@@ -2194,6 +2199,7 @@ check("a read whose own scan waits behind a full scan pool starts only after tha
       ev.index(["end", "scan", "r1"]) < ev.index(["start", "read", "r1", "v1"]))
 check("a read whose own scan failed is left for the next run, not read unscanned", False,
       ["start", "read", "bad", "v1"] in ev)
+# ci-part-end
 log.unlink(missing_ok=True)
 fake()
 # scan_stands hashes through _stand_hash (its path facts kept), not input_hash.
@@ -2207,6 +2213,7 @@ check("a planned scan whose edition was scanned since (a kept plan) is not start
       (False, True, True), (["start", "scan", "done", "v1"] in ev, ["start", "read", "done", "v1"] in ev,
                             ["start", "scan", "s1", "v1"] in ev))
 f.input_hash, f._stand_hash = hashes, stand_hash
+# ci-part: 4
 log.unlink(missing_ok=True)
 fake()
 calls = []
@@ -2369,7 +2376,9 @@ rc = os.waitstatus_to_exitcode(status)
 # "slow" sleeps 30 s: a dispatcher that waited for it would log its end before it exited
 check("a TERM ends the running units and exits 143, at once", (143, False),
       (rc, "end read slow" in (log.read_text() if log.exists() else "")))
+# ci-part-end
 log.unlink(missing_ok=True)
+# ci-part: 4
 # --beside: a batch filer runs beside the units, again while it leaves work.
 beside_n = T / "beside.n"
 script = T / "beside.sh"
@@ -2433,6 +2442,8 @@ for every in (60, 0):
         eq.dispatch(["times"], cache, workers=1, fetch=["src"], replan=0.1, fetch_replan=every)
 check("a fetch plan is made once per fetch_replan, not every replan; mirror: at 0 every replan",
       (1, True), (len(made[60]), len(made[0]) > 2))
+# ci-part-end
+eq.FETCH_OUTAGES = 3
 
 # Each unit's command line names its kind, paper and edition, not the queue's.
 log.unlink(missing_ok=True)
@@ -3245,6 +3256,7 @@ check("runnable_by_nice: counts R threads by nice, past a ')' in the name, skipp
 check("runnable_by_nice: no /proc is None", None, mg.runnable_by_nice(str(_proc / "none")))
 import unit_queue as _uq
 check("unit_queue: its units run at the niceness the CPU gate leaves out", mg.BACKGROUND_NICE, _uq.UNIT_NICE)
+# ci-part: 4
 eq.cpu_gate_reader = lambda: 1e6
 log.unlink(missing_ok=True)
 eq.plan = units([], [(f"c{k}", []) for k in range(3)])
@@ -3255,6 +3267,7 @@ with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
 check("over the load ceiling nothing starts, and it says so once", (False, 1),
       (log.exists(), err.getvalue().count("cpu-bound")))
 eq.cpu_gate_reader = lambda: 0.0
+# ci-part-end
 # A desktop set, this host's load holds back fetches alone: a scan's or
 # read's OCR runs there, its reads here wait on ocr_remote.LOCAL_SLOTS.
 os.environ["OCR_REMOTE"] = "tester@100.64.0.15"
@@ -3315,6 +3328,7 @@ def _running():
     for line in log.read_text().splitlines():
         now += {"start": 1, "end": -1}.get(line.split()[1], 0)
     return now
+# ci-part: 4
 # No desktop, so these reads are local: no idle core, none starts.
 eq.idle_gate_reader = lambda: 0.0
 log.unlink(missing_ok=True)
@@ -3350,7 +3364,7 @@ check("mirror: no idle core but a queue no wider than the pools replans more oft
       _plans(2, 0.0) > backed_off)
 eq.idle_gate_reader = lambda: 1e6
 fake(outcome={}, default=0.1)
-os.environ.pop("OCR_REMOTE")
+os.environ.pop("OCR_REMOTE", None)
 eq.desktop_gate_reader = lambda: "a game is running"
 log.unlink(missing_ok=True)
 eq.plan = units([], [(f"d{k}", []) for k in range(3)])
@@ -3385,6 +3399,9 @@ fake(outcome={}, default=0.1)
 with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
     eq.dispatch(["times"], cache, workers=1, scan_workers=1, seconds=2.2, replan=0.5)
 check("mirror: once the desktop is idle it starts again", 1, log.read_text().count("start"))
+# ci-part-end
+os.environ.pop("OCR_REMOTE", None)  # (the fence above took it out in its own slice)
+fake(outcome={}, default=0.1)
 # Paul 10-17: a game stops the running units gracefully, opt-in by CT_YIELD_HOSTS: after
 # CT_YIELD_GRACE they are TERMed and ended deferred (not failed), durable.sh is told to commit, and
 # they start again once the game is over. Without CT_YIELD_HOSTS (the Mac) they are left alone.
@@ -3421,6 +3438,7 @@ def yield_run(hosts, game_for=None):
     os.environ.pop("CT_YIELD_GRACE")
     os.environ.pop("CT_YIELD_HOSTS", None)
     return err.getvalue(), out.getvalue(), flag.exists(), took
+# ci-part: 3
 msg, out, flagged, took = yield_run("tester@192.0.2.198")
 check("a game stops the running units after the grace: TERMed, deferred, not failed, left for the next run",
       (2, False, True, True, True),
@@ -3445,8 +3463,10 @@ check("during a game (opt-in) a scan starts, a read does not", (True, False), ("
 got = game_on(None)
 check("mirror: without CT_YIELD_HOSTS neither starts while it yields", (False, False), ("s9" in got, "g0" in got))
 eq.desktop_gate_reader = lambda: None
+# ci-part-end
 log.unlink(missing_ok=True)
 fake(outcome={}, default=0.1)
+# ci-part: 3
 # Paul 10-17: a game (desktop_busy's "game: ...") TERMs the scans beyond CT_GAME_SCAN_WORKERS (their RAM
 # comes back; ended deferred, never failed, run again after it), starts no scan past the cap, and the
 # --beside filers are SIGSTOPped with their clock stopped, SIGCONTed when it ends or on a TERM.
@@ -3510,14 +3530,16 @@ check("a TERM while the filer is stopped continues it first: exits 143 well insi
 os.environ.pop("CT_GAME_SCAN_WORKERS")
 os.environ.pop("CT_YIELD_HOSTS")
 eq.desktop_gate_reader = lambda: None
+# ci-part-end
 log.unlink(missing_ok=True)
 fake(outcome={}, default=0.1)
+eq.VLM_IDLE = 0.3
+# ci-part: 4
 # The VLM down (Paul 10-13:"just go onto the next scan and do it when it is
 # back"): an edition's read is not started, its scan and a fetch-free scan
 # are, and it says so; a read that is started (not needs_vlm) and ends
 # deferred for the VLM is held, not started again, and left for the next run.
 eq.vlm_gate_reader = lambda: False
-eq.VLM_IDLE = 0.3
 log.unlink(missing_ok=True)
 fake(outcome={"t1": "vlm"}, default=0.1)
 eq.plan = lambda papers, cache=None, reread=None, out=None: (
@@ -3540,6 +3562,8 @@ with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.St
     eq.dispatch(["times"], cache, workers=2, scan_workers=1, seconds=2.2, replan=0.5)
 check("mirror: the VLM back, the edition's read starts", True,
       "v1" in [line.split()[3] for line in log.read_text().splitlines() if line.split()[1] == "start"])
+# ci-part-end
+# ci-part: 4
 # The desktop's free memory gates the units that open an OCR session there:
 # each started since its last reading is charged DESKTOP_SESSION_MB, and none
 # starts that would take it under DESKTOP_FLOOR_MB.
@@ -3591,9 +3615,11 @@ check("a stale reading (probes failing since) holds nothing back: the units try 
       log.read_text().count("start"))
 eq.prepare, eq.plan = real_prepare, kept_plan
 os.environ.pop("OCR_REMOTE")
+# ci-part-end
 # A unit the desktop keeps losing (its read ends the server there) is started
 # again with the desktop until it has ended lost LOST_TRIES times, then with none: read here.
 eq.LOST_TRIES = 1
+# ci-part: 2
 os.environ["OCR_REMOTE"] = "tester@192.0.2.180"
 real_prepare, eq.prepare = eq.prepare, lambda *a: None  # no desktop probe
 eq.plan = units([], [("d0", [])])  # its own plan: the cases above leave theirs
@@ -3647,9 +3673,11 @@ check("slow briefs are made side by side, and every read starts",
       (_peak[0] >= 2, sorted(line.split()[3] for line in log.read_text().splitlines() if line.split()[1] == "start")))
 os.environ.pop("OCR_REMOTE")
 eq.prepare = real_prepare
+# ci-part-end
 eq.desktop_gate_reader = lambda: None
 eq.cpu_gate_reader = lambda: 0.0
 eq.mem_gate_reader = None
+# ci-part: 2
 log.unlink(missing_ok=True)
 eq.plan = units([], [(f"m{k}", []) for k in range(3)])
 gate_reads = []
@@ -3668,13 +3696,16 @@ with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
     eq.dispatch(["times"], cache, workers=3, scan_workers=1, replan=0.5)
 check("with room every unit starts, no memory-bound line", (3, 0),
       (sum(" start " in l for l in log.read_text().splitlines()), err.getvalue().count("memory-bound")))
+# ci-part-end
 eq.mem_gate_reader = None
 
 # Memory pressure (fake /proc/pressure/memory and /proc/meminfo) holds starts back, and says so once.
 _psi, _mi = T / "psi", T / "meminfo"
 _mi.write_text(f"MemAvailable: {16 * G >> 10} kB\n")
-_psi.write_text("some avg10=20.00 avg60=9.00 avg300=1.00 total=1\nfull avg10=12.50 avg60=15.00 avg300=1.00 total=1\n")
+_psi.write_text("full avg10=1.00 avg60=1.00 avg300=1.00 total=1\n")
 os.environ.update(CT_PSI_PATH=str(_psi), CT_MEMINFO=str(_mi))
+# ci-part: 4
+_psi.write_text("some avg10=20.00 avg60=9.00 avg300=1.00 total=1\nfull avg10=12.50 avg60=15.00 avg300=1.00 total=1\n")
 check("pressure reads full avg10", 12.5, mg.pressure())
 check("room says no over the pressure max, memory plenty", False, mg.room())
 log.unlink(missing_ok=True)
@@ -3714,7 +3745,9 @@ for _, w in _ev:
 check("the ceiling holds starts to 2 at once, and says so", (True, True),
       (_peak2 == 2, "unit ceiling" in err.getvalue()))
 os.environ.pop("CT_UNIT_CEILING")
+# ci-part-end
 
+# ci-part: 2
 # VLM-waiting cap: while CT_VLM_WAITING reads have an ask under way no read starts, and it says so once.
 os.environ["CT_VLM_WAITING"] = "2"
 os.environ["CT_VLM_SPOOL"] = "0"  # the spool-off cap (spool on: the cases below)
@@ -3735,6 +3768,7 @@ check("below the cap every read starts", (3, 0),
       (sum(" start " in l for l in log.read_text().splitlines()), err.getvalue().count("vlm-bound:")))
 vlm_reader.waiting_now = _w
 os.environ.pop("CT_VLM_SPOOL")
+# ci-part-end
 # Spool on: the queue's own drainer mark and a part-filled spool never hold read starts; a full spool does.
 _sp = vlm_reader.spooled
 os.environ["CT_VLM_WAITING"] = "2"
@@ -3744,6 +3778,7 @@ vlm_reader.spooled = lambda: [f"k{i}" for i in range(9)]
 _own = vlm_reader._waiting_dir() / str(os.getpid())
 _own.parent.mkdir(parents=True, exist_ok=True)
 _own.touch()
+# ci-part: 2
 eq.plan = units([], [(f"v{k}", []) for k in range(3)])
 log.unlink(missing_ok=True)
 err = io.StringIO()
@@ -3751,14 +3786,17 @@ with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
     eq.dispatch(["times"], cache, workers=3, scan_workers=1, replan=0.5)
 check("spool on, spool below max: reads start despite the drainer's mark", (3, 0),
       (sum(" start " in l for l in log.read_text().splitlines()), err.getvalue().count("vlm-bound:")))
+# ci-part-end
 vlm_reader.spooled = lambda: [f"k{i}" for i in range(10)]
 eq.ask_yield_path().unlink(missing_ok=True); eq._ASK_YIELD[:] = [None, {}]  # the three reads above asked nothing: reads that may ask, not asks_nothing ones
+# ci-part: 2
 log.unlink(missing_ok=True)
 err = io.StringIO()
 with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
     eq.dispatch(["times"], cache, workers=3, scan_workers=1, seconds=2.2, replan=0.5)
 check("spool on, spool full: fresh reads that may ask are held (bb548de531f); none starts, no vlm-bound line", (0, 0),
       (sum(" start " in l for l in (log.read_text() if log.exists() else "").splitlines()), err.getvalue().count("vlm-bound:")))
+# ci-part-end
 check("the queue's cap is the reader's", True, eq.vlm_spool_max() == vlm_reader.vlm_spool_max() == 10)
 # GPU fill: with the VLM stage short of asks, another paper's never-read read goes ahead of the
 # CT_NEWEST_FIRST paper's OCR-only rereads (Times first otherwise), and the queue says so.
@@ -4065,6 +4103,7 @@ check("burn_state: a stale plan (no burn planning) is none, so no gate", (None, 
       (mg.burn_state(state), mg.burn_starved(lambda: mg.burn_state(state))))
 check("burn_state: no plan or a garbled one is none", (None, None),
       (mg.burn_state(T / "absent"), (state.write_text("{oops"), mg.burn_state(state))[1]))
+# ci-part: 2
 eq.plan = units([], [(f"b{k}", []) for k in range(3)])
 log.unlink(missing_ok=True)
 eq.burn_gate_reader = lambda: capped
@@ -4080,6 +4119,7 @@ with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
     eq.dispatch(["times"], cache, workers=3, scan_workers=1, replan=0.5)
 check("the burn with its width: every unit starts, no burn-first line", (3, 0),
       (sum(" start " in l for l in log.read_text().splitlines()), err.getvalue().count("burn-first")))
+# ci-part-end
 eq.burn_gate_reader = None
 uq.MEM_READER = lambda: 16 * G
 for reader, want in ((lambda: capped, (0, 1)), (lambda: enough, (3, 0)), (lambda: None, (3, 0))):
@@ -4277,6 +4317,7 @@ for fd in eq.SCAN_CPU_LOCKS:
 eq.SCAN_CPU_LOCKS.clear()
 check("spread_cpu: the last free core each time, then one by pid when all are held",
       ([3, 2, 1, 0], True), (got_cpus[:4], got_cpus[4] in (0, 1, 2, 3)))
+# ci-part: 3
 pin_probe = ("import os, runpy, sys\n"
              "m = runpy.run_path('edition_queue.py', run_name='probe')\n"
              "m['pin_scan']()\n"
@@ -4296,6 +4337,7 @@ for cap, got in zip(("1", "4"), pin_got[:2]):
 check("pin_scan with several scans at once: the last core held, it takes another one core",
       (1, False), (len(eval(pin_got[2])), eval(pin_got[2]) == last_cpu) if len(sorted(os.sched_getaffinity(0))) > 1 else (1, False))
 check("OCR_SCAN_CPU still names the core", str(sorted(os.sched_getaffinity(0))[:1]), pin_got[3])
+# ci-part-end
 if scan_env is None:
     os.environ.pop("CT_SCAN_WORKERS", None)
 else:
@@ -4344,6 +4386,7 @@ for k, v in yield_env.items():
     if v is not None:
         os.environ[k] = v
 
+# ci-part: 3
 lock_path = subprocess.run(["git", "rev-parse", "--path-format=absolute", "--git-path", "code.lock"],
                            capture_output=True, text=True, check=True).stdout.strip()
 with open(lock_path, "a") as lk:
@@ -4357,6 +4400,7 @@ with open(lock_path, "a") as lk:
         time.sleep(0.02)
     fcntl.flock(lk, fcntl.LOCK_UN)
 check("a start waits while the tree moves, then runs", (True, 0), (blocked, waiting.wait(timeout=120)))
+# ci-part-end
 
 # ci-part: 2
 # ---- hot reload (tools/hot_reload.py): which pushes trigger it, and the drain

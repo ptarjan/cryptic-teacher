@@ -45,6 +45,11 @@ def sample():
     for f in files[:6000] + [f for f in files[6000:] if f.stem in blogs]:
         if all(len(got[k]) >= n for k, n in want.items()):
             break
+        # An annotated file is "ours" whatever its view says, and most are: once there are enough, only the
+        # file is read (viewing the thousands passed over was 90 of this test's 100s).
+        if len(got["ours"]) >= want["ours"] and any(
+                e.get("annotation") for e in fetch_puzzle.read_puzzle_file(f)["entries"]):
+            continue
         puz = fetch_puzzle.with_blog_facts(fetch_puzzle.read_puzzle_view(f))
         kind = ("ours" if any(e.get("annotation") for e in puz["entries"]) else
                 "blog" if any(e.get("blog") for e in puz["entries"]) else "bare")

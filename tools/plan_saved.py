@@ -24,6 +24,7 @@ The held listing's version (stamp[3]) counts a process's listings, so it means n
 compared here (the folders' stats, stamp[4], say what it says)."""
 import ast
 import datetime
+import functools
 import hashlib
 import os
 import pickle
@@ -110,15 +111,20 @@ def files_identity(tools=TOOLS):
 #: The fa definitions a plan starts from: fa.plan, and by name everything it uses (code_reach.reach).
 ROOTS = ("plan",)
 FA = "file_archive_org_puzzles"
-#: Statements of a module's top level that code_reach follows by name (definitions, assignments, imports: reach hashes the
-#: ones the plan uses). Any other (a module-level if, try, loop, call) runs at import whatever the plan names, so the
-#: identity holds all of them.
-_DEFS = (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.Assign, ast.AnnAssign, ast.AugAssign, ast.Import, ast.ImportFrom)
 
 
 def _reason_files(tools, only=None):
     """tools/reasons/*.py in name order, or only those whose stem is in `only`."""
-    return [p for p in sorted((Path(tools) / "reasons").glob("*.py")) if only is None or p.stem in only]
+    root = Path(tools) / "reasons"
+    if only is not None:  # asked one reason at a time, ~370 times over: no listing of them all for each
+        return [p for p in (root / n for n in sorted(f"{stem}.py" for stem in only)) if p.exists()]
+    return sorted(root.glob("*.py"))
+
+
+@functools.lru_cache(maxsize=1)
+def _reason_tree(source):
+    """The syntax tree of a reason file's bytes: _reason_facts and _module_uses ask for the same one in turn."""
+    return ast.parse(source)
 
 
 def _reason_facts(tools, mods, only=None):
@@ -128,7 +134,7 @@ def _reason_facts(tools, mods, only=None):
     cannot tell (a star import, a file that does not parse): the identity then falls back to the files'."""
     names, modules = set(), {"fix_reasons"}
     for path in _reason_files(tools, only):
-        tree = ast.parse(path.read_bytes())
+        tree = _reason_tree(path.read_bytes())
         aliases = {FA}
         for n in ast.walk(tree):
             if isinstance(n, ast.Import):
@@ -154,16 +160,11 @@ def _reason_facts(tools, mods, only=None):
 
 
 def _top_level(tools, module=FA):
-    """A hash of `module`'s (fa by default) module-level statements that are not definitions (code_reach follows
-    definitions by name only)."""
+    """A hash of `module`'s (fa by default) module-level statements that are not definitions (a module-level if, try, loop or
+    call runs at import whatever the plan names; code_reach follows definitions, assignments and imports by name only)."""
+    import code_facts
     import code_reach
-
-    def answer():
-        body = code_reach._parsed(tools / f"{module}.py").tree.body
-        keep = [ast.dump(n) for i, n in enumerate(body)
-                if not isinstance(n, _DEFS) and not (i == 0 and isinstance(n, ast.Expr) and isinstance(n.value, ast.Constant))]
-        return hashlib.sha1("\n".join(keep).encode()).hexdigest()
-    return code_reach._kept(["plan_saved.top", module], answer)
+    return code_reach._kept(["plan_saved.top", module], lambda: code_facts.facts(Path(tools) / f"{module}.py").top)
 
 
 #: Modules the registry itself is made of: hashed whole whatever the reasons name of them (fix_reasons.registered() loads
@@ -181,7 +182,7 @@ def _module_uses(tools, mods, modules, only=None):
     uses = {m: set() for m in modules}
     whole = set(WHOLE)
     for path in _reason_files(tools, only):
-        tree = ast.parse(path.read_bytes())
+        tree = _reason_tree(path.read_bytes())
         parent = {id(c): n for n in ast.walk(tree) for c in ast.iter_child_nodes(n)}
         fa_alias, mod_alias = {FA}, {}
         for n in ast.walk(tree):
@@ -238,6 +239,8 @@ def reach_identity(tools=TOOLS, only=None):
     import code_reach
     if Path(tools).resolve() != Path(code_reach.TOOLS).resolve():
         raise ValueError("not code_reach's tree")
+    import code_facts
+    code_facts.seed()
     mods = {p.stem for p in Path(tools).glob("*.py")}
     names, modules = _reason_facts(Path(tools), mods, only)
     h = hashlib.sha1(f"plan_saved {VERSION} reach".encode())

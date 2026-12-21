@@ -106,15 +106,18 @@ jobs:
       - uses: ./.github/actions/setup
         with:
           pip: ruff
-      - name: Restore the integrity row cache
+      # Each puzzle file's schema verdict by its content (row_cache): a push checks what it changed.
+      - name: Restore the schema verdicts
         uses: actions/cache/restore@v5
         with:
-          path: ~/.cache/cryptic-teacher/integrity-rows-*.sqlite*
-          key: integrity-rows-${{ github.sha }}
-          restore-keys: integrity-rows-
+          path: ~/.cache/cryptic-teacher/schema-rows.sqlite*
+          key: schema-rows-${{ github.sha }}
+          restore-keys: schema-rows-
       - name: Check the committed layout table, prompt reference and puzzle schema
         env:
           CT_CHECK_TIMES: "1"   # each check's phases and seconds, on stderr (puzzle_schema.py, code_checks.py)
+          CT_ROWS_STORE: ~/.cache/cryptic-teacher/schema-rows.sqlite
+          CT_ROW_TIMES: "1"
         run: |
           # Side by side: none reads another's output. One log each, printed at the end.
           declare -A pid
@@ -141,6 +144,16 @@ jobs:
           if [ "${#fails[@]}" -gt 0 ]; then
             echo "FAILED: ${#fails[@]}"; printf '  - %s\n' "${fails[@]}"; exit 1
           fi
+      - name: Name the hour for the cache
+        id: hour
+        if: ${{ always() }}
+        run: echo "hour=$(date -u +%Y%m%d%H)" >> "$GITHUB_OUTPUT"
+      - name: Save the schema verdicts
+        if: ${{ always() && github.event_name == 'push' && github.ref == 'refs/heads/master' }}
+        uses: actions/cache/save@v5
+        with:
+          path: ~/.cache/cryptic-teacher/schema-rows.sqlite*
+          key: schema-rows-g-${{ hashFiles('tools/puzzle_schema.py', 'tools/annotation.py', 'tools/data/puzzle.schema.json') }}-${{ steps.hour.outputs.hour }}
 
   # MOVED here from the `generated` job, same command, still blocks (tests-passed
   # needs it): beside the schema check it shared four cores, both reading every
@@ -156,42 +169,51 @@ jobs:
       - *restore-git
       - *checkout
       - uses: ./.github/actions/setup
-      - name: Restore the integrity row cache
+      # Two stores: the cross-puzzle facts, which check.yml reads too, and each puzzle's own findings.
+      - name: Restore the cross-puzzle facts
         uses: actions/cache/restore@v5
         with:
           path: ~/.cache/cryptic-teacher/integrity-rows-*.sqlite*
-          key: integrity-rows-${{ github.sha }}
-          restore-keys: integrity-rows-
+          key: integrity-facts-${{ github.sha }}
+          restore-keys: integrity-facts-
+      - name: Restore each puzzle's findings
+        uses: actions/cache/restore@v5
+        with:
+          path: ~/.cache/cryptic-teacher/judged-rows.sqlite*
+          key: judged-rows-${{ github.sha }}
+          restore-keys: judged-rows-
       - name: Check the puzzle files' integrity
         env:
           CT_CHECK_TIMES: "1"   # seconds of each phase, on stderr (puzzle_integrity.audit)
           # The per-puzzle rows (row_cache) live in the cache folder the steps here restore and save; under
           # .git a fresh clone has none, and each run made all of them (217 s of 229).
-          CT_ROWS_STORE: ~/.cache/cryptic-teacher/integrity-rows-judged.sqlite
+          CT_ROWS_STORE: ~/.cache/cryptic-teacher/judged-rows.sqlite
+          CT_ROW_TIMES: "1"
         run: |
           t0=$SECONDS; rc=0
           python3 tools/puzzle_integrity.py --quiet || rc=$?
           echo "(puzzle integrity: $((SECONDS - t0))s, exit $rc)"
           exit "$rc"
-      # The save below is 2GB of the repo's 10GB of caches. Under a key per commit
-      # two or three sat there between pages.yml's prunes, and GitHub evicted the
-      # deploy's git store to fit them: a 4.5 minute checkout for a 15 second one,
-      # three times on 2026-12-10. So one save an hour, or when the check's code moves
-      # (a save whose key is taken is skipped).
+      # One save an hour, or when the check's code moves (a save whose key is taken is skipped): a save per commit
+      # filled the repo's 10GB of caches and GitHub evicted the deploy's git store (three times on 2026-12-10).
       - name: Name the hour for the cache
         id: hour
         if: ${{ always() }}
         run: echo "hour=$(date -u +%Y%m%d%H)" >> "$GITHUB_OUTPUT"
-      - name: Save the integrity row cache
-        # always(), not !cancelled(): a timeout counts as cancelled, and a cut-off
-        # run's partial cache still saves the next run the rows it read. check.yml
-        # reads it too.
+      # always(), not !cancelled(): a timeout counts as cancelled, and a cut-off run's partial cache still saves the
+      # next run the rows it read. prune_caches.family cuts a key at its hash, so each is one family.
+      - name: Save the cross-puzzle facts
         if: ${{ always() && github.event_name == 'push' && github.ref == 'refs/heads/master' }}
         uses: actions/cache/save@v5
         with:
           path: ~/.cache/cryptic-teacher/integrity-rows-*.sqlite*
-          # prune_caches.family cuts a key at its hash, so these are one family
-          key: integrity-rows-g-${{ hashFiles('tools/puzzle_integrity.py') }}-${{ steps.hour.outputs.hour }}
+          key: integrity-facts-g-${{ hashFiles('tools/puzzle_integrity.py') }}-${{ steps.hour.outputs.hour }}
+      - name: Save each puzzle's findings
+        if: ${{ always() && github.event_name == 'push' && github.ref == 'refs/heads/master' }}
+        uses: actions/cache/save@v5
+        with:
+          path: ~/.cache/cryptic-teacher/judged-rows.sqlite*
+          key: judged-rows-g-${{ hashFiles('tools/puzzle_integrity.py') }}-${{ steps.hour.outputs.hour }}
 
   smoke:
     name: smoke test and pages
@@ -203,6 +225,23 @@ jobs:
     steps:
       - *restore-git
       - *checkout
+      # The deploy's four big stores, restored beside the steps below as pages.yml does it
+      # (tools/cache_bg.sh; one after another they and their unpacking held the job ~100 s).
+      # The credentials that takes are blanked again before any later step runs repo code.
+      - uses: ./.github/actions/cache-env
+      - name: Start the cache restores
+        shell: bash
+        env:
+          SHA: ${{ github.sha }}
+        run: |
+          restore() { CB_KEY="$2-$SHA" CB_RESTORE_KEYS="$2-" CB_PATH="$3" CB_UNPACK="${4:-}" bash tools/cache_bg.sh bg restore "$1"; }
+          restore rows row-cache $'.git/ct-rows.sqlite*\n~/.cache/cryptic-teacher/code_reach'
+          restore shims puzzle-shims .shim-cache.tar 1
+          restore pages seo-pages .page-cache.tar 1
+          # A page's key says whether its social card is on disk: without the deploy's
+          # cards restored beside the pages, every page misses. Cards are never drawn here.
+          restore cards og-all og
+          echo "ACTIONS_RUNTIME_TOKEN=" >> "$GITHUB_ENV"
       # The smoke test takes these before the backlog. Against the push's parent, or the
       # commit's own (a dispatch, a forced push). `shell: bash`: it needs the network.
       - name: List the puzzles this push changed
@@ -219,23 +258,14 @@ jobs:
           echo "$(wc -l < "$RUNNER_TEMP/changed-puzzles") puzzle(s) changed since $base"
       - uses: ./.github/actions/setup
         with:
-          node-version: "20"
+          node-version: "24"
           pip: numpy pillow pypdf opencv-python-headless setproctitle pyyaml
-      - uses: ./.github/actions/corpus-index
-        with:
-          store-stats: "1"
-      # A page's key says whether its social card is on disk: without the deploy's
-      # cards restored beside the pages, every page misses. Cards are never drawn here.
-      - uses: actions/cache/restore@v5
-        with:
-          path: og
-          key: og-all-${{ github.sha }}
-          restore-keys: og-all-
-      - uses: actions/cache/restore@v5
-        with:
-          path: .page-cache.tar
-          key: seo-pages-${{ github.sha }}
-          restore-keys: seo-pages-
+      - name: Build the corpus index
+        env:
+          STORE_STATS: "1"
+        run: |
+          bash tools/cache_bg.sh wait restore rows shims
+          bash tools/ci_corpus_index.sh
       # The passes of earlier pushes and of the nightly: read together, and only this
       # job's own kind is written, so neither overwrites the other's.
       - uses: actions/cache/restore@v5
@@ -253,7 +283,7 @@ jobs:
       # wrote it and the nightly renders it (the og test skips those).
       - name: Build the pages
         run: |
-          bash tools/cache_tar.sh unpack .page-cache.tar
+          bash tools/cache_bg.sh wait restore pages cards
           node tools/smoke_run.js plan --cache "$HOME/smoke-push.json,$HOME/smoke-night.json" --procs 4 --owed 15 --first "$RUNNER_TEMP/changed-puzzles" > "$RUNNER_TEMP/first-ids"
           python3 tools/build_seo_pages.py --reuse-first --render-limit 4000 --first-ids "$RUNNER_TEMP/first-ids"
       # --deadline: the report and the cache save after it always run, so what the
@@ -285,7 +315,7 @@ jobs:
     strategy:
       fail-fast: false   # a red shard must not hide a second one
       matrix:
-        shard: [0, 1, 2]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
     timeout-minutes: 45
     defaults:
       run:
@@ -295,10 +325,10 @@ jobs:
       - *checkout
       - uses: ./.github/actions/setup
         with:
-          node-version: "20"
+          node-version: "24"
           pip: numpy pillow pypdf opencv-python-headless setproctitle pyyaml
-      # Only the caches here: the build (cold, ten minutes) runs in the background of the
-      # next step, beside the scripts that do not read what it makes.
+      # Only the caches here: the next step builds (cold, ten minutes) beside the scripts that
+      # do not read what it makes.
       - uses: ./.github/actions/corpus-index
         with:
           build: "0"
@@ -317,23 +347,11 @@ jobs:
             if grep -qxF "$t" <<<"$fast"; then continue; fi
             all+=("$t")
           done
-          # Two parts, each split by cost on its own (tests/needs_index.txt names the late one):
-          # the early scripts run while the index builds; the late ones, and any early script
-          # that failed (it may have needed the index), run once it is built.
+          # tests/needs_index.txt names the scripts that read the index (late): they start as soon
+          # as it is built, beside the rest, which start at once.
           printf '%s\n' "${all[@]}" | node tools/ci_shards.js "$SHARD" "$SHARDS" early > "$RUNNER_TEMP/early"
           printf '%s\n' "${all[@]}" | node tools/ci_shards.js "$SHARD" "$SHARDS" late > "$RUNNER_TEMP/late"
-          bash tools/ci_corpus_index.sh > "$RUNNER_TEMP/index.log" 2>&1 &
-          index=$!
-          rc=0
-          python3 tools/run_scripts.py --early "$RUNNER_TEMP/retry" < "$RUNNER_TEMP/early" || rc=$?
-          irc=0; wait "$index" || irc=$?
-          echo "::group::the index build (exit $irc)"; cat "$RUNNER_TEMP/index.log"; echo "::endgroup::"
-          if [ "$irc" != 0 ]; then echo "FAILED: the index build"; exit 1; fi
-          cat "$RUNNER_TEMP/late" "$RUNNER_TEMP/retry" > "$RUNNER_TEMP/second"
-          if [ -s "$RUNNER_TEMP/second" ]; then
-            python3 tools/run_scripts.py --rerun "$RUNNER_TEMP/retry" < "$RUNNER_TEMP/second" || rc=$?
-          fi
-          exit "$rc"
+          python3 tools/run_scripts.py --late "$RUNNER_TEMP/late" --build "bash tools/ci_corpus_index.sh" < "$RUNNER_TEMP/early"
 
   # The single check that means the suite is green. It runs even when something it
   # needs failed, because a skipped job has no conclusion and branch protection would

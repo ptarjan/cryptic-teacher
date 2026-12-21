@@ -83,7 +83,7 @@ with a busy OCR_REMOTE desktop; units already running are left alone, as there.
 CT_SCAN_WORKERS (default 1, SCAN_WORKERS) raises the most scans at once; with
 it above 1 each scan pins to a core no other scan holds (spread_cpu),
 unless OCR_SCAN_CPU names one.
-Each process loads all its code as it starts (code_reach.modules: lazy
+Each process loads all its code as it starts (code_facts.modules: lazy
 imports too), under a shared lock on the tree's code (snapshot) that
 tools/durable.sh's tree move takes whole, so none pairs modules of two
 versions of the tree. A scan or read unit loads only its paper's module
@@ -610,11 +610,11 @@ def load_reach(names, reach):
 
 def load_unit(paper):
     """Import a scan or read unit of `paper`'s module, every tools/ module
-    it may load (code_reach.modules: lazy imports too) and what unit_main
+    it may load (code_facts.modules: lazy imports too) and what unit_main
     uses: the unit's start, under the code lock. Not the queue's own
     modules (the other papers' filers, the fetchers)."""
-    import code_reach
-    reach = code_reach.modules(UNIT_MODULES.get(paper, UNIT_MODULES[None]))
+    import code_facts
+    reach = code_facts.modules(UNIT_MODULES.get(paper, UNIT_MODULES[None]))
     load_reach(reach | {"downloads", "edition_commit", "ocr_remote", "scan_queue"}, reach)
 
 
@@ -699,6 +699,7 @@ if _spec.get("unit", {}).get("kind") in ("scan", "read"):
 # unit's process never loads them.
 import ask_log_fold
 import unit_value
+import code_facts
 import code_reach
 import cryptic_epoch
 import dir_cache
@@ -793,7 +794,7 @@ def never_loaded(reach, tools=None):
 
 
 if _snapshot is not None:
-    _reach = code_reach.modules("edition_queue")
+    _reach = code_facts.modules("edition_queue")
     load_reach(_reach - {"edition_queue"} - never_loaded(_reach), _reach)
     os.close(_snapshot)
 

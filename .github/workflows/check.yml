@@ -145,8 +145,10 @@ jobs:
         uses: actions/cache/restore@v5
         with:
           path: ~/.cache/cryptic-teacher/integrity-rows-*.sqlite*
-          key: integrity-rows-${{ github.sha }}
-          restore-keys: integrity-rows-
+          key: integrity-facts-${{ github.sha }}
+          restore-keys: |
+            integrity-facts-
+            integrity-rows-
       - name: Puzzle integrity
         run: |
           [ -s "$RUNNER_TEMP/changed.txt" ] || { echo "no puzzle changed"; exit 0; }
