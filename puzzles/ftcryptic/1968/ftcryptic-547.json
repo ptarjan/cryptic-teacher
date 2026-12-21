@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-16",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "2-down": "ECONOMICS",
    "3-down": "KETCH",
@@ -47,8 +47,23 @@
    "26-across": "NOTARY",
    "28-across": "EMENDS",
    "29-across": "PROPOSER"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "SASHES",
+    "sure": 97,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "SPIRITED",
+    "sure": 95,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,6 +76,42 @@
    "clue": {
     "text": "Dot was at the head of the band in a famous tale",
     "enumeration": "8"
+   },
+   "solution": "SPECKLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the band in a famous tale",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Dot",
+       "at": 0,
+       "gives": "SPECK",
+       "note": "a dot is a tiny spot or speck"
+      },
+      {
+       "words": "was at the head of",
+       "at": 4,
+       "gives": "LED",
+       "note": "to have been at the head of something is to have led it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl called Dot fronted the musicians in a well-known story.",
+     "walkthrough": "'Dot' is not a girl and 'band' is not a group of musicians: the tale is a Sherlock Holmes story by Conan Doyle, in which the band turns out to be a snake.",
+     "definitionFit": "Conan Doyle's Sherlock Holmes story gives its mysterious band this adjective, meaning covered in small spots."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "band"
+    }
    }
   },
   {
@@ -74,6 +125,29 @@
    "clue": {
     "text": "Waist bands for windows",
     "enumeration": "6"
+   },
+   "solution": "SASHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Waist bands",
+      "at": 0,
+      "meaning": "strips of cloth worn round the middle"
+     },
+     {
+      "text": "windows",
+      "at": 16,
+      "meaning": "the sliding frames that hold the glass, standing for the whole window"
+     }
+    ],
+    "explanation": {
+     "surface": "Strips of cloth for the waist are intended for use on windows.",
+     "definitionFit": "They are cloths tied round the middle, and also the sliding frames of a window."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bands"
+    }
    }
   },
   {
@@ -88,7 +162,33 @@
     "text": "Domestic or political science",
     "enumeration": "9"
    },
-   "solution": "ECONOMICS"
+   "solution": "ECONOMICS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Domestic or political science",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Domestic or political science",
+       "at": 0,
+       "note": "the same subject can follow either 'home' or 'political', one about running a household and the other about a nation's wealth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A subject is studied either at home or in the field of government.",
+     "definitionFit": "It is the study of managing resources: 'home' for cookery and housekeeping, 'political' for the wealth of nations."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Domestic"
+    }
+   }
   },
   {
    "number": 3,
@@ -102,7 +202,29 @@
     "text": "Executioner's boat",
     "enumeration": "5"
    },
-   "solution": "KETCH"
+   "solution": "KETCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Executioner's",
+      "at": 0,
+      "meaning": "Jack, a notorious English hangman of the 1600s, whose surname came to mean any hangman; the 's only links the two halves"
+     },
+     {
+      "text": "boat",
+      "at": 14,
+      "meaning": "a two-masted sailing vessel"
+     }
+    ],
+    "explanation": {
+     "surface": "A hangman owns a boat.",
+     "walkthrough": "Jack, the hangman of Charles II's reign, was so notorious for his clumsiness that his surname was used for later hangmen too.",
+     "definitionFit": "Charles II's hangman had this surname, which is also a two-masted sailing vessel."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -115,6 +237,60 @@
    "clue": {
     "text": "The Archdeacon is confused over his debts, showing odium",
     "enumeration": "7"
+   },
+   "solution": "ENVIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "showing odium",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 27,
+       "note": "in a down answer, one piece stands above the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is confused",
+         "at": 15,
+         "note": "someone confused is mixed up, so the letters are mixed up too"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The Archdeacon",
+         "at": 0,
+         "gives": "VEN",
+         "note": "an archdeacon is styled the Venerable, abbreviated to Ven"
+        }
+       ]
+      },
+      {
+       "words": "his debts",
+       "at": 32,
+       "gives": "IOUS",
+       "note": "IOUs are written promises to pay what one owes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A senior clergyman is muddled about the money he owes and shows his loathing.",
+     "walkthrough": "'Over his debts' sounds like the cause of the confusion. An archdeacon is a senior Church of England priest, addressed as 'the Venerable'.",
+     "definitionFit": "It means full of resentful ill will at someone else's good fortune, a sort of hatred."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -129,7 +305,30 @@
     "text": "Gossamer fairy in Titania's train",
     "enumeration": "6"
    },
-   "solution": "COBWEB"
+   "solution": "COBWEB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gossamer",
+      "at": 0,
+      "meaning": "gossamer is the fine filmy stuff that spiders spin"
+     },
+     {
+      "text": "fairy in Titania's train",
+      "at": 9,
+      "meaning": "one of the attendants of the fairy queen in A Midsummer Night's Dream"
+     }
+    ],
+    "explanation": {
+     "surface": "A delicate, filmy fairy attends Queen Titania.",
+     "walkthrough": "'Gossamer' looks like an adjective describing the fairy, but it is a noun and a definition by itself. Titania's attendants include Peaseblossom, Moth and Mustardseed.",
+     "definitionFit": "Gossamer is spider's thread, and Shakespeare gave the same name to an attendant of Titania."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Gossamer"
+    }
+   }
   },
   {
    "number": 6,
@@ -149,7 +348,44 @@
      }
     ]
    },
-   "solution": "ONCEAGAIN"
+   "solution": "ONCEAGAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Encore",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "on a single occasion",
+       "at": 15,
+       "gives": "ONCE",
+       "note": "on a single occasion means one time only, once"
+      },
+      {
+       "words": "a",
+       "at": 36
+      },
+      {
+       "words": "profit",
+       "at": 38,
+       "gives": "GAIN",
+       "note": "a profit is a financial gain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A repeat performance makes money on one night.",
+     "definitionFit": "Encore is the French for 'one more time', which is what an audience shouts for a repeat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Encore"
+    }
+   }
   },
   {
    "number": 7,
@@ -163,7 +399,49 @@
     "text": "Anna May embraces the right erroneously",
     "enumeration": "5"
    },
-   "solution": "WRONG"
+   "solution": "WRONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "erroneously",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embraces",
+       "at": 9,
+       "note": "embracing is putting one's arms round, so one piece holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Anna May",
+       "at": 0,
+       "gives": "WONG",
+       "note": "Anna May Wong was a Chinese-American film star of the 1920s and 1930s"
+      },
+      {
+       "words": "the right",
+       "at": 18,
+       "gives": "R",
+       "note": "R is the abbreviation for right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Anna May mistakenly takes up conservative politics.",
+     "walkthrough": "'Anna May' looks like a complete name, but she is a film star whose surname has been left for you to supply.",
+     "definitionFit": "It works as an adverb here: to guess or spell something in this way is to do it mistakenly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 8,
@@ -183,7 +461,35 @@
      }
     ]
    },
-   "solution": "BELLTENT"
+   "solution": "BELLTENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does it toll the reveille?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does it toll the reveille?",
+       "at": 0,
+       "note": "reveille is the soldiers' waking call, so this asks about something found in an army camp whose name suggests ringing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Does a church chime wake the soldiers?",
+     "walkthrough": "Reveille is normally sounded on a bugle. The question plays on the name of a soldiers' shelter, which is called after its shape and not after any sound.",
+     "definitionFit": "It is a conical canvas shelter used by soldiers, and its name sounds as if it could ring them awake."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "toll"
+    }
+   }
   },
   {
    "number": 9,
@@ -197,7 +503,40 @@
     "text": "Rip votes in playful fashion",
     "enumeration": "8"
    },
-   "solution": "SPORTIVE"
+   "solution": "SPORTIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "playful",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "fashion",
+       "at": 21,
+       "note": "to fashion is to make or shape something, so the letters are worked into a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rip votes",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tears up ballot papers for fun.",
+     "walkthrough": "'In playful fashion' reads as one phrase; split it, and 'fashion' is an instruction to make something.",
+     "definitionFit": "Someone in this mood is frisky and full of fun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fashion"
+    }
+   }
   },
   {
    "number": 10,
@@ -208,10 +547,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "\"Creeping like snail unwillingly to\" (A.Y.L.1.)",
+    "text": "\"Creeping like snail unwillingly to —\" (A.Y.L.I.)",
     "enumeration": "6"
    },
-   "solution": "SCHOOL"
+   "solution": "SCHOOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Creeping like snail unwillingly to —\" (A.Y.L.I.)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Creeping like snail unwillingly to —\" (A.Y.L.I.)",
+       "at": 0,
+       "note": "a quotation to be completed: A.Y.L.I. is As You Like It, and the line is about a whining boy with his satchel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone moves at a snail's pace towards a place they would rather avoid.",
+     "walkthrough": "The line comes from Jaques's 'All the world's a stage' speech, describing the second of the seven ages of man. The clue asks only for the missing last word.",
+     "definitionFit": "In Shakespeare's seven ages of man, this is where the reluctant boy with his satchel is heading for lessons."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -225,7 +590,35 @@
     "text": "Emerald over the water",
     "enumeration": "4"
    },
-   "solution": "ISLE"
+   "solution": "ISLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Emerald over the water",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Emerald over the water",
+       "at": 0,
+       "note": "not a jewel: the colour word is half of a nickname for Ireland, which lies across the sea from Britain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A green jewel lies on the far side of the water.",
+     "walkthrough": "The clue asks for the noun that 'Emerald' describes in the nickname for Ireland, seen from Britain across the Irish Sea.",
+     "definitionFit": "Ireland, green and across the sea from Britain, is nicknamed 'the Emerald' followed by this word for land surrounded by water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Emerald"
+    }
+   }
   },
   {
    "number": 12,
@@ -239,7 +632,30 @@
     "text": "Father of Methuselah, he was translated",
     "enumeration": "5"
    },
-   "solution": "ENOCH"
+   "solution": "ENOCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Father of Methuselah",
+      "at": 0,
+      "meaning": "the man named in Genesis as the parent of the longest-lived person in the Bible"
+     },
+     {
+      "text": "he was translated",
+      "at": 22,
+      "meaning": "in the Bible to be translated is to be carried to heaven without dying"
+     }
+    ],
+    "explanation": {
+     "surface": "Methuselah's father had his words put into another language.",
+     "walkthrough": "'Translated' has nothing to do with languages: the Epistle to the Hebrews uses it of a man taken up to heaven without seeing death.",
+     "definitionFit": "Genesis names him as Methuselah's parent, and Hebrews says he was taken to heaven without dying."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "translated"
+    }
+   }
   },
   {
    "number": 13,
@@ -253,7 +669,48 @@
     "text": "Attack once vulgarly about a guffaw",
     "enumeration": "9"
    },
-   "solution": "ONSLAUGHT"
+   "solution": "ONSLAUGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attack",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 21,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "once vulgarly",
+       "at": 7,
+       "gives": "ONST",
+       "note": "onst is an old dialect or uneducated way of saying once"
+      },
+      {
+       "words": "a guffaw",
+       "at": 27,
+       "gives": "LAUGH",
+       "note": "a guffaw is a loud, hearty laugh"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone once made a coarse assault on a person's loud laughter.",
+     "walkthrough": "'Vulgarly' suggests rudeness, but here it means in common, uneducated speech, as when a novelist spells out a character's accent.",
+     "definitionFit": "Each is a fierce assault, as by an army on an enemy position."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vulgarly"
+    }
+   }
   },
   {
    "number": 14,
@@ -267,7 +724,12 @@
     "text": "leave the Minibus and get a halo",
     "enumeration": "6"
    },
-   "solution": "NIMBUS"
+   "solution": "NIMBUS",
+   "annotationWithheld": {
+    "why": "Printed as 'I leave the Minibus and get a halo': MINIBUS without an I has the right letters, but they must be rearranged to give NIMBUS and no word of the clue signals an anagram.",
+    "clue": "leave the Minibus and get a halo",
+    "answer": "NIMBUS"
+   }
   },
   {
    "number": 15,
@@ -278,10 +740,48 @@
    },
    "length": 9,
    "clue": {
-    "text": "French raved",
+    "text": "French grain, the communist raved",
     "enumeration": "9"
    },
-   "solution": "BLETHERED"
+   "solution": "BLETHERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "raved",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "French grain",
+       "at": 0,
+       "gives": "BLE",
+       "note": "blé is the French word for wheat or corn"
+      },
+      {
+       "words": "the",
+       "at": 14
+      },
+      {
+       "words": "communist",
+       "at": 18,
+       "gives": "RED",
+       "note": "a red is a communist, from the colour of the flag"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A left-winger from France talked wildly about cereal.",
+     "definitionFit": "To do this, in Scots and northern English, was to talk long-winded nonsense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 16,
@@ -292,10 +792,48 @@
    },
    "length": 7,
    "clue": {
-    "text": "Pride at having succeeded in be heading a kinsman",
+    "text": "Pride at having succeeded in beheading a kinsman",
     "enumeration": "7"
    },
-   "solution": "ELATION"
+   "solution": "ELATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pride at having succeeded",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "beheading",
+       "at": 29,
+       "note": "beheading is cutting off the head, so the opening letter is lost"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a kinsman",
+       "at": 39,
+       "gives": "RELATION",
+       "note": "a kinsman is a member of one's family, a relation"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A murderer is pleased with themselves after executing a member of the family.",
+     "definitionFit": "It is the exultant, uplifted feeling that follows a triumph."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "beheading"
+    }
+   }
   },
   {
    "number": 17,
@@ -306,10 +844,42 @@
    },
    "length": 9,
    "clue": {
-    "text": "Rita tries annoys",
+    "text": "Rita tries badly and merely annoys",
     "enumeration": "9"
    },
-   "solution": "IRRITATES"
+   "solution": "IRRITATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "merely annoys",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "badly",
+       "at": 11,
+       "note": "badly means in a poor or faulty way, so the letters are put out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rita tries",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rita's poor efforts only get on people's nerves.",
+     "definitionFit": "To do this to people is to get on their nerves without doing them real harm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "badly"
+    }
+   }
   },
   {
    "number": 18,
@@ -320,10 +890,42 @@
    },
    "length": 8,
    "clue": {
-    "text": "IN Alienate sergeant possibly",
+    "text": "Alienate sergeant possibly",
     "enumeration": "8"
    },
-   "solution": "ESTRANGE"
+   "solution": "ESTRANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Alienate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 18,
+       "note": "possibly suggests another way things might be, so the letters may be arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sergeant",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Perhaps one should turn a sergeant against one.",
+     "definitionFit": "To do this to friends or family is to make them hostile or distant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "possibly"
+    }
+   }
   },
   {
    "number": 19,
@@ -337,7 +939,35 @@
     "text": "The Colonel's Lady and Judy O'Grady are subcutaneously",
     "enumeration": "7"
    },
-   "solution": "SISTERS"
+   "solution": "SISTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Colonel's Lady and Judy O'Grady are subcutaneously",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The Colonel's Lady and Judy O'Grady are subcutaneously",
+       "at": 0,
+       "note": "a line of Kipling's is recast: subcutaneously stands for 'under their skins', and the word wanted says how the two women are related"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An officer's wife and an ordinary woman share some condition beneath the skin.",
+     "walkthrough": "The medical-sounding 'subcutaneously' is a pompous rewording of the end of Kipling's poem 'The Ladies', which says that women of high and low rank are alike underneath.",
+     "definitionFit": "Kipling's poem says the two women are siblings under their skins, whatever their social class."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "subcutaneously"
+    }
+   }
   },
   {
    "number": 20,
@@ -351,7 +981,35 @@
     "text": "Father of 23",
     "enumeration": "4"
    },
-   "solution": "SIRE"
+   "solution": "SIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Father of 23",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Father of 23",
+       "at": 0,
+       "note": "23 is not a count of children: it points to the entry at 23 across, an animal with a recorded pedigree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man has a very large family of twenty-three children.",
+     "walkthrough": "The number is a cross-reference to 23 across, so the parent wanted is the kind listed in a stud book.",
+     "definitionFit": "This is the breeder's word for the male parent of an animal, used especially at a stud farm."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "23"
+    }
+   }
   },
   {
    "number": 21,
@@ -365,7 +1023,36 @@
     "text": "Is a railway able to give one the sack?",
     "enumeration": "6"
    },
-   "solution": "CANARY"
+   "solution": "CANARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the sack",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CAN A RY",
+     "parts": [
+      {
+       "words": "Is a railway able",
+       "at": 0,
+       "note": "to ask if something is able is to ask if it can, and RY is the abbreviation for railway"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Can a train company dismiss an employee?",
+     "walkthrough": "'Give one the sack' sounds like dismissal from a job, but sack is an old white wine, the kind Falstaff drinks, shipped from Spain and the islands off Africa.",
+     "definitionFit": "This was a sweet white wine from the Atlantic islands of that name, a kind of sack."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sack"
+    }
+   }
   },
   {
    "number": 21,
@@ -379,7 +1066,31 @@
     "text": "Sycophant may go red in the autumn",
     "enumeration": "7"
    },
-   "solution": "CREEPER"
+   "solution": "CREEPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sycophant",
+      "at": 0,
+      "meaning": "someone who fawns on people in authority to win favour"
+     },
+     {
+      "text": "may go red in the autumn",
+      "at": 10,
+      "meaning": "a climbing plant, such as the Virginia kind, whose leaves turn scarlet; the phrase describes the plant instead of naming it"
+     }
+    ],
+    "explanation": {
+     "surface": "A flatterer might blush when autumn comes.",
+     "walkthrough": "'Go red' suggests embarrassment, but this is a climbing plant on a wall whose leaves change colour.",
+     "definitionFit": "It is a fawning flatterer, and also a climbing plant such as the Virginia variety with scarlet autumn leaves."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "red"
+    }
+   }
   },
   {
    "number": 22,
@@ -393,7 +1104,32 @@
     "text": "Think over this",
     "enumeration": "6"
    },
-   "solution": "PONDER"
+   "solution": "PONDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Think over this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Think over this",
+       "at": 0,
+       "note": "a plain definition with no wordplay: it is also a fair instruction to the solver"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a bare definition, with no trick beyond telling the solver to do what the answer says.",
+     "definitionFit": "To do this is to weigh something carefully in the mind, as the solver is told to do."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -413,7 +1149,39 @@
      }
     ]
    },
-   "solution": "RACEHORSE"
+   "solution": "RACEHORSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a thoroughbred",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to create",
+       "at": 11,
+       "note": "to create is to make something new, here out of the letters supplied"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Are chores",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is it hard work to breed a pedigree animal?",
+     "definitionFit": "Thoroughbreds are the breed of animal developed for the turf, for events such as the Derby."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "chores"
+    }
+   }
   },
   {
    "number": 24,
@@ -427,7 +1195,40 @@
     "text": "Smart girl with copper band",
     "enumeration": "5"
    },
-   "solution": "CUTIE"
+   "solution": "CUTIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Smart girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "copper",
+       "at": 16,
+       "gives": "CU",
+       "note": "Cu is the chemical symbol for copper"
+      },
+      {
+       "words": "band",
+       "at": 23,
+       "gives": "TIE",
+       "note": "a tie is a strip that binds or is worn round the neck"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-dressed girl wears a metal bracelet.",
+     "definitionFit": "It is an old slang word for an attractive, sharp young woman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Smart"
+    }
+   }
   },
   {
    "number": 25,
@@ -440,7 +1241,41 @@
    "clue": {
     "text": "A badger's burrow has nothing to this bout"
    },
-   "solution": "SETTO"
+   "solution": "SETTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bout",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A badger's burrow",
+       "at": 0,
+       "gives": "SETT",
+       "note": "a sett is the network of tunnels where a badger lives"
+      },
+      {
+       "words": "nothing",
+       "at": 22,
+       "gives": "O",
+       "note": "nothing is zero, written as the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A badger's home is no match for this contest.",
+     "walkthrough": "'Has nothing to' looks like a comparison, but 'nothing' is a piece to be added.",
+     "definitionFit": "Both are words for a fight, as between boxers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
+   }
   },
   {
    "number": 25,
@@ -451,10 +1286,33 @@
    },
    "length": 5,
    "clue": {
-    "text": "A bit of A fight",
+    "text": "A bit of a fight",
     "enumeration": "5"
    },
-   "solution": "SCRAP"
+   "solution": "SCRAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bit",
+      "at": 0,
+      "meaning": "a small piece left over, as of paper or cloth"
+     },
+     {
+      "text": "a fight",
+      "at": 9,
+      "meaning": "an informal word for a brawl"
+     }
+    ],
+    "explanation": {
+     "surface": "A minor brawl breaks out.",
+     "walkthrough": "'A bit of a fight' reads as one phrase; cut it in two and each half means the same word.",
+     "definitionFit": "It is a small piece, as of paper, and informally a brawl."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bit"
+    }
+   }
   },
   {
    "number": 26,
@@ -465,10 +1323,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "\"To with me to a —\" said Shylock, to seal the merry bond",
+    "text": "\"Go with me to a —\" said Shylock, to seal the merry bond",
     "enumeration": "6"
    },
-   "solution": "NOTARY"
+   "solution": "NOTARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Go with me to a —\" said Shylock, to seal the merry bond",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Go with me to a —\" said Shylock, to seal the merry bond",
+       "at": 0,
+       "note": "a quotation to be completed: the moneylender wants an agreement drawn up before a legal official"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shylock invites someone along to complete a cheerful agreement.",
+     "walkthrough": "In The Merchant of Venice Shylock tells Antonio, 'Go with me to a ..., seal me there your single bond'. The 'merry' forfeit is a pound of flesh.",
+     "definitionFit": "This is the legal official who certifies documents, and the word that fills the gap in Shylock's line."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -481,6 +1365,35 @@
    "clue": {
     "text": "Not the best sort of defiance of the breath tester",
     "enumeration": "8"
+   },
+   "solution": "SPIRITED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the best sort of defiance of the breath tester",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the best sort of defiance of the breath tester",
+       "at": 0,
+       "note": "bold, lively defiance is usually admired, but a driver facing a breath test should not be full of strong drink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver resists a police alcohol test in an unwise way.",
+     "walkthrough": "The answer is a word of praise for defiance that also suggests whisky or gin. The breathalyser was brand new in Britain when this puzzle appeared, having arrived in October 1967.",
+     "definitionFit": "Defiance of this sort is plucky, but the word also hints at gin or whisky on the driver's breath."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "defiance"
+    }
    }
   },
   {
@@ -495,7 +1408,32 @@
     "text": "Corrects",
     "enumeration": "6"
    },
-   "solution": "EMENDS"
+   "solution": "EMENDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Corrects",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Corrects",
+       "at": 0,
+       "note": "a plain definition with no wordplay: removes the errors from a text"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a bare definition, with no trick in it. The crossings settle the first letter against a near-twin beginning with A.",
+     "definitionFit": "To do this to a text is to remove its errors, as an editor does."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -509,7 +1447,52 @@
     "text": "He starts a motion to support a broken rose",
     "enumeration": "8"
    },
-   "solution": "PROPOSER"
+   "solution": "PROPOSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He starts a motion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "support",
+       "at": 22,
+       "gives": "PROP",
+       "note": "to support something is to prop it up"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 32,
+         "note": "something broken is in pieces, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rose",
+         "at": 39
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man begins to move to hold up a damaged flower.",
+     "walkthrough": "The 'motion' is the kind put to a debate or a meeting, not a movement.",
+     "definitionFit": "In a debate, this is the speaker who puts the motion forward, before a seconder backs it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "motion"
+    }
+   }
   }
  ]
 }
