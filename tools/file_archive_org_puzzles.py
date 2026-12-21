@@ -18207,18 +18207,39 @@ def closeup_why(why_lost, notes, blank):
 #: the second reading only when its words are that reader's letter for letter. decide() then mends the held file as mend_garbled_clues
 #: does (set_clue_text, a source_clue_wrong row opening "Page readings: ", an annotated clue queued for its redo). A clue a
 #: source_clue_wrong or setter_error row names, or one the readers hold in two ways, is left alone.
+#: CUT_UNFILED: a page held UNFILED (its copy CROPS/unfiled/<id>.json, no corpus file) is mended the same way: the clues of the copy that one
+#: reader's whole clue differs from by lost words, the close-up the second reading; decide() mends the copy (cut_mended) before the reading is
+#: joined with it (join_copy: a copy's whole clue stands for the reading's cut one, cut_rejudged judges the verdict's cutClues again).
+CUT_UNFILED = True
+
+
+def cut_held_path(series, number):
+    """The file CUT_CLOSEUP mends for puzzle `number` of `series`: the corpus file this tool holds of it, else (CUT_UNFILED) the page's unfiled
+    copy CROPS/unfiled/<id>.json, which decide() joins the reading with. None where there is neither."""
+    held = _HELD_PATH.get((series, number))
+    if held is not None and held.exists():
+        return held
+    copy_at = CROPS / "unfiled" / f"{series}-{number}.json" if CUT_UNFILED else None
+    return copy_at if copy_at is not None and copy_at.exists() else None
+
+
 def cut_closeups(img, cols, lengths, series, number):
     """{light: the close-up's own text of it} for each filed clue of puzzle `number` of `series` that CUT_CLOSEUP settles."""
     import mend_garbled_clues as mg
-    held = _HELD_PATH.get((series, number))
-    if held is None or img is None or not held.exists():
+    held = cut_held_path(series, number)
+    if held is None or img is None:
         return {}
     puzzle = json.loads(held.read_text())
     if (puzzle.get("source") or {}).get("acquiredBy") != TOOL or not puzzle.get("entries"):
         return {}
     named = named_lights(puzzle)
     out = {}
-    for lid, (_, text) in sorted(mg.cut_clues(puzzle, mg.pooled(puzzle)).items()):
+    ask = sorted(mg.cut_clues(puzzle, mg.pooled(puzzle)).items())
+    if ask and held.parent == CROPS / "unfiled":
+        # CUT_UNFILED: a clue RELAY lays whole from both readers' lines at the read needs no close-up
+        laid = relaid_clues(Path(str(puzzle.get("date"))[:10]), {"number": number}, puzzle, [lid for lid, _ in ask])[1]
+        ask = [a for a in ask if a[0] not in laid]
+    for lid, (_, text) in ask:
         cells = lengths.get(lid)
         own = band_readers(cols, lid, lengths) if cells else {}
         found = garbled_band(own, lid) if own and lid not in named else None
@@ -46465,6 +46486,17 @@ def decide(verdict, puzzle, series, puzzles, held, commit, path=filer_path, befo
         if cut is not None:
             verdict["cutMended"] = cut[1]
             commit(held_at, cut[0], verdict)
+    elif CUT_UNFILED and puzzles and not held_path.exists() and not verdict.get("answersOnly") and verdict.get("cutReply"):
+        # CUT_UNFILED: the page's unfiled copy mended the same way, before join_copy lays it under the reading.
+        try:
+            copy_at = path(("out", puzzle["id"]), series, puzzles)
+            cut = cut_mended(copy_at, verdict["cutReply"]) if copy_at.exists() else None
+        except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError):
+            cut = None  # the copy stands as it was; the next read asks again
+            verdict["cutMendFailed"] = True
+        if cut is not None:
+            verdict["cutMended"] = cut[1]
+            commit(("out", puzzle["id"]), cut[0], verdict)
     mended = mend_held(puzzle, held_path) if held_path.exists() else None
     # A reading drops no held answer it gives none for, but by a named rule (held_drops): its misread and
     # uncrossed filters left out reads, not the held answers (10-22..25: 312 Times files lost 986 held
