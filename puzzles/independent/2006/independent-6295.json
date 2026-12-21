@@ -72,7 +72,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -742,7 +743,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Reflect on changing SDEA indication of pitch",
+    "text": "Reflect on changing indication of pitch",
     "enumeration": "5,4",
     "separators": [
      {
@@ -752,10 +753,38 @@
     ]
    },
    "solution": "TENORCLEF",
-   "annotationWithheld": {
-    "why": "Held as 'Reflect on changing SDEA indication of pitch': OCR debris 'SDEA' sits inside the clue, more than printedClue may repair, and no scan is cached. Likely print: 'Reflect on changing indication of pitch' (anagram of REFLECT ON).",
-    "clue": "Reflect on changing SDEA indication of pitch",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "indication of pitch",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changing",
+       "at": 11,
+       "note": "changing means becoming different, so the letters it points at take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Reflect on",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone ponders a shifting sign of how a sports field will play.",
+     "walkthrough": "'Pitch' suggests a sports field or a sales talk; it is the musical kind, how high or low a note is.",
+     "definitionFit": "This sign at the start of a stave fixes which notes the lines stand for, here in a fairly high male range."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pitch"
+    }
    }
   },
   {
@@ -963,14 +992,60 @@
    },
    "length": 8,
    "clue": {
-    "text": "A 16 A word wrongly included by 6 for A African animal",
+    "text": "A word wrongly included by 6 for African animal",
     "enumeration": "8"
    },
    "solution": "AARDWOLF",
-   "annotationWithheld": {
-    "why": "Held as 'A 16 A word wrongly M A D A N included by 6 for A African animal': the OCR ran stray grid letters 'A 16', 'M A D A N' and 'A' into the clue and there is no scan to confirm the printed text.",
-    "clue": "A 16 A word wrongly included by 6 for A African animal",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "African animal",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "included by",
+       "at": 15,
+       "note": "being included by something means sitting within it, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "6",
+       "at": 27,
+       "gives": "ALF",
+       "note": "the number sends you to the entry at 6 across, a chap's short name"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrongly",
+         "at": 7,
+         "note": "wrongly means not in the right way, so the letters are out of their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A word",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mistaken term has been slipped in by contributor number six to describe a creature.",
+     "walkthrough": "A bare number in a clue often stands for the answer at that number in the grid.",
+     "definitionFit": "It is a termite-eating relative of the hyena, found in southern and eastern Africa."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "6"
+    }
    }
   },
   {

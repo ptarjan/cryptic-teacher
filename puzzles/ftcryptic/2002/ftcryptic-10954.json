@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -65,7 +66,6 @@
      "definitionFit": "Wakefield is a West Yorkshire city in northern England, so it is an example of a northern town."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -79,14 +79,46 @@
    },
    "length": 5,
    "clue": {
-    "text": "Will mopped outside and and have a go cleaned",
+    "text": "Will mopped outside and cleaned",
     "enumeration": "5"
    },
    "solution": "WIPED",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Will mopped outside and and have a go cleaned', is garbled (doubled 'and', stray 'have a go'); no parse gives the answer without leftover words.",
-    "clue": "Will mopped outside and and have a go cleaned",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cleaned",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 12,
+       "note": "only the outside of the phrase is wanted, so the run of letters in the middle goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Will mopped",
+       "at": 0,
+       "note": "the two words are taken together as one string of letters"
+      },
+      {
+       "gives": "LLMOP"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Will washed the patio and got it spotless.",
+     "walkthrough": "'Mopped' could itself define the answer, but it is there for its letters.",
+     "definitionFit": "Going over a surface with a cloth gets the dirt off it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Will"
+    }
    }
   },
   {
@@ -147,7 +179,6 @@
      "definitionFit": "A rucksack-style bag is carried on the back, so such bags are carriers."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -195,7 +226,6 @@
      "definitionFit": "A titular leader holds the position in name only, so such a person may not really be in control."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -255,7 +285,6 @@
      "definitionFit": "To scrutinise something at close range is to stare hard at it, informally to eye it up."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "listen"
     }
@@ -292,7 +321,6 @@
      "definitionFit": "The surname of the Victorian novelist is also an old euphemism for Satan in exclamations."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -340,7 +368,6 @@
      "definitionFit": "The 'it' that a polite person chooses to hold in is a burp, a noisy escape of wind."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true
     }
    }
@@ -354,14 +381,55 @@
    },
    "length": 4,
    "clue": {
-    "text": "Fight, although taking directions nothing to heart",
+    "text": "Fight, although taking nothing to heart",
     "enumeration": "4"
    },
    "solution": "BOUT",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Fight, although taking directions nothing to heart', has a stray word: BUT round O gives the answer, leaving 'directions' with no job.",
-    "clue": "Fight, although taking directions nothing to heart",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 16,
+       "note": "taking something means receiving it, so one piece holds another"
+      },
+      {
+       "text": "to heart",
+       "at": 31,
+       "note": "the heart is the centre, so that is where the piece received ends up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "although",
+       "at": 7,
+       "gives": "BUT",
+       "note": "but and although both introduce a contrast"
+      },
+      {
+       "words": "nothing",
+       "at": 23,
+       "gives": "O",
+       "note": "O looks like a zero, so it stands for nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice to battle on while not being upset by any of it.",
+     "walkthrough": "The phrase 'taking to heart' is split around 'nothing', so read its two halves together.",
+     "definitionFit": "A boxing or wrestling match is called this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heart"
+    }
    }
   },
   {
@@ -405,7 +473,6 @@
      "definitionFit": "Lotto is a lottery-style game of chance played for money, so it is a kind of bet."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -441,7 +508,6 @@
      "definitionFit": "Polo is sport played on horses, while the word itself means boisterous rough-and-tumble fooling about."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -514,7 +580,6 @@
      "definitionFit": "An encounter is a meeting, especially an unexpected one."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "points"
     }
@@ -563,7 +628,6 @@
      "definitionFit": "The old verb disarray meant to strip someone of clothes, so its participle means unclothed."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -611,7 +675,6 @@
      "definitionFit": "Being sore in the informal American sense means being annoyed or resentful."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "returned"
     }
@@ -693,7 +756,6 @@
      "definitionFit": "Booze is informal for strong drink, intoxicating liquor."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -707,14 +769,46 @@
    },
    "length": 9,
    "clue": {
-    "text": "Being successful, give IRE N China a whirl",
+    "text": "Being successful, give China a whirl",
     "enumeration": "9"
    },
    "solution": "ACHIEVING",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Being successful, give IRE N China a whirl', is garbled: 'IRE N' cannot be fodder; the intended reading seems to be GIVE IN + CHA, but the printed words do not give it.",
-    "clue": "Being successful, give IRE N China a whirl",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Being successful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "a whirl",
+       "at": 29,
+       "note": "a whirl is a rapid spin, so the letters are sent flying into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "give",
+       "at": 18
+      },
+      {
+       "words": "China",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Now that you are doing well, try a trip to the Far East.",
+     "walkthrough": "'Give it a whirl' means to try something, which disguises the signal.",
+     "definitionFit": "Someone who reaches their goals is attaining what they set out to do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "whirl"
+    }
    }
   },
   {
@@ -766,7 +860,6 @@
      "definitionFit": "Senegal is a nation in West Africa."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "directions"
     }
@@ -781,14 +874,43 @@
    },
    "length": 9,
    "clue": {
-    "text": "Super evening — see you in inside the morning!",
+    "text": "Super evening — see you in the morning!",
     "enumeration": "9"
    },
    "solution": "GOODNIGHT",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Super evening — see you in inside the morning!', has a stray word: GOOD + NIGHT with 'see you in the morning!' as definition leaves 'inside' with no job.",
-    "clue": "Super evening — see you in inside the morning!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "see you in the morning!",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Super",
+       "at": 0,
+       "gives": "GOOD",
+       "note": "super is an informal word of approval, like fine or excellent"
+      },
+      {
+       "words": "evening",
+       "at": 6,
+       "gives": "NIGHT",
+       "note": "the evening is the dark end of the day, after sunset"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A guest praises a splendid party while leaving, expecting to meet again at breakfast.",
+     "walkthrough": "The dash marks the join between the wordplay and the definition.",
+     "definitionFit": "It is what people say to each other on going up to bed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Super"
+    }
    }
   },
   {
@@ -851,7 +973,6 @@
      "definitionFit": "To husband resources is to manage them thriftily, to conserve them."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Worker"
     }
@@ -866,14 +987,53 @@
    },
    "length": 7,
    "clue": {
-    "text": "Open display with lots of soldier who's inside",
+    "text": "Open display with lots of silly drawings",
     "enumeration": "7"
    },
    "solution": "DOODLES",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Open display with lots of soldier who's inside', is garbled: first of 'display' + OODLES gives the answer, but 'soldier who's inside' (copied from 26-across) leaves no definition.",
-    "clue": "Open display with lots of soldier who's inside",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "silly drawings",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Open",
+         "at": 0,
+         "note": "the open of a word is its opening, so just the first letter is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "display",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "words": "lots",
+       "at": 18,
+       "gives": "OODLES",
+       "note": "oodles is an informal word for a great quantity"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A public exhibition is full of daft pictures.",
+     "walkthrough": "'Open display' reads as an exhibition anyone can visit; take the two words apart.",
+     "definitionFit": "They are the idle sketches people make in margins while on the phone or in a meeting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Open"
+    }
    }
   },
   {
@@ -925,7 +1085,6 @@
      "definitionFit": "Chicory is a blue-flowered herb grown for salad leaves and its roots."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Plant"
     }
@@ -980,7 +1139,6 @@
      "definitionFit": "A coterie is a select circle of people, a small exclusive group."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "litter"
     }
@@ -1032,7 +1190,6 @@
      "definitionFit": "A conclusion or termination is a finish, so the plural verb and noun match."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "cares"
     }
@@ -1097,7 +1254,6 @@
      "definitionFit": "A dirge is a mournful funeral lament."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Source"
     }
@@ -1116,10 +1272,32 @@
     "enumeration": "10"
    },
    "solution": "NORTHERNER",
-   "annotationWithheld": {
-    "why": "Clue as held, 'One from one is one', is garbled: no wordplay gives the answer from these words.",
-    "clue": "One from one is one",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One from one is one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One from one is one",
+       "at": 0,
+       "note": "the first and last 'one' mean a person, and the middle one points to the entry at 1 across, a town in Yorkshire"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The middle 'one' is a clue number, so solve 1 across first and ask what you would call someone who lives there.",
+     "definitionFit": "Yorkshire is in the upper part of England, so a resident of a town there is described this way."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "one"
+    }
    }
   },
   {
@@ -1164,7 +1342,6 @@
      "definitionFit": "A jockey is one who rides a horse in races."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Free"
     }
@@ -1234,7 +1411,6 @@
      "definitionFit": "To ogle is to stare at, especially lecherously."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Turn"
     }
@@ -1299,7 +1475,6 @@
      "definitionFit": "An irregular is a fighter not in the regular army, such as a guerrilla."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "inside"
     }
@@ -1354,7 +1529,6 @@
      "definitionFit": "A person on parade stands stiff and unbending."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "free"
     }
@@ -1417,7 +1591,6 @@
      "definitionFit": "A grebe is a diving waterbird with lobed toes."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "tails"
     }
@@ -1479,7 +1652,6 @@
      "definitionFit": "A speedster is a fast driver or a fast car."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Upper"
     }

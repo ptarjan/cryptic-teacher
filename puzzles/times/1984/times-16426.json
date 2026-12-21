@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1389,14 +1390,62 @@
    },
    "length": 5,
    "clue": {
-    "text": "Join the middle at ice return train",
+    "text": "Join the middle of the return train",
     "enumeration": "5"
    },
    "solution": "UNITE",
-   "annotationWithheld": {
-    "why": "Join the middle at ice return train: garbled in OCR and the scan; no reading of the held words builds UNITE",
-    "clue": "Join the middle at ice return train",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Join",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "the return",
+       "at": 19,
+       "note": "a return is a journey back, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "the middle of",
+         "at": 5,
+         "note": "only the middle is wanted, so the first and last letters are dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "train",
+         "at": 30,
+         "gives": "RETINUE",
+         "note": "a retinue is the train of attendants following an important person"
+        },
+        {
+         "gives": "R"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A passenger boards halfway along the service going home.",
+     "walkthrough": "The 'train' does not run on rails: it is the group of followers behind a grand person.",
+     "definitionFit": "Both mean to come or bring together as one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "train"
+    }
    }
   },
   {
