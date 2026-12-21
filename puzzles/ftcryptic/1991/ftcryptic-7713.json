@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-11",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "GREATS",
    "1-down": "GLIDERS",
@@ -50,8 +50,23 @@
    "27-across": "TALKOVER",
    "28-across": "ACTION",
    "30-across": "FABRIC"
+  },
+  "looked": {
+   "18-down": {
+    "answer": "ROUNDOFF",
+    "sure": 97,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "FREELOVE",
+    "sure": 92,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +80,31 @@
     "text": "University exams for Alfred and Alexander?",
     "enumeration": "6"
    },
-   "solution": "GREATS"
+   "solution": "GREATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "University exams",
+      "at": 0,
+      "meaning": "the final examinations in classics at Oxford go by this name"
+     },
+     {
+      "text": "Alfred and Alexander?",
+      "at": 21,
+      "meaning": "a king of Wessex and a king of Macedon, each remembered with the same honorific after his name"
+     }
+    ],
+    "explanation": {
+     "surface": "Two students with old-fashioned names are due to sit their finals.",
+     "walkthrough": "Oxford's classics course ends in finals with this traditional name. The two men are not candidates but kings: put the title each one bears in the plural.",
+     "definitionFit": "Oxford classicists sit finals known by this name, and two famous kings each carry the singular as an epithet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "exams"
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +118,35 @@
     "text": "They're powerless to fly",
     "enumeration": "7"
    },
-   "solution": "GLIDERS"
+   "solution": "GLIDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They're powerless to fly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They're powerless to fly",
+       "at": 0,
+       "note": "powerless means having no engine, though these do get into the air"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some creatures are unable to leave the ground.",
+     "walkthrough": "It seems to describe penguins or ostriches, but 'powerless' is literal: these aircraft have no motor.",
+     "definitionFit": "These aircraft have no engine and stay up on air currents."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "powerless"
+    }
+   }
   },
   {
    "number": 2,
@@ -93,7 +160,40 @@
     "text": "Artificial language provides neat prose",
     "enumeration": "9"
    },
-   "solution": "ESPERANTO"
+   "solution": "ESPERANTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Artificial language",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "provides",
+       "at": 20,
+       "note": "provides means supplies the makings of something, so the letters it points at are material for a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "neat prose",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An invented tongue makes for tidy writing.",
+     "walkthrough": "The signal is a thin one: 'provides' only says that the letters can supply the answer, though 'Artificial' adds a nudge towards something made up.",
+     "definitionFit": "It was invented by L. L. Zamenhof in the 1880s to be an international tongue."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "provides"
+    }
+   }
   },
   {
    "number": 3,
@@ -107,7 +207,42 @@
     "text": "Transposing the bookmaker's sign language is part of the strategy",
     "enumeration": "6"
    },
-   "solution": "TACTIC"
+   "solution": "TACTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of the strategy",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "cycling",
+     "indicators": [
+      {
+       "text": "Transposing",
+       "at": 0,
+       "note": "transposing means making things change places, so the front portion goes to the back"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the bookmaker's sign language",
+       "at": 12,
+       "gives": "TICTAC",
+       "note": "tic-tac is the system of hand signals used by bookmakers on British racecourses"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Decoding a betting man's hand signals is all in the plan.",
+     "walkthrough": "On British racecourses, bookmakers' assistants in white gloves traditionally signalled the odds to each other by hand.",
+     "definitionFit": "It is a single planned move serving a larger plan."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Transposing"
+    }
+   }
   },
   {
    "number": 4,
@@ -121,7 +256,35 @@
     "text": "Drastic cuts in the monastic establishment",
     "enumeration": "8"
    },
-   "solution": "TONSURES"
+   "solution": "TONSURES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drastic cuts in the monastic establishment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Drastic cuts in the monastic establishment",
+       "at": 0,
+       "note": "the cuts are made with a razor, to the hair of the people who live in a monastery"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A religious house is slashing its budget.",
+     "walkthrough": "The cuts sound like savings in spending; they are haircuts, the shaved crowns of monks.",
+     "definitionFit": "Monks traditionally had the crown of the head shaved, a severe kind of haircut."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cuts"
+    }
+   }
   },
   {
    "number": 5,
@@ -135,7 +298,35 @@
     "text": "A pained expression",
     "enumeration": "4"
    },
-   "solution": "OUCH"
+   "solution": "OUCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A pained expression",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A pained expression",
+       "at": 0,
+       "note": "the expression is something said, not a look on the face"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's face shows that they are suffering.",
+     "walkthrough": "'Expression' suggests a grimace; here it is what a person exclaims on stubbing a toe.",
+     "definitionFit": "People exclaim it when something hurts."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "expression"
+    }
+   }
   },
   {
    "number": 6,
@@ -149,7 +340,30 @@
     "text": "Neat and honest",
     "enumeration": "8"
    },
-   "solution": "STRAIGHT"
+   "solution": "STRAIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Neat",
+      "at": 0,
+      "meaning": "used of an alcoholic drink served without a mixer, such as whisky"
+     },
+     {
+      "text": "honest",
+      "at": 9,
+      "meaning": "truthful and direct, as in a frank answer"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is both tidy and truthful.",
+     "walkthrough": "'Neat' looks like tidy, which also half works, but the closest sense is the one used at the bar.",
+     "definitionFit": "Undiluted spirits are drunk this way, and an honest person is said to be this with you."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Neat"
+    }
+   }
   },
   {
    "number": 7,
@@ -163,7 +377,49 @@
     "text": "Travelled like Lady Godiva with nothing on -a wild show!",
     "enumeration": "5"
    },
-   "solution": "RODEO"
+   "solution": "RODEO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a wild show",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 40,
+       "note": "on means added to what is already there, so one piece is attached to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Travelled like Lady Godiva",
+       "at": 0,
+       "gives": "RODE",
+       "note": "in legend she went through Coventry on horseback, so the verb is rode"
+      },
+      {
+       "words": "nothing",
+       "at": 32,
+       "gives": "O",
+       "note": "nothing is zero, written as the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A naked person on horseback puts on an outrageous performance.",
+     "walkthrough": "Lady Godiva is the noblewoman of English legend who went naked on horseback through Coventry. 'With nothing on' tempts you to undress a word, but the nothing is added.",
+     "definitionFit": "Cowboys compete at it by staying on bucking broncos and roping cattle."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "nothing"
+    }
+   }
   },
   {
    "number": 8,
@@ -183,7 +439,35 @@
      }
     ]
    },
-   "solution": "SITDOWN"
+   "solution": "SITDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take the chair",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Take the chair",
+       "at": 0,
+       "note": "this is meant literally, using a chair for its ordinary purpose, not running a meeting"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to preside over a meeting.",
+     "walkthrough": "'Take the chair' normally means to preside at a meeting; here it is only about resting the legs.",
+     "definitionFit": "Someone who takes a chair in the literal sense is seated on it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "chair"
+    }
+   }
   },
   {
    "number": 9,
@@ -197,7 +481,41 @@
     "text": "It's the devil to turn when there's a collision",
     "enumeration": "6"
    },
-   "solution": "IMPACT"
+   "solution": "IMPACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a collision",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the devil",
+       "at": 5,
+       "gives": "IMP",
+       "note": "an imp is a small devil or mischievous spirit"
+      },
+      {
+       "words": "turn",
+       "at": 18,
+       "gives": "ACT",
+       "note": "a turn is a performer's spot on a variety bill, an act"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Steering out of trouble is very hard once a crash is happening.",
+     "walkthrough": "'Turn' looks like swerving a car; it is a stage turn, one item in a variety show.",
+     "definitionFit": "When two things collide, one strikes the other with force."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 10,
@@ -211,7 +529,57 @@
     "text": "Vouch for the account, many tried falsely!",
     "enumeration": "8"
    },
-   "solution": "ACCREDIT"
+   "solution": "ACCREDIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vouch for",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the account",
+       "at": 10,
+       "gives": "AC",
+       "note": "AC is the abbreviation for account"
+      },
+      {
+       "words": "many",
+       "at": 23,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred, a large number"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "falsely",
+         "at": 34,
+         "note": "falsely means wrongly, so the letters it points at are put in a wrong order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tried",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to back a story for which many people were wrongly put on trial.",
+     "walkthrough": "'Many' for a Roman numeral is a crossword convention: C, D or M can all be meant.",
+     "definitionFit": "To vouch for someone is to give them official backing or recognition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tried"
+    }
+   }
   },
   {
    "number": 11,
@@ -225,7 +593,40 @@
     "text": "I belong to base order",
     "enumeration": "7"
    },
-   "solution": "IGNOBLE"
+   "solution": "IGNOBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "base",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "order",
+       "at": 17,
+       "note": "order can be an instruction to arrange, so the letters it points at are put in a new sequence"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I belong",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier says which military camp is home.",
+     "walkthrough": "'Base' looks like a military camp, but it is an adjective here.",
+     "definitionFit": "Something base is morally low and dishonourable."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "base"
+    }
+   }
   },
   {
    "number": 12,
@@ -239,7 +640,35 @@
     "text": "Returns from work?",
     "enumeration": "8"
    },
-   "solution": "EARNINGS"
+   "solution": "EARNINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Returns from work?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Returns from work?",
+       "at": 0,
+       "note": "returns can be financial, what a person gets back for doing a job"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A commuter comes home at the end of the day.",
+     "walkthrough": "'Returns' looks like a verb, someone travelling home; read it as a plural noun, as in the returns on an investment.",
+     "definitionFit": "Wages are the financial return a person receives for working."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Returns"
+    }
+   }
   },
   {
    "number": 13,
@@ -253,7 +682,60 @@
     "text": "Garment donned by one Scotsman in ten seconds flat?",
     "enumeration": "6"
    },
-   "solution": "KIMONO"
+   "solution": "KIMONO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Garment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "in places one set of letters within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ten seconds flat?",
+       "at": 34,
+       "gives": "KO",
+       "note": "a boxer flat on the canvas for a count of ten has lost by a knockout, KO for short"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 18,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "Scotsman",
+         "at": 22,
+         "gives": "MON",
+         "note": "mon is the Scots form of man"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scot gets dressed at record speed.",
+     "walkthrough": "'Ten seconds flat' sounds like a sprinter's time; it is the count over a boxer lying flat on the canvas.",
+     "definitionFit": "A Japanese robe with wide sleeves is an article of clothing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "flat"
+    }
+   }
   },
   {
    "number": 14,
@@ -267,7 +749,47 @@
     "text": "I object to a certain action",
     "enumeration": "7"
    },
-   "solution": "MEASURE"
+   "solution": "MEASURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "action",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I object",
+       "at": 0,
+       "gives": "ME",
+       "note": "the object form of the pronoun I is me"
+      },
+      {
+       "words": "a",
+       "at": 12,
+       "gives": "A"
+      },
+      {
+       "words": "certain",
+       "at": 14,
+       "gives": "SURE",
+       "note": "certain means sure, free from doubt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone protests about a particular deed.",
+     "walkthrough": "'Object' looks like a verb of protest; it is the grammatical term, so think how 'I' changes as the object of a sentence.",
+     "definitionFit": "A step taken to achieve something, such as a safety precaution, is this kind of action."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "object"
+    }
+   }
   },
   {
    "number": 15,
@@ -281,7 +803,35 @@
     "text": "Castle building material",
     "enumeration": "4"
    },
-   "solution": "SAND"
+   "solution": "SAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Castle building material",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Castle building material",
+       "at": 0,
+       "note": "the castle is the kind children make on a beach with a bucket and spade"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Masons need supplies to put up a fortress.",
+     "walkthrough": "Stone is the first thought, but this castle lasts only until the tide comes in.",
+     "definitionFit": "Children at the seaside build their castles from it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Castle"
+    }
+   }
   },
   {
    "number": 16,
@@ -295,7 +845,58 @@
     "text": "Get a capital start in change round",
     "enumeration": "10"
    },
-   "solution": "COPENHAGEN"
+   "solution": "COPENHAGEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a capital",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in places one set of letters within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "round",
+         "at": 30,
+         "note": "round can mean turned about, so the letters it points at are moved about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "change",
+         "at": 23
+        }
+       ]
+      },
+      {
+       "words": "start",
+       "at": 14,
+       "gives": "OPEN",
+       "note": "to open is to start, as with a meeting or a campaign"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody starting a business is told to raise funds by exchanging money.",
+     "walkthrough": "'Capital' suggests money, especially beside 'change'; it is a seat of government.",
+     "definitionFit": "It is Denmark's seat of government."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 17,
@@ -309,7 +910,34 @@
     "text": "Operatic boatman",
     "enumeration": "9"
    },
-   "solution": "GONDOLIER"
+   "solution": "GONDOLIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Operatic boatman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Operatic boatman",
+       "at": 0,
+       "note": "he works the canals of Venice, and a pair like him lead a Gilbert and Sullivan comic opera"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor sings arias as he works.",
+     "walkthrough": "Gilbert and Sullivan's comic opera of 1889, set partly in Venice, takes its title from two of these boatmen.",
+     "definitionFit": "He poles passengers along Venetian canals, and gives a Gilbert and Sullivan opera its title in the plural."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Operatic"
+    }
+   }
   },
   {
    "number": 18,
@@ -329,7 +957,31 @@
      }
     ]
    },
-   "solution": "ROUNDOFF"
+   "solution": "ROUNDOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Complete",
+      "at": 0,
+      "meaning": "a verb, to finish something in a satisfying way"
+     },
+     {
+      "text": "cancellation of a golf match?",
+      "at": 9,
+      "meaning": "eighteen holes make one unit of golf, and a cancelled event is said to be this"
+     }
+    ],
+    "explanation": {
+     "surface": "Bad weather has wiped out a day's sport on the links.",
+     "walkthrough": "'Complete' looks like an adjective describing the cancellation; it is a verb, and a definition by itself.",
+     "definitionFit": "To finish something neatly is to do this to it, and a golfer's eighteen holes might be described so when cancelled."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Complete"
+    }
+   }
   },
   {
    "number": 19,
@@ -343,7 +995,35 @@
     "text": "He'll break down the figures",
     "enumeration": "10"
    },
-   "solution": "ICONOCLAST"
+   "solution": "ICONOCLAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He'll break down the figures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He'll break down the figures",
+       "at": 0,
+       "note": "the figures are statues or sacred images, and breaking them down is physical destruction"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An accountant is going to explain the numbers in detail.",
+     "walkthrough": "An analyst or accountant is the natural first thought, but these figures are not numbers.",
+     "definitionFit": "The word originally meant a person who smashes religious images."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "figures"
+    }
+   }
   },
   {
    "number": 19,
@@ -357,7 +1037,40 @@
     "text": "Fires badly singe it",
     "enumeration": "7"
    },
-   "solution": "IGNITES"
+   "solution": "IGNITES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fires",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "badly",
+       "at": 6,
+       "note": "badly means in a poor way, so the letters it points at come out wrongly arranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "singe it",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Flames leave something severely scorched.",
+     "walkthrough": "'Fires' looks like a plural noun, but it is a verb here.",
+     "definitionFit": "To fire something can mean to set it alight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fires"
+    }
+   }
   },
   {
    "number": 20,
@@ -371,7 +1084,51 @@
     "text": "A preposition — one not out of order",
     "enumeration": "4"
    },
-   "solution": "INTO"
+   "solution": "INTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A preposition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one",
+       "at": 16,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out of order",
+         "at": 24,
+         "note": "out of order means not in the proper sequence, so the letters it points at are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "not",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grammarian confirms that a certain word is properly placed.",
+     "walkthrough": "'One not out of order' reads as a single phrase of approval; split it after 'one'.",
+     "definitionFit": "It belongs to the same part of speech as 'on', 'at' and 'under'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 21,
@@ -385,7 +1142,40 @@
     "text": "Cocaine distilled from the sea",
     "enumeration": "7"
    },
-   "solution": "OCEANIC"
+   "solution": "OCEANIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from the sea",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "distilled",
+       "at": 8,
+       "note": "distilled means processed to draw out something new, so the letters it points at are reworked"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cocaine",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has found a way to extract a drug from seawater.",
+     "definitionFit": "It describes things that belong to or come from the deep waters of the world."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "distilled"
+    }
+   }
   },
   {
    "number": 22,
@@ -399,7 +1189,41 @@
     "text": "Thanks to foreigners, a bit of old England",
     "enumeration": "6"
    },
-   "solution": "MERCIA"
+   "solution": "MERCIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bit of old England",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Thanks to foreigners",
+       "at": 0,
+       "gives": "MERCI",
+       "note": "merci is how French speakers say thanks"
+      },
+      {
+       "words": "a",
+       "at": 22,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Overseas visitors are given credit for preserving some English heritage.",
+     "walkthrough": "'Thanks to' looks like 'because of'; here it is the word of thanks that a foreigner would use.",
+     "definitionFit": "It was an Anglo-Saxon kingdom in what is now the English Midlands."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Thanks"
+    }
+   }
   },
   {
    "number": 23,
@@ -413,7 +1237,43 @@
     "text": "Identifying man fuddled with gin",
     "enumeration": "6"
    },
-   "solution": "NAMING"
+   "solution": "NAMING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Identifying",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "fuddled",
+       "at": 16,
+       "note": "fuddled means confused, as if by drink, so the letters it points at are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "man",
+       "at": 12
+      },
+      {
+       "words": "gin",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is picking out a man who has had too much to drink.",
+     "definitionFit": "To identify a person is to say what they are called."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fuddled"
+    }
+   }
   },
   {
    "number": 24,
@@ -427,7 +1287,39 @@
     "text": "Country involved in formal talks",
     "enumeration": "5"
    },
-   "solution": "MALTA"
+   "solution": "MALTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "involved in",
+       "at": 8,
+       "note": "involved in means wrapped up within, so the letters lie inside the words it points at"
+      }
+     ],
+     "parts": [
+      {
+       "words": "formal talks",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nation is taking part in official negotiations.",
+     "definitionFit": "It is an island nation in the Mediterranean, south of Sicily."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "involved"
+    }
+   }
   },
   {
    "number": 25,
@@ -447,7 +1339,35 @@
      }
     ]
    },
-   "solution": "FREELOVE"
+   "solution": "FREELOVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unlimited affection?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unlimited affection?",
+       "at": 0,
+       "note": "unlimited suggests having no restrictions, and affection is taken as romance, with no ties to one partner"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has boundless fondness to give.",
+     "walkthrough": "The clue sounds tender, but the phrase it describes is the 1960s idea of relationships without commitment. Each word can also be swapped for a synonym to give the two parts.",
+     "definitionFit": "Sexual relations without marriage or fidelity are affection freed from limits."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Unlimited"
+    }
+   }
   },
   {
    "number": 26,
@@ -461,7 +1381,35 @@
     "text": "Accept as sound",
     "enumeration": "4"
    },
-   "solution": "HEAR"
+   "solution": "HEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Accept as sound",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Accept as sound",
+       "at": 0,
+       "note": "sound is noise here, and accepting it is what the ear does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone agrees that an argument is valid.",
+     "walkthrough": "'Sound' looks like an adjective meaning reliable; it is the noun, something that reaches the ear.",
+     "definitionFit": "To take in sound is to perceive it with the ears."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 27,
@@ -481,7 +1429,35 @@
      }
     ]
    },
-   "solution": "TALKOVER"
+   "solution": "TALKOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No more to discuss?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No more to discuss?",
+       "at": 0,
+       "note": "if nothing remains to be said, the conversation has ended; the same two words also mean to discuss"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A meeting has reached the end of its agenda.",
+     "walkthrough": "The phrase works in two ways: as a verb it means to discuss, and as a statement it says that the conversation is finished.",
+     "definitionFit": "To discuss something is to go through it in conversation, and a finished conversation leaves nothing more to say."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "discuss"
+    }
+   }
   },
   {
    "number": 28,
@@ -495,7 +1471,31 @@
     "text": "Order to start shooting in battle",
     "enumeration": "6"
    },
-   "solution": "ACTION"
+   "solution": "ACTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Order to start shooting",
+      "at": 0,
+      "meaning": "the shooting is done with a camera, and the director shouts this once it is rolling"
+     },
+     {
+      "text": "battle",
+      "at": 27,
+      "meaning": "fighting between armed forces, as in 'killed in ...'"
+     }
+    ],
+    "explanation": {
+     "surface": "An officer commands the troops to open fire.",
+     "walkthrough": "'Fire' is the tempting order; the shooting in the first half is on a film set.",
+     "definitionFit": "A film director calls it to begin a scene, and it is also a word for military combat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shooting"
+    }
+   }
   },
   {
    "number": 29,
@@ -508,6 +1508,53 @@
    "clue": {
     "text": "Employees take ring-road in English town",
     "enumeration": "8"
+   },
+   "solution": "STAFFORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "English town",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "take",
+       "at": 10,
+       "note": "take means pick up, so one piece gains the next on its end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Employees",
+       "at": 0,
+       "gives": "STAFF",
+       "note": "the staff are the people who work for an organisation"
+      },
+      {
+       "words": "ring",
+       "at": 15,
+       "gives": "O",
+       "note": "a ring is a circle, the shape of the letter O"
+      },
+      {
+       "words": "road",
+       "at": 20,
+       "gives": "RD"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Workers drive around a town by its bypass.",
+     "walkthrough": "'Ring-road' looks like one thing, a route circling a town; split it at the hyphen.",
+     "definitionFit": "It is the county town of Staffordshire, in the English Midlands."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ring-road"
+    }
    }
   },
   {
@@ -522,7 +1569,30 @@
     "text": "Building material",
     "enumeration": "6"
    },
-   "solution": "FABRIC"
+   "solution": "FABRIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Building",
+      "at": 0,
+      "meaning": "the structure of a building, its walls, floor and roof"
+     },
+     {
+      "text": "material",
+      "at": 9,
+      "meaning": "cloth or textile"
+     }
+    ],
+    "explanation": {
+     "surface": "A builder's yard has bricks or cement for sale.",
+     "walkthrough": "It reads as one thing, such as brick or cement; cut it in two and each word defines the answer.",
+     "definitionFit": "The word is used for the physical structure of a building, and for cloth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "material"
+    }
+   }
   }
  ]
 }
