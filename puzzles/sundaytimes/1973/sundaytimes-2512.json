@@ -69,11 +69,17 @@
     "answer": "PRUNES",
     "sure": 99,
     "flag": false
+   },
+   "29-across": {
+    "answer": "RASHNESS",
+    "sure": 97,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1422,14 +1428,41 @@
    },
    "length": 6,
    "clue": {
-    "text": "Fastened with a new at us gadget.",
+    "text": "Fastened with a new gadget.",
     "enumeration": "6"
    },
    "solution": "TAGGED",
-   "annotationWithheld": {
-    "why": "Held as \"Fastened with a new at us gadget.\": the stray words \"at us\" look like page-margin OCR noise, with no scan to confirm the printed clue (an anagram of gadget gives TAGGED).",
-    "clue": "Fastened with a new at us gadget.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fastened",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "new",
+       "at": 16,
+       "note": "something new is made afresh, so these letters appear in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gadget",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has done up a coat with the latest device.",
+     "definitionFit": "Something attached with a label or tie has been secured to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "new"
+    }
    }
   },
   {
@@ -1441,14 +1474,32 @@
    },
    "length": 8,
    "clue": {
-    "text": "The quality of being er spotted with impetuosity? te,",
+    "text": "The quality of being spotted with impetuosity?",
     "enumeration": "8"
    },
    "solution": "RASHNESS",
-   "annotationWithheld": {
-    "why": "Held as \"The quality of being er spotted with impetuosity? te,\": the stray \"er\" and \"te,\" look like page-margin OCR noise, with no scan to confirm the printed clue.",
-    "clue": "The quality of being er spotted with impetuosity? te,",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The quality of being spotted",
+      "at": 0,
+      "meaning": "someone with measles has an outbreak of red marks on the skin"
+     },
+     {
+      "text": "impetuosity",
+      "at": 34,
+      "meaning": "acting in haste without thinking of the consequences"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Spotted' suggests being noticed; it means covered in spots, as in measles, and the ending is added to that skin complaint.",
+     "definitionFit": "One half invents a noun for having spots on the skin; the other is the everyday sense of recklessness."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spotted"
+    }
    }
   }
  ]

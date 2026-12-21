@@ -50,7 +50,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -471,7 +472,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "False report about a RE IE C A P A L foul stench rising in A A E M stretch of water",
+    "text": "False report about a foul stench rising in stretch of water",
     "enumeration": "4,4",
     "separators": [
      {
@@ -481,10 +482,67 @@
     ]
    },
    "solution": "LAKEERIE",
-   "annotationWithheld": {
-    "why": "Held as 'False report about a RE IE C A P A L foul stench rising in A A E M stretch of water': stray grid letters run into the clue; probably 'False report about a foul stench rising in stretch of water' (LIE about A + REEK reversed), no scan to confirm",
-    "clue": "False report about a RE IE C A P A L foul stench rising in A A E M stretch of water",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stretch of water",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about can mean surrounding, so one piece goes round the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "False report",
+       "at": 0,
+       "gives": "LIE",
+       "note": "a lie is an untrue account"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 19
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "rising",
+           "at": 33,
+           "note": "in a down clue something rising goes up the grid, so its letters are read from the bottom"
+          }
+         ],
+         "parts": [
+          {
+           "words": "foul stench",
+           "at": 21,
+           "gives": "REEK",
+           "note": "a reek is a strong nasty smell"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone invents a tale that a bad smell is coming off a pond.",
+     "walkthrough": "'About' looks as if it means 'concerning', the subject of the report, but it is a container.",
+     "definitionFit": "It is one of the five Great Lakes of North America, between Canada and the United States."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -896,14 +954,44 @@
    },
    "length": 8,
    "clue": {
-    "text": "Player wants to HENRY S exclude supporter",
+    "text": "Player wants to exclude supporter",
     "enumeration": "8"
    },
    "solution": "BANJOIST",
-   "annotationWithheld": {
-    "why": "Held as 'Player wants to HENRY S exclude supporter': stray 'HENRY S' run into the clue from another column; probably 'Player wants to exclude supporter' (BAN + JOIST), no scan to confirm",
-    "clue": "Player wants to HENRY S exclude supporter",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Player",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "exclude",
+       "at": 16,
+       "gives": "BAN",
+       "note": "to ban someone is to shut them out"
+      },
+      {
+       "words": "supporter",
+       "at": 24,
+       "gives": "JOIST",
+       "note": "a joist is a beam that holds up a floor or ceiling"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A footballer would like a troublesome fan kept out of the ground.",
+     "walkthrough": "'Player' and 'supporter' suggest football; the player is a musician and the supporter is a piece of timber.",
+     "definitionFit": "This musician plucks a stringed instrument common in bluegrass and jazz."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "supporter"
+    }
    }
   },
   {

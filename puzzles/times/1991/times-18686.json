@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1181,14 +1182,43 @@
    },
    "length": 4,
    "clue": {
-    "text": "Hit back and :'t game",
+    "text": "Hit back and get game",
     "enumeration": "4"
    },
    "solution": "GOLF",
-   "annotationWithheld": {
-    "why": "Clue held as 'Hit back and :'t game (4)'; the scan blots the word after 'and', so the clue cannot be given as printed (GOLF is FLOG reversed, but the full text is missing).",
-    "clue": "Hit back and :'t game",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "game",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 4,
+       "note": "back tells you to go in the opposite direction, so the letters are read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hit",
+       "at": 0,
+       "gives": "FLOG",
+       "note": "to flog someone is to strike them, usually with a whip"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone retaliates and wins a game for it.",
+     "definitionFit": "It is a sport, played on a course with clubs and a small ball."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
