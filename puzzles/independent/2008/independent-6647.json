@@ -34,7 +34,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -597,9 +598,9 @@
    },
    "solution": "STMIRREN",
    "annotationWithheld": {
-    "why": "The clue as held is just '16': the rest of its words are missing, so there is no wordplay to explain.",
+    "why": "Scan reads '16 11 The Queen's player canonised?': definition '16 11' (a football eleven), ST (canonised) + MIRREN (The Queen's player, Helen Mirren). The parse is sound, but the filing check refuses the restored text as a clue number run in (ocr_clues.bled), so the clue needs '11' kept through its asPrinted.",
     "clue": "16",
-    "recheck": "the page scan is now shown"
+    "answer": "STMIRREN"
    }
   },
   {
@@ -921,14 +922,49 @@
    },
    "length": 8,
    "clue": {
-    "text": "Brits inclined to drink heavily, touring throw clubs",
+    "text": "Brits inclined to drink heavily, touring clubs",
     "enumeration": "8"
    },
    "solution": "SCOTTISH",
-   "annotationWithheld": {
-    "why": "The clue as held is 'Brits inclined to drink heavily, touring throw clubs': SOTTISH round C gives the answer, but 'throw' does no job and looks like a stray word from the scan.",
-    "clue": "Brits inclined to drink heavily, touring throw clubs",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brits",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "touring",
+       "at": 33,
+       "note": "touring means travelling round, so one part goes about another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "inclined to drink heavily",
+       "at": 6,
+       "gives": "SOTTISH",
+       "note": "sottish means like a sot, a habitual drunkard"
+      },
+      {
+       "words": "clubs",
+       "at": 41,
+       "gives": "C",
+       "note": "C is the abbreviation for clubs, the suit in cards"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Boozy British holidaymakers go from one nightspot to the next.",
+     "definitionFit": "As a plural noun it names the people of one of Britain's nations, north of the English border."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clubs"
+    }
    }
   },
   {
@@ -1449,14 +1485,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "United song written by play?",
+    "text": "United song written by little boy",
     "enumeration": "6"
    },
    "solution": "ALLIED",
-   "annotationWithheld": {
-    "why": "The clue as held is 'United song written by play?': United gives the answer and song gives LIED, but nothing in 'written by play' gives the opening AL, so a word looks misread.",
-    "clue": "United song written by play?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "United",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "written by",
+       "at": 12,
+       "note": "written by means set down beside, so one part stands next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "little boy",
+       "at": 23,
+       "gives": "AL",
+       "note": "Al is a boy's name in its short form, so the name is what is little"
+      },
+      {
+       "words": "song",
+       "at": 7,
+       "gives": "LIED",
+       "note": "a lied is a German art song, such as those of Schubert"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A football chant for a Manchester club was composed by a small child.",
+     "walkthrough": "'United' suggests a football club, but it is an ordinary adjective here.",
+     "definitionFit": "Countries joined by treaty or in a common cause are described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "United"
+    }
    }
   },
   {

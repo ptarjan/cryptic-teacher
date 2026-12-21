@@ -59,11 +59,22 @@
     "answer": "RHINO",
     "sure": 99,
     "flag": false
+   },
+   "9-down": {
+    "answer": "LEFTATTHEPOST",
+    "sure": 96,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "PROM",
+    "sure": 98,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -380,14 +391,60 @@
    },
    "length": 13,
    "clue": {
-    "text": "Great ladies make queer Solution noises in martial music",
+    "text": "Great ladies make queer noises in martial music",
     "enumeration": "13"
    },
    "solution": "MARCHIONESSES",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Great ladies make queer Solution noises in martial music'. The OCR ran words of the adjoining solution grid ('Solution') into it and no scan is cached to show the printed clue; they have no job in the parse.",
-    "clue": "Great ladies make queer Solution noises in martial music",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Great ladies",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "in means one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "martial music",
+       "at": 34,
+       "gives": "MARCHES",
+       "note": "marches are the tunes soldiers step to"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "queer",
+         "at": 18,
+         "note": "queer means odd or out of the ordinary, so the letters fall in an unusual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "noises",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Grand women produce strange sounds during a military band's performance.",
+     "definitionFit": "They are noblewomen ranking between a duchess and a countess, the wives of marquesses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "queer"
+    }
    }
   },
   {
@@ -399,7 +456,7 @@
    },
    "length": 13,
    "clue": {
-    "text": "Like unrelieved sentry or SEDATE A A bad starter",
+    "text": "Like unrelieved sentry or bad starter",
     "enumeration": "4,2,3,4",
     "separators": [
      {
@@ -417,10 +474,28 @@
     ]
    },
    "solution": "LEFTATTHEPOST",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Like unrelieved sentry or SEDATE A A bad starter'. The OCR ran words of the adjoining solution grid ('SEDATE A A') into it and no scan is cached to show the printed clue; they have no job in the parse.",
-    "clue": "Like unrelieved sentry or SEDATE A A bad starter",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like unrelieved sentry",
+      "at": 0,
+      "meaning": "a guard whose replacement never comes is still standing at his station"
+     },
+     {
+      "text": "bad starter",
+      "at": 26,
+      "meaning": "'Like' carries over to this half: a horse slow away is beaten from the very beginning of the race"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two halves use two senses of one word: the place where a soldier stands guard, and the marker where a race begins.",
+     "definitionFit": "A guard nobody replaces stays on at his station, and a runner slow to get away is beaten from the off."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "starter"
+    }
    }
   },
   {
@@ -744,14 +819,43 @@
    },
    "length": 8,
    "clue": {
-    "text": "He adapts the music to A MEDIA MI A F-Forest Warden",
+    "text": "He adapts the music to A F-Forest Warden",
     "enumeration": "8"
    },
    "solution": "ARRANGER",
-   "annotationWithheld": {
-    "why": "Clue as held: 'He adapts the music to A MEDIA MI A F-Forest Warden'. The OCR ran words of the adjoining solution grid ('A MEDIA MI A', of which one A may belong to the clue) into it and no scan is cached to show the printed clue; they have no job in the parse.",
-    "clue": "He adapts the music to A MEDIA MI A F-Forest Warden",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He adapts the music",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 23,
+       "gives": "A"
+      },
+      {
+       "words": "F-Forest Warden",
+       "at": 25,
+       "gives": "RRANGER",
+       "note": "a ranger looks after a forest; the stammered first letter in the clue shows that the word's own first letter is said twice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician reworks a tune for a stuttering woodland keeper.",
+     "walkthrough": "'F-Forest' is a stammer, and it passes to the warden's title: the first letter comes twice.",
+     "definitionFit": "This musician reworks a piece for different instruments or voices."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "F-Forest"
+    }
    }
   },
   {
@@ -1091,14 +1195,31 @@
    },
    "length": 4,
    "clue": {
-    "text": "Concert along the sea-front EARTHY 1D",
+    "text": "Concert along the sea-front",
     "enumeration": "4"
    },
    "solution": "PROM",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Concert along the sea-front EARTHY 1D'. The OCR ran words of the adjoining solution grid ('EARTHY 1D') into it and no scan is cached to show the printed clue; they have no job in the parse.",
-    "clue": "Concert along the sea-front EARTHY 1D",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Concert",
+      "at": 0,
+      "meaning": "one of the summer evenings of classical music at the Royal Albert Hall in London, where some of the audience stand"
+     },
+     {
+      "text": "along the sea-front",
+      "at": 8,
+      "meaning": "short for the paved walk beside the beach at a British resort, or a stroll taken there"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one event, music by the beach; cut it in two and each half points to the same short word.",
+     "definitionFit": "Both are shortened from promenade: a classical music evening with standing room, and a walk beside the beach at a British resort."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "along"
+    }
    }
   },
   {

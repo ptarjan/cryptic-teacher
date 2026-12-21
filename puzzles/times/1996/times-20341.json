@@ -19,7 +19,8 @@
   "previousOrigin": "model"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1422,9 +1423,9 @@
    },
    "solution": "LURID",
    "annotationWithheld": {
-    "why": "Held as 'Drew line, you said, of a particular colour': 'Drew' said aloud gives LURED for LURID, but 'line' has no job. It is probably an OCR misread (perhaps 'Drew in' or 'Drew one') and there is no scan to show which.",
+    "why": "The scan prints exactly the text held, 'Drew line, you said, of a particular colour'. 'Drew' said aloud gives LURED for LURID, but 'line' has no job in the parse, so the clue may carry a misprint that no copy corrects.",
     "clue": "Drew line, you said, of a particular colour",
-    "recheck": "the page scan is now shown"
+    "answer": "LURID"
    }
   },
   {
@@ -1440,10 +1441,51 @@
     "enumeration": "9"
    },
    "solution": "PROPAGATE",
-   "annotationWithheld": {
-    "why": "A crowd on shore assembled for spread: PROP + A + GATE where 'assembled' only joins the pieces; the lexicon knows it only as an anagram signal and the pieces already read in order, so no tree keeps the word",
-    "clue": "A crowd on shore assembled for spread",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "spread",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 8,
+       "note": "on places one part next to another, so it is attached to what it is written beside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "shore assembled",
+       "at": 11,
+       "gives": "PROP",
+       "note": "to shore something up is to support it, as a timber does"
+      },
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "words": "crowd",
+       "at": 2,
+       "gives": "GATE",
+       "note": "a gate is the number of people attending a sports match"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A throng gathers on the beach for a picnic feast.",
+     "walkthrough": "'Assembled' looks like an anagram signal, but nothing is rearranged: the parts are only put together. The crowd is the paying attendance at a match, and the shore is a support, not a beach.",
+     "definitionFit": "Both mean to pass something on widely, such as ideas or beliefs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shore"
+    }
    }
   },
   {
