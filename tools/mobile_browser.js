@@ -8,7 +8,7 @@
 //
 // Serves the repo root on an ephemeral port, drives Chromium over the DevTools
 // protocol (Node's global WebSocket, so no npm dependency). withPhone resolves
-// to false, after saying why, when there is no Chromium: callers skip.
+// to false, after saying why, when there is no Chromium: callers skip (in CI it throws).
 "use strict";
 const fs = require("fs");
 const os = require("os");
@@ -31,6 +31,8 @@ function findChromium() {
 
 async function withPhone(body) {
   const bin = findChromium();
+  // CI has both; skipped there (Node 20 has no WebSocket), these tests passed for weeks having run nothing.
+  if ((!bin || typeof WebSocket !== "function") && process.env.GITHUB_ACTIONS) throw new Error(`no ${bin ? "global WebSocket: Node 22 or later has one" : "Chromium"}`);
   if (!bin || typeof WebSocket !== "function") { console.log("SKIP: no Chromium (set CHROMIUM) or no global WebSocket"); return false; }
   // puzzles/idx is generated, as for fake_dom; a rebuild reads every puzzle
   // file (minutes), so one already on disk is used as it is, unless its shims
