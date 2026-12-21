@@ -125,14 +125,75 @@
    },
    "length": 8,
    "clue": {
-    "text": "Mammal, large one that's all gone crazy inside -…",
+    "text": "Mammal, large one that's almost gone crazy inside",
     "enumeration": "8"
    },
    "solution": "MONGOOSE",
-   "annotationWithheld": {
-    "why": "Held as 'Mammal, large one that's all gone crazy inside -…': the wordplay needs 'almost gone' (GON) where the OCR has 'all gone', a change of more than three letters; fsolver lists 'almost', but the scan does not show the puzzle page.",
-    "clue": "Mammal, large one that's all gone crazy inside -…",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mammal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 43,
+       "note": "inside says one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "large one",
+       "at": 8,
+       "gives": "MOOSE",
+       "note": "a moose is a large mammal, picking up the clue's first word"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "crazy",
+         "at": 37,
+         "note": "crazy means wild or disordered, so the letters lose their usual order"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "almost",
+           "at": 25,
+           "note": "almost means not quite completely, so the final letter is left off"
+          }
+         ],
+         "parts": [
+          {
+           "words": "gone",
+           "at": 32
+          },
+          {
+           "gives": "E"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A big beast has very nearly lost its mind indoors.",
+     "walkthrough": "'One' points back to 'Mammal', so the large one is a second animal, wrapped round the rest.",
+     "definitionFit": "A small, quick carnivore of Africa and Asia, famous for killing snakes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gone"
+    }
    }
   },
   {
