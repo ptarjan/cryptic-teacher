@@ -104,7 +104,7 @@ const assert = (ok, msg) => { if (!ok) fails.push(msg); };
     const note = await until("/offline/.test(document.getElementById('picker-note').textContent) && document.getElementById('picker-note').textContent", 20000);
     assert(note && note.includes(`${second} puzzles saved on this device`), "offline, the Library says it lists the saved puzzles: " + note);
     // The older saved puzzles' rows are read off the device after the first draw.
-    await until(`document.querySelectorAll('#picker-list li').length + Number((document.getElementById('picker-more').textContent.match(/(\\d+) more match/) || [0, 0])[1]) >= ${ready}`, 20000);
+    await until(`document.querySelectorAll('#picker-list li').length + Number((document.getElementById('picker-more').textContent.match(/(\\d+) more match/) || [0, 0])[1]) >= ${second}`, 20000);
     const list = await ev(`(() => {
       const li = [...document.querySelectorAll('#picker-list li')];
       const below = Number((document.getElementById('picker-more').textContent.match(/(\\d+) more match/) || [0, 0])[1]);
@@ -112,7 +112,7 @@ const assert = (ok, msg) => { if (!ok) fails.push(msg); };
     })()`);
     assert(list.drawn > 1, "offline, the Library lists puzzles: " + JSON.stringify(list));
     assert(list.unsaved === 0, "every puzzle listed offline is a saved one: " + JSON.stringify(list));
-    assert(list.drawn + list.below === ready, `every saved puzzle but the finished one is listed: ${list.drawn}+${list.below} vs ${ready}`);
+    assert(list.drawn + list.below === second, `every saved puzzle is listed: ${list.drawn}+${list.below} vs ${second}`);
 
     // One that is not already open: it opens and is playable.
     const before = await ev("document.getElementById('puzzle-title').textContent");
