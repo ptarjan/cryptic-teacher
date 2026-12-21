@@ -460,17 +460,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "European's son expelled from pul lie school",
-    "enumeration": "7",
-    "asPrinted": [
-     "pul"
-    ]
+    "text": "European's son expelled from public school",
+    "enumeration": "7"
    },
    "solution": "ETONIAN",
-   "annotationWithheld": {
-    "why": "European's son expelled from pul lie school (7): OCR split 'public' into 'pul lie'; parse is ESTONIAN less S, def 'from public school', but the checker cannot record a two-token-to-one correction (asPrinted shape error)",
-    "clue": "European's son expelled from pul lie school",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from public school",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "expelled",
+       "at": 15,
+       "note": "expelled means thrown out, so something is removed from a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "European's",
+       "at": 0,
+       "gives": "ESTONIAN",
+       "note": "someone from Tallinn, on the Baltic coast, is one kind of European"
+      },
+      {
+       "words": "son",
+       "at": 11,
+       "gives": "S",
+       "note": "S is the abbreviation for son, as used in family trees"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boy from a Continental family has been thrown out of his fee-paying school.",
+     "walkthrough": "The surface runs 'expelled from public school' together, but the clue divides after 'expelled'. In Britain a public school is, confusingly, a private fee-paying one.",
+     "definitionFit": "Eton College, near Windsor, is a famous English fee-paying school, and the adjective describes someone who belongs to it or was educated there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "expelled"
+    }
    }
   },
   {
