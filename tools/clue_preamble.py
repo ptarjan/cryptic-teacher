@@ -214,8 +214,9 @@ def stack_over(words, heading, window):
     """[(y0, text)] the preamble's lines of one reader, top down (possibly none): `words` its (x0, y0, x1, y1, text) boxes,
     `heading` the (y0, y1, x0, x1, text) line of the ACROSS heading, `window` the (x0, x1) of the column it heads. A note
     printed over both columns (full_width) stands where it has more lines than the heading column's stack. The note is
-    flush with the clue column (PREAMBLE_COLUMN) or, where none is, with the heading."""
-    return _stack_over(words, heading, window, True) or _stack_over(words, heading, window, False)
+    flush with the clue column (PREAMBLE_COLUMN) or with the heading: the longer stack stands (one cut short by the other's edge is a part)."""
+    col, head = _stack_over(words, heading, window, True), _stack_over(words, heading, window, False)
+    return head if sum(len(t) for _, t in head) > sum(len(t) for _, t in col) else col
 
 
 def _stack_over(words, heading, window, column):
