@@ -163,6 +163,7 @@ def main():
     # not read it; the ones in FILE (tests/needs_index.txt) start as soon as it is made.
     ap.add_argument("--late", metavar="FILE")
     ap.add_argument("--build", metavar="COMMAND")
+    ap.add_argument("--failed", metavar="OUT", help="write the scripts that failed to OUT, one a line")
     args = ap.parse_args()
     if bool(args.late) != bool(args.build):
         ap.error("--late and --build go together")
@@ -244,6 +245,8 @@ def main():
         print("the scripts left the working tree changed:")
         print(after)
         failed.append("(a script left the working tree dirty)")
+    if args.failed:
+        Path(args.failed).write_text("".join(f"{i}\n" for i in failed), encoding="utf-8")
     if failed:
         print(f"FAILED: {len(failed)}")
         for item in failed:
