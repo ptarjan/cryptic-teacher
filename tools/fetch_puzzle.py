@@ -3933,6 +3933,27 @@ def reindex():
         return _reindex()
 
 
+#: The command that ends once the browser's puzzle files (the shims) are in puzzles/, set where they are still
+#: being unpacked when the reindex starts (tools/ci_corpus_index.sh). Only the index's own rows read or write a
+#: shim, so the difficulty rows and the view digests, half the work of a warm run, are done before it is asked.
+SHIMS_WAIT = "CT_SHIMS_WAIT"
+
+
+def _scores(scoped=False):
+    """(every puzzle's rating, the SNITCH ranges a badge quotes); ({}, {}) for a scoped index or when they cannot be had."""
+    try:
+        if scoped:
+            raise RuntimeError("scoped index")
+        from difficulty import all_scores, snitch_ranges
+        ratings = all_scores()
+        # The NITCH each band's SNITCH-rated Times puzzles typically got,
+        # which a Times badge quotes; recomputed from the ratings every time.
+        return ratings, snitch_ranges(ratings)
+    except Exception as err:  # any raise: the index is written without ratings, never not at all
+        print(f"difficulty scoring skipped: {type(err).__name__}: {err}")
+        return {}, {}
+
+
 def _reindex():
     """Rebuild puzzles/index.json and puzzles/idx/ from the puzzle files on disk.
 
@@ -3951,6 +3972,12 @@ def _reindex():
     only = {i for i in os.environ.get("CT_REINDEX_IDS", "").split(",") if i}
     _phase("start")
     import row_cache
+    scored = None
+    if os.environ.get(SHIMS_WAIT) and not only:
+        scored = _scores()
+        _phase("difficulty, before the shims")
+        subprocess.run(os.environ[SHIMS_WAIT], shell=True, check=True, stdout=sys.stderr)
+        _phase("waiting for the shims")
     if only:
         puzzles = [index_row(f) for f in puzzle_files() if f.stem in only]
     else:
@@ -3961,17 +3988,7 @@ def _reindex():
                                  max_miss=None if full_reindex_allowed() else FULL_SCAN_MISSES)
         except row_cache.TooManyMisses as err:
             raise SystemExit(f"refusing a local full scan: {err}.\n{FULL_SCAN_ADVICE}")
-    try:
-        if only:
-            raise RuntimeError("scoped index")
-        from difficulty import all_scores, snitch_ranges
-        ratings = all_scores()
-        # The NITCH each band's SNITCH-rated Times puzzles typically got,
-        # which a Times badge quotes; recomputed from the ratings every time.
-        snitch = snitch_ranges(ratings)
-    except Exception as err:  # any raise: the index is written without ratings, never not at all
-        print(f"difficulty scoring skipped: {type(err).__name__}: {err}")
-        ratings, snitch = {}, {}
+    ratings, snitch = scored or _scores(scoped=bool(only))
     _phase("rows and difficulty")
 
     big = puzzle_tags.big_grids([(row["id"], row["series"], row.pop("area")) for row in puzzles])

@@ -15,6 +15,9 @@
 # Pushes of puzzle data alone (the burn) do not start this: check.yml checks them,
 # and dispatches this when its verdict is `full`.
 #
+# All run on Arm runners but the shard that drives a real Chrome, which that image lacks (`test`, below,
+# says why; lab runs 50926144220 and 50927842126, 21 Dec, ran every check of the other jobs there).
+#
 # A test is wired in by being named tests/test_*.{sh,js,py} or tools/*_test.{sh,js}
 # (tests/test_ci_coverage.js). None needs a credential or the network: every `run:`
 # step in a job that runs repo code goes through .github/offline.sh.
@@ -55,7 +58,7 @@ concurrency:
 jobs:
   generated:
     name: generated files are current
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 25
     defaults:
       run:
@@ -204,7 +207,7 @@ jobs:
   # puzzle file; a runner of its own gives each all four.
   integrity:
     name: puzzle integrity
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 40   # 7 usually; a slow disk with every row to make again took over 25
     defaults:
       run:
@@ -262,7 +265,7 @@ jobs:
 
   smoke:
     name: smoke test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 20   # a cold index (6 min) + the smoke deadline (7) + setup
     defaults:
       run:
@@ -320,7 +323,8 @@ jobs:
       - &smoke-index
         name: Build the corpus index
         run: |
-          bash tools/cache_bg.sh wait restore rows shims
+          bash tools/cache_bg.sh wait restore rows
+          export CT_SHIMS_WAIT="bash tools/cache_bg.sh wait restore shims"
           bash tools/ci_corpus_index.sh 2>&1 | tee "$RUNNER_TEMP/index.log"
       # A push that moves the code the index's rows are keyed by leaves every job that builds the index to
       # make all ~111,000 (7 minutes), and the next push's too, until a deploy saves them, which waits for
@@ -380,7 +384,7 @@ jobs:
 
   pages:
     name: built pages and social cards
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 20   # a cold index (6 min) + bounded pages (2) + setup
     defaults:
       run:
@@ -513,7 +517,7 @@ jobs:
           index=()
           if [ -s "$RUNNER_TEMP/late" ]; then
             index=(--late "$RUNNER_TEMP/late"
-              --build "bash -c 'bash tools/cache_bg.sh wait restore shims && bash tools/ci_corpus_index.sh'")
+              --build "env 'CT_SHIMS_WAIT=bash tools/cache_bg.sh wait restore shims' bash tools/ci_corpus_index.sh")
           else
             export CT_INDEX_BUILDING=1   # tools/reindex.js: one that wants it fails and says so, and never builds its own
           fi

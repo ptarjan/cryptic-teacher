@@ -3,6 +3,8 @@
 # index. A script of its own so tests.yml's corpus tier can start it in the background
 # and run the scripts that do not read its output meanwhile.
 # Needs the restored caches (the action restores them first) and the toolchain.
+# CT_SHIMS_WAIT: a command that ends once the shims are unpacked, for a caller whose restore of them still
+# runs; the reindex does what needs none of them first (fetch_puzzle.SHIMS_WAIT).
 # STORE_STATS non-empty: print what the restored row store holds (reads all of it).
 set -euo pipefail
 export CT_ROW_TIMES=1
@@ -40,7 +42,7 @@ fi
 t0=$SECONDS
 python3 tools/build_abbreviations.py &
 abbr=$!
-bash tools/cache_tar.sh unpack .shim-cache.tar
+[ -n "${CT_SHIMS_WAIT:-}" ] || bash tools/cache_tar.sh unpack .shim-cache.tar
 wait "$abbr"
 echo "(shim unpack and abbreviations, side by side: $((SECONDS - t0))s)"
 python3 tools/fetch_puzzle.py --reindex
