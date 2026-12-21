@@ -15,8 +15,54 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 31 answers the paper printed",
+  "printed": {
+   "1-across": "BITTERSWEET",
+   "2-down": "IRON",
+   "3-down": "TOME",
+   "4-down": "RANCOUR",
+   "5-down": "WILL",
+   "6-down": "EXCUSED",
+   "7-down": "PERIPATETIC",
+   "8-down": "DEERSTALKER",
+   "9-across": "HERE",
+   "10-across": "COMMONPLACE",
+   "11-across": "LIAR",
+   "12-down": "CONFEDERATE",
+   "13-down": "STRAIGHTWAY",
+   "14-across": "OCTOPUS",
+   "15-down": "SORTS",
+   "16-across": "SERVANT",
+   "16-down": "SEDAN",
+   "17-across": "ROBED",
+   "18-across": "FLAT",
+   "20-across": "ATLAS",
+   "20-down": "ARABIAN",
+   "21-down": "SIXTEEN",
+   "22-across": "DIGGERS",
+   "23-across": "NITRIDE",
+   "24-across": "RITE",
+   "25-down": "SOMA",
+   "26-down": "MINT",
+   "27-down": "UNDO",
+   "28-across": "DISOBEDIENT",
+   "29-across": "THAW",
+   "30-across": "INCARNATION"
+  },
+  "looked": {
+   "19-across": {
+    "answer": "DEAL",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,7 +82,31 @@
      }
     ]
    },
-   "solution": "BITTERSWEET"
+   "solution": "BITTERSWEET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coward's production",
+      "at": 0,
+      "meaning": "Noël Coward wrote and staged a famous operetta in 1929"
+     },
+     {
+      "text": "of a lemon mousse",
+      "at": 20,
+      "meaning": "describes a pudding that is sharp and sugary at once"
+     }
+    ],
+    "explanation": {
+     "surface": "A timid person has whipped up a citrus pudding.",
+     "walkthrough": "The capital hides nothing at the start of a clue: this is Noël Coward, the English playwright, whose operetta has a two-word title.",
+     "definitionFit": "Noël Coward's 1929 operetta was called Bitter Sweet, and a lemon pudding tastes both tart and sugary."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Coward's"
+    }
+   }
   },
   {
    "number": 2,
@@ -50,7 +120,29 @@
     "text": "Metal press",
     "enumeration": "4"
    },
-   "solution": "IRON"
+   "solution": "IRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Metal",
+      "at": 0,
+      "meaning": "a common element, chemical symbol Fe"
+     },
+     {
+      "text": "press",
+      "at": 6,
+      "meaning": "to smooth clothes with a hot appliance"
+     }
+    ],
+    "explanation": {
+     "surface": "A machine for stamping or squeezing metal.",
+     "definitionFit": "It is the element Fe, and also a verb for smoothing the creases out of clothes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "press"
+    }
+   }
   },
   {
    "number": 3,
@@ -64,7 +156,37 @@
     "text": "Egotistic dedication by a long winded author",
     "enumeration": "4"
    },
-   "solution": "TOME"
+   "solution": "TOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "by a long winded author",
+      "at": 21,
+      "note": "describes the kind of book such a writer turns out"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "TO ME",
+     "parts": [
+      {
+       "words": "Egotistic dedication",
+       "at": 0,
+       "note": "a book's opening inscription, if the writer named only themselves"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A windy writer inscribes a book with great vanity.",
+     "walkthrough": "The dedication is the line at the front of a book, here addressed by the writer to the writer.",
+     "definitionFit": "A long-winded writer produces a large, heavy book."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dedication"
+    }
+   }
   },
   {
    "number": 4,
@@ -78,7 +200,54 @@
     "text": "Bitterness went swiftly with timeless courage",
     "enumeration": "7"
    },
-   "solution": "RANCOUR"
+   "solution": "RANCOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bitterness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "went swiftly",
+       "at": 11,
+       "gives": "RAN",
+       "note": "ran means moved fast on foot"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "timeless",
+         "at": 29,
+         "note": "timeless means lacking time, so a word for a long period is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "courage",
+         "at": 38
+        },
+        {
+         "gives": "AGE"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Resentment vanished quickly in the face of eternal bravery.",
+     "walkthrough": "'Timeless' reads as 'eternal', but here it is literal: without a stretch of time, an age.",
+     "definitionFit": "Both mean deep, long-held ill feeling towards someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "timeless"
+    }
+   }
   },
   {
    "number": 5,
@@ -92,7 +261,35 @@
     "text": "A promising future",
     "enumeration": "4"
    },
-   "solution": "WILL"
+   "solution": "WILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A promising future",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A promising future",
+       "at": 0,
+       "note": "read it as grammar: the auxiliary verb that forms the future tense and can also express a promise"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has excellent prospects ahead.",
+     "walkthrough": "The future is the tense of a verb, and 'promising' is what a speaker does when using it.",
+     "definitionFit": "The auxiliary verb in 'I will' both makes a promise and forms the future tense."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "future"
+    }
+   }
   },
   {
    "number": 6,
@@ -106,7 +303,46 @@
     "text": "Point ninety accustomed to being overlooked",
     "enumeration": "7"
    },
-   "solution": "EXCUSED"
+   "solution": "EXCUSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "overlooked",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Point",
+       "at": 0,
+       "gives": "E",
+       "note": "E is east, a point of the compass"
+      },
+      {
+       "words": "ninety",
+       "at": 6,
+       "gives": "XC",
+       "note": "XC is ninety in Roman numerals"
+      },
+      {
+       "words": "accustomed",
+       "at": 13,
+       "gives": "USED",
+       "note": "used, as in used to the cold, means accustomed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Item number ninety is quite resigned to nobody noticing it.",
+     "definitionFit": "A fault that is overlooked is pardoned or let pass."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "overlooked"
+    }
+   }
   },
   {
    "number": 7,
@@ -120,7 +356,47 @@
     "text": "Pedestrian fairy with head twitch",
     "enumeration": "11"
    },
-   "solution": "PERIPATETIC"
+   "solution": "PERIPATETIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pedestrian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fairy",
+       "at": 11,
+       "gives": "PERI",
+       "note": "a peri is a fairy of Persian mythology"
+      },
+      {
+       "words": "head",
+       "at": 22,
+       "gives": "PATE",
+       "note": "pate is an old or humorous word for the head"
+      },
+      {
+       "words": "twitch",
+       "at": 27,
+       "gives": "TIC",
+       "note": "a tic is an involuntary muscle spasm"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sprite with a nervous jerk of the head goes along on foot.",
+     "walkthrough": "'Pedestrian' is an adjective here, not a person on the pavement.",
+     "definitionFit": "Both describe going about on foot, as Aristotle did while teaching."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pedestrian"
+    }
+   }
   },
   {
    "number": 8,
@@ -140,7 +416,35 @@
      }
     ]
    },
-   "solution": "DEERSTALKER"
+   "solution": "DEERSTALKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's after more than just a tongue of venison",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He's after more than just a tongue of venison",
+       "at": 0,
+       "note": "someone in pursuit of the whole live animal; the tongue is also what the creature would speak with"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hungry diner wants a bigger helping of game than one small cut.",
+     "walkthrough": "'After' means hunting. Cut the answer one letter later than its hyphen and the second part is a speaker, which is the 'tongue' of the venison animal.",
+     "definitionFit": "Someone hunting stags on foot wants the entire beast, not one cut of its meat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "after"
+    }
+   }
   },
   {
    "number": 9,
@@ -154,7 +458,42 @@
     "text": "Just not there",
     "enumeration": "4"
    },
-   "solution": "HERE"
+   "solution": "HERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just not there",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Just not",
+       "at": 0,
+       "note": "just not means narrowly failing to be, so only part of what comes next is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "there",
+       "at": 9
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Something is very slightly absent from its place.",
+     "walkthrough": "The whole clue is also the definition: this place, as opposed to that one.",
+     "definitionFit": "It names this place, where the speaker is, as opposed to that place over yonder."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Just"
+    }
+   }
   },
   {
    "number": 10,
@@ -168,7 +507,36 @@
     "text": "Heath, maybe, makes a platitudinous remark",
     "enumeration": "11"
    },
-   "solution": "COMMONPLACE"
+   "solution": "COMMONPLACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a platitudinous remark",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "COMMON PLACE",
+     "parts": [
+      {
+       "words": "Heath, maybe",
+       "at": 0,
+       "note": "a heath is open public land, one example of a site of that shared kind"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Edward Heath, the Prime Minister, perhaps says something trite.",
+     "walkthrough": "In October 1972 Edward Heath was the British Prime Minister, so readers would think of the politician; it is the open land.",
+     "definitionFit": "As a noun it is a trite saying, something everybody has heard before."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Heath"
+    }
+   }
   },
   {
    "number": 11,
@@ -182,7 +550,44 @@
     "text": "The sound of a lyre is an incredible one",
     "enumeration": "4"
    },
-   "solution": "LIAR"
+   "solution": "LIAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an incredible one",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "LIAR",
+     "indicators": [
+      {
+       "text": "The sound of",
+       "at": 0,
+       "note": "the sound of something is what the ear catches, so spelling is ignored"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a lyre",
+       "at": 13,
+       "gives": "LYRE",
+       "note": "a lyre is a small harp of ancient Greece"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient harp makes an amazing noise.",
+     "walkthrough": "'Incredible' is meant literally: not to be believed.",
+     "definitionFit": "Someone who tells untruths cannot be believed, so is literally incredible."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "incredible"
+    }
+   }
   },
   {
    "number": 12,
@@ -193,10 +598,62 @@
    },
    "length": 11,
    "clue": {
-    "text": "surrounded by a recent foe disposed to oppose the Yankees",
+    "text": "500 surrounded by a recent foe disposed to oppose the Yankees",
     "enumeration": "11"
    },
-   "solution": "CONFEDERATE"
+   "solution": "CONFEDERATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to oppose the Yankees",
+      "at": 40,
+      "note": "describes the side that fought the North in the American Civil War"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "surrounded by",
+       "at": 4,
+       "note": "surrounded by means enclosed on both sides, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disposed",
+         "at": 31,
+         "note": "disposed can mean arranged or set out, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a recent foe",
+         "at": 18
+        }
+       ]
+      },
+      {
+       "words": "500",
+       "at": 0,
+       "gives": "D",
+       "note": "D is 500 in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Five hundred men are encircled by a new enemy hostile to the Americans.",
+     "walkthrough": "'Disposed to oppose' reads as one phrase meaning inclined to; split it, and 'disposed' belongs to the wordplay. The Yankees are the Northern side in the American Civil War.",
+     "definitionFit": "The Southern side fought the Northern states in the American Civil War."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disposed"
+    }
+   }
   },
   {
    "number": 13,
@@ -210,7 +667,31 @@
     "text": "In the past immediately applicable to a Roman road",
     "enumeration": "11"
    },
-   "solution": "STRAIGHTWAY"
+   "solution": "STRAIGHTWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In the past immediately",
+      "at": 0,
+      "meaning": "an old-fashioned adverb meaning at once"
+     },
+     {
+      "text": "applicable to a Roman road",
+      "at": 24,
+      "meaning": "such a road famously runs without bends"
+     }
+    ],
+    "explanation": {
+     "surface": "A rule once applied at once to an ancient highway.",
+     "walkthrough": "'In the past' marks the adverb as archaic. Roman roads in Britain are known for running directly from place to place.",
+     "definitionFit": "It is an archaic adverb for at once, and read as two words it describes a route with no bends."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "past"
+    }
+   }
   },
   {
    "number": 14,
@@ -225,7 +706,42 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "OCTOPUS"
+   "solution": "OCTOPUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one in deep waters",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Thirty-one days'",
+       "at": 0,
+       "gives": "OCT",
+       "note": "Oct is short for October, a month of that length"
+      },
+      {
+       "words": "work",
+       "at": 17,
+       "gives": "OPUS",
+       "note": "an opus is a work, especially a piece of music"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in serious trouble faces a month of toil.",
+     "walkthrough": "'In deep waters' suggests a person in difficulty, but it is literal. The month is one of seven of that length; the puzzle appeared in it.",
+     "definitionFit": "This eight-armed creature lives in the sea."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "waters"
+    }
+   }
   },
   {
    "number": 15,
@@ -239,7 +755,29 @@
     "text": "Puts in order various kinds",
     "enumeration": "5"
    },
-   "solution": "SORTS"
+   "solution": "SORTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Puts in order",
+      "at": 0,
+      "meaning": "a verb: arranges things by type"
+     },
+     {
+      "text": "various kinds",
+      "at": 14,
+      "meaning": "a plural noun: types or varieties"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone tidies up all manner of things.",
+     "definitionFit": "As a verb it means arranges or classifies, and as a plural noun it means types."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 16,
@@ -253,7 +791,58 @@
     "text": "One who ministers to Virginia in stern fashion",
     "enumeration": "7"
    },
-   "solution": "SERVANT"
+   "solution": "SERVANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who ministers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 30,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "fashion",
+         "at": 39,
+         "note": "to fashion is to mould or shape, so the letters are reworked"
+        }
+       ],
+       "parts": [
+        {
+         "words": "stern",
+         "at": 33
+        }
+       ]
+      },
+      {
+       "words": "Virginia",
+       "at": 21,
+       "gives": "VA",
+       "note": "VA is the postal abbreviation for the American state of Virginia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strict clergyman attends to a woman called Virginia.",
+     "walkthrough": "'Ministers' is a verb here, so no clergyman is needed, and Virginia is the state, not a woman.",
+     "definitionFit": "To minister to someone is to attend to their needs, as a domestic worker does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ministers"
+    }
+   }
   },
   {
    "number": 16,
@@ -267,7 +856,41 @@
     "text": "Litter produced by untidy Danes",
     "enumeration": "5"
    },
-   "solution": "SEDAN"
+   "solution": "SEDAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Litter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "produced by untidy",
+       "at": 7,
+       "note": "untidy means disordered, so the result is made by putting letters out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Danes",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Messy Scandinavians have dropped their rubbish.",
+     "walkthrough": "The litter is not rubbish but a chair carried on poles by bearers.",
+     "definitionFit": "A litter is a seat or couch carried on poles, like the enclosed chair of the 17th and 18th centuries."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Litter"
+    }
+   }
   },
   {
    "number": 17,
@@ -281,7 +904,51 @@
     "text": "Going to the bathroom? Or back to bed",
     "enumeration": "5"
    },
-   "solution": "ROBED"
+   "solution": "ROBED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Going to the bathroom",
+      "at": 0,
+      "note": "describes how someone may be dressed on the way to a bath"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 26,
+         "note": "back means returning the way it came, so the letters run from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Or",
+         "at": 23
+        }
+       ]
+      },
+      {
+       "words": "bed",
+       "at": 34
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone up in the night wonders whether to use the toilet or go to sleep again.",
+     "walkthrough": "'Back to bed' reads as one phrase; split it, as 'back' acts on the word before it.",
+     "definitionFit": "Someone on the way to a bath is likely to be wearing a dressing gown."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 18,
@@ -295,7 +962,29 @@
     "text": "Uninteresting accommodation",
     "enumeration": "4"
    },
-   "solution": "FLAT"
+   "solution": "FLAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Uninteresting",
+      "at": 0,
+      "meaning": "dull, lacking life or sparkle"
+     },
+     {
+      "text": "accommodation",
+      "at": 14,
+      "meaning": "the usual British word for an apartment"
+     }
+    ],
+    "explanation": {
+     "surface": "The lodgings are rather dull.",
+     "definitionFit": "It means dull or lifeless, and it is also the British word for an apartment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "accommodation"
+    }
+   }
   },
   {
    "number": 19,
@@ -308,6 +997,30 @@
    "clue": {
     "text": "Distribute cards on the old kitchen table perhaps",
     "enumeration": "4"
+   },
+   "solution": "DEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Distribute cards",
+      "at": 0,
+      "meaning": "to hand them out to the players in a game"
+     },
+     {
+      "text": "on the old kitchen table perhaps",
+      "at": 17,
+      "meaning": "names the plain pine wood that may be found on such furniture"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone starts a card game on battered family furniture.",
+     "walkthrough": "The clue reads as one scene, but the old table is there for its timber: plain softwood boards, once usual for British kitchen furniture.",
+     "definitionFit": "It means to give out cards to players, and it is also the pine or fir wood of old kitchen tables."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "table"
+    }
    }
   },
   {
@@ -322,7 +1035,53 @@
     "text": "A retired sailor may reminisce over it",
     "enumeration": "5"
    },
-   "solution": "ATLAS"
+   "solution": "ATLAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A retired sailor may reminisce over it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "retired",
+         "at": 2,
+         "note": "retired can mean withdrawn or gone back, so the letters are taken backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sailor",
+         "at": 10,
+         "gives": "SALT",
+         "note": "a salt is an experienced sailor"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "An old seaman thinks fondly about his voyages.",
+     "walkthrough": "The first three words give the wordplay, and the whole clue describes the book in which old voyages can be traced.",
+     "definitionFit": "It is a book of maps, in which an old seafarer could trace past voyages."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "retired"
+    }
+   }
   },
   {
    "number": 20,
@@ -336,7 +1095,40 @@
     "text": "Ban aria composed for Scheherezade, for instance",
     "enumeration": "7"
    },
-   "solution": "ARABIAN"
+   "solution": "ARABIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scheherezade, for instance",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "composed",
+       "at": 9,
+       "note": "composed means put together, so the letters are assembled in a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ban aria",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone forbids an operatic song written for the storytelling queen.",
+     "walkthrough": "Rimsky-Korsakov's Scheherazade makes 'aria' and 'composed' look musical; the clue needs the storyteller herself.",
+     "definitionFit": "Scheherazade is the storyteller of the Thousand and One Nights, also known as the Arabian Nights."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "composed"
+    }
+   }
   },
   {
    "number": 21,
@@ -350,7 +1142,32 @@
     "text": "Sweet age",
     "enumeration": "7"
    },
-   "solution": "SIXTEEN"
+   "solution": "SIXTEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sweet age",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sweet age",
+       "at": 0,
+       "note": "the birthday traditionally paired with the adjective sweet, as in the Neil Sedaka song title"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pleasant time of life.",
+     "definitionFit": "The stock phrase 'sweet sixteen' attaches the adjective to that teenage birthday."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -364,7 +1181,30 @@
     "text": "Spades doing service in Australian army",
     "enumeration": "7"
    },
-   "solution": "DIGGERS"
+   "solution": "DIGGERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spades",
+      "at": 0,
+      "meaning": "tools for turning over earth, named by what they do"
+     },
+     {
+      "text": "doing service in Australian army",
+      "at": 7,
+      "meaning": "a nickname for soldiers from Australia, especially in the First World War"
+     }
+    ],
+    "explanation": {
+     "surface": "Garden tools are being used by Australian soldiers.",
+     "definitionFit": "Spades are tools that dig, and the same word is the nickname for Australian soldiers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Spades"
+    }
+   }
   },
   {
    "number": 23,
@@ -378,7 +1218,43 @@
     "text": "Sounds a nocturnal journey familiar to the chemist",
     "enumeration": "7"
    },
-   "solution": "NITRIDE"
+   "solution": "NITRIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "familiar to the chemist",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "NITRIDE",
+     "indicators": [
+      {
+       "text": "Sounds",
+       "at": 0,
+       "note": "sounds means it is how the thing is heard that matters, not how it is written"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a nocturnal journey",
+       "at": 7,
+       "gives": "NIGHTRIDE",
+       "note": "a trip on horseback after dark is a night ride"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The pharmacist seems used to travelling after dark.",
+     "walkthrough": "The chemist is a scientist here, not a pharmacist, which is the everyday British sense.",
+     "definitionFit": "It is a compound of nitrogen with another element, so any chemist would know it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "chemist"
+    }
+   }
   },
   {
    "number": 24,
@@ -392,7 +1268,46 @@
     "text": "Write a letter off describing a ceremony",
     "enumeration": "4"
    },
-   "solution": "RITE"
+   "solution": "RITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a ceremony",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "off",
+       "at": 15,
+       "note": "off means removed, so something is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Write",
+       "at": 0
+      },
+      {
+       "words": "a letter",
+       "at": 6,
+       "gives": "W",
+       "note": "w is one letter of the alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone dashes off a note about a wedding or similar occasion.",
+     "walkthrough": "'Write a letter off' reads as dashing off some correspondence, but the letter is one of the alphabet and it goes.",
+     "definitionFit": "Both are words for a solemn or religious observance, such as a baptism."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 25,
@@ -406,7 +1321,39 @@
     "text": "So, to a degree, is the body",
     "enumeration": "4"
    },
-   "solution": "SOMA"
+   "solution": "SOMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the body",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "So",
+       "at": 0
+      },
+      {
+       "words": "a degree",
+       "at": 7,
+       "gives": "MA",
+       "note": "an MA is a Master of Arts, a university degree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The body is like that, up to a point.",
+     "walkthrough": "'To a degree' reads as 'to some extent', but the degree is a university one.",
+     "definitionFit": "It is the biological term for an organism's bodily part, as distinct from the mind or the germ cells."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "degree"
+    }
+   }
   },
   {
    "number": 26,
@@ -420,7 +1367,31 @@
     "text": "Leaves to make money?",
     "enumeration": "4"
    },
-   "solution": "MINT"
+   "solution": "MINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leaves",
+      "at": 0,
+      "meaning": "a herb whose foliage goes into sauce and tea"
+     },
+     {
+      "text": "to make money",
+      "at": 7,
+      "meaning": "a verb: to strike coins"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone quits in order to earn more.",
+     "walkthrough": "'Leaves' looks like a verb, someone departing, but it is the plural of leaf.",
+     "definitionFit": "The herb is used for its leaves, and as a verb the word means to strike coins."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Leaves"
+    }
+   }
   },
   {
    "number": 27,
@@ -434,7 +1405,40 @@
     "text": "Rescind United Nations act",
     "enumeration": "4"
    },
-   "solution": "UNDO"
+   "solution": "UNDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rescind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "United Nations",
+       "at": 8,
+       "gives": "UN"
+      },
+      {
+       "words": "act",
+       "at": 23,
+       "gives": "DO",
+       "note": "to do is to act or perform"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone calls for an international law to be cancelled.",
+     "walkthrough": "'Act' looks like a law passed by the United Nations, but it is a verb.",
+     "definitionFit": "To rescind something is to cancel or reverse it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "act"
+    }
+   }
   },
   {
    "number": 28,
@@ -448,7 +1452,40 @@
     "text": "Ignoring instructions, did bite nose badly",
     "enumeration": "11"
    },
-   "solution": "DISOBEDIENT"
+   "solution": "DISOBEDIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ignoring instructions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "badly",
+       "at": 37,
+       "note": "badly means in a faulty way, so the letters are wrongly arranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "did bite nose",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone took a nasty nip at a nose despite being told not to.",
+     "definitionFit": "Someone who ignores instructions refuses to do as they are told."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "badly"
+    }
+   }
   },
   {
    "number": 29,
@@ -462,7 +1499,42 @@
     "text": "What sort of weather?",
     "enumeration": "4"
    },
-   "solution": "THAW"
+   "solution": "THAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "weather",
+      "at": 13,
+      "note": "one example of it, a warmer spell after frost"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "sort of",
+       "at": 5,
+       "note": "sort can mean arrange, so the letters are put into a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "What",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks for a weather report.",
+     "walkthrough": "The clue looks like a simple question, with 'what' as the question word; it is really the raw material.",
+     "definitionFit": "It is a spell of milder conditions when ice and snow melt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sort"
+    }
+   }
   },
   {
    "number": 30,
@@ -476,7 +1548,39 @@
     "text": "Being embodied in a flower",
     "enumeration": "11"
    },
-   "solution": "INCARNATION"
+   "solution": "INCARNATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Being embodied",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 15
+      },
+      {
+       "words": "a flower",
+       "at": 18,
+       "gives": "CARNATION",
+       "note": "a carnation is a flower often worn in a buttonhole"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spirit takes the form of a blossom.",
+     "walkthrough": "'Embodied in' reads as one phrase, but the definition stops before 'in'.",
+     "definitionFit": "It is the taking of bodily form, as when a god becomes flesh."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   }
  ]
 }
