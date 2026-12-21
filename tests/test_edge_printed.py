@@ -24,7 +24,7 @@ with tempfile.TemporaryDirectory() as tmp:
     d = types.SimpleNamespace(name="ed")
     for which in fa.READERS:
         (fa.CROPS / "rapid" / f"ed_7363.{fa.reader_key(which)}.json").write_text('{"box": [0, 0, 100, 100], "words": [[0, 0, 1, 1, "x"]]}')
-    fa.edge_pairs = lambda windows: [(["for", "ty"], ["tyres", "but"])]
+    fa.edge_pairs = lambda windows, short=False: [] if short else [(["for", "ty"], ["tyres", "but"])]
     clue = {"text": "May be desirable for ty", "enumeration": "4", "asPrinted": ["ty", "desirable"]}
     puzzle = {"entries": [{"number": 27, "direction": "across", "clue": dict(clue)},
                           {"number": 1, "direction": "down", "clue": {"text": "Other clue", "asPrinted": ["Other"]}}]}
@@ -33,7 +33,7 @@ with tempfile.TemporaryDirectory() as tmp:
     assert n == 1 and first["text"] == "May be desirable for tyres but", first
     assert first["asPrinted"] == ["desirable"], first
     assert got["entries"][1]["clue"]["asPrinted"] == ["Other"]
-    fa.edge_pairs = lambda windows: [(["for", "ty"], ["tyres"])]
+    fa.edge_pairs = lambda windows, short=False: [] if short else [(["for", "ty"], ["tyres"])]
     only = {"entries": [{"number": 27, "direction": "across", "clue": {"text": "Spoil for ty", "asPrinted": ["ty"]}}]}
     got, n = fa.edge_extended(d, {"number": 7363}, only)
     assert n == 1 and "asPrinted" not in got["entries"][0]["clue"], got
