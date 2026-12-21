@@ -100,8 +100,11 @@ function asUnannotated(pid, eid, fact) {
 }
 // The first sidecar fact `want(fact, diskEntry)` accepts, made un-annotated in
 // memory: { pid, eid, e } with `e` the entry as the app now holds it, or null.
-function blogFact(want) {
+// `may(fact)` is what `want` asks of the fact alone: a puzzle none of whose facts
+// passes it is never read, and most of the archive's are read for nothing without it.
+function blogFact(want, may = () => true) {
   for (const [pid, rec] of blogSidecars()) {
+    if (!Object.values(rec.entries).some(may)) continue;
     const file = pp.find(pid);
     if (!file) continue;
     const ents = JSON.parse(fs.readFileSync(file, "utf8")).entries;
@@ -118,13 +121,15 @@ function blogFact(want) {
 {
   const bare = (t) => String(t || "").replace(/[^A-Za-z]/g, "").toUpperCase();
   let target = null;
+  const carrier = (fa) => JSON.stringify(fa.type) === '["hidden_word"]'
+    && (fa.blocks || []).length === 1 && !(fa.indicators || []).length;
   for (const f of [0]) {
     for (const [pid, rec] of blogSidecars()) {
+      if (!Object.values(rec.entries).some(carrier)) continue;
       const file = pp.find(pid);
       if (!file) continue;
       const ents = JSON.parse(fs.readFileSync(file, "utf8")).entries;
-      const hit = Object.entries(rec.entries).find(([eid, fa]) => JSON.stringify(fa.type) === '["hidden_word"]'
-        && (fa.blocks || []).length === 1 && !(fa.indicators || []).length
+      const hit = Object.entries(rec.entries).find(([eid, fa]) => carrier(fa)
         && ents.some((x) => entryId(x) === eid && x.solution && bare(x.solution) === bare(fa.blocks[0].gives)
           && clueText(x).includes(fa.blocks[0].clueFragment)));
       if (hit && asUnannotated(pid, hit[0], hit[1])) { target = { pid, eid: hit[0], answer: bare(hit[1].blocks[0].gives) }; break; }
@@ -204,8 +209,9 @@ function blogFact(want) {
 // tools/letter_facts.py fills in a type the blog left out, marked "inferred".
 // A clue with nothing else from the blog is badged as ours, not the blog's.
 {
-  const target = blogFact((f) => (f.inferred || []).includes("type") && f.typeCore
-    && !(f.definitions || []).length && !(f.blocks || []).length && !(f.indicators || []).length);
+  const typeOnly = (f) => (f.inferred || []).includes("type") && f.typeCore
+    && !(f.definitions || []).length && !(f.blocks || []).length && !(f.indicators || []).length;
+  const target = blogFact(typeOnly, typeOnly);
   if (assert(target, "the blog facts hold a clue whose only fact is an inferred core type")
       && openFromPicker(target.pid)) {
     registry["clue-" + target.eid].listeners.click[0]();

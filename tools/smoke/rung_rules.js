@@ -497,6 +497,9 @@ const { APP_BLOCKS, ARMED, CLUE_TYPES, ROOT, assert, clueText, confirmArmed, def
       const a = e.annotation;
       if (!a || !(a.indicators || []).length) continue;
       if (!defTexts(a).length || !(a.blocks || []).some((b) => b.clueFragment && b.gives)) continue;
+      // Naming both halves of a double definition drops its type rung (app-teach.js
+      // ladderFor), so such a clue has none left to skip.
+      if ((a.type || []).includes("double_definition") && defTexts(a).length > 1) continue;
       cands.push({ id, e });
     }
   }
