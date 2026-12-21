@@ -19,8 +19,12 @@ check() {  # check <what> <got> <want>
     echo "FAIL $1: got [$2], want [$3]"; fails=$((fails + 1)); fi
 }
 
-# The file each table's rows are tested in: source_clue_wrong is a folder of shards.
-tfile() { echo "tools/data/$1/azed-00.json"; }
+# The file each table's rows are tested in: the first azed shard both folders hold.
+SHARD="$(comm -12 <(cd "$ROOT/tools/data/source_clue_wrong" && ls azed-*.json | sort) \
+  <(cd "$ROOT/tools/data/source_answer_wrong" && ls azed-*.json | sort) | head -1)"
+export SHARD
+[ -n "$SHARD" ] || { echo "FAIL no azed shard is in both tables"; exit 1; }
+tfile() { echo "tools/data/$1/$SHARD"; }
 for t in source_clue_wrong source_answer_wrong; do
   check "$t is registered with the json-keys driver" \
     "$(git -C "$ROOT" check-attr merge -- "$(tfile "$t")" | awk '{print $NF}')" json-keys
@@ -36,23 +40,23 @@ git config merge.json-keys.driver "python3 tools/json_merge.py %O %A %B"
 mkdir -p tools/data/source_clue_wrong tools/data/source_answer_wrong
 cp "$ROOT/tools/json_merge.py" "$ROOT/tools/puzzle_schema.py" tools/
 cp "$ROOT/.gitattributes" .
-cp "$ROOT/tools/data/source_clue_wrong/azed-00.json" tools/data/source_clue_wrong/
-cp "$ROOT/tools/data/source_answer_wrong/azed-00.json" tools/data/source_answer_wrong/
+cp "$ROOT/tools/data/source_clue_wrong/$SHARD" tools/data/source_clue_wrong/
+cp "$ROOT/tools/data/source_answer_wrong/$SHARD" tools/data/source_answer_wrong/
 cp "$ROOT/tools/data/puzzle.schema.json" tools/data/
 
 # addrow <table> <key>: add one row, as a writer (or a model) would, by hand.
 addrow() { python3 - "$@" <<'PY'
-import json, sys
+import json, os, sys
 sys.path.insert(0, "tools")
 from json_merge import dump_lines
-p = f"tools/data/{sys.argv[1]}/azed-00.json"
+p = f"tools/data/{sys.argv[1]}/{os.environ['SHARD']}"
 rows = json.load(open(p))
 rows[sys.argv[2]] = ["served", "printed", "added by " + sys.argv[2]]
 open(p, "w").write(dump_lines(rows))
 PY
 }
 git add -A && git commit -qm base
-before=$(python3 -c 'import json; print(json.dumps({t: json.load(open(f"tools/data/{t}/azed-00.json")) for t in ("source_clue_wrong", "source_answer_wrong")}, sort_keys=True))')
+before=$(python3 -c 'import json, os; print(json.dumps({t: json.load(open(f"tools/data/{t}/" + os.environ["SHARD"])) for t in ("source_clue_wrong", "source_answer_wrong")}, sort_keys=True))')
 
 for t in source_clue_wrong source_answer_wrong; do
   for where in "middle:cryptic-1/1-across:cryptic-1/2-across" "end:zzz-1/1-across:zzz-2/1-across"; do
@@ -79,6 +83,6 @@ for t in source_clue_wrong source_answer_wrong; do
   done
 done
 check "every original row is unchanged on master" \
-  "$(python3 -c 'import json; print(json.dumps({t: json.load(open(f"tools/data/{t}/azed-00.json")) for t in ("source_clue_wrong", "source_answer_wrong")}, sort_keys=True))')" "$before"
+  "$(python3 -c 'import json, os; print(json.dumps({t: json.load(open(f"tools/data/{t}/" + os.environ["SHARD"])) for t in ("source_clue_wrong", "source_answer_wrong")}, sort_keys=True))')" "$before"
 
 [ "$fails" = 0 ] && echo "source_tables_merge: all checks passed" || { echo "source_tables_merge: $fails FAILED"; exit 1; }

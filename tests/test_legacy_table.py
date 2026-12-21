@@ -8,10 +8,11 @@ import sys
 import tempfile
 from pathlib import Path
 
+import _path  # puts tools/ on sys.path
+import legacy_table
+import sharded_table
+
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "tools"))
-import legacy_table  # noqa: E402
-import sharded_table  # noqa: E402
 
 fails = 0
 

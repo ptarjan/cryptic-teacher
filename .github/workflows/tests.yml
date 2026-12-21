@@ -46,9 +46,9 @@ permissions:
 
 # One run and one pending per ref: a burst of pushes is covered by the newest, and
 # a running suite is never cancelled. A superseded pending run shows as cancelled.
-# A hand-started run has a group of its own.
+# Dispatched runs (check.yml starts one per full push) share a group per commit.
 concurrency:
-  group: ${{ github.event_name == 'workflow_dispatch' && format('tests-dispatch-{0}', github.run_id) || format('tests-{0}', github.ref) }}
+  group: ${{ github.event_name == 'workflow_dispatch' && format('tests-dispatch-{0}', github.sha) || format('tests-{0}', github.ref) }}
   cancel-in-progress: false
 
 jobs:
