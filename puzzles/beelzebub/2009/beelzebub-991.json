@@ -32,7 +32,14 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-12-05",
-  "check": "32 entries, 86 crossings, 0 conflicts"
+  "check": "32 entries, 86 crossings, 0 conflicts",
+  "looked": {
+   "27-across": {
+    "answer": "TART",
+    "sure": 66,
+    "flag": true
+   }
+  }
  },
  "annotatedBy": [
   "claude-opus-5-5"
@@ -1773,10 +1780,29 @@
     "enumeration": "4"
    },
    "solution": "TART",
-   "annotationWithheld": {
-    "why": "Held as 'Cutting trimmer'. TART means 'cutting' (sharp) and fits every crossing, but no sense of it found for 'trimmer', and no wordplay in that word gives it; the clue may be misread.",
-    "clue": "Cutting trimmer",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cutting",
+      "at": 0,
+      "meaning": "said of a remark or tone: sharp and biting"
+     },
+     {
+      "text": "trimmer",
+      "at": 8,
+      "meaning": "an old political word for someone who shifts between parties, adjusting opinions to suit"
+     }
+    ],
+    "explanation": {
+     "surface": "It sounds like a garden or barber's tool for snipping things short.",
+     "walkthrough": "The two words look like one gadget, but each is a separate definition. A 'trimmer' here trims their sails to the political wind; British slang has a similar figure in the 'rate' sort, who keeps switching banks for a better deal.",
+     "definitionFit": "A sharp, acid reply is a cutting one; in British slang the noun covers someone of fickle loyalty, as in 'rate tart', which matches the party-switching trimmer."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "trimmer"
+    }
    }
   },
   {
