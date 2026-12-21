@@ -53,7 +53,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -757,7 +758,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Chirpy utterances in REVERS prison visits",
+    "text": "Chirpy utterances in prison visits",
     "enumeration": "4,5",
     "separators": [
      {
@@ -767,10 +768,40 @@
     ]
    },
    "solution": "BIRDCALLS",
-   "annotationWithheld": {
-    "why": "Held as 'Chirpy utterances in REVERS prison visits': 'REVERS' is a stray OCR fragment, more than 3 letters to repair, and no scan is cached. Without it BIRD (prison) + CALLS (visits).",
-    "clue": "Chirpy utterances in REVERS prison visits",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chirpy utterances",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "prison",
+       "at": 21,
+       "gives": "BIRD",
+       "note": "bird is British slang for time in jail, from the rhyming slang birdlime for time"
+      },
+      {
+       "words": "visits",
+       "at": 28,
+       "gives": "CALLS",
+       "note": "pays a short social visit to someone, as a doctor or neighbour does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stays cheerful in conversation while seeing an inmate.",
+     "walkthrough": "'Chirpy' suggests a cheerful visitor; take it literally, as the sound of something that chirps.",
+     "definitionFit": "Things that chirp in the trees communicate with exactly these sounds."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Chirpy"
+    }
    }
   },
   {
@@ -1071,14 +1102,49 @@
    },
    "length": 7,
    "clue": {
-    "text": "Roman conqueror's TENSES first word put into English late in the day",
+    "text": "Roman conqueror's first word put into English late in the day",
     "enumeration": "7"
    },
    "solution": "EVENING",
-   "annotationWithheld": {
-    "why": "Held as 'Roman conqueror's TENSES first word put into English late in the day': 'TENSES' is a stray OCR fragment, more than 3 letters to repair, and no scan is cached. Without it VENI in ENG.",
-    "clue": "Roman conqueror's TENSES first word put into English late in the day",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "late in the day",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put into",
+       "at": 29,
+       "note": "to put something into another thing is to place it within"
+      }
+     ],
+     "parts": [
+      {
+       "words": "English",
+       "at": 38,
+       "gives": "ENG"
+      },
+      {
+       "words": "Roman conqueror's first word",
+       "at": 0,
+       "gives": "VENI",
+       "note": "Julius Caesar's boast was 'Veni, vidi, vici': I came, I saw, I conquered"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone belatedly translates the opening of a Roman general's speech.",
+     "walkthrough": "The surface asks for a translation, 'came', but the Latin word is used as it stands.",
+     "definitionFit": "It is the part of the day that follows the afternoon, before night."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "put"
+    }
    }
   },
   {

@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1521,14 +1522,63 @@
    },
    "length": 4,
    "clue": {
-    "text": "Man, for example, found come back",
+    "text": "Man, for example, found woman lost the energy to come back",
     "enumeration": "4"
    },
    "solution": "ISLE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Man, for example, found come back (4)'. 'Man, for example' defines ISLE, but no word meaning 'found' gives ELSI for 'come back' to reverse; the clue seems misread or cut, and no search found another print.",
-    "clue": "Man, for example, found come back",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man, for example",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "to come back",
+       "at": 46,
+       "note": "coming back is returning, so the letters run the opposite way"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "lost the",
+         "at": 30,
+         "note": "something lost has gone missing, so a letter is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "woman",
+         "at": 24,
+         "gives": "ELSIE",
+         "note": "Elsie is a woman's name"
+        },
+        {
+         "words": "energy",
+         "at": 39,
+         "gives": "E",
+         "note": "E is the physics symbol for energy"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some fellow discovers that his partner is too tired to return.",
+     "walkthrough": "'Man' is no fellow: with its capital it is a place in the Irish Sea, between England and Ireland.",
+     "definitionFit": "Man, in the Irish Sea, is one instance of land surrounded by water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Man"
+    }
    }
   },
   {

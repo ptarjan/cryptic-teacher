@@ -38,7 +38,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1249,14 +1250,60 @@
    },
    "length": 6,
    "clue": {
-    "text": "Half of team around a one",
+    "text": "Half of team around one side of pitch? That's a pain",
     "enumeration": "6"
    },
    "solution": "TWINGE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Half of team around a one'. TWINGE fits the crossings and TE (half of team) goes around WING, but no words give WING or define the answer; the clue seems cut short or garbled in OCR.",
-    "clue": "Half of team around a one",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a pain",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 13,
+       "note": "around means surrounding, so one piece goes about another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Half of",
+         "at": 0,
+         "note": "half of a word is one of its two equal parts, here the opening one"
+        }
+       ],
+       "parts": [
+        {
+         "words": "team",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "one side of pitch",
+       "at": 20,
+       "gives": "WING",
+       "note": "in football the wing is the area along the edge of the field"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several players crowd one flank of a football field, which is a nuisance.",
+     "walkthrough": "'That's a pain' sounds like a complaint about an annoyance; the pain is a physical one.",
+     "definitionFit": "It is a sudden sharp ache, as from a bad tooth or a strained muscle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pain"
+    }
    }
   },
   {

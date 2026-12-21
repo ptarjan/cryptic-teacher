@@ -53,7 +53,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -641,14 +642,43 @@
    },
    "length": 6,
    "clue": {
-    "text": "Horrify with Diana's blossom ne blossom.",
+    "text": "Horrify with Diana's blossom.",
     "enumeration": "6"
    },
    "solution": "DISMAY",
-   "annotationWithheld": {
-    "why": "Clue held as 'Horrify with Diana's blossom ne blossom.': OCR debris repeats the line ending, and no scan is available to show the printed words (parse: DI'S + MAY)",
-    "clue": "Horrify with Diana's blossom ne blossom.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horrify",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Diana's",
+       "at": 13,
+       "gives": "DIS",
+       "note": "Di is short for Diana, and the possessive adds its S"
+      },
+      {
+       "words": "blossom",
+       "at": 21,
+       "gives": "MAY",
+       "note": "may is the hawthorn, a hedgerow tree with white spring flowers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Diana's flowers are used to give somebody a nasty shock.",
+     "walkthrough": "In Britain the hawthorn and its flowers are called 'may', after the month when it blooms.",
+     "definitionFit": "Both mean to fill someone with alarm and distress."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "blossom"
+    }
    }
   },
   {
@@ -1358,14 +1388,51 @@
    },
    "length": 6,
    "clue": {
-    "text": "Meals lack one vital in-on ingredient, though they're far from being a bad shot.20",
+    "text": "Meals lack one vital ingredient, though they're far from being a bad shot.",
     "enumeration": "6"
    },
    "solution": "INNERS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Meals lack one vital in-on ingredient, though they're far from being a bad shot.20': OCR garbles the words giving D ('vitamin'?), and no scan is available (parse: DINNERS less D)",
-    "clue": "Meals lack one vital in-on ingredient, though they're far from being a bad shot.20",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "though they're far from being a bad shot",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "lack",
+       "at": 6,
+       "note": "to lack something is to be without it, so a letter is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Meals",
+       "at": 0,
+       "gives": "DINNERS",
+       "note": "main meals of the day, eaten at noon or at night"
+      },
+      {
+       "words": "one vital ingredient",
+       "at": 11,
+       "gives": "D",
+       "note": "D is one of the vitamins, which the body needs from food"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The food is missing something important, but it is still not a bad attempt.",
+     "walkthrough": "'Not a bad shot' sounds like a fair attempt; here someone is shooting at a target.",
+     "definitionFit": "On a shooting target these are hits in the ring next to the bull's-eye."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shot"
+    }
    }
   },
   {

@@ -53,7 +53,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -324,14 +325,65 @@
    },
    "length": 6,
    "clue": {
-    "text": "If a case is unfinished, it could be suitable for the",
+    "text": "If a case is unfinished, it could be suitable for the board.",
     "enumeration": "6"
    },
    "solution": "FASCIA",
-   "annotationWithheld": {
-    "why": "Clue as held: 'If a case is unfinished, it could be suitable for the' stops after 'the', so the end of the clue, with the defining words, is missing; the anagram of IF A CAS(e) is clear but there is no definition.",
-    "clue": "If a case is unfinished, it could be suitable for the",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "suitable for the board",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "it could be",
+       "at": 25,
+       "note": "could be says that the letters might turn into something else when rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "If",
+       "at": 0
+      },
+      {
+       "words": "a",
+       "at": 3
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "is unfinished",
+         "at": 10,
+         "note": "something unfinished lacks its end, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "case",
+         "at": 5
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An incomplete case might still be good enough to put before the directors.",
+     "walkthrough": "'Board' suggests company directors; think of a shop's name board or a car's dashboard.",
+     "definitionFit": "It is the strip over a shop front that carries the name, or the instrument panel of a car."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "board"
+    }
    }
   },
   {
