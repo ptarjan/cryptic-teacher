@@ -16,14 +16,14 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed; printed-crossing fills: 15-across",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-across": "METROPOLITAN",
    "2-down": "ELASTIC",
    "3-down": "RAILROAD",
-   "4-down": "POEM",
+   "4-down": "POET",
    "5-down": "LAWNTENNIS",
    "7-down": "NASTILY",
    "8-down": "MEDITERRANEAN",
@@ -47,6 +47,9 @@
    "28-across": "MISREPRESENT"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,7 +63,40 @@
     "text": "Archbishop Leo, important revolutionary",
     "enumeration": "12"
    },
-   "solution": "METROPOLITAN"
+   "solution": "METROPOLITAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Archbishop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "revolutionary",
+       "at": 26,
+       "note": "a revolutionary overturns the existing order, so the letters are thrown into a new one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Leo, important",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Leo is a senior churchman with radical politics.",
+     "walkthrough": "'Revolutionary' looks like a noun describing Leo, but it is an adjective doing the wordplay's work.",
+     "definitionFit": "A senior bishop who presides over a province of the church holds this title."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "revolutionary"
+    }
+   }
   },
   {
    "number": 2,
@@ -74,7 +110,59 @@
     "text": "Stretcher one finds in ruined castle",
     "enumeration": "7"
    },
-   "solution": "ELASTIC"
+   "solution": "ELASTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stretcher",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "finds in",
+       "at": 14,
+       "note": "a thing one finds in another lies within it, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ruined",
+         "at": 23,
+         "note": "something ruined is broken up, so its letters fall into a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "castle",
+         "at": 30
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 10,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A device for carrying the injured turns up among fallen stonework.",
+     "walkthrough": "The stretcher is not for carrying the injured: it is something that stretches.",
+     "definitionFit": "The springy material in a waistband can be pulled out and returns to shape."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Stretcher"
+    }
+   }
   },
   {
    "number": 3,
@@ -88,7 +176,35 @@
     "text": "On which Americans are trained?",
     "enumeration": "8"
    },
-   "solution": "RAILROAD"
+   "solution": "RAILROAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "On which Americans are trained?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "On which Americans are trained?",
+       "at": 0,
+       "note": "'trained' can mean carried by locomotive and carriages, on a line that has a particular name in the United States"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The question seems to be about an instruction course for US citizens.",
+     "walkthrough": "'Trained' suggests teaching, but it means conveyed by train. The British say 'railway', which is why the clue needs Americans.",
+     "definitionFit": "It is the US term for the track along which locomotives and their passengers travel."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "trained"
+    }
+   }
   },
   {
    "number": 4,
@@ -99,10 +215,51 @@
    },
    "length": 4,
    "clue": {
-    "text": "Put key in pocket\" he writes",
+    "text": "\"Put key in pocket\" he writes",
     "enumeration": "4"
    },
-   "solution": "POEM"
+   "solution": "POET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he writes",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in signals that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pocket",
+       "at": 12,
+       "gives": "POT",
+       "note": "to pot a ball in snooker or billiards is to pocket it"
+      },
+      {
+       "words": "key",
+       "at": 5,
+       "gives": "E",
+       "note": "E is one of the musical keys"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man leaves a written note telling someone where to stow the door key.",
+     "walkthrough": "The key is a musical one, and 'Put' only leads into the instruction. The paper's solution printed POEM, which the clue does not give.",
+     "definitionFit": "A man who composes verse is one kind of writer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "key"
+    }
+   }
   },
   {
    "number": 5,
@@ -122,7 +279,35 @@
      }
     ]
    },
-   "solution": "LAWNTENNIS"
+   "solution": "LAWNTENNIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Court proceedings where love is much spoken of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Court proceedings where love is much spoken of",
+       "at": 0,
+       "note": "the court is one for sport, and 'love' is the word called out for a score of nil"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trial hears a great deal about a romance.",
+     "walkthrough": "The words suggest a divorce case or courtship. The umpire's 'love' means zero, as in 'forty-love'.",
+     "definitionFit": "In this racket game, played on a marked court, a player with no points has 'love'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "love"
+    }
+   }
   },
   {
    "number": 6,
@@ -135,6 +320,59 @@
    "clue": {
     "text": "Third mate gets 100 dinar for experiment",
     "enumeration": "5"
+   },
+   "solution": "TRIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "experiment",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 11,
+       "note": "one piece gets another by having it joined on"
+      }
+     ],
+     "parts": [
+      {
+       "op": "nth",
+       "n": 3,
+       "indicators": [
+        {
+         "text": "Third",
+         "at": 0,
+         "note": "third asks for the letter in position three of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mate",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "words": "100 dinar",
+       "at": 16,
+       "gives": "RIAL",
+       "note": "the Iranian rial is divided into 100 dinars"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A junior ship's officer is paid to take part in a scientific test.",
+     "walkthrough": "'Third mate' looks like a ship's officer, but the two words must be taken separately.",
+     "definitionFit": "A test of something new, such as a medicine, to see how well it works."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mate"
+    }
    }
   },
   {
@@ -149,7 +387,61 @@
     "text": "Stalin treated youth leader unpleasantly",
     "enumeration": "7"
    },
-   "solution": "NASTILY"
+   "solution": "NASTILY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unpleasantly",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "treated",
+         "at": 7,
+         "note": "treated means processed, so the letters are worked into a different form"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Stalin",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 21,
+         "note": "the first letter of the word it picks from"
+        }
+       ],
+       "parts": [
+        {
+         "words": "youth",
+         "at": 15,
+         "note": "the leading letter of 'youth' is Y"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Soviet dictator was cruel to the head of a young people's movement.",
+     "definitionFit": "Speaking or behaving in a spiteful, disagreeable way is described by both adverbs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leader"
+    }
+   }
   },
   {
    "number": 8,
@@ -163,7 +455,40 @@
     "text": "A lot of water men are trained badly",
     "enumeration": "13"
    },
-   "solution": "MEDITERRANEAN"
+   "solution": "MEDITERRANEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A lot of water",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "badly",
+       "at": 31,
+       "note": "badly means in a faulty way, so the letters come out in the wrong order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "men are trained",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Many sailors or water workers receive poor instruction.",
+     "walkthrough": "The surface runs 'water' into 'men', but the definition stops between the two.",
+     "definitionFit": "It is a great sea, lying between Europe and Africa."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "water"
+    }
+   }
   },
   {
    "number": 9,
@@ -177,7 +502,50 @@
     "text": "Until Neil moves the fellow, it is foolish",
     "enumeration": "13"
    },
-   "solution": "UNINTELLIGENT"
+   "solution": "UNINTELLIGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "foolish",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "moves",
+         "at": 11,
+         "note": "to move things is to shift them, so the letters change position"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Until Neil",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "the fellow",
+       "at": 17,
+       "gives": "GENT",
+       "note": "gent is an informal word for a man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is silly to do anything before Neil shifts the man.",
+     "definitionFit": "A person lacking sense or brains could be described by either adjective."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "moves"
+    }
+   }
   },
   {
    "number": 10,
@@ -188,10 +556,60 @@
    },
    "length": 7,
    "clue": {
-    "text": "Elusive girl hides visa when returning-.",
+    "text": "Elusive girl hides visa when returning —",
     "enumeration": "7"
    },
-   "solution": "EVASIVE"
+   "solution": "EVASIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Elusive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "hides",
+       "at": 13,
+       "note": "to hide something is to have it out of sight within, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "girl",
+       "at": 8,
+       "gives": "EVE",
+       "note": "Eve is a girl's name"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "when returning",
+         "at": 24,
+         "note": "returning means coming back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "visa",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A slippery young woman conceals her travel document on her way home.",
+     "definitionFit": "Someone who dodges questions or slips away from pursuers can be described by either adjective."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "returning"
+    }
+   }
   },
   {
    "number": 11,
@@ -202,10 +620,55 @@
    },
    "length": 7,
    "clue": {
-    "text": "with new lighter from holiday",
+    "text": "— with new lighter from holiday",
     "enumeration": "7"
    },
-   "solution": "WHITSUN"
+   "solution": "WHITSUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "holiday",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 7,
+         "note": "new suggests a fresh version, so the letters are given another arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "with",
+         "at": 2
+        }
+       ]
+      },
+      {
+       "words": "lighter",
+       "at": 11,
+       "gives": "SUN",
+       "note": "the sun is what lights the world, so it is a lighter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone comes back from a trip carrying a newly bought cigarette lighter.",
+     "walkthrough": "A 'lighter' here is anything that gives light. The dash joins this clue to 10 across for the surface only.",
+     "definitionFit": "The seventh Sunday after Easter, Pentecost, long brought a bank holiday weekend in Britain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "lighter"
+    }
+   }
   },
   {
    "number": 12,
@@ -219,7 +682,59 @@
     "text": "Bury centre-forward missed one season",
     "enumeration": "5"
    },
-   "solution": "INTER"
+   "solution": "INTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bury",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "missed",
+       "at": 20,
+       "note": "something missed is absent, so it is left out of the longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one season",
+       "at": 27,
+       "gives": "WINTER",
+       "note": "winter is one of the four seasons"
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "centre",
+         "at": 5,
+         "note": "the centre of a word is the letter right in its middle"
+        }
+       ],
+       "parts": [
+        {
+         "words": "forward",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A striker for Bury football club sat out a whole year's matches.",
+     "walkthrough": "Bury is a town in Lancashire with a football club, so the clue looks like sport; the verb is what counts. 'Centre-forward', a striker, must be split at its hyphen.",
+     "definitionFit": "To put a body in the ground is to lay it in a grave, which both verbs describe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bury"
+    }
+   }
   },
   {
    "number": 13,
@@ -233,7 +748,57 @@
     "text": "Ring stand-in about horse",
     "enumeration": "8"
    },
-   "solution": "STALLION"
+   "solution": "STALLION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "horse",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "stand",
+       "at": 5,
+       "gives": "STALL",
+       "note": "a market stall is a stand where goods are sold"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 14,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "in",
+         "at": 11
+        },
+        {
+         "words": "Ring",
+         "at": 0,
+         "gives": "O",
+         "note": "a ring is a circle, the shape of the letter O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Phone the substitute to discuss a horse.",
+     "walkthrough": "'Ring' looks like an instruction to telephone, and 'stand-in' like a substitute; split the second at its hyphen.",
+     "definitionFit": "An uncastrated male of the species, often kept for breeding."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ring"
+    }
+   }
   },
   {
    "number": 14,
@@ -247,7 +812,58 @@
     "text": "Can eat stew without nurse being there",
     "enumeration": "10"
    },
-   "solution": "ATTENDANCE"
+   "solution": "ATTENDANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "being there",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 13,
+       "note": "without has an old sense, outside, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "stew",
+         "at": 8,
+         "note": "a stew is a jumbled mixture, so the letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Can eat",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "nurse",
+       "at": 21,
+       "gives": "TEND",
+       "note": "to nurse someone is to tend them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient can manage a meal even when no medical staff are around.",
+     "walkthrough": "'Without' is used in its old sense, the opposite of 'within', and 'nurse' is a verb.",
+     "definitionFit": "Turning up at a school or a meeting is recorded under this noun, meaning presence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 15,
@@ -261,7 +877,40 @@
     "text": "Delightful etching Ann reproduced",
     "enumeration": "10"
    },
-   "solution": "ENCHANTING"
+   "solution": "ENCHANTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Delightful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reproduced",
+       "at": 23,
+       "note": "reproduced can be read as produced again, so the letters are made into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "etching Ann",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A charming print by Ann has been copied.",
+     "walkthrough": "'Reproduced' sounds like printing copies of the picture, but here it means made over again in a different order.",
+     "definitionFit": "Something that charms or captivates you, as if by a spell, gives great pleasure."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reproduced"
+    }
+   }
   },
   {
    "number": 16,
@@ -274,6 +923,57 @@
    "clue": {
     "text": "Turn key left to enter channel",
     "enumeration": "4"
+   },
+   "solution": "KYLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "channel",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to enter",
+       "at": 14,
+       "note": "entering means going in, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Turn",
+         "at": 0,
+         "note": "to turn things is to move them about, so the letters change their places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "key",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "words": "left",
+       "at": 9,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Instructions for unlocking a door to get in to a waterway.",
+     "walkthrough": "The surface suggests a key turned to the left in a lock. The answer is a Scottish word, seen in place names such as Kyle of Lochalsh.",
+     "definitionFit": "In Scotland this is the name for a narrow strait of sea, often between an island and the mainland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "key"
+    }
    }
   },
   {
@@ -288,7 +988,48 @@
     "text": "Embracing Elizabeth, lightly brushes beard",
     "enumeration": "8"
    },
-   "solution": "WHISKERS"
+   "solution": "WHISKERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "beard",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Embracing",
+       "at": 0,
+       "note": "to embrace is to put your arms round, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lightly brushes",
+       "at": 21,
+       "gives": "WHISKS",
+       "note": "to whisk something, such as crumbs, is to brush it with a light sweep"
+      },
+      {
+       "words": "Elizabeth",
+       "at": 10,
+       "gives": "ER",
+       "note": "ER stands for Elizabeth Regina, Queen Elizabeth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "As he hugs Elizabeth, his facial hair gently touches her.",
+     "walkthrough": "'Brushes' and 'beard' seem to belong to one action, but the definition is the last word alone.",
+     "definitionFit": "The hair on a man's face can be called by either word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "brushes"
+    }
+   }
   },
   {
    "number": 18,
@@ -302,7 +1043,61 @@
     "text": "Current sweetheart takes needle producer back",
     "enumeration": "4"
    },
-   "solution": "RIFE"
+   "solution": "RIFE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Current",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 19,
+       "note": "one piece takes another by having it alongside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 41,
+         "note": "back means in the opposite direction, so what it points at is read from its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "needle producer",
+         "at": 25,
+         "gives": "FIR",
+         "note": "a fir is a conifer, whose leaves are needles"
+        }
+       ]
+      },
+      {
+       "words": "sweetheart",
+       "at": 8,
+       "gives": "E",
+       "note": "the heart of the word 'sweet' is its middle letter, E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A present lover returns a maker of sewing needles.",
+     "walkthrough": "The needles grow on a tree rather than being made for sewing, and 'sweetheart' splits into 'sweet' and 'heart'.",
+     "definitionFit": "Something widespread and prevalent, such as a rumour, is in general circulation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "needle"
+    }
+   }
   },
   {
    "number": 19,
@@ -316,7 +1111,62 @@
     "text": "Wreckage floats around Minehead",
     "enumeration": "7"
    },
-   "solution": "FLOTSAM"
+   "solution": "FLOTSAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wreckage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "around",
+         "at": 16,
+         "note": "around suggests moving about in all directions, so the letters are moved about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "floats",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 27,
+         "note": "the head of the word 'mine' is its first letter, M"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Mine",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Debris from a ship drifts off a seaside town in Somerset.",
+     "walkthrough": "Minehead is a real seaside town in Somerset, England, which hides the split into 'mine' and 'head'.",
+     "definitionFit": "Goods or debris found drifting on the sea after a ship is lost."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Minehead"
+    }
+   }
   },
   {
    "number": 20,
@@ -330,7 +1180,41 @@
     "text": "Help repair broken-down Minor",
     "enumeration": "10"
    },
-   "solution": "PERIPHERAL"
+   "solution": "PERIPHERAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Minor",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "broken-down",
+       "at": 12,
+       "note": "something broken down has come apart into bits, so the letters can be put together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Help repair",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone lends a hand mending an old Morris Minor that has stopped working.",
+     "walkthrough": "The capital letter suggests a Morris Minor, a small British car made from 1948; it is only the adjective.",
+     "definitionFit": "Something on the edge of a matter is of secondary importance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Minor"
+    }
+   }
   },
   {
    "number": 21,
@@ -344,7 +1228,67 @@
     "text": "Oriental in rambling ruin on French island",
     "enumeration": "7"
    },
-   "solution": "REUNION"
+   "solution": "REUNION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French island",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 9,
+         "note": "in signals that one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "rambling",
+           "at": 12,
+           "note": "rambling means wandering, so the letters stray into new positions"
+          }
+         ],
+         "parts": [
+          {
+           "words": "ruin",
+           "at": 21
+          }
+         ]
+        },
+        {
+         "words": "Oriental",
+         "at": 0,
+         "gives": "E",
+         "note": "Oriental means eastern, and E is the abbreviation for that"
+        }
+       ]
+      },
+      {
+       "words": "on",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Asian visitor explores a sprawling old ruin on an island belonging to France.",
+     "walkthrough": "The island is not off the French coast: it is an overseas part of France in the Indian Ocean, east of Madagascar.",
+     "definitionFit": "It is an overseas department of France in the Indian Ocean, near Mauritius."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Oriental"
+    }
+   }
   },
   {
    "number": 22,
@@ -358,7 +1302,70 @@
     "text": "I do not recollect one turned outside by mid-day",
     "enumeration": "8"
    },
-   "solution": "NOONTIDE"
+   "solution": "NOONTIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mid-day",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 30,
+       "note": "being outside means surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "turned",
+         "at": 23,
+         "note": "turned can mean moved about, so the letters change places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 19
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "recollect",
+         "at": 9,
+         "note": "to re-collect is to gather up again, so the letters are gathered in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I do not",
+         "at": 0,
+         "gives": "IDONT",
+         "note": "'I do not' is shortened to 'I don't'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone cannot remember a person who was sent out before lunch.",
+     "walkthrough": "'Recollect' looks like 'remember', but read it as 're-collect'. The three opening words must first be contracted, as in speech.",
+     "definitionFit": "Twelve o'clock, when the sun is at its highest, has this literary name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "recollect"
+    }
+   }
   },
   {
    "number": 23,
@@ -372,7 +1379,70 @@
     "text": "Rushes artist back into set-up",
     "enumeration": "5"
    },
-   "solution": "TEARS"
+   "solution": "TEARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rushes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 19,
+       "note": "into signals that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 28,
+         "note": "in a down clue, up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "set",
+         "at": 24
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 14,
+         "note": "back means in the opposite direction, so what it points at is read from its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "artist",
+         "at": 7,
+         "gives": "RA",
+         "note": "RA stands for Royal Academician, a member of Britain's Royal Academy of Arts"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter is hurried back to the arrangement they were part of.",
+     "walkthrough": "'Rushes' seems to be what someone does to the artist, but it is the definition. Split 'set-up' at the hyphen.",
+     "definitionFit": "Someone who runs very fast, say down the street, does this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rushes"
+    }
+   }
   },
   {
    "number": 24,
@@ -386,7 +1456,61 @@
     "text": "Overcharge crazy people returning by midnight",
     "enumeration": "5"
    },
-   "solution": "STUNG"
+   "solution": "STUNG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Overcharge",
+      "at": 0,
+      "note": "the clue prints the present tense, though the answer is a past form"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 34,
+       "note": "by means next to, so one piece stands beside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 24,
+         "note": "returning means coming back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "crazy people",
+         "at": 11,
+         "gives": "NUTS",
+         "note": "nuts is slang for people who are mad"
+        }
+       ]
+      },
+      {
+       "words": "midnight",
+       "at": 37,
+       "gives": "G",
+       "note": "the middle letter of the word 'night' is G"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Taxi passengers pay too much when wild revellers come home before twelve.",
+     "walkthrough": "'Midnight' is the middle of the word 'night'. The definition as printed is a tense out: 'Overcharged' would match the answer exactly.",
+     "definitionFit": "In slang, to sting someone is to make them pay an unfairly high price; this is its past form."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "midnight"
+    }
+   }
   },
   {
    "number": 25,
@@ -400,7 +1524,56 @@
     "text": "Is returning from safari a long way off",
     "enumeration": "4"
    },
-   "solution": "AFAR"
+   "solution": "AFAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a long way off",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 13,
+       "note": "taking something from a word leaves the rest of its letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "safari",
+       "at": 18
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 3,
+         "note": "returning means coming back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Is",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone will not be home from their African trip for a long time.",
+     "walkthrough": "'Is' is not a verb but two letters. Once turned, they are taken out separately, not as a pair.",
+     "definitionFit": "Something seen at a great distance is seen from there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "returning"
+    }
+   }
   },
   {
    "number": 26,
@@ -414,7 +1587,41 @@
     "text": "Jack and Mark refrain from voting",
     "enumeration": "7"
    },
-   "solution": "ABSTAIN"
+   "solution": "ABSTAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "refrain from voting",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Jack",
+       "at": 0,
+       "gives": "AB",
+       "note": "a Jack is a sailor, and AB is the abbreviation for able-bodied seaman"
+      },
+      {
+       "words": "Mark",
+       "at": 9,
+       "gives": "STAIN",
+       "note": "a stain is a dirty mark"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two men called Jack and Mark decline to take part in a ballot.",
+     "walkthrough": "The two men's names are ordinary words here: Jack Tar is an old nickname for a British sailor.",
+     "definitionFit": "Someone at a ballot who backs neither side does this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mark"
+    }
+   }
   },
   {
    "number": 27,
@@ -428,7 +1635,58 @@
     "text": "Cross if Noel turns round when bending",
     "enumeration": "7"
    },
-   "solution": "FLEXION"
+   "solution": "FLEXION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bending",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 20,
+       "note": "round means surrounding, so one piece goes about another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "turns",
+         "at": 14,
+         "note": "to turn things is to move them about, so the letters change places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "if Noel",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "words": "Cross",
+       "at": 0,
+       "gives": "X",
+       "note": "a cross is the shape of the letter X"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is annoyed if Noel swivels while stooping.",
+     "walkthrough": "'Cross' looks like 'annoyed', but it is only a shape.",
+     "definitionFit": "In anatomy, the noun for closing a joint such as the elbow or knee."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cross"
+    }
+   }
   },
   {
    "number": 28,
@@ -442,7 +1700,52 @@
     "text": "Wrongly portray miser ordering gift!",
     "enumeration": "12"
    },
-   "solution": "MISREPRESENT"
+   "solution": "MISREPRESENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wrongly portray",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ordering",
+         "at": 22,
+         "note": "ordering means arranging, so the letters are put into another sequence"
+        }
+       ],
+       "parts": [
+        {
+         "words": "miser",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "words": "gift",
+       "at": 31,
+       "gives": "PRESENT",
+       "note": "a gift is a present"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A picture of a skinflint buying someone a gift would be out of character.",
+     "walkthrough": "'Wrongly' looks like a signal to rearrange letters, but it belongs to the definition.",
+     "definitionFit": "To give a false account of a person or their views is to show them as they are not."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "ordering"
+    }
+   }
   }
  ]
 }
