@@ -1153,6 +1153,7 @@ def view(ann, entry, puzzle=None):
     fodder_of = [b.pop(_FODDER_OF, []) for b in tree_blocks or ()]
     out["blocks"] = (tree_blocks or (dd_blocks if len(defs) > 1 else [])) if tree else dd_blocks
     out["blocks"] = name_repeated_pieces(out["blocks"])
+    out["blocks"] = name_empty_piece(out["blocks"], tree)
     out["blocks"] = unname_derived_block_text(out["blocks"], tree, answer)
     name_clue_words_in_indicator_notes(out)
     if tree and (asm := _assembly(tree, got, fodder_of)):
@@ -1204,6 +1205,52 @@ def name_repeated_pieces(blocks):
             seen[key] = b["clueFragment"]
         out.append(b)
     return out
+
+
+#: Indicators that say a container is emptied: "Empty spot" is SPOT with nothing, O, in it.
+EMPTYING_WORDS = frozenset({"empty", "vacant", "hollow", "hollowed", "hollowed out", "emptied", "voided"})
+
+
+def name_empty_piece(blocks, tree):
+    """`ins<Empty>([spot]SPOT, O)`: the one word "Empty" is both the sign that O goes inside and the
+    source of the O (nothing), so the bare O has no clue words of its own, which the first check's
+    'a block with no clueFragment' would refuse and send the run to hide the O in a merged leaf.
+    The O's block is shown against the indicator's word, with a note, when the container has an
+    emptying indicator directly beside the container's own words and a bare O as its inserted piece,
+    and no other block is bare. Anything else is left as filed."""
+    bare = [b for b in blocks if not str(b.get("clueFragment") or "").strip()]
+    if len(bare) != 1 or _letters(bare[0].get("gives")) != "O" or bare[0].get("note") \
+            or bare[0].get("select") or bare[0].get("soundsLike") or not tree:
+        return blocks
+    found = []
+    for node, _ in _walk(tree):
+        parts = node.get("parts") or []
+        inds = node.get("indicators") or []
+        if node.get("op") != "container" or len(parts) != 2 or len(inds) != 1:
+            continue
+        ind = inds[0]
+        o, host = (parts[1], parts[0]) if _is_bare_o(parts[1]) else (parts[0], parts[1])
+        if not _is_bare_o(o) or "op" in host or not host.get("words") or "at" not in host or "at" not in ind \
+                or str(ind.get("text") or "").lower() not in EMPTYING_WORDS:
+            continue
+        ind_end, host_end = ind["at"] + len(ind["text"]), host["at"] + len(host["words"])
+        if 0 <= host["at"] - ind_end <= 1 or 0 <= ind["at"] - host_end <= 1:
+            found.append((ind, host))
+    if len(found) != 1:
+        return blocks
+    ind, host = found[0]
+    out = []
+    for b in blocks:
+        if b is bare[0]:
+            b = dict(b, clueFragment=ind["text"],
+                     note=f"{ind['text']} says the {host['words']} has nothing in it: O, the zero, is nothing, put inside")
+        out.append(b)
+    return out
+
+
+def _is_bare_o(leaf):
+    """Whether `leaf` is the letter O with no clue words of its own."""
+    return "op" not in leaf and "words" not in leaf and not leaf.get("unchecked") and leaf.get("gives") == "O"
 
 
 #: The wording of an abbreviation gloss that cannot name an answer: none of its

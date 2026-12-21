@@ -2701,6 +2701,7 @@ def translate(clue_out, clue, answer, taken=(), respell=None):
                             f"`<indicator>`, else drop the note)"
                             + (f" (spans with no note yet: {keys})" if keys else
                                " (every span has a note already)"))
+    _free_swallowed_word(tree)
     _quote_bare_words(tree, clue, taken)
     _requote_sibling_words(tree)
     _quote_lone_bare_leaf(tree, clue, taken)
@@ -2719,6 +2720,47 @@ def translate(clue_out, clue, answer, taken=(), respell=None):
                                     f"{', '.join(repr(w) for w in left)}") from None
             raise err
     return normalize(tree, clue, answer)[0]
+
+
+def _free_swallowed_word(tree):
+    """`ins<going around>([a stoker]FIRER, A)`: the leaf quoted 'a' with 'stoker', and the A has no
+    word of its own (the first check's 'a block with no clueFragment'). A bare piece that spells
+    exactly one whole word at the edge of exactly one leaf's words, where that leaf's letters do not
+    contain the piece (the word is not spelt in it) and at least one other word remains, takes the
+    word; the leaf keeps the rest and its note. Two bare pieces for the word, two leaves holding it,
+    or a leaf that spells it, stays as filed."""
+    nodes = [(n, i, p) for n in _all_nodes(tree) for i, p in enumerate(parts_of(n))]
+    bare = [(n, i, p) for n, i, p in nodes
+            if "op" not in p and "words" not in p and not p.get("unchecked") and not _preamble_letters(p)
+            and str(p.get("gives") or "").isalpha()
+            and not (i and n.get("op") in REMOVED_LETTER_OPS)]
+    for _, _, piece in bare:
+        want = piece["gives"].lower()
+        if sum(1 for _, _, q in bare if q["gives"].lower() == want) != 1:
+            continue
+        hits = []
+        for n, _, leaf in nodes:
+            if "op" in leaf or "words" not in leaf or "at" not in leaf or leaf.get("unchecked") \
+                    or n.get("op") in SELECT + ("hidden", "anagram"):
+                continue
+            toks = list(re.finditer(r"[\w'’]+", leaf["words"]))
+            if len(toks) < 2:
+                continue
+            for k in (0, -1):
+                if toks[k].group(0).lower() == want and want not in str(leaf.get("gives") or "").lower():
+                    hits.append((leaf, toks, k))
+        if len(hits) != 1:
+            continue
+        leaf, toks, k = hits[0]
+        start = leaf["at"]
+        if k == 0:
+            rest = leaf["words"][toks[1].start():]
+            piece["words"], piece["at"] = toks[0].group(0), start
+            leaf["words"], leaf["at"] = rest, start + toks[1].start()
+        else:
+            rest = leaf["words"][:toks[-2].end()]
+            piece["words"], piece["at"] = toks[-1].group(0), start + toks[-1].start()
+            leaf["words"] = rest
 
 
 def _quote_bare_words(tree, clue, taken=()):
