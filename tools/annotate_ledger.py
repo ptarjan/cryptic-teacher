@@ -39,7 +39,8 @@ The wake rule (should_wake), in code, queued quietly (wake.sh -q) to the room:
       clues/puzzle) x SUCCESS_RATE (0.5) exceeds FIX_COST (~$6, one Sonnet worker),
       whatever the $/clue; or
   (b) regression: the latest window's pooled $/clue is more than 10% above the best such
-      level since the last commit touching annotate code;
+      level since the last commit touching annotate code, and by more than the run-to-run
+      noise (noise_band; held while that is unknown);
 at most once per COOLDOWN_H (1) hours. The wake text carries the payback numbers.
 
 11-19: the room was woken hourly about a cause it had settled as a genuine model error
@@ -68,7 +69,9 @@ the counts are the page's own recorded nights (tools/progress.py), not a scrape.
 import argparse
 import contextlib
 import datetime
+import itertools
 import json
+import math
 import os
 import pathlib
 import subprocess
@@ -122,6 +125,8 @@ UNBAGGED_CLUES = 5      # ...writing under this many clues each wakes the room (
 UNBAGGED_AGAIN_H = 3    # and again after this long if it goes on
 USUAL_ROWS = 20      # the rows whose median clues/session is "usual"
 NOISE_SIGMAS = 2      # the best of a noisy series is biased low: a rise must also clear 2 sigma of the rolling levels
+NOISE_ROWS = 6        # levels since the commit before their own spread is the noise; under it the runs before
+                      # the commit say how far a run of its size lands from the next (12-21: 2 runs read as "noise ±0.0")
 COOLDOWN_H = 1        # was 4
 # Payback gate: wake when fixing the top cause is expected to save more than the fix costs.
 # Paul 10-23: "I think the savings is over many months" - so the horizon is the clues still
@@ -355,7 +360,10 @@ def should_wake(rows, since_commit, state, now, no_lever=None):
     wall s/clue, the payback burn-hours saved vs agent-minutes to fix. Older rows fall back to
     dollars."""
     usual = statistics.median([per_session([r]) for r in rows[-USUAL_ROWS:]] or [0])
+    earlier = []
     if since_commit:
+        earlier = [r for r in rows if parse(r["end"]) < parse(since_commit) and (r.get("clues") or 0) >= MIN_CLUES
+                   and per_session([r]) >= SMALL_SESSIONS * usual][-USUAL_ROWS:]
         rows = [r for r in rows if parse(r["end"]) >= parse(since_commit)]
     need = AFTER_COMMIT_ROWS if since_commit else 1
     if len(rows) < need:
@@ -411,7 +419,7 @@ def should_wake(rows, since_commit, state, now, no_lever=None):
         return None, (f"{per_session(last):.1f} clues a session against the usual {usual:.1f}: "
                       f"small redo sessions, not comparable; {pay} - not worth a fix")
     if cur_wall is not None and best_wall:
-        noise = noise_band(wall_rolls)
+        noise = noise_band(rows, wall_level, earlier)
         if regressed(cur_wall, best_wall, noise):
             told = state.get("wall")
             if told and state.get("commit") == since_commit and cur_wall <= told * (1 + REGRESS):
@@ -422,7 +430,7 @@ def should_wake(rows, since_commit, state, now, no_lever=None):
         return None, (f"{cur_wall:.1f} s/clue is {cur_wall / best_wall - 1:+.0%} over best {best_wall:.1f} but "
                       f"{held_by(cur_wall, best_wall, noise, '.1f')}; {pay} - not worth a fix")
     if best and cur > best * (1 + REGRESS):
-        noise = noise_band([x for x in rolls if x is not None])
+        noise = noise_band(rows, pooled, earlier)
         if regressed(cur, best, noise):
             return (f"latest ${cur:.3f}/clue is {cur / best - 1:+.0%} over the best level "
                     f"${best:.3f} since the last annotate-code commit (run-to-run noise ±${noise:.3f}); {pay}"), facts
@@ -437,21 +445,55 @@ def per_session(rows):
     return sum(r.get("clues") or 0 for r in rows) / n if n else 0.0
 
 
-def noise_band(levels):
-    """NOISE_SIGMAS x the population std dev of the rolling levels; 0 under 3 levels (REGRESS alone gates)."""
-    return NOISE_SIGMAS * statistics.pstdev(levels) if len(levels) >= 3 else 0.0
+def noise_band(rows, level, earlier=()):
+    """The rise of the latest rolling `level` (wall_level or pooled) over the best that
+    run-to-run noise alone explains, or None while it is unknown: NOISE_SIGMAS x the
+    population std dev of the levels since the commit, or, with under NOISE_ROWS of them
+    (the rise itself is most of so few levels' spread), x the noise the `earlier` runs
+    show between two runs of the latest's and the best's sessions (session_noise)."""
+    rolls = [window(rows[:i + 1]) for i in range(len(rows))]
+    levels = [(x, sessions(w)) for x, w in ((level(w), w) for w in rolls) if x is not None]
+    if len(levels) >= NOISE_ROWS:
+        return NOISE_SIGMAS * statistics.pstdev([x for x, _ in levels])
+    share = session_noise([(level([r]), sessions([r])) for r in earlier])
+    if share is None or not levels:
+        return None
+    best, n = min(levels)
+    return NOISE_SIGMAS * share * (1 / levels[-1][1] + 1 / n) ** 0.5 * best
+
+
+def session_noise(runs):
+    """The std dev of one session's level as a share of it, from [(level, sessions)] of runs
+    in a row: a run of n sessions is off by that over sqrt(n), so a long steady run does not
+    vouch for a short one. From the median step between runs, as they span code changes: a
+    lasting change of level is one step, not noise. None under NOISE_ROWS runs."""
+    runs = [(math.log(x), n) for x, n in runs if x]
+    if len(runs) < NOISE_ROWS:
+        return None
+    # Half of normal differences are under 0.6745 std devs.
+    return statistics.median(abs(b - a) / (1 / m + 1 / n) ** 0.5
+                             for (a, m), (b, n) in itertools.pairwise(runs)) / 0.6745
+
+
+def sessions(rows):
+    """Sessions over rows, at least 1."""
+    return max(1, sum(r.get("sessions") or 0 for r in rows))
 
 
 def regressed(cur, best, noise):
-    """True when cur beats best by more than both REGRESS and the run-to-run noise."""
-    return cur > best * (1 + REGRESS) and cur - best > noise
+    """True when cur beats best by more than both REGRESS and the run-to-run noise; never
+    while the noise is unknown (None)."""
+    return noise is not None and cur > best * (1 + REGRESS) and cur - best > noise
 
 
 def held_by(cur, best, noise, fmt):
-    """Why a rise did not wake: inside the noise band, or under REGRESS."""
-    if cur > best * (1 + REGRESS):
-        return f"within the run-to-run noise ±{format(noise, fmt)}"
-    return f"under the {REGRESS:.0%} threshold"
+    """Why a rise did not wake: under REGRESS, the noise unknown, or inside its band."""
+    if cur <= best * (1 + REGRESS):
+        return f"under the {REGRESS:.0%} threshold"
+    if noise is None:
+        return f"the run-to-run noise is unknown: under {NOISE_ROWS} runs since the last annotate-code commit, and before it"
+    return f"within the run-to-run noise ±{format(noise, fmt)}"
+
 
 def wall_level(rows):
     """Wall seconds per clue over rows (session wall time over clues); None unless every row

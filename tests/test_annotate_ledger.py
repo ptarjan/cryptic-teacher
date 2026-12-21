@@ -263,6 +263,35 @@ check(L.should_wake(wbad, None, dict(quiet, commit=None, wall=told), now)[0], No
 check(L.should_wake(wbad, None, dict(quiet, commit=None, wall=told / 1.2), now)[0] is not None, True, "20% slower than told: wake")
 check("s/clue is +" in (L.should_wake(wbad, None, quiet, now)[0] or ""), True,
       "wall s/clue 10%+ over the best wakes even with $/clue flat")
+# 12-21: 8 sessions at 11.4 s/clue against one run at 7.2 since a commit woke the room with
+# "run-to-run noise ±0.0". Two runs do not show the noise: the runs before the commit do.
+def runs(*s_per_clue, start=1):
+    return [wrow(i, s * 100 / 60) for i, s in enumerate(s_per_clue, start)]
+before = runs(7.0, 9.6, 7.4, 10.1, 7.2, 9.8, 7.1)   # a run lands about 30% off the one before
+commit = (T0 + datetime.timedelta(hours=7.5)).isoformat()
+said = L.should_wake(before + runs(7.2, 11.4, start=8), commit, quiet, now)
+check((said[0], "within the run-to-run noise ±" in said[1], "±0.0" in said[1]), (None, True, False),
+      "one slow run after a commit, inside the earlier runs' noise: quiet, with a real figure")
+check("run-to-run noise ±" in (L.should_wake(before + runs(7.2, 15.0, start=8), commit, quiet, now)[0] or ""), True,
+      "a run at twice the best level, two runs after a commit: wakes")
+calm = runs(7.0, 7.2, 7.1, 7.3, 7.0, 7.2, 7.1)
+check(L.should_wake(calm + runs(7.2, 11.4, start=8), commit, quiet, now)[0] is not None, True,
+      "the same slow run after steady ones is a regression: wakes")
+moved = runs(20.0, 20.4, 19.8, 20.2, 7.1, 7.0, 7.2)
+check(L.should_wake(moved + runs(7.2, 11.4, start=8), commit, quiet, now)[0] is not None, True,
+      "an earlier lasting change of level is not noise: wakes")
+said = L.should_wake(before[-2:] + runs(7.2, 11.4, start=8), commit, quiet, now)
+check((said[0], "noise is unknown" in said[1]), (None, True), "too few runs before the commit too: held as unknown")
+check(L.should_wake(before + runs(7.2, 11.4, 11.6, 11.3, 11.5, 11.4, start=8), commit, quiet, now)[0] is not None, True,
+      "the slow level lasting six runs: wakes on their own spread")
+# Long steady runs do not vouch for a short one: 200 sessions land 10% apart, so 8 land far wider.
+def sized(i, s_per_clue, n):
+    return dict(wrow(i, s_per_clue * n * 10 / 60), sessions=n, clues=n * 10)
+steady = [sized(i, s, 200) for i, s in enumerate([7.0, 7.7, 7.0, 7.7, 7.0, 7.7, 7.0], 1)]
+check(L.should_wake(steady + [sized(8, 7.2, 20), sized(9, 11.4, 8)], commit, quiet, now)[0], None,
+      "8 sessions 58% over best after long steady runs: quiet")
+check(L.should_wake(steady + [sized(8, 7.2, 200), sized(9, 11.4, 200)], commit, quiet, now)[0] is not None, True,
+      "200 sessions 58% over best after the same runs: wakes")
 left(10 ** 6)
 # a cause's rank is by wall minutes, not dollars or sessions
 rank = sorted([{"key": "x", "wall_after_check_min": 1.0, "sessions": 9, "cost_after_check": 5.0},

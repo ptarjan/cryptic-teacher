@@ -11,12 +11,13 @@ machine has free once everything else on it is counted: memory over the size
 of a run, and idle cores over a run's measured CPU.
 
 The meter paced is the weekly one. The owner may also reset it by hand
-MANUAL_RESETS times in any 30 days (the natural reset stays put), so the need's
-deadline is not always the natural reset: reset_plan counts the manual resets
-in usage-history.csv's trailing 30 days (a fall with resets_at unmoved), the
-slots free now and those freeing before the natural reset, and spends one more
+MANUAL_RESETS times in each fixed 30-day window (the natural reset stays put), so the need's
+deadline is not always the natural reset: reset_plan takes the manual resets
+left in this window (used_resets reads those used off usage-history.csv, a fall
+with resets_at unmoved; the owner's own count wins, known_left) and spends one more
 window of EXHAUSTED points per slot it uses, the last ending at the natural
-reset. Under the staircase "no more than EXHAUSTED before the next slot frees"
+reset. With none to use now but the allowance renewing before the natural reset
+(renewal_aim), the meter is paced to be full when it renews: he can reset it then. Under the staircase "no more than EXHAUSTED before the next slot frees"
 it takes the taut string (the lowest top rate), uses the most slots whose top
 rate the memory cap can spend, and paces to the first window's fill, moved out
 of the owner's predicted night: tools/awake.py learns it from the times of his own
@@ -87,6 +88,7 @@ import datetime as dt
 import hashlib
 import itertools
 import json
+import math
 import os
 import re
 import subprocess
@@ -183,8 +185,8 @@ RUSH_SPENT_STAMP = ".prereset.rush-spent-{}"
 RUSH_ROOM = "cryptic-crosswords"
 # The manual resets (owner 11-01: "Are we burning at the right rate now to make
 # me use all my resets? Did you take into account the natural reset I get
-# too?"). The owner may reset the weekly meter MANUAL_RESETS times in any trailing
-# RESET_SPAN_S; a manual reset empties it but leaves the natural reset where it
+# too?"). The owner may reset the weekly meter MANUAL_RESETS times in each fixed window of
+# RESET_SPAN_S, the whole allowance coming back at once as a window starts; a manual reset empties it but leaves the natural reset where it
 # is. reset_plan paces the meter to EXHAUSTED once per reset free before the
 # natural one, the last window ending at it, and RUSH_SPENT wakes our room
 # then. No wake while he is asleep (tools/awake.py): fills aim outside his
@@ -192,6 +194,7 @@ RUSH_ROOM = "cryptic-crosswords"
 # width counted on when choosing how many resets the machine can fill.
 MANUAL_RESETS = 30  # 15 until 11-12, 25 until 12-02 (the reset screen: "24 of 30 left in the current 30-day window")
 RESET_SPAN_S = 30 * 86400
+RESET_RENEWS = 1797969600  # one window's start, 22 Dec 2026 14:00 ABT; the others are whole RESET_SPAN_S away (renewal)
 MANUAL_DROP = 20.0
 NATURAL_SLACK_S = 3600  # a drop this near resets_at is the natural reset
 PLAN_SHARE = 0.8
@@ -204,7 +207,7 @@ PLAN_SHARE = 0.8
 MANUAL_RESERVE = 1
 # Owner 12-20: "I do want to use all my resets". The count starts afresh on 22 Dec at
 # 14:00 ABT, so one held past then is lost: none is held in this span (epochs).
-SPEND_ALL = (1797768000, 1797969600)
+SPEND_ALL = (1797768000, RESET_RENEWS)
 # Owner 11-18: "Careful with spend you're overshooting". Rushing within a day of the
 # natural reset just spends a manual reset for a few hours of quota, so pace instead.
 RUSH_MIN_H = 24
@@ -417,26 +420,32 @@ def manual_resets(csv_text, since=0.0):
             and abs(b[0] - a[2]) > NATURAL_SLACK_S]
 
 
-def reset_slots(resets, now, until, allowed=MANUAL_RESETS, span=RESET_SPAN_S):
-    """When each manual reset the owner may still use before `until` (the natural
-    reset) is free: `now` for each of the `allowed` left in the trailing span,
-    then one as each of `resets` turns `span` old."""
-    recent = sorted(t for t in resets if now - span < t <= now)
-    free = [now] * max(0, allowed - len(recent))
-    later = [t + span for t in recent[max(0, len(recent) - allowed):] if t + span < until]
-    return free + later
+def renewal(now):
+    """The epoch the manual-reset allowance next renews, after `now`."""
+    return RESET_RENEWS + (math.floor((now - RESET_RENEWS) / RESET_SPAN_S) + 1) * RESET_SPAN_S
 
 
-def known_left(text, used, now, span=RESET_SPAN_S):
+def used_resets(now):
+    """Epochs of the manual resets logged since the allowance last renewed."""
+    return manual_resets(_read(weekly_usage.SAMPLE_CSV_PATH), renewal(now) - RESET_SPAN_S)
+
+
+def reset_slots(resets, now, allowed=MANUAL_RESETS):
+    """When each manual reset the owner may still use is free: `now` for each of the
+    `allowed` that `resets` (used_resets) leaves. The next window's are renewal_aim's."""
+    return [now] * max(0, allowed - len(resets))
+
+
+def known_left(text, used, now):
     """The owner-stated cap on manual resets left (the usage API shows no count and
     the log misses resets, so his word wins): his N less the resets detected after
-    his word, while it is younger than `span`. None with no usable anchor."""
+    his word, until the allowance renews. None with no usable anchor."""
     try:
         note = json.loads(text)
         left, at = int(note["left"]), float(note["at"])
     except (TypeError, ValueError, KeyError, AttributeError):
         return None
-    if not now - span < at <= now + 60:
+    if not renewal(now) - RESET_SPAN_S <= at <= now + 60:
         return None
     return max(0, left - sum(1 for t in used if t > at))
 
@@ -475,7 +484,7 @@ def anchor_self_test():
         old = os.environ.get("RESET_ANCHOR")
         os.environ["RESET_ANCHOR"] = str(Path(tmp) / "anchor.json")
         try:
-            now = time.time()
+            now = RESET_RENEWS - 86400.0
             if known_left(_read(anchor_path()), [], now) is not None:
                 print("FAIL a missing anchor file gave a count", file=sys.stderr)
                 bad += 1
@@ -604,26 +613,48 @@ def abt(epoch):
     return f"{t:%a %H:%M} ABT"
 
 
-def rush_choice(left, until, now, away=None):
+def renewal_aim(now, until, sleep=None, away=None):
+    """The epoch the meter should be full when no manual reset can be used now but
+    the allowance renews before the natural reset `until` and brings one he may use
+    (reserve_at): the renewal, or his waking when he is predicted asleep then. None
+    when neither comes before `until`, or while he is `away` (owner_away). 12-21: with
+    none left and the renewal 15 h before the natural reset, pacing to the natural one
+    set aside 35 h of the other rooms' spend, not 20, and the burn stood idle."""
+    at = renewal(now)
+    if away is not None or MANUAL_RESETS <= reserve_at(at):
+        return None
+    if quiet(at, sleep):
+        at = awake.next_sleep(at, sleep)[1]
+    return at if at < until else None
+
+
+def renewal_plan(pct, now, at):
+    """reset_plan's answer for a meter due full at `at` (renewal_aim): the one reset he can use then."""
+    return 1, at, max(0.0, EXHAUSTED - pct) / max(AIM_MIN_H, (at - now) / 3600)
+
+
+def rush_choice(left, until, now, away=None, renews=None):
     """(rush, words) for `left` manual resets free now and the natural reset at
     `until` (owner 11-03: "spend any resets we have so rush when we have one and
     don't when we don't"), the last MANUAL_RESERVE kept unspent (11-08: rush only with two or
     more free). Words are the status line's: "rushing; 2 of 25 manual resets left" or
-    "pacing to Wed 04:00 ABT reset; 1 of 25 manual resets left; 1 kept in reserve"."""
+    "pacing to Wed 04:00 ABT reset; 1 of 25 manual resets left; 1 kept in reserve". With
+    `renews` (renewal_aim) the pace is to that, not to the natural reset."""
     tally = f"{left} of {MANUAL_RESETS} manual resets left"
     if away is not None:
         return False, (f"pacing to {abt(until)} reset; owner away until {abt(away)}, "
                        f"no manual resets planned")
+    goal = f"{abt(until)} reset" if renews is None else f"{abt(renews)} as the manual resets renew"
     if until - now < RUSH_MIN_H * 3600:
-        return False, f"pacing to {abt(until)} reset; {tally}; natural reset near"
+        return False, f"pacing to {goal}; {tally}; natural reset near"
     reserve = reserve_at(now)
     if left > reserve:
         return True, f"rushing; {tally}"
     held = f"; {min(left, reserve)} kept in reserve" if left and reserve else ""
-    return False, f"pacing to {abt(until)} reset; {tally}{held}"
+    return False, f"pacing to {goal}; {tally}{held}"
 
 
-def auto_rush(home, left, until, now, away=None):
+def auto_rush(home, left, until, now, away=None, renews=None):
     """Arm or disarm the rush from the manual resets free: more than
     MANUAL_RESERVE free arms RUSH (to the natural reset) and clears
     NATURAL_ONLY, so the meter is spent and the room woken to reset; no more
@@ -631,7 +662,7 @@ def auto_rush(home, left, until, now, away=None):
     the natural reset, so the burn paces the meter to EXHAUSTED by then. The
     files stay the burn's switches (--rush, --natural-only), now set from the
     count each call instead of by hand. Returns rush_choice's words."""
-    rush, words = rush_choice(left, until, now, away)
+    rush, words = rush_choice(left, until, now, away, renews)
     try:
         if rush:
             if not rush_active(_read(home / RUSH), 0.0, now):
@@ -1483,12 +1514,12 @@ def show_resets():
     hours_left, _ = weekly_usage.resets_in_hours("weekly")
     pct = weekly_usage.usage_pct("weekly")
     until = now + hours_left * 3600
-    used = manual_resets(_read(weekly_usage.SAMPLE_CSV_PATH), now - RESET_SPAN_S)
+    used = used_resets(now)
     home = Path(os.environ.get("CT_MAIN_CHECKOUT") or REPO)
     away = owner_away(now)
     natural = no_manual_resets(home, now)
     anchor = known_left(_read(anchor_path()), used, now)
-    slots = [] if natural else spendable(capped_slots(reset_slots(used, now, until), anchor),
+    slots = [] if natural else spendable(capped_slots(reset_slots(used, now), anchor),
                                         reserve_at(now))
     bridge, rate, fit = bridge_spend(home, (_read(home / ".prereset.debug.log") or "").splitlines(),
                                      now, hours_left)
@@ -1496,17 +1527,24 @@ def show_resets():
                                 check_slot.reserve_kb()), rate, bridge)
     sleep = awake.load(home, now)
     k, fill, need_rate = reset_plan(pct, now, until, slots, cap, sleep)
+    renews = renewal_aim(now, until, sleep, away)
+    if not k and renews is not None:
+        k, fill, need_rate = renewal_plan(pct, now, renews)
     night = night_guard(pct, now, hours_left, (k, fill, need_rate), rate, bridge, sleep,
                         natural and k == 0,
                         cap if rush_active(_read(home / RUSH), pct, now) else None)
     def at(t):
         return f"{dt.datetime.fromtimestamp(t, PACIFIC):%a %m-%d %H:%M} Pacific"
     tally = (f"{anchor} of {MANUAL_RESETS} manual resets left (owner's count)" if anchor is not None
-             else f"{len(used)} of {MANUAL_RESETS} manual resets used in 30 days")
+             else f"{len(used)} of {MANUAL_RESETS} manual resets used")
+    tally += f", {MANUAL_RESETS} again from {at(renewal(now))}"
     print(f"weekly {pct:g}%, natural reset {at(until)}; {tally}; free before it: {', '.join(map(at, slots)) or 'none'}")
     if away is not None:
         print(f"owner away until {at(away)}: no manual resets planned, the meter fills to "
               f"{EXHAUSTED:g}% at the natural reset, no night guard")
+    elif renews is not None and k and not slots:
+        print(f"no manual reset to use now: the meter fills to {EXHAUSTED:g}% at {at(renews)}, "
+              f"when he can use one of the renewed ones")
     elif natural:
         print(f"natural-only until {at(float(_read(home / NATURAL_ONLY)))}: no manual resets "
               f"planned, the meter fills to {EXHAUSTED:g}% at the natural reset, no night guard")
@@ -1636,12 +1674,16 @@ def width(arg=None, floor=1):
         pct = weekly_usage.usage_pct("weekly")
         hours_left, _ = weekly_usage.resets_in_hours("weekly")
         bridge, rate, fit = bridge_spend(home, lines, now, hours_left)
+        sleep = awake.load(home, now)
+        renews = None
         if hours_left is not None and hours_left > 0 and pct is not None:
-            used = manual_resets(_read(weekly_usage.SAMPLE_CSV_PATH), now - RESET_SPAN_S)
+            used = used_resets(now)
             left = max(0, MANUAL_RESETS - len(used))
             anchor = known_left(_read(anchor_path()), used, now)
             left = left if anchor is None else min(left, anchor)
-            choice = auto_rush(home, left, now + hours_left * 3600, now, owner_away(now))
+            away = owner_away(now)
+            renews = renewal_aim(now, now + hours_left * 3600, sleep, away)
+            choice = auto_rush(home, left, now + hours_left * 3600, now, away, renews)
         stamp = _read(home / RUSH)
         armed = stamp is not None
         if armed:
@@ -1650,15 +1692,15 @@ def width(arg=None, floor=1):
             else:
                 rushing = rush_active(stamp, pct, now)
         aim_h = hours_left
-        sleep = awake.load(home, now)
         if hours_left is not None and hours_left > 0 and pct is not None:
             until = now + hours_left * 3600
-            used = manual_resets(_read(weekly_usage.SAMPLE_CSV_PATH), now - RESET_SPAN_S)
             natural = no_manual_resets(home, now)
-            anchor = known_left(_read(anchor_path()), used, now)
-            slots = [] if natural else spendable(capped_slots(reset_slots(used, now, until), anchor),
+            slots = [] if natural else spendable(capped_slots(reset_slots(used, now), anchor),
                                               reserve_at(now))
             plan = reset_plan(pct, now, until, slots, capacity_rate(mem, rate, bridge), sleep)
+            if not plan[0] and renews is not None:
+                # Full before the natural reset takes a reset only he can press: his night is guarded.
+                plan, natural = renewal_plan(pct, now, renews), False
             if plan[0]:
                 aim_h = max(AIM_MIN_H, (plan[1] - now) / 3600)
         due = armed or reset_due(plan, slots, now)
@@ -1769,7 +1811,7 @@ def self_test():
          + len(CPU_CASES) + len(LOAD_CASES) + len(METER_CASES) + len(REPLAY_CASES) + 21 + len(TAG_CASES) + 2 + len(FIRST_CASES) + 3 + 4
          + len(BACKLOG_CASES) + 4 + 4 + 3 + len(RUSH_CASES) + len(RUSH_OFF_CASES) + 3 + 6
          + 4 + 5 + len(PLAN_CASES) + 5 + 4 + 4
-         + len(SLEEP_PLAN_CASES) + len(OVERNIGHT_CASES) + len(GUARD_CASES) + 2 + 2)
+         + 5 + 6 + 1 + 5 + len(SLEEP_PLAN_CASES) + len(OVERNIGHT_CASES) + len(GUARD_CASES) + 2 + 2)
     print(f"prereset plan self-test FAILED: {bad} of {n}" if bad
           else f"prereset plan self-test: {n} cases pass")
     return 1 if bad else 0
@@ -2050,7 +2092,7 @@ def width_self_test():
             print(f"FAIL current_width({arg!r}, {lines}) = {current_width(arg, lines)} "
                   f"(want {want})", file=sys.stderr)
             bad += 1
-    bad += spend_self_test() + tree_self_test() + reset_self_test() + sleep_self_test()
+    bad += spend_self_test() + tree_self_test() + reset_self_test() + sleep_self_test() + renewal_self_test()
     # The hour is tzdata's (Alberta's offset is the zone file's call); 10:59:40 rounds up a minute.
     when = _utc(2026, 11, 4, 10, 59, 40)
     if not re.fullmatch(r"Wed \d\d:00 ABT", abt(when)):
@@ -2259,21 +2301,24 @@ def reset_self_test():
     a_night = (50.0, 1000.0, 20.0, (0, 1000.0 + 20 * 3600, 2.0), 1.0, 1.0, None)
     if night_guard(*a_night, natural=True) is not None:
         fail("night_guard holds the meter when the target is the natural reset")
-    for args, want in [((USED, NOW, NATURAL, 15), SLOTS),
-                       ((USED[2:], NOW, NATURAL, 15), [NOW] * 3),   # 12 used: 3 free now
-                       ((USED + [NOW - 60], NOW, NATURAL, 15), SLOTS[1:]),  # 15 used: none now
-                       ((USED, NOW, SLOTS[2], 15), SLOTS[:2]),       # a slot past the natural reset
-                       (([], NOW, NATURAL, 2), [NOW, NOW])]:
+    for args, want in [((USED, NOW, 15), [NOW]), ((USED[2:], NOW, 15), [NOW] * 3),
+                       ((USED + [NOW - 60], NOW, 15), []),  # 15 used: none until the renewal
+                       (([], NOW, 2), [NOW, NOW])]:
         if reset_slots(*args) != want:
             fail(f"reset_slots of {len(args[0])} = {reset_slots(*args)} (want {want})")
-    for text, used, want in [('{"left": 1, "at": 1000}', [], 1),
-                             ('{"left": 1, "at": 1000}', [1500.0], 0),   # one spent since his word
-                             ('{"left": 3, "at": 1000}', [900.0, 1500.0], 2),
-                             ('{"left": 1, "at": 1000}', [900.0], 1),    # before his word: counted in it
-                             ('{"left": 1, "at": 1}', [], None),         # older than the span
-                             ("nope", [], None), (None, [], None)]:
-        if known_left(text, used, 2000.0, span=1500.0) != want:
-            fail(f"known_left({text!r}, {used}) = {known_left(text, used, 2000.0, span=1500.0)} (want {want})")
+    start = RESET_RENEWS
+    for left, at, used, want in [(1, 1000, [], 1),
+                                 (1, 1000, [1500.0], 0),         # one spent since his word
+                                 (3, 1000, [900.0, 1500.0], 2),
+                                 (1, 1000, [900.0], 1),          # before his word: counted in it
+                                 (0, -1, [], None),              # said before the allowance renewed
+                                 ("nope", 1000, [], None)]:
+        text = json.dumps({"left": left, "at": start + at})
+        got = known_left(text, [start + t for t in used], start + 2000.0)
+        if got != want:
+            fail(f"known_left(left {left} at {at}, {used}) = {got} (want {want})")
+    if known_left(None, [], start) is not None:
+        fail("known_left with no anchor gave a count")
     if spendable(capped_slots(SLOTS, 1)) != [] or capped_slots(SLOTS, 2) != SLOTS[:2] \
             or capped_slots(SLOTS, None) != SLOTS or spendable(capped_slots(SLOTS, 0)) != []:
         fail("capped_slots does not hold the owner's count (1 left: nothing spendable)")
@@ -2306,6 +2351,89 @@ def reset_self_test():
             rush_notify(Path(tmp), "weekly", pct, said.append, now, due)
             if len(said) - before != sent:
                 fail(f"rush_notify({pct}, {now}, due={due}) sent {len(said) - before} (want {sent})")
+    return bad
+
+
+def renewal_self_test():
+    """The allowance's fixed windows, and the pace to a renewal due before the natural reset."""
+    import io
+    import tempfile
+    bad = 0
+
+    def fail(what):
+        nonlocal bad
+        print(f"FAIL {what}", file=sys.stderr)
+        bad += 1
+    renews, hour, span = RESET_RENEWS, 3600, RESET_SPAN_S
+    for t, want in [(renews - 1, renews), (renews, renews + span), (renews - span, renews),
+                    (renews - span - 1, renews - span), (renews + 2 * span + 5, renews + 3 * span)]:
+        if renewal(t) != want:
+            fail(f"renewal({t}) = {renewal(t)} (want {want})")
+    now, until = renews - 20 * hour, renews + 15 * hour
+    morning = {"span": (22.5, 30.5), "last": None}            # up at 12:00 Pacific, when it renews
+    night = {"span": (11.0, 14.0), "last": None}              # asleep then, up two hours later
+    for args, want in [((now, until, morning), renews),
+                       ((now, renews - hour, morning), None),  # the natural reset comes first
+                       ((now, until, morning, now + 60), None),  # away: nobody to press it
+                       ((now, until, night), renews + 2 * hour),
+                       ((now, renews + hour, night), None),    # asleep until past the natural reset
+                       ((renews, until, morning), None)]:      # renewed: the next is a window away
+        if renewal_aim(*args) != want:
+            fail(f"renewal_aim{args} = {renewal_aim(*args)} (want {want})")
+    global MANUAL_RESETS
+    allowed, MANUAL_RESETS = MANUAL_RESETS, MANUAL_RESERVE
+    try:
+        if renewal_aim(now, until, morning) is not None:
+            fail("renewal_aim counts on a reset that would be kept in reserve")
+    finally:
+        MANUAL_RESETS = allowed
+    # width() end to end on 12-21's numbers: 19%, 0.43 points a run-hour, 2.2 an hour elsewhere,
+    # none left. 80 points less 20 h of the others' spend is 4 runs; to the natural reset, 0.
+    stand_ins = {
+        "usage_pct": lambda _g: meter["pct"], "resets_in_hours": lambda _g: ((until - meter["now"]) / hour, None)}
+    planner = {"cpu_load": lambda _path: None, "bridge_spend": lambda *_a: (meter["short"], 0.43, True), "bridge_mean": lambda *_a, **_k: meter["mean"],
+               "_read": lambda path, real=_read: "" if str(path) == str(weekly_usage.SAMPLE_CSV_PATH) else real(path)}
+    meter = {}
+    saved = {k: getattr(weekly_usage, k) for k in stand_ins}, {k: globals()[k] for k in planner}
+    env = {k: os.environ.get(k) for k in ("CT_MAIN_CHECKOUT", "RESET_ANCHOR", "OWNER_AWAY")}
+    clock, load = time.time, awake.load
+    with tempfile.TemporaryDirectory() as tmp:
+        os.environ.update(CT_MAIN_CHECKOUT=tmp, RESET_ANCHOR=str(Path(tmp) / "anchor.json"),
+                          OWNER_AWAY=str(Path(tmp) / "away.json"))
+        anchor_path().write_text(json.dumps({"left": 0, "at": renews - 5 * 86400}))
+        for k, v in stand_ins.items():
+            setattr(weekly_usage, k, v)
+        globals().update(planner)
+        awake.load = lambda *_a, **_k: morning
+        try:
+            for at, pct, (short, mean), away, need, words in [
+                    (now, 19, (0.3, 2.2), None, 4, "manual resets renew; 0 of"),
+                    (now, 19, (0.3, 2.2), until, 0, "owner away until"),   # paced to the natural reset
+                    (now, 99, (0.3, 2.2), None, 0, "manual resets renew; 0 of"),  # hit early: it waits
+                    # his night, others at 3 an hour: a pace of 6 runs held to 1 so he does not wake locked out
+                    (renews - 13 * hour, 60, (3.0, 0.5), None, 1, "overnight 1"),
+                    # renewed: his old count of 0 is void, and the pace is to the natural reset
+                    (renews + 60, 45, (0.3, 2.2), None, 3, f"{MANUAL_RESETS} of {MANUAL_RESETS} manual resets left")]:
+                meter.update(now=at, pct=pct, short=short, mean=mean)
+                time.time = lambda at=at: at
+                away_path().write_text(json.dumps({"until": away or 0}))
+                err = io.StringIO()
+                with contextlib.redirect_stderr(err):
+                    width("5")
+                got = json.loads((Path(tmp) / mem_gate.BURN_STATE).read_text())["need"]
+                if got != need or words not in err.getvalue():
+                    fail(f"width() {(at - renews) / hour:g}h from the renewal at {pct}% needs {got} "
+                         f"(want {need}, {words!r}): {err.getvalue()}")
+        finally:
+            time.time, awake.load = clock, load
+            for k, v in saved[0].items():
+                setattr(weekly_usage, k, v)
+            globals().update(saved[1])
+            for k, v in env.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
     return bad
 
 
