@@ -1215,11 +1215,11 @@ def name_empty_piece(blocks, tree):
     """`ins<Empty>([spot]SPOT, O)`: the one word "Empty" is both the sign that O goes inside and the
     source of the O (nothing), so the bare O has no clue words of its own, which the first check's
     'a block with no clueFragment' would refuse and send the run to hide the O in a merged leaf.
-    The O's block is shown against the indicator's word, with a note, when the container has an
+    The O's block is shown against the indicator's word, with its own note or a built one, when the container has an
     emptying indicator directly beside the container's own words and a bare O as its inserted piece,
     and no other block is bare. Anything else is left as filed."""
     bare = [b for b in blocks if not str(b.get("clueFragment") or "").strip()]
-    if len(bare) != 1 or _letters(bare[0].get("gives")) != "O" or bare[0].get("note") \
+    if len(bare) != 1 or _letters(bare[0].get("gives")) != "O" \
             or bare[0].get("select") or bare[0].get("soundsLike") or not tree:
         return blocks
     found = []
@@ -1243,7 +1243,8 @@ def name_empty_piece(blocks, tree):
     for b in blocks:
         if b is bare[0]:
             b = dict(b, clueFragment=ind["text"],
-                     note=f"{ind['text']} says the {host['words']} has nothing in it: O, the zero, is nothing, put inside")
+                     note=b.get("note") or f"{ind['text']} says the {host['words']} has nothing in it: O, the zero, "
+                                           "is nothing, put inside")
         out.append(b)
     return out
 

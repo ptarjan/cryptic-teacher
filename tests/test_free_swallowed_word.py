@@ -55,6 +55,13 @@ def test_empty_piece_is_named_by_the_indicator():
     assert out[1]["clueFragment"] == "Empty" and out[1]["note"]
 
 
+def test_empty_piece_keeps_the_note_the_run_wrote():
+    # telegraph-14254 28-down as first drafted: the noted O was refused and a sound clue withheld
+    note = "O looks like the figure zero, which stands for nothing"
+    out = A.name_empty_piece([{"clueFragment": "spot", "gives": "SPOT"}, {"gives": "O", "note": note}], tree_with_o())
+    assert out[1] == {"clueFragment": "Empty", "gives": "O", "note": note}
+
+
 def test_empty_piece_near_misses():
     blocks = [{"clueFragment": "spot", "gives": "SPOT"}, {"gives": "O"}]
     for t in (tree_with_o(ind="Inside"),                 # not an emptying word
@@ -62,12 +69,11 @@ def test_empty_piece_near_misses():
               tree_with_o(o="E")):                       # not an O
         out = A.name_empty_piece([dict(b) for b in blocks[:1]] + [{"gives": t["parts"][1]["gives"]}], t)
         assert not out[1].get("clueFragment")
-    noted = [{"clueFragment": "spot", "gives": "SPOT"}, {"gives": "O", "note": "nothing"}]
-    assert not A.name_empty_piece(noted, tree_with_o())[1].get("clueFragment")
     two = [{"gives": "O"}, {"gives": "O"}]
     assert not A.name_empty_piece(two, tree_with_o())[0].get("clueFragment")
 
 
 if __name__ == "__main__":
     test_edge_word_moves_to_the_bare_piece(); test_last_word_edge(); test_near_misses_stay_as_filed()
-    test_empty_piece_is_named_by_the_indicator(); test_empty_piece_near_misses(); print("ok")
+    test_empty_piece_is_named_by_the_indicator(); test_empty_piece_keeps_the_note_the_run_wrote()
+    test_empty_piece_near_misses(); print("ok")
