@@ -16,8 +16,31 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "32 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "7-down": {
+    "answer": "NOTABLE",
+    "sure": 98,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "ASSISTS",
+    "sure": 97,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "LAMER",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +53,62 @@
    "clue": {
     "text": "Inmates report this magazine lacks leadership — it is reminiscent of the completed grid",
     "enumeration": "13"
+   },
+   "solution": "CONSTELLATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it is reminiscent of the completed grid",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Inmates",
+       "at": 0,
+       "gives": "CONS",
+       "note": "cons are convicts, people held in prison"
+      },
+      {
+       "words": "report",
+       "at": 8,
+       "gives": "TELL",
+       "note": "to report something is to tell it"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "lacks leadership",
+         "at": 29,
+         "note": "without its leader, a word loses the letter at its front"
+        }
+       ],
+       "parts": [
+        {
+         "words": "this magazine",
+         "at": 15,
+         "gives": "NATION",
+         "note": "the puzzle was printed in The Nation, an American weekly"
+        },
+        {
+         "gives": "N"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Prisoners complain that a magazine has nobody in charge.",
+     "walkthrough": "'This magazine' always means the publication you are reading, so you need to know where the puzzle first appeared.",
+     "definitionFit": "A pattern of bright points in the sky, which is what the filled grid is meant to call to mind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leadership"
+    }
    }
   },
   {
@@ -43,6 +122,48 @@
    "clue": {
     "text": "Corrupt narcs torch thickening agent",
     "enumeration": "10"
+   },
+   "solution": "CORNSCH",
+   "alteration": {
+    "from": "CORNSTARCH",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "thickening agent",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Corrupt",
+       "at": 0,
+       "note": "to corrupt something is to spoil its proper form, so these letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "narcs torch",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Crooked drug officers set fire to a chemical used to thicken things.",
+     "walkthrough": "'Narcs' is American slang for drug-squad officers. The answer has ten letters but only seven squares, so one square has to hold more than one letter.",
+     "definitionFit": "A fine white flour made from maize, stirred into sauces and gravies to make them less runny."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Corrupt"
+    }
    }
   },
   {
@@ -56,6 +177,58 @@
    "clue": {
     "text": "Lunatic invested in counterfeit coin circulating from place to place",
     "enumeration": "7"
+   },
+   "solution": "NOMADIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "circulating from place to place",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "invested in",
+       "at": 8,
+       "note": "to invest is to put something into something else, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "counterfeit",
+         "at": 20,
+         "note": "counterfeit means faked or falsified, so the letters are not in their true order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "coin",
+         "at": 32
+        }
+       ]
+      },
+      {
+       "words": "Lunatic",
+       "at": 0,
+       "gives": "MAD",
+       "note": "lunatic, as an adjective, means mad"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A madman has put his savings into fake money that is passing around the country.",
+     "walkthrough": "'Circulating' looks as if it describes the money, but it describes a way of life.",
+     "definitionFit": "Wandering tribes and herders are always on the move, with no fixed home."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "circulating"
+    }
    }
   },
   {
@@ -76,10 +249,64 @@
      }
     ]
    },
+   "solution": "TAX",
    "group": [
     "3-down",
     "29-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "IRS rules",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to accept",
+       "at": 12,
+       "note": "to accept something is to take it in, so one piece holds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rose",
+         "at": 7,
+         "note": "in a down clue, something that rose is written upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Disney",
+         "at": 0,
+         "gives": "WALT",
+         "note": "Walt Disney was the film-maker and founder of the studio"
+        }
+       ]
+      },
+      {
+       "words": "cut",
+       "at": 22,
+       "gives": "AX",
+       "note": "to ax a job or a budget is to cut it, in the American spelling"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Disney company stood up and agreed to a reduction under the revenue service's regulations.",
+     "walkthrough": "'Rose' is the past tense of 'rise' here, which works only because the entry runs down the grid. The IRS is the American revenue service.",
+     "definitionFit": "The IRS collects money for the US government, and these are the statutes it enforces."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rose"
+    }
+   }
   },
   {
    "number": 4,
@@ -92,6 +319,46 @@
    "clue": {
     "text": "Ancient musician's year entered in catalog",
     "enumeration": "6"
+   },
+   "solution": "LYRIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ancient musician",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "entered in",
+       "at": 24,
+       "note": "something entered in a place has gone inside it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "catalog",
+       "at": 35,
+       "gives": "LIST",
+       "note": "a catalog is an itemised list"
+      },
+      {
+       "words": "year",
+       "at": 19,
+       "gives": "YR"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The date of a musician from antiquity has been recorded in a catalog.",
+     "definitionFit": "A player of the small harp-like instrument of classical Greece."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "entered"
+    }
    }
   },
   {
@@ -105,6 +372,48 @@
    "clue": {
     "text": "Suggest interrupting primate is pertinent",
     "enumeration": "8"
+   },
+   "solution": "APPOSITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pertinent",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "interrupting",
+       "at": 8,
+       "note": "to interrupt is to break in, so one piece splits another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "primate",
+       "at": 21,
+       "gives": "APE",
+       "note": "an ape is a member of the primate order"
+      },
+      {
+       "words": "Suggest",
+       "at": 0,
+       "gives": "POSIT",
+       "note": "to posit an idea is to put it forward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Proposing that breaking in on a monkey or an archbishop is quite relevant.",
+     "walkthrough": "'Primate' can also be an archbishop, but here it is the animal.",
+     "definitionFit": "Both words describe a remark that suits the matter in hand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "primate"
+    }
    }
   },
   {
@@ -118,6 +427,39 @@
    "clue": {
     "text": "Instant messaging to get old icon",
     "enumeration": "5"
+   },
+   "solution": "IMAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "icon",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Instant messaging",
+       "at": 0,
+       "gives": "IM"
+      },
+      {
+       "words": "to get old",
+       "at": 18,
+       "gives": "AGE",
+       "note": "to age is to grow old"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chat app is on its way to becoming a much-loved classic.",
+     "definitionFit": "An icon is a picture, whether a religious painting or a small symbol on a screen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "icon"
+    }
    }
   },
   {
@@ -131,6 +473,30 @@
    "clue": {
     "text": "Incompetent celebrity",
     "enumeration": "7"
+   },
+   "solution": "NOTABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Incompetent",
+      "at": 0,
+      "meaning": "lacking the skill to do something; put a space after the third letter to see this sense"
+     },
+     {
+      "text": "celebrity",
+      "at": 12,
+      "meaning": "a person who is well known"
+     }
+    ],
+    "explanation": {
+     "surface": "A famous person is hopeless at the job.",
+     "walkthrough": "The same seven letters give one meaning as a single word and an unflattering one when a space goes in.",
+     "definitionFit": "Split into two words it says someone lacks the ability; as one word it is a noun for a person of fame."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -144,6 +510,66 @@
    "clue": {
     "text": "Tragic deaths overshadowing creative work's early beginning",
     "enumeration": "4,5"
+   },
+   "solution": "HEADST",
+   "alteration": {
+    "from": "HEADSTART",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "early beginning",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "overshadowing",
+       "at": 14,
+       "note": "what overshadows something stands above it, so in a down entry one piece is written over the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Tragic",
+         "at": 0,
+         "note": "tragic suggests disaster, so the letters come to grief and end up out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "deaths",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "words": "creative work's",
+       "at": 28,
+       "gives": "ART",
+       "note": "art is the product of creative work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Terrible losses of life cast a pall over the first stages of an artist's project.",
+     "walkthrough": "The entry has nine letters but only six squares, so one square has to hold more than one letter.",
+     "definitionFit": "In a race, someone who sets off ahead of the others has this advantage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "overshadowing"
+    }
    }
   },
   {
@@ -157,6 +583,68 @@
    "clue": {
     "text": "Right around nine, beat up mere DJ, perhaps",
     "enumeration": "7"
+   },
+   "solution": "REMIXER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "DJ, perhaps",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Right",
+       "at": 0,
+       "gives": "R"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "around",
+         "at": 6,
+         "note": "one piece goes around another when it stands on both sides of it"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "beat up",
+           "at": 19,
+           "note": "something beaten up is knocked out of shape, so its letters are disordered"
+          }
+         ],
+         "parts": [
+          {
+           "words": "mere",
+           "at": 27
+          }
+         ]
+        },
+        {
+         "words": "nine",
+         "at": 13,
+         "gives": "IX",
+         "note": "IX is nine in Roman numerals"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At about nine o'clock, somebody assaulted a humble disc jockey.",
+     "walkthrough": "'Right around nine' reads as one phrase about the time, but 'Right' stands apart from 'around nine'.",
+     "definitionFit": "Some disc jockeys take existing tracks and rework them into new versions; 'perhaps' marks the example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Right"
+    }
    }
   },
   {
@@ -170,6 +658,41 @@
    "clue": {
     "text": "Quiet baby toy and baby talk",
     "enumeration": "7"
+   },
+   "solution": "PRATTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "baby talk",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Quiet",
+       "at": 0,
+       "gives": "P",
+       "note": "P stands for piano, the musical instruction to play softly"
+      },
+      {
+       "words": "baby toy",
+       "at": 6,
+       "gives": "RATTLE",
+       "note": "a rattle is a noisy toy shaken by a baby"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nursery scene with a silent plaything and an infant's babble.",
+     "walkthrough": "The two uses of 'baby' look like a pair, but one belongs to the wordplay and the other to the definition.",
+     "definitionFit": "It means babble: the meaningless or foolish chatter of a small child."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Quiet"
+    }
    }
   },
   {
@@ -183,6 +706,100 @@
    "clue": {
     "text": "Retro hipsters capturing Communist front of extreme jihadist group — that's why we stick with established judicial principles",
     "enumeration": "5,7"
+   },
+   "solution": "SEDECISIS",
+   "alteration": {
+    "from": "STAREDECISIS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that's why we stick with established judicial principles",
+      "at": 69
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "capturing",
+         "at": 15,
+         "note": "to capture is to take and hold, so one piece encloses another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "Retro",
+           "at": 0,
+           "note": "retro means looking to the past, so the word is written backwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "hipsters",
+           "at": 6,
+           "gives": "CATS",
+           "note": "in jazz slang, cats are hip people"
+          }
+         ]
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "Communist",
+           "at": 25,
+           "gives": "RED",
+           "note": "a red is a communist"
+          },
+          {
+           "op": "first",
+           "indicators": [
+            {
+             "text": "front of",
+             "at": 35,
+             "note": "the front of a word is the letter it opens with"
+            }
+           ],
+           "parts": [
+            {
+             "words": "extreme",
+             "at": 44
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "jihadist group",
+       "at": 52,
+       "gives": "ISIS",
+       "note": "ISIS is the self-styled Islamic State group"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Old-fashioned trendies seize a communist cover organisation run by violent jihadists, which explains our trust in settled law.",
+     "walkthrough": "'Communist front' looks like one phrase, a cover organisation, but it splits in two. The entry has twelve letters but only nine squares, so one square has to hold more than one letter.",
+     "definitionFit": "A Latin legal phrase for the doctrine that courts should follow precedent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "front"
+    }
    }
   },
   {
@@ -196,6 +813,58 @@
    "clue": {
     "text": "Time to bolt after start of chase",
     "enumeration": "5"
+   },
+   "solution": "CLOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 13,
+       "note": "after says that one piece comes later than another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start of",
+         "at": 19,
+         "note": "the start of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "chase",
+         "at": 28
+        }
+       ]
+      },
+      {
+       "words": "to bolt",
+       "at": 5,
+       "gives": "LOCK",
+       "note": "to bolt a door is to lock it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Once the pursuit begins, it is the moment to run away.",
+     "walkthrough": "'Time to bolt' sounds like a cue to flee, but 'bolt' is what you do to a door and 'Time' stands alone.",
+     "definitionFit": "As verbs, both mean to measure how long something takes, as with a runner or a race."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bolt"
+    }
    }
   },
   {
@@ -209,6 +878,40 @@
    "clue": {
     "text": "Jerusalem Bedouin keeps lodge",
     "enumeration": "5"
+   },
+   "solution": "EMBED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lodge",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "keeps",
+       "at": 18,
+       "note": "to keep something is to hold it, so the letters are held within these words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Jerusalem Bedouin",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Arab nomad in Jerusalem runs a small inn.",
+     "walkthrough": "'Lodge' looks like a noun, a building that somebody runs, but it is a verb.",
+     "definitionFit": "To lodge something is to fix it firmly in a surrounding mass, as with a splinter or a bullet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lodge"
+    }
    }
   },
   {
@@ -222,6 +925,53 @@
    "clue": {
     "text": "Famous warrior rejected a program for aspiring commanders, huh?",
     "enumeration": "6"
+   },
+   "solution": "HECTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Famous warrior",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "rejected",
+       "at": 15,
+       "note": "something rejected is sent back, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a program for aspiring commanders",
+         "at": 24,
+         "gives": "ROTC",
+         "note": "ROTC is the Reserve Officers' Training Corps, which trains officers at American colleges"
+        },
+        {
+         "words": "huh",
+         "at": 59,
+         "gives": "EH",
+         "note": "eh and huh are both questioning sounds"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A celebrated fighter surprisingly turned down officer training.",
+     "walkthrough": "The single word 'rejected' turns everything that comes after it.",
+     "definitionFit": "The Trojan prince, the greatest fighter of his city, killed by Achilles in the Iliad."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rejected"
+    }
    }
   },
   {
@@ -235,6 +985,48 @@
    "clue": {
     "text": "Surprise violation of Lent matters",
     "enumeration": "11"
+   },
+   "solution": "STLEMENT",
+   "alteration": {
+    "from": "STARTLEMENT",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Surprise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "violation of",
+       "at": 9,
+       "note": "a violation is a breaking of the proper order, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lent matters",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is a shock that breaking the rules of the pre-Easter fast is important.",
+     "walkthrough": "'Matters' looks like a verb, but it is only a source of letters. The entry has eleven letters but only eight squares, so one square has to hold more than one letter.",
+     "definitionFit": "Both are nouns for the feeling of being suddenly taken aback."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "matters"
+    }
    }
   },
   {
@@ -248,6 +1040,46 @@
    "clue": {
     "text": "Insect leaving mammal to run away",
     "enumeration": "5"
+   },
+   "solution": "ELOPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to run away",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "leaving",
+       "at": 7,
+       "note": "what is leaving goes out, so one word is taken from another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mammal",
+       "at": 15,
+       "gives": "ANTELOPE",
+       "note": "an antelope is a grazing mammal like a deer"
+      },
+      {
+       "words": "Insect",
+       "at": 0,
+       "gives": "ANT",
+       "note": "an ant is a small social insect"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A flea jumps off an animal and makes its escape.",
+     "definitionFit": "It means to run off secretly with a lover, usually to get married."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -261,6 +1093,58 @@
    "clue": {
     "text": "Strange letups involving ex-wives of Henry VIII, e.g.",
     "enumeration": "8"
+   },
+   "solution": "SEXTUPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wives of Henry VIII, e.g.",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "involving",
+       "at": 15,
+       "note": "to involve something is to include it, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Strange",
+         "at": 0,
+         "note": "strange means odd or out of the ordinary, so the letters fall in an unusual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "letups",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "ex",
+       "at": 25,
+       "gives": "EX",
+       "note": "these two letters are used just as they are printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Odd pauses in the drama surround the discarded queens of Henry VIII.",
+     "walkthrough": "The hyphenated 'ex-wives' has to be cut in two: its first half is wordplay and its second half begins the definition.",
+     "definitionFit": "Henry VIII of England married half a dozen times, and this word can be a noun for a group of that size."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "ex-wives"
+    }
    }
   },
   {
@@ -274,6 +1158,67 @@
    "clue": {
     "text": "Looks of incomprehension as financial institution's receiving large counterweights",
     "enumeration": "5,6"
+   },
+   "solution": "BLANKSES",
+   "alteration": {
+    "from": "BLANKSTARES",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Looks of incomprehension",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "receiving",
+         "at": 52,
+         "note": "to receive something is to take it in, so one piece holds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "financial institution's",
+         "at": 28,
+         "gives": "BANKS",
+         "note": "a bank is a financial institution, and the possessive supplies the S"
+        },
+        {
+         "words": "large",
+         "at": 62,
+         "gives": "L",
+         "note": "L is the clothing-size abbreviation for large"
+        }
+       ]
+      },
+      {
+       "words": "counterweights",
+       "at": 68,
+       "gives": "TARES",
+       "note": "a tare is a weight set against that of a container, so that only the goods are measured"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People gape in confusion while heavy balancing weights are delivered to a bank.",
+     "walkthrough": "The entry has eleven letters but only eight squares, so one square has to hold more than one letter.",
+     "definitionFit": "The empty expressions you see on faces when nobody has understood a word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Looks"
+    }
    }
   },
   {
@@ -287,6 +1232,48 @@
    "clue": {
     "text": "Arthur is about to haul a whale",
     "enumeration": "6"
+   },
+   "solution": "BELUGA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a whale",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is about",
+       "at": 7,
+       "note": "about can mean surrounding, so one piece is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Arthur",
+       "at": 0,
+       "gives": "BEA",
+       "note": "Bea Arthur was the American actress who starred in Maude and The Golden Girls"
+      },
+      {
+       "words": "to haul",
+       "at": 16,
+       "gives": "LUG",
+       "note": "to lug something is to haul it with effort"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man named Arthur is on the point of dragging in an enormous sea creature.",
+     "walkthrough": "'Is about to' reads as one phrase meaning 'on the point of', but 'to' belongs with 'haul'. King Arthur is a tempting first thought; here Arthur is a surname.",
+     "definitionFit": "A small white species that lives in Arctic waters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Arthur"
+    }
    }
   },
   {
@@ -300,6 +1287,57 @@
    "clue": {
     "text": "Household chemical cartridges I packed in sodium",
     "enumeration": "7"
+   },
+   "solution": "AMMONIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Household chemical",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "cartridges",
+       "at": 19,
+       "gives": "AMMO",
+       "note": "ammo is short for ammunition, such as cartridges"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "packed in",
+         "at": 32,
+         "note": "something packed in a container is inside it, so one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sodium",
+         "at": 42,
+         "gives": "NA",
+         "note": "Na is the chemical symbol for sodium"
+        },
+        {
+         "words": "I",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has stowed cleaning-product refills in a box of sodium.",
+     "walkthrough": "'Cartridges' suggests refills of the chemical, but they are the kind that go in a gun.",
+     "definitionFit": "A sharp-smelling compound of nitrogen and hydrogen, sold in solution for cleaning."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cartridges"
+    }
    }
   },
   {
@@ -313,6 +1351,77 @@
    "clue": {
     "text": "Value a song holding #1 spot in chart (country)",
     "enumeration": "5,4"
+   },
+   "solution": "COSICA",
+   "alteration": {
+    "from": "COSTARICA",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "country",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Value",
+       "at": 0,
+       "gives": "COST",
+       "note": "the value of something can be what it costs"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "holding",
+         "at": 13,
+         "note": "to hold something is to have it inside, so one piece contains another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a song",
+         "at": 6,
+         "gives": "ARIA",
+         "note": "an aria is a song in an opera"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "#1 spot in",
+           "at": 21,
+           "note": "the number one spot in a word is its first position"
+          }
+         ],
+         "parts": [
+          {
+           "words": "chart",
+           "at": 32
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Appreciate a tune that is top of the country music hit parade.",
+     "walkthrough": "'Country' in brackets looks like the style of music. The entry has nine letters but only six squares, so one square has to hold more than one letter.",
+     "definitionFit": "A Central American republic between Nicaragua and Panama."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "country"
+    }
    }
   },
   {
@@ -326,6 +1435,39 @@
    "clue": {
     "text": "Conqueror is popular villain",
     "enumeration": "7"
+   },
+   "solution": "INVADER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conqueror",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "popular",
+       "at": 13,
+       "gives": "IN",
+       "note": "in can mean fashionable or popular"
+      },
+      {
+       "words": "villain",
+       "at": 21,
+       "gives": "VADER",
+       "note": "Darth Vader is the villain of the Star Wars films"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A victorious warlord is everyone's favourite bad guy.",
+     "definitionFit": "Someone who enters a land by force to take it over, as William the Conqueror did in England."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -339,6 +1481,31 @@
    "clue": {
     "text": "Passes from people with a butt fetish?",
     "enumeration": "7"
+   },
+   "solution": "ASSISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Passes",
+      "at": 0,
+      "meaning": "in sport, balls played to a team-mate who then scores"
+     },
+     {
+      "text": "people with a butt fetish",
+      "at": 12,
+      "meaning": "an invented word: American slang for the bottom, with the ending that marks people devoted to something"
+     }
+    ],
+    "explanation": {
+     "surface": "Some people who are obsessed with bottoms are making advances.",
+     "walkthrough": "The question mark warns that the second reading is made up: the ending is the one in 'cyclists' or 'nudists', added to a rude word for 'butt'.",
+     "definitionFit": "In basketball or hockey, passes that set up a score are counted under this name; the second sense is a pun on how the word looks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Passes"
+    }
    }
   },
   {
@@ -352,6 +1519,77 @@
    "clue": {
     "text": "Treacherous prosecutor's overdue to receive letter from legislator",
     "enumeration": "9"
+   },
+   "solution": "DASDLY",
+   "alteration": {
+    "from": "DASTARDLY",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Treacherous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "prosecutor's",
+       "at": 12,
+       "gives": "DAS",
+       "note": "a DA is a district attorney, an American prosecutor, and the possessive supplies the S"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "to receive",
+         "at": 33,
+         "note": "to receive something is to take it in, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "overdue",
+         "at": 25,
+         "gives": "TARDY",
+         "note": "tardy means late"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "letter from",
+           "at": 44,
+           "note": "a letter from a word is one of its characters, here the opening one"
+          }
+         ],
+         "parts": [
+          {
+           "words": "legislator",
+           "at": 56
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A disloyal lawyer should have had a note from a lawmaker by now.",
+     "walkthrough": "The 'letter' is a character, not something in the mail. The entry has nine letters but only six squares, so one square has to hold more than one letter.",
+     "definitionFit": "Both describe wicked, underhand behaviour, like that of a villain in a melodrama."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
    }
   },
   {
@@ -371,6 +1609,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LAMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Debussy piece",
+      "at": 0,
+      "meaning": "an orchestral work of 1905 whose French title means 'the sea'"
+     },
+     {
+      "text": "comparatively weak",
+      "at": 17,
+      "meaning": "'comparatively' asks for the form ending in -er: more feeble, as of an excuse"
+     }
+    ],
+    "explanation": {
+     "surface": "A critic finds one of the composer's works a little feeble.",
+     "walkthrough": "'Comparatively' is a grammatical hint: it points to a comparative adjective.",
+     "definitionFit": "One sense is the title of Debussy's three symphonic sketches; the other, read as a single word, is 'more feeble'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "comparatively"
+    }
    }
   },
   {
@@ -384,6 +1646,48 @@
    "clue": {
     "text": "In Bucharest, a reasonable place to pull the car over",
     "enumeration": "4,4"
+   },
+   "solution": "RESEA",
+   "alteration": {
+    "from": "RESTAREA",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "place to pull the car over",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in says that the letters are to be found inside these words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bucharest, a reasonable",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver in the Romanian capital finds a sensible spot to park.",
+     "walkthrough": "The entry has eight letters but only five squares, so one square has to hold more than one letter.",
+     "definitionFit": "A stopping place beside an American highway where drivers can take a break."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bucharest"
+    }
    }
   },
   {
@@ -403,6 +1707,36 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TEALEAVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some people read them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "TEAL EAVES",
+     "parts": [
+      {
+       "words": "they might be next to Green Gables",
+       "at": 24,
+       "note": "move the word break: teal is a greenish blue that could sit beside green, and eaves are a part of a roof, as gables are"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain readers enjoy these books, which could be shelved beside Anne of Green Gables.",
+     "walkthrough": "'Read' and 'Green Gables' suggest novels, since Anne of Green Gables is a Canadian children's classic, but this reading is done by fortune-tellers.",
+     "definitionFit": "Fortune-tellers look at the dregs in a cup and claim to see the future in them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "read"
+    }
    }
   },
   {
@@ -416,6 +1750,67 @@
    "clue": {
     "text": "Feeling of dread suffuses Georgia (hit in a kind of hip-hop)",
     "enumeration": "7,3"
+   },
+   "solution": "GANGSAP",
+   "alteration": {
+    "from": "GANGSTARAP",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a kind of hip-hop",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "suffuses",
+         "at": 17,
+         "note": "to suffuse something is to spread through it, so one piece fills the inside of another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Georgia",
+         "at": 26,
+         "gives": "GA",
+         "note": "GA is the postal abbreviation for the US state of Georgia"
+        },
+        {
+         "words": "Feeling of dread",
+         "at": 0,
+         "gives": "ANGST",
+         "note": "angst is deep anxiety or dread"
+        }
+       ]
+      },
+      {
+       "words": "hit",
+       "at": 35,
+       "gives": "RAP",
+       "note": "to rap something is to strike it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fear spreads through a southern state where a hip-hop track is topping the charts.",
+     "walkthrough": "'Hit' looks like a successful record, but it is a blow. The entry has ten letters but only seven squares, so one square has to hold more than one letter.",
+     "definitionFit": "A style of music from the late 1980s, with lyrics about street crime, made famous by N.W.A."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hit"
+    }
    }
   },
   {
@@ -429,6 +1824,63 @@
    "clue": {
     "text": "Contrarian came first and wrongly sued fools",
     "enumeration": "7"
+   },
+   "solution": "DELUDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fools",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Contrarian",
+         "at": 0,
+         "note": "a contrarian goes the opposite way to everyone else, so the word runs backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "came first",
+         "at": 11,
+         "gives": "LED",
+         "note": "to have led a race is to have been in first place"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrongly",
+         "at": 26,
+         "note": "wrongly means not in the right way, so the letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sued",
+         "at": 34
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An awkward character got in early and took some idiots to court without good cause.",
+     "walkthrough": "'Fools' looks like a noun, the people being sued, but it is a verb.",
+     "definitionFit": "To fool someone is to trick them into believing what is false."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fools"
+    }
    }
   },
   {
@@ -441,7 +1893,8 @@
    "length": 3,
    "clue": {
     "text": "See 3"
-   }
+   },
+   "solution": "LAW"
   },
   {
    "number": 30,
@@ -460,6 +1913,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ACADEMYAWARDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "annual ceremony reminiscent of the completed grid",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Cooked",
+       "at": 0,
+       "note": "cooking changes the state of the ingredients, so the letters are worked into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a seamy crawdad",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sordid crayfish was boiled as part of a yearly ritual.",
+     "walkthrough": "'Crawdad' is an American word for a crayfish. The end of the definition refers to how the finished puzzle looks.",
+     "definitionFit": "The yearly Hollywood event at which the Oscars are handed out, attended by famous film actors."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Cooked"
+    }
    }
   }
  ]
