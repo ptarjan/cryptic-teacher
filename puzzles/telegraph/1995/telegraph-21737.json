@@ -409,9 +409,9 @@
    },
    "solution": "ELUCIDATE",
    "annotationWithheld": {
-    "why": "Clue as held, 'Explain one clue on time', has no anagram indicator for CLUE + I (ELUCI) before DATE; the OCR text appears to have lost a word and no scan or search gives it",
+    "why": "The scan prints 'Explain one clue on time (9)', the same as our text. ELUCI needs I + CLUE rearranged before DATE, and no word of the clue signals an anagram: 'Explain' is the definition and 'on' only joins the pieces.",
     "clue": "Explain one clue on time",
-    "recheck": "the page scan is now shown"
+    "answer": "ELUCIDATE"
    }
   },
   {
@@ -739,9 +739,9 @@
    },
    "solution": "SANER",
    "annotationWithheld": {
-    "why": "Clue as held, 'A more sensible snare?', has no anagram indicator for SNARE beyond a question mark; the OCR text appears to have lost a word",
+    "why": "The scan prints 'A more sensible snare? (5)', the same as our text. SANER is SNARE rearranged, but the only words that could signal the anagram, 'more sensible', are the definition, so they would do two jobs.",
     "clue": "A more sensible snare?",
-    "recheck": "the page scan is now shown"
+    "answer": "SANER"
    }
   },
   {
@@ -1119,14 +1119,48 @@
    },
    "length": 7,
    "clue": {
-    "text": "Add fringe using &2 fibre",
+    "text": "Add fringe using £2 fibre",
     "enumeration": "7"
    },
    "solution": "BEFRILL",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Add fringe using &2 fibre', is garbled OCR ('&2'); no scan or search gives the printed words",
-    "clue": "Add fringe using &2 fibre",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Add fringe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "using",
+       "at": 11,
+       "note": "using a set of letters means taking them as raw material and making something new out of them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "£2",
+       "at": 17,
+       "gives": "LL",
+       "note": "L is the old sign for a pound (from the Latin libra), so two pounds are a pair of them"
+      },
+      {
+       "words": "fibre",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone trims a garment with cheap thread costing a couple of pounds.",
+     "walkthrough": "The price looks like the cost of the material. L for a pound sterling comes from the Latin 'libra', which is also where the £ sign comes from.",
+     "definitionFit": "To decorate a garment with ruffles is to put an ornamental edging on it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "£2"
+    }
    }
   },
   {
@@ -1279,14 +1313,47 @@
    },
    "length": 5,
    "clue": {
-    "text": "It's convenient not to start Ea the drink",
+    "text": "It's convenient not to start the drink",
     "enumeration": "5"
    },
    "solution": "HANDY",
-   "annotationWithheld": {
-    "why": "Clue as held, 'It's convenient not to start Ea the drink', is garbled OCR ('Ea'); wordplay is SHANDY less its first letter but the printed word is unknown",
-    "clue": "It's convenient not to start Ea the drink",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "convenient",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not to start",
+       "at": 16,
+       "note": "not to start tells you to do without the opening letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the drink",
+       "at": 29,
+       "gives": "SHANDY",
+       "note": "shandy is beer mixed with lemonade or ginger beer"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finds it suits them to stay off alcohol altogether.",
+     "walkthrough": "It reads as advice about staying sober, but 'not to start' is about spelling. The drink is a British mix of beer and lemonade.",
+     "definitionFit": "Something useful and within easy reach suits you well."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "start"
+    }
    }
   },
   {
@@ -1302,10 +1369,66 @@
     "enumeration": "5"
    },
    "solution": "CIRCA",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Not the first in Arctic, but round about that time', gives no letters that build the answer from ARCTIC; the text appears garbled",
-    "clue": "Not the first in Arctic, but round about that time",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "about that time",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 29,
+       "note": "round can mean turned about, so the letters are moved into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Not",
+         "at": 0,
+         "note": "not says that something is to be left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Arctic",
+         "at": 17
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "first",
+           "at": 8,
+           "note": "first points to the opening letter of a word"
+          }
+         ],
+         "parts": [
+          {
+           "words": "the",
+           "at": 4
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Later explorers reach the far north at roughly the same period as the pioneers.",
+     "walkthrough": "'Not the first in Arctic' suggests dropping the opening A, but that leaves no way to the answer. 'The first' is the opening letter of 'the' itself.",
+     "definitionFit": "This Latin word, often shortened to 'c.', goes before an approximate date."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
    }
   },
   {
@@ -1493,9 +1616,9 @@
    },
    "solution": "STARLIT",
    "annotationWithheld": {
-    "why": "Clue as held, 'Illumination may arrive late begin around', is garbled OCR; no scan or search gives the printed words",
+    "why": "The scan prints 'Illumination may arrive late—begin around (7)'. 'Begin around' gives START round LI, but no word of the clue gives LI, and no other reading of the remaining words builds STARLIT.",
     "clue": "Illumination may arrive late begin around",
-    "recheck": "the page scan is now shown"
+    "answer": "STARLIT"
    }
   }
  ]
