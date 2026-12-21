@@ -16208,6 +16208,36 @@ def bracketed_number(n, day, held, paper, sols=()):
     return fixed
 
 
+def weekly_cited_run(d, day, held, n, sols=()):
+    """The number a Gale Sunday Times page of `day` has when its title was read as another number `n`, or None: the filed puzzles
+    either side run unbroken, one number a week (sunday_implied), Gale's citation of the page (page_citation) names the very
+    number the run leaves it, no filed puzzle holds that number for another day, and no solution heading `sols` the page prints
+    vouches `n` (names n - 1). Two independent facts, the filed run and the citation, agree against the title."""
+    fixed = sunday_implied(day, held)
+    if fixed is None or n == fixed or page_citation(d)[0] != fixed or n - 1 in sols:
+        return None
+    return fixed if Held.of(held).get(fixed, day) == day else None
+
+
+def weekly_cited_stale(row):
+    """Whether Gale Sunday Times ledger `row` holds a scan (current key) whose one title every verdict refused as out of date order
+    or not near its date's number, which weekly_cited_run would now number (the filed run either side and Gale's citation agree)."""
+    scan = (row or {}).get("scan") or {}
+    verdicts = row.get("verdicts") or ()
+    puzzles = scan.get("puzzles") or ()
+    if not (str(scan.get("item", "")).startswith("GaleSundayTimes") and len(puzzles) == 1 and verdicts and "inputs" in row
+            and not scan.get("failed") and row.get("scanKey") in current_keys(GALE_SUNDAY_TIMES)
+            and all(v.get("cause") == "number-date-mismatch" for v in verdicts)):
+        return False
+    d = CACHE / row["edition"]
+    try:
+        day = datetime.date.fromisoformat(d.name[:10])
+        return weekly_cited_run(d, day, held_dates(GALE_SUNDAY_TIMES.series), puzzles[0]["number"],
+                                [s["number"] for s in scan.get("solutions") or () if s.get("leaf") == puzzles[0].get("leaf")]) is not None
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+
+
 def solution_title(day, sols, held):
     """(number, None) of `day`'s puzzle known only by the solution headings
     `sols` its page prints, or (None, why): the number a count of issues
@@ -17055,6 +17085,11 @@ def _filed_number(d, found, hit):
         n = mended_digit(n, day, paper.expected(day), held, lost=paper is FT) or n
     if abs(n - paper.expected(day)) > paper.slack:
         n = bracketed_number(n, day, held, paper, [s["number"] for s in found["solutions"] if s["leaf"] == hit["leaf"]]) or n
+    # WEEKLY_CITED_RUN: a Sunday Times title read as another number than the one the filed weekly run either side leaves the page,
+    # which Gale's citation of the page names too, is that number (bracketed_number counts a daily's six issues a week, so it
+    # settles none of a weekly's pages; a misread heading digit, or the "1" of "No. 312").
+    n = weekly_cited_run(d, day, held, n, [s["number"] for s in found["solutions"] if s["leaf"] == hit["leaf"]]) or n \
+        if paper is GALE_SUNDAY_TIMES else n
     run_fixed = False
     if abs(n - paper.expected(day)) > paper.slack:
         return None, day, (f"No {n} is not near the {paper.expected(day)} the date "
