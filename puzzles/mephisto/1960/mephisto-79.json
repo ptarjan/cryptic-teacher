@@ -103,6 +103,11 @@
     "answer": "AKIMBO",
     "sure": 97,
     "flag": false
+   },
+   "16-across": {
+    "answer": "SOON",
+    "sure": 96,
+    "flag": false
    }
   }
  },
@@ -920,14 +925,32 @@
    },
    "length": 4,
    "clue": {
-    "text": "Early feature: of.!",
+    "text": "Early feature of 3 dn.",
     "enumeration": "4"
    },
    "solution": "SOON",
-   "annotationWithheld": {
-    "why": "Held as 'Early feature: of.!': the text after 'Early' is garbled by OCR and no scan or reprint is available, so the wordplay cannot be read.",
-    "clue": "Early feature: of.!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Early",
+      "at": 0,
+      "meaning": "before much time has passed, or ahead of the usual time"
+     },
+     {
+      "text": "feature of 3 dn.",
+      "at": 6,
+      "meaning": "a word that has a part to play in the clue at 3 down, where this light's number is printed"
+     }
+    ],
+    "explanation": {
+     "surface": "It sounds like something noticed at the start of another answer.",
+     "walkthrough": "The clue at 3 down begins 'Size 16 ac.', so this entry supplies letters for the anagram there. That is the only sense in which it is a 'feature' of that light.",
+     "definitionFit": "Something that comes early comes before long; and the same word is part of the anagram material in the clue at 3 down."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "feature"
+    }
    }
   },
   {
@@ -1314,14 +1337,56 @@
    },
    "length": 3,
    "clue": {
-    "text": "This sort of cake satisfies the neat, it may, be cooked in-bed",
+    "text": "This sort of cake satisfies the neat, it may be cooked in bed",
     "enumeration": "3"
    },
    "solution": "OIL",
-   "annotationWithheld": {
-    "why": "Held as 'This sort of cake satisfies the neat, it may, be cooked in-bed': oil-cake is cattle food, but the ending 'in-bed' looks garbled by OCR and has no job as held.",
-    "clue": "This sort of cake satisfies the neat, it may, be cooked in-bed",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This sort of cake satisfies the neat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "it may be",
+       "at": 38,
+       "note": "this says what the answer can turn into once something else is added, so the addition has to be taken off"
+      },
+      {
+       "text": "in",
+       "at": 55,
+       "note": "the answer sits inside another word to make a longer one, so that outer word is stripped away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cooked",
+       "at": 48,
+       "gives": "BOILED",
+       "note": "boiled is one way of being cooked"
+      },
+      {
+       "words": "bed",
+       "at": 58,
+       "gives": "BED",
+       "note": "the piece of furniture, spelt as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cake pleases tidy people, and can even be baked without getting up.",
+     "walkthrough": "'Neat' is an old word for cattle, not tidy people. The second half works backwards: put the answer in 'bed' and you get a word for 'cooked'.",
+     "definitionFit": "Oil-cake, the pressed residue of seeds such as linseed, is fed to cattle, which are 'neat' in old usage."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "neat"
+    }
    }
   },
   {
