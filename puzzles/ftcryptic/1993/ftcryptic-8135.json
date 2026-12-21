@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed; printed-crossing fills: 25-across",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "32 entries, 62 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-down": "SHORT",
    "2-down": "GOLFLINKS",
@@ -47,8 +47,23 @@
    "27-across": "STRAW",
    "28-across": "WEDNESDAY",
    "6-down": "BILL"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "SIGHTEDLY",
+    "sure": 93,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "IGLOO",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,6 +76,34 @@
    "clue": {
     "text": "1 down this in an unimaginative way",
     "enumeration": "9"
+   },
+   "solution": "SIGHTEDLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "1 down this in an unimaginative way",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "1 down this in an unimaginative way",
+       "at": 0,
+       "note": "put the word from 1 down in front of this one and the pair describes acting without foresight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is getting something down in a dull, uninspired manner.",
+     "walkthrough": "'1 down' is a cross-reference, not a number going lower: its answer goes in front of this one, as it does in seven other clues here.",
+     "definitionFit": "With the 1 down word in front, this describes acting without imagination or foresight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "down"
+    }
    }
   },
   {
@@ -75,7 +118,34 @@
     "text": "Chessman",
     "enumeration": "5"
    },
-   "solution": "SHORT"
+   "solution": "SHORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chessman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Chessman",
+       "at": 0,
+       "note": "not a piece on the board but a man who plays the game: the English grandmaster Nigel"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The puzzle appeared in April 1993, when the English grandmaster Nigel was about to challenge Garry Kasparov for the world title. The answer is used in eight other clues.",
+     "definitionFit": "Nigel, an English grandmaster, played Kasparov for the world championship in 1993."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Chessman"
+    }
+   }
   },
   {
    "number": 2,
@@ -95,7 +165,35 @@
      }
     ]
    },
-   "solution": "GOLFLINKS"
+   "solution": "GOLFLINKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sporting connections could be seen here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sporting connections could be seen here",
+       "at": 0,
+       "note": "connections can be a word for joins or ties, and here it points to a sports ground by the sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A place where people with contacts in the world of sport may be spotted.",
+     "walkthrough": "'Connections' suggests influential friends, but it stands for another word meaning ties, which is also a seaside course.",
+     "definitionFit": "This is a course, usually on sandy ground by the sea, where people tee off and putt."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "connections"
+    }
+   }
   },
   {
    "number": 3,
@@ -115,7 +213,41 @@
      }
     ]
    },
-   "solution": "TESTSCORES"
+   "solution": "TESTSCORES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the match records",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Examine",
+       "at": 0,
+       "gives": "TEST",
+       "note": "to examine someone is to check what they know"
+      },
+      {
+       "words": "at least 40",
+       "at": 8,
+       "gives": "SCORES",
+       "note": "one score is twenty, so more than one makes forty or more"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone must look through forty or more items to find the records of a match.",
+     "walkthrough": "In cricket, a Test is a match between national sides lasting up to five days.",
+     "definitionFit": "These are the run totals recorded in international cricket matches."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "match"
+    }
+   }
   },
   {
    "number": 4,
@@ -129,7 +261,41 @@
     "text": "Fruit bar issue",
     "enumeration": "7"
    },
-   "solution": "DAMSONS"
+   "solution": "DAMSONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "bar",
+       "at": 6,
+       "gives": "DAM",
+       "note": "a barrier that holds back water"
+      },
+      {
+       "words": "issue",
+       "at": 10,
+       "gives": "SONS",
+       "note": "issue is a legal word for children, here the male ones"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a problem with a snack bar made from fruit.",
+     "walkthrough": "'Fruit bar' looks like a snack, but the two words belong to different halves of the clue, and 'issue' means offspring.",
+     "definitionFit": "These are small, dark, sour plums, often made into jam."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "issue"
+    }
+   }
   },
   {
    "number": 5,
@@ -143,7 +309,60 @@
     "text": "Language self-help scheme picked up over the depression",
     "enumeration": "7"
    },
-   "solution": "YIDDISH"
+   "solution": "YIDDISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Language",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 36,
+       "note": "in a down clue, one piece over another stands above it and so comes first"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "picked up",
+         "at": 26,
+         "note": "in a down clue, lifting something makes its letters read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "self-help scheme",
+         "at": 9,
+         "gives": "DIY",
+         "note": "DIY stands for do-it-yourself, home repairs without a professional"
+        }
+       ]
+      },
+      {
+       "words": "the depression",
+       "at": 41,
+       "gives": "DISH",
+       "note": "a dish can be a hollow in the ground"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody low in spirits learned a language from a self-help course.",
+     "walkthrough": "'The depression' sounds like low mood or an economic slump, but it is a physical hollow.",
+     "definitionFit": "This is a Germanic tongue written in Hebrew letters, spoken by many Jews of central and eastern Europe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "depression"
+    }
+   }
   },
   {
    "number": 6,
@@ -157,7 +376,34 @@
     "text": "1 down this is rich but crumbly",
     "enumeration": "5"
    },
-   "solution": "BREAD"
+   "solution": "BREAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "1 down this is rich but crumbly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "1 down this is rich but crumbly",
+       "at": 0,
+       "note": "put the word from 1 down in front of this one and the pair names a buttery Scottish biscuit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something, or somebody, is wealthy but falling to pieces.",
+     "walkthrough": "'Rich' suggests money, but here it means full of butter. The biscuit is a Scottish speciality, eaten especially at New Year.",
+     "definitionFit": "With the 1 down word in front, this is a Scottish biscuit made with plenty of butter, which breaks into crumbs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rich"
+    }
+   }
   },
   {
    "number": 6,
@@ -168,10 +414,37 @@
    },
    "length": 4,
    "clue": {
-    "text": "I down is to be paid almost immediately",
+    "text": "1 down is to be paid almost immediately",
     "enumeration": "4"
    },
-   "solution": "BILL"
+   "solution": "BILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "1 down is to be paid almost immediately",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "1 down is to be paid almost immediately",
+       "at": 0,
+       "note": "put the word from 1 down in front of this one and the pair is a commercial debt due within days"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A first instalment has to be handed over nearly at once.",
+     "walkthrough": "'1 down' looks like a deposit, but it is a cross-reference: its answer goes in front of this one.",
+     "definitionFit": "With the 1 down word in front, this is a bill of exchange payable within about ten days."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "down"
+    }
+   }
   },
   {
    "number": 7,
@@ -185,7 +458,53 @@
     "text": "Raise hat to the English cream",
     "enumeration": "5"
    },
-   "solution": "ELITE"
+   "solution": "ELITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cream",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Raise",
+         "at": 0,
+         "note": "in a down clue, raising something makes its letters read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hat",
+         "at": 6,
+         "gives": "TILE",
+         "note": "tile is old British slang for a hat"
+        }
+       ]
+      },
+      {
+       "words": "English",
+       "at": 17,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person politely salutes a dairy product from England.",
+     "walkthrough": "'English cream' suggests something to put on scones, but 'cream' means the best of a group.",
+     "definitionFit": "The cream of society is its best or most select part."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "cream"
+    }
+   }
   },
   {
    "number": 8,
@@ -199,7 +518,39 @@
     "text": "Upsetting din may set blows up",
     "enumeration": "9"
    },
-   "solution": "DYNAMITES"
+   "solution": "DYNAMITES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "blows up",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Upsetting",
+       "at": 0,
+       "note": "to upset something is to knock it over and spill it, so the letters are thrown into disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "din may set",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A distressing noise could make explosives go off.",
+     "definitionFit": "Someone who blows up a building may do it with Nobel's explosive."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
+   }
   },
   {
    "number": 9,
@@ -210,10 +561,62 @@
    },
    "length": 5,
    "clue": {
-    "text": "Applied get between very large eyes",
+    "text": "Applied gel between very large eyes",
     "enumeration": "5"
    },
-   "solution": "OGLES"
+   "solution": "OGLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "eyes",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "between",
+       "at": 12,
+       "note": "between two things means having one on either side, so one piece is held inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "very large",
+       "at": 20,
+       "gives": "OS",
+       "note": "OS is the abbreviation for outsize, a clothing label"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Applied",
+         "at": 0,
+         "note": "applied means put to use or worked in, so the letters are worked into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gel",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has smeared gel in the gap separating a pair of enormous eyes.",
+     "walkthrough": "'Very large eyes' reads as one phrase, but the size and the eyes do separate jobs, and 'eyes' is a verb.",
+     "definitionFit": "To eye someone can be to stare at them with obvious desire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "eyes"
+    }
+   }
   },
   {
    "number": 10,
@@ -227,7 +630,41 @@
     "text": "No mild ale being drunk? That should be pinned on somebody",
     "enumeration": "9"
    },
-   "solution": "MEDALLION"
+   "solution": "MEDALLION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That should be pinned on somebody",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "being drunk",
+       "at": 12,
+       "note": "someone drunk is unsteady and muddled, so the letters are muddled too"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No mild ale",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The pub has run out of mild ale, and somebody must take the blame.",
+     "walkthrough": "'Pinned on somebody' sounds like blame, but here it is a literal pin. Mild is a lightly hopped British beer.",
+     "definitionFit": "A large medal is an award that is fastened to the recipient's chest."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pinned"
+    }
+   }
   },
   {
    "number": 11,
@@ -241,7 +678,30 @@
     "text": "Able to see far? You could have this sight",
     "enumeration": "10"
    },
-   "solution": "TELESCOPIC"
+   "solution": "TELESCOPIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Able to see far?",
+      "at": 0,
+      "meaning": "a description of an instrument that brings distant objects close"
+     },
+     {
+      "text": "You could have this sight",
+      "at": 17,
+      "meaning": "a type of magnifying sight fitted to a rifle"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody with excellent long-distance vision is being congratulated on it.",
+     "walkthrough": "'Sight' looks like eyesight, but the second half means the aiming device on a gun.",
+     "definitionFit": "The word describes anything that lets you see distant things, and also names a magnifying gunsight on a rifle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sight"
+    }
+   }
   },
   {
    "number": 12,
@@ -255,7 +715,34 @@
     "text": "1 down this extends over limited period",
     "enumeration": "4"
    },
-   "solution": "TERM"
+   "solution": "TERM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "1 down this extends over limited period",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "1 down this extends over limited period",
+       "at": 0,
+       "note": "put the word from 1 down in front of this one and the pair describes something that does not last long"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something stretches downwards for a restricted time.",
+     "walkthrough": "'1 down' is a cross-reference: its answer goes in front of this one to make a familiar phrase.",
+     "definitionFit": "With the 1 down word in front, this describes plans or loans that last only a little while."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "down"
+    }
+   }
   },
   {
    "number": 13,
@@ -268,6 +755,58 @@
    "clue": {
     "text": "Sarcastic about unoccupied dunce hesitating",
     "enumeration": "10"
+   },
+   "solution": "INDECISIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hesitating",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 10,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sarcastic",
+       "at": 0,
+       "gives": "INCISIVE",
+       "note": "a cutting remark or wit can be described by this word"
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "unoccupied",
+         "at": 16,
+         "note": "an unoccupied building has nothing inside, so only the first and last letters are kept"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dunce",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is making cutting remarks about an idle fool who cannot get started.",
+     "walkthrough": "'Unoccupied' suggests that the dunce has nothing to do; take it as empty instead.",
+     "definitionFit": "Someone who keeps hesitating cannot make up their mind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unoccupied"
+    }
    }
   },
   {
@@ -282,7 +821,46 @@
     "text": "Views on losing leader? They could have teeth",
     "enumeration": "7"
    },
-   "solution": "PINIONS"
+   "solution": "PINIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They could have teeth",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "losing leader",
+       "at": 9,
+       "note": "the leader of a word is its first letter, and that letter is to be dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Views on",
+       "at": 0,
+       "gives": "OPINIONS",
+       "note": "views on a subject are what people think about it"
+      },
+      {
+       "gives": "O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are asked what they think of a defeated party chief, and the comments may bite.",
+     "walkthrough": "The teeth are metal ones, on machinery: 'have teeth' usually means to have real power.",
+     "definitionFit": "These are small cogwheels, whose teeth engage with a larger wheel or a rack."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "teeth"
+    }
+   }
   },
   {
    "number": 14,
@@ -302,7 +880,42 @@
      }
     ]
    },
-   "solution": "PLUSFOURS"
+   "solution": "PLUSFOURS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "seen once on 2?",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Extra",
+       "at": 0,
+       "gives": "PLUS",
+       "note": "a word for an added advantage, or for more"
+      },
+      {
+       "words": "numbers",
+       "at": 6,
+       "gives": "FOURS",
+       "note": "the figure 4, more than one of them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Additional figures were spotted just one time on the number two.",
+     "walkthrough": "'2' is not a number here but the answer to 2 down, the place where these were worn. 'Once' means formerly.",
+     "definitionFit": "These baggy knee-length trousers were formerly worn by golfers, so they were seen on the course."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "2"
+    }
+   }
   },
   {
    "number": 15,
@@ -315,6 +928,42 @@
    "clue": {
     "text": "Cards to put by for use when telephoning",
     "enumeration": "7"
+   },
+   "solution": "HANDSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for use when telephoning",
+      "at": 16,
+      "note": "a loose definition: it says what the object is for rather than naming it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cards",
+       "at": 0,
+       "gives": "HAND",
+       "note": "the cards dealt to one player at the table"
+      },
+      {
+       "words": "put",
+       "at": 9,
+       "gives": "SET",
+       "note": "money put by is money set aside"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some cards are to be kept beside the phone for making calls.",
+     "walkthrough": "'Cards' may suggest phonecards, which British callers used in public phone boxes in 1993; here they are playing cards.",
+     "definitionFit": "This is the part of a phone that you hold to your ear and mouth while making a call."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cards"
+    }
    }
   },
   {
@@ -329,7 +978,48 @@
     "text": "Executive chair could be puffed up about tea-time",
     "enumeration": "9"
    },
-   "solution": "SWIVELLED"
+   "solution": "SWIVELLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Executive chair could be",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 35,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "puffed up",
+       "at": 25,
+       "gives": "SWELLED",
+       "note": "enlarged, as an injured ankle may be"
+      },
+      {
+       "words": "tea-time",
+       "at": 41,
+       "gives": "IV",
+       "note": "four o'clock is the traditional British hour for tea, and IV is four in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A company boss may be full of self-importance around the middle of the afternoon.",
+     "walkthrough": "'Executive chair' may suggest the head of a board, but it is an item of office furniture.",
+     "definitionFit": "An office chair of this kind can be turned round on its base."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "chair"
+    }
+   }
   },
   {
    "number": 17,
@@ -343,7 +1033,41 @@
     "text": "At university cleaner hair could show it",
     "enumeration": "7"
    },
-   "solution": "UPSWEEP"
+   "solution": "UPSWEEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hair could show it",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "At university",
+       "at": 0,
+       "gives": "UP",
+       "note": "a British student in residence at Oxford or Cambridge is traditionally said to be up"
+      },
+      {
+       "words": "cleaner",
+       "at": 14,
+       "gives": "SWEEP",
+       "note": "the person who cleans chimneys"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "On campus, a cleaner's hair might give something away.",
+     "walkthrough": "'Cleaner hair' tempts you to think of shampoo, but 'cleaner' is a person, and belongs to the wordplay.",
+     "definitionFit": "This is a hairstyle in which the hair is brushed towards the top of the head."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cleaner"
+    }
+   }
   },
   {
    "number": 18,
@@ -357,7 +1081,54 @@
     "text": "There's scope through, say, sight",
     "enumeration": "7"
    },
-   "solution": "PURVIEW"
+   "solution": "PURVIEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "scope",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "PUR",
+       "indicators": [
+        {
+         "text": "say",
+         "at": 23,
+         "note": "say tells you to speak a word and write down what is heard, not how it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "through",
+         "at": 14,
+         "gives": "PER",
+         "note": "a Latin word meaning through or by means of, as in 'by way of'"
+        }
+       ]
+      },
+      {
+       "words": "sight",
+       "at": 28,
+       "gives": "VIEW",
+       "note": "something seen, such as a fine sight from a hilltop"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is room to see, perhaps by looking along something.",
+     "walkthrough": "'Scope' and 'sight' together suggest a telescope, but 'scope' means range.",
+     "definitionFit": "The range of what a person or committee may deal with is its scope."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "scope"
+    }
+   }
   },
   {
    "number": 19,
@@ -370,6 +1141,46 @@
    "clue": {
     "text": "List of contributors editor included in evaluations of work",
     "enumeration": "7"
+   },
+   "solution": "CREDITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "List of contributors",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "included in",
+       "at": 28,
+       "note": "something included in another thing is contained by it, so one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "evaluations of work",
+       "at": 40,
+       "gives": "CRITS",
+       "note": "crits are critical reviews, or sessions assessing an art student's work"
+      },
+      {
+       "words": "editor",
+       "at": 21,
+       "gives": "ED"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A publication's roll of writers has its editor counted when work is appraised.",
+     "definitionFit": "This is the roll of names at the end of a film or programme, showing who worked on it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "contributors"
+    }
    }
   },
   {
@@ -384,7 +1195,34 @@
     "text": "1 down this is swindled",
     "enumeration": "7"
    },
-   "solution": "CHANGED"
+   "solution": "CHANGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "1 down this is swindled",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "1 down this is swindled",
+       "at": 0,
+       "note": "put the word from 1 down in front of this one and the pair means given too little money back"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person has been cheated out of something.",
+     "walkthrough": "'1 down' suggests being out of pocket, but it is a cross-reference: its answer goes in front of this one.",
+     "definitionFit": "With the 1 down word in front, this means cheated, especially by a shop that hands back too little money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "down"
+    }
+   }
   },
   {
    "number": 20,
@@ -395,10 +1233,37 @@
    },
    "length": 4,
    "clue": {
-    "text": "I down this may indicate quick outburst",
+    "text": "1 down this may indicate quick outburst",
     "enumeration": "4"
    },
-   "solution": "FUSE"
+   "solution": "FUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "1 down this may indicate quick outburst",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "1 down this may indicate quick outburst",
+       "at": 0,
+       "note": "put the word from 1 down in front of this one and the pair is an idiom for a quick temper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something may be a sign that someone is about to shout.",
+     "walkthrough": "'1 down' is a cross-reference: its answer goes in front of this one. The idiom comes from explosives that go off soon after lighting.",
+     "definitionFit": "With the 1 down word in front, this is what a quick-tempered person is said to have."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outburst"
+    }
+   }
   },
   {
    "number": 21,
@@ -412,7 +1277,39 @@
     "text": "The drain in the house we repaired",
     "enumeration": "5"
    },
-   "solution": "SEWER"
+   "solution": "SEWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drain",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in tells you to look within the words that follow for a run of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the house we repaired",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A couple mended the plumbing at home.",
+     "definitionFit": "This is an underground pipe that carries waste away."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "repaired"
+    }
+   }
   },
   {
    "number": 22,
@@ -426,7 +1323,58 @@
     "text": "In clothes, wearing no extremes: it indicates boredom",
     "enumeration": "10"
    },
-   "solution": "DREARINESS"
+   "solution": "DREARINESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it indicates boredom",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in tells you that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "clothes",
+       "at": 3,
+       "gives": "DRESS",
+       "note": "a general word for clothing, as in evening wear"
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "no extremes",
+         "at": 20,
+         "note": "the extremes of a word are its first and last letters, which are to be ignored"
+        }
+       ],
+       "parts": [
+        {
+         "words": "wearing",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone dresses in sober, middling clothes, a sure sign of a dull life.",
+     "walkthrough": "'In clothes, wearing' says the same thing twice in the surface; 'wearing' is there for its letters.",
+     "definitionFit": "Tedium and gloom go with being bored."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wearing"
+    }
+   }
   },
   {
    "number": 23,
@@ -440,7 +1388,35 @@
     "text": "1 down this is certainly not novel",
     "enumeration": "5"
    },
-   "solution": "STORY"
+   "solution": "STORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "1 down this is certainly not novel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "1 down this is certainly not novel",
+       "at": 0,
+       "note": "put the word from 1 down in front of this one and the pair is a piece of fiction only a few pages long"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is plainly nothing new.",
+     "walkthrough": "'Novel' looks like an adjective meaning new, but it is the long book that this one is not.",
+     "definitionFit": "With the 1 down word in front, this is a piece of fiction much briefer than a full book."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "novel"
+    }
+   }
   },
   {
    "number": 24,
@@ -454,7 +1430,48 @@
     "text": "Pack in school, lacking energy",
     "enumeration": "4"
    },
-   "solution": "STOW"
+   "solution": "STOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pack in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "lacking",
+       "at": 16,
+       "note": "to lack something is to be without it, so a letter is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "school",
+       "at": 8,
+       "gives": "STOWE",
+       "note": "Stowe is a public school (a private boarding school) in Buckinghamshire, England"
+      },
+      {
+       "words": "energy",
+       "at": 24,
+       "gives": "E",
+       "note": "E is the physics symbol for energy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is so tired that they give up their studies.",
+     "walkthrough": "'Pack in' suggests giving something up, but here it is a literal matter of filling a space.",
+     "definitionFit": "To load cargo tidily into a ship's hold is to pack it in."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pack"
+    }
+   }
   },
   {
    "number": 25,
@@ -468,7 +1485,52 @@
     "text": "A French wig tint perhaps is inadvertent",
     "enumeration": "9"
    },
-   "solution": "UNWITTING"
+   "solution": "UNWITTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "inadvertent",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A French",
+       "at": 0,
+       "gives": "UN",
+       "note": "the indefinite article in French, masculine form"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 18,
+         "note": "perhaps suggests other possibilities, so the letters may be in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "wig tint",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The odd colour of a Parisian hairpiece may be an accident.",
+     "walkthrough": "'A French wig' reads as one item, but 'A French' is a word of the French language.",
+     "definitionFit": "Something done without knowing or intending it is accidental."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 26,
@@ -482,7 +1544,35 @@
     "text": "The white house",
     "enumeration": "5"
    },
-   "solution": "IGLOO"
+   "solution": "IGLOO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The white house",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The white house",
+       "at": 0,
+       "note": "not the president's home: a dwelling that is white because of what it is built from"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The official residence of the American president in Washington.",
+     "walkthrough": "The lower-case 'white house' is the giveaway: the building is white because it is made of snow.",
+     "definitionFit": "This is a dome-shaped Inuit shelter built from blocks of snow, so it is naturally white."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "house"
+    }
+   }
   },
   {
    "number": 27,
@@ -496,7 +1586,35 @@
     "text": "1 down this one doesn't want to draw",
     "enumeration": "5"
    },
-   "solution": "STRAW"
+   "solution": "STRAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "1 down this one doesn't want to draw",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "1 down this one doesn't want to draw",
+       "at": 0,
+       "note": "put the word from 1 down in front of this one and the pair is what the loser gets when lots are drawn"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is reluctant to pick up a pencil and sketch.",
+     "walkthrough": "'Draw' suggests art or a tied game, but here it is the drawing of lots, where the loser gets the unpleasant job.",
+     "definitionFit": "With the 1 down word in front, this is the lot nobody hopes to pull out, as it brings the unwanted task."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "draw"
+    }
+   }
   },
   {
    "number": 28,
@@ -510,7 +1628,46 @@
     "text": "Any weeds died out in 24 hours",
     "enumeration": "9"
    },
-   "solution": "WEDNESDAY"
+   "solution": "WEDNESDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "24 hours",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 15,
+       "note": "out can mean not in the right place, so the letters are to be put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Any weeds",
+       "at": 0
+      },
+      {
+       "words": "died",
+       "at": 10,
+       "gives": "D",
+       "note": "D is the abbreviation for died, used in family trees"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A weedkiller has cleared the garden in a single day.",
+     "walkthrough": "'Died out' reads as one phrase, but the two words do different jobs.",
+     "definitionFit": "Twenty-four hours make a day, and this is one of the seven in the week."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "died"
+    }
+   }
   }
  ]
 }
