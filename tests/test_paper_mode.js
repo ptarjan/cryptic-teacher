@@ -252,3 +252,6 @@ if (part()) {
 
 if (failures) { console.log(failures + " failure(s)"); process.exit(1); }
 console.log("paper mode: all checks passed");
+// Every check above has run. Left to end by itself, Node waits out the app's timers: a finished puzzle's sync is set
+// for a minute ahead (app-view.js, SYNC_MIN_GAP_MS), and that was 60 of this script's 63 seconds.
+process.exit(0);

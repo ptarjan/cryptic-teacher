@@ -2069,8 +2069,12 @@ if unit["rel"] == b.get("rewrite_on"):
     path = b.get("rewrite", __file__)
     with open(path) as fh:
         text = fh.read()
-    with open(path, "w") as fh:
-        fh.write(text.replace(*b["change"]))
+    # Whole or not at all, and only a real change: a unit started again by a later image wrote the same text
+    # back, and the queue's check, reading the file while it was empty, took that for new code (run 50925583821).
+    if text.replace(*b["change"]) != text:
+        with open(path + ".new", "w") as fh:
+            fh.write(text.replace(*b["change"]))
+        os.replace(path + ".new", path)
 time.sleep(b.get("sleep", {{}}).get(unit["rel"], b.get("default", 0.2)))
 held = b.get("hold", {{}}).get(unit["rel"])  # runs until this file exists (a test's event, not a guessed time)
 until = time.monotonic() + 600
@@ -2120,8 +2124,8 @@ def run_until(done, linger=0.5, limit=120, over=None, **kw):
     class Clock:
         def __getattr__(self, name):
             return getattr(time, name)
-        def sleep(self, s):  # the dispatch loop's tick: one pass of it looked at the queue and is now waiting
-            if s == eq.TICK:
+        def sleep(self, s):  # the dispatch loop's rest: one pass of it looked at the queue and is now waiting
+            if s in (eq.TICK, eq.VLM_IDLE):
                 run_until.passes += 1
             time.sleep(s)
         def monotonic(self):
@@ -2132,11 +2136,17 @@ def run_until(done, linger=0.5, limit=120, over=None, **kw):
             if ended and over:  # what holds the units that must outlast the deadline
                 over.touch()
             return now + (600 if ended else 0)
-    eq.time = Clock()
+    napped = eq.nap
+    def nap(s):  # its rest with every slot full
+        run_until.passes += 1
+        napped(s)
+    eq.time, eq.nap = Clock(), nap
     try:
         return eq.dispatch(["times"], cache, seconds=300, **kw)
     finally:
-        eq.time = time
+        eq.time, eq.nap = time, napped
+#: Seconds for a dispatch that ends by itself once its units have run: only the deadline of a gate that never opens.
+ENDS_WITHIN = 120
 # ci-part: 7
 _release_timer = threading.Timer(RELEASE_AFTER, slow_released.touch)
 _release_timer.daemon = True
@@ -2849,7 +2859,9 @@ busy_src = (driver.read_text().replace('VERSION = "p2"', 'VERSION = "p1"').repla
 def plan(*a, **k):
     if VERSION == "p2":
         src = open(__file__).read()
-        open(__file__, "w").write(src.replace('VERSION = "p2"', 'VERSION = "p3"'))
+        with open(__file__ + ".next", "w") as fh:  # put in place whole: the queue reads it meanwhile
+            fh.write(src.replace('VERSION = "p2"', 'VERSION = "p3"'))
+        os.replace(__file__ + ".next", __file__)
         time.sleep(1.5)
         print("plan made by p2", file=sys.stderr, flush=True)
     return quick(*a, **k)
@@ -2864,7 +2876,7 @@ busied = subprocess.run([sys.executable, str(busy)], capture_output=True, text=T
 said = [l.split()[1] if l.startswith("parent ") else l for l in busied.stderr.splitlines()
         if l.startswith("parent ") or l == "plan made by p2"]
 check("an image re-execs on a change only after making its own first plan",
-      ["p1", "p2", "plan made by p2", "p3"], said)
+      ["p1", "p2", "plan made by p2", "p3"], said, [l for l in busied.stderr.splitlines() if "re-exec" in l])
 # ci-part-end
 # ci-part: 6
 # Mirror: every unit ended while that first plan was made (a loaded host),
@@ -3301,7 +3313,7 @@ eq.plan = units([], [(f"c{k}", []) for k in range(3)])
 eq.mem_gate_reader = lambda: 16 * G
 err = io.StringIO()
 with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
-    eq.dispatch(["times"], cache, workers=3, scan_workers=1, seconds=2.2, replan=0.5)
+    run_until(lambda: "cpu-bound" in err.getvalue() and run_until.passes >= 4, workers=3, scan_workers=1, replan=0.5)
 check("over the load ceiling nothing starts, and it says so once", (False, 1),
       (log.exists(), err.getvalue().count("cpu-bound")))
 eq.cpu_gate_reader = lambda: 0.0
@@ -3375,7 +3387,7 @@ fake(hold={f"i{k}": str(released) for k in range(3)})
 eq.plan = units([], [(f"i{k}", []) for k in range(3)])
 err, out = io.StringIO(), io.StringIO()
 with contextlib.redirect_stderr(err), contextlib.redirect_stdout(out):
-    eq.dispatch(["times"], cache, workers=3, scan_workers=1, seconds=2.2, replan=0.5)
+    run_until(lambda: "idle-bound" in err.getvalue() and run_until.passes >= 4, workers=3, scan_workers=1, replan=0.5)
 check("no idle core: no local unit starts, it says so once, and leaves them for the next run", (False, 1, True),
       (log.exists(), err.getvalue().count("idle-bound"), "left for the next run" in out.getvalue()))
 # mirror: cores idle, the same pool runs its full width at once
@@ -3387,16 +3399,39 @@ with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.St
 check("mirror: idle cores, the pool runs its full width at once", 3, _concurrency())
 # No idle core: the plan is made every replan * IDLE_BACKOFF seconds while the last holds more untried
 # units than the pools are wide; with a short queue, or an idle core, every replan seconds.
-def _plans(n_reads, idle):
+def _plans(n_reads, idle, span=4):
+    """The plans made in `span` seconds of a clock that only the loop's ticks move, and none while a plan is being
+    made: the count is the back-off's, however slow the runner. A unit started runs until the span is over."""
     made = []
     inner = units([], [(f"p{k}", []) for k in range(n_reads)])
     eq.plan = lambda *a, **k: (made.append(1), inner(*a, **k))[1]
     eq.idle_gate_reader = lambda: idle
     log.unlink(missing_ok=True)
-    with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
-        eq.dispatch(["times"], cache, workers=1, scan_workers=1, seconds=4, replan=0.3)
+    over = T / "release-p"
+    over.unlink(missing_ok=True)
+    fake(hold={f"p{k}": str(over) for k in range(n_reads)})
+    class Clock:
+        now = 0.0
+        def __getattr__(self, name):
+            return getattr(time, name)
+        def monotonic(self):
+            return Clock.now
+        def sleep(self, s):
+            planning = [t for t in threading.enumerate() if t.name.endswith("(make)")]  # the loop's planner (poll_plan)
+            for t in planning:
+                t.join()
+            if not planning:
+                time.sleep(0.005)
+                Clock.now += s
+            if Clock.now >= span:
+                over.touch()
+    eq.time = Clock()
+    try:
+        with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
+            eq.dispatch(["times"], cache, workers=1, scan_workers=1, seconds=span, replan=0.3)
+    finally:
+        eq.time = time
     return len(made)
-fake(sleep={f"p{k}": 0.1 for k in range(6)})
 backed_off = _plans(6, 0.0)
 check("no idle core, a full queue: the planner backs off (under 5 plans in 4s at replan 0.3)", True, backed_off < 5)
 check("mirror: idle cores replan more often than the backed-off run", True, _plans(6, 1e6) > backed_off)
@@ -3410,7 +3445,7 @@ log.unlink(missing_ok=True)
 eq.plan = units([], [(f"d{k}", []) for k in range(3)])
 err = io.StringIO()
 with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
-    eq.dispatch(["times"], cache, workers=3, scan_workers=1, seconds=2.2, replan=0.5)
+    run_until(lambda: "desktop-bound" in err.getvalue() and run_until.passes >= 4, workers=3, scan_workers=1, replan=0.5)
 check("while the desktop yields no OCR unit starts here, and it says so once", (False, 1),
       (log.exists(), err.getvalue().count("desktop-bound")))
 # mirror: the same plan with the desktop idle starts
@@ -3418,7 +3453,7 @@ eq.desktop_gate_reader = lambda: None
 log.unlink(missing_ok=True)
 err = io.StringIO()
 with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
-    eq.dispatch(["times"], cache, workers=3, scan_workers=1, seconds=2.2, replan=0.5)
+    eq.dispatch(["times"], cache, workers=3, scan_workers=1, seconds=ENDS_WITHIN, replan=0.5)
 check("with the desktop idle the same units start", (True, 0),
       (log.exists(), err.getvalue().count("desktop-bound")))
 # A unit ending deferred is not done or failed: it is started again once the
@@ -3429,7 +3464,7 @@ log.unlink(missing_ok=True)
 eq.plan = units([], [("d0", [])])
 err, out = io.StringIO(), io.StringIO()
 with contextlib.redirect_stderr(err), contextlib.redirect_stdout(out):
-    eq.dispatch(["times"], cache, workers=1, scan_workers=1, seconds=2.2, replan=0.5)
+    run_until(lambda: "deferred (the desktop is busy)" in err.getvalue() and run_until.passes >= 4, workers=1, scan_workers=1, replan=0.5)
 check("a deferred unit is counted deferred, not failed, and left for the next run while the desktop yields",
       (1, True, False, True), (log.read_text().count("start"), "deferred (the desktop is busy)" in err.getvalue(),
                                "failed" in err.getvalue(), "left for the next run" in out.getvalue()))
@@ -3437,7 +3472,7 @@ eq.desktop_gate_reader = lambda: None
 log.unlink(missing_ok=True)
 fake(outcome={}, default=0.1)
 with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
-    eq.dispatch(["times"], cache, workers=1, scan_workers=1, seconds=2.2, replan=0.5)
+    eq.dispatch(["times"], cache, workers=1, scan_workers=1, seconds=ENDS_WITHIN, replan=0.5)
 check("mirror: once the desktop is idle it starts again", 1, log.read_text().count("start"))
 # ci-part-end
 os.environ.pop("OCR_REMOTE", None)  # (the fence above took it out in its own slice)
@@ -3475,7 +3510,10 @@ def yield_run(hosts, game_for=None):
     eq.plan = units([], [("g0", []), ("g1", [])])
     with contextlib.redirect_stderr(err), contextlib.redirect_stdout(out):
         t0 = time.monotonic()
-        eq.dispatch(["times"], cache, workers=2, scan_workers=1, seconds=6, replan=0.5)
+        if game_for is None:  # a game that never ends: the slice is over once both were stopped for it
+            run_until(lambda: err.getvalue().count("deferred (stopped for a game)") >= 2, limit=60, workers=2, scan_workers=1, replan=0.5)
+        else:
+            eq.dispatch(["times"], cache, workers=2, scan_workers=1, seconds=ENDS_WITHIN, replan=0.5)
         took = time.monotonic() - t0
     os.environ.pop("DURABLE_NOW")
     os.environ.pop("CT_YIELD_GRACE")
@@ -3485,7 +3523,7 @@ def yield_run(hosts, game_for=None):
 msg, out, flagged, took = yield_run("tester@192.0.2.198")
 check("a game stops the running units after the grace: TERMed, deferred, not failed, left for the next run",
       (2, False, True, True, True),
-      (msg.count("deferred (stopped for a game)"), "failed" in msg, "TERM to 2" in msg, "left for the next run" in out, took < 7))
+      (msg.count("deferred (stopped for a game)"), "failed" in msg, "TERM to 2" in msg, "left for the next run" in out, took < 60))  # 60: the run ended on the stops, not on its limit
 check("and durable.sh is told to commit at the start of the yield", True, flagged)
 msg, out, flagged, took = yield_run("tester@192.0.2.198", game_for=1.2)
 
@@ -3498,7 +3536,9 @@ def game_on(hosts):
     log.unlink(missing_ok=True)
     eq.plan = units(["s9"], [("g0", ["s9"])])
     with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
-        eq.dispatch(["times"], cache, workers=1, scan_workers=1, seconds=2, replan=0.5)
+        # With `hosts` until the scan has run (the read waited only for it), and a few passes in either case.
+        run_until(lambda: run_until.passes >= 4 and (not hosts or log.exists() and " end scan s9" in log.read_text()),
+                  workers=1, scan_workers=1, replan=0.5)
     os.environ.pop("CT_YIELD_HOSTS", None)
     return log.read_text() if log.exists() else ""
 got = game_on("tester@192.0.2.198")
@@ -3533,7 +3573,7 @@ eq.plan = units(["a0", "a1", "a2"], [])
 err = io.StringIO()
 os.environ["CT_SCAN_WORKERS"] = "3"  # scan_cap: three scans at once
 with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
-    eq.dispatch(["times"], cache, workers=1, scan_workers=3, seconds=25, replan=0.5)
+    eq.dispatch(["times"], cache, workers=1, scan_workers=3, seconds=ENDS_WITHIN, replan=0.5)
 os.environ.pop("CT_SCAN_WORKERS")
 rows = [line.split() for line in log.read_text().splitlines()]
 starts = {k: [float(r[0]) for r in rows if r[1] == "start" and r[3] == k] for k in ("a0", "a1", "a2")}
@@ -3593,7 +3633,8 @@ eq.plan = lambda papers, cache=None, reread=None, out=None: (
      {"kind": "read", "paper": "trove", "rel": "t1", "rank": 1, "reason": "never read", "needs": []}])
 err, out = io.StringIO(), io.StringIO()
 with contextlib.redirect_stderr(err), contextlib.redirect_stdout(out):
-    eq.dispatch(["times"], cache, workers=2, scan_workers=1, seconds=2.2, replan=0.5)
+    run_until(lambda: starts_logged() >= 2 and all(w in err.getvalue() for w in ("VLM down (", "deferred (the VLM is down)")),
+              workers=2, scan_workers=1, replan=0.5)
 starts = sorted(line.split()[3] for line in log.read_text().splitlines() if line.split()[1] == "start")
 check("the VLM down: no edition read starts, the scan does, a Trove read once, it ends deferred and is held",
       (["t1", "vs"], True, True, True, False),
@@ -3604,7 +3645,7 @@ eq.vlm_gate_reader = lambda: True
 log.unlink(missing_ok=True)
 fake(outcome={}, default=0.1)
 with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
-    eq.dispatch(["times"], cache, workers=2, scan_workers=1, seconds=2.2, replan=0.5)
+    eq.dispatch(["times"], cache, workers=2, scan_workers=1, seconds=ENDS_WITHIN, replan=0.5)
 check("mirror: the VLM back, the edition's read starts", True,
       "v1" in [line.split()[3] for line in log.read_text().splitlines() if line.split()[1] == "start"])
 # ci-part-end
@@ -3629,7 +3670,7 @@ check("the desktop's free memory less a session per start since its reading caps
 eq.desktop_mem_reader = lambda: (time.time() + 60, eq.DESKTOP_FLOOR_MB + 2 * eq.DESKTOP_SESSION_MB)
 log.unlink(missing_ok=True)
 with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
-    eq.dispatch(["times"], cache, workers=4, scan_workers=1, seconds=1.0, replan=0.3)
+    eq.dispatch(["times"], cache, workers=4, scan_workers=1, seconds=ENDS_WITHIN, replan=0.3)
 check("mirror: a reading newer than the starts counts them in its free memory, none charged again", 4,
       log.read_text().count("start"))
 # A unit that ended since the reading gives its session back: the gate caps
@@ -3640,7 +3681,7 @@ eq.desktop_mem_reader = lambda: (read_at, eq.DESKTOP_FLOOR_MB + 2 * eq.DESKTOP_S
 fake(outcome={}, default=0.1)
 log.unlink(missing_ok=True)
 with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
-    eq.dispatch(["times"], cache, workers=4, scan_workers=1, seconds=1.5, replan=0.3)
+    eq.dispatch(["times"], cache, workers=4, scan_workers=1, seconds=ENDS_WITHIN, replan=0.3)
 check("units ended since the reading are not charged: all four start, two at a time", 4,
       log.read_text().count("start"))
 check("an end is credited for a unit started since the reading or settled before it, not one still loading",
@@ -3652,12 +3693,12 @@ check("an end is credited for a unit started since the reading or settled before
 eq.desktop_mem_reader = lambda: None
 log.unlink(missing_ok=True)
 with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
-    eq.dispatch(["times"], cache, workers=4, scan_workers=1, seconds=1.0, replan=0.3)
+    eq.dispatch(["times"], cache, workers=4, scan_workers=1, seconds=ENDS_WITHIN, replan=0.3)
 check("mirror: no reading (the desktop not answering) holds nothing back", 4, log.read_text().count("start"))
 eq.desktop_mem_reader = lambda: (time.time() - eq.DESKTOP_STALE_S - 1, eq.DESKTOP_FLOOR_MB)
 log.unlink(missing_ok=True)
 with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
-    eq.dispatch(["times"], cache, workers=4, scan_workers=1, seconds=1.0, replan=0.3)
+    eq.dispatch(["times"], cache, workers=4, scan_workers=1, seconds=ENDS_WITHIN, replan=0.3)
 check("a stale reading (probes failing since) holds nothing back: the units try the connection", 4,
       log.read_text().count("start"))
 eq.prepare, eq.plan = real_prepare, kept_plan
@@ -3675,7 +3716,7 @@ fake(outcome={"d0": "lost"}, default=0.05, env=True)
 log.unlink(missing_ok=True)
 err = io.StringIO()
 with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
-    eq.dispatch(["times"], cache, workers=1, scan_workers=1, seconds=4, replan=0.5)
+    run_until(lambda: log.exists() and log.read_text().count("desktop ") >= 2, workers=1, scan_workers=1, replan=0.5)
 desk = [line.split(" ", 2)[2] for line in log.read_text().splitlines() if line.startswith("desktop ")]
 check("a lost unit is started again with the desktop, then after LOST_TRIES with none",
       (["'tester@192.0.2.180'", "''"], True, False),
@@ -3690,7 +3731,7 @@ log.unlink(missing_ok=True)
 eq.plan = units([], [("g1", [])])
 eq.mem_gate_reader = lambda: 1 << 40  # this host's memory must not gate it
 with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
-    eq.dispatch(["times"], cache, workers=1, scan_workers=1, seconds=4, replan=0.5)
+    eq.dispatch(["times"], cache, workers=1, scan_workers=1, seconds=ENDS_WITHIN, replan=0.5)
 check("a read whose own scan is stale starts after a scan unit of its own, once",
       [["start", "scan", "g1"], ["end", "scan", "g1"], ["start", "read", "g1"], ["end", "read", "g1"]],
       [line.split()[1:4] for line in log.read_text().splitlines()])
@@ -3698,7 +3739,7 @@ check("a read whose own scan is stale starts after a scan unit of its own, once"
 eq.prepare = lambda *a: None
 log.unlink(missing_ok=True)
 with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
-    eq.dispatch(["times"], cache, workers=1, scan_workers=1, seconds=4, replan=0.5)
+    eq.dispatch(["times"], cache, workers=1, scan_workers=1, seconds=ENDS_WITHIN, replan=0.5)
 check("mirror: a read whose scan stands starts with no scan of its own",
       [["start", "read", "g1"], ["end", "read", "g1"]], [line.split()[1:4] for line in log.read_text().splitlines()])
 # Briefs are made on a pool beside the loop: slow ones overlap, and every read starts.
@@ -3714,7 +3755,7 @@ eq.plan = units([], [(f"s{k}", []) for k in range(3)])
 fake(default=0.05)
 log.unlink(missing_ok=True)
 with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
-    eq.dispatch(["times"], cache, workers=3, scan_workers=1, seconds=5, replan=0.5)
+    eq.dispatch(["times"], cache, workers=3, scan_workers=1, seconds=ENDS_WITHIN, replan=0.5)
 check("slow briefs are made side by side, and every read starts",
       (True, ["s0", "s1", "s2"]),
       (_peak[0] >= 2, sorted(line.split()[3] for line in log.read_text().splitlines() if line.split()[1] == "start")))
@@ -3758,7 +3799,7 @@ check("room says no over the pressure max, memory plenty", False, mg.room())
 log.unlink(missing_ok=True)
 err = io.StringIO()
 with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
-    eq.dispatch(["times"], cache, workers=3, scan_workers=1, seconds=2.2, replan=0.5)
+    run_until(lambda: "memory-bound" in err.getvalue() and run_until.passes >= 4, workers=3, scan_workers=1, replan=0.5)
 check("under memory pressure nothing starts, and it says so once", (False, 1),
       (log.exists(), err.getvalue().count("memory-bound")))
 _psi.write_text("full avg10=1.00 avg60=1.00 avg300=1.00 total=1\n")
@@ -3783,7 +3824,7 @@ log.unlink(missing_ok=True)
 err = io.StringIO()
 release_when(lambda: starts_logged() >= 2 and "unit ceiling" in err.getvalue(), released)
 with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
-    eq.dispatch(["times"], cache, workers=5, scan_workers=1, seconds=3, replan=0.5)
+    eq.dispatch(["times"], cache, workers=5, scan_workers=1, seconds=ENDS_WITHIN, replan=0.5)
 _ev = [(float(l.split()[0]) if l.split()[0].replace(".", "").isdigit() else 0, l.split()[1]) for l in log.read_text().splitlines()]
 _open = _peak2 = 0
 for _, w in _ev:
@@ -3804,7 +3845,7 @@ eq.plan = units([], [(f"v{k}", []) for k in range(3)])
 log.unlink(missing_ok=True)
 err = io.StringIO()
 with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
-    eq.dispatch(["times"], cache, workers=3, scan_workers=1, seconds=2.2, replan=0.5)
+    run_until(lambda: "vlm-bound:" in err.getvalue() and run_until.passes >= 4, workers=3, scan_workers=1, replan=0.5)
 check("reads wait for the VLM's queue to drain, and it says so once", (False, 1),
       (log.exists(), err.getvalue().count("vlm-bound:")))
 vlm_reader.waiting_now = lambda: 1
@@ -3840,7 +3881,7 @@ eq.ask_yield_path().unlink(missing_ok=True); eq._ASK_YIELD[:] = [None, {}]  # th
 log.unlink(missing_ok=True)
 err = io.StringIO()
 with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
-    eq.dispatch(["times"], cache, workers=3, scan_workers=1, seconds=2.2, replan=0.5)
+    run_until(lambda: run_until.passes >= 4, workers=3, scan_workers=1, replan=0.5)
 check("spool on, spool full: fresh reads that may ask are held (bb548de531f); none starts, no vlm-bound line", (0, 0),
       (sum(" start " in l for l in (log.read_text() if log.exists() else "").splitlines()), err.getvalue().count("vlm-bound:")))
 # ci-part-end
@@ -4156,7 +4197,7 @@ log.unlink(missing_ok=True)
 eq.burn_gate_reader = lambda: capped
 err = io.StringIO()
 with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
-    eq.dispatch(["times"], cache, workers=3, scan_workers=1, seconds=2.2, replan=0.5)
+    run_until(lambda: "burn-first" in err.getvalue() and run_until.passes >= 4, workers=3, scan_workers=1, replan=0.5)
 check("the burn cpu-capped: nothing starts, and it says so once", (False, 1),
       (log.exists(), err.getvalue().count("burn-first")))
 # mirror: the burn with its width starts every unit and never says burn-first
