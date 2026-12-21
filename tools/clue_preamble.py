@@ -52,6 +52,10 @@ CLUE_ROWS = 3
 ADDRESS = re.compile(r"\b(?:send|post(?:ed)?|address|envelope|competition|prize|winners?|Editor|Bridge|London|"
                      r"Southwark|solutions?\s+(?:to|must|should))\b|\b[A-Z]{1,2}\d{1,2}\s?\d[A-Z]{2}\b", re.IGNORECASE)
 #: A line that is a clue's: it opens on its number, or ends on its count.
+#: An advertisement or a marketing consent line (the Independent's "You would like to receive additional offers and information sent
+#: by Independent Print Limited") is no setter's note.
+ADVERT = re.compile(r"\badditional\s+offers\b|\bPrint\s+Limited\b|\bsent\s+by\s+(?:The\s+)?Independent\b|\bunsubscribe\b|\bterms\s+and\s+conditions\b|"
+                    r"\bwww\.|\.co\.uk\b|\bsubscri(?:be|ption)\b", re.IGNORECASE)
 CLUE_LINE = re.compile(r"^\W{0,2}\d{1,2}\b|\(\s*\d[\d,\-\s]*\)?\W*$")
 #: A clue's opening number, a star, and its words ("12 * Text", "12*Text").
 STAR_LEAD = re.compile(r"^\W{0,2}(\d{1,2})\s?[*∗✱]\s?(?=\S)")
@@ -247,7 +251,7 @@ def _stack_over(words, heading, window, column):
         if (gap > (WIDE_GAP if column else PRE_GAP) * med or abs(w[0] - left) > PRE_LEFT * med
                 or not PRE_SIZE[0] * med <= w[3] - w[1] <= PRE_SIZE[1] * med
                 or gp.TITLE.search(text) or gp.NOTICE_START.search(text) or gp.FORM.match(text)
-                or ADDRESS.search(text) or CLUE_LINE.search(text) or not re.search(r"[A-Za-z]{2}", text)):
+                or ADDRESS.search(text) or ADVERT.search(text) or CLUE_LINE.search(text) or not re.search(r"[A-Za-z]{2}", text)):
             break
         out.insert(0, (w[1], text))
         top = w[1]
@@ -303,7 +307,7 @@ def preamble(readers, grid_windows):
     if not got or len(got) * 2 <= len(texts):
         return None
     text = gp.vote([t for t, _ in got], [f for _, f in got])
-    if not text or not sentence(text) or COUNTS_NOTE.search(text) or gp.NOT_PREAMBLE.search(text) or not gp.OPENED.match(text) \
+    if not text or not sentence(text) or COUNTS_NOTE.search(text) or ADVERT.search(text) or gp.NOT_PREAMBLE.search(text) or not gp.OPENED.match(text) \
             or gp.CAPITAL_INSIDE.search(text) or gp.COMMA_CAPITAL.search(text) or gp.HANGING.search(text) \
             or gp.AMBIGUOUS.search(text):
         return None

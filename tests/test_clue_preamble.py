@@ -192,5 +192,8 @@ OFF = [(w[0] + 200, w[1], w[2] + 200, w[3], w[4]) if w[4] in NOTE else w for w i
 got = cp.stack_over(OFF, COLHEAD, (939, 3414))
 check("a note off the clue column is not read", got == [], got)
 
+check("an advert line is no note", bool(cp.ADVERT.search("You would like to receive additional offers and information sent by Independent Print Limited")))
+check("a setter's note is no advert", not cp.ADVERT.search("Throughout the clues B means the same - but it usually doesn't"))
+
 print("FAILED" if fails else "all passed")
 sys.exit(1 if fails else 0)
