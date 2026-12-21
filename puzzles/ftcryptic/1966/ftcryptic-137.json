@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-16",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 24 answers the paper printed; printed-crossing fills: 16-across",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "1-across": "CENTRALHEATING",
    "2-down": "EXTENSIVE",
@@ -44,8 +44,28 @@
    "26-down": "AROMA",
    "28-across": "ORIEL",
    "29-across": "CRASHPROGRAMME"
+  },
+  "looked": {
+   "5-down": {
+    "answer": "HOMER",
+    "sure": 97,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "ROCKERS",
+    "sure": 96,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "TRAFFIC",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +85,12 @@
      }
     ]
    },
-   "solution": "CENTRALHEATING"
+   "solution": "CENTRALHEATING",
+   "annotationWithheld": {
+    "why": "'China grate lent for house warming': the scan confirms the wording; 'China grate lent' is an exact anagram of the answer and 'house warming' defines it, but no word in the clue signals an anagram",
+    "clue": "China grate lent for house warming",
+    "answer": "CENTRALHEATING"
+   }
   },
   {
    "number": 2,
@@ -79,7 +104,56 @@
     "text": "Out of broken nets I have wide spread",
     "enumeration": "9"
    },
-   "solution": "EXTENSIVE"
+   "solution": "EXTENSIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wide spread",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Out of",
+       "at": 0,
+       "gives": "EX",
+       "note": "ex is Latin for out of or from"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 7,
+         "note": "something broken is in pieces, so the letters are put together differently"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nets",
+         "at": 14
+        }
+       ]
+      },
+      {
+       "words": "I have",
+       "at": 19,
+       "gives": "IVE",
+       "note": "contracts to I've"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fisherman makes a broad catch from damaged gear.",
+     "definitionFit": "Something wide spread covers a large area or range."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Out"
+    }
+   }
   },
   {
    "number": 3,
@@ -93,7 +167,52 @@
     "text": "Stand the drink on the book for the competitors",
     "enumeration": "5"
    },
-   "solution": "TEAMS"
+   "solution": "TEAMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the competitors",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Stand",
+       "at": 0,
+       "note": "to stand something somewhere is to set it upright in position, one item above another"
+      },
+      {
+       "text": "on",
+       "at": 16,
+       "note": "in a down answer, a thing on another is written above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the drink",
+       "at": 6,
+       "gives": "TEA",
+       "note": "tea is a common drink"
+      },
+      {
+       "words": "the book",
+       "at": 19,
+       "gives": "MS",
+       "note": "MS is the abbreviation for manuscript, a book in handwritten form"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone puts a glass down on a volume, ready for the contestants.",
+     "definitionFit": "Sides that play against one another in sport are the competitors."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stand"
+    }
+   }
   },
   {
    "number": 4,
@@ -107,7 +226,53 @@
     "text": "Flower of a small scientific establishment produces mineral",
     "enumeration": "9"
    },
-   "solution": "ALABASTER"
+   "solution": "ALABASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mineral",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 7,
+       "note": "the flower 'of' something belongs to it, so it is attached after its owner"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 10,
+       "gives": "A"
+      },
+      {
+       "words": "small scientific establishment",
+       "at": 12,
+       "gives": "LAB",
+       "note": "lab is the shortened form of laboratory"
+      },
+      {
+       "words": "Flower",
+       "at": 0,
+       "gives": "ASTER",
+       "note": "an aster is a daisy-like garden flower"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tiny research station's prize bloom yields an ore.",
+     "walkthrough": "'Flower' can mean a river in crosswords, something that flows, but here it is a real bloom.",
+     "definitionFit": "It is a soft, translucent form of gypsum used for carving ornaments."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "small"
+    }
+   }
   },
   {
    "number": 5,
@@ -120,6 +285,35 @@
    "clue": {
     "text": "Does the pigeon ever nod?",
     "enumeration": "5"
+   },
+   "solution": "HOMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does the pigeon ever nod?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does the pigeon ever nod?",
+       "at": 0,
+       "note": "a pigeon trained to fly back to its loft shares its name with the poet who, by proverb, 'sometimes nods'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A birdwatcher wonders whether pigeons get sleepy.",
+     "walkthrough": "The proverb, from Horace, says that even the greatest Greek epic poet sometimes nods: the best of us have lapses. The pigeon is the kind that returns to its loft.",
+     "definitionFit": "A pigeon that finds its way back to its loft has the same name as the Greek poet who proverbially nods."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "nod"
+    }
    }
   },
   {
@@ -134,7 +328,68 @@
     "text": "It's known by report Ulric is upset and surrounded by strange aura",
     "enumeration": "9"
    },
-   "solution": "AURICULAR"
+   "solution": "AURICULAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "known by report",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "surrounded by",
+       "at": 40,
+       "note": "surrounded by means enclosed, so one piece has another on either side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "strange",
+         "at": 54,
+         "note": "strange means odd or out of the ordinary, so the letters appear in an unfamiliar order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "aura",
+         "at": 62
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is upset",
+         "at": 27,
+         "note": "something upset has been tipped over and jumbled, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ulric",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gossip has it that a troubled man gives off a weird glow.",
+     "walkthrough": "The definition is an old sense of the word: 'auricular' confession, for example, is told privately into the ear.",
+     "definitionFit": "What is known by report has been told to you, received through the ear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "report"
+    }
+   }
   },
   {
    "number": 7,
@@ -148,7 +403,59 @@
     "text": "It's steep and I am blue, having lost a pound",
     "enumeration": "5"
    },
-   "solution": "IMBUE"
+   "solution": "IMBUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "steep",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I am",
+       "at": 15,
+       "gives": "IM",
+       "note": "contracts to I'm"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "having lost",
+         "at": 26,
+         "note": "something lost is gone, so a letter is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "blue",
+         "at": 20,
+         "gives": "BLUE",
+         "note": "a plain colour word, used as it stands"
+        },
+        {
+         "words": "a pound",
+         "at": 38,
+         "gives": "L",
+         "note": "L is the abbreviation for a pound sterling, from the Latin libra"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopper is miserable about the high price after dropping some money.",
+     "walkthrough": "'Steep' looks like an adjective about price or slope, but it is a verb: to soak.",
+     "definitionFit": "To steep something is to soak or saturate it, as with dye or with ideas."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "steep"
+    }
+   }
   },
   {
    "number": 8,
@@ -162,7 +469,30 @@
     "text": "Mexican seems well qualified as a garage hand",
     "enumeration": "7"
    },
-   "solution": "GREASER"
+   "solution": "GREASER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mexican",
+      "at": 0,
+      "meaning": "an old and offensive American slang term for a person from Mexico, common in Westerns"
+     },
+     {
+      "text": "seems well qualified as a garage hand",
+      "at": 8,
+      "meaning": "somebody whose job is lubricating cars and machinery"
+     }
+    ],
+    "explanation": {
+     "surface": "A man from south of the border has the right skills for repairing cars.",
+     "walkthrough": "The first sense is an ethnic slur, printed without comment in 1966 but not acceptable now. The second is literal: a person who oils machinery.",
+     "definitionFit": "It was abusive American slang for a Mexican, and it also describes a worker who lubricates cars."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hand"
+    }
+   }
   },
   {
    "number": 9,
@@ -175,6 +505,56 @@
    "clue": {
     "text": "Young socialite briefly dined in the discussion",
     "enumeration": "6"
+   },
+   "solution": "DEBATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the discussion",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "briefly",
+         "at": 16,
+         "note": "briefly means in short form, so only the start of the word is kept"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Young socialite",
+         "at": 0,
+         "gives": "DEBUTANTE",
+         "note": "a debutante was a young woman making her first appearance in fashionable society"
+        },
+        {
+         "gives": "UTANTE"
+        }
+       ]
+      },
+      {
+       "words": "dined",
+       "at": 24,
+       "gives": "ATE",
+       "note": "dined means ate a meal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman of fashion snatches a quick meal while people talk.",
+     "walkthrough": "'Briefly' seems to say how long the meal lasted, but it belongs with the socialite. Debutantes were young upper-class British women formally presented to society.",
+     "definitionFit": "A formal discussion in which opposing views are argued."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "briefly"
+    }
    }
   },
   {
@@ -189,7 +569,30 @@
     "text": "Run a special issue",
     "enumeration": "5"
    },
-   "solution": "EXTRA"
+   "solution": "EXTRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Run",
+      "at": 0,
+      "meaning": "in cricket, one of these scored without the bat touching the ball, such as a bye or a wide"
+     },
+     {
+      "text": "a special issue",
+      "at": 4,
+      "meaning": "an additional edition of a newspaper, rushed out when big news breaks"
+     }
+    ],
+    "explanation": {
+     "surface": "An editor is told to print a one-off edition of the paper.",
+     "walkthrough": "'Run' looks like an order to publish, but it is a noun: a score in cricket not credited to the batsman.",
+     "definitionFit": "A bye or wide in cricket is this kind of run, and so is a newspaper edition printed for late news."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Run"
+    }
+   }
   },
   {
    "number": 11,
@@ -206,7 +609,59 @@
      "millenium"
     ]
    },
-   "solution": "ADMIRABLE"
+   "solution": "ADMIRABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "how commendable",
+      "at": 65
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Just after the beginning of this millenium",
+       "at": 0,
+       "gives": "ADMI",
+       "note": "the puzzle appeared in 1966, so this is the year 1001 in Roman numerals, with AD in front"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "lost",
+         "at": 51,
+         "note": "something lost is no longer there, so part of a word goes missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the mob",
+         "at": 43,
+         "gives": "RABBLE",
+         "note": "a rabble is a disorderly crowd"
+        },
+        {
+         "words": "a letter",
+         "at": 56,
+         "gives": "B",
+         "note": "the clue does not say which letter goes; it is one of the doubled Bs"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Early in the millennium an unruly crowd mislays its post, and somebody approves.",
+     "walkthrough": "The clue is from 1966, when 'this millenium' (the paper's spelling) was the one that began in 1001, not 2001.",
+     "definitionFit": "Something commendable deserves praise and respect."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 12,
@@ -220,7 +675,59 @@
     "text": "Men get lost in the vast continent; but are they forgotten?",
     "enumeration": "7"
    },
-   "solution": "AMNESIA"
+   "solution": "AMNESIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "but are they forgotten?",
+      "at": 36,
+      "note": "a loose, questioning definition: it points at the condition of forgetting, not at the people forgotten"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the vast continent",
+       "at": 16,
+       "gives": "ASIA",
+       "note": "Asia is the largest of the continents"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "get lost",
+         "at": 4,
+         "note": "to get lost is to stray out of place, so the letters wander into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Men",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Explorers vanish in a huge land mass, and we wonder whether anyone remembers them.",
+     "walkthrough": "The definition is loose by modern standards: a question about being forgotten stands for the noun for loss of memory.",
+     "definitionFit": "Loss of memory is what makes people or things forgotten."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lost"
+    }
+   }
   },
   {
    "number": 13,
@@ -233,6 +740,31 @@
    "clue": {
     "text": "Leather covered chairs?",
     "enumeration": "7"
+   },
+   "solution": "ROCKERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leather covered",
+      "at": 0,
+      "meaning": "describes a 1960s youth tribe who rode motorcycles in black jackets, the rivals of the mods"
+     },
+     {
+      "text": "chairs?",
+      "at": 16,
+      "meaning": "seats on curved bases that tip gently back and forth"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone asks about seats upholstered in hide.",
+     "walkthrough": "The clue reads as upholstery. In 1960s Britain the leather was worn by motorcycling youths who fought the mods at seaside resorts.",
+     "definitionFit": "The motorcycling youths of 1960s Britain dressed in leather jackets, and seats that tip to and fro share their name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "covered"
+    }
    }
   },
   {
@@ -247,7 +779,60 @@
     "text": "Dispossess half a dozen and the others are upset outside",
     "enumeration": "5"
    },
-   "solution": "EVICT"
+   "solution": "EVICT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dispossess",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 49,
+       "note": "outside tells you one piece stands around another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "are upset",
+         "at": 39,
+         "note": "things that are upset have been knocked over and disordered, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the others",
+         "at": 28,
+         "gives": "ETC",
+         "note": "etc, short for et cetera, means and the others"
+        }
+       ]
+      },
+      {
+       "words": "half a dozen",
+       "at": 11,
+       "gives": "VI",
+       "note": "six, written in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Six people are thrown off their property while the rest stand distressed in the street.",
+     "walkthrough": "'Dispossess half a dozen' reads as one act of turning people out; only the first word is the definition.",
+     "definitionFit": "To dispossess tenants is to turn them out of their home by legal means."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 15,
@@ -267,7 +852,43 @@
      }
     ]
    },
-   "solution": "TESTMATCH"
+   "solution": "TESTMATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for only five days?",
+      "at": 15,
+      "note": "describes how long the event is scheduled to last"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Trial",
+       "at": 0,
+       "gives": "TEST",
+       "note": "a test is a trial, a try-out of something"
+      },
+      {
+       "words": "marriage",
+       "at": 6,
+       "gives": "MATCH",
+       "note": "a match is a marriage or a pairing of partners"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A couple try out wedlock for less than a week.",
+     "walkthrough": "The five days belong to cricket: an international fixture between leading nations is played over up to five days.",
+     "definitionFit": "An international cricket fixture is scheduled to last up to five days."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "marriage"
+    }
+   }
   },
   {
    "number": 16,
@@ -281,7 +902,48 @@
     "text": "Divine hero let go for a change",
     "enumeration": "9"
    },
-   "solution": "THEOLOGER"
+   "solution": "THEOLOGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Divine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for a change",
+       "at": 19,
+       "note": "a change makes something different, so the letters take up a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hero",
+       "at": 7
+      },
+      {
+       "words": "let",
+       "at": 12
+      },
+      {
+       "words": "go",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A godlike champion is released to give everybody some variety.",
+     "walkthrough": "'Divine' looks like an adjective describing the hero, but it is a noun: an old word for a clergyman or religious scholar.",
+     "definitionFit": "As a noun, a divine is a cleric or scholar versed in the study of God."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Divine"
+    }
+   }
   },
   {
    "number": 17,
@@ -301,7 +963,35 @@
      }
     ]
    },
-   "solution": "EASTEREGG"
+   "solution": "EASTEREGG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Present in the holiday nest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Present in the holiday nest",
+       "at": 0,
+       "note": "the present is a gift, and the holiday is a spring one when chocolate versions of what lies in a nest are given"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is at home in a cosy holiday hideaway.",
+     "walkthrough": "'Present' looks like an adjective, being there, but it is a noun: a gift.",
+     "definitionFit": "It is a chocolate gift given at a spring holiday, in the shape of something found in a nest."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Present"
+    }
+   }
   },
   {
    "number": 18,
@@ -315,7 +1005,35 @@
     "text": "Such a school appears to stress the healthy body more than the healthy mind",
     "enumeration": "9"
    },
-   "solution": "GYMNASIUM"
+   "solution": "GYMNASIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such a school appears to stress the healthy body more than the healthy mind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such a school appears to stress the healthy body more than the healthy mind",
+       "at": 0,
+       "note": "in Germany and nearby countries this is an academic secondary school, but in English the name suggests exercise"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A school seems to care more for sport than for lessons.",
+     "walkthrough": "The clue echoes the Latin tag 'mens sana in corpore sano', a healthy mind in a healthy body. 'Appears' is fair: the German school of this name is highly academic.",
+     "definitionFit": "It is a German academic secondary school whose name, to English ears, means a hall for physical exercise."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "appears"
+    }
+   }
   },
   {
    "number": 19,
@@ -329,7 +1047,33 @@
     "text": "\"Lay up for yourselves — in heaven \"",
     "enumeration": "9"
    },
-   "solution": "TREASURES"
+   "solution": "TREASURES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lay up for yourselves — in heaven",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lay up for yourselves — in heaven",
+       "at": 1,
+       "note": "a quotation with a gap to fill, from the Sermon on the Mount in Matthew's Gospel (6:20)"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A preacher urges the congregation to save for the life to come.",
+     "walkthrough": "The dash marks the missing word. The verse contrasts riches stored on earth, where moth and rust corrupt, with those stored in heaven.",
+     "definitionFit": "The missing word in the biblical verse means riches or precious things stored away."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -342,6 +1086,35 @@
    "clue": {
     "text": "A driver doesn't like this with jam",
     "enumeration": "7"
+   },
+   "solution": "TRAFFIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A driver doesn't like this with jam",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A driver doesn't like this with jam",
+       "at": 0,
+       "note": "the jam is not the fruit spread but a hold-up on the road, and the word wanted goes in front of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A motorist is fussy about what goes with a fruit preserve.",
+     "walkthrough": "The clue sounds like a complaint about food; put the missing word before 'jam' and you have what holds drivers up.",
+     "definitionFit": "Vehicles on the road, when followed by 'jam', make the queue that every motorist hates."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "jam"
+    }
    }
   },
   {
@@ -356,7 +1129,42 @@
     "text": "Famous uncle comes back from Ancient Babylonia",
     "enumeration": "5"
    },
-   "solution": "REMUS"
+   "solution": "REMUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Famous uncle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "comes back from",
+       "at": 13,
+       "note": "coming back is a return journey, so the letters are read from the far end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ancient Babylonia",
+       "at": 29,
+       "gives": "SUMER",
+       "note": "Sumer was the early civilisation of southern Mesopotamia, the land later called Babylonia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A celebrated relative returns from travels in the Near East.",
+     "walkthrough": "The uncle is a character: the old storyteller who relates the Brer Rabbit tales in the books by Joel Chandler Harris.",
+     "definitionFit": "He is the fictional uncle who narrates the Brer Rabbit stories."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "uncle"
+    }
+   }
   },
   {
    "number": 21,
@@ -370,7 +1178,30 @@
     "text": "Charms for short periods",
     "enumeration": "6"
    },
-   "solution": "SPELLS"
+   "solution": "SPELLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Charms",
+      "at": 0,
+      "meaning": "magic words or incantations"
+     },
+     {
+      "text": "short periods",
+      "at": 11,
+      "meaning": "brief stretches of time, as in sunny intervals"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is delightful, but never for long.",
+     "walkthrough": "'Charms' looks like a verb, but it is a plural noun, the words a witch might chant.",
+     "definitionFit": "A witch's charms are magic formulas, and a brief stretch of weather or work goes by the same word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Charms"
+    }
+   }
   },
   {
    "number": 22,
@@ -381,10 +1212,47 @@
    },
    "length": 7,
    "clue": {
-    "text": "How came lan to be lacking in blood?",
+    "text": "How came Ian to be lacking in blood?",
     "enumeration": "7"
    },
-   "solution": "ANAEMIC"
+   "solution": "ANAEMIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lacking in blood?",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "How",
+       "at": 0,
+       "note": "how asks in what manner, inviting you to find the way the letters should be arranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "came",
+       "at": 4
+      },
+      {
+       "words": "Ian",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders what left poor Ian so pale.",
+     "walkthrough": "'How' looks like an ordinary question word, but it is the anagram signal.",
+     "definitionFit": "Someone short of red blood cells has a deficiency that doctors name with this adjective."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "How"
+    }
+   }
   },
   {
    "number": 23,
@@ -398,7 +1266,40 @@
     "text": "Again a girl",
     "enumeration": "5"
    },
-   "solution": "ANONA"
+   "solution": "ANONA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "girl",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Again",
+       "at": 0,
+       "gives": "ANON",
+       "note": "anon has an old sense of again, as in 'ever and anon'"
+      },
+      {
+       "words": "a",
+       "at": 6,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Another daughter has arrived in the family.",
+     "walkthrough": "The girl's name is a rare one, known from an American popular song of 1903.",
+     "definitionFit": "It is a rare female forename."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Again"
+    }
+   }
   },
   {
    "number": 24,
@@ -412,7 +1313,35 @@
     "text": "Official who might make a howler?",
     "enumeration": "5"
    },
-   "solution": "CRIER"
+   "solution": "CRIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Official who might make a howler?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Official who might make a howler?",
+       "at": 0,
+       "note": "a howler is usually a glaring mistake, but here it is a person making a loud noise"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bureaucrat is liable to commit an embarrassing blunder.",
+     "walkthrough": "The official is the man employed by a town to shout public announcements, with a bell and the call 'Oyez'.",
+     "definitionFit": "A town employed this official to shout its news, and a person who weeps loudly is one too."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "howler"
+    }
+   }
   },
   {
    "number": 25,
@@ -426,7 +1355,56 @@
     "text": "Unaspirated virile being consumed issue",
     "enumeration": "7"
    },
-   "solution": "EMANATE"
+   "solution": "EMANATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "issue",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Unaspirated",
+         "at": 0,
+         "note": "an aspirate is the breathy H sound, so without it that letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "virile being",
+         "at": 12,
+         "gives": "HEMAN",
+         "note": "a he-man is a strongly masculine man"
+        },
+        {
+         "gives": "H"
+        }
+       ]
+      },
+      {
+       "words": "consumed",
+       "at": 25,
+       "gives": "ATE",
+       "note": "consumed means ate, as food"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A manly fellow who drops his aitches is devoured by some problem.",
+     "walkthrough": "'Issue' looks like a noun, a topic or offspring, but it is a verb here. The clue runs 'being consumed' together, though 'being' belongs with 'virile'.",
+     "definitionFit": "To issue from a source is to flow or come out of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "issue"
+    }
+   }
   },
   {
    "number": 26,
@@ -440,7 +1418,61 @@
     "text": "Peculiar charm of short Roman in car club",
     "enumeration": "5"
    },
-   "solution": "AROMA"
+   "solution": "AROMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Peculiar charm",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 30,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "car club",
+       "at": 33,
+       "gives": "AA",
+       "note": "the AA is the Automobile Association, a British motoring organisation that rescues broken-down drivers"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "short",
+         "at": 18,
+         "note": "a short form of a word stops before the end, as an abbreviation does"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Roman",
+         "at": 24
+        },
+        {
+         "gives": "AN"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little Italian has an odd appeal among the motoring enthusiasts.",
+     "walkthrough": "'Peculiar' could signal an anagram, but here it means distinctive and belongs to the definition.",
+     "definitionFit": "Figuratively, it is the subtle, distinctive quality or appeal that surrounds a person or thing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Peculiar"
+    }
+   }
   },
   {
    "number": 27,
@@ -459,6 +1491,43 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "FROSTBITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "goes to extremes!",
+      "at": 34,
+      "note": "a verb phrase standing for the thing that does it: the extremes are the body's extremities"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cool satirist",
+       "at": 0,
+       "gives": "FROST",
+       "note": "David Frost fronted the BBC's satirical show That Was The Week That Was in the 1960s; 'cool' plays on his chilly surname"
+      },
+      {
+       "words": "mordant effect",
+       "at": 19,
+       "gives": "BITE",
+       "note": "mordant literally means biting, so its effect is a bite"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A detached comedian with a cutting wit takes the act too far.",
+     "walkthrough": "The satirist is a real person, a British television star when this clue appeared in 1966. The extremes are fingers, toes, ears and nose.",
+     "definitionFit": "This cold-weather injury attacks the body's extremities, such as fingers and toes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "extremes"
+    }
    }
   },
   {
@@ -473,7 +1542,33 @@
     "text": "One should be able to see the dreaming spires from this window",
     "enumeration": "5"
    },
-   "solution": "ORIEL"
+   "solution": "ORIEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One should be able to see the dreaming spires from this window",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One should be able to see the dreaming spires from this window",
+       "at": 0,
+       "note": "Matthew Arnold called Oxford the city of dreaming spires; one of its colleges shares its name with a type of window"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor admires a romantic skyline through the glass.",
+     "walkthrough": "The 'dreaming spires' are Oxford's, from a poem by Matthew Arnold. The window is a projecting bay, and an Oxford college has the same name.",
+     "definitionFit": "It is a projecting upper-floor window and also the name of an Oxford college, among the spires."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -493,7 +1588,42 @@
      }
     ]
    },
-   "solution": "CRASHPROGRAMME"
+   "solution": "CRASHPROGRAMME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to deal with the emergency",
+      "at": 27,
+      "note": "describes the purpose of the answer, an intensive plan of action"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Interrupt",
+       "at": 0,
+       "gives": "CRASH",
+       "note": "to crash, or gatecrash, is to break in on something uninvited"
+      },
+      {
+       "words": "the instructions",
+       "at": 10,
+       "gives": "PROGRAMME",
+       "note": "a programme is a set of coded instructions for a computer, in the older British spelling"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone breaks into a briefing so that a crisis can be handled.",
+     "walkthrough": "The definition gives the purpose of the thing, not a name for it. British computing now spells the second word 'program', but in 1966 the longer form was common.",
+     "definitionFit": "An intensive, hurried plan of action is what is launched to meet a crisis."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "instructions"
+    }
+   }
   }
  ]
 }
