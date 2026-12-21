@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "32 entries, 52 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-down": "PARDONED",
    "2-down": "INVESTOR",
@@ -48,8 +48,33 @@
    "28-across": "LOVEKNOT",
    "29-across": "NUTMEG",
    "30-across": "INSERTED"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "PRISON",
+    "sure": 96,
+    "flag": false
+   },
+   "11-down": {
+    "answer": "GESSLER",
+    "sure": 98,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "STRENGTH",
+    "sure": 97,
+    "flag": false
+   },
+   "31-across": {
+    "answer": "HOWDAH",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,6 +87,35 @@
    "clue": {
     "text": "Where you'll find screws on the doors",
     "enumeration": "6"
+   },
+   "solution": "PRISON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where you'll find screws on the doors",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where you'll find screws on the doors",
+       "at": 0,
+       "note": "screws is old slang for warders, who stand guard at the cell doors"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A handyman explains which part of a house has its metal fixings.",
+     "walkthrough": "'Screws' reads as hardware because 'doors' stands beside it; in British slang screws are jail warders.",
+     "definitionFit": "A jail is the place where warders, known as screws, watch over the doors."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "screws"
+    }
    }
   },
   {
@@ -76,7 +130,48 @@
     "text": "Forgave and cut the fellow in",
     "enumeration": "8"
    },
-   "solution": "PARDONED"
+   "solution": "PARDONED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Forgave",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "note": "in says that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cut",
+       "at": 12,
+       "gives": "PARED",
+       "note": "pared means cut or trimmed away"
+      },
+      {
+       "words": "the fellow",
+       "at": 16,
+       "gives": "DON",
+       "note": "a don is a fellow of a college, especially at Oxford or Cambridge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone relented and gave the man a share of the profits.",
+     "walkthrough": "'Cut the fellow in' reads as giving him a share; the fellow is really a senior member of a British university college.",
+     "definitionFit": "To have forgiven someone is to have excused the offence and let them off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fellow"
+    }
+   }
   },
   {
    "number": 2,
@@ -90,7 +185,35 @@
     "text": "He suffers from depression",
     "enumeration": "8"
    },
-   "solution": "INVESTOR"
+   "solution": "INVESTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He suffers from depression",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He suffers from depression",
+       "at": 0,
+       "note": "the depression is an economic slump, not a state of mind"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is troubled by a persistent low mood.",
+     "walkthrough": "The surface is medical, but the depression is the kind that hits share prices.",
+     "definitionFit": "Someone with money in shares loses it when the economy slumps."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "depression"
+    }
+   }
   },
   {
    "number": 3,
@@ -104,7 +227,35 @@
     "text": "A heavenly model",
     "enumeration": "6"
    },
-   "solution": "ORRERY"
+   "solution": "ORRERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A heavenly model",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A heavenly model",
+       "at": 0,
+       "note": "heavenly can refer to the sky, and a model can be a working miniature"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gorgeous woman poses on the catwalk.",
+     "walkthrough": "'Heavenly' suggests beauty and 'model' fashion. The real thing is a clockwork device named after the Earl for whom one was made.",
+     "definitionFit": "It is a mechanical miniature of the solar system, showing how the planets move."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "model"
+    }
+   }
   },
   {
    "number": 4,
@@ -118,7 +269,35 @@
     "text": "Hide from the kids",
     "enumeration": "8"
    },
-   "solution": "GOATSKIN"
+   "solution": "GOATSKIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hide from the kids",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hide from the kids",
+       "at": 0,
+       "note": "hide can be an animal's pelt, and kids can be young animals with horns"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A weary parent slips out of sight of the children.",
+     "walkthrough": "'Hide' looks like a verb and 'kids' like children; read the first as a noun and the second as farm animals.",
+     "definitionFit": "Kids are young goats, and a hide is leather or pelt taken from an animal."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Hide"
+    }
+   }
   },
   {
    "number": 5,
@@ -132,7 +311,41 @@
     "text": "Does wrong, gets lines",
     "enumeration": "4"
    },
-   "solution": "ODES"
+   "solution": "ODES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lines",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wrong",
+       "at": 5,
+       "note": "wrong suggests that the letters are not in their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Does",
+       "at": 0,
+       "note": "used as written, to supply the letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A naughty pupil is punished with a writing task.",
+     "walkthrough": "Lines are a British school punishment, writing a sentence out many times; here they are lines of verse.",
+     "definitionFit": "They are lyric poems, so they consist of lines of verse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lines"
+    }
+   }
   },
   {
    "number": 6,
@@ -152,7 +365,41 @@
      }
     ]
    },
-   "solution": "TESTCASE"
+   "solution": "TESTCASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "model",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Match",
+       "at": 0,
+       "gives": "TEST",
+       "note": "a Test is an international cricket match"
+      },
+      {
+       "words": "box",
+       "at": 6,
+       "gives": "CASE",
+       "note": "a case is a container, like a box"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hobbyist builds a miniature out of matchsticks and their packet.",
+     "walkthrough": "'Match-box model' suggests a toy car. Undo the hyphen: the match is international cricket, played over several days.",
+     "definitionFit": "In law it is the example that sets the pattern for later, similar disputes, as a model does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Match-box"
+    }
+   }
   },
   {
    "number": 7,
@@ -166,7 +413,41 @@
     "text": "Medicine that makes a damaged nail O.K",
     "enumeration": "6"
    },
-   "solution": "KAOLIN"
+   "solution": "KAOLIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Medicine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "damaged",
+       "at": 22,
+       "note": "damaged means no longer in good order, so the letters are broken up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nail O.K",
+       "at": 30,
+       "note": "used as written, to supply the letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remedy heals an injured fingernail.",
+     "walkthrough": "'O.K' looks like the happy result of the cure, but its two letters are needed as well. The medicine is a fine white clay.",
+     "definitionFit": "This fine white clay is taken to settle an upset stomach."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "O.K"
+    }
+   }
   },
   {
    "number": 8,
@@ -180,7 +461,59 @@
     "text": "Relatives might make a scene about one",
     "enumeration": "6"
    },
-   "solution": "NIECES"
+   "solution": "NIECES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Relatives",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 29,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "might make",
+         "at": 10,
+         "note": "might make suggests that the letters could form something else"
+        }
+       ],
+       "parts": [
+        {
+         "words": "scene",
+         "at": 23,
+         "note": "used as written, to supply the letters"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 35,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Family members may kick up an embarrassing fuss over somebody.",
+     "walkthrough": "'Make a scene' is a phrase for causing a fuss; split it, and 'scene' is only a word to work on.",
+     "definitionFit": "They are the daughters of a brother or sister, so they are family."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "scene"
+    }
+   }
   },
   {
    "number": 9,
@@ -194,7 +527,30 @@
     "text": "Venerate an American patriot",
     "enumeration": "6"
    },
-   "solution": "REVERE"
+   "solution": "REVERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Venerate",
+      "at": 0,
+      "meaning": "to hold in deep respect"
+     },
+     {
+      "text": "an American patriot",
+      "at": 9,
+      "meaning": "Paul, the silversmith whose midnight ride in 1775 warned that British troops were coming"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is urged to honour a hero of the United States.",
+     "walkthrough": "The patriot is Paul Revere, famous for his midnight ride at the start of the American War of Independence.",
+     "definitionFit": "To venerate is to regard with awe, and Paul of the midnight ride was a hero of American independence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "patriot"
+    }
+   }
   },
   {
    "number": 10,
@@ -208,7 +564,31 @@
     "text": "Arch-supporter of comic policemen",
     "enumeration": "8"
    },
-   "solution": "KEYSTONE"
+   "solution": "KEYSTONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arch-supporter",
+      "at": 0,
+      "meaning": "the central wedge at the top of a curved structure, which locks the rest in place"
+     },
+     {
+      "text": "of comic policemen",
+      "at": 15,
+      "meaning": "describing the bungling Kops of silent film comedies, named after their studio"
+     }
+    ],
+    "explanation": {
+     "surface": "A devoted fan follows some funny constables.",
+     "walkthrough": "'Arch-supporter' suggests a very keen fan, but the arch is a stone one. The Keystone Kops were the bungling police of Mack Sennett's silent films.",
+     "definitionFit": "The wedge at the crown holds an arch up, and the Kops of silent slapstick carried their studio's name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Arch-supporter"
+    }
+   }
   },
   {
    "number": 11,
@@ -222,7 +602,35 @@
     "text": "Tell-tale governor",
     "enumeration": "7"
    },
-   "solution": "GESSLER"
+   "solution": "GESSLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tell-tale governor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tell-tale governor",
+       "at": 0,
+       "note": "Tell can be a surname, that of the Swiss archer who shot an apple off his son's head"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in high office cannot keep a secret.",
+     "walkthrough": "A tell-tale is a sneak, but the tale here is that of William Tell. The governor is the Austrian bailiff who ordered him to shoot the apple.",
+     "definitionFit": "In the legend of William Tell, he is the tyrannical Austrian official whom Tell defies and kills."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Tell-tale"
+    }
+   }
   },
   {
    "number": 12,
@@ -236,7 +644,34 @@
     "text": "Makes watchful remarks?",
     "enumeration": "8"
    },
-   "solution": "OBSERVES"
+   "solution": "OBSERVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Makes watchful remarks?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Makes watchful remarks?",
+       "at": 0,
+       "note": "one verb covers both keeping a lookout and passing a comment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone cautious chooses their words with care.",
+     "walkthrough": "The clue rolls two senses of one verb together: to watch, and to say something by way of comment.",
+     "definitionFit": "The verb means both watches closely and comments aloud, so it suits a person whose remarks are watchful."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "watchful"
+    }
+   }
   },
   {
    "number": 13,
@@ -250,7 +685,48 @@
     "text": "Lively turn I've put on",
     "enumeration": "6"
    },
-   "solution": "ACTIVE"
+   "solution": "ACTIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lively",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "put on",
+       "at": 17,
+       "note": "to put something on is to add it, so one piece is attached to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "turn",
+       "at": 7,
+       "gives": "ACT",
+       "note": "a turn is a performance in a variety show"
+      },
+      {
+       "words": "I've",
+       "at": 12,
+       "gives": "IVE",
+       "note": "the two parts of the contraction, taken without the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A performer boasts of the spirited show they have staged.",
+     "walkthrough": "A 'turn' is a music-hall performance, a sense the theatrical surface uses openly.",
+     "definitionFit": "A lively person is energetic and always on the go."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 14,
@@ -264,7 +740,46 @@
     "text": "Secure in bed, yet unable to move?",
     "enumeration": "7"
    },
-   "solution": "BLOCKED"
+   "solution": "BLOCKED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unable to move",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in says that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bed",
+       "at": 10
+      },
+      {
+       "words": "Secure",
+       "at": 0,
+       "gives": "LOCK",
+       "note": "to lock something is to make it secure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient lies safely tucked up but paralysed.",
+     "walkthrough": "'Secure' looks like an adjective, snug and safe, but it works as a verb.",
+     "definitionFit": "Something obstructed on every side cannot go anywhere."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Secure"
+    }
+   }
   },
   {
    "number": 15,
@@ -278,7 +793,35 @@
     "text": "His victims lose heart",
     "enumeration": "4"
    },
-   "solution": "EROS"
+   "solution": "EROS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His victims lose heart",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His victims lose heart",
+       "at": 0,
+       "note": "to lose your heart is to fall in love, and the victims are those struck by an archer's arrows"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cruel man's prey give up all hope.",
+     "walkthrough": "'Lose heart' normally means to become discouraged; here the heart is lost to somebody else.",
+     "definitionFit": "The Greek god of love shoots people with arrows, and those he hits lose their hearts to someone."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "heart"
+    }
+   }
   },
   {
    "number": 16,
@@ -292,7 +835,36 @@
     "text": "Unavailing suggestion for economy",
     "enumeration": "7"
    },
-   "solution": "USELESS"
+   "solution": "USELESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unavailing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "USE LESS",
+     "parts": [
+      {
+       "words": "suggestion for economy",
+       "at": 11,
+       "note": "advice on saving might be to consume a smaller amount"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A proposal to save money comes to nothing.",
+     "walkthrough": "Divide the word after its third letter and it becomes a piece of thrifty advice.",
+     "definitionFit": "Something unavailing is futile and achieves nothing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "economy"
+    }
+   }
   },
   {
    "number": 17,
@@ -306,7 +878,35 @@
     "text": "One who takes off in a hurry?",
     "enumeration": "8"
    },
-   "solution": "STREAKER"
+   "solution": "STREAKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who takes off in a hurry?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One who takes off in a hurry?",
+       "at": 0,
+       "note": "to take off can mean to remove clothing, and the hurry is a dash in public"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody leaves a place at great speed.",
+     "walkthrough": "'Takes off' suggests a quick departure; what comes off here is clothing.",
+     "definitionFit": "This person strips naked and runs through a public place, often a sports ground."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "off"
+    }
+   }
   },
   {
    "number": 18,
@@ -320,7 +920,34 @@
     "text": "Told, but possibly not needing to be",
     "enumeration": "8"
    },
-   "solution": "INFORMED"
+   "solution": "INFORMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Told, but possibly not needing to be",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Told, but possibly not needing to be",
+       "at": 0,
+       "note": "one word describes a person who has been given the news and a person who is already knowledgeable"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hears news that they may have known already.",
+     "walkthrough": "The word has two senses that pull against each other: notified, and well up on a subject, in which case no telling was needed.",
+     "definitionFit": "It means notified, and also knowledgeable, as in a well-read opinion that needs no further telling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Told"
+    }
+   }
   },
   {
    "number": 19,
@@ -334,7 +961,30 @@
     "text": "The longest one-syllable word might",
     "enumeration": "8"
    },
-   "solution": "STRENGTH"
+   "solution": "STRENGTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The longest one-syllable word",
+      "at": 0,
+      "meaning": "a claim about vocabulary: many letters, but spoken as a single beat with only one vowel"
+     },
+     {
+      "text": "might",
+      "at": 30,
+      "meaning": "used as a noun, meaning power or force"
+     }
+    ],
+    "explanation": {
+     "surface": "An unfinished remark ponders what a very long word could do.",
+     "walkthrough": "'Might' looks like a verb left hanging, but it is a noun. The claim about length is loose, since a few single-syllable words, such as 'stretched', run to nine letters.",
+     "definitionFit": "Might is power, and the word packs eight letters into one spoken beat, which the setter claims as a record."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "might"
+    }
+   }
   },
   {
    "number": 20,
@@ -348,7 +998,30 @@
     "text": "Time for expansion",
     "enumeration": "7"
    },
-   "solution": "STRETCH"
+   "solution": "STRETCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Time",
+      "at": 0,
+      "meaning": "a continuous period, or in slang a term in jail"
+     },
+     {
+      "text": "expansion",
+      "at": 9,
+      "meaning": "the act of extending something, or its capacity to be extended"
+     }
+    ],
+    "explanation": {
+     "surface": "A business decides that the moment has come to grow.",
+     "walkthrough": "'Time for' sounds like a call to act, but 'for' only joins two separate meanings.",
+     "definitionFit": "It can be a period of time, such as a spell in jail, and also an extension or lengthening."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Time"
+    }
+   }
   },
   {
    "number": 21,
@@ -362,7 +1035,30 @@
     "text": "One the soldier returns to after leave",
     "enumeration": "4"
    },
-   "solution": "UNIT"
+   "solution": "UNIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One",
+      "at": 0,
+      "meaning": "the number, a single item"
+     },
+     {
+      "text": "the soldier returns to after leave",
+      "at": 4,
+      "meaning": "the body of troops a serviceman or servicewoman belongs to and rejoins after a holiday"
+     }
+    ],
+    "explanation": {
+     "surface": "A soldier goes back to somebody once a holiday is over.",
+     "walkthrough": "'One' seems to belong with the words after it, but it is a complete definition by itself.",
+     "definitionFit": "The number one is a single entity, and a soldier back from holiday rejoins their own regiment or company."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "One"
+    }
+   }
   },
   {
    "number": 22,
@@ -376,7 +1072,35 @@
     "text": "Doesn't sound it, but it's hot",
     "enumeration": "6"
    },
-   "solution": "CHILLI"
+   "solution": "CHILLI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Doesn't sound it, but it's hot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Doesn't sound it, but it's hot",
+       "at": 0,
+       "note": "said aloud, the name of this fiery thing suggests a low temperature"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something gives no audible warning of its high temperature.",
+     "walkthrough": "'Hot' means spicy, while the name is pronounced just like a word for rather cold.",
+     "definitionFit": "This pepper is fiery to eat, though its name sounds like a word for cold."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hot"
+    }
+   }
   },
   {
    "number": 23,
@@ -390,7 +1114,34 @@
     "text": "Lines of poetry or music",
     "enumeration": "6"
    },
-   "solution": "STAVES"
+   "solution": "STAVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lines of poetry or music",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lines of poetry or music",
+       "at": 0,
+       "note": "the same plural names verses of a poem and the sets of five lines on which notes are written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is quoting from a poem or a song.",
+     "walkthrough": "'Lines of' belongs to both nouns: in poetry it gives stanzas, in music the ruled lines that carry the notes.",
+     "definitionFit": "They are stanzas in verse, and the sets of five parallel lines used for writing notes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lines"
+    }
+   }
   },
   {
    "number": 24,
@@ -404,7 +1155,57 @@
     "text": "It's held musically to follow the wrong tune",
     "enumeration": "6"
    },
-   "solution": "TENUTO"
+   "solution": "TENUTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's held musically",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follow",
+       "at": 23,
+       "note": "to follow is to come behind, so this piece takes the later place"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrong",
+         "at": 34,
+         "note": "wrong suggests that the letters are not in their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tune",
+         "at": 40,
+         "note": "used as written, to supply the letters"
+        }
+       ]
+      },
+      {
+       "words": "to",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Musicians believe it is a mistake to play along with another melody.",
+     "walkthrough": "'It's held' looks like 'it is believed', but in a score a note can be held. The small word 'to' supplies letters.",
+     "definitionFit": "In a musical score this Italian term tells the player to sustain a note for its full value."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "held"
+    }
+   }
   },
   {
    "number": 25,
@@ -418,7 +1219,35 @@
     "text": "He deals in capital investments",
     "enumeration": "6"
    },
-   "solution": "HATTER"
+   "solution": "HATTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He deals in capital investments",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He deals in capital investments",
+       "at": 0,
+       "note": "capital can relate to the head, and to invest can mean to clothe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A financier makes money by buying and selling assets.",
+     "walkthrough": "'Capital' comes from the Latin for head, and 'investment' once meant clothing; the City of London surface hides both.",
+     "definitionFit": "Headwear is clothing for the head, so a seller of it trades in 'capital' garments."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 26,
@@ -432,7 +1261,59 @@
     "text": "She confuses people about a couple of points",
     "enumeration": "8"
    },
-   "solution": "PENELOPE"
+   "solution": "PENELOPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 20,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confuses",
+         "at": 4,
+         "note": "to confuse things is to mix them up, so the letters lose their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "people",
+         "at": 13,
+         "note": "used as written, to supply the letters"
+        }
+       ]
+      },
+      {
+       "words": "a couple of points",
+       "at": 26,
+       "gives": "NE",
+       "note": "two compass points, north and east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A muddled woman leaves her listeners unsure of two details.",
+     "walkthrough": "The definition is only 'She', so all it promises is a female name. The best-known bearer is the faithful wife of Odysseus.",
+     "definitionFit": "It is a woman's name, borne by the wife who waited for Odysseus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "points"
+    }
+   }
   },
   {
    "number": 27,
@@ -446,7 +1327,30 @@
     "text": "Came up to standard",
     "enumeration": "4"
    },
-   "solution": "ROSE"
+   "solution": "ROSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Came up",
+      "at": 0,
+      "meaning": "the past tense of a verb of upward movement, as the sun did this morning"
+     },
+     {
+      "text": "standard",
+      "at": 11,
+      "meaning": "a garden shrub grown on a tall bare stem"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone's work finally reached the level required.",
+     "walkthrough": "'Came up to standard' is a set phrase for being good enough. Gardeners use 'standard' for a bush trained on a single upright stem.",
+     "definitionFit": "The sun came up at dawn, and a standard is a bush of this flower grown on a tall stem."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "standard"
+    }
+   }
   },
   {
    "number": 28,
@@ -466,7 +1370,35 @@
      }
     ]
    },
-   "solution": "LOVEKNOT"
+   "solution": "LOVEKNOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sign of emotional entanglement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A sign of emotional entanglement",
+       "at": 0,
+       "note": "the entanglement is a real one, in ribbon or cord, tied as a token of affection"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone shows they are caught up in a complicated romance.",
+     "walkthrough": "'Entanglement' is meant literally as well as romantically: the sign is an interlaced bow.",
+     "definitionFit": "This interlaced bow of ribbon is a traditional token of affection between sweethearts."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "entanglement"
+    }
+   }
   },
   {
    "number": 29,
@@ -480,7 +1412,48 @@
     "text": "Little Margaret is after fruit and spice",
     "enumeration": "6"
    },
-   "solution": "NUTMEG"
+   "solution": "NUTMEG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "spice",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 19,
+       "note": "after tells you which piece comes later in the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fruit",
+       "at": 25,
+       "gives": "NUT",
+       "note": "a nut is, botanically, a dry fruit with a hard shell"
+      },
+      {
+       "words": "Little Margaret",
+       "at": 0,
+       "gives": "MEG",
+       "note": "Meg is a short form of the name Margaret"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small girl goes hunting for things from the grocer's.",
+     "walkthrough": "'Little' asks for a pet form of the name, not a small child. 'Fruit and spice' look like a pair, but each does its own job.",
+     "definitionFit": "It is the hard aromatic seed grated over custards and puddings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Little"
+    }
+   }
   },
   {
    "number": 30,
@@ -494,7 +1467,41 @@
     "text": "Introduced the new resident",
     "enumeration": "8"
    },
-   "solution": "INSERTED"
+   "solution": "INSERTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Introduced",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "new",
+       "at": 15,
+       "note": "new suggests a fresh version, so the letters are arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "resident",
+       "at": 19,
+       "note": "used as written, to supply the letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone presented a recent arrival to the neighbours.",
+     "walkthrough": "'Introduced' suggests a social meeting; here it has its more physical sense.",
+     "definitionFit": "To introduce a thing into something else is to put it in, as with a key in a lock."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Introduced"
+    }
+   }
   },
   {
    "number": 31,
@@ -507,6 +1514,35 @@
    "clue": {
     "text": "It gives one a seat on a Jumbo",
     "enumeration": "6"
+   },
+   "solution": "HOWDAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It gives one a seat on a Jumbo",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It gives one a seat on a Jumbo",
+       "at": 0,
+       "note": "Jumbo was a famous elephant before the name was given to an aircraft"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ticket guarantees a passenger a place on a big aeroplane.",
+     "walkthrough": "'Jumbo' suggests the Boeing 747, but the original Jumbo was a Victorian zoo and circus elephant.",
+     "definitionFit": "This is the canopied seat strapped to an elephant's back for riders."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Jumbo"
+    }
    }
   }
  ]
