@@ -4,6 +4,9 @@
 # quota (tools/daily_units.py PHASES, tools/daily_update.sh unit_*). A step never runs
 # in both places.
 #
+# GitHub starts the schedule hours late and drops ticks: "every 3h" is what the cron asks
+# for, and "daily" means the first run of the day (tools/daily_due.py).
+#
 #   solutions      every 3h: fetch_privateeye --backfill-dates, then fetch_puzzle,
 #                  fetch_observer and fetch_privateeye --refresh-unsolved (a prize
 #                  puzzle's key a week on; our own solves graded against it, misses into
@@ -64,18 +67,27 @@ jobs:
       - uses: ./.github/actions/setup
         with:
           pip: numpy pillow pypdf opencv-python-headless rapidocr-onnxruntime onnxruntime
-      # solutions on every tick; the daily ones on the 12:41 UTC tick (05:41 ABT).
+      # solutions on every run; the daily ones on the first run of each day (counted from
+      # 12:00 UTC), however late GitHub starts it: tools/daily_due.py.
+      - name: Name the day
+        id: day
+        run: python3 tools/daily_due.py day >> "$GITHUB_OUTPUT"
+      - name: Look up whether the day's daily units ran
+        id: done
+        continue-on-error: true  # a failed lookup runs them
+        uses: actions/cache/restore@v5
+        with:
+          path: /tmp/daily-units-done
+          key: daily-units-done-${{ steps.day.outputs.day }}
+          lookup-only: true
       - name: Choose the units due
         id: due
         shell: bash
+        env:
+          MANUAL: ${{ inputs.units }}
+          DONE: ${{ steps.done.outputs.cache-hit }}
         run: |
-          units="${{ inputs.units }}"
-          if [ -z "$units" ]; then
-            units=solutions
-            [ "$(date -u +%H)" = 12 ] && units="$units snitch series-health retire-books xval-globe genius azed"
-          fi
-          echo "units: $units"
-          echo "units= $units " >> "$GITHUB_OUTPUT"
+          python3 tools/daily_due.py units --manual "$MANUAL" --done "$DONE" | tee -a "$GITHUB_OUTPUT"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - uses: actions/cache/restore@v5
@@ -114,6 +126,7 @@ jobs:
           [ -z "$left" ] || echo "::warning::left behind after solutions: $left"
           echo "failed=$failed" >> "$GITHUB_ENV"
       - name: snitch
+        id: snitch
         if: contains(steps.due.outputs.units, ' snitch ')
         shell: bash
         run: |
@@ -194,6 +207,7 @@ jobs:
             python3 tools/media_manifest.py build "$m" || echo "::warning::manifest $m not built"
           done
       - name: xval-globe
+        id: xval
         if: contains(steps.due.outputs.units, ' xval-globe ')
         shell: bash
         run: |
@@ -210,6 +224,7 @@ jobs:
             git commit -q -m "$(printf 'Daily xval:globe\n\n%s' "$(python3 tools/provenance.py trailer)")"
           fi
       - name: genius
+        id: genius
         if: contains(steps.due.outputs.units, ' genius ')
         shell: bash
         run: |
@@ -226,6 +241,7 @@ jobs:
       # scanning) again for as long as it says backlog is left (UNIT_MORE, as the local queue did),
       # to a 75 minute wall budget; each pass is committed.
       - name: azed
+        id: azed
         if: contains(steps.due.outputs.units, ' azed ')
         shell: bash
         env:
@@ -256,6 +272,7 @@ jobs:
           key: clue-index-daily-units-${{ github.run_id }}
           restore-keys: clue-index-
       - name: retire-books
+        id: retire
         if: contains(steps.due.outputs.units, ' retire-books ')
         shell: bash
         run: |
@@ -294,6 +311,7 @@ jobs:
         run: python3 tools/prune_caches.py superseded "fetchers-state-$GITHUB_RUN_ID"
       # Last, so a stale series never holds back the solutions' push. Red is the alert.
       - name: series-health
+        id: health
         if: always() && contains(steps.due.outputs.units, ' series-health ')
         shell: bash
         run: |
@@ -305,6 +323,17 @@ jobs:
             echo "::error::a series has stopped arriving (series_health.py --stale-only)"
             exit 1
           fi
+      # Passed or failed, a daily unit that ran is not run again today (a failure has
+      # alerted once). One that was never reached leaves the day to the next run.
+      - name: Mark the daily units done
+        if: &mark "!cancelled() && steps.due.outputs.mark == '1' && steps.snitch.outcome != 'skipped' && steps.health.outcome != 'skipped' && steps.retire.outcome != 'skipped' && steps.xval.outcome != 'skipped' && steps.genius.outcome != 'skipped' && steps.azed.outcome != 'skipped'"
+        run: echo "${{ steps.day.outputs.day }}" > /tmp/daily-units-done
+      - name: Save the day's marker
+        if: *mark
+        uses: actions/cache/save@v5
+        with:
+          path: /tmp/daily-units-done
+          key: daily-units-done-${{ steps.day.outputs.day }}
       - name: Fail on a failed step
         if: always() && env.failed != ''
         shell: bash
