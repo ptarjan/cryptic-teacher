@@ -3556,6 +3556,17 @@ def bracket_reopened(text, readings):
     return out if unpaired(out) is None else None
 
 
+#: PHONE_IN (bled, every paper and year): a UK telephone number ("0844 836 9769", "09068 446 001", "01773 836000", "+44 20 7123 4567"): a
+#: newspaper advert run into the clue, which no clue prints. Nine digits or more, opening on a 0 or +44 that no digit, stop or hyphen
+#: precedes, so a year, a count, a figure of the wordplay or an ISBN ("978-0991245260") is no number.
+PHONE_IN = re.compile(r"(?<![\d.\-])(?:\+\s?44[\s-]?\(?0?\)?|\(?0)\d{2,4}\)?[\s-]?\d{3,4}[\s-]?\d{3,4}(?!\d)")
+
+
+def phone_in(text):
+    """The telephone number `text` holds (PHONE_IN), or None."""
+    return next((m.group() for m in PHONE_IN.finditer(text or "") if len(re.sub(r"\D", "", m.group())) >= 9), None)
+
+
 def bled(text, printed=()):
     """Why a clue OCR read holds text that is not its own, or None: a clue
     number opening a capitalised clue (NUMBERED_IN), another clue run in,
@@ -3578,6 +3589,9 @@ def bled(text, printed=()):
     m = PUZZLE_HEADING.search(text)
     if m:
         return f"holds another puzzle's heading: {text[max(0, m.start() - 12):m.end() + 12].strip()!r}"
+    number = phone_in(text)
+    if number:
+        return f"holds a telephone number, an advert run into the clue: {number!r}"
     k = unpaired(text)
     if k is not None and holding(text, k) not in printed:
         return f"holds a bracket it never pairs: {text[max(0, k - 12):k + 12].strip()!r}"

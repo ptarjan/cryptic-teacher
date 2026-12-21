@@ -906,6 +906,13 @@ def file_rows(rows):
     held = sharded_table.load("source_clue_wrong")
     changed = {k: [held.get(k, [was])[0], new, evidence(names, new)] for k, was, new, names in rows}
     sharded_table.update("source_clue_wrong", changed)
+    # ROW_LIVE: the row is the text's own from this moment. A filer run holds fetch_puzzle.SOURCE_CLUE_WRONG as it loaded it, so
+    # without this the same read's mend_held/corrected_clues did not see the light as named and trimmed the mended words
+    # (independent-7705 12-across, 12-20: the text lost "no" while the row printed "no time").
+    import fetch_puzzle
+    for key, row in changed.items():
+        puzzle_id, _, light = key.partition("/")
+        fetch_puzzle.SOURCE_CLUE_WRONG[(puzzle_id, light)] = tuple(row)
 
 
 def mend_file(path, write=False, crops=None, replies=()):
