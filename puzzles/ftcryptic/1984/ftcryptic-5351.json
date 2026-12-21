@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-13",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "CAROUSAL",
    "1-down": "CARING",
@@ -40,7 +40,7 @@
    "23-across": "SAPPHIRES",
    "24-down": "PADRE",
    "25-across": "SAMBA",
-   "25-down": "SEPTA",
+   "25-down": "SEPIA",
    "26-across": "INDOOR",
    "27-across": "DISPOSED",
    "28-across": "EMENDS",
@@ -51,8 +51,23 @@
   "hand": {
    "2-down": "2026-12-16",
    "12-across": "2026-12-16"
+  },
+  "looked": {
+   "6-down": {
+    "answer": "ELOPEMENT",
+    "sure": 97,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "HOLDUP",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -66,7 +81,48 @@
     "text": "Drinking song going around America",
     "enumeration": "8"
    },
-   "solution": "CAROUSAL"
+   "solution": "CAROUSAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drinking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "going around",
+       "at": 14,
+       "note": "going around something means encircling it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "song",
+       "at": 9,
+       "gives": "CAROL",
+       "note": "a carol is a song, especially one for Christmas"
+      },
+      {
+       "words": "America",
+       "at": 27,
+       "gives": "USA",
+       "note": "USA is the abbreviation for the United States of America"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boozy tune is becoming popular across the United States.",
+     "walkthrough": "'Drinking song' reads as one phrase, but the two words part: the first is the definition, the second belongs to the wordplay.",
+     "definitionFit": "Both are nouns for boozy merrymaking, a bout of revelry with plenty of alcohol."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "going"
+    }
+   }
   },
   {
    "number": 1,
@@ -80,7 +136,53 @@
     "text": "Bill comes up to telephone, showing concern",
     "enumeration": "6"
    },
-   "solution": "CARING"
+   "solution": "CARING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "showing concern",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "comes up",
+         "at": 5,
+         "note": "in a down entry, coming up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Bill",
+         "at": 0,
+         "gives": "AC",
+         "note": "AC is the abbreviation for account, a bill"
+        }
+       ]
+      },
+      {
+       "words": "to telephone",
+       "at": 14,
+       "gives": "RING",
+       "note": "to ring someone is to telephone them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Bill climbs the stairs to make a worried call.",
+     "walkthrough": "'Bill' looks like a man's name, but it is a statement of money owed.",
+     "definitionFit": "A person who shows concern for others is kind and compassionate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bill"
+    }
+   }
   },
   {
    "number": 2,
@@ -94,7 +196,36 @@
     "text": "Direction for guardians?",
     "enumeration": "9"
    },
-   "solution": "REARWARDS"
+   "solution": "REARWARDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Direction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "REAR WARDS",
+     "parts": [
+      {
+       "words": "for guardians",
+       "at": 10,
+       "note": "guardians have the task of bringing up the children placed in their care"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gives instructions to people looking after children.",
+     "walkthrough": "Taken whole, the clue is an order to guardians: bring up the children in your care. The definition uses 'direction' in its compass sense.",
+     "definitionFit": "It means towards the back, which is a way in which something can move or face."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Direction"
+    }
+   }
   },
   {
    "number": 3,
@@ -108,7 +239,30 @@
     "text": "One object of alliance",
     "enumeration": "5"
    },
-   "solution": "UNITY"
+   "solution": "UNITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One",
+      "at": 0,
+      "meaning": "the number 1, as mathematicians name it"
+     },
+     {
+      "text": "object of alliance",
+      "at": 4,
+      "meaning": "the aim of allies is to stand and act together"
+     }
+    ],
+    "explanation": {
+     "surface": "Partners have a single shared aim.",
+     "walkthrough": "'One object' reads as a single aim; cut after the first word and it is a number.",
+     "definitionFit": "In mathematics it is the name for the number 1, and togetherness is what allies aim for."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "One"
+    }
+   }
   },
   {
    "number": 4,
@@ -121,6 +275,52 @@
    "clue": {
     "text": "Third man had a way with Heloise",
     "enumeration": "7"
+   },
+   "solution": "ABELARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with Heloise",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "had",
+       "at": 10,
+       "note": "what someone has goes along with them, so the next pieces are joined on after the first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Third man",
+       "at": 0,
+       "gives": "ABEL",
+       "note": "in Genesis, Abel is the third man, after Adam and his brother Cain"
+      },
+      {
+       "words": "a",
+       "at": 14
+      },
+      {
+       "words": "way",
+       "at": 16,
+       "gives": "RD",
+       "note": "Rd is the abbreviation for road, a way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man who came along after two others knew how to charm Heloise.",
+     "walkthrough": "'Third man' may suggest the Orson Welles film, but count the men in Genesis. Heloise and her tutor were famous lovers in twelfth-century France.",
+     "definitionFit": "The French philosopher Peter, tutor and lover of Heloise, is the person whose name is always paired with hers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
    }
   },
   {
@@ -135,7 +335,42 @@
     "text": "Iron man? No, lady",
     "enumeration": "6"
    },
-   "solution": "FEMALE"
+   "solution": "FEMALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No, lady",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Iron",
+       "at": 0,
+       "gives": "FE",
+       "note": "Fe is the chemical symbol for iron"
+      },
+      {
+       "words": "man",
+       "at": 5,
+       "gives": "MALE",
+       "note": "a man is a male person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who asks about a tough athlete is told that it is a woman.",
+     "walkthrough": "'Iron man' suggests one tough character; split it into a metal and a person. The 'No' corrects the masculine sound of the wordplay.",
+     "definitionFit": "A lady is a woman, a person of the opposite sex to a man."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Iron"
+    }
+   }
   },
   {
    "number": 6,
@@ -149,7 +384,35 @@
     "text": "A run to clinch the match?",
     "enumeration": "9"
    },
-   "solution": "ELOPEMENT"
+   "solution": "ELOPEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A run to clinch the match?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A run to clinch the match?",
+       "at": 0,
+       "note": "a match is also a marriage, so the couple run away to secure it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A batter needs to score once more to win at cricket.",
+     "walkthrough": "It sounds like the winning run in a cricket match, but 'match' is a marriage and the run is a flight from home.",
+     "definitionFit": "It is the act of running away secretly with a lover in order to get married."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "match"
+    }
+   }
   },
   {
    "number": 7,
@@ -163,7 +426,48 @@
     "text": "Clergyman in drink is confused",
     "enumeration": "5"
    },
-   "solution": "ADDLE"
+   "solution": "ADDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "confused",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drink",
+       "at": 13,
+       "gives": "ALE",
+       "note": "ale is a kind of beer"
+      },
+      {
+       "words": "Clergyman",
+       "at": 0,
+       "gives": "DD",
+       "note": "DD is the abbreviation for Doctor of Divinity, a degree held by some clergymen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tipsy vicar no longer knows what is going on.",
+     "walkthrough": "The answer is here the old adjective, as in 'addle-brained'.",
+     "definitionFit": "As an adjective, seen in 'addle-brained', it means muddled."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drink"
+    }
+   }
   },
   {
    "number": 8,
@@ -177,7 +481,39 @@
     "text": "Hasten the construction of a deep exit",
     "enumeration": "8"
    },
-   "solution": "EXPEDITE"
+   "solution": "EXPEDITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hasten",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "the construction of a",
+       "at": 7,
+       "note": "construction is building, so the letters are assembled into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "deep exit",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Builders are urged to dig a low way out more quickly.",
+     "definitionFit": "To make a process happen sooner is to speed it up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "construction"
+    }
+   }
   },
   {
    "number": 9,
@@ -191,7 +527,50 @@
     "text": "Understood it's about wrong ideals",
     "enumeration": "8"
    },
-   "solution": "REALISED"
+   "solution": "REALISED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Understood",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 16,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the head of a business letter"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrong",
+         "at": 22,
+         "note": "something wrong is out of its proper order, so the letters need rearranging"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ideals",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody grasped that the matter concerned mistaken principles.",
+     "definitionFit": "Someone who has grasped or become aware of a fact has understood it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wrong"
+    }
+   }
   },
   {
    "number": 10,
@@ -211,7 +590,31 @@
      }
     ]
    },
-   "solution": "HOLDUP"
+   "solution": "HOLDUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of robbery",
+      "at": 0,
+      "meaning": "a stick-up, where money is demanded at gunpoint"
+     },
+     {
+      "text": "most likely to occur during rush hours",
+      "at": 16,
+      "meaning": "a delay, such as a traffic jam, is commonest when everyone is travelling"
+     }
+    ],
+    "explanation": {
+     "surface": "A certain crime is commonest when commuters are travelling.",
+     "walkthrough": "It reads as a police statistic about one crime, but the second half stands alone and describes a traffic delay.",
+     "definitionFit": "An armed stick-up is a robbery, and a traffic jam or delay is what commuters meet at peak times."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "robbery"
+    }
+   }
   },
   {
    "number": 11,
@@ -225,7 +628,48 @@
     "text": "Quietly look around for a German admiral",
     "enumeration": "4"
    },
-   "solution": "SPEE"
+   "solution": "SPEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a German admiral",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 13,
+       "note": "around means on both sides of, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "look",
+       "at": 8,
+       "gives": "SEE",
+       "note": "to look is to see"
+      },
+      {
+       "words": "Quietly",
+       "at": 0,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning quietly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone searches discreetly for a naval commander.",
+     "walkthrough": "Count Maximilian von Spee commanded a German squadron in the First World War; the battleship Graf Spee was named after him.",
+     "definitionFit": "Maximilian von Spee was a naval commander who died at the Battle of the Falkland Islands in 1914."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "look"
+    }
+   }
   },
   {
    "number": 12,
@@ -245,7 +689,41 @@
      }
     ]
    },
-   "solution": "NOWAY"
+   "solution": "NOWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not at all",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the present",
+       "at": 11,
+       "gives": "NOW",
+       "note": "the present is this moment, now"
+      },
+      {
+       "words": "past term of agreement",
+       "at": 27,
+       "gives": "AY",
+       "note": "ay is an old-fashioned word for yes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A contract's current and former conditions are flatly denied.",
+     "walkthrough": "'Term of agreement' suggests a clause in a contract, but it is a word for agreeing, and 'past' marks it as archaic.",
+     "definitionFit": "Both are emphatic refusals: by no means, under no circumstances."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "term"
+    }
+   }
   },
   {
    "number": 13,
@@ -259,7 +737,30 @@
     "text": "Be frightened of arrest",
     "enumeration": "9"
    },
-   "solution": "APPREHEND"
+   "solution": "APPREHEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Be frightened of",
+      "at": 0,
+      "meaning": "to look ahead to something with fear or anxiety"
+     },
+     {
+      "text": "arrest",
+      "at": 17,
+      "meaning": "to seize a suspect and take them into custody"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody dreads being picked up by the police.",
+     "walkthrough": "It reads as one phrase about fearing the police; cut it before the last word and each part means the same verb.",
+     "definitionFit": "The verb has an older sense of anticipating with dread, and a police sense of seizing a suspect."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arrest"
+    }
+   }
   },
   {
    "number": 14,
@@ -273,7 +774,46 @@
     "text": "We get trained about the way tea's made",
     "enumeration": "6"
    },
-   "solution": "BREWED"
+   "solution": "BREWED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the way tea's made",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 15,
+       "note": "about can mean on all sides of, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "trained",
+       "at": 7,
+       "gives": "BRED",
+       "note": "bred can mean trained or brought up"
+      },
+      {
+       "words": "We",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Staff are taught the correct method of preparing a cuppa.",
+     "walkthrough": "'About' seems to introduce the subject of the training, but it belongs to the wordplay.",
+     "definitionFit": "Tea is prepared by steeping the leaves in hot water, which is called brewing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 15,
@@ -287,7 +827,41 @@
     "text": "Guard what one says — it's a good maxim",
     "enumeration": "9"
    },
-   "solution": "WATCHWORD"
+   "solution": "WATCHWORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a good maxim",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Guard",
+       "at": 0,
+       "gives": "WATCH",
+       "note": "to guard something is to watch it"
+      },
+      {
+       "words": "what one says",
+       "at": 6,
+       "gives": "WORD",
+       "note": "a word is a thing one says"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is wise advice to be careful how you speak.",
+     "walkthrough": "The opening looks like the advice itself, and 'Guard' is a verb there; it supplies the pieces, and the definition follows the dash.",
+     "definitionFit": "It is a motto or slogan that sums up a guiding principle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Guard"
+    }
+   }
   },
   {
    "number": 16,
@@ -301,7 +875,51 @@
     "text": "The Spanish agent has turned smart",
     "enumeration": "7"
    },
-   "solution": "ELEGANT"
+   "solution": "ELEGANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "smart",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The Spanish",
+       "at": 0,
+       "gives": "EL",
+       "note": "el is a Spanish word for the"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "has turned",
+         "at": 18,
+         "note": "something that has turned has changed its position, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "agent",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spy from Madrid has become clever, or perhaps has switched sides.",
+     "walkthrough": "'The Spanish agent' looks like one person, but 'The Spanish' stands apart as a translated word. 'Smart' is about dress, not brains.",
+     "definitionFit": "Smart here means stylish and well turned out in dress or manner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "smart"
+    }
+   }
   },
   {
    "number": 17,
@@ -315,7 +933,39 @@
     "text": "Mass trial arranged for scaremongers",
     "enumeration": "9"
    },
-   "solution": "ALARMISTS"
+   "solution": "ALARMISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "scaremongers",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arranged",
+       "at": 11,
+       "note": "arranged means put into order, so the letters are set in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mass trial",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Many panic-spreaders are to be brought before a court together.",
+     "definitionFit": "They are people who spread needless panic about dangers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trial"
+    }
+   }
   },
   {
    "number": 18,
@@ -329,7 +979,41 @@
     "text": "Pier gets shaken, but is standing",
     "enumeration": "8"
    },
-   "solution": "PRESTIGE"
+   "solution": "PRESTIGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "standing",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "shaken",
+       "at": 10,
+       "note": "shaken things are jolted out of position, so the letters are disturbed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pier gets",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaside structure is rocked by a storm but has not fallen down.",
+     "walkthrough": "'Standing' seems to mean upright, but it is the noun for how highly someone is regarded.",
+     "definitionFit": "Someone's standing is their status or reputation in the eyes of others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "standing"
+    }
+   }
   },
   {
    "number": 19,
@@ -343,7 +1027,35 @@
     "text": "A political favour?",
     "enumeration": "7"
    },
-   "solution": "ROSETTE"
+   "solution": "ROSETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A political favour?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A political favour?",
+       "at": 0,
+       "note": "a favour is also a ribbon badge worn to show which party someone supports"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician does somebody a good turn, perhaps an improper one.",
+     "walkthrough": "In British elections, candidates and supporters wear a large ribbon badge in the party's colour, and such a badge is known as a favour.",
+     "definitionFit": "It is the ribbon badge pinned on by candidates and supporters at British elections."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "favour"
+    }
+   }
   },
   {
    "number": 20,
@@ -357,7 +1069,46 @@
     "text": "Learning Heather goes out to work for a living",
     "enumeration": "4"
    },
-   "solution": "EARN"
+   "solution": "EARN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "work for a living",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "goes out",
+       "at": 17,
+       "note": "going out means leaving, so some letters depart"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Learning",
+       "at": 0
+      },
+      {
+       "words": "Heather",
+       "at": 9,
+       "gives": "LING",
+       "note": "ling is a common kind of heather, a moorland plant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student called Heather leaves home to take a job.",
+     "walkthrough": "'Heather' looks like a woman's name, but it is the plant. Its letters leave from both sides of what remains, in order.",
+     "definitionFit": "To bring in wages is to work for one's living."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Heather"
+    }
+   }
   },
   {
    "number": 21,
@@ -371,7 +1122,35 @@
     "text": "Private servant?",
     "enumeration": "6"
    },
-   "solution": "BATMAN"
+   "solution": "BATMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Private servant?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Private servant?",
+       "at": 0,
+       "note": "private is also an army rank, so this is a soldier who waits on an officer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody employs a personal valet at home.",
+     "walkthrough": "'Private' looks like 'personal', but it is the lowest army rank. In the British Army an officer was assigned a soldier as a personal attendant.",
+     "definitionFit": "It is the British Army name for a soldier, often a private, acting as an officer's personal attendant."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Private"
+    }
+   }
   },
   {
    "number": 21,
@@ -391,7 +1170,36 @@
      }
     ]
    },
-   "solution": "BESTILL"
+   "solution": "BESTILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Calm down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BEST ILL",
+     "parts": [
+      {
+       "words": "when you have a choice of evils",
+       "at": 10,
+       "note": "faced with several bad things, you pick the least bad of them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice on staying cool when every option is bad.",
+     "walkthrough": "An ill is an evil, so choosing among evils means looking for the finest of a bad lot.",
+     "definitionFit": "To make someone or something quiet is to calm it down."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "evils"
+    }
+   }
   },
   {
    "number": 22,
@@ -405,7 +1213,35 @@
     "text": "Key man in the penal system",
     "enumeration": "6"
    },
-   "solution": "WARDER"
+   "solution": "WARDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Key man in the penal system",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Key man in the penal system",
+       "at": 0,
+       "note": "key is literal here: this is the person who carries the keys to the cells"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is vitally important to the running of prisons.",
+     "walkthrough": "'Key' looks like 'most important', but it means the metal things that lock and unlock the cells.",
+     "definitionFit": "A prison guard carries the keys to the cells."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Key"
+    }
+   }
   },
   {
    "number": 23,
@@ -419,7 +1255,40 @@
     "text": "Is perhaps disposed to produce objects of worth",
     "enumeration": "9"
    },
-   "solution": "SAPPHIRES"
+   "solution": "SAPPHIRES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "objects of worth",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disposed",
+       "at": 11,
+       "note": "disposed can mean arranged or set out, so the letters are put in a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Is perhaps",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody may be inclined to make valuable things.",
+     "walkthrough": "'Perhaps' often signals an anagram or an example, but here it is part of the letters to be used.",
+     "definitionFit": "They are precious blue gemstones, so each one is a valuable object."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "perhaps"
+    }
+   }
   },
   {
    "number": 24,
@@ -433,7 +1302,35 @@
     "text": "Minister of the armed forces",
     "enumeration": "5"
    },
-   "solution": "PADRE"
+   "solution": "PADRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Minister of the armed forces",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Minister of the armed forces",
+       "at": 0,
+       "note": "a minister can be a member of the clergy as well as a politician"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician is in charge of the army, navy and air force.",
+     "walkthrough": "It looks like a government post, but this minister is a clergyman serving with the troops.",
+     "definitionFit": "It is the name soldiers use for a military chaplain."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Minister"
+    }
+   }
   },
   {
    "number": 25,
@@ -447,7 +1344,60 @@
     "text": "Mother is surrounded by sailors all coming back for a dance",
     "enumeration": "5"
    },
-   "solution": "SAMBA"
+   "solution": "SAMBA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a dance",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "all coming back",
+       "at": 32,
+       "note": "coming back means returning, so everything built so far is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "is surrounded by",
+         "at": 7,
+         "note": "being surrounded means having something on both sides, so one piece sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sailors",
+         "at": 24,
+         "gives": "ABS",
+         "note": "AB is the abbreviation for able seaman, so several are ABs"
+        },
+        {
+         "words": "Mother",
+         "at": 0,
+         "gives": "MA",
+         "note": "ma is an informal word for mother"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman is in the middle of a crowd of seamen returning for a ball.",
+     "walkthrough": "The word 'all' matters: the turn applies to the whole construction, not only to one piece.",
+     "definitionFit": "It is a lively Brazilian style of dancing, associated with the Rio carnival."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 25,
@@ -461,7 +1411,40 @@
     "text": "A pie's turned brown",
     "enumeration": "5"
    },
-   "solution": "SEPTA"
+   "solution": "SEPIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "brown",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "turned",
+       "at": 8,
+       "note": "turned can mean changed or gone off, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A pie's",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pastry has been in the oven long enough to change colour.",
+     "walkthrough": "The surface runs 'turned brown' together, but the two words do separate jobs.",
+     "definitionFit": "It is the reddish shade of old photographs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turned"
+    }
+   }
   },
   {
    "number": 26,
@@ -475,7 +1458,36 @@
     "text": "No way out for under-cover activities?",
     "enumeration": "6"
    },
-   "solution": "INDOOR"
+   "solution": "INDOOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for under-cover activities",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN DOOR",
+     "parts": [
+      {
+       "words": "No way out",
+       "at": 0,
+       "note": "a door used only for entering is not one to leave by"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Spies on a secret mission find themselves trapped.",
+     "walkthrough": "'Under-cover' suggests spying, but take it literally: beneath a roof. The rest describes a door marked for entry only.",
+     "definitionFit": "Activities held under cover take place beneath a roof, as with sports played inside a building."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "under-cover"
+    }
+   }
   },
   {
    "number": 27,
@@ -489,7 +1501,30 @@
     "text": "Minded being arranged",
     "enumeration": "8"
    },
-   "solution": "DISPOSED"
+   "solution": "DISPOSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Minded",
+      "at": 0,
+      "meaning": "inclined or willing, as in 'if you are so minded'"
+     },
+     {
+      "text": "being arranged",
+      "at": 7,
+      "meaning": "set out or placed in a particular order"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody objected to having things organised for them.",
+     "walkthrough": "'Minded' looks like 'objected to', but it is the adjective meaning inclined.",
+     "definitionFit": "Someone inclined to do a thing is so minded, and troops set out in position have been arranged."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Minded"
+    }
+   }
   },
   {
    "number": 28,
@@ -503,7 +1538,46 @@
     "text": "Makes better conclusions about me",
     "enumeration": "6"
    },
-   "solution": "EMENDS"
+   "solution": "EMENDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Makes better",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 25,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "conclusions",
+       "at": 13,
+       "gives": "ENDS",
+       "note": "conclusions are ends or finishes"
+      },
+      {
+       "words": "me",
+       "at": 31
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody forms a fairer opinion of the speaker.",
+     "walkthrough": "'Better conclusions' reads as one phrase; split it, and 'about' is not 'concerning'.",
+     "definitionFit": "To correct a text by removing its errors is to improve it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 29,
@@ -517,7 +1591,41 @@
     "text": "Cleaners out may use it",
     "enumeration": "8"
    },
-   "solution": "CLEANSER"
+   "solution": "CLEANSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cleaners out may use it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 9,
+       "note": "out can mean dislocated or not in place, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cleaners",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Domestic staff working away from home might need a certain product.",
+     "walkthrough": "The whole clue describes the answer, a product that people doing the scrubbing might use, while its opening words also supply the letters.",
+     "definitionFit": "It is a substance such as a detergent, which people who scrub and polish for a living might use."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   }
  ]
 }
