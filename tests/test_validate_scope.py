@@ -65,7 +65,7 @@ def workflow_strings(text):
 # Another workflow is no input of the check only while nothing the check
 # reaches can open one.
 assert workflow_strings('"""tests.yml"""\nx = 1  # tests.yml\n') == []
-assert workflow_strings('open(ROOT / ".github" / "workflows" / n)') == [".github", "workflows"]
+assert sorted(workflow_strings('open(ROOT / ".github" / "workflows" / n)')) == [".github", "workflows"]
 for mod, text in v.sources({m for m, _ in v.reached()}).items():
     if workflow_strings(text):
         sys.exit(f"test_validate_scope: tools/{mod}.py, which the check reaches, names a workflow file: "
