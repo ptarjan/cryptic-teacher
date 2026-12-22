@@ -56,7 +56,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -523,14 +524,35 @@
    },
    "length": 9,
    "clue": {
-    "text": "Keats's knight-at-arms was 13 and palely this not brothers for the western",
+    "text": "Keats's knight-at-arms was 13 and palely this",
     "enumeration": "9"
    },
    "solution": "LOITERING",
-   "annotationWithheld": {
-    "why": "Clue held as 'Keats's knight-at-arms was 13 and palely this not brothers for the western': the last five words do not belong to it (they look like a stray line from 25 across), and there is no scan to confirm where the printed clue ends.",
-    "clue": "Keats's knight-at-arms was 13 and palely this not brothers for the western",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keats's knight-at-arms was 13 and palely this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Keats's knight-at-arms was 13 and palely this",
+       "at": 0,
+       "note": "the second line of La Belle Dame sans Merci says what the knight was doing; the answer to 13 across goes in place of the number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A knight in a poem by Keats looks pale and unwell.",
+     "walkthrough": "The poem is La Belle Dame sans Merci, which begins 'O what can ail thee, knight-at-arms'.",
+     "definitionFit": "In the poem the pale knight hangs about on a cold hillside, bewitched by a lady."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -809,14 +831,32 @@
    },
    "length": 8,
    "clue": {
-    "text": "Sponge or parachutist repertoire?",
+    "text": "Sponge or parachutist",
     "enumeration": "8"
    },
    "solution": "HANGERON",
-   "annotationWithheld": {
-    "why": "Clue held as 'Sponge or parachutist repertoire?': 'repertoire?' has no job in it and looks like a stray word from 1 across, and there is no scan to confirm the printed clue.",
-    "clue": "Sponge or parachutist repertoire?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sponge",
+      "at": 0,
+      "meaning": "a sponge or sponger is a person who lives off other people"
+     },
+     {
+      "text": "parachutist",
+      "at": 10,
+      "meaning": "someone who dangles from straps and must not let go"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Sponge' looks like something for the bath; here it is a person. The second half takes the same words literally.",
+     "definitionFit": "A person who clings to others for what they can get, and a jumper who clings to the harness on the way down."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Sponge"
+    }
    }
   },
   {
@@ -828,14 +868,41 @@
    },
    "length": 4,
    "clue": {
-    "text": "Cantilever but not",
+    "text": "Cantilever but not clever",
     "enumeration": "4"
    },
    "solution": "ANTI",
-   "annotationWithheld": {
-    "why": "Clue held as 'Cantilever but not': it looks cut short. The wordplay may be CANTILEVER without the letters of a missing last word such as 'clever', but there is no scan to confirm it, and the held words give no definition.",
-    "clue": "Cantilever but not",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "but not",
+       "at": 11,
+       "note": "but not rules something out, so its letters are taken away, here from both sides"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cantilever",
+       "at": 0
+      },
+      {
+       "words": "clever",
+       "at": 19,
+       "gives": "CLEVER"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bracket or bridge is dismissed as not very ingenious.",
+     "walkthrough": "The clue gives no definition. The letters to remove are not all together: the first one opens the long word and the rest close it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clever"
+    }
    }
   },
   {
@@ -1133,14 +1200,31 @@
    },
    "length": 13,
    "clue": {
-    "text": "Try, heroic chap! (princess)",
+    "text": "Try, heroic chap! (anag.)",
     "enumeration": "13"
    },
    "solution": "ARCHHYPOCRITE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Try, heroic chap! (princess)': the first three words are an exact anagram of the answer, but '(princess)' has no job and seems to stand where '(anag.)' was printed. There is no scan to confirm it.",
-    "clue": "Try, heroic chap! (princess)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 19,
+       "note": "short for anagram, the plain instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Try, heroic chap",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]

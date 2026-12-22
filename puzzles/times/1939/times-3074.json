@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -234,10 +235,53 @@
     "enumeration": "7"
    },
    "solution": "ANNEALS",
-   "annotationWithheld": {
-    "why": "Clue held as 'A girl's nearly all in': the wordplay ANNE'S around AL is clear but no definition (tempers) survives in the OCR text",
-    "clue": "A girl's nearly all in",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A girl's",
+       "at": 0,
+       "gives": "ANNES",
+       "note": "Anne is a girl's name, here with its possessive S"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "nearly",
+         "at": 9,
+         "note": "nearly means not completely, so the last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "all",
+         "at": 16
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman is almost exhausted.",
+     "walkthrough": "'All in' is an old phrase for exhausted, but here the two words do separate jobs. The clue gives no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -739,10 +783,45 @@
     "enumeration": "9"
    },
    "solution": "DISCLOSES",
-   "annotationWithheld": {
-    "why": "Clue held as 'Not successful, even after a record start': DISC + LOSES is clear but no defining word (reveals) survives; 'start' looks garbled",
-    "clue": "Not successful, even after a record start",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "even after",
+       "at": 16,
+       "note": "after means following, so one piece comes behind another"
+      },
+      {
+       "text": "start",
+       "at": 36,
+       "note": "a start is what comes first, so this piece opens the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a record",
+       "at": 27,
+       "gives": "DISC",
+       "note": "a disc is a gramophone record"
+      },
+      {
+       "words": "Not successful",
+       "at": 0,
+       "gives": "LOSES",
+       "note": "someone who is not successful in a contest loses it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A competitor sets off at record speed but still fails to win.",
+     "walkthrough": "The record is one that is played, not one that is broken. The clue gives no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    }
    }
   },
   {
@@ -754,14 +833,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "They successfully teller mask their ingress",
+    "text": "They successfully mask their ingress",
     "enumeration": "7"
    },
    "solution": "SINGERS",
-   "annotationWithheld": {
-    "why": "Clue held as 'They successfully teller mask their ingress': stray 'teller' corrupts the clue, an anagram of INGRESS defined by 'They'",
-    "clue": "They successfully teller mask their ingress",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "successfully mask",
+       "at": 5,
+       "note": "to mask something is to disguise it, so its letters appear in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "their ingress",
+       "at": 23,
+       "gives": "INGRESS",
+       "note": "the letters used are those of 'ingress'; 'their' only says whose it is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Intruders manage to conceal the way they got in.",
+     "walkthrough": "'They' is all the definition the clue gives: it tells you only that the answer is a group of people.",
+     "definitionFit": "The pronoun stands for some people, in this case performers such as a choir."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mask"
+    }
    }
   },
   {
@@ -936,10 +1045,31 @@
     "enumeration": "5"
    },
    "solution": "BRIEF",
-   "annotationWithheld": {
-    "why": "Clue held as 'Fibre extract': an anagram of FIBRE defined by 'extract', but no anagram indicator survives in the OCR text",
-    "clue": "Fibre extract",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "extract",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Fibre",
+       "at": 0,
+       "note": "no word signals the shuffle of these letters; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Fibre extract' reads as a substance got from a plant. Nothing announces the anagram, which was common in the Times of 1939.",
+     "definitionFit": "A lawyer's summary of a case is a condensed account drawn from the full papers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "extract"
+    }
    }
   },
   {
@@ -1086,13 +1216,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "\"Oh, thou tormenting lay. I've got thee buzzing in my brain\" (Cook)",
+    "text": "\"Oh, thou tormenting — lay. I've got thee buzzing in my brain\" (Cook)",
     "enumeration": "5"
    },
    "solution": "IRISH",
-   "annotationWithheld": {
-    "why": "Clue held as 'Oh, thou tormenting lay. I've got thee buzzing in my brain (Cook)': no blank or defining word survives to give IRISH",
-    "clue": "\"Oh, thou tormenting lay. I've got thee buzzing in my brain\" (Cook)"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Oh, thou tormenting — lay. I've got thee buzzing in my brain\" (Cook)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Oh, thou tormenting — lay. I've got thee buzzing in my brain\" (Cook)",
+       "at": 0,
+       "note": "a line of verse with one word left out: the blank says which country the tune comes from"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A quotation with a gap, credited to 'Cook', probably the Victorian poet Eliza Cook. A lay is a song.",
+     "definitionFit": "The missing adjective tells us the nationality of the song that the poet cannot get out of her head."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lay"
+    }
    }
   },
   {
