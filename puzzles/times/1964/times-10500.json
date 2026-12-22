@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -422,10 +423,32 @@
     "enumeration": "5"
    },
    "solution": "AMBER",
-   "annotationWithheld": {
-    "why": "'Yellow bream' (5): AMBER is an anagram of BREAM, but no clue word signals the anagram, and 'Yellow' is needed as the definition; the check requires an indicator",
-    "clue": "Yellow bream",
-    "recheck": "Anagrams with no signal word are now accepted for this source and year: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yellow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "bream",
+       "at": 7,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fish has a golden colour.",
+     "walkthrough": "'Yellow' seems only to describe the fish, but it is the whole definition.",
+     "definitionFit": "This is a warm golden colour, as in the middle light of a British traffic signal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bream"
+    }
    }
   },
   {
