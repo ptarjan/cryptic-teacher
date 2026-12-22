@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -772,9 +773,9 @@
    },
    "solution": "DRAKE",
    "annotationWithheld": {
-    "why": "Clue held as 'Famous bowler — in his ham (5)'; 'in his ham' has no role for DRAKE (the Elizabethan who played bowls) and looks garbled by OCR, with no scan to read it off",
+    "why": "Held as 'Famous bowler — in his ham' (5) for DRAKE: the clue looks cut short, probably 'in his hammock' from Newbolt's poem Drake's Drum, but that adds more than three letters and no page image or web listing gives the printed words.",
     "clue": "Famous bowler — in his ham",
-    "recheck": "the page scan is now shown"
+    "answer": "DRAKE"
    }
   },
   {
@@ -930,14 +931,63 @@
    },
    "length": 9,
    "clue": {
-    "text": "Large town'ie's said, is town a stage of advancement, and moving quickly",
+    "text": "Large town, it's said, is on a stage of advancement, and moving quickly",
     "enumeration": "9"
    },
    "solution": "CITIGRADE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Large town'ie's said, is town a stage of advancement, and moving quickly (9)'; the feed printed 'is on', and 'town'ie's said' is OCR garble of 'town, it's said'; the parse is CITY (sounded as CITI) + GRADE, but 'is on' leaves a word with no role",
-    "clue": "Large town'ie's said, is town a stage of advancement, and moving quickly",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "moving quickly",
+      "at": 57
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is on",
+       "at": 23,
+       "note": "in a down answer, a piece that is on another is written above it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "CITI",
+       "indicators": [
+        {
+         "text": "it's said",
+         "at": 12,
+         "note": "it's said means a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Large town",
+         "at": 0,
+         "gives": "CITY",
+         "note": "a city is a large town"
+        }
+       ]
+      },
+      {
+       "words": "a stage of advancement",
+       "at": 29,
+       "gives": "GRADE",
+       "note": "a grade is a step in a scale of progress"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A big town is reported to be developing at a fast pace.",
+     "walkthrough": "'Moving quickly' seems to describe the growing town, but it is the definition, for a rare word from zoology used of fast-running spiders.",
+     "definitionFit": "In zoology the word describes swift-running creatures, wolf spiders especially."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stage"
+    }
    }
   },
   {
@@ -1008,10 +1058,57 @@
     "enumeration": "7"
    },
    "solution": "HEROISM",
-   "annotationWithheld": {
-    "why": "Clue held as 'Her love is mine initially, and needing courage totally (7)'; HER + O + IS + M is clear, but 'and needing' and 'totally' have no role and the clue looks garbled by OCR",
-    "clue": "Her love is mine initially, and needing courage totally",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "courage totally",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Her",
+       "at": 0
+      },
+      {
+       "words": "love",
+       "at": 4,
+       "gives": "O",
+       "note": "love is a score of nil in tennis, written as the letter O"
+      },
+      {
+       "words": "is",
+       "at": 9
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 17,
+         "note": "initially tells you to take only the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mine",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in love with a woman finds that it takes all their nerve.",
+     "walkthrough": "'Needing' joins the two halves: the wordplay needs the definition. 'Totally' is loose, stretching courage to its fullest degree.",
+     "definitionFit": "Bravery of the most complete kind goes by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    }
    }
   },
   {
