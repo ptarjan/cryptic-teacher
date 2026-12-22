@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1512,14 +1513,62 @@
    },
    "length": 10,
    "clue": {
-    "text": "Free issue with inside",
+    "text": "Free issue with revolutionary photograph inside",
     "enumeration": "10"
    },
    "solution": "EMANCIPATE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Free issue with inside'. The words between 'with' and 'inside' are lost: they gave CIP (probably PIC reversed) inside EMANATE. No scan crop and no search result gives them.",
-    "clue": "Free issue with inside",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Free",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 41,
+       "note": "inside means within, so one piece is enclosed by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "issue",
+       "at": 5,
+       "gives": "EMANATE",
+       "note": "to emanate is to issue or flow out from a source"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "revolutionary",
+         "at": 16,
+         "note": "something revolutionary turns round, so what it describes is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "photograph",
+         "at": 30,
+         "gives": "PIC",
+         "note": "pic is short for picture"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A magazine is given away with a picture of a rebel in it.",
+     "walkthrough": "'Free issue' looks like a giveaway magazine; split the pair, and 'issue' is a verb.",
+     "definitionFit": "To release someone from slavery or legal restraint."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "issue"
+    }
    }
   },
   {
