@@ -66,6 +66,7 @@ def grandfathered():
     return json.loads(GRANDFATHERED_FILE.read_text())
 
 
+@functools.cache
 def redo_vocabulary():
     """The words a redo may drop as link words (validate_shape_warn.forgiven_dropped_words): the core plus the
     words measured by share (tools/build_clue_joints.py LINK_MIN_SHARE). It flags no stored clue, so it takes
@@ -73,6 +74,7 @@ def redo_vocabulary():
     return CORE_LINKS | set(joints()["linkWords"])
 
 
+@functools.cache
 def link_vocabulary():
     """Every word that may stand for an equals sign in a stored clue: the redo vocabulary plus the
     grandfathered words."""
