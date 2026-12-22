@@ -114,6 +114,7 @@ from fetch_puzzle import (  # one glob, one reader for every tool
 import puzzle_paths  # one puzzles/ for every tool
 import blog_store  # sidecar_of(): the blog-facts file beside a puzzle file
 import page_cache  # last build's puzzle pages, reused when nothing moved
+import card_heads
 import annotation  # ABBR_ASKED: the abbreviation lookups a page re-checks
 import parallel  # the corpus across the cores
 import row_cache  # solved_stub's rows, read once per file version
@@ -3365,10 +3366,23 @@ def reused_from_store(i, key, again):
 def none_current(stored):
     """Whether every stored entry asked for an asset whose stamp has moved since: then reuse_page() passes no
     page in the first pass, and asking the ~104,000 one by one was 21-35 s of finding that out (runs
-    50928779728, 50930011675). The first current entry ends the look."""
-    moved = collections.Counter()
+    50928779728, 50930011675). The first current entry ends the look.
+
+    CI's cards are cut to their headers (card_heads.cut, all of og/ at once), and those bytes are the same for
+    every card, so the first one's stamp is every card's: reading each was 35 s (run 50931040803)."""
+    moved, head = collections.Counter(), None
+
+    def is_old(rel, url):
+        nonlocal head
+        if not rel.startswith("og/"):
+            return _asset(rel) != url
+        if head is None:
+            cut = (ROOT / rel).exists() and (ROOT / rel).stat().st_size == card_heads.HEAD
+            head = _asset(rel).rpartition("?v=")[2] if cut else ""
+        return url.rpartition("?v=")[2] != head if head else _asset(rel) != url
+
     for entry in stored.values():
-        old = [rel for rel, url in entry[0] if _asset(rel) != url]
+        old = [rel for rel, url in entry[0] if is_old(rel, url)]
         if not old:
             return False
         moved.update(old)

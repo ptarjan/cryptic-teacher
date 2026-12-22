@@ -80,6 +80,23 @@ try:
     assert not b.none_current({"k": (old,), "l": (now,)}), "one entry is current"
     assert not b.none_current({"k": ((),)}), "a page that asked for no asset is current"
     assert b.none_current({}), "an empty store has no page to give"
+    # Cards cut to their headers share one stamp, read once; whole cards are each asked.
+    with tempfile.TemporaryDirectory() as d:
+        kept_root, b.ROOT = b.ROOT, Path(d)
+        read = []
+        b._asset = lambda rel: read.append(rel) or f"{rel}?v=2"
+        try:
+            (Path(d) / "og").mkdir()
+            cards = {i: ((("og/%d.png" % i, "og/%d.png?v=1" % i),),) for i in range(3)}
+            for size, asked_of in ((24, 1), (25, 3)):
+                for i in cards:
+                    (Path(d) / f"og/{i}.png").write_bytes(b"x" * size)
+                read.clear()
+                assert b.none_current(cards), "every card's stamp moved"
+                assert len(set(read)) == asked_of, f"{size}-byte cards: read {read}"
+                assert not b.none_current({**cards, 3: ((("og/2.png", "og/2.png?v=2"),),)}), "one card is current"
+        finally:
+            b.ROOT = kept_root
 finally:
     b._asset = kept_asset
 
