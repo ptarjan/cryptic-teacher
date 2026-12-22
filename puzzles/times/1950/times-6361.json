@@ -60,7 +60,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -289,14 +290,67 @@
    },
    "length": 8,
    "clue": {
-    "text": "The last word about a driver capsized, coloured, tyro driver",
+    "text": "The last word about a capsized, coloured, tyro driver",
     "enumeration": "8"
    },
    "solution": "ALDERMEN",
-   "annotationWithheld": {
-    "why": "Held clue 'The last word about a driver capsized, coloured, tyro driver' gives AMEN about RED + L reversed, but no words define ALDERMEN and the first 'a driver' has no job: the clue looks garbled in the scan.",
-    "clue": "The last word about a driver capsized, coloured, tyro driver",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about a",
+       "at": 14,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The last word",
+       "at": 0,
+       "gives": "AMEN",
+       "note": "amen is the word that closes a prayer"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "capsized",
+         "at": 22,
+         "note": "a capsized boat is upside down, so in a down answer the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "coloured",
+           "at": 32,
+           "gives": "RED",
+           "note": "red is one example of a colour"
+          },
+          {
+           "words": "tyro driver",
+           "at": 42,
+           "gives": "L",
+           "note": "a learner driver in Britain shows an L-plate"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The final verdict on a flushed novice motorist whose vehicle has overturned.",
+     "walkthrough": "One indicator turns both the colour and the learner's plate. No word defines the answer, senior members of an English town council."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coloured"
+    }
    }
   },
   {

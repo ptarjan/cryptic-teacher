@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -350,9 +351,30 @@
     "enumeration": "8"
    },
    "solution": "INIMICAL",
-   "annotationWithheld": {
-    "why": "clue held as the single word 'Hostile' with no wordplay; nothing but a bare definition",
-    "clue": "Hostile"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hostile",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hostile",
+       "at": 0,
+       "note": "a straight definition with no wordplay: the word means unfriendly, or tending to do harm"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The page prints this single word and nothing else. Times puzzles of the period mixed plain definitions in with cryptic clues.",
+     "definitionFit": "Both adjectives describe something unfriendly or harmful, as in conditions that work against success."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -517,10 +539,31 @@
     "enumeration": "4"
    },
    "solution": "ROOD",
-   "annotationWithheld": {
-    "why": "clue held as 'Backdoor': DOOR reversed gives the letters, but nothing defines a cross or quarter-acre, so the definition is missing",
-    "clue": "Backdoor",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Back",
+       "at": 0,
+       "note": "back tells you to read the letters from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "door",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The single printed word has to be cut in two, an instruction and the letters it acts on. No word defines the answer, a crucifix in a church."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Backdoor"
+    }
    }
   },
   {
@@ -1149,14 +1192,35 @@
    },
    "length": 4,
    "clue": {
-    "text": "\"I pass like night from to 33\" (Coleridge)",
+    "text": "\"I pass like night from —— to ——\" (Coleridge)",
     "enumeration": "4"
    },
    "solution": "LAND",
-   "annotationWithheld": {
-    "why": "clue held as '\"I pass like night from to 33\" (Coleridge)': the quotation has lost the words around its gaps and '33' is garbled, so the definition cannot be shown",
-    "clue": "\"I pass like night from to 33\" (Coleridge)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I pass like night from —— to ——",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "I pass like night from —— to ——",
+       "at": 1,
+       "note": "a line from Coleridge's The Rime of the Ancient Mariner; the same word fills both blanks and names what the wanderer crosses"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mysterious traveller moves on as silently as darkness.",
+     "walkthrough": "It is a quotation with the same word missing twice. The speaker is the Ancient Mariner, doomed to wander and retell his tale.",
+     "definitionFit": "The Mariner travels from one country to another, and the poem uses this noun for each of them."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {

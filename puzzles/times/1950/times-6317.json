@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -34,10 +35,77 @@
     "enumeration": "10"
    },
    "solution": "EMBLAZONED",
-   "annotationWithheld": {
-    "why": "Clue as held is 'Turn me round, might go bald about an area' (10): every word goes to the wordplay (EM + BALD rearranged round ZONE) and no word defines the answer, so a definition is missing.",
-    "clue": "Turn me round, might go bald about an area",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Turn",
+         "at": 0,
+         "note": "turn is the first half of 'turn round', to face the other way"
+        },
+        {
+         "text": "round",
+         "at": 8,
+         "note": "round completes 'turn round', so the letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "me",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 29,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "might go",
+           "at": 15,
+           "note": "might go suggests the letters could move into a different order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "bald",
+           "at": 24
+          }
+         ]
+        },
+        {
+         "words": "an area",
+         "at": 35,
+         "gives": "ZONE",
+         "note": "a zone is an area marked off for some purpose"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody fears losing the hair from one patch of their head if spun about.",
+     "walkthrough": "'Round' belongs with 'Turn', and it is 'about' that does the enclosing. No word defines the answer, which means decorated with heraldic designs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "bald"
+    }
    }
   },
   {
@@ -74,7 +142,6 @@
      "definitionFit": "Comfort and relaxation are what the proverb says one takes at one's inn."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -115,7 +182,6 @@
      "definitionFit": "Keats addresses the ode to poets, and poets of old are called by this word."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -133,10 +199,30 @@
     "enumeration": "7"
    },
    "solution": "AVERRED",
-   "annotationWithheld": {
-    "why": "Clue as held is the single word 'Declared' (7): a plain definition with no wordplay, evidently cut short in the OCR, and no reprint found.",
-    "clue": "Declared",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Declared",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Declared",
+       "at": 0,
+       "note": "a straight definition with no wordplay: the word means stated firmly as a fact"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The page prints this single word and nothing else. Times puzzles of the period mixed plain definitions in with cryptic clues.",
+     "definitionFit": "Both verbs, in the past tense, mean stated firmly that something is true."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -175,7 +261,6 @@
      "definitionFit": "Something late or past its time is still owed, the sense the cricketing reading puns on."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -215,7 +300,6 @@
      "definitionFit": "Trollope's Palliser novel about the stolen necklace bears this surname in its title."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -263,7 +347,6 @@
      "definitionFit": "A Muslim prayer leader holds the role a priest has in other faiths."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -304,7 +387,6 @@
      "definitionFit": "A go-between or agent sits amid the parties in a deal."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -367,7 +449,6 @@
      "definitionFit": "It is the capital of a North American country, hence a place."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "comic"
     }
@@ -386,10 +467,33 @@
     "enumeration": "6"
    },
    "solution": "WINGED",
-   "annotationWithheld": {
-    "why": "Clue as held is 'It was a famous victory\"' (6): a quotation fragment with a stray closing quote, cut short in the OCR, with no word defining or building the answer.",
-    "clue": "It was a famous victory\"",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It was a famous victory",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It was a famous victory",
+       "at": 0,
+       "note": "the line comes from Southey's poem about the battle of Blenheim, but the victory meant here is a statue, the Victory of Samothrace in the Louvre"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone looks back on a celebrated battle.",
+     "walkthrough": "The quotation points to a battle; the famous Victory is really a Greek statue of a goddess, and the clue asks what it was like.",
+     "definitionFit": "The celebrated statue of the goddess Victory from Samothrace is known for its great feathered pair, which this adjective describes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "victory"
+    }
    }
   },
   {
@@ -428,7 +532,6 @@
      "definitionFit": "Wizards and magicians are credited with making strange things fly."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -447,9 +550,43 @@
     "enumeration": "5"
    },
    "solution": "INDEX",
-   "annotationWithheld": {
-    "why": "Clue as held is 'Kiss Enid; she looks so confused!' (5): X plus ENID rearranged gives the letters, but no clue word fairly defines the answer; 'she looks' is not a definition.",
-    "clue": "Kiss Enid; she looks so confused!"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "she looks so confused",
+         "at": 11,
+         "note": "someone confused is in a muddle, so the letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Enid",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "words": "Kiss",
+       "at": 0,
+       "gives": "X",
+       "note": "an X at the end of a letter stands for a kiss"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is urged to comfort a bewildered girl.",
+     "walkthrough": "No word of the clue defines the answer, the alphabetical list at the back of a book."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Kiss"
+    }
    }
   },
   {
@@ -498,7 +635,6 @@
      "definitionFit": "Astrid is a woman's name, so 'She' stands for it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -539,7 +675,6 @@
      "definitionFit": "The missing word describes a light like that of a heavenly being."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -596,7 +731,6 @@
      "definitionFit": "The doomed heroine of 'of the Sorrows' fame is a staple of Irish plays."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -614,9 +748,35 @@
     "enumeration": "9"
    },
    "solution": "INSISTENT",
-   "annotationWithheld": {
-    "why": "Clue as held is 'Timeless in Sisera's tent' (9): IN SISERAS TENT less ERA builds the letters, but no word is left to define the answer.",
-    "clue": "Timeless in Sisera's tent"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Timeless",
+       "at": 0,
+       "note": "timeless means without time, so letters naming stretches of time are removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in Sisera's tent",
+       "at": 9
+      },
+      {
+       "gives": "ERAS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nothing ever changes in the dwelling of an Old Testament commander.",
+     "walkthrough": "In the Bible Sisera was the Canaanite general killed in a tent by Jael. No word defines the answer, which means refusing to give way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Timeless"
+    }
    }
   },
   {
@@ -632,10 +792,51 @@
     "enumeration": "7"
    },
    "solution": "ENDEMIC",
-   "annotationWithheld": {
-    "why": "Clue as held is 'Mixed mice at the finish' (7): END plus MICE rearranged builds the letters, but no word is left to define the answer.",
-    "clue": "Mixed mice at the finish",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 11,
+       "note": "at places one part next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the finish",
+       "at": 14,
+       "gives": "END",
+       "note": "the finish of something is its end"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Mixed",
+         "at": 0,
+         "note": "things that are mixed are jumbled together, so the letters change order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mice",
+         "at": 6
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Assorted small rodents cross the line in a race.",
+     "walkthrough": "No word of the clue defines the answer, which describes a disease regularly found in a particular place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "finish"
+    }
    }
   },
   {
@@ -674,7 +875,6 @@
      "definitionFit": "The ghost's word means immediate, describing how fast the rash broke out."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -692,10 +892,30 @@
     "enumeration": "6"
    },
    "solution": "ACORNS",
-   "annotationWithheld": {
-    "why": "Clue as held is '… a thing that chiropodists deal with' (6): it continues another clue that is not held, so A CORN is supplied but the rest of the wordplay and the definition are missing.",
-    "clue": "… a thing that chiropodists deal with",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 2
+      },
+      {
+       "words": "thing that chiropodists deal with",
+       "at": 4,
+       "gives": "CORNS",
+       "note": "chiropodists treat feet, and corns are patches of hard skin on the toes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A foot specialist has something to treat.",
+     "walkthrough": "'A thing' is singular but the piece it gives is plural. No word defines the answer, the nuts of the oak."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -734,7 +954,6 @@
      "definitionFit": "Clover and similar three-lobed leaves, and the Gothic ornament shaped like them, carry this name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -775,7 +994,6 @@
      "definitionFit": "A Victorian stand with open shelves for ornaments, and also a word for an unnamed odd item."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -817,7 +1035,6 @@
      "definitionFit": "A Eurasian elm species with broad leaves."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -851,7 +1068,6 @@
      "definitionFit": "The musical direction means lively and cheerful, so both merry and bright describe it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -903,7 +1119,6 @@
      "definitionFit": "Close to the coast, not far out to sea."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -921,10 +1136,33 @@
     "enumeration": "6"
    },
    "solution": "CILICE",
-   "annotationWithheld": {
-    "why": "Clue as held is 'Found in a lead-pencil, ice cream or doughnuts' (6): the hidden run penCIL ICE is there, but no words define a hair shirt; 'cream or doughnuts' appears garbled in the OCR and no reprint was found.",
-    "clue": "Found in a lead-pencil, ice cream or doughnuts",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Found in",
+       "at": 0,
+       "note": "found in says the letters you want lie inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a lead-pencil, ice cream or doughnuts",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An odd assortment of things in which something has turned up.",
+     "walkthrough": "The last words of the list are there only for the picture. No word defines the answer, a hair shirt worn as a penance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Found"
+    }
    }
   },
   {
@@ -961,7 +1199,6 @@
      "definitionFit": "George Meredith named the heroine of The Egoist with this first name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -994,7 +1231,6 @@
      "definitionFit": "A brief written voucher or memo, and also an old word for a pert young girl."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1012,9 +1248,38 @@
     "enumeration": "5"
    },
    "solution": "TWEEN",
-   "annotationWithheld": {
-    "why": "Clue as held is 'We split half the score' (5): WE inside TEN builds the letters, but no word is left to define the answer.",
-    "clue": "We split half the score"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "split",
+       "at": 3,
+       "note": "to split something is to break it open, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "half the score",
+       "at": 9,
+       "gives": "TEN",
+       "note": "a score is twenty, so half of it is ten"
+      },
+      {
+       "words": "We",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two players share the points equally.",
+     "walkthrough": "The score is the number twenty, not a tally of points. No word defines the answer, a poetic short form of a preposition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "score"
+    }
    }
   },
   {
@@ -1066,7 +1331,6 @@
      "definitionFit": "A print made to look like an oil painting is a picture in that fashion."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1085,9 +1349,9 @@
    },
    "solution": "RUTH",
    "annotationWithheld": {
-    "why": "Clue as held is 'She blushes in the West Country' (4): no word builds the answer and no reading of 'blushes' or 'West Country' gives it; likely garbled in the OCR, and no reprint was found.",
+    "why": "She blushes in the West Country: the scan confirms this wording, but nothing sound links 'blushes' or 'the West Country' to the woman's name RUTH, by wordplay or by a known character.",
     "clue": "She blushes in the West Country",
-    "recheck": "the page scan is now shown"
+    "answer": "RUTH"
    }
   },
   {
@@ -1126,7 +1390,6 @@
      "definitionFit": "Showy and exuberant in manner, as a burning feeling that will not sink would be."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
