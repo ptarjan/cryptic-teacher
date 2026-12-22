@@ -218,6 +218,13 @@ python3() {
 }
 DRY_RUN=0 requeued=" " wide=""
 
+# Three sections that share nothing but what stands above: mostly waits, so each on a runner of its own.
+. "$REPO/tests/_slices.sh"
+parts 3
+WAVE_WHAT=Annotate   # run_pool sets it in its subshell only; what is called outside one reads it
+out="" handled=0
+
+if part 0; then
 ids=()
 for i in $(seq 1 16); do ids+=("pooltest-$$-$i"); done
 queue=("${ids[@]}") at=0
@@ -229,7 +236,6 @@ check "run_pool returns 0 with nothing stopping it" 0 $rc
 # A puzzle the nightly has running (its unit's lock is held) is not bought a
 # second time by the burn: no run, nothing in flight, and the line says why.
 DAILY_HELD="pooltest-$$-held"
-WAVE_WHAT=Annotate   # run_pool's above was its subshell's; the cold-solve check, ahead of the nightly's, reads it
 held_out=$(pool_launch "$DAILY_HELD" 2>&1); held_rc=$?
 check "pool_launch skips a puzzle the nightly is annotating" 1 $held_rc
 check "that skip starts no run" 0 ${#POOL_RUNS[@]}
@@ -342,7 +348,9 @@ launch_kept
 check "and is not tried again within the retry window" "1" "$(grep -c "^applied $KEPT" "$EVENTS")"
 APPLY_RC=0
 rm -f "$RUNS/$KEPT".* "$tree/tools/_ann_$KEPT.json"
-: >"$EVENTS"
+fi  # part
+
+if part 1; then
 # The re-plan blocks the shell for minutes on a loaded machine, so a reordering
 # pool re-plans once per POOL_SYNC_SECS, not at each checkpoint.
 : >"$EVENTS"
@@ -481,7 +489,10 @@ check "a re-plan re-admits a finished id due again and adds a new one; a queued 
   "2 1 1" \
   "$(awk -v p="pooltest-$$-r" '$1 == "start" { s[$2]++ } END { print s[p "1"] + 0, s[p "new"] + 0, s[p "5"] + 0 }' "$EVENTS")"
 rm -f "$EVENTS.readmitted"
+fi  # part
 
+if part 2; then
+POOL_SYNC_SECS=1 POOL_REPLANNED_US=0
 # Cold solves are held (12-10): ~3,000 held ids sat in the queue and the launch skipped them one python
 # start at a time. They leave the queue in one go when the hold's signature changes (pool_held_tick),
 # a skip is no launch, and no held id is ever started.
@@ -675,6 +686,7 @@ check "a reset ahead is the deadline as read" "$(( 1000000 + 30240 )) 8.4 0" "$R
 check "the spent-week exit reads no meter of the old window's" 1 \
   "$(grep -c '^\[ "$OLD_WINDOW" = 1 \] || weekly_now=$(weekly_read)$' "$SCRIPT")"
 RESET_AT=0
+fi  # part
 
 if [ "$fails" -gt 0 ]; then
   echo "--- events"; cat "$EVENTS"; echo "--- output"; printf '%s\n' "$out"

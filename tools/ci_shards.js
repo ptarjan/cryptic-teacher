@@ -114,7 +114,7 @@ const DEFAULT_COST = 0.7;   // the mean of the 411 scripts with no row on run 50
 // The scripts whose slices (tests/_slices.py, .js, .sh) are dealt out one by one, as
 // "<script> <i>/<n>": side by side on one runner the queue's five were 160 s of a shard, each
 // waiting for the others' cores. Any other sliced script starts its own slices.
-const SLICED = { "tests/test_edition_queue.py": 8, "tests/test_file_trove_puzzles.sh": 3, "tests/test_paper_mode.js": 3 };
+const SLICED = { "tests/test_edition_queue.py": 8, "tests/test_file_trove_puzzles.sh": 3, "tests/test_prereset_pool.sh": 3, "tests/test_paper_mode.js": 3 };
 const deal = (files) => files.flatMap((f) => (SLICED[f]
   ? Array.from({ length: SLICED[f] }, (_, i) => `${f} ${i}/${SLICED[f]}`) : [f]));
 
