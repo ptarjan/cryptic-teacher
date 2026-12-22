@@ -43,7 +43,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -386,14 +387,61 @@
    },
    "length": 8,
    "clue": {
-    "text": "Religious professor discovers mixed drink.",
+    "text": "Religious professor discovers mixed evil in drink.",
     "enumeration": "8"
    },
    "solution": "BELIEVER",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Religious professor discovers mixed drink.', has lost words: BEER (drink) holds an anagram of VILE or EVIL, and the word for that fodder is not printed.",
-    "clue": "Religious professor discovers mixed drink.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Religious professor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 41,
+       "note": "in says that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drink",
+       "at": 44,
+       "gives": "BEER",
+       "note": "beer is an alcoholic drink"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixed",
+         "at": 30,
+         "note": "mixed means stirred up, so the letters change their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "evil",
+         "at": 36
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pious academic finds that alcohol contains assorted wickedness.",
+     "walkthrough": "'Professor' suggests a university teacher; it is one who professes, or declares, a faith.",
+     "definitionFit": "Someone who professes a religion openly holds its faith."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "professor"
+    }
    }
   },
   {

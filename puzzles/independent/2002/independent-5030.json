@@ -60,7 +60,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -891,15 +892,61 @@
    },
    "length": 5,
    "clue": {
-    "text": "Crown, one guarded by",
+    "text": "Crown, one guarded by army, men with guns",
     "enumeration": "5",
     "countFrom": "grid"
    },
    "solution": "TIARA",
-   "annotationWithheld": {
-    "why": "Held as 'Crown, one guarded by': the clue is cut short after 'by'. Crown is the definition and one = I, but the word giving the letters TARA that guard it is missing.",
-    "clue": "Crown, one guarded by",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crown",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "guarded by",
+         "at": 11,
+         "note": "guarded by means protected on both sides, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "army",
+         "at": 22,
+         "gives": "TA",
+         "note": "the TA was the Territorial Army, Britain's volunteer reserve force"
+        },
+        {
+         "words": "one",
+         "at": 7,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      },
+      {
+       "words": "men with guns",
+       "at": 28,
+       "gives": "RA",
+       "note": "the RA is the Royal Artillery, the British army's gunners"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A royal headpiece is protected by armed soldiers.",
+     "definitionFit": "It is a jewelled band worn on the head, and also the name of the Pope's triple headdress."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "guarded"
+    }
    }
   },
   {

@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -305,14 +306,61 @@
    },
    "length": 6,
    "clue": {
-    "text": "Remove Greek character in Washington District",
+    "text": "Remove Greek character in Washington District Hospital",
     "enumeration": "6"
    },
    "solution": "DETACH",
-   "annotationWithheld": {
-    "why": "Remove Greek character in Washington District (6): ETA in DC gives DETAC, one letter short of the answer; no piece supplies H, so a word appears lost from the OCR text and no scan or search restores it",
-    "clue": "Remove Greek character in Washington District",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Remove",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 23,
+         "note": "in says that one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Washington District",
+         "at": 26,
+         "gives": "DC",
+         "note": "DC is the District of Columbia, where the American capital stands"
+        },
+        {
+         "words": "Greek character",
+         "at": 7,
+         "gives": "ETA",
+         "note": "eta is a letter of the Greek alphabet"
+        }
+       ]
+      },
+      {
+       "words": "Hospital",
+       "at": 46,
+       "gives": "H",
+       "note": "H is the abbreviation for hospital, as on road signs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person from Greece is to be taken out of an American medical centre.",
+     "walkthrough": "'Greek character' suggests a person from Greece, but the character is a letter.",
+     "definitionFit": "Both are verbs for taking a part away from what it is fixed to."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "character"
+    }
    }
   },
   {
