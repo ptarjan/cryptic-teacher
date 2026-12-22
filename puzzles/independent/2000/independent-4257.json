@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -41,10 +42,61 @@
     ]
    },
    "solution": "STOCKCAR",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Vehicle's worn out, a bit short on maintenance (5,3)', gives no parse for STOCK CAR: wordplay appears garbled by OCR and no reprint was found",
-    "clue": "Vehicle's worn out, a bit short on maintenance",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vehicle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 32,
+       "note": "on tells you that one piece is attached to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "worn out",
+       "at": 10,
+       "gives": "STOCK",
+       "note": "a stock phrase or joke is one worn out by overuse"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "a bit short",
+         "at": 20,
+         "note": "something a bit short lacks a little at its end, here the last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "maintenance",
+         "at": 35,
+         "gives": "CARE",
+         "note": "maintenance is the care given to keep something in good order"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's motor is on its last legs because it has not been serviced enough.",
+     "walkthrough": "'worn out' describes a phrase or excuse that is trotted out too often, not a set of tyres.",
+     "definitionFit": "This is an ordinary production model strengthened for a kind of racing in which bumping is allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "worn"
+    }
    }
   },
   {
@@ -60,10 +112,62 @@
     "enumeration": "8"
    },
    "solution": "TANDOORS",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Baked, we're told — or so it seems — in ovens (8)': TANNED heard gives TAND, but nothing in 'or so it seems' properly signals the OORS rearrangement; likely an OCR or feed garble, no reprint found",
-    "clue": "Baked, we're told — or so it seems — in ovens",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ovens",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "TAND",
+       "indicators": [
+        {
+         "text": "we're told",
+         "at": 7,
+         "note": "what we are told reaches us by ear, so go by how the word is spoken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Baked",
+         "at": 0,
+         "gives": "TANNED",
+         "note": "someone baked by the sun is tanned"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "it seems",
+         "at": 26,
+         "note": "it seems hints that the letters are not quite as they look, so their order must change"
+        }
+       ],
+       "parts": [
+        {
+         "words": "or so",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has apparently been cooked in the kitchen, or that is the rumour.",
+     "walkthrough": "'it seems' is a loose signal for disturbing 'or so'; the two dashes make it look like an aside about the rumour.",
+     "definitionFit": "These are the clay cookers used in Indian kitchens for naan bread and chicken."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Baked"
+    }
    }
   },
   {
@@ -642,7 +746,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "carpeting",
+    "text": "Preparing fluffy stuff for carpeting",
     "enumeration": "8,4",
     "separators": [
      {
@@ -652,10 +756,40 @@
     ]
    },
    "solution": "DRESSINGDOWN",
-   "annotationWithheld": {
-    "why": "Clue as held is only 'carpeting (8,4)': the definition survives but the wordplay is cut short, and no reprint was found",
-    "clue": "carpeting",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "carpeting",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Preparing",
+       "at": 0,
+       "gives": "DRESSING",
+       "note": "dressing a salad, a crab or a wound is preparing it"
+      },
+      {
+       "words": "fluffy stuff",
+       "at": 10,
+       "gives": "DOWN",
+       "note": "down is the soft, fluffy first plumage of birds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is getting soft material ready to be laid on the floor.",
+     "walkthrough": "In British slang to carpet someone is to reprimand them, from being called to stand on the carpet in front of the boss's desk.",
+     "definitionFit": "To carpet someone is to give them a severe scolding, so both name a stern reprimand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "carpeting"
+    }
    }
   },
   {

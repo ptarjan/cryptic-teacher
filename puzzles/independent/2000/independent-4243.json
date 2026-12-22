@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1039,14 +1040,58 @@
    },
    "length": 9,
    "clue": {
-    "text": "Bible is in Greek",
+    "text": "Inherited from ancestors, Bible is in Greek",
     "enumeration": "9"
    },
    "solution": "ATAVISTIC",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Bible is in Greek', gives only wordplay (AV and IS inside ATTIC); no word defines ATAVISTIC, so a word appears lost from the OCR and no reprint was found.",
-    "clue": "Bible is in Greek",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inherited from ancestors",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 35,
+       "note": "in means that one piece sits inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Greek",
+       "at": 38,
+       "gives": "ATTIC",
+       "note": "Attic is the ancient Greek dialect of Athens"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Bible",
+         "at": 26,
+         "gives": "AV",
+         "note": "AV is the Authorised Version, the King James Bible of 1611"
+        },
+        {
+         "words": "is",
+         "at": 32
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The scriptures handed down in the family are not in English.",
+     "definitionFit": "The Latin atavus was a remote forefather, so this describes a trait that goes back generations."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Greek"
+    }
    }
   },
   {
@@ -1446,14 +1491,59 @@
    },
    "length": 5,
    "clue": {
-    "text": "Minister against youth",
+    "text": "Minister against youth who flew, abandoning US",
     "enumeration": "5"
    },
    "solution": "VICAR",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Minister against youth', gives V for 'against' but no reading of 'youth' supplies ICAR; a word seems lost or misread in the OCR and no reprint was found.",
-    "clue": "Minister against youth",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Minister",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "against",
+       "at": 9,
+       "gives": "V",
+       "note": "V is short for versus, against"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "abandoning",
+         "at": 33,
+         "note": "to abandon something is to leave it behind, so a piece is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "youth who flew",
+         "at": 17,
+         "gives": "ICARUS",
+         "note": "Icarus flew on wings of wax and feathers until he went too near the sun"
+        },
+        {
+         "words": "US",
+         "at": 44
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician opposes a young man who took a plane out of America.",
+     "walkthrough": "'Minister' suggests a politician but is a churchman. The youth is from Greek myth, not a draft-dodger.",
+     "definitionFit": "This is the Church of England clergyman in charge of a parish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Minister"
+    }
    }
   },
   {

@@ -57,7 +57,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1035,10 +1036,45 @@
     "enumeration": "4"
    },
    "solution": "OSLO",
-   "annotationWithheld": {
-    "why": "Clue held as 'Anita's made a capital change': nothing connects Anita with OSLO. Probably an OCR loss for 'Christiania's' (the city's former name), but that is far beyond three letters and there is no scan to confirm it.",
-    "clue": "Anita's made a capital change",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "capital",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "made a",
+       "at": 8,
+       "note": "to make something is to form it afresh, and this begins the phrase that signals a new order of letters"
+      },
+      {
+       "text": "change",
+       "at": 23,
+       "note": "a change here is an alteration in the order of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Anita's",
+       "at": 0,
+       "gives": "LOOS",
+       "note": "Anita Loos was the American author of Gentlemen Prefer Blondes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman called Anita has brought about an excellent alteration.",
+     "walkthrough": "Anita is the writer Anita Loos. 'capital' looks like an adjective for the change but is a noun, with the signal on either side of it.",
+     "definitionFit": "This is the chief city and seat of government of Norway."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
    }
   },
   {
