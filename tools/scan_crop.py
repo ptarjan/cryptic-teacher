@@ -644,6 +644,29 @@ def from_pdf(pid, crops=None):
         return False
 
 
+def source_held(pid, cache=None, crops=None):
+    """Whether the page `pid`'s clue crop (<crops>/clues/<pid>.png, its tiles .t2.png ... and its .zoom.png) was cut from is
+    where crop() cuts it again: the Gale page PDF its marker (<pid>.box) names, in its series' Fetched folder, or the leaf its
+    verdict memo (<pid>.json) names, in the edition's folder. False when the marker or memo is missing or unreadable, and while
+    the share does not answer (nothing then says the page is gone, but nothing says it is there): the crop is not given up
+    on a doubt. grid_ocr_cache.evict_crops evicts a clue crop only where this is true; the .json, .box and .miss stay."""
+    cache, crops = cache or filer.CACHE, crops or filer.CROPS
+    if downloads.share_unreachable():
+        return False
+    d = crops / "clues"
+    try:
+        marker = json.loads((d / f"{pid}.box").read_text())
+        if isinstance(marker, dict):  # a Gale page PDF's cut (gale_crop)
+            name = marker["gale"]
+            series = pid.rsplit("-", 1)[0]
+            folders = [GALE_FOLDERS[series]] if series in GALE_FOLDERS else list(dict.fromkeys(GALE_FOLDERS.values()))
+            return any((downloads.GALE_CROSSWORDS / f / "Fetched" / name).is_file() for f in folders)
+        held = json.loads((d / f"{pid}.json").read_text())  # a reading's window of a leaf (_reading_crop)
+        return (cache / held["edition"] / f"leaf_{held['leaf']:04d}.jpg").is_file()
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+
+
 def zoom(pid, fractions, crops=None):
     """The path of the PNG of the region `fractions` (x0, y0, x1, y1, each 0-1 of the page) of `pid`'s Gale
     page PDF, at the scan's resolution (_cut); NoCrop says why not."""

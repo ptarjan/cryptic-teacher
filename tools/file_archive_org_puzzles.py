@@ -21885,34 +21885,45 @@ def crop_needed():
     return keep
 
 
-def crop_cap(delete=True, cap=None):
-    """grid_ocr_cache.evict_crops under crop_needed's keep: (bytes kept, [(path, bytes)] removed, how many crops
-    crop_needed left); with delete=False nothing is removed. The one owner of the cache's size limit (run once by
-    --crop-cap, hourly by crop_cap_tick)."""
-    import grid_ocr_cache
-    keep = crop_needed()
-    left = [0]
+def crop_kept():
+    """{folder: keep} for grid_ocr_cache.evict_crops: solutions' crop_needed, and clues' not-scan_crop.source_held (a clue crop
+    goes only where its page can cut it again; scan_crop is imported at the first crop asked about)."""
+    def clue_kept(path):
+        import scan_crop
+        return not scan_crop.source_held(os.path.basename(path)[:-len(".png")])
+    return {"solutions": crop_needed(), "clues": clue_kept}
 
-    def counted(path):
-        got = keep(path)
-        left[0] += bool(got)
-        return got
-    total, gone = grid_ocr_cache.evict_crops(grid_ocr_cache.CROP_CAP if cap is None else cap, counted, delete=delete)
-    return total, gone, left[0]
+
+def crop_cap(delete=True, cap=None):
+    """grid_ocr_cache.evict_crops under crop_kept: {folder: (bytes left, [(path, bytes)] removed)} and the number of
+    crops the keeps left; with delete=False nothing is removed; `cap` (bytes) stands for every folder's. The one owner of the
+    cache's size limit (run once by --crop-cap, hourly by crop_cap_tick)."""
+    import grid_ocr_cache
+    left = [0]
+    wrapped = {}
+    for folder, keep in crop_kept().items():
+        def counted(path, keep=keep):
+            got = keep(path)
+            left[0] += bool(got)
+            return got
+        wrapped[folder] = counted
+    caps = None if cap is None else {k: cap for k in grid_ocr_cache.CROP_CAPS}
+    return grid_ocr_cache.evict_crops(caps, wrapped, delete=delete), left[0]
 
 
 def crop_cap_tick():
-    """grid_ocr_cache.crop_cap_tick under crop_needed's keep: once an hour (its stamp is shared by every process of the
-    queue), from the queue's ledger flush. A failure is logged and leaves the queue alone."""
+    """grid_ocr_cache.crop_cap_tick under crop_kept: once an hour (its stamp is shared by every process of the queue), from the
+    queue's ledger flush. A failure is logged and leaves the queue alone."""
     import grid_ocr_cache
     try:
-        got = grid_ocr_cache.crop_cap_tick(crop_needed())
+        got = grid_ocr_cache.crop_cap_tick(crop_kept())
     except Exception as e:  # the cap is housekeeping: never stop a read for it
         print(f"crop cap: {e!r}", file=sys.stderr)
         return
-    if got is not None and got[1]:
-        print(f"crop cap: {len(got[1])} crops evicted ({sum(s for _, s in got[1]) / 1e9:.1f} GB), {got[0] / 1e9:.1f} GB kept",
-              file=sys.stderr)
+    for folder, (left, gone) in (got or {}).items():
+        if gone:
+            print(f"crop cap: {folder}: {len(gone)} crops evicted ({sum(s for _, s in gone) / 1e9:.1f} GB), {left / 1e9:.1f} GB kept",
+                  file=sys.stderr)
 
 
 def lone_answers(answers, grid, info, spared=()):
@@ -49990,18 +50001,18 @@ def main(argv=None):
                     help="list every puzzle this tool filed with a clue it would refuse now; write nothing")
     ap.add_argument("--crop-cap", choices=("list", "evict"),
                     help="keep the solution crop images under grid_ocr_cache.CROP_CAP now: list prints what would go, evict removes it")
+    ap.add_argument("--crop-cap-gb", type=float, help="with --crop-cap: this many GB for every folder, not CROP_CAPS' own")
     ap.add_argument("--match-canberra", action="store_true",
                     help="only name the Times puzzle each canberra file reprints")
     args = ap.parse_args(argv)
     if args.check_filed:
         return 1 if check_filed() else 0
     if args.crop_cap:
-        total, gone, kept = crop_cap(delete=args.crop_cap == "evict")
-        print(f"{'removed' if args.crop_cap == 'evict' else 'would remove'} {len(gone)} crops, "
-              f"{sum(s for _, s in gone) / 1e9:.2f} GB; {total / 1e9:.2f} GB left; {kept} crops kept for held puzzles' late reads")
-        return 0
-    if args.match_canberra:
-        match_canberra(args.source, write=not args.dry_run)
+        got, kept = crop_cap(delete=args.crop_cap == "evict", cap=None if args.crop_cap_gb is None else int(args.crop_cap_gb * 1e9))
+        for folder, (left, gone) in got.items():
+            print(f"{folder}: {'removed' if args.crop_cap == 'evict' else 'would remove'} {len(gone)} crops, "
+                  f"{sum(s for _, s in gone) / 1e9:.2f} GB; {left / 1e9:.2f} GB left")
+        print(f"{kept} crops older than the hour kept (solutions: held puzzle's late reads; clues: page not held)")
         return 0
     if args.mend_held:
         from fetch_puzzle import puzzle_paths, write_puzzle_file

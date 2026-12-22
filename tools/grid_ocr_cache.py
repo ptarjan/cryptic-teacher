@@ -22,6 +22,7 @@ import base64
 import hashlib
 import json
 import os
+import re
 import threading
 import time
 import types
@@ -363,55 +364,80 @@ def kept_probs(paths):
 # 0.7 MB each, 39,500 of them: 27 of the cache's 41 GB on 12-21, when the disk filled) is cut afresh from its page scan on every
 # read (read_solution), so a crop absent is cut again by the next read of its grid, to the same bytes. The readings of it are not
 # lost with it: this module's per-crop file is named by the sha256 of the crop's bytes (crop_scope), and so are the framed probabilities
-# (framed_paths); both are kept whole, and the re-cut crop (the same pixels, so the same name) finds them again. What is kept:
-# every JSON/npz reading (rapid, titles, solution_reads, grid_ocr, framed, cell_probs, near_strips, lost_text, reconstruct, retry),
-# the fetched copies (unfiled) and the Gale page cuts (clues: cut from a fetched PDF, slow to fetch again): only CROP_IMAGE_DIRS' images go.
+# (framed_paths); both are kept whole, and the re-cut crop (the same pixels, so the same name) finds them again. The clue crops
+# (CROP_ROOT/clues/<id>.png, <id>.t2.png ..., <id>.zoom.png: scan_crop's cuts of a Gale page PDF or of an archive.org leaf for the
+# annotator, 26 GB on the laptop on 12-22) are cut again by scan_crop.crop when the png is missing, whatever its .json/.box/.miss
+# memos say. What is kept: every JSON/npz reading (rapid, titles, solution_reads, grid_ocr, framed, cell_probs, near_strips,
+# lost_text, reconstruct, retry), the fetched copies (unfiled) and clues' json/box/miss: only CROP_CAPS' images go.
 CROP_ROOT = CROP_CACHE.parent
-#: The folders (under CROP_ROOT) of crop images re-cut from a page scan held elsewhere (file_archive_org_puzzles.page).
-CROP_IMAGE_DIRS = ("solutions",)
-#: The most the images of CROP_IMAGE_DIRS keep, in bytes (oldest read or cut first out); 8 GB.
-CROP_CAP = 8 * 10 ** 9
+#: {folder under CROP_ROOT: the most its crop images keep, in bytes}: images re-cut from a page scan held elsewhere
+#: (file_archive_org_puzzles.page for solutions; scan_crop's PDF or leaf for clues). Oldest read or cut first out.
+#: solutions 8 GB (a grid is read from its crop once per reader change and not again between). clues 8 GB: an annotation run
+#: reads its crop within minutes of the cut (annotate_check copies the first png, asks the model to Read the tiles from here), so
+#: a day of the annotator's own cuts (~1-2 GB) fits several times over; a reread of an older id re-cuts it from the PDF.
+CROP_CAPS = {"solutions": 8 * 10 ** 9, "clues": 8 * 10 ** 9}
+#: A crop read or cut within this many seconds is never evicted, whatever the cap: a run that was handed its path is still reading.
+CROP_MIN_AGE = 3600
 #: The seconds between two passes of crop_cap_tick (stamped by CROP_STAMP's mtime, so every process of the queue shares it).
 CROP_EVERY = 3600
 CROP_STAMP = CROP_ROOT / ".crop_cap_stamp"
+#: A crop's companions (scan_crop's tiles after the first, and a hand zoom) go and stay with its <id>.png: a crop whose
+#: .png is there is not cut again, so a tile gone alone would stay gone.
+_CROP_COMPANION = re.compile(r"(\.t\d+|\.zoom)?\.png$")
 
 
-def evict_crops(cap=CROP_CAP, keep=None, root=None, delete=True):
-    """(total bytes, [(path, bytes)] of the crop images it removed or, with delete=False, would remove): the images under
-    root/CROP_IMAGE_DIRS (root: CROP_ROOT) kept to `cap` bytes, the least recently read or cut (the later of a file's access and
-    modification time) first. `keep(path)` true leaves an image alone (it still counts toward the total): file_archive_org_puzzles'
-    crop_needed, the crops a held puzzle's late reads still ask for. A file that cannot be removed is left."""
-    root = Path(root or CROP_ROOT)
-    files = []
-    for name in CROP_IMAGE_DIRS:
+def evict_crops(caps=None, keep=None, root=None, delete=True, now=None, min_age=CROP_MIN_AGE):
+    """{folder: (bytes left, [(<id>.png path, bytes of it and its companions)] removed or, with delete=False, to remove)}: the crop
+    images of each folder of `caps` (CROP_CAPS: folder -> bytes; under root, CROP_ROOT) kept to its cap, the least recently read or
+    cut (the later of a file's access and modification time, a crop and its companions as one) first, none read or cut in the last
+    `min_age` seconds. `keep[folder](<id>.png path)` true leaves a crop alone though it is old; it still counts toward the total
+    (file_archive_org_puzzles.crop_kept: solutions' held late reads, clues' page not held anywhere else). A file that cannot be
+    removed is left (and not counted as freed)."""
+    root, now = Path(root or CROP_ROOT), time.time() if now is None else now
+    out = {}
+    for folder, cap in (CROP_CAPS if caps is None else caps).items():
+        groups = {}
         try:
-            with os.scandir(root / name) as it:
+            with os.scandir(root / folder) as it:
                 for e in it:
                     if e.name.endswith(".png"):
                         try:
                             st = e.stat()
                         except OSError:
                             continue
-                        files.append((max(st.st_atime, st.st_mtime), st.st_size, e.path))
+                        g = groups.setdefault(_CROP_COMPANION.sub("", e.name), [0, []])
+                        g[0] = max(g[0], st.st_atime, st.st_mtime)
+                        g[1].append((e.path, st.st_size))
         except OSError:
             continue
-    total = sum(f[1] for f in files)
-    out = []
-    if total <= cap:
-        return total, out
-    for _, size, path in sorted(files):
-        if total <= cap:
-            break
-        if keep is not None and keep(path):
-            continue
-        if delete:
-            try:
-                os.unlink(path)
-            except OSError:
+        total = sum(size for g in groups.values() for _, size in g[1])
+        gone = []
+        held = (keep or {}).get(folder)
+        for stem, (seen, files) in sorted(groups.items(), key=lambda kv: kv[1][0]):
+            if total <= cap or seen > now - min_age:
+                break
+            primary = str(root / folder / (stem + ".png"))
+            if held is not None and held(primary):
                 continue
-        total -= size
-        out.append((path, size))
-    return total, out
+            freed = 0
+            for path, size in files:
+                if not delete or _unlink(path):
+                    freed += size
+            total -= freed
+            gone.append((primary, freed))
+        out[folder] = (total, gone)
+    return out
+
+
+def _unlink(path):
+    """Whether `path` was removed (or already gone)."""
+    try:
+        os.unlink(path)
+    except FileNotFoundError:
+        return True
+    except OSError:
+        return False
+    return True
 
 
 def crop_cap_tick(keep=None, every=CROP_EVERY, now=None):
@@ -429,4 +455,4 @@ def crop_cap_tick(keep=None, every=CROP_EVERY, now=None):
         os.utime(CROP_STAMP, (now, now))
     except OSError:
         return None
-    return evict_crops(keep=keep)
+    return evict_crops(keep=keep, now=now)
