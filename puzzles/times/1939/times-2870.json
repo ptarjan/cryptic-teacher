@@ -58,11 +58,17 @@
     "answer": "RHYMES",
     "sure": 88,
     "flag": false
+   },
+   "21-across": {
+    "answer": "THRILLER",
+    "sure": 60,
+    "flag": true
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -162,14 +168,38 @@
    },
    "length": 4,
    "clue": {
-    "text": "Half your good",
+    "text": "Half your good health",
     "enumeration": "4"
    },
    "solution": "CHIN",
-   "annotationWithheld": {
-    "why": "Held as 'Half your good', which is cut short: the end of the clue (probably 'health', for half of the toast 'chin-chin') is missing.",
-    "clue": "Half your good",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "Half",
+       "at": 0,
+       "note": "only one of two equal parts is wanted, so the word is cut in the middle"
+      }
+     ],
+     "parts": [
+      {
+       "words": "your good health",
+       "at": 5,
+       "gives": "CHINCHIN",
+       "note": "...-... is an old British drinking toast, like cheers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is only fifty per cent well.",
+     "walkthrough": "'Your good health' is what you say as you raise a glass, not a medical matter. Nothing in the clue defines the word itself."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "health"
+    }
    }
   },
   {
@@ -302,14 +332,39 @@
    },
    "length": 4,
    "clue": {
-    "text": "Burns doesn't sing lore in start",
+    "text": "Burns doesn't start",
     "enumeration": "4"
    },
    "solution": "URNS",
-   "annotationWithheld": {
-    "why": "Held as 'Burns doesn't sing lore in start': garbled, with stray words run in from a neighbouring column; only 'Burns' without its start is recognisable.",
-    "clue": "Burns doesn't sing lore in start",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "doesn't start",
+       "at": 6,
+       "note": "without its start, a word loses its opening letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Burns",
+       "at": 0
+      },
+      {
+       "gives": "B"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Scottish poet never gets going.",
+     "walkthrough": "Burns looks like the poet Robert Burns, but only the letters of the name matter. Nothing in the clue defines the word itself."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Burns"
+    }
    }
   },
   {
@@ -368,14 +423,14 @@
    },
    "length": 6,
    "clue": {
-    "text": "Not a poem about changing sides two sailors but con words",
+    "text": "Not a poem about sailors but conversely",
     "enumeration": "6"
    },
    "solution": "ABODES",
    "annotationWithheld": {
-    "why": "Held as 'Not a poem about changing sides two sailors but con words': garbled, with 'changing sides' and 'words' run in from 2 down; the definition is lost.",
-    "clue": "Not a poem about changing sides two sailors but con words",
-    "recheck": "the page scan is now shown"
+    "why": "Scan reads 'Not a poem about sailors but conversely'. The parse is sound, ABS (sailors) about ODE (a poem), wordplay only, but 'Not ... but conversely' is one split container indicator and the wrongRole check refuses 'Not' on a container because the lexicon files it as a deletion word; no honest parse gives 'Not' another job.",
+    "clue": "Not a poem about sailors but conversely",
+    "answer": "ABODES"
    }
   },
   {
@@ -716,14 +771,43 @@
    },
    "length": 8,
    "clue": {
-    "text": "Wherein to find",
+    "text": "Wherein to find a sea horse",
     "enumeration": "8"
    },
    "solution": "SEASHORE",
-   "annotationWithheld": {
-    "why": "Held as 'Wherein to find', which is cut short: whatever was to be found (the rest of the clue) is missing, and nothing held leads to SEASHORE.",
-    "clue": "Wherein to find",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wherein to find a sea horse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Wherein to find a",
+       "at": 0,
+       "note": "the fodder's letters are to be found inside the result, in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sea horse",
+       "at": 18
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone wants to know where a small upright fish lives.",
+     "walkthrough": "The whole clue serves twice, as a loose description of a place by the water and as the wordplay.",
+     "definitionFit": "This is the land beside the ocean, a likely place to look for such a small marine creature."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wherein"
+    }
    }
   },
   {
@@ -824,14 +908,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "These are often with this out east heard behind closed doors",
+    "text": "These are often heard behind closed doors",
     "enumeration": "6"
    },
    "solution": "CAROLS",
-   "annotationWithheld": {
-    "why": "Held as 'These are often with this out east heard behind closed doors': the words 'with this out east' are strays run in from 1 across.",
-    "clue": "These are often with this out east heard behind closed doors",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These are often heard behind closed doors",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "These are often heard behind closed doors",
+       "at": 0,
+       "note": "the phrase suggests secret talks, but the doors are front doors in December, with the listeners indoors and the singers outside"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Confidential matters are discussed in private.",
+     "walkthrough": "'Behind closed doors' suggests secrecy; here it is only where the householders are while singers perform on the step.",
+     "definitionFit": "Christmas singers perform these outside houses, so the people indoors hear them through the front door."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "closed"
+    }
    }
   },
   {
@@ -892,14 +999,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "It makes shocking taking",
+    "text": "It makes shocking reading",
     "enumeration": "8"
    },
    "solution": "THRILLER",
-   "annotationWithheld": {
-    "why": "Held as 'It makes shocking taking': 'taking' is a stray run in from 5 across, and the last word of the clue is missing.",
-    "clue": "It makes shocking taking",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It makes shocking reading",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It makes shocking reading",
+       "at": 0,
+       "note": "the phrase usually condemns a report, but here the shocks are the pleasure of a certain kind of fiction"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A report or document is disgracefully bad.",
+     "walkthrough": "'Shocking' suggests something deplorable; take it literally, as giving the reader a jolt.",
+     "definitionFit": "It is a novel of crime or suspense, written to give its readers shocks."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shocking"
+    }
    }
   },
   {
@@ -992,14 +1122,36 @@
    },
    "length": 4,
    "clue": {
-    "text": "Kiss a long time love?",
+    "text": "Kiss a long time ago",
     "enumeration": "4"
    },
    "solution": "BUSS",
-   "annotationWithheld": {
-    "why": "Held as 'Kiss a long time love?': 'love?' is a stray run in from 10 across, and the last word of the clue is missing.",
-    "clue": "Kiss a long time love?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kiss a long time ago",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Kiss a long time ago",
+       "at": 0,
+       "note": "'a long time ago' dates the word, not the embrace: this is an old term for a kiss"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone remembers an embrace from the distant past.",
+     "walkthrough": "'A long time ago' is the setter's way of saying that the word itself is archaic.",
+     "definitionFit": "It is an archaic and dialect word for a smacking touch of the lips."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ago"
+    }
    }
   },
   {
@@ -1092,14 +1244,37 @@
    },
    "length": 4,
    "clue": {
-    "text": "It often gets bit at swallow it",
+    "text": "It often gets bit at the end",
     "enumeration": "4"
    },
    "solution": "REIN",
-   "annotationWithheld": {
-    "why": "Held as 'It often gets bit at swallow it': 'swallow it' is a stray run in from 20 down, and the end of the clue is missing.",
-    "clue": "It often gets bit at swallow it",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It often gets bit at the end",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It often gets bit at the end",
+       "at": 0,
+       "note": "'bit' looks like the past of 'bite', but it is a noun, the metal mouthpiece of a bridle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something like a pencil or a cigar has its tip chewed.",
+     "walkthrough": "'Bit' is a noun here, the piece of metal in a horse's mouth.",
+     "definitionFit": "This strap for guiding a horse is fastened to the metal mouthpiece at one end."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bit"
+    }
    }
   },
   {
@@ -1111,14 +1286,37 @@
    },
    "length": 4,
    "clue": {
-    "text": "The Poles are associated with this — principle or aren't they?",
+    "text": "The Poles are associated with this — or aren't they?",
     "enumeration": "4"
    },
    "solution": "AXIS",
-   "annotationWithheld": {
-    "why": "Held as 'The Poles are associated with this — principle or aren't they?': 'principle' is a stray run in from 22 down.",
-    "clue": "The Poles are associated with this — principle or aren't they?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Poles are associated with this — or aren't they?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The Poles are associated with this — or aren't they?",
+       "at": 0,
+       "note": "the North and South Poles lie at the ends of the line on which the Earth turns; the people of Poland stood apart from the pact of Germany and Italy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In May 1939, someone wonders whose side the people of Poland are on.",
+     "walkthrough": "The puzzle appeared in May 1939, months before the invasion of Poland, so the same word named both a geographer's line and the alliance of Hitler and Mussolini.",
+     "definitionFit": "The Earth spins about this line between its poles, while Poland was no partner of the German and Italian alliance of that name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Poles"
+    }
    }
   },
   {
