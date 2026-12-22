@@ -25,3 +25,8 @@ def test_puzzle_id_refuses_what_the_grammar_refuses():
         except AssertionError:
             continue
         raise AssertionError(bad)
+
+
+if __name__ == "__main__":
+    import _calls
+    _calls.run(globals())

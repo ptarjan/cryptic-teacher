@@ -94,7 +94,7 @@ def test_after_a_full_check_the_build_step_waits_for_the_deploy(monkeypatch):
     assert dispatch_pages.decide("o/r", "1", after_build=True)[0] is False
 
 
-def test_a_failed_lookup_starts_a_run(monkeypatch, capsys):
+def test_a_failed_lookup_starts_a_run(monkeypatch):
     def boom(repo, run_id, after_build=False):
         raise RuntimeError("api down")
     monkeypatch.setattr(dispatch_pages, "decide", boom)
@@ -104,3 +104,8 @@ def test_a_failed_lookup_starts_a_run(monkeypatch, capsys):
     assert len(started) == 1
     assert dispatch_pages.main(["o/r"]) == 0
     assert len(started) == 2
+
+
+if __name__ == "__main__":
+    import _calls
+    _calls.run(globals())

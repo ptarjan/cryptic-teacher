@@ -26,3 +26,8 @@ def test_clue_is_laid_with_the_longer_line():
 def test_misread_tail_is_not_laid():
     wide = (4031, [(3388, 4101, 3828, 4123, "21 A mischievous child reveals sbout")])
     assert not fa.edge_short_pairs([NARROW, wide])
+
+
+if __name__ == "__main__":
+    import _calls
+    _calls.run(globals())

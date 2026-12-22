@@ -34,3 +34,8 @@ def test_report_joins_and_summarises():
     assert rows["fable/high"]["first_check_pass"] == 1.0
     assert rows["opus/medium"]["first_check_pass"] == 0.0
     assert ab_report.arm_of("opus", "") == "opus/medium"
+
+
+if __name__ == "__main__":
+    import _calls
+    _calls.run(globals())

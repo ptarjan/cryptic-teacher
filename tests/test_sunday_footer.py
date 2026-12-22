@@ -24,3 +24,8 @@ def test_due_row():
     assert reason.due(row)
     row["edition"] = "GaleSundayTimes2005UKEnglish/2005-10-07"
     assert not reason.due(row)
+
+
+if __name__ == "__main__":
+    import _calls
+    _calls.run(globals())

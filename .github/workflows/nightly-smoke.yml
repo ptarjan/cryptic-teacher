@@ -29,6 +29,10 @@ jobs:
     timeout-minutes: 90
     strategy:
       fail-fast: false
+      # Half at a time: each holds a runner for about 50 minutes, GitHub gives the account 20 and starts this
+      # hours late, in the day. With all six and the two jobs below running, a push's tests waited up to
+      # 121 s for theirs (197c87b3882, 2026-12-22). Nobody waits for this one.
+      max-parallel: 3
       matrix:
         shard: [0, 1, 2, 3, 4, 5]
     defaults:

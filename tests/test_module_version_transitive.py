@@ -35,3 +35,8 @@ def test_unrelated_module_ignored(tmp_path, monkeypatch):
     files = {"a": "import b\n", "b": "", "z": "1\n"}
     v1 = _version(tmp_path, monkeypatch, files)
     assert v1 == _version(tmp_path, monkeypatch, {**files, "z": "2\n"})
+
+
+if __name__ == "__main__":
+    import _calls
+    _calls.run(globals())

@@ -161,3 +161,8 @@ def test_stopping_ends_the_step_so_it_fails(monkeypatch):
         assert child.wait(timeout=30) != 0
     finally:
         child.kill()
+
+
+if __name__ == "__main__":
+    import _calls
+    _calls.run(globals())

@@ -79,3 +79,8 @@ def test_due():
         assert not mod.due(row)
     finally:
         fa.specific_fix_reason, fa.under_overhang_cached = was, was_overhang
+
+
+if __name__ == "__main__":
+    import _calls
+    _calls.run(globals())

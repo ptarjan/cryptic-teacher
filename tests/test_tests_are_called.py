@@ -1,0 +1,56 @@
+"""Every tests/test_*.py calls the tests it defines.
+
+CI runs a test file as a plain script, not by pytest. Fourteen files defined test_* functions and called none
+(66 tests in thirteen of them, found 2026-12-22 when one would have caught a deploy that could not ship), and
+each passed for months. A file is fine when it hands its globals() to a loop (tests/_calls.py), runs unittest,
+or names each test somewhere outside its own definition.
+"""
+import ast
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+
+
+def uncalled(source):
+    """The tests `source` defines at its top level and never calls."""
+    tree = ast.parse(source)
+    tests = [n.name for n in tree.body if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name.startswith("test_")]
+    tests += [n.name for n in tree.body if isinstance(n, ast.ClassDef)
+              and any("TestCase" in ast.dump(base) for base in n.bases)]
+    if not tests:
+        return []
+    calls = [n for n in ast.walk(tree) if isinstance(n, ast.Call)]
+    # `_slices.start(__file__, globals())` cuts a script in parts and calls no test of its own.
+    cut = {id(a) for n in calls if getattr(n.func, "attr", "") == "start" for a in n.args}
+    if any(getattr(n.func, "id", "") in ("globals", "vars", "locals") and id(n) not in cut
+           or getattr(n.func, "attr", "") in ("TextTestRunner", "main")
+           and getattr(getattr(n.func, "value", None), "id", "") in ("unittest", "pytest") for n in calls):
+        return []
+    named = set()
+    for top in tree.body:
+        names = {n.id for n in ast.walk(top) if isinstance(n, ast.Name)}
+        named |= names - {getattr(top, "name", None)}
+    return [t for t in tests if t not in named]
+
+
+class Called(unittest.TestCase):
+    def test_every_file_calls_its_tests(self):
+        files = sorted(HERE.glob("test_*.py"))
+        self.assertGreater(len(files), 300)
+        dead = {f.name: u for f in files if (u := uncalled(f.read_text(encoding="utf-8")))}
+        self.assertEqual(dead, {}, "end each with `if __name__ == \"__main__\": _calls.run(globals())` (tests/_calls.py)")
+
+    def test_what_counts_as_called(self):
+        one = "def test_a():\n    pass\n"
+        self.assertEqual(uncalled(one), ["test_a"])
+        self.assertEqual(uncalled(one + "test_a()\n"), [])
+        self.assertEqual(uncalled(one + "def test_b():\n    pass\nfor t in (test_a,):\n    t()\n"), ["test_b"])
+        self.assertEqual(uncalled(one + "if __name__ == '__main__':\n    _calls.run(globals())\n"), [])
+        self.assertEqual(uncalled("import _slices; _slices.start(__file__, globals())\n" + one), ["test_a"])
+        self.assertEqual(uncalled("import unittest\nclass T(unittest.TestCase):\n    pass\n"), ["T"])
+        self.assertEqual(uncalled("def test_a():\n    test_a()\n"), ["test_a"], "a test that calls itself")
+
+
+if __name__ == "__main__":
+    unittest.main()

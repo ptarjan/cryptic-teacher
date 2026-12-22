@@ -44,3 +44,8 @@ def test_level():
             assert [r[4] for r in fa.merge_rows(col)] == ["but not eggs.", "23 As if in a word."]
     finally:
         fa._UNGLUE["on"] = on
+
+
+if __name__ == "__main__":
+    import _calls
+    _calls.run(globals())

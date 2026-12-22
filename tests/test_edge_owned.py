@@ -15,3 +15,8 @@ def test_clue_with_same_opening_words_is_left_alone():
 def test_clue_with_no_other_owner_is_laid_as_before():
     assert fa.edge_laid("The girl who upset", PAIRS) == "The girl who sickened if upset upset"
     assert fa.edge_laid("The girl who upset", PAIRS, [["some", "other", "clue"]]) == "The girl who sickened if upset upset"
+
+
+if __name__ == "__main__":
+    import _calls
+    _calls.run(globals())

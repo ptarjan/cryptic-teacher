@@ -22,3 +22,8 @@ def test_clear_gutter_stays_split_and_other_papers_are_untouched():
     assert len(fa.ft_lead_split(fa.GALE_FT, lines, GRID, LEAD)) == 4
     crossed = words(12)
     assert fa.ft_lead_split(fa.GALE, crossed, GRID, LEAD) == fa.lead_split(crossed, GRID, LEAD)
+
+
+if __name__ == "__main__":
+    import _calls
+    _calls.run(globals())

@@ -48,16 +48,21 @@ def test_weekly_run_fixed_reason_shapes():
     reason = fix_reasons.registered()["20261213_2359_weekly_run_fixed"]
     row = {"edition": "GaleTimes1999UKEnglish/1999-09-19", "inputs": "x", "readAt": "2026-11-07T21:38:17+00:00",
            "verdicts": [{"number": 601, "cause": "number-date-mismatch", "refused": "No 601 is not near the 3837 the date 1999-09-19 implies"}]}
-    assert fa.sunday_implied(D(1999, 9, 19), {3825: D(1999, 9, 5), 3827: D(1999, 9, 26)}) == 3826
+    assert fa.sunday_implied(D(1999, 9, 19), {3825: D(1999, 9, 12), 3827: D(1999, 9, 26)}) == 3826
     assert not reason.due(row)
 
 
 def test_stray_neighbour_set_aside_by_steady_held():
     # 3533 filed for 1994-06-19 (the page's 3553) is a spike off the run 3532 (01-23) .. 3559: not a witness
-    h = {3527 + i: D(1994, 1, 2) + datetime.timedelta(days=7 * i) for i in range(0, 34) if i not in (6, 7, 8, 9, 10, 11)}
+    h = {3529 + i: D(1994, 1, 2) + datetime.timedelta(days=7 * i) for i in range(0, 34) if i not in (6, 7, 8, 9, 10, 11)}
     h.pop(3553, None)
     h[3533] = D(1994, 6, 19)
     steady = fa.steady_held(h, fa.GALE_SUNDAY_TIMES)
     assert 3533 not in steady and 3532 in steady
     assert fa.placed(3535, D(1994, 2, 13), steady)[0] == 3535
     assert fa.sunday_count_off(3535, D(1994, 2, 13), steady) is None
+
+
+if __name__ == "__main__":
+    import _calls
+    _calls.run(globals())

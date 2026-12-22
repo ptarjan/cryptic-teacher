@@ -34,3 +34,8 @@ def test_the_cards_save_is_gated_on_the_drawn_count():
 def test_the_bar_is_small_enough_that_a_skipped_save_costs_little():
     bar = int(re.search(r"drawn \|\| '0'\) >= (\d+)", PAGES).group(1))
     assert 1 <= bar <= 40   # ~1s a card
+
+
+if __name__ == "__main__":
+    import _calls
+    _calls.run(globals())
