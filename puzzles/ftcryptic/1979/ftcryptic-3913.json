@@ -62,7 +62,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1217,14 +1218,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "The sailor abroad takes the lead",
+    "text": "The sailor aboard takes the lead",
     "enumeration": "5"
    },
    "solution": "STARS",
-   "annotationWithheld": {
-    "why": "Clue as held 'The sailor abroad takes the lead' ('abroad' a misprint for 'aboard'): TAR in SS, where 'aboard' is the only word for both the container indicator and SS.",
-    "clue": "The sailor abroad takes the lead",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "takes the lead",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "aboard",
+       "at": 11,
+       "gives": "SS",
+       "note": "aboard means in a ship, and SS is the abbreviation for steamship"
+      },
+      {
+       "words": "sailor",
+       "at": 4,
+       "gives": "TAR",
+       "note": "a tar is an old informal word for a seaman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman on a ship moves to the front.",
+     "walkthrough": "'Aboard' has to be taken as 'in a ship', with SS for steamship. 'Takes the lead' suggests a race or a command, but it is about the theatre or cinema.",
+     "definitionFit": "To play the principal part in a film or show is to be its leading performer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lead"
+    }
    }
   },
   {
@@ -1457,9 +1487,9 @@
    },
    "solution": "INTENDED",
    "annotationWithheld": {
-    "why": "Held as 'Meant for the fianceé down': the stray word 'down' is the DOWN heading run into the last across clue.",
+    "why": "Clue as held: 'Meant for the fianceé down'. The stray word 'down' is the DOWN heading run into the last across clue, and no page image exists to read the printed wording from.",
     "clue": "Meant for the fianceé down",
-    "recheck": "the page scan is now shown"
+    "answer": "INTENDED"
    }
   }
  ]

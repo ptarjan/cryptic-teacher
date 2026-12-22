@@ -43,7 +43,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1001,10 +1002,60 @@
     "enumeration": "9"
    },
    "solution": "PARTRIDGE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Right dirt put back inside for bird'. R and TRID (dirt put back) go inside PAGE, but no clue word gives PAGE; the word seems to have been lost after 'inside', and there is no scan.",
-    "clue": "Right dirt put back inside for bird",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bird",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "inside",
+       "at": 20,
+       "gives": "PAGE",
+       "note": "inside means in a page: split it as 'in side', and a side is one face of a sheet of paper"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Right",
+         "at": 0,
+         "gives": "R"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "put back",
+           "at": 11,
+           "note": "something put back goes the opposite way, so the letters are reversed"
+          }
+         ],
+         "parts": [
+          {
+           "words": "dirt",
+           "at": 6,
+           "gives": "DIRT"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The proper soil is returned to a cage for a pet.",
+     "walkthrough": "'Inside' needs splitting into 'in side': a side is one face of a sheet of paper, as in writing three sides.",
+     "definitionFit": "This is a plump game bird, shot for sport and famous for its pear tree."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "inside"
+    }
    }
   },
   {

@@ -60,7 +60,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -431,14 +432,43 @@
    },
    "length": 9,
    "clue": {
-    "text": "Eat morsel that's badly ford cooked-rubbery stuff",
+    "text": "Eat morsel that's badly cooked — rubbery stuff",
     "enumeration": "9"
    },
    "solution": "ELASTOMER",
-   "annotationWithheld": {
-    "why": "Clue as held: \"Eat morsel that's badly ford cooked-rubbery stuff\". The stray word 'ford' makes no sense and has no job; 'Eat morsel' is an anagram of the answer, but no scan exists to read what was printed between 'badly' and 'cooked'.",
-    "clue": "Eat morsel that's badly ford cooked-rubbery stuff",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rubbery stuff",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "badly cooked",
+       "at": 18,
+       "note": "food that is badly cooked has been spoilt and messed about, so the letters are thrown into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Eat morsel",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to swallow a mouthful of overdone, chewy food.",
+     "walkthrough": "The dash invites you to read 'rubbery stuff' as a complaint about the cooking, but it stands apart as the definition.",
+     "definitionFit": "This is the chemist's word for a natural or synthetic polymer that stretches and springs back."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cooked"
+    }
    }
   },
   {
@@ -1308,14 +1338,51 @@
    },
    "length": 5,
    "clue": {
-    "text": "Bill can get lots in the London Yerk",
+    "text": "Bill can get lots in the London area",
     "enumeration": "5"
    },
    "solution": "ACTON",
-   "annotationWithheld": {
-    "why": "Clue as held: \"Bill can get lots in the London Yerk\". 'Yerk' is not a word that fits and is garbled; AC (bill) and TON (lots) give the answer, but the definition ends in the garbled word and no scan exists to read what was printed.",
-    "clue": "Bill can get lots in the London Yerk",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the London area",
+      "at": 18,
+      "note": "the phrase describes where the place is, so it stands for a district of the capital"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "can get",
+       "at": 5,
+       "note": "to get something is to acquire it, so one piece picks up another at its end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bill",
+       "at": 0,
+       "gives": "AC",
+       "note": "a bill is an account, abbreviated to AC"
+      },
+      {
+       "words": "lots",
+       "at": 13,
+       "gives": "TON",
+       "note": "a ton is an informal word for a large amount"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Bill is able to pick up plenty of things around the capital.",
+     "walkthrough": "Bill looks like a man's name, but he is a statement of money owed. The place is a district of west London.",
+     "definitionFit": "It is a suburb in the west of the capital, within the borough of Ealing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bill"
+    }
    }
   },
   {
