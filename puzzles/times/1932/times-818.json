@@ -68,7 +68,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -925,15 +926,32 @@
    },
    "length": 8,
    "clue": {
-    "text": "Coy limbs",
+    "text": "Coy limbs (anag.).",
     "enumeration": "8",
     "countFrom": "grid"
    },
    "solution": "SYMBOLIC",
-   "annotationWithheld": {
-    "why": "Coy limbs. The two words are an anagram of the answer, but the clue as held has neither an anagram indicator nor a definition; a label such as '(anag.)' may have been lost, and no page image exists to check.",
-    "clue": "Coy limbs",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 11,
+       "note": "anag. is short for anagram, a plain instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Coy limbs",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1376,15 +1394,54 @@
    },
    "length": 5,
    "clue": {
-    "text": "The fisherman gives way to fisherman rage ' when he drops a letter",
+    "text": "The fisherman gives way to rage when he drops a letter.",
     "enumeration": "5",
     "countFrom": "grid"
    },
    "solution": "ANGER",
-   "annotationWithheld": {
-    "why": "The fisherman gives way to fisherman rage ' when he drops a letter. A second 'fisherman' and a stray quotation mark have been run into the clue, and no page image exists to show how it was printed.",
-    "clue": "The fisherman gives way to fisherman rage ' when he drops a letter",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rage",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "gives way to",
+       "at": 14,
+       "note": "to give way to something is to be replaced by it, so the first word turns into another"
+      },
+      {
+       "text": "when he drops a letter",
+       "at": 32,
+       "note": "to drop a letter is to lose it, so one character goes from the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The fisherman",
+       "at": 0,
+       "gives": "ANGLER",
+       "note": "an angler fishes with a rod and line"
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man out fishing loses his temper when some post slips from his hand.",
+     "walkthrough": "'Drops a letter' suggests the post, but it is a letter of the alphabet that goes.",
+     "definitionFit": "Both words mean a strong feeling of fury."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "letter"
+    }
    }
   },
   {
@@ -1441,10 +1498,33 @@
     "countFrom": "grid"
    },
    "solution": "INSTANCE",
-   "annotationWithheld": {
-    "why": "Nine cats are a case in point. The letters of 'Nine cats' are exactly those of the answer, but no word in the clue as held signals an anagram ('are' only links), and no page image exists to show whether one was lost.",
-    "clue": "Nine cats are a case in point.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a case in point",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Nine cats",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group of nine cats is held up as a good example of something.",
+     "walkthrough": "Modern clues must signal an anagram, but this early Times clue does not. 'A case in point' is a set phrase, so the animals are the part to work on.",
+     "definitionFit": "Each is an example that illustrates what is being discussed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "cats"
+    }
    }
   },
   {
@@ -1685,10 +1765,32 @@
     "countFrom": "grid"
    },
    "solution": "LARGESSE",
-   "annotationWithheld": {
-    "why": "S. The clue as held is a single letter. A capital S could be read as 'large ess', but that leaves the answer's last letter unexplained and there is no definition; no page image exists to show whether words are missing.",
-    "clue": "S.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "S.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "S",
+       "at": 0,
+       "note": "describe the letter as it is printed: say its size, then the name of the letter as it is spelt out"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A capital letter is a big one, and the letter's name is spelt 'ess'. That gives the shorter spelling of the word; the grid uses the French form with a final E.",
+     "definitionFit": "Describing the capital letter by its size and name gives the word for generous giving."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "S"
+    }
    }
   },
   {
@@ -1700,15 +1802,38 @@
    },
    "length": 8,
    "clue": {
-    "text": "They find most people too sharp for them down.",
+    "text": "They find most people too sharp for them.",
     "enumeration": "8",
     "countFrom": "grid"
    },
    "solution": "NATURALS",
-   "annotationWithheld": {
-    "why": "They find most people too sharp for them down. The word 'down' at the end is stray text, probably the heading of the Down column run into the clue, and no page image exists to read the clue from.",
-    "clue": "They find most people too sharp for them down.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They find most people too sharp for them.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They find most people too sharp for them",
+       "at": 0,
+       "note": "'sharp' is both quick-witted and a term in music, and one word names both simpletons and notes that have not been raised"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some dull people feel that nearly everyone is cleverer than they are.",
+     "walkthrough": "In old use the word means people born simple-minded, whom most others outwit. In music the same word names notes that are neither sharp nor flat.",
+     "definitionFit": "It is an old word for simpletons, whom others easily outwit, and for musical notes that are not sharp."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sharp"
+    }
    }
   }
  ]

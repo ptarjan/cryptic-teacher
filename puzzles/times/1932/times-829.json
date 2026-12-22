@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -180,15 +181,54 @@
    },
    "length": 6,
    "clue": {
-    "text": "Who goes up to the",
+    "text": "Who goes up to the station? Not little Susan.",
     "enumeration": "6",
     "countFrom": "grid"
    },
    "solution": "EUSTON",
-   "annotationWithheld": {
-    "why": "Who goes up to the (6): the clue is cut short in the feed after 'the'; EUSTON is a London rail terminus, but the defining words are missing",
-    "clue": "Who goes up to the",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the station",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Who goes up to",
+       "at": 0,
+       "note": "in a down light, going up means the letters climb the column, so they are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Not",
+         "at": 28
+        },
+        {
+         "words": "little Susan",
+         "at": 32,
+         "gives": "SUE",
+         "note": "Sue is the short, familiar form of Susan"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks who is off to the railway station, and it is not young Susan.",
+     "walkthrough": "The second sentence looks like an answer to the first, but it supplies the letters. Euston is a main-line railway terminus in London.",
+     "definitionFit": "This London terminus is where trains for the north-west of England start."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Not"
+    }
    }
   },
   {
@@ -1011,10 +1051,38 @@
     "countFrom": "grid"
    },
    "solution": "STAID",
-   "annotationWithheld": {
-    "why": "First aid without a tree: no reading of 'First', 'aid' and 'without a tree' yields STAID, and no word defines sober or sedate; the clue appears garbled in the feed",
-    "clue": "First aid without a tree.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 10,
+       "note": "being without something means lacking it, so those letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "First aid",
+       "at": 0
+      },
+      {
+       "words": "a tree",
+       "at": 18,
+       "gives": "FIR",
+       "note": "a fir is an evergreen conifer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is patched up after an accident with no tree in sight.",
+     "walkthrough": "'First aid' is not a synonym to be found but the raw letters. The clue has no definition, as old Times clues sometimes do not."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "First"
+    }
    }
   },
   {
@@ -1026,15 +1094,38 @@
    },
    "length": 7,
    "clue": {
-    "text": "State of a don over 20. A K A R E R",
+    "text": "State of a don over 20.",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "ASININE",
-   "annotationWithheld": {
-    "why": "State of a don over 20. A K A R E R: the clue is garbled in the feed (a string of stray letters) and no parse gives ASININE",
-    "clue": "State of a don over 20. A K A R E R",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "State of a don over 20.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "State of a don over 20",
+       "at": 0,
+       "note": "20 is the light at that number, not an age: write its answer under 'don' in a column and the two run together as the name of some animals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A university teacher past the age of twenty is in some condition.",
+     "walkthrough": "Solve 20 down first. The beasts you then get below 'don' are a byword for stupidity, and the clue wants the adjective for being like them.",
+     "definitionFit": "It describes a foolish, stubborn condition like that of the long-eared beasts the clue spells out."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "20"
+    }
    }
   },
   {
@@ -1051,9 +1142,44 @@
     "countFrom": "grid"
    },
    "solution": "TART",
-   "annotationWithheld": {
-    "why": "It would have been startling as David's missile: TART sits inside SLING (David's missile) to give 'startling', a reverse-container idea, but 'startling' both shows the letters and is the result, and no word defines the answer",
-    "clue": "It would have been startling as David's missile."
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "It would have been",
+       "at": 0,
+       "note": "this says what the entry would turn into with something added, so work back by taking that addition away"
+      },
+      {
+       "text": "as",
+       "at": 29,
+       "note": "as marks the role played by the extra part, the one to be removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "startling",
+       "at": 19,
+       "note": "the longer word that the entry would become, used here letter for letter"
+      },
+      {
+       "words": "David's missile",
+       "at": 32,
+       "gives": "SLING",
+       "note": "David killed Goliath with a stone from a sling; strictly that is the weapon, not the missile"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The shot that David aimed at the giant would have caused a shock.",
+     "walkthrough": "The entry sits in the middle of 'startling', with David's weapon split around it. No word of the clue defines the answer, as sometimes happens in old Times puzzles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "startling"
+    }
    }
   },
   {
@@ -1273,15 +1399,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "Singularly you leave 20. thousands.",
+    "text": "Singularly you leave thousands.",
     "enumeration": "5",
     "countFrom": "grid"
    },
    "solution": "SANDS",
-   "annotationWithheld": {
-    "why": "Singularly you leave 20. thousands: the wordplay is THOUSANDS less THOU, but '20.' is garbled in the feed and no clue word defines the answer",
-    "clue": "Singularly you leave 20. thousands.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "leave",
+       "at": 15,
+       "note": "to leave is to go away, so these letters depart from the longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "thousands",
+       "at": 21
+      },
+      {
+       "words": "Singularly you",
+       "at": 0,
+       "gives": "THOU",
+       "note": "thou is the old singular form of you"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You alone, in some remarkable way, walk out on a crowd of thousands.",
+     "walkthrough": "'Singularly' is a point of grammar: 'you' when speaking to one person, in older English. The clue has no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Singularly"
+    }
    }
   },
   {

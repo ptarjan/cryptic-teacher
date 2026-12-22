@@ -56,7 +56,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -588,15 +589,45 @@
    },
    "length": 4,
    "clue": {
-    "text": "No owl though hoot.",
+    "text": "No owl though productive of a hoot.",
     "enumeration": "4",
     "countFrom": "grid"
    },
    "solution": "OTHO",
-   "annotationWithheld": {
-    "why": "Clue as held: 'No owl though hoot.' The answer is an anagram of 'hoot', but no word of the clue signals an anagram; the clue may have lost words",
-    "clue": "No owl though hoot.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No owl",
+      "at": 0,
+      "note": "this only says what he is not: he was a man, a Roman emperor"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "though productive of a",
+       "at": 7,
+       "note": "to be productive of something is to yield it, so the letters of one can be reworked into the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hoot",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something that is not an owl still manages to hoot.",
+     "walkthrough": "Otho was emperor of Rome for three months in AD 69. The definition says only that he was not a bird, so the hoot has to do the work.",
+     "definitionFit": "He was a Roman emperor who reigned briefly in AD 69, so he was certainly not a bird."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "hoot"
+    }
    }
   },
   {
@@ -693,15 +724,51 @@
    },
    "length": 7,
    "clue": {
-    "text": "The fun's the wrong way round, but we don't get fed",
+    "text": "The fun's the wrong way round, but we don't get fed up with it.",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "SNUFFED",
-   "annotationWithheld": {
-    "why": "Clue as held: 'The fun's the wrong way round, but we don't get fed'. FUNS reversed plus FED gives the letters, but there is no definition and 'but we don't get' has no job; the end of the clue seems to be cut short",
-    "clue": "The fun's the wrong way round, but we don't get fed",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "the wrong way round",
+         "at": 10,
+         "note": "the wrong way round means turned about, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The fun's",
+         "at": 0,
+         "gives": "FUNS",
+         "note": "only the word fun's is used, letter for letter, with its apostrophe dropped"
+        }
+       ]
+      },
+      {
+       "words": "but we don't get fed up with it",
+       "at": 31,
+       "gives": "FED",
+       "note": "fed is used as it stands: in a down light, not getting it 'up' means it is not turned over"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The entertainment has gone wrong, but nobody is bored by it.",
+     "walkthrough": "'Fed up' is split: the setter tells you that 'fed', unlike the fun, does not go up. The clue has no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -940,15 +1007,34 @@
    },
    "length": 7,
    "clue": {
-    "text": "A with age, tip one gets",
+    "text": "A tip one gets with age.",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "WRINKLE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'A with age, tip one gets'. Its words are out of order (it probably read 'A tip one gets with age', a double definition), and no scan shows the printed order",
-    "clue": "A with age, tip one gets",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A tip",
+      "at": 0,
+      "meaning": "a useful hint or clever dodge, an old informal sense of the word"
+     },
+     {
+      "text": "one gets with age",
+      "at": 6,
+      "meaning": "a line that appears on the skin as the years pass"
+     }
+    ],
+    "explanation": {
+     "surface": "Old people can expect to be given a gratuity.",
+     "walkthrough": "It reads as one remark, but 'A tip' stands by itself and has nothing to do with money.",
+     "definitionFit": "It is an informal word for a handy hint, and also a crease in the skin of older people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tip"
+    }
    }
   },
   {
@@ -1244,14 +1330,44 @@
    },
    "length": 4,
    "clue": {
-    "text": "So it must precede",
+    "text": "So it must precede harvest.",
     "enumeration": "4",
     "countFrom": "grid"
    },
    "solution": "WING",
-   "annotationWithheld": {
-    "why": "Clue as held: 'So it must precede'. SO before the answer makes SOWING, but the clue has no definition and stops after 'precede' without its full stop, so its last words (such as 'harvest') seem to be missing",
-    "clue": "So it must precede"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "it",
+       "at": 3,
+       "note": "it stands for the entry, which comes straight after the clue's first word; so take that word off the front of the whole"
+      }
+     ],
+     "parts": [
+      {
+       "words": "must precede harvest",
+       "at": 6,
+       "gives": "SOWING",
+       "note": "sowing has to be done before any crop can be gathered"
+      },
+      {
+       "words": "So",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One farm job must be finished before the crops are brought in.",
+     "walkthrough": "Read 'So it' as an instruction: 'So' followed by the entry gives what a farmer does before harvest. The clue has no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "So"
+    }
    }
   },
   {
