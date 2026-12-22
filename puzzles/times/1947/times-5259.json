@@ -50,7 +50,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -932,14 +933,46 @@
    },
    "length": 5,
    "clue": {
-    "text": "The part of seventeen which is not seen ().. about the butter",
+    "text": "The part of seventeen which is not seen",
     "enumeration": "5"
    },
    "solution": "EVENT",
-   "annotationWithheld": {
-    "why": "Held as 'The part of seventeen which is not seen ().. about the butter': the stray words '().. about the butter' ran in from 23 down (SEVENTEEN less SEEN gives EVENT).",
-    "clue": "The part of seventeen which is not seen ().. about the butter",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "The part of",
+       "at": 0,
+       "note": "only a portion of the letters is wanted, so some must go"
+      },
+      {
+       "text": "which is not",
+       "at": 22,
+       "note": "a negative that rules letters out, so they are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "seventeen",
+       "at": 12
+      },
+      {
+       "words": "seen",
+       "at": 35
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something about a teenager's age stays out of sight.",
+     "walkthrough": "No word defines the answer. The letters to cross out are not together: one comes from the front, three from the back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "seen"
+    }
    }
   },
   {

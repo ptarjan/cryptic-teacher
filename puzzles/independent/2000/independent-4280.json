@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -464,14 +465,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "writers, in abridged series",
+    "text": "English poet, and other writers, in abridged series",
     "enumeration": "7"
    },
    "solution": "SPENSER",
-   "annotationWithheld": {
-    "why": "Clue as held, 'writers, in abridged series (7)', starts in lower case and lacks its definition (presumably 'Poet' or similar): PENS in SER gives the letters, but the defining word is missing from the OCR and no reprint was found.",
-    "clue": "writers, in abridged series",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "English poet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 33,
+       "note": "one piece is contained by the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "abridged series",
+       "at": 36,
+       "gives": "SER",
+       "note": "ser is the abbreviation of series"
+      },
+      {
+       "words": "other writers",
+       "at": 18,
+       "gives": "PENS",
+       "note": "pens are things that write"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several authors, a poet among them, appear in a shortened set of programmes.",
+     "walkthrough": "'Other writers' suggests more authors, but these are the writing implements.",
+     "definitionFit": "Edmund, the Elizabethan author of The Faerie Queene, was one of England's great poets."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "writers"
+    }
    }
   },
   {

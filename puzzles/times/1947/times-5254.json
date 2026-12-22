@@ -65,7 +65,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1247,14 +1248,45 @@
    },
    "length": 8,
    "clue": {
-    "text": "Flowery invocation lover of natation lover of natation",
+    "text": "Flowery invocation of a lover of natation",
     "enumeration": "8"
    },
    "solution": "OLEANDER",
-   "annotationWithheld": {
-    "why": "Flowery invocation lover of natation lover of natation: the parse is O + LEANDER, but the scan runs 'lover of natation' twice, one a stray repeat, and a joining word seems lost.",
-    "clue": "Flowery invocation lover of natation lover of natation",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flowery",
+      "at": 0,
+      "note": "an adjective standing in for the plant itself, a shrub grown for its blooms"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "invocation",
+       "at": 8,
+       "gives": "O",
+       "note": "O is the poetic cry used when calling on someone, as in 'O Romeo'"
+      },
+      {
+       "words": "a lover of natation",
+       "at": 22,
+       "gives": "LEANDER",
+       "note": "in Greek legend Leander swam the Hellespont each night to reach Hero, so he was a lover who swam"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A swimming enthusiast makes an over-ornate appeal to the gods.",
+     "walkthrough": "Natation is swimming. 'Lover' means a sweetheart, not merely someone keen on the water.",
+     "definitionFit": "This evergreen Mediterranean shrub is grown for its showy pink or white blooms."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Flowery"
+    }
    }
   }
  ]

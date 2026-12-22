@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -486,10 +487,39 @@
     "enumeration": "5"
    },
    "solution": "UNDER",
-   "annotationWithheld": {
-    "why": "'Blundered but lost no blood' (5) for UNDER: BLUNDERED less B, L, E, D gives the letters, but no clue word defines UNDER and 'blood' does not give BLED",
-    "clue": "Blundered but lost no blood",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "but",
+       "at": 10,
+       "note": "except for, so some letters are left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Blundered",
+       "at": 0
+      },
+      {
+       "words": "lost no blood",
+       "at": 14,
+       "gives": "BLED",
+       "note": "to lose blood is to have bled; 'no' says that this word is absent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone made a mistake but came away without a wound.",
+     "walkthrough": "No word defines the answer. The letters to remove come in pairs, two from the front and two from the back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "blood"
+    }
    }
   },
   {

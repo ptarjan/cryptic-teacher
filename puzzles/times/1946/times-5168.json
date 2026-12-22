@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -66,14 +67,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "_ Walter's not in good shape",
+    "text": "Walter's not in good shape",
     "enumeration": "7"
    },
    "solution": "WASTREL",
-   "annotationWithheld": {
-    "why": "Clue held as '_ Walter's not in good shape': the anagram of WALTERS gives the answer, but the opening word that should define it is missing from the feed.",
-    "clue": "_ Walter's not in good shape",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Walter's not in good shape",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "not in good shape",
+       "at": 9,
+       "note": "out of condition or misshapen, so the letters lose their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Walter's",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Poor Walter is unfit or unwell.",
+     "walkthrough": "The whole clue serves twice: it gives the anagram, and it describes the sort of man Walter has become.",
+     "definitionFit": "An idle good-for-nothing who has squandered his life could be said to be in a poor state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shape"
+    }
    }
   },
   {
@@ -884,10 +914,38 @@
     "enumeration": "7"
    },
    "solution": "SWAGGER",
-   "annotationWithheld": {
-    "why": "Clue held as 'Not dried, but raw, eggs reconstituted': the anagram of RAW EGGS gives the answer, but no word left ('Not dried') defines swagger, so the definition appears misread in the OCR.",
-    "clue": "Not dried, but raw, eggs reconstituted",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reconstituted",
+       "at": 25,
+       "note": "made up again in a new form, so the letters are rebuilt in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Not dried, but raw",
+       "at": 0,
+       "gives": "RAW",
+       "note": "raw means uncooked and untreated, the reverse of dried"
+      },
+      {
+       "words": "eggs",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook compares fresh eggs with the powdered sort.",
+     "walkthrough": "No word defines the answer. Dried egg powder, mixed with water, was a staple of British rationing in the 1940s."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reconstituted"
+    }
    }
   },
   {

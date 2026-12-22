@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1024,14 +1025,54 @@
    },
    "length": 9,
    "clue": {
-    "text": "Confused, came in to vote",
+    "text": "Confused, I came in to vote",
     "enumeration": "9"
    },
    "solution": "POLEMICAL",
-   "annotationWithheld": {
-    "why": "Clue as held 'Confused, came in to vote' (9): POLL around an anagram of CAME gives only eight letters; POLEMICAL needs EMICA inside POLL, so an I is missing from the held fodder and no print or search supplies it",
-    "clue": "Confused, came in to vote",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in to",
+       "at": 17,
+       "note": "one set of letters goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vote",
+       "at": 23,
+       "gives": "POLL",
+       "note": "a poll is a vote or election"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Confused",
+         "at": 0,
+         "note": "muddled up, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I came",
+         "at": 10
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bewildered elector turned up at the polling station.",
+     "walkthrough": "No word defines the answer: the wordplay takes up the whole clue."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "came"
+    }
    }
   },
   {
