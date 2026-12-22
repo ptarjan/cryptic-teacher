@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -30,14 +31,42 @@
    },
    "length": 9,
    "clue": {
-    "text": "New ring for me? That comes of better.",
+    "text": "New ring for me? That comes of doing better.",
     "enumeration": "9"
    },
    "solution": "REFORMING",
-   "annotationWithheld": {
-    "why": "Clue as held 'New ring for me? That comes of better.' anagrams RING FOR ME, but 'That comes of better' is not a definition of the -ING answer; a word looks lost in OCR.",
-    "clue": "New ring for me? That comes of better.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "doing better",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "New",
+       "at": 0,
+       "note": "new can mean fresh or altered, so the letters take on a different arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ring for me",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hopeful of an engagement ring is told it is the reward for improved behaviour.",
+     "walkthrough": "The question mark makes 'New ring for me?' sound like a request for jewellery.",
+     "definitionFit": "Someone who gives up bad habits is improving their conduct."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ring"
+    }
    }
   },
   {
@@ -1174,14 +1203,37 @@
    },
    "length": 9,
    "clue": {
-    "text": "Every second is; needed here.",
+    "text": "Every second is needed here.",
     "enumeration": "9"
    },
    "solution": "ALTERNATE",
-   "annotationWithheld": {
-    "why": "Clue as held 'Every second is; needed here. (9)' is garbled after 'is'; no parse fits the text as held.",
-    "clue": "Every second is; needed here.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Every second is needed here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Every second is needed here",
+       "at": 0,
+       "note": "'second' is not a unit of time but the one after the first: take one, skip one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Time is so short that not a moment can be wasted.",
+     "walkthrough": "'Every second' sounds like a race against the clock; read it as 'every other one'.",
+     "definitionFit": "Things picked this way are every other one in a series, as in meeting on every second Tuesday."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "second"
+    }
    }
   }
  ]

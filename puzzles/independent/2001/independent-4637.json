@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -301,14 +302,54 @@
    },
    "length": 7,
    "clue": {
-    "text": "Helicopter seen from",
+    "text": "Helicopter seen from church, one on corner",
     "enumeration": "7"
    },
    "solution": "CHINOOK",
-   "annotationWithheld": {
-    "why": "Clue held as 'Helicopter seen from (7)' is cut short: the words after 'from' are missing and no search found the full clue",
-    "clue": "Helicopter seen from",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Helicopter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 33,
+       "note": "on means resting above, and in a down entry the upper piece comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "church",
+       "at": 21,
+       "gives": "CH"
+      },
+      {
+       "words": "one",
+       "at": 29,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "corner",
+       "at": 36,
+       "gives": "NOOK",
+       "note": "a nook is a secluded corner"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An aircraft is spotted by someone at a church standing on a street corner.",
+     "definitionFit": "It is the large twin-rotor transport aircraft flown by the RAF and the US Army."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "corner"
+    }
    }
   },
   {
@@ -901,10 +942,55 @@
     "enumeration": "8"
    },
    "solution": "AQUANAUT",
-   "annotationWithheld": {
-    "why": "Clue held as 'Pearl possibly sought by this one as aunt gets worried (8)': an anagram of 'aunt' leaves AQUA unaccounted for, and 'as' cannot give it; the OCR may have lost a word",
-    "clue": "Pearl possibly sought by this one as aunt gets worried",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pearl possibly sought by this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one",
+       "at": 30,
+       "gives": "A",
+       "note": "one is the indefinite article, a"
+      },
+      {
+       "words": "as",
+       "at": 34,
+       "gives": "QUA",
+       "note": "qua is a Latin borrowing meaning in the capacity of"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "gets worried",
+         "at": 42,
+         "note": "to worry something is to harass it and pull it about, so letters are disturbed from their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "aunt",
+         "at": 37
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A niece or nephew goes looking for a pearl while an anxious relative frets.",
+     "walkthrough": "The definition stops at 'this': 'one' and 'as' look like filler but each gives letters.",
+     "definitionFit": "A skin diver swims underwater with breathing gear, and could be hunting for pearls down there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "as"
+    }
    }
   },
   {

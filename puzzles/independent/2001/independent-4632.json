@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1243,15 +1244,55 @@
    },
    "length": 6,
    "clue": {
-    "text": "Feeble in church? On",
+    "text": "Feeble in church? On the contrary, forceful",
     "enumeration": "6",
     "countFrom": "grid"
    },
    "solution": "PUNCHY",
-   "annotationWithheld": {
-    "why": "Held as 'Feeble in church? On': the clue is cut short. The wordplay is PUNY round CH, with 'On' presumably starting 'On the contrary', and the definition is missing.",
-    "clue": "Feeble in church? On",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "forceful",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in signals that one piece is contained by another"
+      },
+      {
+       "text": "On the contrary",
+       "at": 18,
+       "note": "on the contrary turns the statement about, so the container and the contained change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Feeble",
+       "at": 0,
+       "gives": "PUNY",
+       "note": "puny means weak and undersized"
+      },
+      {
+       "words": "church",
+       "at": 10,
+       "gives": "CH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone thought weak at worship turns out to be full of vigour.",
+     "walkthrough": "'On the contrary' seems only to contrast feeble with forceful, but it also swaps which piece is inside which.",
+     "definitionFit": "A piece of writing or a speech with this quality has real impact and vigour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "contrary"
+    }
    }
   },
   {
@@ -1568,14 +1609,46 @@
    },
    "length": 4,
    "clue": {
-    "text": "a lot of analysis",
+    "text": "Form of poker requiring a lot of analysis",
     "enumeration": "4"
    },
    "solution": "STUD",
-   "annotationWithheld": {
-    "why": "Held as 'a lot of analysis': the start of the clue is missing. The wordplay is STUDY without its last letter, and no word left defines STUD.",
-    "clue": "a lot of analysis",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Form of poker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "a lot of",
+       "at": 24,
+       "note": "a lot of something is most of it but not all, so the final letter is left off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "analysis",
+       "at": 33,
+       "gives": "STUDY",
+       "note": "a study is a detailed examination of a subject"
+      },
+      {
+       "gives": "Y"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A card game calls for a great deal of careful thought.",
+     "definitionFit": "It is a version of the card game in which some cards are dealt face up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lot"
+    }
    }
   },
   {

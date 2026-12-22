@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -633,15 +634,50 @@
    },
    "length": 8,
    "clue": {
-    "text": "Game's over, grabbed by the champions. French",
+    "text": "Game's over, grabbed by the French",
     "enumeration": "8"
    },
    "solution": "LACROSSE",
-   "annotationWithheld": {
-    "why": "Clue as held: \"Game's over, grabbed by the champions. French\". The wordplay is ACROSS (over) in LE (the French), so the stray word 'champions.' has run in from a neighbouring column between 'the' and 'French'; no scan exists to confirm the printed clue.",
-    "clue": "Game's over, grabbed by the champions. French",
-    "answer": "LACROSSE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "grabbed by",
+       "at": 13,
+       "note": "something grabbed is held in another's grip, so one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the French",
+       "at": 24,
+       "gives": "LE",
+       "note": "le is a French word for the"
+      },
+      {
+       "words": "over",
+       "at": 7,
+       "gives": "ACROSS",
+       "note": "over can mean from one side to the other"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A match has finished and France has snatched the win.",
+     "walkthrough": "'Game's over' sounds like the final whistle, but the 's is only a joining 'is' and 'over' gives letters.",
+     "definitionFit": "It is a team sport played with a ball and long-handled netted sticks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -1178,15 +1214,43 @@
    },
    "length": 6,
    "clue": {
-    "text": "Fliers could be those ending up in a then British record deal cage",
+    "text": "Fliers could be those ending up in a cage",
     "enumeration": "6"
    },
    "solution": "LIFERS",
-   "annotationWithheld": {
-    "why": "Clue as held: \"Fliers could be those ending up in a then British record deal cage\". It is an anagram of 'Fliers' with a definition like 'those ending up in a cage', but the stray words 'then British record deal' have run in from a neighbouring column; no scan exists to confirm the printed clue.",
-    "clue": "Fliers could be those ending up in a then British record deal cage",
-    "answer": "LIFERS",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "those ending up in a cage",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could be",
+       "at": 7,
+       "note": "could be says the letters have the potential to form something else when rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fliers",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Birds may be destined for life behind bars.",
+     "walkthrough": "The surface makes the cage a birdcage; it is a prison cell.",
+     "definitionFit": "Prisoners serving life sentences are locked up behind bars."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cage"
+    }
    }
   },
   {
