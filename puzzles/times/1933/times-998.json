@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1061,15 +1062,40 @@
    },
    "length": 4,
    "clue": {
-    "text": "It sounds like one who does",
+    "text": "It sounds like one who does 12.",
     "enumeration": "4",
     "countFrom": "grid"
    },
    "solution": "ACRE",
-   "annotationWithheld": {
-    "why": "It sounds like one who does (4): nothing in the clue as held defines ACRE or says what the person does; it reads as if a cross-reference to 12 across (one who aches, 'acher') was cut off after 'does'",
-    "clue": "It sounds like one who does",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ACRE",
+     "indicators": [
+      {
+       "text": "It sounds like",
+       "at": 0,
+       "note": "to sound like something is to match it by ear, so a word is taken by its noise, not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one who does 12",
+       "at": 15,
+       "gives": "ACHER",
+       "note": "12 across is ACHE, so a person who does it is an acher"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is being compared by ear with a person who does twelve of something.",
+     "walkthrough": "The number is not a quantity: it points to the answer at 12 across, a verb for hurting. No word of the clue defines the answer, a measure of land."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "12"
+    }
    }
   },
   {
@@ -1314,15 +1340,37 @@
    },
    "length": 9,
    "clue": {
-    "text": "Not a young sprig two words down",
+    "text": "Not a young sprig (two words).",
     "enumeration": "9",
     "countFrom": "grid"
    },
    "solution": "ELDERTREE",
-   "annotationWithheld": {
-    "why": "Not a young sprig two words down (9): the stray words 'two words down' (apparently the enumeration and the heading of the Down clues) have run into the clue, and there is no scan to read it from",
-    "clue": "Not a young sprig two words down",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a young sprig",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a young sprig",
+       "at": 0,
+       "note": "a sprig is a shoot of a plant and also a youth; the opposite of a young one is something bigger and further on in years"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Sprig' can mean a youth as well as a twig, so the clue's opposite is both more aged and more fully grown. The first word of the answer is also the name of a plant.",
+     "definitionFit": "The elder grows into a small hedgerow plant, and 'elder' also means more senior, the reverse of young."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sprig"
+    }
    }
   }
  ]

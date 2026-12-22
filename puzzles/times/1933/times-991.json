@@ -51,16 +51,36 @@
    "30-across": "ORBITAL",
    "31-across": "WEATHERFORECAST"
   },
+  "corrected": [
+   {
+    "entry": "21-down",
+    "was": "OLOROSO",
+    "now": "OGOPOGO",
+    "date": "2026-12-22"
+   },
+   {
+    "entry": "23-down",
+    "was": "HARSLET",
+    "now": "HARDLOT",
+    "date": "2026-12-22"
+   }
+  ],
   "looked": {
    "8-down": {
     "answer": "SAMOANS",
     "sure": 98,
     "flag": false
+   },
+   "14-down": {
+    "answer": "BELLY",
+    "sure": 22,
+    "flag": true
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -711,15 +731,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "Sort of 11 who's apt to become",
+    "text": "Sort of 11 who's apt to become 12.",
     "enumeration": "5",
     "countFrom": "grid"
    },
    "solution": "BELLE",
-   "annotationWithheld": {
-    "why": "Held as 'Sort of 11 who's apt to become': the sentence is cut off after 'become', so what this maid becomes, and any wordplay, is missing",
-    "clue": "Sort of 11 who's apt to become",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of 11 who's apt to become 12",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sort of 11 who's apt to become 12",
+       "at": 0,
+       "note": "11 across is MAID and 12 across is BRIDE, so this is the kind of unmarried girl likely to find a husband"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Read the numbers as the answers at 11 and 12 across: a maid, in the old sense of an unmarried girl, who is likely to become a bride.",
+     "definitionFit": "A beautiful girl, the most admired at a ball, was thought the likeliest to be married."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sort"
+    }
    }
   },
   {
@@ -880,15 +921,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "Red lamb",
+    "text": "Red lamb (anag.).",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "RAMBLED",
-   "annotationWithheld": {
-    "why": "Held as 'Red iamb' (for 'Red lamb'): an anagram of RED LAMB, but the indicator (probably '(anag.)') and any definition are cut off",
-    "clue": "Red lamb",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 10,
+       "note": "the paper's short form of anagram, telling you to put the letters in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Red lamb",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only letters and a label, so nothing defines the answer, which means walked for pleasure or talked on and on."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1067,15 +1128,46 @@
    },
    "length": 7,
    "clue": {
-    "text": "This mal doesn't when its head for-'",
+    "text": "This imaginary animal doesn't change when standing on its head.",
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "OLOROSO",
-   "annotationWithheld": {
-    "why": "Held as 'This mal doesn't when its head for-': the scan text is garbled and cut short, so neither the definition nor any wordplay can be read",
-    "clue": "This mal doesn't when its head for-'",
-    "recheck": "the page scan is now shown"
+   "solution": "OGOPOGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This imaginary animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "doesn't change when standing on its head",
+       "at": 22,
+       "note": "in a down light, a word stood on its head is read from the bottom up; this one stays the same"
+      }
+     ],
+     "parts": [
+      {
+       "words": "This imaginary animal",
+       "at": 0,
+       "gives": "OGOPOGO",
+       "note": "these definition words give the whole answer, and the answer is itself the palindrome: it reads the same from either end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fabulous beast looks no different when it does a headstand.",
+     "walkthrough": "The beast is a lake monster of British Columbia in Canada, made famous by a comic song of the 1920s.",
+     "definitionFit": "Ogopogo is the legendary monster said to live in Okanagan Lake, Canada."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -1128,15 +1220,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "Sad fate of a grim set",
+    "text": "Sad fate of a grim set (two words).",
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "HARSLET",
-   "annotationWithheld": {
-    "why": "Held as 'Sad fate of a grim set': the last words look misread (perhaps 'grunter', a pig), and as held they neither define nor build the answer",
-    "clue": "Sad fate of a grim set",
-    "recheck": "the page scan is now shown"
+   "solution": "HARDLOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sad fate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "grim",
+       "at": 14,
+       "gives": "HARD",
+       "note": "grim can mean hard, as in grim times"
+      },
+      {
+       "words": "set",
+       "at": 19,
+       "gives": "LOT",
+       "note": "a set of people or things is a lot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A band of stern people has met an unhappy end.",
+     "walkthrough": "'Set' looks as if it might describe a fixed, stern expression, but it is a noun here: a group.",
+     "definitionFit": "One's lot is one's destiny, so a hard one is an unhappy destiny."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
    }
   },
   {
