@@ -7,7 +7,7 @@
 #   test        every other script, six at a time on each runner
 #   tests-passed  the one verdict, reported on every run: the red-CI alarm keys on it
 #
-# No job needs another's output: the shards take the smoke job's index when it comes in time, and build their
+# No job needs another's output: the shards and pages take the smoke job's index when it comes in time, and build their
 # own when it does not (tools/handed_index.py). Unchanged work is cached, not skipped: the
 # smoke test checks the puzzles with no standing pass (tools/ci_cache.js), the
 # integrity check reads a row cache, and the page build re-renders what moved.
@@ -138,6 +138,7 @@ jobs:
         name: Let the disk write the checkout
         shell: bash
         run: >-
+          touch "$RUNNER_TEMP/checked-out";
           sudo sysctl -q vm.dirty_background_bytes=268435456
           vm.dirty_expire_centisecs=100 vm.dirty_writeback_centisecs=100
       - uses: ./.github/actions/setup
@@ -309,7 +310,7 @@ jobs:
         run: |
           restore() { CB_KEY="$2-$SHA" CB_RESTORE_KEYS="$2-" CB_PATH="$3" CB_UNPACK="${4:-}" bash tools/cache_bg.sh bg restore "$1"; }
           restore rows row-cache $'.git/ct-rows.sqlite*\n~/.cache/cryptic-teacher/code_reach'
-          CT_SHIMS_JS_ONLY=1 restore shims puzzle-shims .shim-cache.tar 1
+          CB_UNPACK_AFTER="$RUNNER_TEMP/checked-out" CT_SHIMS_JS_ONLY=1 restore shims puzzle-shims .shim-cache.tar 1
           # The passes of earlier pushes, a file for each of this job's two halves, and of the nightly: read together,
           # and each writes its own alone, so none overwrites another's. (A step each was a second each.)
           restore passes-0 smoke-push-0 '~/smoke-push-0.json'
@@ -410,15 +411,18 @@ jobs:
         shell: bash
         env:
           SHA: ${{ github.sha }}
+          HANDED: *handed
         run: |
           restore() { CB_KEY="$2-$SHA" CB_RESTORE_KEYS="$2-" CB_PATH="$3" CB_UNPACK="${4:-}" bash tools/cache_bg.sh bg restore "$1"; }
           restore rows row-cache $'.git/ct-rows.sqlite*\n~/.cache/cryptic-teacher/code_reach'
-          CT_SHIMS_JS_ONLY=1 restore shims puzzle-shims .shim-cache.tar 1
+          CB_UNPACK_AFTER="$RUNNER_TEMP/checked-out" CT_SHIMS_JS_ONLY=1 restore shims puzzle-shims .shim-cache.tar 1
+          # The index comes from the smoke job that has it first, as the shards take it (below).
+          CB_POLL=45 CB_KEY="$HANDED" CB_PATH='~/handed-index.tar' bash tools/cache_bg.sh bg restore handed
           # A page's key says whether its social card is on disk, and test_og_tags reads the card's
           # size: the first bytes of each, which the deploy keeps (tools/card_heads.py). The
           # 2.2 GB of cards beside the index filled the memory, and the files it was reading fell out
           # of it: 150 s, not 30. Without the heads (evicted) the cards themselves come.
-          restore heads og-heads .card-heads.tar 1
+          CB_UNPACK_AFTER="$RUNNER_TEMP/checked-out" restore heads og-heads .card-heads.tar 1
           restore pages seo-pages .page-cache.tar   # read as it is (tools/page_archive.py)
           { bash tools/bg_job.sh wait -q restore-heads || true
             if compgen -G "og/*.png" > /dev/null; then bash tools/bg_job.sh start restore-cards true
@@ -451,7 +455,7 @@ jobs:
             touch "$t/planned"; } > "$t/plan.log" 2>&1 & plan=$!
           # A half that fails stops the other, which would wait for it for ever.
           trap 'kill $pages $plan 2>/dev/null || true' EXIT
-          CT_INDEX_READY="$t/indexed" CT_SHIMS_WAIT="bash tools/cache_bg.sh wait restore shims" bash tools/ci_corpus_index.sh
+          CT_INDEX_TAKE="$HOME/handed-index.tar" CT_INDEX_READY="$t/indexed" CT_SHIMS_WAIT="bash tools/cache_bg.sh wait restore shims" bash tools/ci_corpus_index.sh
           wait "$plan" || { cat "$t/plan.log"; echo "::error::the smoke test's plan failed"; exit 1; }
           rc=0; wait "$pages" || rc=$?
           cat "$t/pages.log"
@@ -517,7 +521,7 @@ jobs:
           # it first, 25 to 30 s from here (tools/ci_shards.js, LATE_SHARDS). When it has not come in 45 s (that job
           # waits for a runner, or makes every row again) each builds its own (tools/ci_corpus_index.sh).
           if [ "$SHARD" -lt "$(node -p 'require("./tools/ci_shards.js").LATE_SHARDS')" ]; then
-            CT_SHIMS_JS_ONLY=1 restore shims puzzle-shims .shim-cache.tar 1
+            CB_UNPACK_AFTER="$RUNNER_TEMP/checked-out" CT_SHIMS_JS_ONLY=1 restore shims puzzle-shims .shim-cache.tar 1
             CB_POLL=45 CB_KEY="$HANDED" CB_PATH='~/handed-index.tar' bash tools/cache_bg.sh bg restore handed
           fi
           restore clue clue-index '~/.cache/cryptic-teacher/clue-keys-*.sqlite*'

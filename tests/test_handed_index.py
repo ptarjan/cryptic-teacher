@@ -163,6 +163,7 @@ def choosing(tmp):
     put(root / "here", "tar")
     wait = "cache_bg.sh wait restore handed"
     check("one that came is taken once the shims are there, and nothing is built", ran(CT_INDEX_TAKE=here) == (0, [wait, "shims", "handed take"]))
+    check("and a page build beside it is told", ran(CT_INDEX_TAKE=here, CT_INDEX_READY=str(root / "ready"))[0] == 0 and (root / "ready").exists())
     own = ["build_abbreviations", "fetch_puzzle", "prune_shims"]
     check("one that did not come is built here", ran(CT_INDEX_TAKE=away) == (0, [wait, *own]), ran(CT_INDEX_TAKE=away))
     check("so is one that does not fit", ran(CT_INDEX_TAKE=here, UNFIT="1") == (0, [wait, "shims", "handed take", *own]))

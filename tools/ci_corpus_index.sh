@@ -20,7 +20,10 @@ if [ -n "${CT_INDEX_TAKE:-}" ]; then
   bash tools/cache_bg.sh wait restore handed
   if [ -f "$CT_INDEX_TAKE" ]; then
     bash -c "${CT_SHIMS_WAIT:?the shims come from the deploy, not with the index}"
-    if python3 tools/handed_index.py take "$CT_INDEX_TAKE"; then exit 0; fi
+    if python3 tools/handed_index.py take "$CT_INDEX_TAKE"; then
+      [ -z "${CT_INDEX_READY:-}" ] || touch "$CT_INDEX_READY"   # as the reindex does (fetch_puzzle.INDEX_READY)
+      exit 0
+    fi
   fi
   echo "::warning title=Index built here::the run's own did not come, or did not fit; this job makes it again"
 fi

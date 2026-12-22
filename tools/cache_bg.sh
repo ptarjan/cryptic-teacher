@@ -22,6 +22,8 @@
 # is the path: input of the step it replaces, character for character.
 #
 # CB_UNPACK=1: unpack the restored tar (tools/cache_tar.sh unpack CB_PATH).
+# CB_UNPACK_AFTER=FILE: not before FILE is there. Beside the checkout the two write 260,000 small files at once, and
+# both ended later than one after the other (run 51119108115); the download costs it nothing.
 # CB_PACK: pack CB_PATH first (tools/cache_tar.sh pack CB_PACK CB_PATH).
 # A save is followed by `prune_caches.py superseded KEY` when GH_TOKEN and GITHUB_REPOSITORY are set
 # (the job needs `actions: write`).
@@ -91,6 +93,8 @@ run() {  # run restore|save NAME: the foreground body of a background job
   local t1=$SECONDS
   [ -z "$scratch" ] || rm -rf "$scratch"
   if [ "$mode" = restore ] && [ -n "${CB_UNPACK:-}" ]; then
+    until [ -z "${CB_UNPACK_AFTER:-}" ] || [ -e "$CB_UNPACK_AFTER" ]; do sleep 0.1; done
+    t1=$SECONDS
     bash "$here/cache_tar.sh" unpack "$CB_PATH"
   fi
   # The save is in: the family's older entries go now, not at the job's end (tools/prune_caches.py

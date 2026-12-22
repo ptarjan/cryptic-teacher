@@ -6,17 +6,17 @@ since has no row in puzzles/index.json, and a clean build would not have its
 shim. Run after `fetch_puzzle.py --reindex` in pages.yml and tests.yml.
 """
 import json
+import os
 import pathlib
 
 
 def prune(d):
     index = json.loads((d / "index.json").read_text(encoding="utf-8"))
     keep = {p["file"] for p in index["puzzles"] + index.get("unlisted", [])}
-    gone = [f for f in d.glob("*.js") if f.name not in keep]
     # and the .gz stage_site.py made of one
-    gone += [f for f in d.glob("*.js.gz") if f.name[:-3] not in keep]
-    for f in gone:
-        f.unlink()
+    gone = [n for n in os.listdir(d) if n.endswith((".js", ".js.gz")) and n.removesuffix(".gz") not in keep]
+    for name in gone:
+        (d / name).unlink()
     print(f"removed {len(gone)} shim(s) no puzzle has")
 
 
