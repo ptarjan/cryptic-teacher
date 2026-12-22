@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -633,9 +634,33 @@
     "enumeration": "5"
    },
    "solution": "EARTH",
-   "annotationWithheld": {
-    "why": "Clue held as 'Heartbroken' only: it gives an anagram of HEART but no definition, and the fodder is part of a single printed word.",
-    "clue": "Heartbroken"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "broken",
+       "at": 5,
+       "note": "something broken is in pieces, so the letters have to be put together in another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Heart",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is overcome with grief after a lost love.",
+     "walkthrough": "The clue is one printed word that has to be cut in two: the first half supplies the letters and the second says what to do with them. No word of the clue defines the answer, as the Times then allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Heartbroken"
+    }
    }
   },
   {
@@ -788,7 +813,7 @@
     "text": "Entreaty contained in a late speech",
     "enumeration": "9"
    },
-   "solution": "EXARATION",
+   "solution": "EXORATION",
    "annotationWithheld": {
     "why": "Clue held as 'Entreaty contained in a late speech': EX + ORATION gives EXORATION (entreaty), but the grid answer EXARATION (writing) is confirmed by the crossing ANANA; clue and answer disagree.",
     "clue": "Entreaty contained in a late speech"
@@ -890,11 +915,46 @@
     "text": "She writes one article on another",
     "enumeration": "5"
    },
-   "solution": "ANANA",
-   "annotationWithheld": {
-    "why": "Clue held as 'She writes one article on another': no definition of the pineapple is present and no parse gives ANANA from these words; likely a word lost in OCR.",
-    "clue": "She writes one article on another",
-    "recheck": "the page scan is now shown"
+   "solution": "ANONA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She writes",
+      "at": 0,
+      "note": "the words tell us only that a woman's name is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one article",
+       "at": 11,
+       "gives": "AN",
+       "note": "an is an indefinite article"
+      },
+      {
+       "words": "on",
+       "at": 23
+      },
+      {
+       "words": "another",
+       "at": 26,
+       "gives": "A",
+       "note": "another article, the short form of the indefinite one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A journalist turns out one newspaper piece after another.",
+     "walkthrough": "The articles are grammatical, not journalistic. The definition is slight: 'she' says only that the answer is a woman's name.",
+     "definitionFit": "It is a woman's name, borne by the broadcaster and songwriter Anona Winn."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "article"
+    }
    }
   },
   {
@@ -1101,9 +1161,45 @@
     "enumeration": "5"
    },
    "solution": "HAREM",
-   "annotationWithheld": {
-    "why": "Clue held as 'Salute the rising French ocean': wordplay is HA plus MER reversed, but no word defines HAREM; the definition appears lost.",
-    "clue": "Salute the rising French ocean"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Salute",
+       "at": 0,
+       "gives": "HA",
+       "note": "a short cry on meeting someone, as characters in Shakespeare greet each other"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "the rising",
+         "at": 7,
+         "note": "in a down entry, something rising is written from the bottom upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "French ocean",
+         "at": 18,
+         "gives": "MER",
+         "note": "the French word for sea"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone greets the incoming tide on the coast of France.",
+     "walkthrough": "'Rising' suggests the tide, but in a down clue it turns the French word upwards. No word of the clue defines the answer, as the Times then allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rising"
+    }
    }
   },
   {

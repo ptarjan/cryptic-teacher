@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -52,7 +53,6 @@
      "definitionFit": "A mischievous sprite of folk tales is a kind of imp, and the word sounds like gobbling with its last letter clipped."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -71,9 +71,51 @@
     "enumeration": "8"
    },
    "solution": "GLOSSARY",
-   "annotationWithheld": {
-    "why": "22's mount rises in glory (8): the wordplay (ASS reversed inside GLORY) gives the letters but no clue word defines a vocabulary list; the definition seems lost from the held text",
-    "clue": "22's mount rises in glory"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in shows that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "glory",
+       "at": 20
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rises",
+         "at": 11,
+         "note": "in a down entry, something that rises is written from the bottom upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "22's mount",
+         "at": 0,
+         "gives": "ASS",
+         "note": "the number points to the answer at 22 down, a prophet in the Bible who rode a donkey"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's horse goes up in splendour.",
+     "walkthrough": "The number is a reference to another clue, whose rider had a talking animal. No word of the clue defines the answer, as the Times then allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "rises"
+    }
    }
   },
   {
@@ -111,7 +153,6 @@
      "definitionFit": "A cricket player at the crease plays the cut stroke and runs between wickets."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "cut"
@@ -131,10 +172,33 @@
     "enumeration": "9"
    },
    "solution": "INFERENCE",
-   "annotationWithheld": {
-    "why": "In conclusion fence Erin (9): FENCE ERIN rearranges to the answer, but the held text has no anagram indicator (probably an '(anag.)' lost in OCR), so 'In' would do no job",
-    "clue": "In conclusion fence Erin",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In conclusion",
+      "at": 0,
+      "note": "the noun 'conclusion' is what is defined; 'In' only leads into it"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "fence Erin",
+       "at": 14,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone ends a speech by proposing to put a barrier round Ireland.",
+     "walkthrough": "'In conclusion' looks like a speaker winding up, but the conclusion is a logical one. No word signals the anagram, which a Times puzzle of 1959 could do without.",
+     "definitionFit": "A judgment reasoned out from evidence is a deduction."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "conclusion"
+    }
    }
   },
   {
@@ -172,7 +236,6 @@
      "definitionFit": "Pet songbirds kept indoors live within wire bars, which bound their whole world."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Canaries"
@@ -198,9 +261,30 @@
     ]
    },
    "solution": "ICELANDPOPPIES",
-   "annotationWithheld": {
-    "why": "People panic Sid (anag.). (7,7): the anagram gives the letters, but the held clue has no definition of the flowers",
-    "clue": "People panic Sid (anag.)."
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 18,
+       "note": "the usual short form of anagram, telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "People panic Sid",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only an anagram with its label; the Times of the 1950s often printed such clues with no definition."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -258,7 +342,6 @@
      "definitionFit": "A fan of silt deposited at a river mouth is a landform where river meets sea."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -313,7 +396,6 @@
      "definitionFit": "A woman's given name, so a female pronoun stands for it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Archie"
     }
@@ -354,7 +436,6 @@
      "definitionFit": "A cricket team is fielded with that many players, each one a member of it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "2"
     }
@@ -402,7 +483,6 @@
      "definitionFit": "An instrument of tuned wine vessels rubbed with wet fingers, which could indeed accompany a song."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -454,7 +534,6 @@
      "definitionFit": "Jangled bells sound off-key, which is what the missing words say."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -501,7 +580,6 @@
      "definitionFit": "The Belgian city on the Meuse was ringed by a belt of forts, the classic fortress town of 1914."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -565,7 +643,6 @@
      "definitionFit": "Japan's hereditary warrior class served its lords as an oriental soldiery."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "orientate"
@@ -643,7 +720,6 @@
      "definitionFit": "In Greek myth the girl who out-wove Athena and was turned into a spider was a maiden weaver."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Weaver"
     }
@@ -692,7 +768,6 @@
      "definitionFit": "Ernest Renan was a French writer, author of the Life of Jesus."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -733,7 +808,6 @@
      "definitionFit": "A senior member of a borough council is expected to be an experienced elder, never a novice."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "green"
@@ -781,7 +855,6 @@
      "definitionFit": "A deep bright shade named for the monarchy, the colour of those who reign."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "ruling"
     }
@@ -836,7 +909,6 @@
      "definitionFit": "Badly applied make-up shows in smears and streaks of colour."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "bad"
     }
@@ -910,7 +982,6 @@
      "definitionFit": "Notes of a chord played one after another rather than together, rapid broken chord playing."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -951,7 +1022,6 @@
      "definitionFit": "Field Marshal Lord Roberts was a famous soldier, and his name is the plural of the Bruce's first name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "singular"
@@ -993,7 +1063,6 @@
      "definitionFit": "A baker's fungus works through bread mixture and makes it rise."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "dough"
@@ -1035,7 +1104,6 @@
      "definitionFit": "The first man of Genesis plus the insect yields a word for unbending and resolute."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "absurd",
      "misdirectedWord": "primal"
@@ -1077,7 +1145,6 @@
      "definitionFit": "The Old Testament prophet whose donkey pressed his foot against a vineyard wall."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "footsore"
     }
@@ -1118,7 +1185,6 @@
      "definitionFit": "A watch chain is named for Victoria's consort, and the Canadian province's name looks like its feminine form."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "chain"
@@ -1160,7 +1226,6 @@
      "definitionFit": "The prophet sat astride his donkey, so he was a horseman of sorts."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "22"
     }
@@ -1201,7 +1266,6 @@
      "definitionFit": "A long-handled battle or slaughtering axe, read as the cut made by someone from Poland."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "economy"
@@ -1221,9 +1285,33 @@
     "enumeration": "5"
    },
    "solution": "ACRID",
-   "annotationWithheld": {
-    "why": "Account quit (5): AC plus RID gives the letters, but no clue word defines the answer (pungent, bitter); the definition seems lost from the held text",
-    "clue": "Account quit"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Account",
+       "at": 0,
+       "gives": "AC",
+       "note": "AC is the abbreviation for account, as in a bank's a/c"
+      },
+      {
+       "words": "quit",
+       "at": 8,
+       "gives": "RID",
+       "note": "to be quit of something is to be free of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A customer has closed his arrangement with the bank.",
+     "walkthrough": "'Quit' looks like a verb, but it is the adjective in 'to be quit of someone'. No word of the clue defines the answer, as the Times then allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quit"
+    }
    }
   },
   {
@@ -1257,7 +1345,6 @@
      "definitionFit": "A seasoned seaman is called by this slang word, and an artillery round that returns would fit its two halves."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "boomerang"
@@ -1299,7 +1386,6 @@
      "definitionFit": "Shakespeare's tavern hostess is styled Mistress Quickly, so she is an instance of the title."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Quickly"
@@ -1341,7 +1427,6 @@
      "definitionFit": "A waistcoat is called a vest, and a two-piece has none, so it is not fitted with one."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "suits"

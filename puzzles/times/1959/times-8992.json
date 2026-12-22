@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -161,9 +162,30 @@
     "enumeration": "9"
    },
    "solution": "PORTIONED",
-   "annotationWithheld": {
-    "why": "Clue held as \"Iron depot (anag.)\": the anagram of IRON DEPOT gives the answer, but the clue has no defining word and no preamble defines it",
-    "clue": "Iron depot (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "the usual short form of anagram, telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Iron depot",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only an anagram with its label; the Times of the 1950s often printed such clues with no definition."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -854,14 +876,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Answer in the negative one' may take it",
+    "text": "Answer in the negative one may take it",
     "enumeration": "7"
    },
    "solution": "INFERNO",
-   "annotationWithheld": {
-    "why": "Clue held as \"Answer in the negative one' may take it\": the wordplay reads INFER ('one may take it') + NO ('Answer in the negative'), but no word is left to define a hell or blaze; the stray apostrophe suggests OCR lost words.",
-    "clue": "Answer in the negative one' may take it",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one may take it",
+       "at": 23,
+       "gives": "INFER",
+       "note": "to take it that something is so is to conclude it from the evidence"
+      },
+      {
+       "words": "Answer in the negative",
+       "at": 0,
+       "gives": "NO",
+       "note": "the reply of someone who refuses or denies"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A refusal is something a person may have to accept.",
+     "walkthrough": "'Take it' suggests accepting the refusal, but here it means supposing something to be so. No word of the clue defines the answer, as the Times then allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "take"
+    }
    }
   },
   {

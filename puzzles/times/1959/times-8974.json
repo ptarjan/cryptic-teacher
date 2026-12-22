@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -160,9 +161,30 @@
     "enumeration": "8"
    },
    "solution": "DEHISCED",
-   "annotationWithheld": {
-    "why": "Clue held as 'Iced shed (anag.)': the anagram of ICED SHED gives the letters but no clue word defines the answer, and 'shed' cannot be both fodder and definition.",
-    "clue": "Iced shed (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "the usual short form of anagram, telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Iced shed",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only an anagram with its label; the Times of the 1950s often printed such clues with no definition. The answer describes a seed pod that has burst open."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -360,9 +382,30 @@
     "enumeration": "9"
    },
    "solution": "MARGARINE",
-   "annotationWithheld": {
-    "why": "Clue held as 'German air (anag.)': the anagram of GERMAN AIR gives the letters but no clue word defines the answer.",
-    "clue": "German air (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "the usual short form of anagram, telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "German air",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only an anagram with its label; the Times of the 1950s often printed such clues with no definition."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -528,9 +571,37 @@
     "enumeration": "5"
    },
    "solution": "DRESS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Woman doctor briefly ?': DOCTRESS shortened gives the letters, but no clue word is left to define the answer.",
-    "clue": "Woman doctor briefly ?"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "briefly",
+       "at": 13,
+       "note": "briefly means in a shortened form, so some letters drop out, as they do in 'Dr'"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Woman doctor",
+       "at": 0,
+       "gives": "DOCTRESS",
+       "note": "an old word for a female physician, formed like 'actress'"
+      },
+      {
+       "gives": "OCT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A female physician pays a short visit.",
+     "walkthrough": "The title 'doctor' shrinks to its usual two-letter form, and the feminine ending stays whole. No word of the clue defines the answer, as the Times then allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "briefly"
+    }
    }
   },
   {
@@ -586,9 +657,32 @@
     "enumeration": "8"
    },
    "solution": "INTREPID",
-   "annotationWithheld": {
-    "why": "Clue held as 'I printed in error': the anagram of I PRINTED gives the letters, but no clue word defines the answer.",
-    "clue": "I printed in error"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in error",
+       "at": 10,
+       "note": "something in error is not as it should be, so the letters are in the wrong order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I printed",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A publisher admits to bringing out something by mistake.",
+     "walkthrough": "The clue reads as one sentence of confession, but 'in error' is the instruction. No word of the clue defines the answer, as the Times then allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "error"
+    }
    }
   },
   {
@@ -934,10 +1028,36 @@
     "text": "Try to win"
    },
    "solution": "WINTRY",
-   "annotationWithheld": {
-    "why": "Clue held as 'Try to win' with no count: WIN with TRY gives the letters, but no clue word defines the answer and the clue looks cut short.",
-    "clue": "Try to win",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 4,
+       "note": "to can mean up against, so one piece is placed next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "win",
+       "at": 7
+      },
+      {
+       "words": "Try",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to aim for victory.",
+     "walkthrough": "'To' looks like part of the verb 'to win', but it says that one word is added to the other. No word of the clue defines the answer, as the Times then allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "to"
+    }
    }
   },
   {
@@ -1083,9 +1203,32 @@
     "enumeration": "5"
    },
    "solution": "TAMIL",
-   "annotationWithheld": {
-    "why": "Clue held as 'It is in the grist a miller might welcome': the run in 'grist a miller' gives the letters, but 'It' is all that is left to define a language, which does not define it.",
-    "clue": "It is in the grist a miller might welcome"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "It is in",
+       "at": 0,
+       "note": "the words say that the entry lies within the text that follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the grist a miller might welcome",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something useful to a miller is mixed with the corn.",
+     "walkthrough": "Grist is corn brought for grinding, but only its spelling matters. No word of the clue defines the answer, a language of southern India, as the Times then allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "grist"
+    }
    }
   },
   {
@@ -1151,9 +1294,34 @@
     "enumeration": "7"
    },
    "solution": "MOISTEN",
-   "annotationWithheld": {
-    "why": "Clue held as 'The doctor's half a score': MO IS plus TEN gives the letters, but no clue word defines the answer.",
-    "clue": "The doctor's half a score"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The doctor's",
+       "at": 0,
+       "gives": "MOIS",
+       "note": "MO is the abbreviation for medical officer, and the apostrophe stands for 'is'"
+      },
+      {
+       "words": "half a score",
+       "at": 13,
+       "gives": "TEN",
+       "note": "a score is twenty, so half of it is this number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A physician has part of a piece of music.",
+     "walkthrough": "'Score' suggests music or a game, but it is the old word for twenty. No word of the clue defines the answer, as the Times then allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "score"
+    }
    }
   },
   {

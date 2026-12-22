@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -34,10 +35,34 @@
     "enumeration": "13"
    },
    "solution": "CONFLAGRATION",
-   "annotationWithheld": {
-    "why": "Clue as held 'Look over the issue of bunting? (13)' gives CON + FLAG RATION but no word defines a large fire; the definition looks lost in OCR.",
-    "clue": "Look over the issue of bunting?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Look over",
+       "at": 0,
+       "gives": "CON",
+       "note": "an old verb meaning to study or examine"
+      },
+      {
+       "words": "the issue of bunting",
+       "at": 10,
+       "gives": "FLAGRATION",
+       "note": "bunting is flags, and an issue is an allowance handed out, so read this as a 'flag ration'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone inspects the supply of street decorations.",
+     "walkthrough": "'Issue' is used as in the army, a fixed share given out. No word of the clue defines the answer, as the Times then allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "issue"
+    }
    }
   },
   {
@@ -134,10 +159,60 @@
     "enumeration": "7"
    },
    "solution": "ADORNED",
-   "annotationWithheld": {
-    "why": "Clue as held 'Dean bent round the upraised rod (7)' gives A(DOR)NED from an anagram of DEAN round ROD reversed, but no word defines 'decorated'; the definition looks lost in OCR.",
-    "clue": "Dean bent round the upraised rod",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round the",
+       "at": 10,
+       "note": "round means surrounding, so one piece goes outside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "bent",
+         "at": 5,
+         "note": "something bent is out of its proper shape, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dean",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upraised",
+         "at": 20,
+         "note": "upraised means lifted, so in a down entry the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rod",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman stoops over a stick held in the air.",
+     "walkthrough": "'Bent' and 'upraised' seem to describe a posture, but both are instructions. No word of the clue defines the answer, as the Times then allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bent"
+    }
    }
   },
   {
@@ -202,9 +277,63 @@
     "enumeration": "9"
    },
    "solution": "TAFFRAILS",
-   "annotationWithheld": {
-    "why": "Clue as held 'Half the wild rabble turns up in tails (9)': TAILS round FFRA would need RAFF reversed to read ARFF, and no word defines the stern rail; parse and definition do not hold.",
-    "clue": "Half the wild rabble turns up in tails"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "turns up in",
+       "at": 21,
+       "note": "to turn up in a place is to appear there, so one piece is found inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tails",
+       "at": 33
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wild",
+         "at": 9,
+         "note": "wild means out of control, so the letters are thrown into disorder"
+        }
+       ],
+       "parts": [
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "Half the",
+           "at": 0,
+           "note": "only one half of a word is wanted, here the second"
+          }
+         ],
+         "parts": [
+          {
+           "words": "rabble",
+           "at": 14,
+           "gives": "RIFFRAFF",
+           "note": "a disorderly crowd, or people thought disreputable"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Part of an unruly mob arrives in formal evening dress.",
+     "walkthrough": "'Turns up' in a down clue looks like a reversal, but here it only means 'appears'. No word of the clue defines the answer, the rails round a ship's stern, as the Times then allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "tails"
+    }
    }
   },
   {
@@ -449,10 +578,30 @@
     "enumeration": "9"
    },
    "solution": "NOTORIOUS",
-   "annotationWithheld": {
-    "why": "Clue as held 'Soon I tour (anag.) (9)' is anagram fodder and indicator only; no word defines 'infamous', so the definition looks lost in OCR.",
-    "clue": "Soon I tour (anag.)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "the usual short form of anagram, telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Soon I tour",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only an anagram with its label; the Times of the 1950s often printed such clues with no definition."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -694,10 +843,45 @@
     ]
    },
    "solution": "LEGSIDE",
-   "annotationWithheld": {
-    "why": "Clue as held 'After one stage in the contest, the team is present (3,4)' gives LEG + SIDE but no word defines the cricket field area; the definition looks lost in OCR.",
-    "clue": "After one stage in the contest, the team is present",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "after tells which piece comes later in the answer"
+      },
+      {
+       "text": "is present",
+       "at": 41,
+       "note": "being present means being there, so the piece takes its place beside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one stage in the contest",
+       "at": 6,
+       "gives": "LEG",
+       "note": "one section of a relay or of a tie played in several parts"
+      },
+      {
+       "words": "the team",
+       "at": 32,
+       "gives": "SIDE",
+       "note": "a group of players on the same part of a match"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The players turn up once the first round of a competition is over.",
+     "walkthrough": "The pieces add up to a cricket term for the part of the field behind the batsman's legs. No word of the clue defines it, as the Times then allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stage"
+    }
    }
   },
   {
