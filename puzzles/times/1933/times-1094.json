@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -125,9 +126,9 @@
    },
    "solution": "FAKIR",
    "annotationWithheld": {
-    "why": "Clue held as 'Devotee, extremely fair' (5): no indicator or fodder in the held words gives FAKIR; the OCR text appears to have lost words",
+    "why": "The scan prints the clue just as held, 'Devotee, extremely fair': the outer letters FA and IR of FAKIR spell 'fair' and 'Devotee' defines it, but no clue word supplies the middle K.",
     "clue": "Devotee, extremely fair",
-    "recheck": "the page scan is now shown"
+    "answer": "FAKIR"
    }
   },
   {
@@ -1134,14 +1135,44 @@
    },
    "length": 9,
    "clue": {
-    "text": "False saint in",
+    "text": "False saint in Surrey",
     "enumeration": "9"
    },
    "solution": "PETERSHAM",
-   "annotationWithheld": {
-    "why": "Clue held as 'False saint in (9)': it supplies PETER and SHAM but the definition of the ribbon or fabric is cut off after 'in'",
-    "clue": "False saint in",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Surrey",
+      "at": 12,
+      "note": "the definition is a place found in that county"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "saint",
+       "at": 6,
+       "gives": "PETER",
+       "note": "Peter is the apostle and saint, by tradition the first Pope"
+      },
+      {
+       "words": "False",
+       "at": 0,
+       "gives": "SHAM",
+       "note": "sham means false or counterfeit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fraudulent holy man is at large in an English county.",
+     "walkthrough": "Surrey is a county south-west of London. The two pieces come in the opposite order to the clue's 'False saint'.",
+     "definitionFit": "It is a village near Richmond on the Thames, historically part of that county."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "saint"
+    }
    }
   },
   {
@@ -1153,14 +1184,32 @@
    },
    "length": 5,
    "clue": {
-    "text": "Dress it takes time end (6).. to acquire",
+    "text": "Dress it takes time to acquire",
     "enumeration": "5"
    },
    "solution": "HABIT",
-   "annotationWithheld": {
-    "why": "Clue held as 'Dress it takes time end (6).. to acquire (5)': OCR has run 22-down's tail into this clue; 'Dress it takes time to acquire' is likely but no print confirms it",
-    "clue": "Dress it takes time end (6).. to acquire",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dress",
+      "at": 0,
+      "meaning": "clothing for a special purpose, such as a nun's or a horse rider's"
+     },
+     {
+      "text": "it takes time to acquire",
+      "at": 6,
+      "meaning": "a settled practice, which is formed only by repetition"
+     }
+    ],
+    "explanation": {
+     "surface": "A garment is slow to come by.",
+     "walkthrough": "The clue reads as one remark about a dress; split it after the first word.",
+     "definitionFit": "One sense is the costume of a monk or rider, the other a routine built up by repetition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dress"
+    }
    }
   },
   {
@@ -1172,14 +1221,37 @@
    },
    "length": 9,
    "clue": {
-    "text": "Sweets, though they master sound the reverse",
+    "text": "Sweets, though they sound the reverse",
     "enumeration": "9"
    },
    "solution": "ACIDDROPS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Sweets, though they master sound the reverse' (9): the middle of the clue is garbled and no parse of the held words gives ACIDDROPS",
-    "clue": "Sweets, though they master sound the reverse",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sweets, though they sound the reverse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sweets, though they sound the reverse",
+       "at": 0,
+       "note": "these are confectionery, but the first word of their name suggests something sour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some confectionery has a misleading name.",
+     "walkthrough": "'Sweets' is the British word for candy. The reverse of sweet is sour, which is what the name suggests.",
+     "definitionFit": "They are sharp-tasting boiled candies, whose name promises sourness."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "reverse"
+    }
    }
   },
   {
