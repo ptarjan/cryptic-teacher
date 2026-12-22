@@ -50,7 +50,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -62,7 +63,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "The across Vehicle on offer contains calico treated with disinfectant",
+    "text": "Vehicle on offer contains calico treated with disinfectant",
     "enumeration": "8,4",
     "separators": [
      {
@@ -72,10 +73,74 @@
     ]
    },
    "solution": "CARBOLICACID",
-   "annotationWithheld": {
-    "why": "Held as 'The across Vehicle on offer contains calico treated with disinfectant': the stray words 'The across' ran into the clue from the column, and no scan crop exists to read it off.",
-    "clue": "The across Vehicle on offer contains calico treated with disinfectant",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "disinfectant",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 8,
+       "note": "in an across answer, one piece on another stands next to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Vehicle",
+       "at": 0,
+       "gives": "CAR",
+       "note": "a car is a motor vehicle"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "contains",
+         "at": 17,
+         "note": "to contain is to hold inside, so one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "offer",
+         "at": 11,
+         "gives": "BID",
+         "note": "a bid is an offer of money, as at an auction"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "treated",
+           "at": 33,
+           "note": "something treated has been processed and altered, so the letters are rearranged"
+          }
+         ],
+         "parts": [
+          {
+           "words": "calico",
+           "at": 26
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A van for sale has cotton cloth inside that has been cleaned with a germ-killer.",
+     "walkthrough": "'Vehicle on offer' reads as a van for sale; split it, because the two nouns do separate jobs.",
+     "definitionFit": "This is phenol, which Joseph Lister used to kill germs during surgery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "offer"
+    }
    }
   },
   {
@@ -474,10 +539,84 @@
     ]
    },
    "solution": "BRUTESTRENGTH",
-   "annotationWithheld": {
-    "why": "Held as 'Animal power: rugger international put in gun, great help initially': RU TEST inside BREN then needs GTH, but 'great help' has only the initials G and H; a word beginning with T appears to be missing, and no scan shows it.",
-    "clue": "Animal power: rugger international put in gun, great help initially",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Animal power",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "put in",
+         "at": 35,
+         "note": "to be put in something is to go inside it, so one part is inserted in another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gun",
+         "at": 42,
+         "gives": "BREN",
+         "note": "a Bren is a British light machine gun of the Second World War"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "rugger",
+           "at": 14,
+           "gives": "RU",
+           "note": "RU is the abbreviation for rugby union, which rugger is slang for"
+          },
+          {
+           "words": "international",
+           "at": 21,
+           "gives": "TEST",
+           "note": "a Test is a match between national sides"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "great",
+       "at": 47,
+       "gives": "GT",
+       "note": "GT is a written abbreviation for great"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 58,
+         "note": "initially means at the start, so only an opening letter is needed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "help",
+         "at": 53
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A burly rugby player is loaded into a cannon, which is a big help at first.",
+     "walkthrough": "'Great help initially' looks like two first letters, but 'great' is abbreviated and only 'help' gives its initial.",
+     "definitionFit": "It is sheer physical force, the kind a beast has, without any skill or thought."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "international"
+    }
    }
   },
   {
