@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1250,14 +1251,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "Downa a direction from which you could get this?",
+    "text": "Down, a direction from which you could get this?",
     "enumeration": "5"
    },
    "solution": "NADIR",
-   "annotationWithheld": {
-    "why": "Downa a direction from which you could get this? (5): the OCR 'Downa' is garbled and no scan or reprint shows the printed words, so the parse of NADIR cannot be confirmed",
-    "clue": "Downa a direction from which you could get this?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Down, a direction from which you could get this?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "from which you could get this",
+       "at": 18,
+       "note": "the solver is told to extract something from the words just before, so letters are picked out of them in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Down, a direction",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone asks which way to go in order to fetch something from below.",
+     "walkthrough": "The whole clue does both jobs: the opening words contain the letters, and they also describe the point the answer names.",
+     "definitionFit": "In astronomy it is the point directly beneath the observer, reached by going straight down."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "direction"
+    }
    }
   },
   {

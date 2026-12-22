@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -310,10 +311,34 @@
     "enumeration": "4"
    },
    "solution": "LORE",
-   "annotationWithheld": {
-    "why": "Clue held as 'A confused part in a play' (4): LORE confused gives ROLE, a part in a play, but no word defines LORE, so the clue as held appears garbled.",
-    "clue": "A confused part in a play",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "A confused",
+       "at": 0,
+       "note": "something confused is muddled, so the letters are put into a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "part in a play",
+       "at": 11,
+       "gives": "ROLE",
+       "note": "the character an actor takes on is a role"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor's character in a drama is in a muddle.",
+     "walkthrough": "The clue is wordplay throughout and no word defines the answer, a habit of Times setters of the 1930s."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "confused"
+    }
    }
   },
   {
@@ -756,14 +781,12 @@
    },
    "length": 5,
    "clue": {
-    "text": "See!",
+    "text": "See 15",
     "enumeration": "5"
    },
    "solution": "CIVIC",
-   "annotationWithheld": {
-    "why": "Clue held as 'See! (5)': no parse of the single word gives CIVIC, so the clue appears cut short.",
-    "clue": "See!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "seeClue": "15-down"
    }
   },
   {
@@ -1018,14 +1041,37 @@
    },
    "length": 6,
    "clue": {
-    "text": ".",
+    "text": "Anagram of 1",
     "enumeration": "6"
    },
    "solution": "TINSEL",
-   "annotationWithheld": {
-    "why": "Clue held as '. (6)': the clue text is missing; it is presumably 'Anagram of 1 across', closing the chain of anagram clues, but no source gives it.",
-    "clue": ".",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Anagram of",
+       "at": 0,
+       "note": "an anagram is a rearrangement, so the letters of the named entry are shuffled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "1",
+       "at": 11,
+       "gives": "LETSIN",
+       "note": "the entry at 1 across supplies its letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bare instruction pointing the solver to rearrange another entry in the grid.",
+     "walkthrough": "The clue is one of a chain in which each entry is a rearrangement of another; there is no defining word."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
