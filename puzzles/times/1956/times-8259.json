@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -76,10 +77,67 @@
     "enumeration": "7"
    },
    "solution": "VERDICT",
-   "annotationWithheld": {
-    "why": "The book of reference is unfinished when the parson turns up (7): REV reversed + DICT(IONARY) gives VERDICT, but no clue word defines it; 17-down's 'as above' borrows this answer",
-    "clue": "The book of reference is unfinished when the parson turns up",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "when",
+       "at": 36,
+       "note": "when brings the two events, and so the two pieces, together"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns up",
+         "at": 52,
+         "note": "in a down light, turning up means reading from the bottom, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the parson",
+         "at": 41,
+         "gives": "REV",
+         "note": "Rev. is the short form of Reverend, a clergyman's title"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "is unfinished",
+         "at": 22,
+         "note": "unfinished means that the end of the word is not there"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The book of reference",
+         "at": 0,
+         "gives": "DICTIONARY",
+         "note": "a dictionary is a book for looking things up in"
+        },
+        {
+         "gives": "IONARY"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman calls before an author has completed a scholarly work.",
+     "walkthrough": "No word here defines the answer, a jury's decision; the wordplay is the whole clue. The clergyman comes first in the entry, though last in the clue."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
    }
   },
   {
@@ -410,13 +468,41 @@
    },
    "length": 10,
    "clue": {
-    "text": "Chasm, anybody in ?. Ian",
+    "text": "Chasm, anybody in ? Ian",
     "enumeration": "10"
    },
    "solution": "ABYSSINIAN",
-   "annotationWithheld": {
-    "why": "Chasm, anybody in ?. Ian (10): ABYSS + IN + IAN gives ABYSSINIAN, but no clue word fairly defines a native of Abyssinia ('anybody' would have to do it)",
-    "clue": "Chasm, anybody in ?. Ian"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Chasm",
+       "at": 0,
+       "gives": "ABYSS",
+       "note": "an abyss is a deep gulf or chasm"
+      },
+      {
+       "words": "anybody in",
+       "at": 7,
+       "gives": "IN",
+       "note": "a caller's question at the door, which supplies only its last word"
+      },
+      {
+       "words": "Ian",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A caller at the brink of a gulf asks who is at home, and a man answers.",
+     "walkthrough": "No word here properly defines the answer, a native of the country now called Ethiopia. 'Anybody' only dresses up the question and gives no letters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Chasm"
+    }
    }
   },
   {
@@ -477,13 +563,35 @@
    },
    "length": 10,
    "clue": {
-    "text": "1'I'm poor Scot (anag.)",
+    "text": "I'm poor Scot (anag.)",
     "enumeration": "10"
    },
    "solution": "COMPOSITOR",
-   "annotationWithheld": {
-    "why": "1'I'm poor Scot (anag.) (10): the anagram of I'M POOR SCOT gives COMPOSITOR, but the clue as printed has no definition",
-    "clue": "1'I'm poor Scot (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 15,
+       "note": "the setter's own label, short for anagram: the letters go into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I'm poor Scot",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "No word here defines the answer, a printing worker who sets type; old Times puzzles often gave a bare labelled anagram."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "poor"
+    }
    }
   },
   {
@@ -1007,9 +1115,38 @@
     "enumeration": "5"
    },
    "solution": "INGLE",
-   "annotationWithheld": {
-    "why": "Mingled without a doctor (5): MINGLED less MD gives INGLE, but the clue as printed has no definition",
-    "clue": "Mingled without a doctor"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 8,
+       "note": "without means lacking, so some letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mingled",
+       "at": 0
+      },
+      {
+       "words": "a doctor",
+       "at": 16,
+       "gives": "MD",
+       "note": "MD is a Doctor of Medicine, from the Latin medicinae doctor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone mixed with the crowd when no physician was present.",
+     "walkthrough": "No word here defines the answer, an old word for a domestic fire or fireplace; the wordplay is the whole clue. The two letters come off opposite ends."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mingled"
+    }
    }
   },
   {

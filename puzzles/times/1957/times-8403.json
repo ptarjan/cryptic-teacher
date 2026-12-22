@@ -59,7 +59,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1258,10 +1259,55 @@
     "enumeration": "5"
    },
    "solution": "KAROO",
-   "annotationWithheld": {
-    "why": "The kangaroo hasn't a bit of ire (5): the wordplay is KANGAROO less ANG (part of 'anger', i.e. ire), but no clue word defines KAROO, the South African plateau, and 'a bit of ire' gives ANG only from a synonym's fragment",
-    "clue": "The kangaroo hasn't a bit of ire",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "hasn't",
+       "at": 13,
+       "note": "hasn't says that something is lacking, so letters come out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The kangaroo",
+       "at": 0,
+       "gives": "KANGAROO",
+       "note": "the name of the animal is used for its letters"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "a bit of",
+         "at": 20,
+         "note": "a bit of something is only a part, so not all of the word is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ire",
+         "at": 29,
+         "gives": "ANGER",
+         "note": "ire is an old word for anger"
+        },
+        {
+         "gives": "ER"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Australian animal is perfectly good-tempered.",
+     "walkthrough": "No word here defines the answer, a dry plateau region of South Africa. The setter leaves it to the wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bit"
+    }
    }
   },
   {

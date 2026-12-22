@@ -61,7 +61,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1015,14 +1016,52 @@
    },
    "length": 8,
    "clue": {
-    "text": "A little gardening after bowling pedestrian is pedestrian",
+    "text": "A little gardening after bowling is pedestrian",
     "enumeration": "8"
    },
    "solution": "OVERSHOE",
-   "annotationWithheld": {
-    "why": "A little gardening after bowling pedestrian is pedestrian: OVERS (bowling) + HOE (gardening) builds the answer, but the feed prints 'pedestrian' twice, apparently a garble, so the definition as printed cannot be told",
-    "clue": "A little gardening after bowling pedestrian is pedestrian",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pedestrian",
+      "at": 36,
+      "note": "an adjective here, meaning to do with going on foot, used loosely to point at an article worn for walking"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 19,
+       "note": "after says that one piece follows the other in the entry"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bowling",
+       "at": 25,
+       "gives": "OVERS",
+       "note": "in cricket the bowling is done in overs, sets of six balls"
+      },
+      {
+       "words": "A little gardening",
+       "at": 0,
+       "gives": "HOE",
+       "note": "to hoe is to do a small job of weeding in the garden"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finds pottering in the flower beds dull once the cricket has finished.",
+     "walkthrough": "'Pedestrian' looks like 'dull', but it has its literal sense, connected with feet. Bowling is the cricket sort, delivered in sets of six balls.",
+     "definitionFit": "A galosh is worn on the foot by someone walking in the wet, so it is literally a pedestrian article."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pedestrian"
+    }
    }
   },
   {

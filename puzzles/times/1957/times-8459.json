@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -267,14 +268,57 @@
    },
    "length": 4,
    "clue": {
-    "text": "He. makes a bloomer with 1. 0. U.s",
+    "text": "He makes a bloomer with I.O.U.s",
     "enumeration": "4"
    },
    "solution": "SCAB",
-   "annotationWithheld": {
-    "why": "He. makes a bloomer with 1. 0. U.s: OCR-garbled and no parse found that gives SCAB from the clue's words",
-    "clue": "He. makes a bloomer with 1. 0. U.s",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0,
+      "note": "the pronoun says only that the entry is a person"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "makes",
+       "at": 3,
+       "note": "the clue says what the entry turns into, so the entry is the longer word with something taken away"
+      },
+      {
+       "text": "with",
+       "at": 19,
+       "note": "with names what has to be added to the entry, so those letters come off the longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a bloomer",
+       "at": 9,
+       "gives": "SCABIOUS",
+       "note": "a bloomer is something that blooms: scabious is a wild flower"
+      },
+      {
+       "words": "I.O.U.s",
+       "at": 24,
+       "gives": "IOUS",
+       "note": "written notes of a debt, read here simply as their letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man in debt commits an embarrassing blunder with his promissory notes.",
+     "walkthrough": "The clue works from the answer outwards: add the debt notes to this man and a flower results. 'He' is the only definition the setter offers.",
+     "definitionFit": "The person meant is a blackleg, a worker who goes on working during a strike."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bloomer"
+    }
    }
   },
   {
@@ -975,9 +1019,43 @@
     "enumeration": "4"
    },
    "solution": "AMOS",
-   "annotationWithheld": {
-    "why": "It's morning, so get up: AM + reversed SO gives AMOS, but no clue word defines the prophet",
-    "clue": "It's morning, so get up"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "It's morning",
+       "at": 0,
+       "gives": "AM",
+       "note": "a.m. marks the hours before noon"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "get up",
+         "at": 17,
+         "note": "in a down light, getting up means reading from the bottom, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "so",
+         "at": 14
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sleeper is told that the day has begun and to rise.",
+     "walkthrough": "No word here defines the answer, a Hebrew prophet with a book of the Old Testament; the wordplay is the whole clue."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -1117,9 +1195,43 @@
     "enumeration": "10"
    },
    "solution": "TRANSPIRES",
-   "annotationWithheld": {
-    "why": "The upper part's obscuring half the transept: SPIRES replacing half of TRANSEPT gives TRANSPIRES, but no clue word defines it",
-    "clue": "The upper part's obscuring half the transept"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "obscuring half",
+       "at": 17,
+       "note": "to obscure is to cover up, so new letters lie over one half of a word and hide it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the transept",
+       "at": 32,
+       "gives": "TRANSEPT",
+       "note": "the transept is the arm of a church that crosses the nave; only its name matters here"
+      },
+      {
+       "gives": "SEPT"
+      },
+      {
+       "words": "The upper part's",
+       "at": 0,
+       "gives": "SPIRES",
+       "note": "the spire is the upper part of a church, and the 's is kept for its letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The top of a church blocks the view of part of the interior.",
+     "walkthrough": "No word here defines the answer, a verb meaning 'happens' or 'becomes known'; the wordplay is the whole clue. The half that disappears is the second."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "obscuring"
+    }
    }
   }
  ]

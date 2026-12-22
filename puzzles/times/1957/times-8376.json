@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -82,13 +83,53 @@
    },
    "length": 5,
    "clue": {
-    "text": "In 'favour of Emma leaving her mother",
+    "text": "In favour of Emma leaving her mother",
     "enumeration": "5"
    },
    "solution": "PROEM",
-   "annotationWithheld": {
-    "why": "In favour of Emma leaving her mother (5): PRO (in favour of) + EMMA less MA gives EM, but no clue words define PROEM (a preface), so the clue as held has no definition",
-    "clue": "In 'favour of Emma leaving her mother"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "In favour of",
+       "at": 0,
+       "gives": "PRO",
+       "note": "pro means for, as in pros and cons"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "leaving",
+         "at": 18,
+         "note": "leaving means going away, so some letters depart"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Emma",
+         "at": 13
+        },
+        {
+         "words": "her mother",
+         "at": 26,
+         "gives": "MA",
+         "note": "ma is an informal word for mother"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone approves of a young woman's plan to move out of the family home.",
+     "walkthrough": "No word here defines the answer, an old word for a preface; the wordplay is the whole clue. It is the mother who goes, not the daughter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leaving"
+    }
    }
   },
   {
@@ -832,10 +873,33 @@
     "enumeration": "9"
    },
    "solution": "ARISTOTLE",
-   "annotationWithheld": {
-    "why": "The philosopher is child at heart (9): IS + TOT (child) sit at the heart of ARISTOTLE, but no clue words supply the AR and LE around them, so the wordplay as held is incomplete",
-    "clue": "The philosopher is child at heart",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The philosopher is child at heart",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The philosopher is child at heart",
+       "at": 0,
+       "note": "take it literally of the great man's name: at the centre of it stand 'is' and a short word for a small child"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A great thinker has kept a youthful spirit.",
+     "walkthrough": "'At heart' means in the middle of the name. The clue does not account for the two letters at each end, so the thinker has to be known.",
+     "definitionFit": "He was the Greek thinker who studied under Plato and taught Alexander the Great."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "heart"
+    }
    }
   },
   {
@@ -996,10 +1060,52 @@
     "enumeration": "6"
    },
    "solution": "ALEPPO",
-   "annotationWithheld": {
-    "why": "Beer and ginger beer mixed (6): ALE + an anagram of POP gives ALEPPO, but no clue words define the Syrian city, so the clue as held has no definition",
-    "clue": "Beer and ginger beer mixed",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 5,
+       "note": "and adds the second piece to the first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Beer",
+       "at": 0,
+       "gives": "ALE",
+       "note": "ale is a kind of beer"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixed",
+         "at": 21,
+         "note": "mixed means stirred up, so the letters change their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ginger beer",
+         "at": 9,
+         "gives": "POP",
+         "note": "pop is an informal British word for a fizzy drink such as this"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinker is making a shandy.",
+     "walkthrough": "No word here defines the answer, a Syrian city; the wordplay is the whole clue. Only the second drink is mixed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mixed"
+    }
    }
   },
   {
