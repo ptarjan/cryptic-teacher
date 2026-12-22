@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -78,14 +79,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "Marigolds provide",
+    "text": "Marigolds provide sayings about summer in France",
     "enumeration": "7"
    },
    "solution": "TAGETES",
-   "annotationWithheld": {
-    "why": "Clue held as 'Marigolds provide (7)': 'provide' gives no wordplay for TAGETES and the rest of the clue appears lost in the OCR",
-    "clue": "Marigolds provide",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Marigolds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 26,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sayings",
+       "at": 18,
+       "gives": "TAGS",
+       "note": "tags are stock phrases or well-worn quotations"
+      },
+      {
+       "words": "summer in France",
+       "at": 32,
+       "gives": "ETE",
+       "note": "été is the French word for summer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Garden flowers inspire remarks on the French summer.",
+     "walkthrough": "'About' reads as 'concerning', as if the sayings discussed the summer; here it means 'around'.",
+     "definitionFit": "It is the botanical genus name for the French and African marigolds grown in gardens."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -373,14 +410,31 @@
    },
    "length": 7,
    "clue": {
-    "text": "What some win by sayings about and others go to",
+    "text": "What some win by and others go to",
     "enumeration": "7"
    },
    "solution": "LENGTHS",
-   "annotationWithheld": {
-    "why": "Clue held as 'What some win by sayings about and others go to (7)': 'sayings about' is garbled OCR and gives no wordplay for LENGTHS",
-    "clue": "What some win by sayings about and others go to",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What some win by",
+      "at": 0,
+      "meaning": "a margin of victory in a horse race or a rowing race"
+     },
+     {
+      "text": "others go to",
+      "at": 21,
+      "meaning": "people who take great trouble over something are said to go to great ones"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "In racing the unit is one horse or one boat. The second half is the idiom about sparing no effort.",
+     "definitionFit": "Winners' margins are measured in them, and determined people will go to any of them to succeed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "go"
+    }
    }
   },
   {
@@ -507,14 +561,42 @@
    },
    "length": 5,
    "clue": {
-    "text": "Horse-gear used in two T. Traces",
+    "text": "Horse-gear used in T.T. races",
     "enumeration": "5"
    },
    "solution": "TRACE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Horse-gear used in two T. Traces (5)': 'used in two T. Traces' is garbled OCR and no reading gives wordplay",
-    "clue": "Horse-gear used in two T. Traces",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horse-gear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "used in",
+       "at": 11,
+       "note": "used in means found within, so the letters are already there in the clue's own words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "T.T. races",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Harness is somehow being worn at the motorcycle races.",
+     "walkthrough": "The T.T. is the Tourist Trophy, the motorcycle races held on the Isle of Man, where no horse runs.",
+     "definitionFit": "In harness, it is either of the straps by which the animal pulls a cart."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "races"
+    }
    }
   },
   {
@@ -526,14 +608,44 @@
    },
    "length": 9,
    "clue": {
-    "text": "A plain weight for cancel a plain wight",
+    "text": "A plain weight for a plain wight",
     "enumeration": "9"
    },
    "solution": "SIMPLETON",
-   "annotationWithheld": {
-    "why": "Clue held as 'A plain weight for cancel a plain wight (9)': 'cancel' is an OCR intrusion, so the clue as held has a word with no job",
-    "clue": "A plain weight for cancel a plain wight",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a plain wight",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "plain",
+       "at": 2,
+       "gives": "SIMPLE",
+       "note": "plain here means uncomplicated or unadorned"
+      },
+      {
+       "words": "weight",
+       "at": 8,
+       "gives": "TON",
+       "note": "a ton is a large unit of weight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ordinary weight is being swapped for an ordinary person.",
+     "walkthrough": "A 'wight' is an old word for a person, set beside 'weight' for the play on the two spellings.",
+     "definitionFit": "A person of plain wits is a fool, and wight is an archaic word for a person."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "plain"
+    }
    }
   },
   {
@@ -586,14 +698,60 @@
    },
    "length": 6,
    "clue": {
-    "text": "The sun on a broken net in southern water but sad",
+    "text": "The sun on a broken net in southern water",
     "enumeration": "6"
    },
    "solution": "SOLENT",
-   "annotationWithheld": {
-    "why": "Clue held as 'The sun on a broken net in southern water but sad (6)': 'but sad' is an OCR intrusion from another clue, leaving words with no job",
-    "clue": "The sun on a broken net in southern water but sad",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "southern water",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 8,
+       "note": "on here sets one piece directly against the next, joining them in a row"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The sun",
+       "at": 0,
+       "gives": "SOL",
+       "note": "Sol is the Latin name for the sun, used in English as its personification"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 13,
+         "note": "something broken is in pieces, so the letters are put together in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "net",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sunlight falls on a torn fishing net lying in the sea down south.",
+     "walkthrough": "The water is the strait between the Isle of Wight and Hampshire, on the south coast of England.",
+     "definitionFit": "It is the strait off England's south coast that separates the Isle of Wight from the mainland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "southern"
+    }
    }
   },
   {
@@ -689,14 +847,68 @@
    },
    "length": 9,
    "clue": {
-    "text": "Put a donkey on a plot of ground in impressive per",
+    "text": "Put a donkey on a plot of ground in writing",
     "enumeration": "9"
    },
    "solution": "MASSACRES",
-   "annotationWithheld": {
-    "why": "Clue held as 'Put a donkey on a plot of ground in impressive per (9)': the clue is cut short and garbled by OCR",
-    "clue": "Put a donkey on a plot of ground in impressive per",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Put",
+       "at": 0,
+       "note": "put gives the instruction to place one thing into another"
+      },
+      {
+       "text": "in",
+       "at": 33,
+       "note": "in means inside, so one piece surrounds the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "writing",
+       "at": 36,
+       "gives": "MS",
+       "note": "MS is the abbreviation for manuscript, something written by hand"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "on",
+         "at": 13,
+         "note": "on, in a down light, sets one piece above the next"
+        }
+       ],
+       "parts": [
+        {
+         "words": "donkey",
+         "at": 6,
+         "gives": "ASS",
+         "note": "an ass is a donkey"
+        },
+        {
+         "words": "plot of ground",
+         "at": 18,
+         "gives": "ACRE",
+         "note": "an acre is a measure of land, once used for a field of any size"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to write about a donkey standing on a patch of land.",
+     "walkthrough": "Nothing in the clue defines the answer: Times clues of the 1930s sometimes gave only the parts. 'Writing' is an abbreviation split to hold the rest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "writing"
+    }
    }
   },
   {
@@ -754,14 +966,34 @@
    },
    "length": 8,
    "clue": {
-    "text": "A bar to it (anag two words.)",
+    "text": "A bar to it (anag.)",
     "enumeration": "8"
    },
    "solution": "ABATTOIR",
-   "annotationWithheld": {
-    "why": "Clue held as 'A bar to it (anag two words.) (8)': the parenthesis is garbled, and the single-word answer is not two words",
-    "clue": "A bar to it (anag two words.)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "anag. is short for anagram, a plain instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A bar to it",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Early Times puzzles often gave only the letters and the label, with no definition at all."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -820,14 +1052,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "This country has a: Crimea",
+    "text": "This country has a Crimea",
     "enumeration": "7"
    },
    "solution": "AMERICA",
-   "annotationWithheld": {
-    "why": "Clue held as 'This country has a: Crimea (7)': no word signals the anagram of A CRIMEA; the indicator is lost in the OCR",
-    "clue": "This country has a: Crimea",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "a Crimea",
+       "at": 17,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nation is said to possess a Crimea of its own.",
+     "walkthrough": "The Crimea is the Black Sea peninsula, but here it only lends its letters. The clue gives no sign that they are to be rearranged.",
+     "definitionFit": "It is the everyday name for the United States, a nation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Crimea"
+    }
    }
   },
   {
@@ -844,9 +1098,9 @@
    },
    "solution": "ASHLAR",
    "annotationWithheld": {
-    "why": "Clue held as 'Stone half tree (6)': ASH gives only half of ASHLAR and nothing gives LAR, so the clue appears garbled",
+    "why": "The scan prints 'Stone half tree (6)', exactly as held. ASH (tree) is half of the answer, but no clue word supplies the other half, LAR, so the wordplay is incomplete.",
     "clue": "Stone half tree",
-    "recheck": "the page scan is now shown"
+    "answer": "ASHLAR"
    }
   },
   {
@@ -1073,14 +1327,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "Artistically arranged (Shakespeare)",
+    "text": "Artistically arranged",
     "enumeration": "5"
    },
    "solution": "POSED",
-   "annotationWithheld": {
-    "why": "Clue held as 'Artistically arranged (Shakespeare) (5)': '(Shakespeare)' appears to have strayed in from 26-down and has no job",
-    "clue": "Artistically arranged (Shakespeare)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Artistically arranged",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Artistically arranged",
+       "at": 0,
+       "note": "set in position by an artist, as a sitter is for a portrait"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Think of a painter's model rather than of a vase of flowers.",
+     "definitionFit": "A model placed in a chosen attitude for a painter or photographer has been arranged for the sake of art."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arranged"
+    }
    }
   },
   {
