@@ -73,7 +73,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -775,14 +776,59 @@
    },
    "length": 8,
    "clue": {
-    "text": "Eagerly desiring a before start of gastritis",
+    "text": "Eagerly desiring a drug before start of gastritis",
     "enumeration": "8"
    },
    "solution": "ASPIRING",
-   "annotationWithheld": {
-    "why": "Held as 'Eagerly desiring a before start of gastritis' (8): ASPIRING is ASPIRIN + G, so a word for the drug (after 'a') has dropped out of the OCR; no scan crop to read it from.",
-    "clue": "Eagerly desiring a before start of gastritis",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eagerly desiring",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 24,
+       "note": "before means in front of, so one piece stands ahead of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a drug",
+       "at": 17,
+       "gives": "ASPIRIN",
+       "note": "aspirin is a common painkilling drug"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start of",
+         "at": 31,
+         "note": "the start of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gastritis",
+         "at": 40
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient longs for medicine before a stomach complaint sets in.",
+     "definitionFit": "Someone with ambitions is eager to achieve or become something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "desiring"
+    }
    }
   },
   {

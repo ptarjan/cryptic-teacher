@@ -93,7 +93,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -776,14 +777,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "Receiver in old line Is a note",
+    "text": "Receiver in old line Is a novice",
     "enumeration": "7"
    },
    "solution": "LEARNER",
-   "annotationWithheld": {
-    "why": "'Receiver in old line Is a note' as held: the crossings give LEARNER, but the OCR text looks garbled and no reading of 'in old line Is a note' builds or defines it",
-    "clue": "Receiver in old line Is a note",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a novice",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in means one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "old line",
+       "at": 12,
+       "gives": "LNER",
+       "note": "LNER was the London and North Eastern Railway, a British railway company until 1948"
+      },
+      {
+       "words": "Receiver",
+       "at": 0,
+       "gives": "EAR",
+       "note": "an ear receives sound"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The man handling a bankrupt railway company is new to the job.",
+     "walkthrough": "'Receiver' suggests an official handling a bankrupt firm; here it is part of the body. The 'old line' is a British railway company known by its initials.",
+     "definitionFit": "A beginner is someone still being taught a skill."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Receiver"
+    }
    }
   },
   {
