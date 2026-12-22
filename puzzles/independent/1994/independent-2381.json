@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -216,10 +217,67 @@
     "enumeration": "14"
    },
    "solution": "RECOMMENDATION",
-   "annotationWithheld": {
-    "why": "'Newcomer with remark about District Attorney's praise': COMMENT round DA gives COMMENDAT, but no word gives the RE...ION around it; 'Newcomer' seems garbled in the feed",
-    "clue": "Newcomer with remark about District Attorney's praise",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "praise",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "New",
+         "at": 0,
+         "note": "new suggests a fresh arrangement of the letters that come next"
+        }
+       ],
+       "parts": [
+        {
+         "words": "comer",
+         "at": 3
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 21,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "remark",
+         "at": 14,
+         "gives": "MENTION",
+         "note": "to remark on something is to mention it"
+        },
+        {
+         "words": "District Attorney",
+         "at": 27,
+         "gives": "DA",
+         "note": "DA is the abbreviation for district attorney, an American public prosecutor"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone just arrived comments on the compliments paid by an American prosecutor.",
+     "walkthrough": "'Newcomer' has to be cut into 'New' and 'comer'. 'Remark about' then looks like a comment on something, but 'about' is doing the wrapping.",
+     "definitionFit": "To speak well of a person or thing, as in a reference, is to put it forward with approval."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Newcomer"
+    }
    }
   },
   {
