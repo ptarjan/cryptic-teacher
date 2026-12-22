@@ -59,11 +59,17 @@
     "answer": "TAXCOLLECTOR",
     "sure": 98,
     "flag": false
+   },
+   "13-across": {
+    "answer": "MARRY",
+    "sure": 93,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -693,14 +699,32 @@
    },
    "length": 5,
    "clue": {
-    "text": "To take such action days, trendy couples may think, is indeed old fashioned!",
+    "text": "To take such action nowadays, trendy couples may think, is indeed old-fashioned!",
     "enumeration": "5"
    },
    "solution": "MARRY",
-   "annotationWithheld": {
-    "why": "Held as 'To take such action days, trendy couples may think, is indeed old fashioned!': the scan has lost a word before 'days' (these days?), which is more letters than an OCR repair allows. MARRY is also an archaic exclamation meaning 'indeed'.",
-    "clue": "To take such action days, trendy couples may think, is indeed old fashioned!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To take such action nowadays, trendy couples may think",
+      "at": 0,
+      "meaning": "couples who live together may regard having a wedding as out of date"
+     },
+     {
+      "text": "indeed old-fashioned",
+      "at": 59,
+      "meaning": "an archaic exclamation, found in Shakespeare, meaning 'indeed'"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The sentence reads as one opinion about weddings. Cut it at 'is', and 'indeed old-fashioned' becomes the word 'indeed' as people once said it.",
+     "definitionFit": "Couples do this at a wedding, and the same letters make an archaic exclamation of assent or surprise."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "indeed"
+    }
    }
   },
   {
