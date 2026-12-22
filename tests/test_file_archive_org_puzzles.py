@@ -7,7 +7,7 @@
 #
 # Pure functions on made-up words and puzzles, nothing written outside a
 # temp dir; one solution grid fixture is read by RapidOCR where installed.
-import _slices; _slices.start(__file__, globals(), slices=2, deal="check")  # each half of the bare check(...) calls runs in one slice
+import _slices; _slices.start(__file__, globals(), slices=3, deal="check")  # each third of the bare check(...) calls runs in one slice
 import atexit
 import contextlib
 import io

@@ -18,9 +18,7 @@
 // three is a third quicker than the rest (the same slice took 38 s on one and 69 on another).
 const COST = {
   "tests/test_edition_queue.py 3/8": 46,
-  "tests/test_file_archive_org_puzzles.py 0/2": 46,
   "tests/test_file_trove_puzzles.sh 0/3": 46,
-  "tests/test_file_archive_org_puzzles.py 1/2": 44,
   "tests/test_letter_facts.sh": 44,
   "tests/test_edition_queue.py 6/8": 43,
   "tests/test_edition_queue.py 0/8": 42,
@@ -34,6 +32,9 @@ const COST = {
   "tests/test_light_index.py": 37,
   "tests/test_corpus_queue.py": 36,
   "tests/test_edition_queue.py 1/8": 36,
+  "tests/test_file_archive_org_puzzles.py 0/3": 36,
+  "tests/test_file_archive_org_puzzles.py 1/3": 36,
+  "tests/test_file_archive_org_puzzles.py 2/3": 36,
   "tests/test_source_answer_wrong.py": 36,
   "tests/test_code_facts.py": 34,
   "tests/test_no_media_scans.py": 34,
@@ -196,7 +197,7 @@ const DEFAULT_COST = 0.7;   // the mean of the 411 scripts with no row on run 50
 // The scripts whose slices (tests/_slices.py, .js, .sh) are dealt out one by one, as
 // "<script> <i>/<n>": side by side on one runner the queue's five were 160 s of a shard, each
 // waiting for the others' cores. Any other sliced script starts its own slices.
-const SLICED = { "tests/test_edition_queue.py": 8, "tests/test_file_archive_org_puzzles.py": 2, "tests/test_file_trove_puzzles.sh": 3,
+const SLICED = { "tests/test_edition_queue.py": 8, "tests/test_file_archive_org_puzzles.py": 3, "tests/test_file_trove_puzzles.sh": 3,
   "tests/test_prereset_pool.sh": 3, "tests/test_paper_mode.js": 3,
   "tests/test_shim_format.py": 3, "tests/test_shim_annotated_stamp.py": 2,
   "tests/test_validate_scope.py": 3, "tests/test_puzzle_invariants.py": 3 };
