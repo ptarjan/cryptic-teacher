@@ -53,7 +53,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1363,10 +1364,39 @@
     "enumeration": "8"
    },
    "solution": "ENLARGED",
-   "annotationWithheld": {
-    "why": "Big finally made bigger: LARGE (Big) goes inside END, but 'finally' would have to give END and also be the container signal (in the END); no other clue word signals the insertion",
-    "clue": "Big finally made bigger",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "made bigger",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "finally",
+       "at": 4,
+       "gives": "END",
+       "note": "finally means 'in the end', so the other piece goes in that last word"
+      },
+      {
+       "words": "Big",
+       "at": 0,
+       "gives": "LARGE",
+       "note": "large is a plain synonym of big"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something that was already big has at last been increased in size.",
+     "walkthrough": "'Finally' does its work as a phrase of three words, the first of which says where the other piece goes.",
+     "definitionFit": "Something made bigger has been increased in size, as a photograph may be."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "finally"
+    }
    }
   },
   {

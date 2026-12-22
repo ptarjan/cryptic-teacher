@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -321,14 +322,60 @@
    },
    "length": 9,
    "clue": {
-    "text": "Vehicle provides (daily) a crash, centuries by the sound of it",
+    "text": "Vehicle provides (daily) a crash, by the sound of it",
     "enumeration": "9"
    },
    "solution": "CHARABANC",
-   "annotationWithheld": {
-    "why": "'Vehicle provides (daily) a crash, centuries by the sound of it': CHAR (daily) + A + BANG (crash) heard as BANC leaves 'centuries' with no job; the clue is probably garbled by OCR",
-    "clue": "Vehicle provides (daily) a crash, centuries by the sound of it",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vehicle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "daily",
+       "at": 18,
+       "gives": "CHAR",
+       "note": "a daily is a cleaning woman who comes in each day, also called a char"
+      },
+      {
+       "words": "a",
+       "at": 25
+      },
+      {
+       "op": "homophone",
+       "spelt": "BANC",
+       "indicators": [
+        {
+         "text": "by the sound of it",
+         "at": 34,
+         "note": "this tells you to go by what is heard, not by how the word is written"
+        }
+       ],
+       "parts": [
+        {
+         "words": "crash",
+         "at": 27,
+         "gives": "BANG",
+         "note": "a bang is a loud crashing noise"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vehicle is involved in a collision every day, judging by the noise.",
+     "walkthrough": "'Daily' looks like 'every day', but in Britain it is also a noun for a domestic cleaner.",
+     "definitionFit": "It is an early kind of motor coach, used in Britain for day trips and works outings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "daily"
+    }
    }
   },
   {

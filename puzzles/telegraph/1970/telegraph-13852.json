@@ -57,7 +57,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1283,14 +1284,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "Came before across? No, after!",
+    "text": "Came before 11 across? No, after!",
     "enumeration": "6"
    },
    "solution": "CAMERA",
-   "annotationWithheld": {
-    "why": "The clue as held is 'Came before across? No, after!' for CAMERA: 'Came' gives CAME, but no words give RA and no word defines the answer, so the print looks garbled.",
-    "clue": "Came before across? No, after!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No, after!",
+      "at": 23,
+      "note": "this hints at history, not at a synonym: the device for taking pictures was invented long after painters were at work"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 5,
+       "note": "one piece comes ahead of the other in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Came",
+       "at": 0
+      },
+      {
+       "words": "11 across",
+       "at": 12,
+       "gives": "RA",
+       "note": "the answer at 11 across is a painter, and RA is short for Royal Academician, a member of London's Royal Academy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people dispute which of them arrived first.",
+     "walkthrough": "'11 across' is a cross-reference, so solve that light first. The final words contradict the wordplay on purpose: the machine arrived later than the painter.",
+     "definitionFit": "In history this picture-making device arrived after the painter, not before."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Came"
+    }
    }
   },
   {
