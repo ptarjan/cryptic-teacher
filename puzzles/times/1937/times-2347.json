@@ -56,7 +56,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -199,8 +200,9 @@
    },
    "solution": "BATES",
    "annotationWithheld": {
-    "why": "Clue as held is 'The Artful Dodger': the Artful Dodger in Oliver Twist is Jack Dawkins, and Charley Bates is his companion, so the clue as held does not define BATES; words appear lost",
-    "clue": "The Artful Dodger"
+    "why": "Setter's factual slip: the scan reads 'The Artful Dodger (5)', as held, and that is Jack Dawkins in Oliver Twist, while the printed solution BATES is Charley Bates, a different boy in Fagin's gang. The clue has no wordplay at all: no anagram, charade or other mechanism in its three words gives the letters.",
+    "clue": "The Artful Dodger",
+    "answer": "BATES"
    }
   },
   {
@@ -212,7 +214,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "Girl living in a doubt depressed area? (four words)",
+    "text": "Girl living in a depressed area?",
     "enumeration": "4,2,3,6",
     "separators": [
      {
@@ -230,10 +232,34 @@
     ]
    },
    "solution": "LILYOFTHEVALLEY",
-   "annotationWithheld": {
-    "why": "Clue as held is 'Girl living in a doubt depressed area? (four words)': the stray word 'doubt' fits no parse of LILY + OF THE VALLEY, and no print gives the clean wording",
-    "clue": "Girl living in a doubt depressed area? (four words)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "LILY",
+       "note": "Lily is a girl's name"
+      },
+      {
+       "words": "living in a depressed area",
+       "at": 5,
+       "gives": "OFTHEVALLEY",
+       "note": "low ground between hills is a depression, and someone who lives there is 'of' it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman lives in a place hit by unemployment.",
+     "walkthrough": "In the 1930s a 'depressed area' was a region of high unemployment; here the land itself is low. No word defines the fragrant spring flower."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "depressed"
+    }
    }
   },
   {
@@ -393,14 +419,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "The price of a pig words",
+    "text": "The price of a pig",
     "enumeration": "6"
    },
    "solution": "GUINEA",
-   "annotationWithheld": {
-    "why": "Clue as held is 'The price of a pig words (6)': the stray word 'words' fits no parse of GUINEA (from guinea pig), and no print gives the clean wording",
-    "clue": "The price of a pig words",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The price of a pig",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The price of a pig",
+       "at": 0,
+       "note": "the price is an old British sum of money, and its name also goes before 'pig' to make a small pet"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The sum was twenty-one shillings in old British money. The pig is no farm animal but the small rodent kept as a pet.",
+     "definitionFit": "It was a British sum of one pound and one shilling, and it is the first word in the name of a pet cavy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pig"
+    }
    }
   },
   {
@@ -468,14 +516,62 @@
    },
    "length": 6,
    "clue": {
-    "text": "Most of it is evil, words and the rest of it nearly bad",
+    "text": "Most of it is evil, and the rest of it nearly bad",
     "enumeration": "6"
    },
    "solution": "ADVICE",
-   "annotationWithheld": {
-    "why": "Clue as held is 'Most of it is evil, words and the rest of it nearly bad': the stray word 'words' sits inside the wordplay (VICE + AD from BAD), leaving it garbled with no print to repair it",
-    "clue": "Most of it is evil, words and the rest of it nearly bad",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Most of it is",
+       "at": 0,
+       "note": "this tells you that the longer part of the whole comes from the words after it"
+      },
+      {
+       "text": "and the rest of it",
+       "at": 20,
+       "note": "this tells you that the remaining part of the whole is supplied separately"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "nearly",
+         "at": 39,
+         "note": "nearly means not quite all, so one letter is lost from the edge of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bad",
+         "at": 46
+        },
+        {
+         "gives": "B"
+        }
+       ]
+      },
+      {
+       "words": "evil",
+       "at": 14,
+       "gives": "VICE",
+       "note": "vice is evil or wicked conduct"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is almost wholly wicked, and what remains is hardly better.",
+     "walkthrough": "The clue has no definition, only an account of the two parts. The longer part is described first but stands second, and 'nearly' drops the opening letter rather than the last."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nearly"
+    }
    }
   },
   {
@@ -1041,14 +1137,44 @@
    },
    "length": 6,
    "clue": {
-    "text": "And other things before the automatic before her",
+    "text": "And other things before her",
     "enumeration": "6"
    },
    "solution": "ETCHER",
-   "annotationWithheld": {
-    "why": "Clue as held is 'And other things before the automatic before her': ETC + HER fits, but 'the automatic' fits no parse and no defining word for an engraver remains, so the clue is garbled",
-    "clue": "And other things before the automatic before her",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 17,
+       "note": "before says which piece stands first in the row"
+      }
+     ],
+     "parts": [
+      {
+       "words": "And other things",
+       "at": 0,
+       "gives": "ETC",
+       "note": "etc., short for et cetera, means 'and other things'"
+      },
+      {
+       "words": "her",
+       "at": 24,
+       "gives": "HER",
+       "note": "her is used exactly as it is printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Various objects are laid out in front of a woman.",
+     "walkthrough": "The clue has no definition: every word belongs to the wordplay. The word it builds is an artist who works on metal with acid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "before"
+    }
    }
   },
   {
@@ -1060,14 +1186,36 @@
    },
    "length": 10,
    "clue": {
-    "text": "Does he get his progress two patterns at cut words",
+    "text": "Does he get his patterns at cut prices?",
     "enumeration": "10"
    },
    "solution": "STENCILLER",
-   "annotationWithheld": {
-    "why": "Clue as held is 'Does he get his progress two patterns at cut words': garbled OCR with no parse for STENCILLER and no print to repair it",
-    "clue": "Does he get his progress two patterns at cut words",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does he get his patterns at cut prices?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does he get his patterns at cut prices?",
+       "at": 0,
+       "note": "'cut' suggests a bargain, but this worker's patterns are themselves cut out of card or metal"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Cut prices' sounds like a sale; the cutting is really done to the sheet that carries the pattern.",
+     "definitionFit": "This worker makes designs by brushing paint or ink through shapes cut in a thin sheet."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cut"
+    }
    }
   },
   {
