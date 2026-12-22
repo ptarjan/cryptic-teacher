@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -193,9 +194,45 @@
     "enumeration": "8"
    },
    "solution": "TELEGRAM",
-   "annotationWithheld": {
-    "why": "Clue as held 'Marge is going up with permit' gives MARGE + LET reversed for TELEGRAM, but no word is left to define the answer.",
-    "clue": "Marge is going up with permit"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "is going up with",
+       "at": 6,
+       "note": "in a down answer, going up with something means both pieces climb together, read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Marge",
+         "at": 0,
+         "gives": "MARGE",
+         "note": "the name is used exactly as it is printed"
+        },
+        {
+         "words": "permit",
+         "at": 23,
+         "gives": "LET",
+         "note": "to let someone do something is to allow it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Marge climbs the hill, carrying official permission.",
+     "walkthrough": "Old Times clues sometimes give only the building instructions, with no word that defines the result: here it is a message once sent by wire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "permit"
+    }
    }
   },
   {
@@ -287,11 +324,34 @@
     "text": "A very agile colour, some find it irritating",
     "enumeration": "4"
    },
-   "solution": "DUCE",
-   "annotationWithheld": {
-    "why": "Clue as held 'A very agile colour, some find it irritating' is garbled OCR: no parse gives DUCE and no word defines it.",
-    "clue": "A very agile colour, some find it irritating",
-    "recheck": "the page scan is now shown"
+   "solution": "PUCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A very agile colour, some find it irritating",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A very agile colour, some find it irritating",
+       "at": 0,
+       "note": "the name of this brownish purple is also the French word for a flea, an insect that leaps about and whose bites itch"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shade of paint is lively, and not to everyone's taste.",
+     "walkthrough": "A colour cannot be agile, but this one is named after the French for a flea, which jumps and bites. That is why some find it irritating.",
+     "definitionFit": "This purplish brown takes its name from the French for flea, a great jumper that makes people itch."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "agile"
+    }
    }
   },
   {
@@ -781,9 +841,34 @@
     "enumeration": "8"
    },
    "solution": "ASPIRATE",
-   "annotationWithheld": {
-    "why": "Clue as held 'Cleopatra's babe's enraged' gives ASP + IRATE, but no word is left to define the answer.",
-    "clue": "Cleopatra's babe's enraged"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cleopatra's babe's",
+       "at": 0,
+       "gives": "ASP",
+       "note": "in Shakespeare's Antony and Cleopatra the queen calls the snake at her breast her baby"
+      },
+      {
+       "words": "enraged",
+       "at": 19,
+       "gives": "IRATE",
+       "note": "irate means very angry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Egyptian queen's infant is in a furious temper.",
+     "walkthrough": "The baby is no child: it is the snake that kills the queen in Shakespeare's play. No word defines the result, which means pronounce with an H sound."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "babe's"
+    }
    }
   },
   {
@@ -971,14 +1056,49 @@
    },
    "length": 5,
    "clue": {
-    "text": "It provides an alternative 'to finality",
+    "text": "It provides an alternative to finality",
     "enumeration": "5"
    },
    "solution": "ENDOR",
-   "annotationWithheld": {
-    "why": "Clue as held 'It provides an alternative 'to finality' gives END + OR, but no word clearly defines ENDOR and the stray quote suggests a cut clue.",
-    "clue": "It provides an alternative 'to finality",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "It provides",
+       "at": 0,
+       "note": "providing something means supplying it, so another piece is supplied to the word"
+      },
+      {
+       "text": "to",
+       "at": 27,
+       "note": "to shows that one piece is added on to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "finality",
+       "at": 30,
+       "gives": "END",
+       "note": "the end is the state of being finished"
+      },
+      {
+       "words": "an alternative",
+       "at": 12,
+       "gives": "OR",
+       "note": "or is the word that introduces another choice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something offers a way to avoid a final outcome.",
+     "walkthrough": "Old Times clues sometimes give only the building instructions, with no word that defines the result: here it is the biblical home of a witch consulted by Saul."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "alternative"
+    }
    }
   },
   {

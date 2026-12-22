@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -531,10 +532,43 @@
     "enumeration": "7"
    },
    "solution": "MALABAR",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Alma fuddled where the drinks are served (7)'. MALA (Alma fuddled) + BAR builds the answer, but no word defines MALABAR, the Indian coastal region, so the definition is missing.",
-    "clue": "Alma fuddled where the drinks are served",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "fuddled",
+         "at": 5,
+         "note": "fuddled means confused with drink, so the letters lose their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Alma",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "where the drinks are served",
+       "at": 13,
+       "gives": "BAR",
+       "note": "a bar is the counter in a pub where drinks are poured"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Alma has had too much to drink at the counter.",
+     "walkthrough": "Old Times clues sometimes give only the building instructions, with no word that defines the result: here it is a coastal region of south-west India."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fuddled"
+    }
    }
   },
   {
@@ -1242,10 +1276,37 @@
     "enumeration": "4"
    },
    "solution": "SEER",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Propertyless 18 (4)'. LANDSEER less LAND gives the answer, but no word defines SEER, so the definition is missing.",
-    "clue": "Propertyless 18",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Propertyless",
+       "at": 0,
+       "note": "propertyless means owning no estate, so a word for ground that is owned is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "18",
+       "at": 13,
+       "gives": "LANDSEER",
+       "note": "18 points to the answer at that number, the Victorian painter of The Monarch of the Glen"
+      },
+      {
+       "gives": "LAND",
+       "note": "land is property in the form of ground"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The number is a cross-reference, not an age. No word defines the result, which means a prophet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "18"
+    }
    }
   },
   {

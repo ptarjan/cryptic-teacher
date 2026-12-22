@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -64,7 +65,6 @@
      "definitionFit": "A bonnet is a hat tied under the chin, the kind of headgear worn by a nanny."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "t"
     }
@@ -101,7 +101,6 @@
      "definitionFit": "Invoicing is sending a bill, and lovers 'bill and coo', so spooning couples are said to be at it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "spoons"
@@ -142,7 +141,6 @@
      "definitionFit": "The rose noble was a medieval English gold coin, and a member of the peerage is likewise of that rank."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Rose"
@@ -191,7 +189,6 @@
      "definitionFit": "An erratum is a printing mistake, the Latin word for a slip."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -231,7 +228,6 @@
      "definitionFit": "Cheap goods on offer are good buys; split as two words, it reads as the profits of the legal Bar."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "refreshers"
@@ -251,9 +247,40 @@
     "enumeration": "7"
    },
    "solution": "GARAGES",
-   "annotationWithheld": {
-    "why": "'Artist surrounded by pledges' as held: RA inside GAGES gives the letters, but no clue word defines a garage; the definition seems lost.",
-    "clue": "Artist surrounded by pledges"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "surrounded by",
+       "at": 7,
+       "note": "surrounded by means enclosed, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pledges",
+       "at": 21,
+       "gives": "GAGES",
+       "note": "a gage is an old word for something handed over as security"
+      },
+      {
+       "words": "Artist",
+       "at": 0,
+       "gives": "RA",
+       "note": "RA is a Royal Academician, a member of the London art academy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter is hemmed in by promises.",
+     "walkthrough": "Old Times clues sometimes give only the building instructions, with no word that defines the result: here it is places where cars are kept."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pledges"
+    }
    }
   },
   {
@@ -290,7 +317,6 @@
      "definitionFit": "To instil is to pour in drop by drop, from the Latin for a drop."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "dropped"
@@ -331,7 +357,6 @@
      "definitionFit": "Long paces made swinging round a giant's-stride pole are the giant steps of the gym."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Giant"
@@ -372,7 +397,6 @@
      "definitionFit": "Members of the Liberal Party are party-men whose name starts with the Latin for a book."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Bookish"
@@ -413,7 +437,6 @@
      "definitionFit": "A lighterman crews a lighter, a flat-bottomed barge unloading ships in port."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "matches"
@@ -454,7 +477,6 @@
      "definitionFit": "A rubber removes writing, but the Rubaiyat says not a word written by the Moving Finger can be wiped out."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Powerless"
     }
@@ -500,7 +522,6 @@
      "definitionFit": "Stories of the little folk, or far-fetched lies, are what an elf-king might tell his queen."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "told"
@@ -551,7 +572,6 @@
      "definitionFit": "Something inert is sluggish and lifeless, without energy or spark."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "triplet"
     }
@@ -591,7 +611,6 @@
      "definitionFit": "Thomas Gradgrind, in Dickens's Hard Times, is described in exactly these words as a man of facts."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -637,7 +656,6 @@
      "definitionFit": "A gleam is a brief flash or glint of brightness."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -651,14 +669,36 @@
    },
    "length": 9,
    "clue": {
-    "text": "You can get it in, the tie arcade",
+    "text": "You can get it in the tie arcade",
     "enumeration": "9"
    },
    "solution": "ERADICATE",
-   "annotationWithheld": {
-    "why": "'You can get it in, the tie arcade' as held: TIE ARCADE rearranges to the answer, but no clue word defines 'root out'; 'get it in' reads the opposite, so the definition seems misread or lost.",
-    "clue": "You can get it in, the tie arcade",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "You can get it in the",
+       "at": 0,
+       "note": "being able to get something in these words says it can be made out of their letters, put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tie arcade",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopper is told where to buy something among the neckwear stalls.",
+     "walkthrough": "'It' looks like something on sale in a shopping arcade; it is the word you are after. No word defines the result, which means root out completely."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arcade"
+    }
    }
   },
   {
@@ -695,7 +735,6 @@
      "definitionFit": "Throstle is an old name for the song thrush and also for a spinning frame used to make yarn."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Weaver-birds"
@@ -733,7 +772,6 @@
      "definitionFit": "Read as two words, the chief comes before all; as one, it describes diving crown foremost."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "boss"
@@ -774,7 +812,6 @@
      "definitionFit": "A howdah is the canopied seat on an elephant's back, an animal mighty in size."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "mighty"
@@ -794,9 +831,50 @@
     "enumeration": "7"
    },
    "solution": "FLEMISH",
-   "annotationWithheld": {
-    "why": "'I'm coming up in the flesh' as held: MI (I'm turned upward) inside FLESH gives the letters, but no clue word defines 'of Flanders'; the definition seems lost.",
-    "clue": "I'm coming up in the flesh"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the flesh",
+       "at": 17,
+       "gives": "FLESH",
+       "note": "the word is used as printed, the body's soft tissue"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "coming up",
+         "at": 4,
+         "note": "in a down answer, coming up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I'm",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone promises to arrive in person.",
+     "walkthrough": "'In the flesh' looks like one phrase meaning in person, but its words have separate jobs. No word defines the result, which describes painters such as Van Eyck."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flesh"
+    }
    }
   },
   {
@@ -833,7 +911,6 @@
      "definitionFit": "Pedal straw is a fine Italian straw for hats, and a bicycle is driven by pedals."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "cyclist"
@@ -883,7 +960,6 @@
      "definitionFit": "A Pomfret cake is a flat disc of liquorice confectionery made in Pontefract."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Cake"
     }
@@ -937,7 +1013,6 @@
      "definitionFit": "Larissa is the chief city of Thessaly, a place found in that country."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Clarissa"
     }
@@ -977,7 +1052,6 @@
      "definitionFit": "Lionel Johnson's poem has Charles I riding 'Hard by his own Whitehall', the London palace near his statue."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1013,7 +1087,6 @@
      "definitionFit": "A tight-fisted person is a hoarder, and the same word names a well-boring drill."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "well"
@@ -1051,7 +1124,6 @@
      "definitionFit": "Sable is heraldic black, and Shakespeare uses it for the ghost's beard in Hamlet."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Danish"
     }
@@ -1091,7 +1163,6 @@
      "definitionFit": "Acadie was the French colony covering what is now Nova Scotia and its neighbours."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1136,7 +1207,6 @@
      "definitionFit": "To ascribe is to attribute or credit something to a cause or person."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "necessary"
     }
@@ -1176,7 +1246,6 @@
      "definitionFit": "A shepherd carries a crook, the hooked staff of his trade."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "crooked"
@@ -1225,7 +1294,6 @@
      "definitionFit": "The Stresa Front was agreed at a 1935 summit held in this Italian lakeside town."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "tress"
     }

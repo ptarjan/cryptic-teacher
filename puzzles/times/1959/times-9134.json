@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -161,9 +162,9 @@
    },
    "solution": "LONE",
    "annotationWithheld": {
-    "why": "Clue as held, 'Christmas without company', gives NOEL for Christmas and LONE for 'without company' but no word signals the rearrangement; the anagram indicator looks lost in OCR",
+    "why": "The scan confirms 'Christmas without company': NOEL (Christmas) rearranged gives the answer and 'without company' defines it, but no clue word signals the rearrangement of a word that is itself not printed",
     "clue": "Christmas without company",
-    "recheck": "the page scan is now shown"
+    "answer": "LONE"
    }
   },
   {
@@ -485,10 +486,52 @@
     "enumeration": "7"
    },
    "solution": "PRANCES",
-   "annotationWithheld": {
-    "why": "Clue as held, 'It shows how to get mother-of-pearl into a postscript', puts a rearranged NACRE inside PS but gives no definition and no anagram signal; text looks garbled",
-    "clue": "It shows how to get mother-of-pearl into a postscript",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 36,
+       "note": "into sends one piece inside the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a postscript",
+       "at": 41,
+       "gives": "PS",
+       "note": "PS is the abbreviation for a postscript, the afterthought to a letter"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "It shows how to get",
+         "at": 0,
+         "note": "showing how to get something suggests working its letters into a new order, a loose signal of the period"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mother-of-pearl",
+         "at": 20,
+         "gives": "NACRE",
+         "note": "nacre is the shiny lining of some shells"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Instructions explain how to work some shell lining into the end of a letter.",
+     "walkthrough": "No word defines the result, which means skips about in a lively way. The signal for the rearrangement is very loose, as was common in the Times of the 1950s."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mother-of-pearl"
+    }
    }
   },
   {
@@ -734,9 +777,9 @@
    },
    "solution": "USUCAPION",
    "annotationWithheld": {
-    "why": "Clue as held, 'Upon Caius rely for possession', gives the letters of UPON CAIUS for the anagram but 'rely' cannot signal a rearrangement; the indicator looks misread in OCR",
+    "why": "The scan confirms 'Upon Caius rely for possession': UPON CAIUS is the anagram fodder and 'possession' points to the definition, but 'rely' is neither a rearrangement signal, a link nor part of a definition",
     "clue": "Upon Caius rely for possession",
-    "recheck": "the page scan is now shown"
+    "answer": "USUCAPION"
    }
   },
   {
@@ -1325,10 +1368,40 @@
     "enumeration": "10"
    },
    "solution": "ENDANGERED",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Finished about rage', gives ENDED around ANGER but leaves no definition; a defining word looks lost in OCR",
-    "clue": "Finished about rage",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 9,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Finished",
+       "at": 0,
+       "gives": "ENDED",
+       "note": "ended means came to a close"
+      },
+      {
+       "words": "rage",
+       "at": 15,
+       "gives": "ANGER",
+       "note": "anger is strong fury"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has at last stopped fuming over something.",
+     "walkthrough": "Old Times clues sometimes give only the building instructions, with no word that defines the result: here it means put at risk, like a rare species."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   }
  ]

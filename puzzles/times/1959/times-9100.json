@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -440,10 +441,34 @@
     "enumeration": "4"
    },
    "solution": "EDAM",
-   "annotationWithheld": {
-    "why": "Clue held as 'The old lady's rather made-up': MADE reversed (made up, in a down light) gives the letters, but no word defines cheese, so the definition looks lost in OCR.",
-    "clue": "The old lady's rather made-up",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "rather made-up",
+       "at": 15,
+       "note": "made up can mean put together afresh, so the letters are assembled in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The old lady's",
+       "at": 0,
+       "gives": "DAME",
+       "note": "dame is an old word for an elderly woman, as in the pantomime dame"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly woman is wearing a lot of lipstick and powder.",
+     "walkthrough": "'Made-up' suggests cosmetics, but here it means assembled anew. 'Made' written upwards in the grid happens to give the same result. No word defines it: it is a Dutch cheese."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "made-up"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -552,10 +553,49 @@
     "enumeration": "8"
    },
    "solution": "PYRIDINE",
-   "annotationWithheld": {
-    "why": "Clue held as 'I make a row in the bonfire': wordplay PYR(I DIN)E is complete but no word defines the chemical, so the definition appears lost in OCR",
-    "clue": "I make a row in the bonfire",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the bonfire",
+       "at": 16,
+       "gives": "PYRE",
+       "note": "a pyre is a pile of wood for burning, especially at a funeral"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "I",
+         "at": 0
+        },
+        {
+         "words": "make a row",
+         "at": 2,
+         "gives": "DIN",
+         "note": "to din is to make a loud continuous noise; this row rhymes with cow"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone shouts loudly from the middle of a blaze.",
+     "walkthrough": "Old Times clues sometimes give only the building instructions, with no word that defines the result: here it is a strong-smelling liquid used as a chemical solvent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "row"
+    }
    }
   },
   {

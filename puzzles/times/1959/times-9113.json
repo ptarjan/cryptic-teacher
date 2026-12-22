@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -81,7 +82,6 @@
      "definitionFit": "The Palladian manner is the classical architectural style derived from Andrea Palladio."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Style"
     }
@@ -117,7 +117,6 @@
      "definitionFit": "Pitch is black tar, and a playing field such as a cricket ground may be a green expanse."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "green"
     }
@@ -136,10 +135,50 @@
     "enumeration": "9"
    },
    "solution": "LAMELLATE",
-   "annotationWithheld": {
-    "why": "Learner takes part in a mixed meal late: L plus an anagram of MEAL LATE gives the letters, but no clue word defines the answer (thin-plated)",
-    "clue": "Learner takes part in a mixed meal late",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "takes part in a",
+       "at": 8,
+       "note": "taking part in something means being inside it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixed",
+         "at": 24,
+         "note": "mixed means stirred together, so the letters change their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "meal late",
+         "at": 30
+        }
+       ]
+      },
+      {
+       "words": "Learner",
+       "at": 0,
+       "gives": "L",
+       "note": "L is the plate a learner driver displays in Britain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student joins others for a varied supper at a late hour.",
+     "walkthrough": "Old Times clues sometimes give only the building instructions, with no word that defines the result: here it means made of thin plates or layers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mixed"
+    }
    }
   },
   {
@@ -151,14 +190,53 @@
    },
    "length": 10,
    "clue": {
-    "text": "Almost what the tended",
+    "text": "Almost what the female moke intended",
     "enumeration": "10"
    },
    "solution": "ASSESSMENT",
-   "annotationWithheld": {
-    "why": "Almost what the tended: clue cut short in the OCR feed, a word is missing and no parse gives the answer",
-    "clue": "Almost what the tended",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the female moke",
+       "at": 12,
+       "gives": "ASSESS",
+       "note": "moke is slang for a donkey, and the feminine ending -ess, as in lioness, makes a comic word for a she-donkey"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Almost what",
+         "at": 0,
+         "note": "almost means not quite the whole, so a letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "intended",
+         "at": 28,
+         "gives": "MEANT",
+         "note": "meant is had in mind as a purpose"
+        },
+        {
+         "gives": "A"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One tries to guess the plans of a she-donkey.",
+     "walkthrough": "The setter invents a feminine for the donkey on the pattern of 'lioness'. 'Almost' drops a letter from inside the last piece. No word defines the result, an evaluation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "moke"
+    }
    }
   },
   {
@@ -215,7 +293,6 @@
      "definitionFit": "The district in the borough of Southwark takes its name from a head of a religious house."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -251,7 +328,6 @@
      "definitionFit": "The word means both great multitudes and people who entertain guests."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "entertainers"
     }
@@ -292,7 +368,6 @@
      "definitionFit": "Sir Rowland of that surname founded the cheap uniform postage system in Britain."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "postman"
     }
@@ -328,7 +403,6 @@
      "definitionFit": "To write out a word letter by letter, and also a stretch of time."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "letters"
     }
@@ -347,9 +421,31 @@
     "enumeration": "9"
    },
    "solution": "SEDENTARY",
-   "annotationWithheld": {
-    "why": "Needs a try (anag.): the anagram gives the letters but the clue as held has no definition",
-    "clue": "Needs a try (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 13,
+       "note": "anag. is the usual short form of anagram, so the letters are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Needs a try",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something ought to be attempted at least once.",
+     "walkthrough": "The label tells you openly what to do. No word defines the result, which describes a life spent mostly sitting down."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -401,7 +497,6 @@
      "definitionFit": "To tamp is to pack down firmly, as with tobacco in a pipe or earth in a hole."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "current"
     }
@@ -448,7 +543,6 @@
      "definitionFit": "The stub of a burnt-down tallow light is the greasy remains below a low wick."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Wicklow"
@@ -468,9 +562,31 @@
     "enumeration": "10"
    },
    "solution": "HALFSISTER",
-   "annotationWithheld": {
-    "why": "Hires flats (anag.): the anagram gives the letters but the clue as held has no definition",
-    "clue": "Hires flats (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 13,
+       "note": "anag. is the usual short form of anagram, so the letters are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hires flats",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody rents several apartments.",
+     "walkthrough": "The label tells you openly what to do. No word defines the result, a female relative with whom one shares a single parent."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -508,7 +624,6 @@
      "definitionFit": "A Scottish kin group sharing an ancestor and surname is a matter of family."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "affair"
     }
@@ -527,9 +642,59 @@
     "enumeration": "10"
    },
    "solution": "SPOLIATION",
-   "annotationWithheld": {
-    "why": "I turn tail in flirtatious circumstances: SPOON around reversed I TAIL gives the letters, but no clue word defines the answer (plunder)",
-    "clue": "I turn tail in flirtatious circumstances"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "flirtatious circumstances",
+       "at": 15,
+       "gives": "SPOON",
+       "note": "to spoon is an old-fashioned word for kissing and cuddling"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "turn",
+           "at": 2,
+           "note": "turn means go the other way, so what it points at is read backwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "tail",
+           "at": 7
+          }
+         ]
+        },
+        {
+         "words": "I",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shy person runs away when someone starts making eyes at them.",
+     "walkthrough": "'Turn tail' looks like one phrase for running away, but the two words have separate jobs. No word defines the result, which means plundering."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tail"
+    }
    }
   },
   {
@@ -567,7 +732,6 @@
      "definitionFit": "The song toasts an enchanting young woman, a delightful person who wins hearts."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -585,9 +749,48 @@
     "enumeration": "9"
    },
    "solution": "CASSANDRA",
-   "annotationWithheld": {
-    "why": "A car's wrecked and full of sand: an anagram of A CAR'S round SAND gives the letters, but no clue word defines the answer (the prophetess)",
-    "clue": "A car's wrecked and full of sand"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "and full of",
+       "at": 16,
+       "note": "being full of something means holding it inside, so one piece contains another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrecked",
+         "at": 8,
+         "note": "wrecked means smashed up, so the letters are knocked out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A car's",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "sand",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vehicle has crashed on a beach and filled up with grit.",
+     "walkthrough": "Old Times clues sometimes give only the building instructions, with no word that defines the result: here it is the Trojan prophetess whom nobody believed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wrecked"
+    }
    }
   },
   {
@@ -632,7 +835,6 @@
      "definitionFit": "The order of two-winged flies such as houseflies and mosquitoes is a biological group."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Pride"
     }
@@ -673,7 +875,6 @@
      "definitionFit": "To cut spending is to show a gift for keeping money."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "grace"
@@ -715,7 +916,6 @@
      "definitionFit": "An adverb meaning severely, built as if from the novelist's surname."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -734,10 +934,40 @@
     "enumeration": "7"
    },
    "solution": "YEARNED",
-   "annotationWithheld": {
-    "why": "Give Edward twelve months: YEAR plus NED gives the letters, but 'Give' does not mean longed; the definition is missing or misread",
-    "clue": "Give Edward twelve months",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Give",
+       "at": 0,
+       "note": "give hands one piece to the next, so the two are joined together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "twelve months",
+       "at": 12,
+       "gives": "YEAR",
+       "note": "twelve months make up one year"
+      },
+      {
+       "words": "Edward",
+       "at": 5,
+       "gives": "NED",
+       "note": "Ned is a short form of the name Edward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A judge is urged to send Edward to prison for a while.",
+     "walkthrough": "Old Times clues sometimes give only the building instructions, with no word that defines the result: here it means longed for something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Give"
+    }
    }
   },
   {
@@ -775,7 +1005,6 @@
      "definitionFit": "The wooden frame with holes for head and hands was used to punish offenders in public."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "quack"
@@ -817,7 +1046,6 @@
      "definitionFit": "The smug character from Our Mutual Friend has a name that describes shelling peas."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -871,7 +1099,6 @@
      "definitionFit": "To linger is to wait; as an adjective it means coated in black pitch."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "blackened"
     }
@@ -912,7 +1139,6 @@
      "definitionFit": "Cleopatra calls for a narcotic plant extract so she may sleep away Antony's absence."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -952,7 +1178,6 @@
      "definitionFit": "The missing word is an account or reckoning, here of a dead man's sins."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -992,7 +1217,6 @@
      "definitionFit": "The title of a Kipling story collection pairs this possessive with labour."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1033,7 +1257,6 @@
      "definitionFit": "Dumas's young Gascon swordsman is first described as a Quixote aged eighteen."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1091,7 +1314,6 @@
      "definitionFit": "Covered with climbing ivy, as an old wall that is overgrown."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "die"
     }
@@ -1140,7 +1362,6 @@
      "definitionFit": "The Elizabethan sailor-hero of Westward Ho! bears this first name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "girl"
     }
@@ -1181,7 +1402,6 @@
      "definitionFit": "Someone who relies on another for financial support is costly to keep."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
