@@ -25,7 +25,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -455,10 +456,39 @@
     "enumeration": "5"
    },
    "solution": "SPENS",
-   "annotationWithheld": {
-    "why": "Poetic captain finds writer aboard ? (5): SPENS is PEN inside SS, and 'aboard' alone gives both SS and the container signal, one word doing two jobs",
-    "clue": "Poetic captain finds writer aboard ?",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poetic captain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "aboard",
+       "at": 28,
+       "gives": "SS",
+       "note": "aboard means in an SS, the abbreviation for a steamship"
+      },
+      {
+       "words": "writer",
+       "at": 21,
+       "gives": "PEN",
+       "note": "a pen is a thing that writes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship's master with a gift for verse discovers an author among the passengers.",
+     "walkthrough": "The captain is not a poet but a man in a poem: Sir Patrick, the doomed skipper of an old Scottish ballad. The 'writer' is an implement, not an author.",
+     "definitionFit": "Sir Patrick of that surname is the sea captain drowned with his crew in a traditional Scottish ballad."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "writer"
+    }
    }
   },
   {

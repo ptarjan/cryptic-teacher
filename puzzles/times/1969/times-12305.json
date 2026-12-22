@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1445,10 +1446,33 @@
     "enumeration": "10"
    },
    "solution": "ALIMENTARY",
-   "annotationWithheld": {
-    "why": "Clue as printed (scan agrees): 'It's nourishing for Mary in late'. MARY IN LATE is the anagram fodder, but no word of the clue signals an anagram; an indicator seems to be missing.",
-    "clue": "It's nourishing for Mary in late",
-    "recheck": "Anagrams with no signal word are now accepted for this source and year: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's nourishing",
+      "at": 0,
+      "note": "the definition is a short sentence, describing something that feeds you"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Mary in late",
+       "at": 20,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mary, who comes home late, will find a meal that does her good.",
+     "walkthrough": "The sentence about a late supper hides a plain split: the definition comes first and all the letters come after 'for'.",
+     "definitionFit": "The adjective describes whatever concerns food and nutrition, as in the canal through which we digest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "late"
+    }
    }
   }
  ]

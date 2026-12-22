@@ -58,7 +58,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1271,10 +1272,49 @@
     "enumeration": "6"
    },
    "solution": "STEAMS",
-   "annotationWithheld": {
-    "why": "Clue 'Cooks mince-meat aboard, apparently': TEAM (anagram of MEAT) inside SS, but 'aboard' is the only word for both the ship SS and the insertion, so it does two jobs",
-    "clue": "Cooks mince-meat aboard, apparently",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cooks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "aboard, apparently",
+       "at": 17,
+       "gives": "SS",
+       "note": "aboard means in an SS, the abbreviation for a steamship"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mince",
+         "at": 6,
+         "note": "to mince is to chop up small, so the letters are cut up and rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "meat",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The ship's galley staff seem to be preparing a dish of minced beef.",
+     "walkthrough": "'Cooks' reads as the people in the galley, or as what they do to the mince; it is a verb, and the hyphen in 'mince-meat' has to be ignored.",
+     "definitionFit": "A verb for a verb: to do vegetables over boiling water is one way of preparing food."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mince"
+    }
    }
   },
   {

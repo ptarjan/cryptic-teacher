@@ -78,7 +78,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -960,10 +961,39 @@
     "enumeration": "7"
    },
    "solution": "SQUEERS",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Dickensian schoolmaster seasick aboard'. SQUEERS is QUEER (seasick) inside SS (a ship), but 'aboard' is the only word for both SS and the container, so one word does two jobs.",
-    "clue": "Dickensian schoolmaster seasick aboard",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dickensian schoolmaster",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "aboard",
+       "at": 32,
+       "gives": "SS",
+       "note": "aboard means in an SS, the abbreviation for a steamship"
+      },
+      {
+       "words": "seasick",
+       "at": 24,
+       "gives": "QUEER",
+       "note": "queer is an old-fashioned word for feeling ill or queasy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A teacher straight out of the Victorian age is feeling ill on a voyage.",
+     "walkthrough": "'Dickensian' could just mean old-fashioned and harsh, but it points to a named character in Nicholas Nickleby.",
+     "definitionFit": "Wackford is the cruel headmaster of Dotheboys Hall in the novel Nicholas Nickleby."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dickensian"
+    }
    }
   },
   {

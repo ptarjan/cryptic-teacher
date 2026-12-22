@@ -72,7 +72,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1126,10 +1127,49 @@
     "enumeration": "5"
    },
    "solution": "TRAMP",
-   "annotationWithheld": {
-    "why": "Vagrant Marxist leader ensnared: the M of Marxist goes in TRAP, but 'ensnared' alone would have to be both the container indicator and the word giving TRAP.",
-    "clue": "Vagrant Marxist leader ensnared",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vagrant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "ensnared",
+       "at": 23,
+       "gives": "TRAP",
+       "note": "ensnared means in a TRAP, caught like an animal"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 16,
+         "note": "the leader of a word is the letter that stands at its front"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Marxist",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A homeless communist chief has been caught.",
+     "walkthrough": "'Marxist leader' suggests Lenin or Mao, but only a letter is wanted, and 'ensnared' says where it is held.",
+     "definitionFit": "Both are names for a homeless person who wanders from place to place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leader"
+    }
    }
   },
   {

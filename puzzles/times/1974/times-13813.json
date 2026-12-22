@@ -29,7 +29,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -476,10 +477,49 @@
     "enumeration": "6"
    },
    "solution": "SNACKS",
-   "annotationWithheld": {
-    "why": "The last of the children bagged hurried meals: N (last of children) inside SACKS, but 'bagged' has to be both the letters SACKS and the container indicator.",
-    "clue": "The last of the children bagged hurried meals",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hurried meals",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "bagged",
+       "at": 25,
+       "gives": "SACKS",
+       "note": "bagged means in SACKS, packed away in large bags"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "The last of the",
+         "at": 0,
+         "note": "the last of a word is the letter that comes at its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "children",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The youngest child of the group grabbed some food eaten in a rush.",
+     "walkthrough": "'Bagged' reads as 'grabbed for oneself', with the meals as its object; here it means packed in bags.",
+     "definitionFit": "These are light bites eaten quickly, between or instead of proper sit-down dinners."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bagged"
+    }
    }
   },
   {

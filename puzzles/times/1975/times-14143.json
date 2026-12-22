@@ -57,7 +57,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -486,10 +487,39 @@
     "enumeration": "6"
    },
    "solution": "SEVENS",
-   "annotationWithheld": {
-    "why": "Numbers still aboard: the wordplay is EVEN (still) inside SS, but 'aboard' must be both the container indicator and the only source of SS, so one word does two jobs",
-    "clue": "Numbers still aboard",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Numbers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "aboard",
+       "at": 14,
+       "gives": "SS",
+       "note": "aboard means in an SS, the abbreviation for a steamship"
+      },
+      {
+       "words": "still",
+       "at": 8,
+       "gives": "EVEN",
+       "note": "still can mean even, as in 'still better' and 'even better'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A good many passengers have not yet left the ship.",
+     "walkthrough": "'Still aboard' looks like people who have not got off, and 'Numbers' like a crowd of them. In fact 'still' is a word used for emphasis before a comparative.",
+     "definitionFit": "A plural for plural: each one is a figure, the one after six."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "still"
+    }
    }
   },
   {
