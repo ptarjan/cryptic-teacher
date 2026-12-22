@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -662,14 +663,71 @@
    },
    "length": 12,
    "clue": {
-    "text": "Show no thanks stirring tea that's 5,715 warm",
+    "text": "Show no thanks stirring tea that's warm",
     "enumeration": "12"
    },
    "solution": "AFFECTIONATE",
-   "annotationWithheld": {
-    "why": "The clue is held as 'Show no thanks stirring tea that's 5,715 warm': the stray number '5,715' has run into it from elsewhere on the page, and there is no scan crop to read it off. Parse otherwise: AFFECTATION less TA, plus an anagram of 'tea', defined by 'warm'.",
-    "clue": "Show no thanks stirring tea that's 5,715 warm",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "warm",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "no",
+         "at": 5,
+         "note": "no says something is absent, so the piece it points at is taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Show",
+         "at": 0,
+         "gives": "AFFECTATION",
+         "note": "a show can be a pretence, behaviour put on for effect"
+        },
+        {
+         "words": "thanks",
+         "at": 8,
+         "gives": "TA",
+         "note": "ta is an informal British word for thanks"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "stirring",
+         "at": 15,
+         "note": "stirring mixes things about, so the letters it points at change their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tea",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone making the tea is ungrateful, though the drink is at least warm.",
+     "walkthrough": "'Show no thanks' reads as one act of rudeness; take 'Show' alone as a noun and 'no thanks' as an instruction about it.",
+     "definitionFit": "A warm person or greeting is a loving, tender one, so this is warmth of feeling and not of temperature."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Show"
+    }
    }
   },
   {
