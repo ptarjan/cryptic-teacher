@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -642,14 +643,61 @@
    },
    "length": 7,
    "clue": {
-    "text": "Put sign language -nothing for the bishop to eat",
+    "text": "Put in sign language — nothing for the bishop to eat",
     "enumeration": "7"
    },
    "solution": "CORRODE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Put sign language -nothing for the bishop to eat': CORRODE looks like RR (bishop) and O (nothing) put in CODE, but the held wording gives no clear insertion or substitution reading and may be OCR damage; no other print found.",
-    "clue": "Put sign language -nothing for the bishop to eat",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "eat",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Put in",
+       "at": 0,
+       "note": "to put something in is to insert it, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sign language",
+       "at": 7,
+       "gives": "CODE",
+       "note": "a code is a system of signs that stands for language"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "nothing",
+         "at": 23,
+         "gives": "O",
+         "note": "O looks like a zero, which is nothing"
+        },
+        {
+         "words": "the bishop",
+         "at": 35,
+         "gives": "RR",
+         "note": "RR is short for Right Reverend, the title of a bishop"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A signed message says there is no food for a clergyman.",
+     "walkthrough": "'Put in' comes first, but what goes in is named after the dash.",
+     "definitionFit": "Acid or rust that eats metal wears it away bit by bit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "eat"
+    }
    }
   },
   {

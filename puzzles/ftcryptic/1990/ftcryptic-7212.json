@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -276,10 +277,28 @@
     "enumeration": "6"
    },
    "solution": "UNGEAR",
-   "annotationWithheld": {
-    "why": "Held as 'Be in neutral or naturel' (6) for UNGEAR: 'naturel' gives no letters toward the answer and the clue appears garbled in the OCR.",
-    "clue": "Be in neutral or naturel",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Be in neutral",
+      "at": 0,
+      "meaning": "a car in neutral has no gear engaged"
+     },
+     {
+      "text": "naturel",
+      "at": 17,
+      "meaning": "as in 'au naturel', meaning naked, without any clothes or kit on"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Gear is both what a car engages and a slang word for clothes; each half of the clue goes without one of them.",
+     "definitionFit": "A car in neutral is out of gear, and someone 'au naturel' has taken off their gear, meaning clothes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "neutral"
+    }
    }
   },
   {
@@ -302,9 +321,9 @@
    },
    "solution": "NOSERING",
    "annotationWithheld": {
-    "why": "Held as 'To begin with, neat ignores irritable complaint' (4,4) for NOSE RING: the wordplay N + anagram of IGNORES works, but 'complaint' cannot define a nose ring, so the clue as held is likely misread.",
+    "why": "The scan prints 'To begin with, neat ignores irritable complaint (4,4)', the same as our text. N + an anagram of IGNORES gives NOSE RING, but the only word left to define it is 'complaint', which does not.",
     "clue": "To begin with, neat ignores irritable complaint",
-    "recheck": "the page scan is now shown"
+    "answer": "NOSERING"
    }
   },
   {
@@ -711,10 +730,68 @@
     "enumeration": "10"
    },
    "solution": "JARDINIERE",
-   "annotationWithheld": {
-    "why": "Held as 'Dish that is gobbled by indiscriminate diner' (10) for JARDINIERE: IE inside an anagram of DINER gives only seven letters; the J, A and R the answer needs have no clue word, so a word is missing.",
-    "clue": "Dish that is gobbled by indiscriminate diner",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dish that is gobbled by indiscriminate diner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Dish",
+       "at": 0,
+       "gives": "JAR",
+       "note": "a jar is a household vessel, as a dish is"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "gobbled by",
+         "at": 13,
+         "note": "to be gobbled is to be swallowed, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "indiscriminate",
+           "at": 24,
+           "note": "indiscriminate means random or haphazard, so the letters fall in no set order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "diner",
+           "at": 39
+          }
+         ]
+        },
+        {
+         "words": "that is",
+         "at": 5,
+         "gives": "IE",
+         "note": "i.e. stands for the Latin id est, meaning that is"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A greedy restaurant customer will eat anything put on the table.",
+     "walkthrough": "Every word is wordplay and the whole clue is also the definition. A jar is only loosely a dish: both are vessels.",
+     "definitionFit": "In French cookery it is a garnish of mixed diced vegetables, which someone eating might well gobble."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dish"
+    }
    }
   },
   {

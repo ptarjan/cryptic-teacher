@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -339,15 +340,45 @@
    },
    "length": 6,
    "clue": {
-    "text": "This creature does not produce eggs: it is in fact the neck es very opposite of a layer?",
+    "text": "This creature does not produce eggs: it is in fact the very opposite of a layer",
     "enumeration": "6"
    },
    "solution": "ANIMAL",
-   "annotationWithheld": {
-    "why": "Clue as held has the stray words 'neck es' run into it ('it is in fact the neck es very opposite of a layer?'), and there is no page image to read the clue from. The wordplay is LAMINA (a layer) reversed.",
-    "clue": "This creature does not produce eggs: it is in fact the neck es very opposite of a layer?",
-    "answer": "ANIMAL",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This creature does not produce eggs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "it is in fact the very opposite of",
+       "at": 37,
+       "note": "opposite here means facing the other way, so what follows is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a layer",
+       "at": 72,
+       "gives": "LAMINA",
+       "note": "a lamina is a thin layer or plate of material"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beast is firmly declared not to be a hen.",
+     "walkthrough": "After 'eggs', a layer looks like a hen; it is a thin sheet of something.",
+     "definitionFit": "The setter has a beast in mind, such as a mammal, that bears live young and is no laying hen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "layer"
+    }
    }
   },
   {
@@ -982,10 +1013,62 @@
     "enumeration": "4"
    },
    "solution": "SUPS",
-   "annotationWithheld": {
-    "why": "Held as '—but 4 is unlit in the same place': it continues 19-across (UP in SS), but '4 is unlit' is garbled and leaves neither a definition nor a source for UP.",
-    "clue": "—but 4 is unlit in the same place",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in says that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the same place",
+       "at": 19,
+       "gives": "SS",
+       "note": "the clue before this one puts a sailor in his proper place, a steamship, SS"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "is unlit",
+         "at": 7,
+         "note": "un-lit is read as losing the letters of 'lit', wherever they stand"
+        }
+       ],
+       "parts": [
+        {
+         "words": "but 4",
+         "at": 1,
+         "gives": "TULIP",
+         "note": "4 down in this grid is a spring flower"
+        },
+        {
+         "gives": "T"
+        },
+        {
+         "gives": "L"
+        },
+        {
+         "gives": "I"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One of a pair stays dark where the other was shining.",
+     "walkthrough": "This follows on from the clue before it, which supplies 'the same place'. Nothing here defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "unlit"
+    }
    }
   },
   {

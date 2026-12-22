@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -797,14 +798,65 @@
    },
    "length": 9,
    "clue": {
-    "text": "Plant comparatively late ed inside",
+    "text": "Plant comparatively late opening, fun when cultivated inside",
     "enumeration": "9"
    },
    "solution": "SUNFLOWER",
-   "annotationWithheld": {
-    "why": "Clue as held reads 'Plant comparatively late ed inside' (OCR): SLOWER (comparatively late) round UNF fits, but the garbled 'ed' hides what gives UNF and no reprint or search recovers it",
-    "clue": "Plant comparatively late ed inside",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "opening",
+       "at": 25,
+       "note": "a word that is opening parts in the middle to make room for something"
+      },
+      {
+       "text": "inside",
+       "at": 54,
+       "note": "inside says that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "comparatively late",
+       "at": 6,
+       "gives": "SLOWER",
+       "note": "'comparatively' asks for a comparative; a clock that is slow is late, so more so is slower"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "when cultivated",
+         "at": 38,
+         "note": "to cultivate ground is to dig and turn it over, so the letters are worked into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fun",
+         "at": 34
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A garden plant blooms late in the season but is enjoyable to grow indoors.",
+     "walkthrough": "'Late opening' looks like a description of the blooms, but 'opening' tells you to part a word.",
+     "definitionFit": "It is a tall garden plant with a large yellow head and edible seeds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "opening"
+    }
    }
   },
   {

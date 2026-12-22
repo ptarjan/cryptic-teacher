@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -115,14 +116,42 @@
    },
    "length": 8,
    "clue": {
-    "text": "Egg-producer's. supply -at capacity",
+    "text": "Egg-producer's supply at capacity",
     "enumeration": "8"
    },
    "solution": "PLATYPUS",
-   "annotationWithheld": {
-    "why": "Clue as held: \"Egg-producer's. supply -at capacity\". PLATYPUS is an anagram of 'supply at', but 'capacity' is no anagram indicator; the OCR seems to have garbled or lost the indicator.",
-    "clue": "Egg-producer's. supply -at capacity",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Egg-producer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "capacity",
+       "at": 25,
+       "note": "capacity can mean potential, so the letters have it in them to become something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "supply at",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poultry farm is turning out as many eggs as it possibly can.",
+     "walkthrough": "'Capacity' is a loose signal for a rearrangement: it has to be read as the potential to be something else. The egg-producer is not a hen.",
+     "definitionFit": "This Australian animal is one of the very few mammals that lay eggs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "capacity"
+    }
    }
   },
   {
