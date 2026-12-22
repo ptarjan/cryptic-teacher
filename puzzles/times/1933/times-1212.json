@@ -64,7 +64,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -164,10 +165,41 @@
     "enumeration": "5"
    },
    "solution": "OLDEN",
-   "annotationWithheld": {
-    "why": "'Golden Age with the glove off': the answer is Golden without its G, but 'the glove off' does not name a G and looks misread or cut by the scan; no crop to read",
-    "clue": "Golden Age with the glove off",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Age",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "with the glove off",
+       "at": 11,
+       "note": "a glove is an outer covering at the extremity, so taking it off strips the letter on the outside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Golden",
+       "at": 0
+      },
+      {
+       "gives": "G"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An era of splendour turns rough, as if for a fist fight.",
+     "walkthrough": "'Golden Age' is one phrase on the surface; split it, and 'Age' is a verb. The glove is a loose hint at its own initial, the letter that comes off.",
+     "definitionFit": "As a rare verb it means to grow old."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Age"
+    }
    }
   },
   {
@@ -529,14 +561,50 @@
    },
    "length": 10,
    "clue": {
-    "text": "Rifle one city to word",
+    "text": "Rifle one city to conquer another",
     "enumeration": "10"
    },
    "solution": "WINCHESTER",
-   "annotationWithheld": {
-    "why": "'Rifle one city to word': rifle and city point to the answer, but 'to word' is garbled in the scan text (perhaps words about winning a second city, WIN + CHESTER) and there is no crop to read",
-    "clue": "Rifle one city to word",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rifle",
+      "at": 0,
+      "meaning": "a repeating firearm famous in the American West"
+     },
+     {
+      "text": "one city",
+      "at": 6,
+      "meaning": "a cathedral city in Hampshire, once the capital of Wessex"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to conquer",
+       "at": 15,
+       "gives": "WIN",
+       "note": "to win is to conquer"
+      },
+      {
+       "words": "another",
+       "at": 26,
+       "gives": "CHESTER",
+       "note": "a second English city, a walled Roman one in the north-west"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An army loots one town in order to capture the next.",
+     "walkthrough": "'Rifle' looks like a verb meaning to plunder, but it is a gun. Both cities are English, one in Hampshire and the other near the Welsh border.",
+     "definitionFit": "It is a famous American repeating gun and also a cathedral town in Hampshire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Rifle"
+    }
    }
   },
   {
@@ -827,14 +895,54 @@
    },
    "length": 6,
    "clue": {
-    "text": "Whether topped or tailed a confused keeping alien is left",
+    "text": "Whether topped or tailed a confused alien is left",
     "enumeration": "6"
    },
    "solution": "LINEAL",
-   "annotationWithheld": {
-    "why": "'Whether topped or tailed a confused keeping alien is left': the stray word 'keeping' ran in from 1-across; without it, the answer less its first or last letter is an anagram of ALIEN. No crop to read",
-    "clue": "Whether topped or tailed a confused keeping alien is left",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Whether topped or tailed",
+       "at": 0,
+       "note": "topped and tailed means cut at the start or the finish, so an extra letter stands at an end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is left",
+       "at": 42,
+       "gives": "L",
+       "note": "L is the abbreviation for left"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a confused",
+         "at": 25,
+         "note": "confused means muddled, so the letters are in the wrong order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "alien",
+         "at": 36
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bewildered foreigner remains, however he is trimmed.",
+     "walkthrough": "The same letter stands at both ends, so removing either one leaves the same five letters to unscramble. No word in the clue defines the answer, which means in a direct line."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "topped"
+    }
    }
   },
   {
@@ -969,14 +1077,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "Such races are often your hedge",
+    "text": "Such races are often broadcast",
     "enumeration": "6"
    },
    "solution": "RELAYS",
-   "annotationWithheld": {
-    "why": "'Such races are often your hedge': the stray words 'your hedge' ran in from 15-down and the true end of the clue is lost; no crop to read",
-    "clue": "Such races are often your hedge",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such races are often broadcast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such races are often broadcast",
+       "at": 0,
+       "note": "these are team races run in stages, and the same word is used for passing on a radio programme"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sporting contests are regularly heard on the radio.",
+     "walkthrough": "'Broadcast' does more than describe sport on the radio: to pass on a programme from another station is described by the same word as the races.",
+     "definitionFit": "They are team events where each runner covers a stage, and also transmissions passed on by a station."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "broadcast"
+    }
    }
   },
   {

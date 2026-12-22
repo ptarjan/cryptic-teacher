@@ -129,11 +129,32 @@
     "answer": "INCUBI",
     "sure": 96,
     "flag": false
+   },
+   "22-down": {
+    "answer": "AMBER",
+    "sure": 96,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "VITREOUS",
+    "sure": 98,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "BOTCH",
+    "sure": 96,
+    "flag": false
+   },
+   "32-across": {
+    "answer": "RELENT",
+    "sure": 85,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -186,14 +207,34 @@
    },
    "length": 8,
    "clue": {
-    "text": "Into each (anag the town.)",
+    "text": "Into each (anag.)",
     "enumeration": "8"
    },
    "solution": "INCHOATE",
-   "annotationWithheld": {
-    "why": "Held as 'Into each (anag the town.)': words from 8-down ('the town.') have been run into the clue by the OCR, and no scan or reprint gives the printed line.",
-    "clue": "Into each (anag the town.)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "anag. is short for anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Into each",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only an anagram with its label, as The Times often printed in the 1930s; the word means just begun or not fully formed."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -244,14 +285,55 @@
    },
    "length": 9,
    "clue": {
-    "text": "He puts finality in vehicles in one",
+    "text": "He puts finality in the exchange",
     "enumeration": "9"
    },
    "solution": "BARTENDER",
-   "annotationWithheld": {
-    "why": "Held as 'He puts finality in vehicles in one': 'vehicles in one' is run in from 21-across, and the word for BARTER (round END) that should end the clue is missing.",
-    "clue": "He puts finality in vehicles in one",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "puts",
+       "at": 3,
+       "note": "to put something somewhere is to place it, here within another word"
+      },
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in shows that one piece sits within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the exchange",
+       "at": 20,
+       "gives": "BARTER",
+       "note": "barter is the exchange of goods without money"
+      },
+      {
+       "words": "finality",
+       "at": 8,
+       "gives": "END",
+       "note": "the end is the final point of something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man brings dealings to a close for good.",
+     "walkthrough": "'The exchange' suggests a telephone or stock exchange, but it is trade by swapping. The only definition is 'He', so the job has to come from the wordplay.",
+     "definitionFit": "The pronoun simply points to a person, here one who serves drinks for a living."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "exchange"
+    }
    }
   },
   {
@@ -302,14 +384,52 @@
    },
    "length": 6,
    "clue": {
-    "text": "You merely shorten pudding his name if you take away his degree",
+    "text": "You merely shorten his name if you take away his degree",
     "enumeration": "6"
    },
    "solution": "THOMAS",
-   "annotationWithheld": {
-    "why": "Held as 'You merely shorten pudding his name if you take away his degree': 'pudding' is run in from 15-down by the OCR, and no scan or reprint gives the printed line.",
-    "clue": "You merely shorten pudding his name if you take away his degree",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You merely shorten his name if you take away his degree",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "if you take away",
+       "at": 28,
+       "note": "the clue states the sum backwards: removing this piece leaves the other, so to build the word it goes back within"
+      }
+     ],
+     "parts": [
+      {
+       "words": "You merely shorten his name",
+       "at": 0,
+       "gives": "THOS",
+       "note": "Thos. is the old written short form of a man's name"
+      },
+      {
+       "words": "his degree",
+       "at": 45,
+       "gives": "MA",
+       "note": "MA is the abbreviation for Master of Arts, a university degree"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Strip a graduate of his qualification and his name is hardly affected.",
+     "walkthrough": "Old documents and shop signs shortened many first names in writing, as with 'Wm.' and 'Chas.'; this man's short form is what remains when his degree goes.",
+     "definitionFit": "The whole clue describes a man's first name which, losing two letters, turns into its own abbreviation."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "degree"
+    }
    }
   },
   {
@@ -412,14 +532,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "A bad patch per Almost a good-look haps",
+    "text": "Almost a good-looking vehicle",
     "enumeration": "6"
    },
    "solution": "HANSOM",
-   "annotationWithheld": {
-    "why": "Held as 'A bad patch per Almost a good-look haps': the clue is run together with 26-across and the rest of 'good-looking ...', including the defining word, is missing.",
-    "clue": "A bad patch per Almost a good-look haps",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vehicle",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Almost",
+       "at": 0,
+       "note": "almost means not quite all of it, so some letters are missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a good-looking",
+       "at": 7,
+       "gives": "HANDSOME",
+       "note": "handsome means good-looking"
+      },
+      {
+       "gives": "D"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone admires a car that falls just short of being attractive.",
+     "walkthrough": "'Almost' usually costs a word its last letter only; here two letters go, one from the middle as well.",
+     "definitionFit": "A hansom was a two-wheeled horse-drawn cab, common in Victorian London."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "good-looking"
+    }
    }
   },
   {
@@ -905,14 +1061,32 @@
    },
    "length": 5,
    "clue": {
-    "text": "Fossilized cape of man, so to speak",
+    "text": "Fossilized cape of Madagascar",
     "enumeration": "5"
    },
    "solution": "AMBER",
-   "annotationWithheld": {
-    "why": "Held as 'Fossilized cape of man, so to speak': AMBER is fossil resin, but 'cape of man, so to speak' is garbled OCR and nothing in it gives the rest of the clue.",
-    "clue": "Fossilized cape of man, so to speak",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fossilized",
+      "at": 0,
+      "meaning": "the word names tree resin that has hardened over millions of years"
+     },
+     {
+      "text": "cape of Madagascar",
+      "at": 11,
+      "meaning": "the headland at the northern tip of the island, Cap d'Ambre in French"
+     }
+    ],
+    "explanation": {
+     "surface": "A headland on a tropical island has turned to stone.",
+     "walkthrough": "It reads as one ancient headland; split it after the first word, and the rest is geography.",
+     "definitionFit": "One is ancient resin turned hard, the other the headland at the far north of the island."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cape"
+    }
    }
   },
   {
@@ -924,14 +1098,34 @@
    },
    "length": 8,
    "clue": {
-    "text": "Glassy point in ireland",
+    "text": "Glassy",
     "enumeration": "8"
    },
    "solution": "VITREOUS",
-   "annotationWithheld": {
-    "why": "Held as 'Glassy point in ireland': 'point in Ireland' is run in from 27-down by the OCR; only 'Glassy' belongs here.",
-    "clue": "Glassy point in ireland",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Glassy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Glassy",
+       "at": 0,
+       "note": "a plain description: like the material of windows, or made of it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a straight definition with no wordplay, as The Times often printed in the 1930s. The word comes from the Latin for the window material.",
+     "definitionFit": "It is the formal adjective, from Latin 'vitrum', for things resembling window material."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1021,14 +1215,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "A bad patch, per",
+    "text": "A bad patch, perhaps",
     "enumeration": "5"
    },
    "solution": "BOTCH",
-   "annotationWithheld": {
-    "why": "Held as 'A bad patch, per': the clue is cut off ('per-haps', whose second half is run into 9-across), and no scan or reprint gives the printed line.",
-    "clue": "A bad patch, per",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bad patch, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A bad patch, perhaps",
+       "at": 0,
+       "note": "a patch here is a repair, and this one has been done clumsily"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is going through a difficult time.",
+     "walkthrough": "'A bad patch' is a British phrase for a spell of trouble, but here the patch is a piece of mending.",
+     "definitionFit": "It is a clumsy repair, as when cloth is badly mended."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "patch"
+    }
    }
   },
   {
@@ -1273,14 +1490,49 @@
    },
    "length": 4,
    "clue": {
-    "text": "A name, that is re How many thou versed in France",
+    "text": "A name, that is reversed in France",
     "enumeration": "4"
    },
    "solution": "ALEC",
-   "annotationWithheld": {
-    "why": "Held as 'A name, that is re How many thou versed in France': words from 14-across are run into the clue by the OCR, and no scan or reprint gives the printed line.",
-    "clue": "A name, that is re How many thou versed in France",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A name",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "is reversed",
+       "at": 13,
+       "note": "reversed means turned round, so the letters are read backwards"
+      },
+      {
+       "text": "in France",
+       "at": 25,
+       "note": "in France tells you that the word to be turned is a French one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "that",
+       "at": 8,
+       "gives": "CELA",
+       "note": "cela is the French for 'that'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A name gets turned round when its owner crosses the Channel.",
+     "walkthrough": "'That is' looks like the usual clue phrase for 'ie', but only 'that' is translated.",
+     "definitionFit": "It is a man's first name, a form of Alexander."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "that"
+    }
    }
   },
   {
@@ -1292,14 +1544,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "It took a good deal of persuasion to hour make Pharaoh do this",
+    "text": "It took a good deal of persuasion to make Pharaoh do this",
     "enumeration": "6"
    },
    "solution": "RELENT",
-   "annotationWithheld": {
-    "why": "Held as 'It took a good deal of persuasion to hour make Pharaoh do this': 'hour' is run in from 14-across by the OCR, and no scan or reprint gives the printed line.",
-    "clue": "It took a good deal of persuasion to hour make Pharaoh do this",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It took a good deal of persuasion to make Pharaoh do this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It took a good deal of persuasion to make Pharaoh do this",
+       "at": 0,
+       "note": "the persuasion was the ten plagues of Egypt, after which the king gave way"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In the Book of Exodus, Pharaoh refuses to free the Israelites until ten plagues have struck Egypt; 'a good deal of persuasion' is an understatement.",
+     "definitionFit": "To soften and give in is what the Egyptian king did only after ten plagues."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "persuasion"
+    }
    }
   },
   {
