@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -73,15 +74,38 @@
    },
    "length": 6,
    "clue": {
-    "text": "A follower of",
+    "text": "A follower of 13.",
     "enumeration": "6",
     "countFrom": "grid"
    },
    "solution": "FARMER",
-   "annotationWithheld": {
-    "why": "Clue held as 'A follower of (6)': cut short, the object of 'of' (presumably the plough) is missing, so there is no definition to annotate.",
-    "clue": "A follower of",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A follower of 13.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A follower of 13",
+       "at": 0,
+       "note": "13 across is the Roman goddess of corn, so her follower is someone who lives by the harvest"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone comes along behind number thirteen.",
+     "walkthrough": "The number points to the answer at 13 across, a goddess of agriculture; 'follower' means devotee, not the next in line.",
+     "definitionFit": "Someone who grows crops for a living can be called a devotee of the goddess of agriculture."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "follower"
+    }
    }
   },
   {
@@ -135,15 +159,36 @@
    },
    "length": 4,
    "clue": {
-    "text": "Thy eternal summer shall",
+    "text": "\"Thy eternal summer shall not ——.\"",
     "enumeration": "4",
     "countFrom": "grid"
    },
    "solution": "FADE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Thy eternal summer shall (4)': the Shakespeare quotation ('shall not fade') is cut short, so the definition words are missing.",
-    "clue": "Thy eternal summer shall",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Thy eternal summer shall not ——.\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Thy eternal summer shall not ——.\"",
+       "at": 0,
+       "note": "a line from Shakespeare's Sonnet 18, 'Shall I compare thee to a summer's day?', with its last word left blank"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet promises a loved one that their season of beauty will never end.",
+     "walkthrough": "This is a straight quotation to complete, a common kind of clue in early Times puzzles.",
+     "definitionFit": "The missing verb in Shakespeare's line means to lose freshness and colour."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -576,9 +621,36 @@
     "countFrom": "grid"
    },
    "solution": "TURNIP",
-   "annotationWithheld": {
-    "why": "Clue held as 'A change from tip and run. (6)': 'A change from' rearranges TIP + RUN, but no word defines the vegetable and 'and' is then a link word, which a wordplay-only clue cannot have.",
-    "clue": "A change from tip and run."
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "A change from",
+       "at": 0,
+       "note": "a change from something is a new version of it, so the letters that follow are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tip",
+       "at": 14
+      },
+      {
+       "words": "run",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants a break from an informal game of cricket.",
+     "walkthrough": "Tip and run is a children's form of cricket in which the batter must run after every hit. No word here defines the answer, a root vegetable."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
    }
   },
   {
@@ -670,15 +742,36 @@
    },
    "length": 4,
    "clue": {
-    "text": "We saw all the better as we were allotted seats in a box hidden",
+    "text": "We saw all the better as we were allotted seats in a box (hidden).",
     "enumeration": "4",
     "countFrom": "grid"
    },
    "solution": "ERAS",
-   "annotationWithheld": {
-    "why": "Clue held as 'We saw all the better as we were allotted seats in a box hidden (4)': garbled OCR; 'bettER AS' holds the letters but no word defines ages.",
-    "clue": "We saw all the better as we were allotted seats in a box hidden",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "hidden",
+       "at": 58,
+       "note": "hidden is the setter's label: the answer sits in the printed words, running across a gap between two of them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "We saw all the better as we were allotted seats in a box",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Theatregoers enjoy a fine view of the stage from a private box.",
+     "walkthrough": "The label in brackets is the only instruction, and nothing in the sentence defines the answer, a word for long periods of history."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1052,10 +1145,33 @@
     "countFrom": "grid"
    },
    "solution": "INTER",
-   "annotationWithheld": {
-    "why": "Clue held as 'This view may be described as remarkable. (5)': garbled; 'This view' hints at INTER + VIEW, but nothing defines bury and the clue's remaining words fit no parse.",
-    "clue": "This view may be described as remarkable.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This view may be described as remarkable.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This view may be described as remarkable",
+       "at": 0,
+       "note": "put the missing word in front of 'view' and you have a meeting full of questions and remarks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A splendid piece of scenery deserves high praise.",
+     "walkthrough": "'This view' is one word with its opening missing, and 'remarkable' plays on remarks: it is a talk with a journalist or an employer, not scenery.",
+     "definitionFit": "Joined to 'view', it makes the name of a conversation in which remarks are exchanged."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "remarkable"
+    }
    }
   },
   {
@@ -1195,10 +1311,53 @@
     "countFrom": "grid"
    },
    "solution": "APERIENT",
-   "annotationWithheld": {
-    "why": "Clue held as 'Nothing in a pet is medicinal. (8)': the answer is an anagram of RE IN A PET, but 'Nothing' cannot give RE; the OCR likely misreads the first word beyond a three-letter repair.",
-    "clue": "Nothing in a pet is medicinal.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "medicinal",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 11
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 8,
+         "note": "in places one piece within the letters of another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pet",
+         "at": 13
+        },
+        {
+         "words": "Nothing",
+         "at": 0,
+         "gives": "RIEN",
+         "note": "rien is the French word for nothing"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "No animal kept at home can be used as a remedy.",
+     "walkthrough": "'Nothing' suggests O or NIL, but it has to be put into French, with no word in the clue to say so.",
+     "definitionFit": "It describes a medicine with a laxative effect; the general word stands for one particular kind of remedy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Nothing"
+    }
    }
   },
   {
@@ -1386,15 +1545,38 @@
    },
    "length": 6,
    "clue": {
-    "text": "Even if this goddess was a bit of a cat, the is wrong.",
+    "text": "Even if this goddess was a bit of a cat, the sex is wrong.",
     "enumeration": "6",
     "countFrom": "grid"
    },
    "solution": "HECATE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Even if this goddess was a bit of a cat, the is wrong. (6)': CAT + THE has two Ts and one E against the answer's one T and two Es, and the OCR gives no word to fill the gap.",
-    "clue": "Even if this goddess was a bit of a cat, the is wrong.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Even if this goddess was a bit of a cat, the sex is wrong.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Even if this goddess was a bit of a cat, the sex is wrong",
+       "at": 0,
+       "note": "the opening five letters of her name read as a phrase for a tom, which is male, though she is female"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A deity had a feline, spiteful streak, but there is some confusion over gender.",
+     "walkthrough": "'A bit of' is literal: only part of the name is the animal, and the pronoun in front of it is masculine.",
+     "definitionFit": "She was the Greek goddess of magic and witchcraft, and her name opens with a male animal."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bit"
+    }
    }
   },
   {
