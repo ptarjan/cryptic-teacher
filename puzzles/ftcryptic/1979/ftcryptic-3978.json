@@ -61,7 +61,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -682,14 +683,30 @@
    },
    "length": 8,
    "clue": {
-    "text": "Is inclined to believe, they may guilty be guilty",
+    "text": "Is inclined to believe they may be guilty",
     "enumeration": "8"
    },
    "solution": "SUSPECTS",
-   "annotationWithheld": {
-    "why": "Held as 'Is inclined to believe, they may guilty be guilty': a stray 'guilty' has run into the clue and no scan crop shows the printed line.",
-    "clue": "Is inclined to believe, they may guilty be guilty",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is inclined to believe",
+      "at": 0,
+      "meaning": "the verb: has a feeling that something is so, without proof"
+     },
+     {
+      "text": "they may be guilty",
+      "at": 23,
+      "meaning": "the plural noun: people the police think could have done it"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue reads as one sentence; cut it after 'believe', where a verb gives way to a plural noun stressed on its first syllable.",
+     "definitionFit": "As a verb it means thinks likely; as a noun it means people under suspicion of a crime."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {

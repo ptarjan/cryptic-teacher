@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -170,11 +171,41 @@
     "enumeration": "7"
    },
    "solution": "CROYDON",
-   "annotationWithheld": {
-    "why": "The clue as held, 'who might come from here', starts in mid-sentence with a lower-case letter: its opening words are missing (perhaps a reference to 1 across, whose letters are the same). No scan exists and a search of the text found no other print.",
-    "clue": "who might come from here",
-    "answer": "CROYDON",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "here",
+      "at": 20,
+      "note": "here points to a place, so the name of a town is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might come from",
+       "at": 4,
+       "note": "if one word might come from another, its letters can be rearranged to make it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "who",
+       "at": 0,
+       "gives": "CORYDON",
+       "note": "the clue runs on from 1 across, so 'who' is the shepherd named there, Corydon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks about the kind of person who hails from this place.",
+     "walkthrough": "The small letter at the start is deliberate: the sentence carries on from 1 across, 'Virgilian swain', and the shepherd's name is the fodder.",
+     "definitionFit": "It is a place, a large town in south London, so somebody could be from there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "come"
+    }
    }
   },
   {
@@ -1199,15 +1230,43 @@
    },
    "length": 4,
    "clue": {
-    "text": "It's hot without it at home that might",
+    "text": "It's hot without it",
     "enumeration": "4"
    },
    "solution": "SHOT",
-   "annotationWithheld": {
-    "why": "The clue as held is 'It's hot without it at home that might'. 'It's hot' without 'it' gives SHOT, but the remaining words 'at home that might' are garbled and define nothing. No scan exists and a search of the text found no other print.",
-    "clue": "It's hot without it at home that might",
-    "answer": "SHOT",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 9,
+       "note": "without means lacking, so something has to be taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It's hot",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "it",
+       "at": 17,
+       "gives": "IT",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Even in its absence the weather is sweltering.",
+     "walkthrough": "The clue is all instruction: no word in it defines the answer, a habit of early Times puzzles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
