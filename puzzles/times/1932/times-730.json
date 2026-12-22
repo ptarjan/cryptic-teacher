@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -304,16 +305,43 @@
    },
    "length": 4,
    "clue": {
-    "text": "Is round titian.",
+    "text": "Is round a politician.",
     "enumeration": "4",
     "countFrom": "grid"
    },
    "solution": "IMPS",
-   "annotationWithheld": {
-    "why": "The clue as held reads 'Is round titian.' The wordplay should be IS round MP, so 'titian' looks like a misprint of 'politician', but that changes more than three letters, there is no scan, and 'titian' gives no MP.",
-    "clue": "Is round titian.",
-    "answer": "IMPS",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 3,
+       "note": "round means surrounding, so one piece goes about another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Is",
+       "at": 0
+      },
+      {
+       "words": "a politician",
+       "at": 9,
+       "gives": "MP",
+       "note": "an MP is a Member of Parliament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has dropped in at a statesman's house.",
+     "walkthrough": "Every word belongs to the wordplay, so nothing defines the answer: small devils, or mischievous children."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -532,16 +560,36 @@
    },
    "length": 12,
    "clue": {
-    "text": "Sitout in tins",
+    "text": "Sit out in tins (anag.).",
     "enumeration": "12",
     "countFrom": "grid"
    },
    "solution": "INSTITUTIONS",
-   "annotationWithheld": {
-    "why": "The clue as held, 'Sitout in tins', is only the twelve letters of an anagram: it has no anagram indicator and no definition, and there is no scan to show whether words are missing.",
-    "clue": "Sitout in tins",
-    "answer": "INSTITUTIONS",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 17,
+       "note": "anag. is short for anagram, the plain instruction to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sit out in tins",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Early Times puzzles often printed bare letters and a label, with nothing to define the answer. Hospitals, universities and banks are examples."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
    }
   },
   {
