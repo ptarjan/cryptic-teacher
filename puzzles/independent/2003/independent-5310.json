@@ -39,7 +39,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -273,14 +274,63 @@
    },
    "length": 7,
    "clue": {
-    "text": "Money running short in",
+    "text": "Money running short in huge gambling venues",
     "enumeration": "7"
    },
    "solution": "CASINOS",
-   "annotationWithheld": {
-    "why": "Held as 'Money running short in (7)': the clue is cut off after 'in'. CAS(H) + IN is there but the words giving OS and the definition are missing; no scan or reprint.",
-    "clue": "Money running short in",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gambling venues",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "running short",
+         "at": 6,
+         "note": "running short means coming to an end too soon, so the last letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Money",
+         "at": 0,
+         "gives": "CASH",
+         "note": "cash is money in notes and coins"
+        },
+        {
+         "gives": "H"
+        }
+       ]
+      },
+      {
+       "words": "in",
+       "at": 20,
+       "gives": "IN"
+      },
+      {
+       "words": "huge",
+       "at": 23,
+       "gives": "OS",
+       "note": "OS is the abbreviation for outsize, a very large clothing size"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Funds are getting low inside enormous betting halls.",
+     "walkthrough": "The surface shows gamblers losing. 'Huge' belongs to the wordplay and does not describe the venues; OS is a British label for very large clothes.",
+     "definitionFit": "They are places where people play roulette and blackjack for stakes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "running"
+    }
    }
   },
   {

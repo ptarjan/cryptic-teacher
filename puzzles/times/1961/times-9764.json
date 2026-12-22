@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -170,9 +171,9 @@
    },
    "solution": "REALISE",
    "annotationWithheld": {
-    "why": "'Obtain ale, Sire ? (7)': ALE SIRE rearranges to the answer, but no clue word signals the anagram; an '(anag.)' or indicator seems lost in the OCR",
+    "why": "The scan prints 'Obtain ale, Sire ? (7)', the same as held. ALE SIRE rearranges to REALISE, but no word of the clue signals an anagram.",
     "clue": "Obtain ale, Sire ?",
-    "recheck": "the page scan is now shown"
+    "answer": "REALISE"
    }
   },
   {
@@ -613,10 +614,44 @@
     "enumeration": "7"
    },
    "solution": "EXISTED",
-   "annotationWithheld": {
-    "why": "'Unknown is Edward; was, rather (7)' gives X + IS + TED, which is XISTED: no word supplies the opening E, so the clue as held is missing a piece",
-    "clue": "Unknown is Edward; was, rather",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "was, rather",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Unknown",
+       "at": 0,
+       "gives": "EX",
+       "note": "an unknown in algebra is x, and the name of that letter can be spelt ex"
+      },
+      {
+       "words": "is",
+       "at": 8,
+       "gives": "IS"
+      },
+      {
+       "words": "Edward",
+       "at": 11,
+       "gives": "TED",
+       "note": "Ted is a short form of Edward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stranger turns out to be Edward, or at least he used to be.",
+     "walkthrough": "The unknown is not a single letter here: it is the letter's name written out in full.",
+     "definitionFit": "'Was' is the past tense of 'is' in the sense of having being, and 'rather' offers a fuller verb for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Unknown"
+    }
    }
   },
   {
@@ -628,14 +663,34 @@
    },
    "length": 12,
    "clue": {
-    "text": ".Flashy",
+    "text": "Flashy",
     "enumeration": "12"
    },
    "solution": "MERETRICIOUS",
-   "annotationWithheld": {
-    "why": "'.Flashy (12)' is a single word with a stray full stop; the clue looks cut short in the OCR and no wordplay is held",
-    "clue": ".Flashy",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flashy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Flashy",
+       "at": 0,
+       "note": "showy and attractive on the surface, with nothing of worth beneath"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The scan shows this one word is the whole clue: a straight definition with no wordplay, so the crossing letters have to help.",
+     "definitionFit": "Both describe something with gaudy, superficial appeal and no real value."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
