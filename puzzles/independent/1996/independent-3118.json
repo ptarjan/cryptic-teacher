@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -369,15 +370,50 @@
    },
    "length": 5,
    "clue": {
-    "text": "Robed on return showing Cause annoyance holding fellow's weapon",
+    "text": "Cause annoyance holding fellow's weapon",
     "enumeration": "5"
    },
    "solution": "RIFLE",
-   "annotationWithheld": {
-    "why": "Held as 'Robed on return showing Cause annoyance holding fellow's weapon': the stray words 'Robed on return showing' have run in from 5-down, and there is no scan to read the clue from",
-    "clue": "Robed on return showing Cause annoyance holding fellow's weapon",
-    "answer": "RIFLE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "weapon",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 16,
+       "note": "something that holds has its contents inside it, so one piece wraps round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cause annoyance",
+       "at": 0,
+       "gives": "RILE",
+       "note": "to rile someone is to annoy them"
+      },
+      {
+       "words": "fellow's",
+       "at": 24,
+       "gives": "F",
+       "note": "F is the abbreviation for fellow, as in a member of a learned society"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes trouble by hanging on to another man's gun.",
+     "walkthrough": "'Holding fellow's weapon' reads as one phrase about keeping a gun; split it after 'fellow's' and the weapon is what you are looking for.",
+     "definitionFit": "It is a long-barrelled gun carried by soldiers and hunters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "holding"
+    }
    }
   },
   {
@@ -452,15 +488,51 @@
    },
    "length": 6,
    "clue": {
-    "text": "One little time in for agreeable people?",
+    "text": "One's little time in republic for agreeable people?",
     "enumeration": "6"
    },
    "solution": "YESMEN",
-   "annotationWithheld": {
-    "why": "Held as 'One little time in for agreeable people?': 'agreeable people' gives the answer, but 'One little time in for' yields no letters or sense, so words look lost or misread; no scan, and a search finds no other print",
-    "clue": "One little time in for agreeable people?",
-    "answer": "YESMEN",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "agreeable people",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "republic",
+       "at": 21,
+       "gives": "YEMEN",
+       "note": "Yemen is a republic in the south of Arabia"
+      },
+      {
+       "words": "One's little time",
+       "at": 0,
+       "gives": "S",
+       "note": "a second is a little time, and S is its abbreviation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone spends a short while in a country with pleasant inhabitants.",
+     "walkthrough": "'Agreeable' is meant literally: these people agree with everything the boss says, whether or not they are pleasant.",
+     "definitionFit": "They agree with whatever a superior says, so 'agreeable' describes a habit of assent."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "agreeable"
+    }
    }
   },
   {

@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -178,15 +179,82 @@
    },
    "length": 9,
    "clue": {
-    "text": "Part played mostly by pee recording names hospital department recording names",
+    "text": "Part played mostly by people in hospital department recording names",
     "enumeration": "9"
    },
    "solution": "ENROLMENT",
-   "annotationWithheld": {
-    "why": "The clue as held reads 'Part played mostly by pee recording names hospital department recording names': the words 'recording names' are printed twice, the first a stray copy over the lost container indicator, and 'pee' is a misread of 'men'. ROL(e) + MEN inside ENT is the likely parse, but the word that signals the insertion is missing and no scan exists.",
-    "clue": "Part played mostly by pee recording names hospital department recording names",
-    "answer": "ENROLMENT",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "recording names",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 29,
+       "note": "in says that what comes before goes within what comes after"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hospital department",
+       "at": 32,
+       "gives": "ENT",
+       "note": "ENT is the ear, nose and throat department of a hospital"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "by",
+         "at": 19,
+         "note": "by means next to, so one piece stands beside another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "mostly",
+           "at": 12,
+           "note": "mostly means not quite all, so the last letter is dropped"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Part played",
+           "at": 0,
+           "gives": "ROLE",
+           "note": "a role is the part an actor plays"
+          },
+          {
+           "gives": "E"
+          }
+         ]
+        },
+        {
+         "words": "people",
+         "at": 22,
+         "gives": "MEN",
+         "note": "men can mean people in general"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hospital staff do most of the work of taking down people's names.",
+     "definitionFit": "To put people's names on a register, as a school or course does, is to sign them up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Part"
+    }
    }
   },
   {

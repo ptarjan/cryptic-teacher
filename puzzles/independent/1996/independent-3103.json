@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -238,14 +239,68 @@
    },
    "length": 7,
    "clue": {
-    "text": "Transparency with which on drug?",
+    "text": "Transparency with which Greek character breaks law on drug?",
     "enumeration": "7"
    },
    "solution": "ACETATE",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Transparency with which on drug?', has no parse giving ACETATE: 'with which on' looks garbled by OCR and no reprint was found.",
-    "clue": "Transparency with which on drug?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Transparency",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 51,
+       "note": "on means attached to, so a further piece is added"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "breaks",
+         "at": 40,
+         "note": "to break something is to split it open, so one piece goes in the middle of another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "law",
+         "at": 47,
+         "gives": "ACT",
+         "note": "an act is a law passed by Parliament"
+        },
+        {
+         "words": "Greek character",
+         "at": 24,
+         "gives": "ETA",
+         "note": "eta is a letter of the Greek alphabet"
+        }
+       ]
+      },
+      {
+       "words": "drug",
+       "at": 54,
+       "gives": "E",
+       "note": "E is the slang name for the drug ecstasy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man from Athens commits a drugs offence quite openly.",
+     "walkthrough": "'Transparency' suggests openness, but it is an object: the clear sheet laid on an overhead projector.",
+     "definitionFit": "It is a clear plastic film, and so a sheet of it used with an overhead projector."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Transparency"
+    }
    }
   },
   {
