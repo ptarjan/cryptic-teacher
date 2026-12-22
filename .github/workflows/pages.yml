@@ -703,9 +703,9 @@ jobs:
       fail-fast: false
       # Many short shards, few at a time: GitHub gives the account 20 runners at once, and the next push's
       # tests wait for one of these to end. Twelve shards, six at a time, kept them waiting up to 124 s;
-      # these end every 20-25 s. Five at a time still keep up with the build beside them, which takes
-      # about 8 minutes to its deploy. tools/wait_for_build.py counts them (SHARDS).
-      max-parallel: 5
+      # these take 87-140 s, so one ends about every 20 s. Five at a time took 589 s and held a ready
+      # site back for 275 of them (run 51043834224). tools/wait_for_build.py counts them (SHARDS).
+      max-parallel: 6
       matrix:
         shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
     env:
