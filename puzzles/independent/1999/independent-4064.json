@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -870,10 +871,56 @@
     "enumeration": "7"
    },
    "solution": "NUPTIAL",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Like a bride taught in Latin, perhaps (7)'. NUPTIAL is UP inside an anagram of LATIN ('perhaps'), but nothing in 'taught' gives UP; the OCR word is likely wrong beyond three letters and no scan or reprint was found.",
-    "clue": "Like a bride taught in Latin, perhaps",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like a bride",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in says that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 30,
+         "note": "perhaps suggests that things could be otherwise, so the letters may take a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Latin",
+         "at": 23
+        }
+       ]
+      },
+      {
+       "words": "taught",
+       "at": 13,
+       "gives": "UP",
+       "note": "someone well up in a subject has been taught it and knows it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bride has had her lessons in an ancient language.",
+     "walkthrough": "The unusual step is 'taught': it is the sense in 'well up in Latin', meaning well informed about it.",
+     "definitionFit": "The adjective describes anything to do with a wedding, as a bride is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Latin"
+    }
    }
   },
   {

@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -666,10 +667,53 @@
     "enumeration": "5"
    },
    "solution": "ELUDE",
-   "annotationWithheld": {
-    "why": "Clue as held 'Escape from the local, almost nude!' gives ELUDE as Escape, but no reading of 'from the local, almost nude' yields the letters ELUDE; likely an OCR misread or cut, and searches found no reprint.",
-    "clue": "Escape from the local, almost nude!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Escape from",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the local",
+       "at": 12,
+       "gives": "EL",
+       "note": "el is the word for 'the' that a local in Spain would use"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 23,
+         "note": "almost means not quite all, so one letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nude",
+         "at": 30
+        },
+        {
+         "gives": "N"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinker flees the pub wearing hardly anything.",
+     "walkthrough": "'The local' suggests a pub, which is British slang. Here it is the word 'the' as said locally, in Spain, though the clue does not name the country.",
+     "definitionFit": "To slip away from a pursuer is to escape them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "local"
+    }
    }
   },
   {

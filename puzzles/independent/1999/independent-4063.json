@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -741,14 +742,60 @@
    },
    "length": 9,
    "clue": {
-    "text": "Bird seen in Raphael",
+    "text": "Bird seen in Raphael production, small work",
     "enumeration": "9"
    },
    "solution": "PHALAROPE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Bird seen in Raphael (9)': RAPHAEL has seven letters, and PHALAROPE needs OP besides (RAPHAEL + OP rearranged), with no anagram indicator; the clue appears cut short and no search found the full text.",
-    "clue": "Bird seen in Raphael",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "seen in",
+       "at": 5,
+       "note": "seen in says that one piece appears inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "production",
+         "at": 21,
+         "note": "a production is something made, so the letters are worked into something new"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Raphael",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "words": "small work",
+       "at": 33,
+       "gives": "OP",
+       "note": "op. is the abbreviation, the small form, of opus, a work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter's minor picture has a bird in it.",
+     "walkthrough": "'Small work' means the shortened form of a word for a work, not a minor painting.",
+     "definitionFit": "It is a small wading bird that swims and often spins on the water to feed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "production"
+    }
    }
   },
   {

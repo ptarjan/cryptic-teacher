@@ -56,7 +56,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -583,14 +584,59 @@
    },
    "length": 4,
    "clue": {
-    "text": "O, I bad a hundred to start with, but finished up with only fifty",
+    "text": "O, I had a hundred to start with, but finished up with only fifty",
     "enumeration": "4"
    },
    "solution": "COIL",
-   "annotationWithheld": {
-    "why": "O, I bad a hundred to start with, but finished up with only fifty: an OCR 'bad' for 'had', and a wordplay-only clue (C + O + I + L) whose link words 'had', 'but', 'with only' can be neither leaves nor indicators",
-    "clue": "O, I bad a hundred to start with, but finished up with only fifty",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "had",
+       "at": 5,
+       "note": "had means possessed, so this piece belongs to the ones it is joined to"
+      },
+      {
+       "text": "to start with",
+       "at": 19,
+       "note": "to start with says that this piece stands at the front"
+      },
+      {
+       "text": "but finished up with only",
+       "at": 34,
+       "note": "finished up with says that the piece named next comes at the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a hundred",
+       "at": 9,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred"
+      },
+      {
+       "words": "O, I",
+       "at": 0,
+       "gives": "OI"
+      },
+      {
+       "words": "fifty",
+       "at": 60,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gambler laments that half of the original money has gone.",
+     "walkthrough": "No word defines the answer, as was common in Times puzzles of the day. The numbers are Roman numerals, and 'O, I' is simply two letters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hundred"
+    }
    }
   },
   {

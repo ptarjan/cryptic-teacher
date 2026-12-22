@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -89,7 +90,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Canine, pal, sure, when running around?",
+    "text": "Canine, nimble pal, sure, when running around?",
     "enumeration": "7,7",
     "separators": [
      {
@@ -103,10 +104,49 @@
     "1-down",
     "17-down"
    ],
-   "annotationWithheld": {
-    "why": "Canine, pal, sure, when running around? (7,7): anagram fodder PAL SURE leaves C,M,B,E,N,I,L unaccounted for; 'when' cannot supply them, so the OCR text is garbled and no reprint was found.",
-    "clue": "Canine, pal, sure, when running around?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Canine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "around",
+       "at": 39,
+       "gives": "C",
+       "note": "c., short for circa, means around or about"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "when running",
+         "at": 26,
+         "note": "running means moving about loosely, so the letters it goes with are set in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nimble pal, sure",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dog owner praises an agile and dependable friend who loves a run.",
+     "walkthrough": "The surface describes the same animal the definition names, so the whole clue paints one picture. 'Around' gives the single opening letter, and is not part of the anagram signal.",
+     "definitionFit": "This is a stocky, mostly white breed of gun dog, bred to flush out game."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "around"
+    }
    }
   },
   {
@@ -1207,10 +1247,58 @@
     "enumeration": "7"
    },
    "solution": "ARIZONA",
-   "annotationWithheld": {
-    "why": "A US state area's curtailed for another US state (7): A + RI + ZON(E) gives only ARIZON; no clue word supplies the final A, so the OCR text appears garbled and no reprint was found.",
-    "clue": "A US state area's curtailed for another US state",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "another US state",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "US state",
+       "at": 2,
+       "gives": "RI",
+       "note": "RI is the postal abbreviation for Rhode Island"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "curtailed",
+         "at": 18,
+         "note": "curtailed means cut short, so the final letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "area's",
+         "at": 11,
+         "gives": "ZONAL",
+         "note": "zonal is the adjective for something belonging to an area"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One American state loses some of its territory to a neighbour.",
+     "walkthrough": "'Area's' is a possessive standing for an adjective, 'of an area', so the piece is longer than the noun you first think of.",
+     "definitionFit": "It is the south-western state that holds the Grand Canyon and Phoenix."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "curtailed"
+    }
    }
   },
   {

@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -593,14 +594,53 @@
    },
    "length": 5,
    "clue": {
-    "text": "College recalled in subtle 29 irony",
+    "text": "College recalled in subtle irony",
     "enumeration": "5"
    },
    "solution": "ORIEL",
-   "annotationWithheld": {
-    "why": "the clue is held as 'College recalled in subtle 29 irony': the reversed hidden LEIRO runs across subtLE IROny, but the stray '29' between those words is in the held clue and a printedClue repair cannot drop it, so the hidden run is not in the clue as held",
-    "clue": "College recalled in subtle 29 irony",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "College",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "recalled",
+       "at": 8,
+       "note": "recalled means called back, so the letters are read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 17,
+         "note": "in says the letters lie inside the words that come next"
+        }
+       ],
+       "parts": [
+        {
+         "words": "subtle irony",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A former student remembers university days with gentle sarcasm.",
+     "definitionFit": "This is one of the older colleges of Oxford University, founded in 1326."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "recalled"
+    }
    }
   },
   {
@@ -1290,13 +1330,58 @@
    },
    "length": 5,
    "clue": {
-    "text": "What makes Dvorak"
+    "text": "What makes Dvorak drunk? Not right (try Mussorgsky!)"
    },
    "solution": "VODKA",
-   "annotationWithheld": {
-    "why": "the clue is held as 'What makes Dvorak' with no count and is cut short: the anagram indicator or extra letter (R) turning VODKA into DVORAK is missing, and no search found the full text",
-    "clue": "What makes Dvorak",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What makes Dvorak drunk? Not right (try Mussorgsky!)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "drunk",
+       "at": 18,
+       "note": "a drunk person is unsteady and muddled, so the letters lose their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Not",
+         "at": 25,
+         "note": "not tells you that something is absent and has to be left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dvorak",
+         "at": 11
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone asks what a Czech composer has been drinking, and suggests a Russian one instead.",
+     "walkthrough": "The whole clue also defines the answer. Mussorgsky was a heavy drinker and a Russian, so he suits this drink better than the Czech Dvorak.",
+     "definitionFit": "It is a strong Russian spirit, which could intoxicate a composer."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "right"
+    }
    }
   },
   {

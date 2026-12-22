@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -959,14 +960,75 @@
    },
    "length": 7,
    "clue": {
-    "text": "Quite without it, student splash",
+    "text": "Quite without it, student in school makes a bit of a splash",
     "enumeration": "7"
    },
    "solution": "SQUELCH",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Quite without it, student splash', gives QUE (quite less it) and L (student), but no clue word supplies the S and CH round them; words seem lost in the OCR and no copy was found",
-    "clue": "Quite without it, student splash",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bit of a splash",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in says that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "school",
+       "at": 29,
+       "gives": "SCH"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "without",
+           "at": 6,
+           "note": "without means lacking, so some letters are taken out"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Quite",
+           "at": 0
+          },
+          {
+           "words": "it",
+           "at": 14,
+           "gives": "IT"
+          }
+         ]
+        },
+        {
+         "words": "student",
+         "at": 18,
+         "gives": "L",
+         "note": "L stands for a learner, and so a student"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pupil who lacks a certain something still gets noticed in class.",
+     "walkthrough": "'It' looks like charm or star quality, but only its two letters matter.",
+     "definitionFit": "This is the wet, sucking sound of someone treading in mud or water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "it"
+    }
    }
   },
   {

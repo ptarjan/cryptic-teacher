@@ -62,7 +62,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -666,10 +667,9 @@
    },
    "solution": "CORBELLING",
    "annotationWithheld": {
-    "why": "Imprisoning the Queen's regalia? What a projection! The only parse is ORB (the Queen's regalia) inside CELLING, and 'Imprisoning' would have to be both the synonym CELLING and the container indicator; no other clue word can do either job",
+    "why": "The scan prints the clue exactly as held: Imprisoning the Queen's regalia? What a projection! (10). The only parse is ORB (the Queen's regalia) inside CELLING, so 'Imprisoning' has to be both the word giving CELLING and the container indicator; no other clue word can do either job.",
     "clue": "Imprisoning the Queen's regalia? What a projection!",
-    "answer": "CORBELLING",
-    "recheck": "the page scan is now shown"
+    "answer": "CORBELLING"
    }
   },
   {
@@ -722,11 +722,39 @@
     "enumeration": "5"
    },
    "solution": "TOXIN",
-   "annotationWithheld": {
-    "why": "Danger of poison from canned beef: the only parse is OX (beef) in TIN, and 'canned' would have to be both the word giving TIN and the container indicator; no other clue word can do either job",
-    "clue": "Danger of poison from canned beef",
-    "answer": "TOXIN",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Danger of poison",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "canned",
+       "at": 22,
+       "gives": "TIN",
+       "note": "canned means in a tin, so this piece itself holds what comes next"
+      },
+      {
+       "words": "beef",
+       "at": 29,
+       "gives": "OX",
+       "note": "beef is an old word for an ox, with the plural beeves"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tinned meat may make you ill.",
+     "walkthrough": "'Canned' is taken literally: the animal is in a tin. No separate word signals the container.",
+     "definitionFit": "It is a harmful substance made by living things such as bacteria, and so a source of poisoning."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "canned"
+    }
    }
   },
   {
