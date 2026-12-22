@@ -4108,9 +4108,48 @@ def print_left_of(boxes, col, starts, height):
         min(b[0] for b, _ in c) == edge for c in number_columns(starts, height, prefix=False))
 
 
+#: SUB_SOLVED (window_cuts, any paper; nation-342, 1949-12-24, measured on the cached words): a solution box set in the foot of a clue
+#: column prints last week's answers as a run-on list under its heading ("SOLUTION TO PUZZLE No. 341 / ACROSS:-1 RAIN-CHECK; 6 ... 9
+#: SABINES; 10 ADMIRER;"), and the answers' numbers fall in x clusters by chance, each in rising order with words after it.
+#: window_cuts took them for print sub-columns (x 1313 and 1779) and cut every clue line of the column above there: 14 down clues
+#: "no reading laid a clue on it". A number printed under a solution heading, within its width, is an answer's and measures no cut.
+#: A second read only (read_puzzle): leaving the cut out everywhere lost lights on three pages it had held apart from other print
+#: (nation-101, 131, 137), so the first read is as it was, and a page it leaves not whole is read again without the answers' cuts,
+#: that read kept only when solved_better. SUB_SOLVED is on for that read; SUB_ANSWERS collects what the first one could have left out.
+SUB_SOLVED = contextvars.ContextVar("SUB_SOLVED", default=False)
+SUB_ANSWERS = contextvars.ContextVar("SUB_ANSWERS", default=None)
+_SOLUTION_WORD = re.compile(r"^\W*s[o0][l1][ui]t[il1]?[o0]n\b", re.IGNORECASE)
+_SOLUTION_PUZZLE = re.compile(r"^\W*s[o0][l1][ui]t[il1]?[o0]n\W*(?:t[o0]|[o0]f)\W*p[uv]zz", re.IGNORECASE)
+
+
+def under_solution(boxes, height=None):
+    """The (left, foot, right) of each "SOLUTION TO PUZZLE" heading among `boxes` (x0, y0, x1, y1, text): its row's print from
+    the word "Solution" on, whether one box or a word each (SUB_SOLVED)."""
+    out = []
+    for head in boxes:
+        if not _SOLUTION_WORD.match(str(head[4])):
+            continue
+        row = [head]
+        for w in sorted(boxes, key=lambda w: w[0]):
+            if w is not head and w[0] > head[0] and w[0] - row[-1][2] <= 2 * (height or 0) \
+                    and min(w[3], head[3]) - max(w[1], head[1]) > 0.5 * (w[3] - w[1]):
+                row.append(w)
+        if _SOLUTION_PUZZLE.match(" ".join(str(w[4]) for w in row)):
+            out.append((head[0], max(w[3] for w in row), max(w[2] for w in row)))
+    return out
+
+
 def window_cuts(boxes, height=None):
     """[x] of the cuts SUB_NUMBERED makes in the window holding `boxes` (x0, y0, x1, y1, text): the clue-number clusters' left edges."""
     starts = opening_numbers(boxes)
+    solved = under_solution(boxes, height)
+    if solved:
+        clued = [(w, n) for w, n in starts if not any(x0 <= w[0] < x1 and w[1] >= foot - (height or 0) / 2 for x0, foot, x1 in solved)]
+        if len(clued) < len(starts):
+            if SUB_SOLVED.get():
+                starts = clued
+            elif SUB_ANSWERS.get() is not None:
+                SUB_ANSWERS.get().append(len(starts) - len(clued))
     cols = number_columns(starts, height)
     if EDGE_COLUMN and len(cols) == 1 and boxes:
         edge, near = min(w[0] for w in boxes), height or 0
@@ -19079,7 +19118,20 @@ def read_puzzle(d, found, hit, solutions, ocr_first=True):
     answers_only fell to after holding the title's held file (FULL_SHORT reads such a puzzle answers-only
     once, never again after that)."""
     _ANSWERS_TRIED.clear()
-    verdict, puzzle = _read_puzzle(d, found, hit, solutions, ocr_first)
+    answers = []
+    token = SUB_ANSWERS.set(answers)
+    try:
+        verdict, puzzle = _read_puzzle(d, found, hit, solutions, ocr_first)
+    finally:
+        SUB_ANSWERS.reset(token)
+    if answers and isinstance(puzzle, dict) and not filing_whole(puzzle, verdict):
+        token = SUB_SOLVED.set(True)
+        try:
+            again = _read_puzzle(d, found, hit, solutions, ocr_first)
+        finally:
+            SUB_SOLVED.reset(token)
+        if solved_better((verdict, puzzle), again):
+            verdict, puzzle = dict(again[0], subSolved=True), unlinked_head(again[1])
     if isinstance(puzzle, dict) and (hit or {}).get("number") is not None:
         # A list heading the page prints on a line of its own ("DOWN") and a reader joined onto a clue is cut
         # on the readers' cached words (heading_words), not the clue's: "Down Under's a gas!" stays.
@@ -19099,6 +19151,57 @@ def read_puzzle(d, found, hit, solutions, ocr_first=True):
           and filed_model(filing_series(paper_of(d)), verdict.get("number"))):
         verdict["printChecked"] = True  # a full read of a model-solved puzzle's printed solution: the check is made (model_print_due)
     return verdict, puzzle
+
+
+def solved_better(first, again):
+    """Whether the read `again` (verdict, puzzle) without a solution list's cuts (SUB_SOLVED) is to stand for `first`: written,
+    not refused, fewer lights blank and no fewer clues."""
+    (mine, _), (theirs, puzzle) = first, again
+    return isinstance(puzzle, dict) and not theirs.get("refused") \
+        and len(theirs.get("blank") or {}) < len(mine.get("blank") or {}) and (theirs.get("clues") or 0) >= (mine.get("clues") or 0)
+
+
+#: What a linked head "19 and 8 down." leaves at the front of its clue when a reading took only its first number.
+UNLINKED_HEAD = re.compile(r"^and\s+(?:across|down)\b\W*(?=[A-Z])", re.IGNORECASE)
+
+
+def unlinked_head(puzzle):
+    """`puzzle` with each clue's UNLINKED_HEAD cut, where another light's clue is "See" that clue's number: the words are the
+    head's, not the clue's (nation-342 19 across, "And down Only the blameless should." beside 8 down "See 19")."""
+    def text(e):
+        return (e.get("clue") or {}).get("text") or ""
+
+    seen = {m[1] for e in puzzle["entries"] if (m := re.match(r"See (\d{1,2})\b", text(e)))}
+    for e in puzzle["entries"]:
+        if str(e.get("number")) in seen and UNLINKED_HEAD.match(text(e)):
+            e["clue"]["text"] = UNLINKED_HEAD.sub("", text(e))
+    return puzzle
+
+
+def sub_solved_due(row):
+    """Whether ledger `row` holds a puzzle written with a light blank whose cached readings show a column cut a solution list's
+    numbers measured (SUB_SOLVED). Cached words only, so the planner can ask of every row."""
+    for v in row.get("verdicts") or ():
+        if not v.get("wrote") or not v.get("blank") or v.get("subSolved") or v.get("number") is None:
+            continue
+        stem = f"{str(row.get('edition')).split('/')[-1][:10]}_{v['number']}"
+        for reader in ocr_clues.READERS:
+            data = read_cache(CROPS / "rapid" / f"{stem}.{ocr_clues.reader_key(reader)}.json")
+            if not isinstance(data, dict):
+                continue
+            for entry in [data, *(data.get("more") or ())]:
+                boxes = [tuple(w) for w in entry.get("words") or ()]
+                if not any(_SOLUTION_WORD.match(str(w[4])) for w in boxes):
+                    continue
+                height = sorted(w[3] - w[1] for w in boxes)[len(boxes) // 2]
+                cut = window_cuts(boxes, height)
+                token = SUB_SOLVED.set(True)
+                try:
+                    if window_cuts(boxes, height) != cut:
+                        return True
+                finally:
+                    SUB_SOLVED.reset(token)
+    return False
 
 
 #: A Gale FT puzzle whose title box stands clear of every grid on its leaf: the box is not the cryptic's own title but
