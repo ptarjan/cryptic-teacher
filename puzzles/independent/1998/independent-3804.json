@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1414,7 +1415,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Qualified person accept cally fit",
+    "text": "Qualified person accepting the German is physically fit",
     "enumeration": "4-6",
     "separators": [
      {
@@ -1424,11 +1425,57 @@
     ]
    },
    "solution": "ABLEBODIED",
-   "annotationWithheld": {
-    "why": "The clue as held, 'Qualified person accept cally fit', has lost text in the middle: 'cally' is the end of 'physically', and the words giving the last letters after ABLE (qualified) and BOD (person) are missing. No scan exists and a search found no other print.",
-    "clue": "Qualified person accept cally fit",
-    "answer": "ABLEBODIED",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "physically fit",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Qualified",
+       "at": 0,
+       "gives": "ABLE",
+       "note": "someone qualified to do a job is able to do it"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "accepting",
+         "at": 17,
+         "note": "accepting means taking in, so one piece holds another within it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "person",
+         "at": 10,
+         "gives": "BOD",
+         "note": "bod is informal British English for a person"
+        },
+        {
+         "words": "the German",
+         "at": 27,
+         "gives": "DIE",
+         "note": "die is a German word for 'the'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trained professional who welcomes a man from Germany is in good shape.",
+     "walkthrough": "'The German' looks like a person from Germany, but it is the German language's word for 'the'.",
+     "definitionFit": "The phrase describes someone strong and healthy, as in a seaman who is fully trained."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "German"
+    }
    }
   },
   {

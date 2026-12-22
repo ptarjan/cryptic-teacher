@@ -61,7 +61,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -942,14 +943,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "An English rendering of",
+    "text": "An English rendering of Proust",
     "enumeration": "6"
    },
    "solution": "STUPOR",
-   "annotationWithheld": {
-    "why": "Clue as held: 'An English rendering of'. Its last word is missing: probably 'Proust' (an anagram of STUPOR), which seems to have run into 23-down as 'croust'. No scan crop to confirm it.",
-    "clue": "An English rendering of",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "An English rendering of",
+       "at": 0,
+       "note": "a rendering is a version, so the French name's letters are turned into an English word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Proust",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A French novelist's work has been translated.",
+     "walkthrough": "Marcel Proust wrote In Search of Lost Time. 'Rendering' looks like translating his books, but only his name is reworked, and nothing in the clue defines the result."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rendering"
+    }
    }
   },
   {
@@ -1016,14 +1040,37 @@
    },
    "length": 4,
    "clue": {
-    "text": "What a pity the cricketers' croust are empty nothings!",
+    "text": "What a pity the cricketers' are empty nothings!",
     "enumeration": "4"
    },
    "solution": "EGGS",
-   "annotationWithheld": {
-    "why": "Clue as held: 'What a pity the cricketers' croust are empty nothings!'. 'croust' is a stray word, probably 'Proust' from the end of 21-down; no scan crop to read the true line.",
-    "clue": "What a pity the cricketers' croust are empty nothings!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a pity the cricketers' are empty nothings!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What a pity the cricketers' are empty nothings!",
+       "at": 0,
+       "note": "a batsman out for nought makes a duck, short for something whose shape is like a 0, and the possessive asks what the duck lays"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone laments that the players' chatter amounts to nothing.",
+     "walkthrough": "In cricket a score of nought is a duck, short for 'duck's egg' because of the shape of the 0. In wartime, with food rationed, it is a pity that these cannot be eaten.",
+     "definitionFit": "A batsman's score of nought was called a duck's egg, which has nothing in it to eat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "nothings"
+    }
    }
   },
   {

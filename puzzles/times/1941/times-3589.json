@@ -54,10 +54,19 @@
    "32-across": "INTERVIEWS",
    "33-across": "CARROT",
    "34-across": "SIMPLETONS"
-  }
+  },
+  "corrected": [
+   {
+    "entry": "18-down",
+    "was": "STEMMA",
+    "now": "STAMPA",
+    "date": "2026-12-22"
+   }
+  ]
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -854,11 +863,49 @@
     "text": "to get this artist with a little change",
     "enumeration": "6"
    },
-   "solution": "STEMMA",
-   "annotationWithheld": {
-    "why": "Clue held as 'to get this artist with a little change': it starts in lower case, so its opening words are missing, and neither definition nor wordplay for the answer can be read from what is left.",
-    "clue": "to get this artist with a little change",
-    "recheck": "the page scan is now shown"
+   "solution": "STAMPA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this artist",
+      "at": 7,
+      "note": "G. L. Stampa drew cartoons for Punch in the first half of the twentieth century"
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "with a little change",
+       "at": 19,
+       "note": "a little change means one letter is altered to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to get",
+       "at": 0,
+       "gives": "STAMPS",
+       "note": "stamps are what one goes to get at a post office, where the clue printed just before this one ends"
+      },
+      {
+       "gives": "S"
+      },
+      {
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone goes out for a certain painter, carrying a few small coins.",
+     "walkthrough": "The clue starts in lower case because it runs on from the end of 17 down, '... to the post office'. 'A little change' looks like coins for the counter.",
+     "definitionFit": "George Loraine Stampa was a well-known illustrator for the magazine Punch when this puzzle appeared."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "change"
+    }
    }
   },
   {

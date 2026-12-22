@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -36,9 +37,9 @@
    },
    "solution": "DOGFISH",
    "annotationWithheld": {
-    "why": "'Follow on foot, catching his little shark': DOG is 'Follow', but nothing in the clue as held gives FISH; 'foot' is not F and no word signals an anagram of 'his'. Probably an OCR misread.",
+    "why": "The scan prints the clue just as held, 'Follow on foot, catching his little shark': DOG is 'Follow' and 'little shark' defines the answer, but no reading of 'on foot, catching his' gives FISH, so the wordplay cannot be explained.",
     "clue": "Follow on foot, catching his little shark",
-    "recheck": "the page scan is now shown"
+    "answer": "DOGFISH"
    }
   },
   {
@@ -319,14 +320,55 @@
    },
    "length": 5,
    "clue": {
-    "text": "Against inverting membrane",
+    "text": "Against inverting animal membrane",
     "enumeration": "5"
    },
    "solution": "VELUM",
-   "annotationWithheld": {
-    "why": "'Against inverting membrane': V is 'Against', but the word giving MULE, to be inverted to ELUM, is missing from the clue as held.",
-    "clue": "Against inverting membrane",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "membrane",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Against",
+       "at": 0,
+       "gives": "V",
+       "note": "v is short for versus, meaning against"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "inverting",
+         "at": 8,
+         "note": "inverting is turning upside down, so in a down clue the letters it governs run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "animal",
+         "at": 18,
+         "gives": "MULE",
+         "note": "a mule is the offspring of a donkey and a horse"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone objects to turning a membrane from an animal upside down.",
+     "walkthrough": "'Animal membrane' reads as one phrase, but the two words belong to different halves of the clue.",
+     "definitionFit": "In anatomy this is a thin covering layer or veil of tissue, such as the soft palate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Against"
+    }
    }
   },
   {
@@ -568,17 +610,53 @@
    },
    "length": 9,
    "clue": {
-    "text": "Somewhat cowardly lence",
-    "enumeration": "9",
-    "asPrinted": [
-     "lence"
-    ]
+    "text": "Somewhat cowardly scream — cry of pain I silence",
+    "enumeration": "9"
    },
    "solution": "YELLOWISH",
-   "annotationWithheld": {
-    "why": "'Somewhat cowardly lence': the stray 'lence' is the tail of a word from elsewhere on the page, and the clue as printed cannot be recovered.",
-    "clue": "Somewhat cowardly lence",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Somewhat cowardly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "scream",
+       "at": 18,
+       "gives": "YELL",
+       "note": "to yell is to scream"
+      },
+      {
+       "words": "cry of pain",
+       "at": 27,
+       "gives": "OW",
+       "note": "ow is what someone says when hurt"
+      },
+      {
+       "words": "I",
+       "at": 39
+      },
+      {
+       "words": "silence",
+       "at": 41,
+       "gives": "SH",
+       "note": "sh is a call for silence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A slightly timid person screams in pain and then goes quiet.",
+     "walkthrough": "'I silence' looks like a subject and its verb, but each word supplies its own piece.",
+     "definitionFit": "The colour is slang for being a coward, and the ending waters it down to 'rather'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "silence"
+    }
    }
   },
   {
@@ -964,7 +1042,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Educational establish-",
+    "text": "Educational establishment of enlightenment?",
     "enumeration": "3,6",
     "separators": [
      {
@@ -974,10 +1052,33 @@
     ]
    },
    "solution": "DAYSCHOOL",
-   "annotationWithheld": {
-    "why": "'Educational establish-': the clue is cut off at a line-end hyphen, and the rest of it, with any wordplay, is missing.",
-    "clue": "Educational establish-",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Educational establishment of enlightenment?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Educational establishment of enlightenment?",
+       "at": 0,
+       "note": "enlightenment is taken literally as the hours of light, as well as meaning learning"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A place of teaching brings its students wisdom.",
+     "walkthrough": "'Enlightenment' plays on two senses: gaining knowledge, and the light that comes between sunrise and sunset.",
+     "definitionFit": "Pupils attend this place only while it is light and go home each evening, unlike boarders."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "enlightenment"
+    }
    }
   },
   {
