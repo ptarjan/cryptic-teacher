@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -784,17 +785,50 @@
    },
    "length": 9,
    "clue": {
-    "text": "A medico would be the first to nents accept the blame",
-    "enumeration": "9",
-    "asPrinted": [
-     "nents"
-    ]
+    "text": "A medico would be the first to accept the blame",
+    "enumeration": "9"
    },
    "solution": "THERAPIST",
-   "annotationWithheld": {
-    "why": "A medico would be the first to nents accept the blame: the stray letters 'nents' have been run into the clue from elsewhere on the page, and no scan exists to read the printed clue from",
-    "clue": "A medico would be the first to nents accept the blame",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A medico",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to accept",
+       "at": 28,
+       "note": "accepting something means taking it in, so one piece is received inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the first",
+       "at": 18,
+       "gives": "THEIST",
+       "note": "'the' is followed by 1st, with the figure one written as the letter I"
+      },
+      {
+       "words": "the blame",
+       "at": 38,
+       "gives": "RAP",
+       "note": "rap is an informal word for blame, as in 'take the rap'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor is ready to own up before anybody else when something goes wrong.",
+     "walkthrough": "'First' is not an initial letter here: it is written 1st, and the figure one stands for I.",
+     "definitionFit": "Someone who treats patients, for instance with physical or psychological treatment, can loosely be called a medico."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
    }
   },
   {

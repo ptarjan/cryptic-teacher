@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -576,19 +577,56 @@
    },
    "length": 8,
    "clue": {
-    "text": "End meeting an object of ridi- (agg 4- cule when staff interrupt",
-    "enumeration": "8",
-    "asPrinted": [
-     "ridi-",
-     "(agg",
-     "cule"
-    ]
+    "text": "End meeting an object of ridicule when staff interrupt",
+    "enumeration": "8"
    },
    "solution": "ABUTMENT",
-   "annotationWithheld": {
-    "why": "The clue as held is 'End meeting an object of ridi- (agg 4- cule when staff interrupt': the stray '(agg 4-' from another column splits 'ridicule', and there is no scan crop to read it off. Likely parse A BUTT round MEN.",
-    "clue": "End meeting an object of ridi- (agg 4- cule when staff interrupt",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "End meeting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "when",
+       "at": 34,
+       "note": "when introduces what happens to the first piece: something else comes in on it"
+      },
+      {
+       "text": "interrupt",
+       "at": 45,
+       "note": "to interrupt is to break in, so one piece splits the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an object of ridicule",
+       "at": 12,
+       "gives": "ABUTT",
+       "note": "a butt is a person others make fun of, and 'an' gives the article A before it"
+      },
+      {
+       "words": "staff",
+       "at": 39,
+       "gives": "MEN",
+       "note": "men can be the workers or staff of a firm"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Employees burst in on a figure of fun, and the meeting has to be closed.",
+     "walkthrough": "'End meeting' reads as an order to close the session, but it is a noun phrase: a meeting of ends.",
+     "definitionFit": "It is the place where the end of one thing meets another, such as an arch and its support."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "meeting"
+    }
    }
   },
   {
