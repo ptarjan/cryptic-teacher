@@ -31,6 +31,14 @@
    "24-across": "MONITOR",
    "26-across": "LESSEE"
   },
+  "corrected": [
+   {
+    "entry": "20-across",
+    "was": "TYNE",
+    "now": "DYKE",
+    "date": "2026-12-22"
+   }
+  ],
   "looked": {
    "1-down": {
     "answer": "BRAKE",
@@ -70,7 +78,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1042,14 +1051,57 @@
    },
    "length": 4,
    "clue": {
-    "text": "brown",
+    "text": "With a van in the van, it's brown",
     "enumeration": "4"
    },
-   "solution": "TYNE",
-   "annotationWithheld": {
-    "why": "Clue as held is only 'brown' (4): the start of the clue is missing, so neither the definition nor any wordplay can be known; the filled answer is a guess from crossings.",
-    "clue": "brown",
-    "recheck": "the page scan is now shown"
+   "solution": "DYKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With a van in the van, it's brown",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "With",
+       "at": 0,
+       "note": "with says the answer needs an extra piece added to make the longer word"
+      },
+      {
+       "text": "in the van",
+       "at": 11,
+       "note": "in the van means at the front, so that is where the extra piece belongs"
+      }
+     ],
+     "parts": [
+      {
+       "words": "brown",
+       "at": 28,
+       "gives": "VANDYKE",
+       "note": "Vandyke brown is a deep pigment named after the painter Van Dyck"
+      },
+      {
+       "words": "a van",
+       "at": 5,
+       "gives": "VAN",
+       "note": "the three letters are used as they stand"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "One delivery vehicle has another inside it, and the paintwork is a dull colour.",
+     "walkthrough": "The clue tells you what the answer becomes when 'van' is put in front. 'In the van' means leading, as in vanguard.",
+     "definitionFit": "Nothing defines the embankment or ditch directly; the clue describes it only by the painter's colour it would turn into."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "van"
+    }
    }
   },
   {

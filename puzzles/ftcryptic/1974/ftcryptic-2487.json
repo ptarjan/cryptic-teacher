@@ -83,7 +83,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -399,14 +400,67 @@
    },
    "length": 8,
    "clue": {
-    "text": "Crook princess Ands the motorways getting on in this place",
+    "text": "Greek princess finds the motorway getting on in this place",
     "enumeration": "8"
    },
    "solution": "HERMIONE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Crook princess Ands the motorways getting on in this place'. OCR has garbled 'Crook' (probably Greek) and 'Ands' (finds), five letters in all, and there is no scan to confirm the wording; the parse seems to be M1 + ON in HERE.",
-    "clue": "Crook princess Ands the motorways getting on in this place",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Greek princess",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 45,
+       "note": "in says that one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "this place",
+       "at": 48,
+       "gives": "HERE",
+       "note": "here means this place"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "getting",
+         "at": 34,
+         "note": "getting means acquiring, so one piece gains the next"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the motorway",
+         "at": 21,
+         "gives": "MI",
+         "note": "the M1 runs from London to Leeds, its figure one written as the letter I"
+        },
+        {
+         "words": "on",
+         "at": 42
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A royal lady from Athens discovers a fast road being built nearby.",
+     "walkthrough": "The M1 was Britain's first long motorway, and its 'one' is read as the letter I. 'Getting on' looks like a single phrase, but only the second word gives letters.",
+     "definitionFit": "In Greek myth she was the daughter of Menelaus and Helen of Troy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "getting"
+    }
    }
   },
   {

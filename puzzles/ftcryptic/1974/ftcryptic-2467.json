@@ -34,11 +34,17 @@
     "answer": "AUDITRESS",
     "sure": 96,
     "flag": false
+   },
+   "5-down": {
+    "answer": "REDCAPS",
+    "sure": 96,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -300,7 +306,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Birds-but not the soldier's and 4. favourites",
+    "text": "Birds — but not the soldier's favourites",
     "enumeration": "3-4",
     "separators": [
      {
@@ -310,10 +316,29 @@
     ]
    },
    "solution": "REDCAPS",
-   "annotationWithheld": {
-    "why": "Held as \"Birds-but not the soldier's and 4. favourites\": the stray words 'and 4.' ran in from another column and there is no scan to read the clue from.",
-    "clue": "Birds-but not the soldier's and 4. favourites",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Birds",
+      "at": 0,
+      "meaning": "goldfinches were known by this name in country districts"
+     },
+     {
+      "text": "not the soldier's favourites",
+      "at": 12,
+      "meaning": "British military policemen are nicknamed after their scarlet headgear, and troops tend to dislike them"
+     }
+    ],
+    "explanation": {
+     "surface": "Troops are not keen on some feathered creatures, or perhaps on some women.",
+     "walkthrough": "In the British Army the Royal Military Police wear scarlet cap covers, and the men they arrest have little love for them.",
+     "definitionFit": "One is an old country name for goldfinches; the other is a wry description of the military police."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Birds"
+    }
    }
   },
   {
@@ -502,7 +527,7 @@
    },
    "length": 14,
    "clue": {
-    "text": "Political type participating in party demonstration on 10.02 broken cart",
+    "text": "Political type participating in party demonstration on broken cart",
     "enumeration": "6,8",
     "separators": [
      {
@@ -512,10 +537,67 @@
     ]
    },
    "solution": "SOCIALDEMOCRAT",
-   "annotationWithheld": {
-    "why": "Held as 'Political type participating in party demonstration on 10.02 broken cart': the stray '10.02' ran in from another column and there is no scan to read the clue from.",
-    "clue": "Political type participating in party demonstration on 10.02 broken cart",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Political type",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "participating in",
+       "at": 15,
+       "note": "participating in means joining, so one piece links up with the next"
+      },
+      {
+       "text": "on",
+       "at": 52,
+       "note": "in a down clue, one piece on another sits above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "party",
+       "at": 32,
+       "gives": "SOCIAL",
+       "note": "a social is an informal party, such as one held by a church or club"
+      },
+      {
+       "words": "demonstration",
+       "at": 38,
+       "gives": "DEMO",
+       "note": "demo is short for demonstration"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 55,
+         "note": "broken means smashed up, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cart",
+         "at": 62
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An activist joins a march, perched on a wrecked wagon.",
+     "walkthrough": "'Party' looks political beside 'demonstration', but it is the sort with drinks and conversation.",
+     "definitionFit": "It is a supporter of moderate left-wing politics."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "party"
+    }
    }
   },
   {
@@ -1205,14 +1287,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "Supply and endure without",
+    "text": "Supply and endure without right",
     "enumeration": "5"
    },
    "solution": "ENDUE",
-   "annotationWithheld": {
-    "why": "Held as 'Supply and endure without': the clue is cut short after 'without', where a word for R (the letter ENDURE loses to leave ENDUE) is missing, and there is no scan.",
-    "clue": "Supply and endure without",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Supply",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 18,
+       "note": "without means lacking, so something is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "endure",
+       "at": 11
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Provide for others and suffer, with no legal claim to anything.",
+     "definitionFit": "To provide somebody with a quality or gift is to furnish them with it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
