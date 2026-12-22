@@ -57,7 +57,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -995,11 +996,39 @@
     "enumeration": "6"
    },
    "solution": "SNACKS",
-   "annotationWithheld": {
-    "why": "The scan prints 'For light refreshments one must have the nack aboard . . . (6)', the same words as our text. The only parse is NACK inside SS, and 'aboard' would have to give both the ship SS and the insertion, one word doing two jobs; no other word supplies SS.",
-    "clue": "For light refreshments one must have the nack aboard .",
-    "answer": "SNACKS",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "light refreshments",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "aboard",
+       "at": 46,
+       "gives": "SS",
+       "note": "aboard means in an SS, a steamship"
+      },
+      {
+       "words": "the nack",
+       "at": 37,
+       "gives": "NACK",
+       "note": "the nack is taken as it is printed, a variant spelling of 'knack'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone serving drinks and nibbles on a ship needs a special talent for it.",
+     "walkthrough": "'aboard' does the whole job of placing: a crossword ship is usually an SS (steamship), and being on board is being in it. 'Nack' is an odd spelling of 'knack', kept for its letters.",
+     "definitionFit": "Light refreshments are small bites eaten between meals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "aboard"
+    }
    }
   },
   {

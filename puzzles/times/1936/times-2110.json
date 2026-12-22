@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-fable-5-2"
+  "claude-fable-5-2",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -128,9 +129,36 @@
     "enumeration": "5"
    },
    "solution": "AMITY",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Amy gets it' (5), answer AMITY. The whole clue is wordplay (IT inside AMY) and no word defines the answer: a 1936 definitionless clue, with no preamble to define it.",
-    "clue": "Amy gets it"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 4,
+       "note": "to get something is to take it in, so one word receives another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Amy",
+       "at": 0
+      },
+      {
+       "words": "it",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl called Amy is the one who receives something.",
+     "walkthrough": "Nothing in this clue defines the answer: Times setters of the 1930s sometimes gave the wordplay alone. The word means friendship."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gets"
+    }
    }
   },
   {
@@ -146,10 +174,32 @@
     "enumeration": "7"
    },
    "solution": "INSIDER",
-   "annotationWithheld": {
-    "why": "Clue as held: 'One who has been admitted to dine, Sir' (7), answer INSIDER. Definition 'One who has been admitted' plus an anagram of DINE SIR, but no clue word signals the anagram: a 1936 unindicated anagram.",
-    "clue": "One who has been admitted to dine, Sir",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who has been admitted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "dine, Sir",
+       "at": 29,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A butler tells a gentleman about a guest who has been let in for dinner.",
+     "walkthrough": "The comma and the polite 'Sir' make it sound like a servant speaking; ignore both and treat the last two words as raw letters.",
+     "definitionFit": "Somebody let into a group or its secrets is no longer an outsider."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sir"
+    }
    }
   },
   {
@@ -428,9 +478,40 @@
     "enumeration": "6"
    },
    "solution": "PARODY",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Stick in wages' (6), answer PARODY. The whole clue is wordplay (ROD inside PAY) and no word defines the answer: a 1936 definitionless clue, with no preamble to define it.",
-    "clue": "Stick in wages"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in places one piece within another, as an object sits in a box"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wages",
+       "at": 9,
+       "gives": "PAY",
+       "note": "wages are pay, the money earned by working"
+      },
+      {
+       "words": "Stick",
+       "at": 0,
+       "gives": "ROD",
+       "note": "a stick is a rod, a straight thin piece of wood"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is told to put up with being paid a wage.",
+     "walkthrough": "Nothing in this clue defines the answer: Times setters of the 1930s sometimes gave the wordplay alone. The word means a mocking imitation. 'Stick' reads as a verb but is a noun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stick"
+    }
    }
   },
   {
@@ -680,10 +761,32 @@
     "enumeration": "6"
    },
    "solution": "CAVEAT",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Warning to vacate' (6), answer CAVEAT. Definition 'Warning' plus an anagram of VACATE, but no clue word signals the anagram: a 1936 unindicated anagram.",
-    "clue": "Warning to vacate",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Warning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "vacate",
+       "at": 11,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tenants are given notice that they must leave the premises.",
+     "walkthrough": "'Warning to vacate' reads as one phrase, a notice to quit; cut it after the first word. The answer is Latin for 'let him beware'.",
+     "definitionFit": "A proviso telling people to beware of something is a caution."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vacate"
+    }
    }
   },
   {
@@ -735,9 +838,47 @@
    },
    "length": 7,
    "clue": {
-    "missing": true
+    "text": "Pisa can suffer a sea change"
    },
-   "solution": "CASPIAN"
+   "solution": "CASPIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sea",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "suffer a",
+       "at": 9,
+       "note": "to suffer something is to undergo it, so these letters have something done to them"
+      },
+      {
+       "text": "change",
+       "at": 22,
+       "note": "change says the letters end up in a different arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pisa can",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Italian city of Pisa may be transformed by the sea.",
+     "walkthrough": "'Sea change' is a phrase from Ariel's song in The Tempest, so it wants to stay whole; here 'sea' is lifted out to be the definition and 'change' works on the letters.",
+     "definitionFit": "It is the great inland salt water between Europe and Asia, the largest lake in the world."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sea"
+    }
+   }
   },
   {
    "number": 19,
@@ -806,9 +947,38 @@
     "enumeration": "5"
    },
    "solution": "STOIC",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Thus about to' (5), answer STOIC. The whole clue is wordplay (SIC around TO) and no word defines the answer: a 1936 definitionless clue, with no preamble to define it.",
-    "clue": "Thus about to"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 5,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Thus",
+       "at": 0,
+       "gives": "SIC",
+       "note": "sic is the Latin for thus, printed after a quoted mistake to show it is faithful"
+      },
+      {
+       "words": "to",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is on the point of doing something in this way.",
+     "walkthrough": "Nothing in this clue defines the answer: Times setters of the 1930s sometimes gave the wordplay alone. The word means a person who bears trouble calmly. 'About to' looks like one phrase, but splits."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -862,9 +1032,33 @@
     "enumeration": "5"
    },
    "solution": "VISIT",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Six take chairs' (5), answer VISIT. The whole clue is wordplay (VI + SIT) and no word defines the answer: a 1936 definitionless clue, with no preamble to define it.",
-    "clue": "Six take chairs"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Six",
+       "at": 0,
+       "gives": "VI",
+       "note": "VI is six in Roman numerals"
+      },
+      {
+       "words": "take chairs",
+       "at": 4,
+       "gives": "SIT",
+       "note": "people who take chairs sit down on them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Half a dozen people carry off the furniture, or settle down on it.",
+     "walkthrough": "Nothing in this clue defines the answer: Times setters of the 1930s sometimes gave the wordplay alone. The word means to call on someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "take"
+    }
    }
   },
   {
@@ -964,9 +1158,31 @@
     ]
    },
    "solution": "ESCAPENOTICE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Poetic seance (anag.)(two words)' (6,6), answer ESCAPE NOTICE. A bare anagram of the two words with no word defining the answer: a 1936 definitionless clue, with no preamble to define it.",
-    "clue": "Poetic seance (anag.)(two words)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 15,
+       "note": "anag. is short for anagram, an open instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Poetic seance",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gathering of spiritualists is conducted in verse.",
+     "walkthrough": "Nothing in this clue defines the answer: Times setters of the 1930s sometimes gave a bare anagram. The phrase means to go unseen."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]
