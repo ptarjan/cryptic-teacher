@@ -19,6 +19,14 @@
   "model": "opus",
   "date": "2026-12-08",
   "check": "28 entries, 44 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "15-across",
+    "was": "OVERWET",
+    "now": "OVERSET",
+    "date": "2026-12-22"
+   }
+  ],
   "looked": {
    "2-down": {
     "answer": "DELETE",
@@ -53,7 +61,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -748,14 +757,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "Toom tosti",
+    "text": "Too firm to spill?",
     "enumeration": "7"
    },
-   "solution": "OVERWET",
-   "annotationWithheld": {
-    "why": "The clue as held is 'Toom tosti', garbled OCR; perhaps 'Too moist', but no scan is available and the answer OVERWET is a guess from crossings.",
-    "clue": "Toom tosti",
-    "recheck": "the page scan is now shown"
+   "solution": "OVERSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "spill",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Too",
+       "at": 0,
+       "gives": "OVER",
+       "note": "too means excessively, which as a prefix is over-"
+      },
+      {
+       "words": "firm",
+       "at": 4,
+       "gives": "SET",
+       "note": "something firm is fixed or set, like jelly or concrete"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has gone so solid that it cannot be poured out.",
+     "walkthrough": "'Too firm to spill' reads as one description of a solid; the last word stands apart as a verb.",
+     "definitionFit": "An old verb for upsetting or tipping something over, as a boat or a full jug is upset."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spill"
+    }
    }
   },
   {
