@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -820,14 +821,60 @@
    },
    "length": 6,
    "clue": {
-    "text": "Coercion getting you",
+    "text": "Coercion getting you finally into some garment",
     "enumeration": "6"
    },
    "solution": "DURESS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Coercion getting you (6)': 'you' gives U, but the word around it (DRESS) is missing from the OCR, and no search found the full clue.",
-    "clue": "Coercion getting you",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coercion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 29,
+       "note": "into says that one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "some garment",
+       "at": 34,
+       "gives": "DRESS",
+       "note": "a dress is one example of a garment"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 21,
+         "note": "finally points to the closing letter of the word beside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "you",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It takes force to make you put on an item of clothing at last.",
+     "walkthrough": "'Finally' reads as 'at long last', but it applies only to the word 'you'.",
+     "definitionFit": "Both mean force or threats used to make someone act, as in a confession signed under pressure."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "finally"
+    }
    }
   },
   {

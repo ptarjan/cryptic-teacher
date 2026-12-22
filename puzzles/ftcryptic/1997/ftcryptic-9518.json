@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -35,10 +36,61 @@
     "enumeration": "6"
    },
    "solution": "CHINTZ",
-   "annotationWithheld": {
-    "why": "For the glazed look: add \"Ah! No!\" to order vermouth (6): CHINTZ plus AHNO does not rearrange to CINZANO or any vermouth (spare H, T), so the clue as held is garbled",
-    "clue": "For the glazed look: add \"Ah! No!\" to order vermouth",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For the glazed look",
+      "at": 0,
+      "note": "the phrase describes a material chosen to give a shiny finish"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "add",
+       "at": 21,
+       "note": "add says the answer needs this extra piece to make the longer whole, so take the piece away again"
+      }
+     ],
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "CHINTZAHNO",
+       "indicators": [
+        {
+         "text": "to order",
+         "at": 35,
+         "note": "ordering a drink means asking the barman for it out loud, so go by how the word is spoken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "vermouth",
+         "at": 44,
+         "gives": "CINZANO",
+         "note": "Cinzano is an Italian brand of vermouth, and Italians begin it with a 'ch' sound"
+        }
+       ]
+      },
+      {
+       "words": "Ah! No!",
+       "at": 26,
+       "gives": "AHNO",
+       "note": "these two exclamations are used exactly as they are written, run together"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dazed drinker is advised to cry out in dismay and ask for a vermouth.",
+     "walkthrough": "Say the answer and then 'Ah! No!' and you have asked for the drink with its Italian pronunciation. The result is a sound, not an exact spelling.",
+     "definitionFit": "It is a printed cotton fabric with a glazed finish, used for curtains and chair covers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "glazed"
+    }
    }
   },
   {
@@ -661,9 +713,9 @@
    },
    "solution": "VULCAN",
    "annotationWithheld": {
-    "why": "There's some awful chap in front of the divine Smith (6): VULCAN is the divine smith, but no parse of 'There's some awful chap in front of the' gives VULCAN letters; the clue as held looks garbled",
+    "why": "The scan prints exactly 'There's some awful chap in front of the divine Smith (6)': 'the divine Smith' defines VULCAN, but no reading of 'There's some awful chap in front of' was found that gives its letters.",
     "clue": "There's some awful chap in front of the divine Smith",
-    "recheck": "the page scan is now shown"
+    "answer": "VULCAN"
    }
   },
   {
@@ -1403,10 +1455,38 @@
     "enumeration": "6"
    },
    "solution": "EDIBLE",
-   "annotationWithheld": {
-    "why": "Belied demand for what could be food (6): BELIED rearranges to EDIBLE, but 'demand for what' has no role as held; the clue looks garbled by OCR and no reprint was found",
-    "clue": "Belied demand for what could be food",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what could be food",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "demand",
+       "at": 7,
+       "note": "a demand is an order, and order is a standard crossword signal to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Belied",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A contradicted request turns out to have been for something to eat.",
+     "walkthrough": "'Demand' is an unusual signal: it has to be taken as 'order', and then as putting letters into a new order.",
+     "definitionFit": "Anything that can safely be eaten could serve as a meal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "demand"
+    }
    }
   },
   {

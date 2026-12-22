@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -464,14 +465,65 @@
    },
    "length": 5,
    "clue": {
-    "text": "Harassed Montgomerie",
+    "text": "Harassed Montgomerie finally having finest round",
     "enumeration": "5"
    },
    "solution": "BESET",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Harassed Montgomerie (5)', is cut short or garbled: 'Harassed' defines BESET but no wordplay for the letters survives, and no scan or reprint gives the rest.",
-    "clue": "Harassed Montgomerie",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Harassed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "having",
+       "at": 29,
+       "note": "having tells you that the first piece possesses the other as its surroundings"
+      },
+      {
+       "text": "round",
+       "at": 43,
+       "note": "round means on all sides, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "finest",
+       "at": 36,
+       "gives": "BEST",
+       "note": "finest means of the highest quality, or best"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 21,
+         "note": "finally points to the closing letter of the word beside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Montgomerie",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The golfer Colin Montgomerie, pestered all day, still ends up with his best score.",
+     "walkthrough": "Colin Montgomerie is a Scottish golfer, so 'round' looks like eighteen holes of golf; here it only says what goes on the outside.",
+     "definitionFit": "Someone harassed is troubled from every side, as in a manager hemmed in by problems."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -544,14 +596,67 @@
    },
    "length": 7,
    "clue": {
-    "text": "gripping drama about United",
+    "text": "Printed article illuminated gripping drama about United",
     "enumeration": "7"
    },
    "solution": "LINOCUT",
-   "annotationWithheld": {
-    "why": "Clue as held, 'gripping drama about United (7)', is cut short: the definition and the outer word that grips NO+C+U to give LINOCUT are missing, and no scan or reprint gives them.",
-    "clue": "gripping drama about United",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Printed article",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "gripping",
+       "at": 28,
+       "note": "gripping means holding tightly, so one piece holds the others within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "illuminated",
+       "at": 16,
+       "gives": "LIT",
+       "note": "illuminated means lit, as a lamp is"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "drama",
+         "at": 37,
+         "gives": "NO",
+         "note": "No, also spelt Noh, is a traditional form of Japanese theatre"
+        },
+        {
+         "words": "about",
+         "at": 43,
+         "gives": "C",
+         "note": "C is short for circa, meaning about"
+        },
+        {
+         "words": "United",
+         "at": 49,
+         "gives": "U",
+         "note": "U is the abbreviation for United, as in football club names"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper feature sheds light on an exciting drama at Manchester United.",
+     "walkthrough": "'Printed article' looks like a piece in a newspaper, but an article is also just an object, here one made by printing.",
+     "definitionFit": "It is a picture printed from a design carved into a sheet of floor covering."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "article"
+    }
    }
   },
   {

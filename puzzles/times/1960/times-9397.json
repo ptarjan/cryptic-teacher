@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -124,10 +125,47 @@
     "enumeration": "3"
    },
    "solution": "VAR",
-   "annotationWithheld": {
-    "why": "Clue held as 'French. Loch in it Scottish' (3): OCR has garbled it; the second half gives no parse leading to VAR and the scan is not available.",
-    "clue": "French. Loch in it Scottish",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French",
+      "at": 0,
+      "note": "the adjective points to a place in France, a river and the department named after it"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "it",
+       "at": 16,
+       "note": "it stands for the word you are looking for, which is what remains when the other piece is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Scottish",
+       "at": 19,
+       "gives": "LOCHINVAR",
+       "note": "Lochinvar is the young Scottish hero of a ballad in Walter Scott's Marmion"
+      },
+      {
+       "words": "Loch in",
+       "at": 8,
+       "gives": "LOCHIN",
+       "note": "these two words are used exactly as they are written, run together"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A French something is said to have a Scottish lake in it.",
+     "walkthrough": "Read the second half as a sum: put 'Loch in' before the answer and you have something Scottish, the hero of Walter Scott's ballad.",
+     "definitionFit": "It is a river in Provence, and the department around Toulon that takes its name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Loch"
+    }
    }
   },
   {
