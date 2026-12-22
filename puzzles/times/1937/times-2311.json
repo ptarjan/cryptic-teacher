@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -323,10 +324,32 @@
     "text": "A rug's sweet"
    },
    "solution": "SUGAR",
-   "annotationWithheld": {
-    "why": "'A rug's sweet' as held has no letter count and no anagram indicator for A RUGS giving SUGAR; the OCR likely lost an '(anag.)' tag, and no scan or reprint is available.",
-    "clue": "A rug's sweet",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sweet",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "A rug's",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finds a little carpet charming.",
+     "walkthrough": "The apostrophe hides that the S belongs with the letters to be rearranged.",
+     "definitionFit": "It is the everyday thing stirred into tea to take away the bitterness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sweet"
+    }
    }
   },
   {
@@ -848,10 +871,46 @@
     ]
    },
    "solution": "BARTENDER",
-   "annotationWithheld": {
-    "why": "'Bargain about to finish in a public-house' as held gives no parse to BAR TENDER: no reading of 'Bargain about to finish' yields the letters, and no scan or reprint shows the clue as printed.",
-    "clue": "Bargain about to finish in a public-house (two words)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in a public-house",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 8,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bargain",
+       "at": 0,
+       "gives": "BARTER",
+       "note": "to barter is to bargain by exchanging goods"
+      },
+      {
+       "words": "to finish",
+       "at": 14,
+       "gives": "END",
+       "note": "to end is to finish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A deal is close to being settled over drinks at the local.",
+     "walkthrough": "'About to finish' looks like one phrase meaning 'nearly done'; split it after 'about'. The definition says only where this person is found.",
+     "definitionFit": "This person works behind the counter of a pub, serving the drinks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -1303,7 +1362,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Colour of 21 per (woman two words haps two words)",
+    "text": "Colour of 21 perhaps (two words)",
     "enumeration": "4,4",
     "separators": [
      {
@@ -1313,10 +1372,31 @@
     ]
    },
    "solution": "IRONGREY",
-   "annotationWithheld": {
-    "why": "'Colour of 21 per (woman two words haps two words)' is garbled OCR: only 'Colour of 21' (the rod of iron) survives and the rest of the wordplay is lost, with no scan or reprint.",
-    "clue": "Colour of 21 per (woman two words haps two words)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Colour of 21 perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Colour of 21 perhaps",
+       "at": 0,
+       "note": "21 is the clue at 21 across, a ruler's instrument made of a dull-coloured metal"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The number points to another clue in the same puzzle; what matters is the metal that thing is made of.",
+     "definitionFit": "It is a dark shade named after the metal, often used of hair or horses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "21"
+    }
    }
   }
  ]

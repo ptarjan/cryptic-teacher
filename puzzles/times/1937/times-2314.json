@@ -55,7 +55,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -483,14 +484,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "in Germany",
+    "text": "Article about pain in Germany",
     "enumeration": "6"
    },
    "solution": "AACHEN",
-   "annotationWithheld": {
-    "why": "The clue as held is only 'in Germany', starting in lower case: its opening words are missing, and with them the wordplay for AACHEN. No page scan exists to restore them.",
-    "clue": "in Germany",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Germany",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 8,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Article",
+       "at": 0,
+       "gives": "AN",
+       "note": "an is the indefinite article used before a vowel"
+      },
+      {
+       "words": "pain",
+       "at": 14,
+       "gives": "ACHE",
+       "note": "an ache is a dull, lasting pain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper piece discusses suffering among the Germans.",
+     "walkthrough": "'Article about pain' reads as a piece of journalism; the article is a grammatical one. The definition only says where the place is.",
+     "definitionFit": "This spa city, once Charlemagne's capital, lies near the Belgian and Dutch borders on German soil."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Article"
+    }
    }
   },
   {
@@ -848,14 +885,60 @@
    },
    "length": 8,
    "clue": {
-    "text": "Aden is in Africa to",
+    "text": "Aden is in South Africa to father",
     "enumeration": "8"
    },
    "solution": "PASADENA",
-   "annotationWithheld": {
-    "why": "The clue as held, 'Aden is in Africa to', breaks off after 'to'. ADEN is inside PASADENA, but the words giving the outer letters PASA and any definition are missing, and no page scan exists.",
-    "clue": "Aden is in Africa to",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 24,
+       "note": "to means up against, so one piece is set next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "father",
+       "at": 27,
+       "gives": "PA",
+       "note": "pa is a short word for father"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "is in",
+         "at": 5,
+         "note": "being in something means one part sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "South Africa",
+         "at": 11,
+         "gives": "SA"
+        },
+        {
+         "words": "Aden",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Father has his geography muddled and places Aden in South Africa.",
+     "walkthrough": "No word defines the answer, which is a city in California. The clue names two other places instead, and the Yemeni port is used just as it is spelt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "father"
+    }
    }
   },
   {

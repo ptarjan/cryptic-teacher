@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -566,10 +567,35 @@
     "enumeration": "5"
    },
    "solution": "EVENS",
-   "annotationWithheld": {
-    "why": "Strange product of an odd number: no parse of 'Strange product of an odd number' gives the answer; the clue seems garbled and no reprint gives the wording",
-    "clue": "Strange product of an odd number",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Strange product of",
+       "at": 0,
+       "note": "a strange product of something is what comes out when its letters are oddly rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an odd number",
+       "at": 19,
+       "gives": "SEVEN",
+       "note": "seven is one of the odd numbers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Arithmetic gives a peculiar result from multiplying an odd number.",
+     "walkthrough": "No word defines the answer: the surprise is that rearranging an odd number should produce numbers of the opposite kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "product"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -116,14 +117,36 @@
    },
    "length": 4,
    "clue": {
-    "text": "This is the end of Near east",
+    "text": "This is the end of course",
     "enumeration": "4"
    },
    "solution": "TAPE",
-   "annotationWithheld": {
-    "why": "Held as 'This is the end of Near east (4)': 'Near east' appears to be OCR contamination from 7-down; the words that defined the finishing tape (likely 'a race') are missing and no scan or reprint supplies them.",
-    "clue": "This is the end of Near east",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is the end of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This is the end of course",
+       "at": 0,
+       "note": "the course is a running track, and its end is marked by something stretched across the finish"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Of course' looks like the phrase meaning 'naturally'; take the two words separately and the course is one that runners cover.",
+     "definitionFit": "Runners in a race finish by breaking a ribbon stretched across the track."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
    }
   },
   {
@@ -1024,14 +1047,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "Certain people game two words never feel it",
+    "text": "Certain people never feel it",
     "enumeration": "5"
    },
    "solution": "DOUBT",
-   "annotationWithheld": {
-    "why": "Held as 'Certain people game two words never feel it (5)': 'game two words' is OCR debris inside the clue, and with no scan or reprint the original wording cannot be confirmed.",
-    "clue": "Certain people game two words never feel it",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Certain people never feel it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Certain people never feel it",
+       "at": 0,
+       "note": "certain means sure here, so these are people with no hesitation in their minds"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Certain people' looks like 'some people or other', but it means people who are certain.",
+     "definitionFit": "Anyone who is sure of a thing has no uncertainty about it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Certain"
+    }
    }
   },
   {
@@ -1125,9 +1170,32 @@
     "enumeration": "4"
    },
    "solution": "KILN",
-   "annotationWithheld": {
-    "why": "Held as 'A broken link (4)': the wordplay is an anagram of LINK signalled by 'broken', with no defining word, but the article 'A' is neither wordplay nor definition, so it can be neither wordplay-only nor carry a def.",
-    "clue": "A broken link"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "A broken",
+       "at": 0,
+       "note": "a broken thing is in pieces, so the letters are broken up and put together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "link",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One piece of a chain has snapped.",
+     "walkthrough": "No word defines the answer, which is an oven for firing pottery or bricks; the wordplay is the whole clue."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "link"
+    }
    }
   },
   {
@@ -1312,7 +1380,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "So let it be in Bed fordshire (two words)",
+    "text": "So let it be in Bedfordshire (two words)",
     "enumeration": "4,4",
     "separators": [
      {
@@ -1322,9 +1390,40 @@
     ]
    },
    "solution": "BEAMENDS",
-   "annotationWithheld": {
-    "why": "Held as 'So let it be in Bed fordshire (two words) (4,4)': AMEN inside BEDS with no defining word, but the printed '(two words)' is neither wordplay nor definition, so the wordplay-only form is refused.",
-    "clue": "So let it be in Bed fordshire (two words)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in means enclosed by, so one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bedfordshire",
+       "at": 16,
+       "gives": "BEDS",
+       "note": "Beds is the usual abbreviation for the English county of Bedfordshire"
+      },
+      {
+       "words": "So let it be",
+       "at": 0,
+       "gives": "AMEN",
+       "note": "amen, said at the close of a prayer, means so be it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A resigned blessing is given to whatever happens in an English county.",
+     "walkthrough": "No word defines the answer. A ship 'on her' these is heeled right over on her side, and a person in that state is out of money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "let"
+    }
    }
   }
  ]

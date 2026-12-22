@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -874,10 +875,29 @@
     "enumeration": "9"
    },
    "solution": "SUSPECTED",
-   "annotationWithheld": {
-    "why": "'Guest (hear we?) considered as shady' (9): 'considered as shady' defines SUSPECTED, but no reading of 'Guest (hear we?)' builds the rest; it looks garbled in the feed and no print or blog was found",
-    "clue": "Guest (hear we?) considered as shady",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Guest (hear we?)",
+      "at": 0,
+      "meaning": "'hear we' asks for the word that sounds like guest: guessed, meaning supposed without proof"
+     },
+     {
+      "text": "considered as shady",
+      "at": 17,
+      "meaning": "thought to be up to no good"
+     }
+    ],
+    "explanation": {
+     "surface": "A visitor is regarded as a dubious character.",
+     "walkthrough": "The first half is a definition by ear: say 'Guest' aloud and it becomes a past-tense verb.",
+     "definitionFit": "Both halves are past forms of a verb of supposing: guessed that something was so, and thought someone untrustworthy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Guest"
+    }
    }
   },
   {
@@ -1401,10 +1421,54 @@
     "enumeration": "9"
    },
    "solution": "DENIGRATE",
-   "annotationWithheld": {
-    "why": "'Run down? Just short of energy a diet put right' (9): ENERG (energy cut short) plus ADIET has an extra E for DENIGRATE, and no reading of 'Just' supplies the missing step; no print or blog found to repair it",
-    "clue": "Run down? Just short of energy a diet put right",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Run down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "put right",
+       "at": 38,
+       "note": "to put things right is to rearrange them into proper order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "Just short of",
+         "at": 10,
+         "note": "being short of something is lacking it, and here the word falls short at both ends"
+        }
+       ],
+       "parts": [
+        {
+         "words": "energy",
+         "at": 24
+        }
+       ]
+      },
+      {
+       "words": "a diet",
+       "at": 31
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone exhausted and lacking energy has their eating habits corrected.",
+     "walkthrough": "'Run down' looks like 'exhausted', but it is a verb. The trimming is loose: 'Just short of' has to take the letter off each end of 'energy', not only the last.",
+     "definitionFit": "To run someone down is to disparage or belittle them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Run"
+    }
    }
   },
   {

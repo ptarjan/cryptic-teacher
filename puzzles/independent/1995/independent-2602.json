@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -467,10 +468,68 @@
     "enumeration": "9"
    },
    "solution": "HAMBURGER",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Food mum rolled into her sandwich' (9). HAMBURGER parses as HER around AMBURG, but no word gives AMBURG: 'mum rolled' cannot make it, so the OCR has garbled the fodder (perhaps 'rum bag') beyond a three-letter repair, and no scan or reprint was found.",
-    "clue": "Food mum rolled into her sandwich",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sandwich",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 16,
+       "note": "going into something means one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "her",
+       "at": 21
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rolled",
+         "at": 9,
+         "note": "something rolled is turned over, so what it governs is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "Food",
+           "at": 0,
+           "gives": "GRUB",
+           "note": "grub is an informal word for food"
+          },
+          {
+           "words": "mum",
+           "at": 5,
+           "gives": "MA",
+           "note": "ma is a short word for mother"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mother is stuffed bodily into her daughter's lunch.",
+     "walkthrough": "'Food' is not the definition here: it joins 'mum', and the two are turned over together as one run.",
+     "definitionFit": "It is meat served between two halves of a bun, so it counts as a kind of filled bread."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "rolled"
+    }
    }
   },
   {
