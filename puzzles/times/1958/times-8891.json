@@ -69,7 +69,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -290,9 +291,50 @@
     "enumeration": "9"
    },
    "solution": "KIDNAPPER",
-   "annotationWithheld": {
-    "why": "Clue held as 'Smoked fish and turning inside' (9): KIPPER round DNA (AND turning) gives the letters, but no word is left to define the answer; the definition appears to be missing.",
-    "clue": "Smoked fish and turning inside"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 24,
+       "note": "inside places one set of letters within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Smoked fish",
+       "at": 0,
+       "gives": "KIPPER",
+       "note": "a kipper is a herring split, salted and smoked"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning",
+         "at": 16,
+         "note": "turning round means going back the other way, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "and",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A smoked fish has something rotating in it.",
+     "walkthrough": "'and' looks like a mere joining word, but it supplies letters; the clue gives no definition of the criminal who demands a ransom."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "and"
+    }
    }
   },
   {
@@ -811,9 +853,33 @@
     "enumeration": "9"
    },
    "solution": "RATIONALE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Make an allowance of liquor' (9): RATION + ALE gives the letters, but no word defines the answer; the clue is wordplay alone.",
-    "clue": "Make an allowance of liquor"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Make an allowance of",
+       "at": 0,
+       "gives": "RATION",
+       "note": "to ration something is to share it out in fixed amounts"
+      },
+      {
+       "words": "liquor",
+       "at": 21,
+       "gives": "ALE",
+       "note": "ale is an alcoholic drink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to give out a fixed share of drink.",
+     "walkthrough": "The clue gives no definition: the answer means the reasoning behind a decision."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "allowance"
+    }
    }
   },
   {
@@ -1236,10 +1302,33 @@
     "enumeration": "9"
    },
    "solution": "PECUNIARY",
-   "annotationWithheld": {
-    "why": "Clue held as 'Carey up in money matters' (9): CAREY UP IN is an anagram of the answer using every word but the definition, so no clue word is left to indicate the anagram.",
-    "clue": "Carey up in money matters",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "money matters",
+      "at": 12,
+      "note": "a noun phrase standing for an adjective: it names the field that the adjective concerns"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Carey up in",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person called Carey is well informed about finance.",
+     "walkthrough": "'up in' means well informed about, so it seems to belong to the sense, but both words are part of the letters to rearrange.",
+     "definitionFit": "The adjective describes anything to do with finance, such as a cash reward."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {

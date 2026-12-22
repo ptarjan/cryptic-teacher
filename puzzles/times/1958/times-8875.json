@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -164,9 +165,45 @@
     "enumeration": "7"
    },
    "solution": "LAPPETS",
-   "annotationWithheld": {
-    "why": "'Walk up, chum !' as held is wordplay only: STEP and PAL, read upwards, give the letters, but no clue word defines the answer (flaps of a garment).",
-    "clue": "Walk up, chum !"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 5,
+       "note": "in a down clue, up means the letters are read from the bottom to the top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Walk",
+         "at": 0,
+         "gives": "STEP",
+         "note": "to step is to move on foot"
+        },
+        {
+         "words": "chum",
+         "at": 9,
+         "gives": "PAL",
+         "note": "a pal is a friend"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A friend is encouraged to come closer on foot.",
+     "walkthrough": "Both pieces are turned together, which also changes their order. The clue gives no definition: the answer is the loose flaps on a garment or headdress."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -265,9 +302,51 @@
     "enumeration": "9"
    },
    "solution": "OPPORTUNE",
-   "annotationWithheld": {
-    "why": "'Work gets left over one Frenchwoman' as held is wordplay only (OP + PORT + UNE): no clue word defines the answer (timely).",
-    "clue": "Work gets left over one Frenchwoman"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 5,
+       "note": "one piece gets the next, so they stand side by side"
+      },
+      {
+       "text": "over",
+       "at": 15,
+       "note": "in a down clue, over means that one piece stands on top of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Work",
+       "at": 0,
+       "gives": "OP",
+       "note": "op is short for opus, a musical work"
+      },
+      {
+       "words": "left",
+       "at": 10,
+       "gives": "PORT",
+       "note": "port is the left side of a ship"
+      },
+      {
+       "words": "one Frenchwoman",
+       "at": 20,
+       "gives": "UNE",
+       "note": "une is the French feminine word for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Frenchwoman has a job that nobody else has finished.",
+     "walkthrough": "'left over' reads as one phrase, but each word has its own job. The clue gives no definition: the answer means well timed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -564,10 +643,32 @@
     "enumeration": "9"
    },
    "solution": "MILLIARDS",
-   "annotationWithheld": {
-    "why": "'Mild liars, and plenty of them !' as held has no word signalling the anagram of 'Mild liars'; the exclamation mark is the only hint, so the parse needs a word doing a job it does not do.",
-    "clue": "Mild liars, and plenty of them !",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plenty of them",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Mild liars",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There are a great many people who tell small fibs.",
+     "walkthrough": "'them' seems to mean the liars, but it points to the answer, a number.",
+     "definitionFit": "This old British word for thousands of millions stands for a huge number."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mild"
+    }
    }
   },
   {
@@ -621,9 +722,30 @@
     "enumeration": "9"
    },
    "solution": "CERVANTES",
-   "annotationWithheld": {
-    "why": "'Cats? Never! (anag.)' as held is an anagram with no definition: the letters give the Spanish author, but no clue word names him.",
-    "clue": "Cats? Never! (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "the usual abbreviation for anagram, an open instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cats? Never!",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue gives no definition: the answer is the Spanish author of Don Quixote."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -890,9 +1012,52 @@
     "enumeration": "7"
    },
    "solution": "TWINKLE",
-   "annotationWithheld": {
-    "why": "'A deer comes up to meet its twin' as held is wordplay only (TWIN + ELK upwards): no clue word defines the answer (a sparkle).",
-    "clue": "A deer comes up to meet its twin"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to meet",
+       "at": 16,
+       "note": "things that meet come together, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "its twin",
+       "at": 24,
+       "gives": "TWIN",
+       "note": "the word twin is used just as it is printed"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "comes up",
+         "at": 7,
+         "note": "in a down clue, coming up means the letters are read from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A deer",
+         "at": 0,
+         "gives": "ELK",
+         "note": "an elk is a very large deer"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A deer climbs a hill to join its sibling.",
+     "walkthrough": "The clue gives no definition: the answer is what a star does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -908,9 +1073,46 @@
     "enumeration": "9"
    },
    "solution": "CHARLATAN",
-   "annotationWithheld": {
-    "why": "'Mrs. Mopp gets the French outdoor look' as held is wordplay only (CHAR + LA + TAN): no clue word defines the answer (a quack).",
-    "clue": "Mrs. Mopp gets the French outdoor look"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 10,
+       "note": "one piece gets the next, so they stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mrs. Mopp",
+       "at": 0,
+       "gives": "CHAR",
+       "note": "Mrs Mopp was the char, or cleaning woman, in the wartime BBC radio comedy ITMA"
+      },
+      {
+       "words": "the French",
+       "at": 15,
+       "gives": "LA",
+       "note": "la is a French word for the"
+      },
+      {
+       "words": "outdoor look",
+       "at": 26,
+       "gives": "TAN",
+       "note": "a tan is the brown skin that comes from being out in the sun"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cleaning woman comes back from abroad looking healthy.",
+     "walkthrough": "'the French outdoor look' reads as one phrase; split it after 'French'. The clue gives no definition: the answer is a quack or impostor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {
@@ -1022,9 +1224,50 @@
     "enumeration": "8"
    },
    "solution": "ASTERISK",
-   "annotationWithheld": {
-    "why": "'Take a chance with a broken seat' as held is wordplay only (ana of SEAT + RISK): no clue word defines the answer (a star-shaped mark).",
-    "clue": "Take a chance with a broken seat"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with a",
+       "at": 14,
+       "note": "with joins one piece to another, side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 21,
+         "note": "something broken is in pieces, so the letters fall into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "seat",
+         "at": 28
+        }
+       ]
+      },
+      {
+       "words": "Take a chance",
+       "at": 0,
+       "gives": "RISK",
+       "note": "to risk something is to take a chance on it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone dares to sit on a damaged chair.",
+     "walkthrough": "The clue gives no definition: the answer is the star-shaped mark that points to a footnote."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "broken"
+    }
    }
   },
   {

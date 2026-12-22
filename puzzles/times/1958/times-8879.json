@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -81,9 +82,40 @@
     "enumeration": "6"
    },
    "solution": "COMETS",
-   "annotationWithheld": {
-    "why": "'Encountered in a lettuce' gives MET inside COS, but no word in the clue as held defines the celestial bodies",
-    "clue": "Encountered in a lettuce"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in places one piece of the wordplay within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a lettuce",
+       "at": 15,
+       "gives": "COS",
+       "note": "cos is a crisp lettuce with long leaves, also called romaine"
+      },
+      {
+       "words": "Encountered",
+       "at": 0,
+       "gives": "MET",
+       "note": "to have met someone is to have come across them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something, perhaps a slug, was found in a salad.",
+     "walkthrough": "The clue gives no definition: the answer is a set of bright bodies with tails that travel round the sun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Encountered"
+    }
    }
   },
   {
@@ -603,10 +635,33 @@
     "enumeration": "7"
    },
    "solution": "AMENTUM",
-   "annotationWithheld": {
-    "why": "'Mute man among Tom Kitten's relatives' rearranges MUTE MAN, but no word as held signals the anagram unless 'among' also does the definition's work",
-    "clue": "Mute man among Tom Kitten's relatives",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "among Tom Kitten's relatives",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Mute man",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A silent man is found with the family of Beatrix Potter's kitten.",
+     "walkthrough": "Tom Kitten is a Beatrix Potter character, and a cat's relatives are its 'kin': the two words together name a hanging flower spike.",
+     "definitionFit": "It is the botanical name for a catkin, and a kitten's relatives are cat kin."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "relatives"
+    }
    }
   },
   {
@@ -1120,10 +1175,32 @@
     "enumeration": "6"
    },
    "solution": "ORGIES",
-   "annotationWithheld": {
-    "why": "'Go, Sire, to the revels' rearranges GO SIRE, but no word as held signals the anagram",
-    "clue": "Go, Sire, to the revels",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the revels",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Go, Sire",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A courtier urges the king to join the party.",
+     "walkthrough": "'Go, Sire' sounds like a courtier speaking, but it only supplies letters.",
+     "definitionFit": "Both are wild parties with plenty of drinking."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sire"
+    }
    }
   },
   {
@@ -1215,10 +1292,33 @@
     "enumeration": "8"
    },
    "solution": "ARACHNID",
-   "annotationWithheld": {
-    "why": "'Car Dinah? Might prefer a fly' rearranges CAR DINAH, but no word as held signals the anagram",
-    "clue": "Car Dinah? Might prefer a fly",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Might prefer a fly",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Car Dinah",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dinah is offered a car, though she may like a horse-drawn carriage better.",
+     "walkthrough": "A fly was a light one-horse carriage for hire, which is what the surface suggests; here it is an insect and a meal.",
+     "definitionFit": "A spider belongs to this class of creatures, and it would like an insect for dinner."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fly"
+    }
    }
   }
  ]
