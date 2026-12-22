@@ -25,7 +25,8 @@
   "check": "grid and clues read from the FT's printable PDF, its numbering matching the clue list; every fifteensquared answer written into it with each crossing agreeing; preamble read from the FT's PDF http://media.ft.com/cms/b039f8ec-b106-11e0-a43e-00144feab49a.pdf"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -50,17 +51,23 @@
     ],
     "wordplay": {
      "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 21,
+       "note": "on, in an answer written downwards, means one piece sits on top of the next"
+      }
+     ],
      "parts": [
       {
        "words": "a",
-       "at": 10,
-       "gives": "A"
+       "at": 10
       },
       {
        "words": "graduate",
        "at": 12,
        "gives": "BSC",
-       "note": "a BSc is a Bachelor of Science, a graduate's degree"
+       "note": "BSc is a Bachelor of Science, a graduate"
       },
       {
        "words": "island",
@@ -70,15 +77,14 @@
       {
        "words": "South American",
        "at": 32,
-       "gives": "SA",
-       "note": "SA is the abbreviation for South America or South American"
+       "gives": "SA"
       }
      ]
     },
     "explanation": {
-     "surface": "A traveller with a degree is waylaid on some South American island.",
-     "walkthrough": "'Intercept' looks like a verb, but it is the noun from coordinate geometry.",
-     "definitionFit": "In coordinate geometry the horizontal coordinate of a point, where a line meets the x-axis, is named by this mathematical term."
+     "surface": "Someone is told to stop a degree holder on an island off South America.",
+     "walkthrough": "'Intercept' looks like a verb, to cut off; here it is a mathematical noun, the distance cut off along the x-axis.",
+     "definitionFit": "In coordinate geometry this is the horizontal distance of a point, cut off along the x-axis."
     },
     "features": {
      "aptDefinition": false,
@@ -360,22 +366,28 @@
    "annotation": {
     "definitions": [
      {
-      "text": "King Arthur?",
-      "at": 0,
-      "meaning": "the Arthur of Camelot is a figure of myth and old story, perhaps never real"
-     },
-     {
-      "text": "My foot!",
-      "at": 13,
-      "meaning": "read cryptically, a foot is the end of a leg"
+      "text": "King Arthur",
+      "at": 0
      }
     ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "LEG END",
+     "parts": [
+      {
+       "words": "My foot",
+       "at": 13,
+       "note": "a foot is what you find at the bottom of a limb"
+      }
+     ]
+    },
     "explanation": {
-     "walkthrough": "'My foot!' sounds like an exclamation of disbelief, apt for a mythical king, but it splits into the bottom end of a limb.",
-     "definitionFit": "A traditional story of a heroic figure, perhaps unhistorical, is a myth or tale of this kind."
+     "surface": "Someone scoffs at the very idea of King Arthur.",
+     "walkthrough": "'My foot!' is an exclamation of disbelief, but here it has to be taken anatomically: ask where on the body a foot is.",
+     "definitionFit": "Arthur is a figure of traditional story rather than proven history, so he is an example."
     },
     "features": {
-     "aptDefinition": true,
+     "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "foot"
     }
@@ -506,28 +518,39 @@
    "annotation": {
     "definitions": [
      {
-      "text": "We supply milk to de rest",
-      "at": 0
+      "text": "We supply milk",
+      "at": 0,
+      "note": "the things being defined are speaking for themselves, so a plural noun is wanted"
      }
     ],
     "wordplay": {
-     "op": "cryptic",
+     "op": "homophone",
+     "spelt": "UDDERS",
+     "indicators": [
+      {
+       "text": "de",
+       "at": 18,
+       "note": "de is 'the' in a comic accent, telling you to say the next word in that same accent"
+      }
+     ],
      "parts": [
       {
-       "words": "We supply milk to de rest",
-       "at": 0,
-       "note": "the dairy organs speak, and 'de rest' in comic dialect is 'the others', said like the answer"
+       "words": "rest",
+       "at": 21,
+       "gives": "OTHERS",
+       "note": "the rest are the others"
       }
      ]
     },
     "explanation": {
-     "walkthrough": "'De rest' mimics an accent that turns 'the others' into something like 'de udders', giving a second reading of the cow's milk organs.",
-     "definitionFit": "The milk-producing glands of cows and goats are the ones that supply milk to everyone else."
+     "surface": "Dairy workers with a strong accent say they deliver milk to everyone else.",
+     "walkthrough": "'De' is no misprint: it sets the accent in which 'rest' must be said, turning every TH into a D.",
+     "definitionFit": "These are the parts of cows that produce the milk, speaking in the first person."
     },
     "features": {
      "aptDefinition": true,
      "joke": "pun",
-     "misdirectedWord": "rest"
+     "misdirectedWord": "We"
     }
    }
   },
@@ -555,9 +578,9 @@
      "op": "charade",
      "indicators": [
       {
-       "text": "on",
-       "at": 34,
-       "note": "on places the alternative after the companion in the answer"
+       "text": "given out on",
+       "at": 24,
+       "note": "one thing given out on another is set down next to it, which here means following it"
       }
      ],
      "parts": [
@@ -565,26 +588,26 @@
        "words": "companion",
        "at": 37,
        "gives": "CH",
-       "note": "CH stands for Companion of Honour, a British order"
+       "note": "CH is a Companion of Honour, a British award"
       },
       {
        "words": "Alternative",
        "at": 0,
        "gives": "OR",
-       "note": "or introduces an alternative"
+       "note": "or is the word that introduces an alternative"
       },
       {
-       "words": "information given out",
+       "words": "information",
        "at": 12,
        "gives": "DATA",
-       "note": "data is information supplied or given out"
+       "note": "data means information"
       }
      ]
     },
     "explanation": {
-     "surface": "Different facts are released about a friend's pets.",
-     "walkthrough": "The definition is the phylum name at the end, not the companion animals of the surface.",
-     "definitionFit": "The phylum of animals with a backbone or notochord is a zoological grouping of creatures."
+     "surface": "A different set of facts is issued about pets.",
+     "walkthrough": "'Companion animals' is a phrase for pets, but the two words must be separated. A Companion of Honour is a member of a British order, CH for short.",
+     "definitionFit": "It is the zoological phylum that includes all vertebrates."
     },
     "features": {
      "aptDefinition": false,
@@ -672,9 +695,7 @@
      "parts": [
       {
        "words": "in",
-       "at": 6,
-       "gives": "IN",
-       "note": "taken as written"
+       "at": 6
       },
       {
        "op": "container",
@@ -682,7 +703,7 @@
         {
          "text": "receiving",
          "at": 14,
-         "note": "receiving means taking something in, so one piece goes inside the other"
+         "note": "receiving means taking in, so one piece holds what follows"
         }
        ],
        "parts": [
@@ -690,7 +711,7 @@
          "words": "hell",
          "at": 9,
          "gives": "DIS",
-         "note": "Dis is the classical underworld, hell"
+         "note": "Dis is a name for the underworld, from the Roman god who ruled it"
         },
         {
          "op": "charade",
@@ -699,13 +720,13 @@
            "words": "6",
            "at": 24,
            "gives": "VI",
-           "note": "VI is the Roman numeral six"
+           "note": "VI is 6 in Roman numerals"
           },
           {
            "words": "of 2",
            "at": 26,
            "gives": "DUAL",
-           "note": "dual means of or relating to two"
+           "note": "dual means consisting of two"
           }
          ]
         }
@@ -714,13 +735,13 @@
      ]
     },
     "explanation": {
-     "surface": "Sinners in the inferno take on numbers from other clues.",
-     "walkthrough": "The '6 of 2' looks like cross-references to other entries but is just Roman six and a word meaning 'of two'.",
-     "definitionFit": "Souls can mean people, as in 'not a soul', so persons counted singly fit."
+     "surface": "The damned are being handed a mysterious six out of two.",
+     "walkthrough": "The numbers look like references to other clues, 6 and 2 down, but they are simply numbers.",
+     "definitionFit": "Souls can mean people, as in 'a village of two hundred souls'."
     },
     "features": {
      "aptDefinition": false,
-     "misdirectedWord": "6"
+     "misdirectedWord": "Souls"
     }
    }
   },
@@ -788,8 +809,9 @@
    "annotation": {
     "definitions": [
      {
-      "text": "one without?",
-      "at": 12
+      "text": "one without",
+      "at": 12,
+      "note": "read on from the opening words: one who had no such relative"
      }
     ],
     "wordplay": {
@@ -797,25 +819,23 @@
      "parts": [
       {
        "words": "A",
-       "at": 0,
-       "gives": "A"
+       "at": 0
       },
       {
        "words": "parent",
        "at": 2,
        "gives": "DAM",
-       "note": "a dam is a mother animal, a parent"
+       "note": "a dam is a mother, especially of a farm animal"
       }
      ]
     },
     "explanation": {
-     "surface": "A mother or father figure to a person left with nothing.",
-     "walkthrough": "The first man had no parents, so he is one 'without' a parent.",
-     "definitionFit": "The Biblical first man was created, not born, so he had no mother or father."
+     "surface": "Someone is a parent to a child who has none.",
+     "walkthrough": "'Without' is left hanging: without what? Without a parent, as the start of the clue says.",
+     "definitionFit": "In Genesis the first man was created from dust, so he had no mother or father."
     },
     "features": {
      "aptDefinition": true,
-     "joke": "pun",
      "misdirectedWord": "without"
     }
    }
@@ -837,7 +857,8 @@
     "definitions": [
      {
       "text": "circle? Not entirely",
-      "at": 18
+      "at": 18,
+      "note": "only part of a circle is meant"
      }
     ],
     "wordplay": {
@@ -845,23 +866,23 @@
      "parts": [
       {
        "words": "A",
-       "at": 0,
-       "gives": "A"
+       "at": 0
       },
       {
        "words": "Pope-supporting",
        "at": 2,
        "gives": "RC",
-       "note": "RC is Roman Catholic, the church loyal to the Pope"
+       "note": "RC is Roman Catholic, a Church loyal to the Pope"
       }
      ]
     },
     "explanation": {
-     "surface": "Is a group loyal to the Pope only half-hearted?",
-     "definitionFit": "A curved section of a circumference is part of a circle but not the whole."
+     "surface": "A group of friends is mostly, but not wholly, loyal to the Pope.",
+     "walkthrough": "'Not entirely' looks like an instruction to trim a word; it belongs to the definition instead.",
+     "definitionFit": "It is a portion of a circle's circumference, not the full curve."
     },
     "features": {
-     "aptDefinition": false,
+     "aptDefinition": true,
      "misdirectedWord": "circle"
     }
    }
@@ -915,14 +936,13 @@
      "parts": [
       {
        "words": "A",
-       "at": 0,
-       "gives": "A"
+       "at": 0
       },
       {
        "words": "second",
        "at": 2,
        "gives": "B",
-       "note": "B is second in the alphabet"
+       "note": "B is second in a series, as in plan B"
       },
       {
        "op": "reversal",
@@ -930,7 +950,7 @@
         {
          "text": "knocked back",
          "at": 16,
-         "note": "a drink knocked back is downed, here read as the word turned backwards"
+         "note": "knocked back means sent in the opposite direction, so letters run from right to left"
         }
        ],
        "parts": [
@@ -945,9 +965,9 @@
      ]
     },
     "explanation": {
-     "surface": "A further coffee is downed as part of planning a crime.",
-     "walkthrough": "'A second' suggests a moment of time, but 'second' is B; 'knocked back' reads as drunk quickly, here turning the coffee round.",
-     "definitionFit": "Abetting, helping or encouraging wrongdoing, is assistance given to an offence."
+     "surface": "A crook downs another cup of coffee to help the job along.",
+     "walkthrough": "'Knocked back' suggests drinking the coffee, but it tells you which way to read. 'In aid of' also has to be broken up.",
+     "definitionFit": "To help or encourage an offender is to abet, and this is the noun for that."
     },
     "features": {
      "aptDefinition": false,
@@ -1268,15 +1288,15 @@
        "words": "Energy",
        "at": 0,
        "gives": "GO",
-       "note": "go means energy or vigour"
+       "note": "go is energy or vigour, as in 'full of go'"
       },
       {
        "op": "deletion",
        "indicators": [
         {
-         "text": "out of",
+         "text": "out",
          "at": 22,
-         "note": "out of means the letter is removed from the word"
+         "note": "out means no longer there, so something is removed"
         }
        ],
        "parts": [
@@ -1284,7 +1304,7 @@
          "words": "charm",
          "at": 11,
          "gives": "SPELL",
-         "note": "a spell is a magic charm"
+         "note": "a charm is a spell, a piece of magic"
         },
         {
          "gives": "L"
@@ -1294,8 +1314,9 @@
      ]
     },
     "explanation": {
-     "surface": "Vigour and allure are missing from holy writing.",
-     "definitionFit": "Each of the four accounts of Christ's life in the New Testament is a holy book."
+     "surface": "A scripture has been written without any liveliness or appeal.",
+     "walkthrough": "'Energy' tempts you to write E, but it is the vigour of someone 'full of go'.",
+     "definitionFit": "It is one of the four New Testament books on the life of Christ."
     },
     "features": {
      "aptDefinition": false,
@@ -1329,7 +1350,7 @@
       {
        "text": "into",
        "at": 31,
-       "note": "into means put inside, so one piece goes within the other"
+       "note": "into means one piece enters another"
       }
      ],
      "parts": [
@@ -1337,7 +1358,7 @@
        "words": "galaxy",
        "at": 36,
        "gives": "STARS",
-       "note": "a galaxy is a system of stars"
+       "note": "a galaxy is a vast system of stars"
       },
       {
        "op": "last",
@@ -1345,7 +1366,8 @@
         {
          "text": "last of the",
          "at": 14,
-         "note": "the last of a word is its final letter"
+         "pick": 2,
+         "note": "the last of a word is its closing letter"
         }
        ],
        "parts": [
@@ -1358,12 +1380,13 @@
      ]
     },
     "explanation": {
-     "surface": "A Star Wars knight's escape into the galaxy.",
-     "walkthrough": "'Flight' suggests escape or air travel, but it is a set of steps.",
-     "definitionFit": "A flight of steps is a run of them between floors."
+     "surface": "The sole surviving Jedi escapes into space.",
+     "walkthrough": "The Last Jedi is a Star Wars film, which makes 'Flight' look like an escape by spaceship. This flight stays inside a building.",
+     "definitionFit": "A flight is a set of steps between one floor and another."
     },
     "features": {
      "aptDefinition": false,
+     "joke": "pun",
      "misdirectedWord": "Flight"
     }
    }
@@ -1392,34 +1415,32 @@
      "op": "anagram",
      "indicators": [
       {
-       "text": "out of",
+       "text": "out",
        "at": 18,
-       "note": "out of order, so the letters are reworked"
+       "note": "out can mean dislocated, so the letters are put in a new order"
       }
      ],
      "parts": [
       {
-       "words": "Nun",
+       "words": "Nun kissed",
        "at": 0
-      },
-      {
-       "words": "kissed",
-       "at": 4
       },
       {
        "words": "Newton",
        "at": 11,
        "gives": "N",
-       "note": "N is the symbol for the newton, a unit of force"
+       "note": "N is the symbol for the newton, the unit of force"
       }
      ]
     },
     "explanation": {
-     "surface": "A nun kissed Isaac Newton purely out of malice.",
-     "definitionFit": "Unkindness, ill will towards others, is close to malice."
+     "surface": "A sister gives the physicist a kiss purely from malice.",
+     "walkthrough": "'Out of spite' reads as one phrase; it splits into a signal, a link and the definition.",
+     "definitionFit": "Both are the quality of being nasty or cruel to someone."
     },
     "features": {
      "aptDefinition": false,
+     "joke": "absurd",
      "misdirectedWord": "out"
     }
    }
@@ -1442,21 +1463,22 @@
      {
       "text": "Big-bummed",
       "at": 0,
-      "meaning": "having large hips or buttocks"
+      "meaning": "wide around the pelvis, a jocular adjective made from a body part"
      },
      {
-      "text": "beatnik?",
+      "text": "beatnik",
       "at": 11,
-      "meaning": "a beatnik was a bohemian forerunner of the flower-power generation"
+      "meaning": "a member of a youth counterculture who rejected conventional society"
      }
     ],
     "explanation": {
-     "definitionFit": "A wide-hipped person and a 1960s flower child share this spelling."
+     "walkthrough": "'Big-bummed' treats the word as an adjective built from a part of the body, like 'leggy' or 'busty'.",
+     "definitionFit": "A person broad in the beam has large hips, and the 1960s flower children followed the beatniks as bohemian dropouts."
     },
     "features": {
      "aptDefinition": true,
      "joke": "pun",
-     "misdirectedWord": "beatnik"
+     "misdirectedWord": "Big-bummed"
     }
    }
   },
@@ -1482,6 +1504,13 @@
     ],
     "wordplay": {
      "op": "charade",
+     "indicators": [
+      {
+       "text": "joins",
+       "at": 15,
+       "note": "joins means one piece is attached to another"
+      }
+     ],
      "parts": [
       {
        "op": "anagram",
@@ -1489,7 +1518,7 @@
         {
          "text": "revised",
          "at": 21,
-         "note": "revised means altered, so the letters are put in a new order"
+         "note": "revised means altered, so the letters are rearranged"
         }
        ],
        "parts": [
@@ -1507,12 +1536,13 @@
      ]
     },
     "explanation": {
-     "surface": "A Bolshevik's name is added to a reworked list of celebrities.",
-     "definitionFit": "The Soviet dictator was a leading member of the Bolshevik revolutionaries."
+     "surface": "A Russian revolutionary makes it on to an updated roll of top celebrities.",
+     "walkthrough": "'Bolshevik name' looks like a single phrase, but the definition stops after its first word.",
+     "definitionFit": "He was a revolutionary in Lenin's party who later ruled the Soviet Union."
     },
     "features": {
      "aptDefinition": false,
-     "misdirectedWord": "A-list"
+     "misdirectedWord": "name"
     }
    }
   },
@@ -1538,6 +1568,13 @@
     ],
     "wordplay": {
      "op": "charade",
+     "indicators": [
+      {
+       "text": "and with",
+       "at": 24,
+       "note": "and with says that two pieces go side by side"
+      }
+     ],
      "parts": [
       {
        "op": "reversal",
@@ -1545,7 +1582,7 @@
         {
          "text": "turned round",
          "at": 41,
-         "note": "turned round means the word is read the other way about"
+         "note": "turned round means facing the other way, so the letters run backwards"
         }
        ],
        "parts": [
@@ -1553,7 +1590,7 @@
          "words": "regret",
          "at": 33,
          "gives": "RUE",
-         "note": "rue means regret"
+         "note": "to rue something is to regret it"
         }
        ]
       },
@@ -1563,7 +1600,7 @@
         {
          "text": "finally",
          "at": 15,
-         "note": "finally means the last letter of the word"
+         "note": "finally points to the letter at the end of a word"
         }
        ],
        "parts": [
@@ -1574,21 +1611,21 @@
        ]
       },
       {
-       "words": "to take great risk",
-       "at": 54,
+       "words": "take great risk",
+       "at": 57,
        "gives": "DICE",
-       "note": "to dice, as in dicing with death, is to take a big risk"
+       "note": "to dice, as in 'dice with death', is to take great risks"
       }
      ]
     },
     "andLit": true,
     "explanation": {
-     "surface": "A tale of a husband who looked back at last, ruefully, and gambled everything.",
-     "walkthrough": "In Greek myth Orpheus led his wife from the underworld but turned to look back, so she was lost.",
-     "definitionFit": "The Greek myth's bride, lost when Orpheus looked back, is the woman he turned round for."
+     "surface": "A husband sadly turns back for his wife, though it is dangerous.",
+     "walkthrough": "The whole clue tells the myth: Orpheus could lead his wife out of the underworld only if he did not look back at her, and he did.",
+     "definitionFit": "She was the wife of Orpheus, who lost her by looking back as they left Hades."
     },
     "features": {
-     "aptDefinition": false,
+     "aptDefinition": true,
      "misdirectedWord": "hubby"
     }
    }
@@ -1690,7 +1727,7 @@
         {
          "text": "About",
          "at": 50,
-         "note": "about means surrounding, so the time goes inside"
+         "note": "about can mean surrounding, so one piece goes round another"
         }
        ],
        "parts": [
@@ -1700,7 +1737,7 @@
           {
            "text": "backing",
            "at": 28,
-           "note": "backing means going backwards, so the letters are reversed"
+           "note": "backing means going backwards, so letters are read from right to left"
           }
          ],
          "parts": [
@@ -1709,14 +1746,13 @@
            "parts": [
             {
              "words": "a",
-             "at": 36,
-             "gives": "A"
+             "at": 36
             },
             {
              "words": "Sri Lankan",
              "at": 38,
              "gives": "TAMIL",
-             "note": "Tamils are a people of Sri Lanka"
+             "note": "the Tamils are one of the peoples of Sri Lanka"
             }
            ]
           }
@@ -1732,13 +1768,13 @@
      ]
     },
     "explanation": {
-     "surface": "Ultimatums from a college supporting a Sri Lankan, concerning timing.",
-     "walkthrough": "'backing' turns A TAMIL into LIMATA, which goes around T.",
-     "definitionFit": "Latin plural of a final non-negotiable demand; these are last-word terms."
+     "surface": "A university is at last being pressed to support a Sri Lankan.",
+     "walkthrough": "'About time' sounds like an impatient aside, but 'about' and 'time' do separate jobs.",
+     "definitionFit": "They are last terms, issued with a threat of what follows if they are refused."
     },
     "features": {
      "aptDefinition": false,
-     "misdirectedWord": "backing"
+     "misdirectedWord": "About"
     }
    }
   }
