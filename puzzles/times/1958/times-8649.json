@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -219,10 +220,57 @@
     "enumeration": "8"
    },
    "solution": "OBSOLETE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Thus leased in order but out of date': no parse of the printed words builds the letters (an anagram of THUS/SO plus LEASED lacks O, B and T), so the OCR has likely garbled the wordplay, and no scan or reprint is available.",
-    "clue": "Thus leased in order but out of date",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "out of date",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in places one part of the wordplay within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "order",
+       "at": 15,
+       "gives": "OBE",
+       "note": "the OBE is a British honour, the Order of the British Empire"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Thus",
+         "at": 0,
+         "gives": "SO",
+         "note": "thus and so both mean in this way"
+        },
+        {
+         "words": "leased",
+         "at": 5,
+         "gives": "LET",
+         "note": "a property that has been leased has been let to a tenant"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A property was properly leased, but the agreement has since expired.",
+     "walkthrough": "'In order' looks like a phrase meaning correctly arranged; split it, and the order is a British honour.",
+     "definitionFit": "Something no longer in use because newer things have replaced it is behind the times."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
    }
   },
   {
@@ -238,10 +286,70 @@
     "enumeration": "9"
    },
    "solution": "BALLISTIC",
-   "annotationWithheld": {
-    "why": "Clue held as 'All in twice then a citizen turns up': the wordplay gives B(ALL)IS + TIC (CIT reversed), but every word is used by wordplay and no definition of the answer remains, so the clue appears cut short in the OCR.",
-    "clue": "All in twice then a citizen turns up",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "then",
+       "at": 13,
+       "note": "then means next in sequence, so another part follows"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 4,
+         "note": "in places one part of the wordplay within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "twice",
+         "at": 7,
+         "gives": "BIS",
+         "note": "bis is a Latin and musical word for twice"
+        },
+        {
+         "words": "All",
+         "at": 0,
+         "gives": "ALL",
+         "note": "the word is taken as it stands"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns up",
+         "at": 28,
+         "note": "in a down answer, turning up means reading from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a citizen",
+         "at": 18,
+         "gives": "CIT",
+         "note": "cit is an old, slightly scornful short word for a citizen"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everyone has been in two times before a member of the public arrives.",
+     "walkthrough": "'Turns up' sounds like an arrival, but it is a direction in a down answer. No word of the clue defines the answer, which old Times clues sometimes allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
    }
   },
   {
@@ -339,9 +447,32 @@
     "enumeration": "5"
    },
    "solution": "EVENS",
-   "annotationWithheld": {
-    "why": "Clue held as 'It is found among the Seven Sisters': the answer is hidden in 'sEVEN Sisters', but no clue word defines it ('It' stands for the answer), so the clue lacks a definition as held.",
-    "clue": "It is found among the Seven Sisters"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "It is found among",
+       "at": 0,
+       "note": "something found among other things lies inside them, so look for a run of letters within the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Seven Sisters",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something can be spotted in the company of a famous group of seven.",
+     "walkthrough": "The Seven Sisters are the Pleiades, and also a line of chalk cliffs in Sussex, England; here only their letters matter. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sisters"
+    }
    }
   },
   {
@@ -584,9 +715,30 @@
     "enumeration": "10"
    },
    "solution": "PERMISSION",
-   "annotationWithheld": {
-    "why": "Clue held as 'Impression (anag.)': the letters of IMPRESSION rearrange to the answer, but the clue has no definition, so there is nothing to annotate as definition.",
-    "clue": "Impression (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "the usual abbreviation for anagram, telling the solver outright to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Impression",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only an anagram and its label, with no definition, a common form in old Times puzzles."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -684,10 +836,52 @@
     "enumeration": "7"
    },
    "solution": "THERMAL",
-   "annotationWithheld": {
-    "why": "Clue held as 'Shake up the malt round her': the wordplay gives T(HER)MAL, the anagram of MALT around HER, but no word is left to define the answer, so the clue appears cut short in the OCR.",
-    "clue": "Shake up the malt round her",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 18,
+       "note": "round means surrounding, so one part encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Shake up",
+         "at": 0,
+         "note": "shaking something up disturbs its order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the malt",
+         "at": 9,
+         "gives": "MALT",
+         "note": "only the noun supplies letters; 'the' just introduces it"
+        }
+       ]
+      },
+      {
+       "words": "her",
+       "at": 24,
+       "gives": "HER",
+       "note": "the word is taken as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to toss brewing grain about a woman.",
+     "walkthrough": "No word of the clue defines the answer: it is all instructions, which old Times clues sometimes allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -962,9 +1156,41 @@
     "enumeration": "5"
    },
    "solution": "JACOB",
-   "annotationWithheld": {
-    "why": "Clue held as 'The pigeon which didn't get in': the wordplay is JACOBIN (a pigeon breed) without IN, but no word is left to define the answer, so the clue lacks a definition as held.",
-    "clue": "The pigeon which didn't get in"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "which didn't get",
+       "at": 11,
+       "note": "not getting something means going without it, so some letters are missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The pigeon",
+       "at": 0,
+       "gives": "JACOBIN",
+       "note": "this fancy breed has a hood of neck feathers like a friar's cowl"
+      },
+      {
+       "words": "in",
+       "at": 28,
+       "gives": "IN",
+       "note": "the word is taken as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird was left outside the loft.",
+     "walkthrough": "The clue sounds like a bird shut out of its loft, but 'in' is what the bird's name must lose. The breed is an unusual one. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "in"
+    }
    }
   },
   {

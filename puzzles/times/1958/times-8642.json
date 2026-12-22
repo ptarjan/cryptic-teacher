@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -444,9 +445,9 @@
    },
    "solution": "ANDALUSIA",
    "annotationWithheld": {
-    "why": "Clue as held 'What's more, Al, I'm. in America. No ? (9)': the wordplay AND + AL + I in USA needs 'I' not 'I'm', and the definition ('No ?') is garbled beyond recovery with no scan.",
+    "why": "The scan prints 'What's more, Al, I'm in America. No?': AND + AL + I in USA gives the letters, but 'No?' has no job as wordplay, indicator or definition.",
     "clue": "What's more, Al, I'm. in America. No ?",
-    "recheck": "the page scan is now shown"
+    "answer": "ANDALUSIA"
    }
   },
   {
@@ -462,9 +463,56 @@
     "enumeration": "5"
    },
    "solution": "LUIGI",
-   "annotationWithheld": {
-    "why": "Clue 'Zulu rearguard pursued by one American soldier (5)': the wordplay LU + I + GI gives the name LUIGI, but no clue word defines it and this series refuses a wordplay-only clue.",
-    "clue": "Zulu rearguard pursued by one American soldier"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "pursued by",
+       "at": 15,
+       "note": "something pursued has another thing coming behind it, so more parts follow"
+      }
+     ],
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "rearguard",
+         "at": 5,
+         "note": "a rearguard is the detachment at the back of an army, so only the back half of the word is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Zulu",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 26,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "American soldier",
+       "at": 30,
+       "gives": "GI",
+       "note": "GI is the familiar name for a private in the US Army"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The last of the retreating African warriors are chased by a lone man from the US Army.",
+     "walkthrough": "A rearguard is a body of men, not a single one, so it stands for more than one letter. No word of the clue defines the answer, an Italian man's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rearguard"
+    }
    }
   },
   {
@@ -480,9 +528,52 @@
     "enumeration": "7"
    },
    "solution": "STRIKES",
-   "annotationWithheld": {
-    "why": "Clue 'Tricycle negotiating double bends (7)': TRIKE inside SS gives STRIKES, but no word at either end defines it and this series refuses a wordplay-only clue.",
-    "clue": "Tricycle negotiating double bends"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "negotiating",
+       "at": 9,
+       "note": "negotiating a road means making a way through it, so one part lies within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "double",
+         "at": 21,
+         "note": "double means there are two of something, so the letter is used twice"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bends",
+         "at": 28,
+         "gives": "S",
+         "note": "a winding bend in a road is shaped like the letter S"
+        }
+       ]
+      },
+      {
+       "words": "Tricycle",
+       "at": 0,
+       "gives": "TRIKE",
+       "note": "a trike is the informal short name for a tricycle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A three-wheeled machine is being steered round a twisting road.",
+     "walkthrough": "The bends are drawn, not named: picture the shape of the road from above. No word of the clue defines the answer, which old Times clues sometimes allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "negotiating"
+    }
    }
   },
   {

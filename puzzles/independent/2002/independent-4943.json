@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1693,14 +1694,60 @@
    },
    "length": 8,
    "clue": {
-    "text": "be seenbehind bit of firewood at rear of house",
+    "text": "Image in which sheep can be seen behind bit of firewood at rear of house",
     "enumeration": "8"
    },
    "solution": "HOLOGRAM",
-   "annotationWithheld": {
-    "why": "Clue as held reads 'be seenbehind bit of firewood at rear of house': the start of the clue is missing (no definition), no scan, and a web search found no other print of it.",
-    "clue": "be seenbehind bit of firewood at rear of house",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Image",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at rear of",
+       "at": 56,
+       "note": "at rear of means following, so this part comes later"
+      },
+      {
+       "text": "be seen behind",
+       "at": 25,
+       "note": "being seen behind something means coming after it in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "house",
+       "at": 67,
+       "gives": "HO"
+      },
+      {
+       "words": "bit of firewood",
+       "at": 40,
+       "gives": "LOG",
+       "note": "a log is a piece of wood cut for burning"
+      },
+      {
+       "words": "sheep",
+       "at": 15,
+       "gives": "RAM",
+       "note": "a ram is a male sheep"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A picture shows a sheep half hidden by the woodpile at the back of a house.",
+     "walkthrough": "The scene is told from back to front: the house, named last, comes first in the answer.",
+     "definitionFit": "It is a picture made with laser light that looks three-dimensional."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Image"
+    }
    }
   }
  ]

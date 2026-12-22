@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -725,10 +726,51 @@
     "enumeration": "7"
    },
    "solution": "LAYERED",
-   "annotationWithheld": {
-    "why": "Clue held as 'Deer upset by song' (7): LAY + anagram of DEER gives LAYERED, but no clue word defines the answer; the definition seems lost in OCR.",
-    "clue": "Deer upset by song",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 11,
+       "note": "by means beside, so the two parts stand next to each other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "song",
+       "at": 14,
+       "gives": "LAY",
+       "note": "a lay is an old word for a song or narrative poem"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 5,
+         "note": "something upset has been knocked out of order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Deer",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some woodland animals are distressed by music.",
+     "walkthrough": "No word of the clue defines the answer: it is all wordplay, which old Times clues sometimes allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -833,9 +875,30 @@
     "enumeration": "9"
    },
    "solution": "SUSPENDER",
-   "annotationWithheld": {
-    "why": "Clue held as 'Send purse (anag.)' (9): the anagram gives SUSPENDER, but no definition survives in the clue as held.",
-    "clue": "Send purse (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "the usual abbreviation for anagram, telling the solver outright to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Send purse",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only an anagram and its label, with no definition, a common form in old Times puzzles."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -898,9 +961,45 @@
     "enumeration": "7"
    },
    "solution": "TAPPETS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Step up to the Irishman' (7): STEP + PAT read upwards gives TAPPETS, but no clue word defines the answer; the definition seems lost.",
-    "clue": "Step up to the Irishman"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 5,
+       "note": "in a down answer, up means reading from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Step",
+         "at": 0,
+         "gives": "STEP",
+         "note": "the word is taken as it stands"
+        },
+        {
+         "words": "to the Irishman",
+         "at": 8,
+         "gives": "PAT",
+         "note": "Pat, short for Patrick, is a stock name for an Irishman; 'to' says he is added next"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to approach a man from Dublin.",
+     "walkthrough": "'Step up' reads as one instruction to come forward; split it, and 'up' gives the direction of reading for the whole run. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {

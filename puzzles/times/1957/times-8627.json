@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -199,9 +200,9 @@
    },
    "solution": "RESIDENCE",
    "annotationWithheld": {
-    "why": "Clue held as 'Cries \"Need!\", this (9)': CRIES NEED is an anagram of the answer, but no word signals the anagram and 'this' alone cannot be the definition; the clue appears cut short in the OCR.",
+    "why": "The scan prints 'Cries \"Need!\", this', as held: CRIES NEED is an anagram of the answer, but no word signals it and 'this' alone does not define the answer.",
     "clue": "Cries \"Need!\", this",
-    "recheck": "the page scan is now shown"
+    "answer": "RESIDENCE"
    }
   },
   {
@@ -1287,10 +1288,41 @@
     "enumeration": "5"
    },
    "solution": "UNTIL",
-   "annotationWithheld": {
-    "why": "Clue held as 'Timely appearance of a goblin. (5)': no parse of these words gives the answer, and no word for a goblin making these letters can be found; the clue may be garbled in the OCR.",
-    "clue": "Timely appearance of a goblin.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Timely",
+      "at": 0,
+      "note": "used loosely, as a description of a word that is to do with time"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "appearance of",
+       "at": 7,
+       "note": "the letters put in an appearance in a different form, so they are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a goblin",
+       "at": 21,
+       "gives": "LUTIN",
+       "note": "a lutin is a mischievous goblin of French folklore"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A goblin turns up at just the right moment.",
+     "walkthrough": "The goblin is a French one, the lutin, and its name must be thought of before its letters are rearranged. 'Timely' is a loose definition: it describes the kind of word wanted.",
+     "definitionFit": "It is a word about time, meaning up to the moment when something happens."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Timely"
+    }
    }
   },
   {

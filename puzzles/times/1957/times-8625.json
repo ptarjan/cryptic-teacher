@@ -57,7 +57,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -741,10 +742,52 @@
     "enumeration": "9"
    },
    "solution": "NIERSTEIN",
-   "annotationWithheld": {
-    "why": "Nothing French mixed with a German mug: RIEN rearranged plus STEIN gives the wordplay, but no clue word defines the German wine",
-    "clue": "Nothing French mixed with a German mug",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 21,
+       "note": "with sets one part beside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixed",
+         "at": 15,
+         "note": "something mixed has its parts stirred about, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Nothing French",
+         "at": 0,
+         "gives": "RIEN",
+         "note": "rien is the French word for nothing"
+        }
+       ]
+      },
+      {
+       "words": "a German mug",
+       "at": 26,
+       "gives": "STEIN",
+       "note": "a stein is a German beer mug"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A German drinking vessel has had no French ingredient added to it.",
+     "walkthrough": "'Nothing French' must be translated before its letters are rearranged. No word of the clue defines the answer, though the mug hints at German drink."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Nothing"
+    }
    }
   },
   {
@@ -1069,9 +1112,32 @@
     "enumeration": "5"
    },
    "solution": "SALMI",
-   "annotationWithheld": {
-    "why": "Unsorted mails: MAILS rearranged gives the letters, but no clue word defines the game stew",
-    "clue": "Unsorted mails"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Unsorted",
+       "at": 0,
+       "note": "things not sorted are in no proper order, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mails",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Letters at the post office are still in a jumbled heap.",
+     "walkthrough": "No word of the clue defines the answer, a rich stew of game birds; old Times clues sometimes allowed that."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mails"
+    }
    }
   },
   {
@@ -1216,9 +1282,51 @@
     "enumeration": "8"
    },
    "solution": "HERNSHAW",
-   "annotationWithheld": {
-    "why": "He joins the Fleet followed by a dramatist: HE + RN + SHAW gives the letters, but no clue word defines the heron",
-    "clue": "He joins the Fleet followed by a dramatist"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "joins",
+       "at": 3,
+       "note": "to join is to connect, so the parts are linked end to end"
+      },
+      {
+       "text": "followed by",
+       "at": 19,
+       "note": "followed by means that another part comes next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "He",
+       "at": 0,
+       "gives": "HE",
+       "note": "the word is taken as it stands"
+      },
+      {
+       "words": "the Fleet",
+       "at": 9,
+       "gives": "RN",
+       "note": "RN stands for the Royal Navy, Britain's fleet"
+      },
+      {
+       "words": "a dramatist",
+       "at": 31,
+       "gives": "SHAW",
+       "note": "George Bernard Shaw wrote Pygmalion and Saint Joan"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man enlists as a sailor with a playwright close behind him.",
+     "walkthrough": "'Joins the Fleet' suggests enlisting, but it only links the parts. No word of the clue defines the answer, an old name for a heron."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "joins"
+    }
    }
   }
  ]
