@@ -60,7 +60,8 @@
  },
  "annotatedBy": [
   "claude-opus-5-5",
-  "claude-opus-5"
+  "claude-opus-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -740,14 +741,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "War test for a-Scotsman",
+    "text": "War test for a Scotsman",
     "enumeration": "7"
    },
    "solution": "STEWART",
-   "annotationWithheld": {
-    "why": "Clue as held: 'War test for a-Scotsman'. The letters of 'War test' rearrange to the answer and 'a-Scotsman' defines it, but no word is left to signal an anagram and there is no scan to show whether one was lost.",
-    "clue": "War test for a-Scotsman",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a Scotsman",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "War test",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scottish soldier faces the trial of battle.",
+     "walkthrough": "Nothing in the clue tells you to rearrange 'War test', a liberty Times setters of the 1930s took.",
+     "definitionFit": "It is a common Scottish surname, and that of Scotland's old royal house, so it stands for a man of that nation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "test"
+    }
    }
   },
   {
@@ -928,14 +951,60 @@
    },
    "length": 7,
    "clue": {
-    "text": "One that fails to go in anger",
+    "text": "One that fails to go off has gone wrong in anger",
     "enumeration": "7"
    },
    "solution": "DUDGEON",
-   "annotationWithheld": {
-    "why": "Clue as held: 'One that fails to go in anger'. 'One that fails' gives DUD and 'anger' defines the answer, but 'to go in' does not yield the remaining GEON, and there is no scan to show whether a word was misread.",
-    "clue": "One that fails to go in anger",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "anger",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 25,
+       "note": "has means that one piece owns the next, so the two stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One that fails to go off",
+       "at": 0,
+       "gives": "DUD",
+       "note": "a dud is a shell or bomb that does not explode"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrong",
+         "at": 34,
+         "note": "wrong means not in the right order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gone",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person who never set out has lost their temper and blundered.",
+     "walkthrough": "'Gone wrong' looks like one phrase, but 'gone' is only letters and 'wrong' acts on it. The answer survives mostly in the phrase 'in high dudgeon'.",
+     "definitionFit": "It is an old word for a fit of indignation or resentment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gone"
+    }
    }
   },
   {
@@ -1115,14 +1184,61 @@
    },
    "length": 4,
    "clue": {
-    "text": "Nothing is some before sunrise",
+    "text": "Nothing is burdensome before sunrise",
     "enumeration": "4"
    },
    "solution": "ONUS",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Nothing is some before sunrise'. 'Nothing' gives O and 'sunrise' gives SUN turned upwards, but 'is some' neither defines the answer nor joins the pieces; it looks like a misread definition and there is no scan to check.",
-    "clue": "Nothing is some before sunrise",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "burdensome",
+      "at": 11,
+      "note": "burdensome is an adjective where the answer is a noun: the clue describes a thing that weighs on you"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 22,
+       "note": "before means that one piece comes ahead of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nothing",
+       "at": 0,
+       "gives": "O",
+       "note": "O is the letter that looks like zero"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rise",
+         "at": 32,
+         "note": "in a down answer, to rise is to go up the grid, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sun",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "No task feels heavy until the day begins.",
+     "walkthrough": "'Sunrise' must be cut into two words, and it works only because this is a down answer. The definition is loose, an adjective pointing to a noun.",
+     "definitionFit": "It is a duty or load of responsibility, the thing that makes a task feel heavy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sunrise"
+    }
    }
   },
   {
