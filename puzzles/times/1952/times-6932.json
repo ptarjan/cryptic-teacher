@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -165,10 +166,57 @@
     "enumeration": "7"
    },
    "solution": "BECCLES",
-   "annotationWithheld": {
-    "why": "Clue 'London County Council upset in a swarm is 27' defines the answer by cross-reference to 27, but 27 in this grid is TRANSPLANTED, which does not define the town; the original cross-reference is lost (wordplay BE(rev CCL)ES is sound).",
-    "clue": "London County Council upset in a swarm is 27",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "in says that one piece sits inside another"
+      },
+      {
+       "text": "is 27",
+       "at": 39,
+       "note": "the answer at 27 across describes something dug up and planted elsewhere, so a piece is moved to a new home"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a swarm",
+       "at": 31,
+       "gives": "BEES",
+       "note": "a swarm is a large group of these buzzing insects"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 22,
+         "note": "to upset is to turn upside down, so in a down clue the letters are read from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "London County Council",
+         "at": 0,
+         "gives": "LCC",
+         "note": "LCC was the usual abbreviation for the body that governed London until 1965"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "London's local authority is annoyed to find itself among a crowd.",
+     "walkthrough": "The number is a cross-reference to 27 across, not a quantity. No word defines the answer, a market town in Suffolk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -1190,9 +1238,62 @@
     "enumeration": "7"
    },
    "solution": "ARCADIA",
-   "annotationWithheld": {
-    "why": "Clue 'Help back to a car smash' gives wordplay only (ana A CAR + rev AID) with no definition of the answer; a defining word appears lost.",
-    "clue": "Help back to a car smash"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 10,
+       "note": "one piece is brought up to the other, so they are joined end to end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "smash",
+         "at": 19,
+         "note": "a smash breaks things up, so the letters are thrown into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a car",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 5,
+         "note": "back means the letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Help",
+         "at": 0,
+         "gives": "AID",
+         "note": "help is assistance given to someone in need"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rescuers return to the scene of a road accident.",
+     "walkthrough": "No word defines the answer, as old Times clues allowed: it is a region of Greece, and the poets' name for an ideal countryside."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {

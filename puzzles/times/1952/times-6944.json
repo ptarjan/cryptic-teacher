@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -65,7 +66,6 @@
      "definitionFit": "A pigtail cut short, docked like a horse's, is the same thing as a shortened hanging plait."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "queue"
@@ -107,7 +107,6 @@
      "definitionFit": "The south-coast resort gives its name to the rock candy in the title of Greene's 1938 novel."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Rock"
@@ -149,7 +148,6 @@
      "definitionFit": "The missing word is the skeleton, the hard frame of the body shaken in the coffin."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -196,7 +194,6 @@
      "definitionFit": "Anchises is a name from Greek and Roman legend: the father of Aeneas, carried by his son out of burning Troy."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -230,7 +227,6 @@
      "definitionFit": "Sir Oliver Lodge was a physics professor and radio pioneer; a lodge is also a small house or hut giving cover."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "professor"
     }
@@ -265,7 +261,6 @@
      "definitionFit": "Explosive packs set off in blasting share a name with the fees asked for goods or services."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Explosive"
@@ -307,7 +302,6 @@
      "definitionFit": "Read in two words the answer is a governing panel for card play; whole, it is stiff paperboard."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "auction"
@@ -327,9 +321,32 @@
     "enumeration": "6"
    },
    "solution": "ANITRA",
-   "annotationWithheld": {
-    "why": "'Art in a turnover': ART IN A read backwards gives the answer, but no clue word defines Anitra",
-    "clue": "Art in a turnover"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turnover",
+       "at": 9,
+       "note": "a turnover is a turning upside down, so in a down clue the letters are read from the bottom to the top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Art in a",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A picture has been found inside a pastry.",
+     "walkthrough": "'In a' looks like a link to the pastry, but its letters are needed too. No word defines the answer, a dancer in Ibsen's Peer Gynt and Grieg's music for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turnover"
+    }
    }
   },
   {
@@ -341,23 +358,72 @@
    },
    "length": 9,
    "clue": {
-    "text": "No' .dago changes when given a leg up",
+    "text": "No dago changes when given a leg up",
     "enumeration": "4,5",
     "separators": [
      {
       "at": 4,
       "mark": ","
      }
-    ],
-    "asPrinted": [
-     ".dago"
     ]
    },
-   "solution": "GOORANGEL",
-   "annotationWithheld": {
-    "why": "'No' .dago changes when given a leg up (4,5)': the clue is garbled in the OCR feed and the answer GOORANGEL does not parse as a (4,5) phrase",
-    "clue": "No' .dago changes when given a leg up",
-    "recheck": "the page scan is now shown"
+   "solution": "GOODANGEL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "when given",
+       "at": 16,
+       "note": "being given something means having it added, so another piece is joined on"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "changes",
+         "at": 8,
+         "note": "changes says that the letters are altered in their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "No dago",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 33,
+         "note": "in a down clue, up means the letters are read from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a leg",
+         "at": 27,
+         "gives": "LEG",
+         "note": "the word 'leg' supplies its own letters; 'a' adds nothing"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A foreigner stays just the same even after being helped to climb.",
+     "walkthrough": "The clue uses an offensive old word for a southern European, here only for its letters. No word defines the answer, a spirit that guides someone towards right conduct."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leg"
+    }
    }
   },
   {
@@ -373,10 +439,30 @@
     "enumeration": "5"
    },
    "solution": "STYLE",
-   "annotationWithheld": {
-    "why": "'Manner': the clue appears cut short, a single plain synonym with no wordplay or cryptic reading",
-    "clue": "Manner",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Manner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Manner",
+       "at": 0,
+       "note": "the word is used in its ordinary sense, the way in which something is done"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain synonym with no trick in it, so the crossing letters have to do the work.",
+     "definitionFit": "Both words mean the characteristic way in which a person writes, dresses or behaves."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -431,7 +517,6 @@
      "definitionFit": "Of the Greek architectural orders, the one with scroll-shaped capitals is a classical style of column."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -471,7 +556,6 @@
      "definitionFit": "The clue gives no plain synonym; it rests on a golf term run into a party name to sound like a sleeping hall."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -490,9 +574,52 @@
     "enumeration": "7"
    },
    "solution": "HOSPICE",
-   "annotationWithheld": {
-    "why": "'The shop is damaged and frozen': anagram of SHOP (HOSP) plus ICE builds the answer, but no clue word defines a hospice; 'The' cannot, so the definition looks lost in the feed",
-    "clue": "The shop is damaged and frozen"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 20,
+       "note": "and joins the second piece on to the first"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is damaged",
+         "at": 9,
+         "note": "something damaged is no longer in its proper form, so the letters are put out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The shop",
+         "at": 0,
+         "gives": "SHOP",
+         "note": "the word 'shop' supplies the letters to work with; 'The' adds nothing"
+        }
+       ]
+      },
+      {
+       "words": "frozen",
+       "at": 24,
+       "gives": "ICE",
+       "note": "water that has frozen becomes this"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A store has been wrecked and is bitterly cold inside.",
+     "walkthrough": "No word defines the answer, as old Times clues allowed: it is a home that cares for the dying, or a lodging for travellers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "frozen"
+    }
    }
   },
   {
@@ -538,7 +665,6 @@
      "definitionFit": "A barrage is a heavy, continuous bombardment by artillery, which is concentrated shelling."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Legal"
     }
@@ -557,9 +683,31 @@
     "enumeration": "10"
    },
    "solution": "ORCHESTRAL",
-   "annotationWithheld": {
-    "why": "'Lost archer (anag.)': the anagram of LOST ARCHER gives the answer, but no clue word defines it",
-    "clue": "Lost archer (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "anag. is short for anagram, the setter's plain label for letters to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lost archer",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Lost' might look like the signal to rearrange, but it is part of the letters. The answer describes music written for a large body of players."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lost"
+    }
    }
   },
   {
@@ -597,7 +745,6 @@
      "definitionFit": "The legendary patron saints were heroes who fought for their nations, the sense of defenders and winners."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -637,7 +784,6 @@
      "definitionFit": "The missing word means valued riches, the things prized above all others."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -677,7 +823,6 @@
      "definitionFit": "The missing word in the poem names growing old, the passing of years that the fallen escape."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -717,7 +862,6 @@
      "definitionFit": "Wines of a given harvest year are named for the grapes picked then, the fruit the fox craved."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "judge"
@@ -753,7 +897,6 @@
      "definitionFit": "A ship run aground is stuck; a plane kept on the ground cannot take off, not for anything."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "nuts"
     }
@@ -788,7 +931,6 @@
      "definitionFit": "Pan is the goat-legged Greek god of the wild; a pan is also a cooking pot."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "vessel"
@@ -836,7 +978,6 @@
      "definitionFit": "A product that destroys garden weeds is read as one who puts an end to a widow's mourning weeds."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -885,7 +1026,6 @@
      "definitionFit": "Being saved from danger leaves a person safe, so a saving act brings safety."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -925,7 +1065,6 @@
      "definitionFit": "The word means both a feed bin that funnels material downward and people or insects that hop."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "contain"
@@ -967,7 +1106,6 @@
      "definitionFit": "The pods or outer shells of grain or seeds were the swine's food the son envied."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1015,7 +1153,6 @@
      "definitionFit": "Antoine Watteau was a French painter of the Rococo period, known for his fêtes galantes."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "take"
     }
@@ -1056,7 +1193,6 @@
      "definitionFit": "The missing word means more knowing, having gained understanding from experience."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1104,7 +1240,6 @@
      "definitionFit": "Esters are organic chemicals formed from an acid and an alcohol, a class of compound."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "trees"
     }
@@ -1139,7 +1274,6 @@
      "definitionFit": "Placards displayed to advertise goods are also what new arrivals do when asked to present their papers."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -1180,7 +1314,6 @@
      "definitionFit": "Being confined to college grounds as a penalty is the school or university sense of the word."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1220,7 +1353,6 @@
      "definitionFit": "Tennyson's word stands for organised schemes of thought, such as creeds and philosophies."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "ones"
     }
@@ -1267,7 +1399,6 @@
      "definitionFit": "The phrase names the pinkish colour of Petra's stone in the poet's famous description."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -158,14 +159,41 @@
    },
    "length": 4,
    "clue": {
-    "text": "I've left",
+    "text": "I've left 14",
     "enumeration": "4"
    },
    "solution": "ANNE",
-   "annotationWithheld": {
-    "why": "Clue held as 'I've left (4)': no definition or wordplay for ANNE can be found in these words; probably garbled in OCR",
-    "clue": "I've left",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "I've left",
+       "at": 0,
+       "note": "the speaker, I, says they have gone, so that letter is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "14",
+       "at": 10,
+       "gives": "ANNIE",
+       "note": "the number points to 14 across, whose answer is a girl's name made from the letters of 'inane'"
+      },
+      {
+       "gives": "I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone announces that they have moved out of number fourteen.",
+     "walkthrough": "The number is a cross-reference, so 14 across has to be solved first. No word defines the answer: it is another form of the same girl's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -217,9 +245,45 @@
     "enumeration": "5"
    },
    "solution": "LATHE",
-   "annotationWithheld": {
-    "why": "'Preliminary to a shave with the ring off': LATHER less R, but 'ring' does not give R and no word defines LATHE",
-    "clue": "Preliminary to a shave with the ring off"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 23,
+       "note": "with introduces the condition that the longer word is left in"
+      },
+      {
+       "text": "off",
+       "at": 37,
+       "note": "off means removed, so a run of letters is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Preliminary to a shave",
+       "at": 0,
+       "gives": "LATHERING",
+       "note": "putting soapy foam on the face is what comes before shaving"
+      },
+      {
+       "words": "the ring",
+       "at": 28,
+       "gives": "RING",
+       "note": "the word 'ring' is used simply as its own four letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man takes a ring from his finger before he shaves.",
+     "walkthrough": "The shaving stage is wanted in its -ing form, not as the plain noun for foam. No word defines the answer, a machine for turning wood or metal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ring"
+    }
    }
   },
   {
@@ -276,9 +340,32 @@
     "enumeration": "7"
    },
    "solution": "PERSIST",
-   "annotationWithheld": {
-    "why": "'Priests in a way.': PRIESTS rearranged gives PERSIST, but no clue word is left to define the answer",
-    "clue": "Priests in a way."
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in a way",
+       "at": 8,
+       "note": "in a way means in some manner or other, so the letters may be arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Priests",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people are, after a fashion, clergymen.",
+     "walkthrough": "No word defines the answer, as old Times clues allowed: it is a verb meaning to keep going."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
    }
   },
   {
@@ -290,14 +377,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "His eternal boy in the theatre has become a!",
+    "text": "His eternal boy in the theatre has become a 1",
     "enumeration": "6"
    },
    "solution": "BARRIE",
-   "annotationWithheld": {
-    "why": "Clue held as 'His eternal boy in the theatre has become a!': the end is cut off in OCR, so the cryptic definition cannot be read whole",
-    "clue": "His eternal boy in the theatre has become a!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His eternal boy in the theatre has become a 1",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His eternal boy in the theatre has become a 1",
+       "at": 0,
+       "note": "the eternal boy is Peter Pan, who never grows up; 1 across is a phrase for a plant that comes up again every year, as the play did each Christmas"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A theatre man's son never ages and has turned into something odd.",
+     "walkthrough": "'His' asks for the playwright, not the boy. In Britain, Peter Pan was revived on stage nearly every Christmas, which is why it is likened to 1 across.",
+     "definitionFit": "The Scottish playwright J. M. created Peter Pan, the boy who would not grow up."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "boy"
+    }
    }
   },
   {

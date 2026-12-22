@@ -52,7 +52,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -155,14 +156,33 @@
    },
    "length": 3,
    "clue": {
-    "text": "The lion a was evidently single",
+    "text": "The lion girl was evidently single",
     "enumeration": "3"
    },
    "solution": "UNA",
-   "annotationWithheld": {
-    "why": "Clue held as 'The lion a was evidently single': a word after 'lion' is lost in the OCR (Una is the lady with the lion in Spenser's Faerie Queene), and no scan gives the missing words.",
-    "clue": "The lion a was evidently single",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The lion girl",
+      "at": 0,
+      "meaning": "in Spenser's The Faerie Queene, a maiden is protected by a lion that she has tamed"
+     },
+     {
+      "text": "was evidently single",
+      "at": 14,
+      "meaning": "the girl's name is the Latin for 'one', in its feminine form"
+     }
+    ],
+    "explanation": {
+     "surface": "A lion tamer clearly had no husband.",
+     "walkthrough": "'Single' suggests an unmarried girl, but it refers to the number one, in Latin.",
+     "definitionFit": "Spenser's heroine travels with a lion, and her name is the feminine Latin word for one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "single"
+    }
    }
   },
   {

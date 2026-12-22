@@ -50,7 +50,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -683,7 +684,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "The axe is turned between, the decoration and mine",
+    "text": "The axe is turned between the decoration and mine",
     "enumeration": "5,7",
     "separators": [
      {
@@ -693,10 +694,56 @@
     ]
    },
    "solution": "CROSSEXAMINE",
-   "annotationWithheld": {
-    "why": "'The axe is turned between, the decoration and mine (5,7)': CROSS + EXA (axe turned) + MINE gives the letters, but no clue word defines the answer (question closely); the definition seems lost in the OCR or never printed.",
-    "clue": "The axe is turned between, the decoration and mine",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 41,
+       "note": "and joins the last piece on to the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "between the decoration",
+       "at": 18,
+       "gives": "CROSS",
+       "note": "a military decoration such as the Victoria or the George, named from its shape"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "is turned",
+         "at": 8,
+         "note": "something turned faces the other way, so its letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The axe",
+         "at": 0,
+         "gives": "AXE",
+         "note": "the chopping tool gives its own three letters; 'The' adds nothing"
+        }
+       ]
+      },
+      {
+       "words": "mine",
+       "at": 45
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chopper is rotated in the gap separating a medal from a colliery.",
+     "walkthrough": "No word defines the answer, as old Times clues allowed: it is what a barrister does to the other side's witness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mine"
+    }
    }
   },
   {
@@ -1002,14 +1049,47 @@
    },
    "length": 6,
    "clue": {
-    "text": "My! Love turns up!.1",
+    "text": "My! Love turns up!",
     "enumeration": "6"
    },
    "solution": "MYSORE",
-   "annotationWithheld": {
-    "why": "'My! Love turns up!.1 (6)': MY + rev(EROS) gives the letters, but no clue word defines the answer (an Indian city and former state) and the OCR tail '!.1' is garbled.",
-    "clue": "My! Love turns up!.1",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "My",
+       "at": 0
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns up",
+         "at": 9,
+         "note": "in a down clue, turning up means the letters are read from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Love",
+         "at": 4,
+         "gives": "EROS",
+         "note": "Eros is the Greek god of love"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone exclaims with delight as romance arrives at last.",
+     "walkthrough": "No word defines the answer, as old Times clues allowed: it is a city and former princely state in southern India."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
    }
   },
   {

@@ -61,7 +61,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -406,10 +407,51 @@
     "enumeration": "6"
    },
    "solution": "DANISH",
-   "annotationWithheld": {
-    "why": "Clue held as '---- about in reverse': its opening words are missing, and 'about in reverse' alone neither defines nor builds DANISH.",
-    "clue": "---- about in reverse",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 5,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "----",
+       "at": 0,
+       "gives": "DASH",
+       "note": "the printed line is a punctuation mark, to be named rather than filled in"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "reverse",
+         "at": 14,
+         "note": "reverse means going backwards, so the letters are read from the other end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "in",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A missing word is followed by a remark about driving a car backwards.",
+     "walkthrough": "The line looks like a blank to fill, but the solver has to say what the mark is called. No word defines the answer, which describes someone from Copenhagen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "about"
+    }
    }
   },
   {

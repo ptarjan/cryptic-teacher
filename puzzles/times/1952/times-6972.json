@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -57,7 +58,6 @@
      "definitionFit": "Samuel Smiles was the Scottish writer of the 1859 book Self-Help, and his surname suggests laughter."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -106,7 +106,6 @@
      "definitionFit": "Clara Middleton is the heroine of Meredith's novel The Egoist, so the family surname is the one that had her."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -124,9 +123,50 @@
     "enumeration": "6"
    },
    "solution": "LOTION",
-   "annotationWithheld": {
-    "why": "Clue held as 'It turns up in a foolish bird' (6): wordplay gives LO(TI)ON, IT reversed inside LOON, but no clue word is left to define LOTION",
-    "clue": "It turns up in a foolish bird"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a foolish bird",
+       "at": 15,
+       "gives": "LOON",
+       "note": "a loon is a diving bird, and also a word for a silly person"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns up",
+         "at": 3,
+         "note": "in a down clue, turning up means the letters are read from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "It",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something unexpected is found inside a silly bird.",
+     "walkthrough": "No word defines the answer, as old Times clues allowed: it is a liquid rubbed on the skin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
    }
   },
   {
@@ -138,14 +178,42 @@
    },
    "length": 4,
    "clue": {
-    "text": "Oh, so the place has 55 capsized!",
+    "text": "Oh, so the place has capsized!",
     "enumeration": "4"
    },
    "solution": "SOHO",
-   "annotationWithheld": {
-    "why": "Clue held as 'Oh, so the place has 55 capsized!' (4): '55' is an OCR garble with no scan or reprint to repair it, so the wordplay cannot be completed",
-    "clue": "Oh, so the place has 55 capsized!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the place",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "has capsized",
+       "at": 17,
+       "note": "a capsized boat has been tipped over, so the letters are thrown into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Oh, so",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody exclaims that a whole building or town has overturned.",
+     "walkthrough": "'Oh, so' reads like an exclamation, but it is the letters to work with. The definition says only that the answer is a place.",
+     "definitionFit": "This is a district in the West End of London, known for its restaurants and night life."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "capsized"
+    }
    }
   },
   {
@@ -184,7 +252,6 @@
      "definitionFit": "In Judges, the Israelite hero of great strength destroyed the Philistine temple by toppling its pillars."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -226,7 +293,6 @@
      "definitionFit": "Pieces of soaked bread or cake used to pacify someone, as in the idiom about the mythical guard dog."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -267,7 +333,6 @@
      "definitionFit": "A soft leather slipper-like shoe originally worn by North American indigenous peoples."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "foot"
@@ -306,7 +371,6 @@
      "definitionFit": "A nosebag is filled with grain for horses, and Titus Oates was the fabricator of the Popish Plot."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -353,7 +417,6 @@
      "definitionFit": "Northern opportunists who moved to the American South after the Civil War for political gain, their luggage made of rug fabric."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Gladstone"
@@ -402,7 +465,6 @@
      "definitionFit": "Workers who clean soot from flues; 'sweeps' is also a word for sweepstakes or raffles."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Raffles"
@@ -445,7 +507,6 @@
      "definitionFit": "An official inspection of accounts, and the name of a strong ale brewed at old universities for that occasion."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -493,7 +554,6 @@
      "definitionFit": "A playground game of jumping through numbered squares chalked on the ground."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "game"
     }
@@ -512,9 +572,40 @@
     "enumeration": "6"
    },
    "solution": "PILLOW",
-   "annotationWithheld": {
-    "why": "Clue held as 'Cry of distaste after medicine' (6): gives PILL + OW, but no clue word remains to define PILLOW",
-    "clue": "Cry of distaste after medicine"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 16,
+       "note": "after gives the order: the piece named first in the clue comes second"
+      }
+     ],
+     "parts": [
+      {
+       "words": "medicine",
+       "at": 22,
+       "gives": "PILL",
+       "note": "a small dose of medicine to be swallowed whole"
+      },
+      {
+       "words": "Cry of distaste",
+       "at": 0,
+       "gives": "OW",
+       "note": "a short exclamation of pain or displeasure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient makes a disgusted noise on swallowing a nasty dose.",
+     "walkthrough": "No word defines the answer, as old Times clues allowed: it is something to rest the head on in bed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cry"
+    }
    }
   },
   {
@@ -553,7 +644,6 @@
      "definitionFit": "A Latin term used in footnotes meaning that something occurs throughout a text, here and there."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "examiner's"
@@ -573,9 +663,34 @@
     "enumeration": "5"
    },
    "solution": "FEATS",
-   "annotationWithheld": {
-    "why": "Clue held as 'The feast is spoiled' (5): 'feast' anagrammed by 'spoiled' gives FEATS, but no clue word defines FEATS",
-    "clue": "The feast is spoiled"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is spoiled",
+       "at": 10,
+       "note": "something spoiled has been damaged, so the letters are put out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The feast",
+       "at": 0,
+       "gives": "FEAST",
+       "note": "the word 'feast' supplies the letters to work with; 'The' adds nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grand banquet has been ruined.",
+     "walkthrough": "No word defines the answer, as old Times clues allowed: it means remarkable deeds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spoiled"
+    }
    }
   },
   {
@@ -614,7 +729,6 @@
      "definitionFit": "A sudden diving attack, the word that completes Macduff's 'At one fell' phrase in Macbeth."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "fell"
@@ -657,7 +771,6 @@
      "definitionFit": "Nahum, the poet laureate, co-wrote the New Version of the Psalms with Nicholas Brady."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -681,9 +794,30 @@
     ]
    },
    "solution": "PEAWHISTLE",
-   "annotationWithheld": {
-    "why": "Clue held as \"White's leap (anag.)\" (3,7): the anagram of WHITE'S LEAP gives PEAWHISTLE, but the clue has no definition",
-    "clue": "White's leap (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "anag. is short for anagram, the setter's plain label for letters to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "White's leap",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue gives only the letters and a label. The answer is a small whistle with a ball in it, like the one a referee blows."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -722,7 +856,6 @@
      "definitionFit": "A revolving barrier admitting one person at a time, used to count a match crowd."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "gate"
@@ -765,7 +898,6 @@
      "definitionFit": "The thin brittle casing of a bird's egg; to a chick inside an overheated one, it feels like hell."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "inmate"
@@ -785,9 +917,51 @@
     "enumeration": "10"
    },
    "solution": "ABNEGATION",
-   "annotationWithheld": {
-    "why": "Clue held as 'A sailor, for example, among people' (10): gives AB + N(EG)ATION, but no clue word remains to define ABNEGATION",
-    "clue": "A sailor, for example, among people"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A sailor",
+       "at": 0,
+       "gives": "AB",
+       "note": "AB stands for able-bodied, a rank of seaman"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "among",
+         "at": 23,
+         "note": "among means surrounded by, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "people",
+         "at": 29,
+         "gives": "NATION",
+         "note": "a people is the whole population of a country"
+        },
+        {
+         "words": "for example",
+         "at": 10,
+         "gives": "EG",
+         "note": "e.g. is short for the Latin exempli gratia, meaning for example"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman is given as one instance of somebody mixing with a crowd.",
+     "walkthrough": "'For example' looks like a remark about the sailor, but it supplies letters of its own. No word defines the answer, which means self-denial."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "example"
+    }
    }
   },
   {
@@ -826,7 +1000,6 @@
      "definitionFit": "Creative disciplines such as painting, music and drama, among which Moore placed acting at the bottom."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -899,7 +1072,6 @@
      "definitionFit": "A rubber overshoe worn over a boot, or a strip of leather round its lower edge."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -946,7 +1118,6 @@
      "definitionFit": "Money or profit, often in the phrase 'filthy lucre'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -987,7 +1158,6 @@
      "definitionFit": "Very thin, delicate paper or fabric, as in tissue paper."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -1029,7 +1199,6 @@
      "definitionFit": "Someone who tells untruths, as Kipling called his fictional MP Pagett."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1070,7 +1239,6 @@
      "definitionFit": "The Moabite widow of the Old Testament book named after her, who gleaned barley in Boaz's fields."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1111,7 +1279,6 @@
      "definitionFit": "Cardinal Richelieu, chief minister of Louis XIII of France, whose name sounds like wealthy plus a phrase meaning instead."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -1185,7 +1352,6 @@
      "definitionFit": "A room below ground level, used for storing wine or coal."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "inches"
     }
@@ -1227,7 +1393,6 @@
      "definitionFit": "The Mad Hatter of Lewis Carroll's Alice in Wonderland sang this parody at the Queen of Hearts' concert."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
