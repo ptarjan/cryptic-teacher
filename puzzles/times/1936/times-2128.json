@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -802,14 +803,35 @@
    },
    "length": 8,
    "clue": {
-    "text": "Bart's cat (anag garden.)",
+    "text": "Bart's cat (anag.)",
     "enumeration": "8"
    },
    "solution": "ABSTRACT",
-   "annotationWithheld": {
-    "why": "Clue held as 'Bart's cat (anag garden.)': ABSTRACT is the anagram of BART'S CAT, but 'garden' fits neither a definition nor the wordplay; the clue looks garbled in the OCR.",
-    "clue": "Bart's cat (anag garden.)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "the abbreviation stands for anagram, an instruction to rearrange the letters printed before it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bart's cat",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pet belongs to a person called Bart.",
+     "walkthrough": "There is no defining word: the old-style clue gives only the letters and the instruction. The answer can mean a summary, or the opposite of concrete."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1066,14 +1088,42 @@
    },
    "length": 5,
    "clue": {
-    "text": "Short in the winter verse",
+    "text": "Short in the winter season",
     "enumeration": "5"
    },
    "solution": "TERSE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Short in the winter verse': TERSE fits 'Short', but no parse of 'in the winter verse' gives it (the letters TER and SE are not one run); the clue may be garbled in the OCR.",
-    "clue": "Short in the winter verse",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Short",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in the",
+       "at": 6,
+       "note": "in says that the letters wanted lie inside the words that come next, in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "winter season",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Days are brief at the coldest time of year.",
+     "walkthrough": "'Short' seems to be about winter days, but it describes a way of speaking.",
+     "definitionFit": "A person who speaks in few words, perhaps rather curtly, is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Short"
+    }
    }
   },
   {
@@ -1205,14 +1255,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "Standard of read another",
+    "text": "Standard of reading",
     "enumeration": "7"
    },
    "solution": "LECTERN",
-   "annotationWithheld": {
-    "why": "Clue held as 'Standard of read another': LECTERN is a reading stand, but the held words are garbled (probably 'Stand for one to read another' or similar) and no reprint gives the original.",
-    "clue": "Standard of read another",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Standard of reading",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Standard of reading",
+       "at": 0,
+       "note": "a standard can be an upright support, not only a level reached, so this is a piece of furniture that holds a book"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Standard' looks like a level of attainment at school. Here it is something that stands: an upright support, usually seen in a church.",
+     "definitionFit": "It is the stand, usually in a church, that holds the Bible for whoever is reading aloud."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Standard"
+    }
    }
   },
   {
