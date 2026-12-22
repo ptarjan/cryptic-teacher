@@ -956,7 +956,9 @@ def transcript_marks(projects, burn_cwd, start, end):
                 continue
             key = str(path)
             ent = files.get(key)
-            if ent and ent["off"] <= st.st_size:
+            # A replaced file (tools/transcript_prune.py cuts images out) is another inode:
+            # the offset read so far means nothing in it.
+            if ent and ent.get("ino") == st.st_ino and ent["off"] <= st.st_size:
                 if ent["off"] == st.st_size:
                     lines, off = [], ent["off"]
                 else:
@@ -992,10 +994,10 @@ def transcript_marks(projects, burn_cwd, start, end):
                             bool(rec.get("isSidechain"))])
         except OSError:  # the transcript went away mid-read
             continue
-        if new or not ent or off != (ent or {}).get("off"):
+        if new or not ent or off != ent.get("off") or ent.get("ino") != st.st_ino:
             dirty = True
         recs = [r for r in recs + new if r[0] >= start - 3600]
-        files[key] = {"off": off, "recs": recs}
+        files[key] = {"off": off, "ino": st.st_ino, "recs": recs}
         for when, burn, mid, weight, sid, side in recs:
             if not start <= when <= end:
                 continue
