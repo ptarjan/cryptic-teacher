@@ -79,6 +79,18 @@ check("row-cache by sha leaves the nightly's row-cache-ratings alone", [f"row-ca
 check("an entry with no access time counts as idle", [f"og-all-{A}"],
       P.superseded([entry(f"og-all-{B}", 1), {"key": f"og-all-{A}"}], f"og-all-{B}", NOW))
 
+# 2b. A deploy's row store saved after a later commit's rows would be what the next pushes restore: it goes.
+times = {A: "2026-12-22T20:37:20Z", B: "2026-12-22T20:54:00Z"}
+ahead = [entry(f"row-cache-{A}", 0), entry(f"row-cache-index-{B}", 4)]
+check("the rows of an older commit, saved after a later one's, are outrun", True, P.outrun(ahead, f"row-cache-{A}", times.get))
+check("the later commit's own deploy is not", False,
+      P.outrun([entry(f"row-cache-{B}", 0), entry(f"row-cache-index-{A}", 4)], f"row-cache-{B}", times.get))
+check("nor the same commit's", False,
+      P.outrun([entry(f"row-cache-{B}", 0), entry(f"row-cache-index-{B}", 4)], f"row-cache-{B}", times.get))
+check("a commit whose time is not known outruns nothing, and is not outrun", (False, False),
+      (P.outrun(ahead, f"row-cache-{A}", {A: times[A], B: ""}.get), P.outrun(ahead, f"row-cache-{A}", {A: "", B: times[B]}.get)))
+check("no other family is", False, P.outrun([entry(f"og-all-{A}", 0), entry(f"row-cache-index-{B}", 4)], f"og-all-{A}", times.get))
+
 # 3. The end-of-run sweep covers the run-id families now, and honours the same grace.
 swept = P.stale_families([entry("fetchers-state-2222222222", 1), entry(f"og-all-{C}", 1), entry("fetchers-state-1111111111", 900),
                           entry(f"og-all-{B}", 1), entry(f"og-all-{A}", 900)], NOW)

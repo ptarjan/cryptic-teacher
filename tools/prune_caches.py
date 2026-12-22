@@ -20,6 +20,11 @@ states, smoke-night), which then ran cold. `superseded` runs the moment a save l
 older generation is gone before the next family's upload begins and the peak is one
 generation plus the largest entry, ~8 GB.
 
+A row store (`row-cache-<sha>`, the deploy's) is the one save that may go itself. A push that moves the rows' code has
+tests.yml save them at once (`row-cache-index-<sha>`), and the deploy of a commit before it, still running, saved the
+old code's rows after: every restore takes the newest, so the next pushes made all ~111,000 index rows again (400 s
+for 100, 2026-12-22 21:07). `superseded` deletes a store it has just saved when one of a later commit is there.
+
 Three guards, because a deleted entry cannot be had back:
   * `superseded` deletes nothing unless KEY itself is listed (a save that failed or was
     skipped leaves the older entry as the only copy);
@@ -97,6 +102,26 @@ def superseded(caches, key, now):
     return [c["key"] for c in members if c["key"] not in keep and idle(c, now)]
 
 
+#: The deploy's row stores, and the ones tests.yml saves of a commit that made every row again.
+ROWS, ROWS_AHEAD = "row-cache-", "row-cache-index-"
+
+
+def outrun(caches, key, committed):
+    """Whether `key`, just saved, is a deploy's row store and one of a later commit's code is there already.
+    `committed`: sha -> its commit time as ISO text, "" when unknown, which outruns nothing."""
+    if family(key) != ROWS:
+        return False
+    mine = committed(key.removeprefix(ROWS))
+    ahead = [c["key"].removeprefix(ROWS_AHEAD) for c in caches if family(c["key"]) == ROWS_AHEAD]
+    return bool(mine) and any(committed(sha) > mine for sha in ahead)
+
+
+def commit_time(sha):
+    r = subprocess.run(["gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/commits/{sha}", "-q", ".commit.committer.date"],
+                       capture_output=True, text=True)
+    return r.stdout.strip() if r.returncode == 0 else ""
+
+
 def delete(key):
     r = subprocess.run(["gh", "cache", "delete", key, "-R", os.environ["GITHUB_REPOSITORY"]],
                        capture_output=True, text=True)
@@ -112,7 +137,8 @@ def main(argv):
         elif len(argv) == 2 and argv[1] == "families":
             keys = stale_families(listing("--limit", "200"), now)
         elif len(argv) == 3 and argv[1] == "superseded":
-            keys = superseded(listing("--key", family(argv[2]), "--limit", "100"), argv[2], now)
+            caches = listing("--key", family(argv[2]), "--limit", "100")
+            keys = [argv[2]] if outrun(caches, argv[2], commit_time) else superseded(caches, argv[2], now)
         else:
             print(__doc__, file=sys.stderr)
             return 2
