@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -86,9 +87,40 @@
     "enumeration": "7"
    },
    "solution": "EXIGENT",
-   "annotationWithheld": {
-    "why": "This way out, information en route (7): EXIT around GEN gives EXIGENT, but no clue word defines the answer (urgent, pressing)",
-    "clue": "This way out, information en route"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "en route",
+       "at": 26,
+       "note": "something en route is on the way, partway along, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "This way out",
+       "at": 0,
+       "gives": "EXIT",
+       "note": "a sign saying this marks an exit"
+      },
+      {
+       "words": "information",
+       "at": 14,
+       "gives": "GEN",
+       "note": "gen is British services slang for information"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sign directs travellers to the way out, with details to be had on the journey.",
+     "walkthrough": "Nothing in the clue defines the answer, which means pressing or demanding; the wordplay stands alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "information"
+    }
    }
   },
   {
@@ -147,9 +179,37 @@
     "enumeration": "9"
    },
    "solution": "BLASPHEME",
-   "annotationWithheld": {
-    "why": "Sheep and lamb combine to do it (9): SHEEP + LAMB rearranged gives BLASPHEME, but 'to do it' does not define the verb honestly and no other word does",
-    "clue": "Sheep and lamb combine to do it"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "combine to do it",
+       "at": 15,
+       "note": "combining means mixing together, so the letters are blended into one new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sheep",
+       "at": 0
+      },
+      {
+       "words": "lamb",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ewe and her young one team up for some unnamed deed.",
+     "walkthrough": "'It' is the answer itself, a verb for speaking profanely, but the clue never says what the deed is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "combine"
+    }
    }
   },
   {
@@ -165,9 +225,48 @@
     "enumeration": "4"
    },
    "solution": "ACHE",
-   "annotationWithheld": {
-    "why": "Teaches with no set-up (4): TEACHES less TES (SET upwards) gives ACHE, but no clue word defines the answer",
-    "clue": "Teaches with no set-up"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "with no",
+       "at": 8,
+       "note": "having none of something means it is missing, so letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Teaches",
+       "at": 0
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 20,
+         "note": "in a down clue, up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "set",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gives lessons without any proper organisation behind them.",
+     "walkthrough": "'Set-up' looks like one word for an arrangement; split it at the hyphen. The three letters to lose are not all together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set-up"
+    }
    }
   },
   {
@@ -222,10 +321,32 @@
     "enumeration": "5"
    },
    "solution": "EMPTY",
-   "annotationWithheld": {
-    "why": "Like the Hubbard cupboard my pet (5): MY PET rearranged gives EMPTY, but no clue word signals the rearrangement as held",
-    "clue": "Like the Hubbard cupboard my pet",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like the Hubbard cupboard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "my pet",
+       "at": 26,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tells a loved one what a certain kitchen store resembles.",
+     "walkthrough": "In the nursery rhyme, Old Mother Hubbard went to the cupboard to fetch her dog a bone and found it bare.",
+     "definitionFit": "Old Mother Hubbard's cupboard was bare, with nothing in it, not even a bone for her dog."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "pet"
+    }
    }
   },
   {
@@ -323,9 +444,52 @@
     "enumeration": "9"
    },
    "solution": "IMPEACHED",
-   "annotationWithheld": {
-    "why": "Ten cents spent about a sweet girl (9): DIME rearranged around PEACH gives IMPEACHED, but no clue word defines the answer",
-    "clue": "Ten cents spent about a sweet girl"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 16,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "spent",
+         "at": 10,
+         "note": "spent suggests used up and broken up, so the letters are put in a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ten cents",
+         "at": 0,
+         "gives": "DIME",
+         "note": "a dime is the American coin worth ten cents"
+        }
+       ]
+      },
+      {
+       "words": "a sweet girl",
+       "at": 22,
+       "gives": "PEACH",
+       "note": "peach is old slang for an attractive or delightful girl"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small sum goes on some charming young lady.",
+     "walkthrough": "'Spent about' looks like one phrase on expense, but each word does its own job. Nothing defines the answer, which means charged with misconduct."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -553,9 +717,33 @@
     "enumeration": "8"
    },
    "solution": "ENLARGES",
-   "annotationWithheld": {
-    "why": "Generals not in uniform (8): GENERALS rearranged gives ENLARGES, but no clue word defines the answer",
-    "clue": "Generals not in uniform"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "not in uniform",
+       "at": 9,
+       "note": "uniform means regular, so what is not uniform is out of its regular order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Generals",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Senior army officers are seen in civilian clothes.",
+     "walkthrough": "'Uniform' seems to be military dress, but here it means regular. No word defines the answer, which means makes bigger."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "uniform"
+    }
    }
   },
   {
@@ -854,9 +1042,44 @@
     "enumeration": "5"
    },
    "solution": "MAHDI",
-   "annotationWithheld": {
-    "why": "I had ham but it turned (5): I'D + HAM all turned gives MAHDI, but no clue word defines the answer",
-    "clue": "I had ham but it turned"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "but it turned",
+       "at": 10,
+       "note": "turned means facing the other way, so the whole run is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "I had",
+         "at": 0,
+         "gives": "ID",
+         "note": "I had shortens to I'd"
+        },
+        {
+         "words": "ham",
+         "at": 6
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's cold meat went off before they could eat it.",
+     "walkthrough": "'Turned' suggests meat going bad. Nothing defines the answer, a Muslim messianic leader, notably the one whose forces took Khartoum in 1885."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "turned"
+    }
    }
   },
   {
@@ -954,9 +1177,45 @@
     "enumeration": "4"
    },
    "solution": "OMIT",
-   "annotationWithheld": {
-    "why": "What's up? Two dialling conventions (4): TIM and O turned up gives OMIT, but no clue word defines the answer",
-    "clue": "What's up ? Two dialling conventions"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "What's up",
+       "at": 0,
+       "note": "in a down clue, up means the letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Two dialling conventions",
+         "at": 12,
+         "gives": "TIM",
+         "note": "TIM was dialled in Britain to reach the speaking clock"
+        },
+        {
+         "words": "Two dialling conventions",
+         "at": 12,
+         "gives": "O",
+         "note": "O was dialled to reach the telephone operator"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worried question is asked about a pair of rules for using the telephone.",
+     "walkthrough": "British callers of 1958 dialled letters for these services. No word defines the answer, which means leave out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {

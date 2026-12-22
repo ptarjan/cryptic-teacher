@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -297,10 +298,32 @@
     "enumeration": "7"
    },
    "solution": "IGNEOUS",
-   "annotationWithheld": {
-    "why": "Clue as held is 'O genius of fire!': O GENIUS rearranges to IGNEOUS (def 'of fire'), but the clue prints no word that signals the rearrangement, so the parse would be missing a required signal word.",
-    "clue": "O genius of fire!",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of fire",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "O genius",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brilliant spirit of flame is hailed as in a line of heroic verse.",
+     "walkthrough": "It echoes Shakespeare's 'O for a Muse of fire'. The definition is only 'of fire', in its geological sense.",
+     "definitionFit": "Rocks of this kind form from molten magma, and the Latin root of the word means fiery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "genius"
+    }
    }
   },
   {
@@ -551,9 +574,30 @@
     "enumeration": "10"
    },
    "solution": "TRAITOROUS",
-   "annotationWithheld": {
-    "why": "Clue as held is 'A sort I rout (anag.)': the anagram fodder is all that is printed, with no definition, so the clue cannot be annotated with a def.",
-    "clue": "A sort I rout (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 15,
+       "note": "short for anagram, the setter's plain label that the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A sort I rout",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is fodder and label only: nothing in it defines the answer, a habit of the Times in the 1950s."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -730,9 +774,58 @@
     "enumeration": "6"
    },
    "solution": "IBADAN",
-   "annotationWithheld": {
-    "why": "Clue as held is 'I go to the bad and without a penny': the wordplay gives I + BAD + AN (and without D), but no word defines the Nigerian city, so the clue has no definition.",
-    "clue": "I go to the bad and without a penny"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "go to the",
+       "at": 2,
+       "note": "going to something means moving up to it, so one piece runs straight on into the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I",
+       "at": 0
+      },
+      {
+       "words": "bad",
+       "at": 12
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 20,
+         "note": "being without something means lacking it, so letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "and",
+         "at": 16
+        },
+        {
+         "words": "a penny",
+         "at": 28,
+         "gives": "D",
+         "note": "D is the abbreviation for an old British penny, from the Latin denarius"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone confesses to sinking into ruin, morally and financially.",
+     "walkthrough": "Nothing in the clue defines the answer, which is a large city in Nigeria; the wordplay has to do all the work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -748,10 +841,32 @@
     "enumeration": "7"
    },
    "solution": "ARIOSTO",
-   "annotationWithheld": {
-    "why": "Clue as held is 'Airs too he wrote': AIRS TOO rearranges to ARIOSTO (def 'he wrote'), but the clue prints no word that signals the rearrangement, so the parse would be missing a required signal word.",
-    "clue": "Airs too he wrote",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he wrote",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Airs too",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man composed tunes as well as his other work.",
+     "walkthrough": "The man was an Italian poet of the Renaissance, known for the epic Orlando Furioso.",
+     "definitionFit": "He was an author, the Italian poet of Orlando Furioso, so the clue simply says what he did."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Airs"
+    }
    }
   },
   {
