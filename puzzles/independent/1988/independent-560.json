@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1111,14 +1112,61 @@
    },
    "length": 7,
    "clue": {
-    "text": "They'll squeeze how — about quarter",
+    "text": "They'll squeeze prices somehow — about quarter",
     "enumeration": "7"
    },
    "solution": "PINCERS",
-   "annotationWithheld": {
-    "why": "The clue as held is \"They'll squeeze how — about quarter\": 'They'll squeeze' defines PINCERS, but 'how — about quarter' gives no reading for its letters, so a word looks misread or missing, and there is no page image to check.",
-    "clue": "They'll squeeze how — about quarter",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They'll squeeze",
+      "at": 0,
+      "note": "a description of what the tools do, standing for the tools themselves"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 33,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "somehow",
+         "at": 23,
+         "note": "somehow means in one way or another, so the letters may be put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "prices",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "words": "quarter",
+       "at": 39,
+       "gives": "N",
+       "note": "N is the abbreviation for north, one of the quarters of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people plan to force costs down by roughly twenty-five per cent.",
+     "walkthrough": "'About quarter' looks like a rough fraction, but the quarter is a point of the compass. The definition says what the gripping tools do.",
+     "definitionFit": "The tool has two hinged jaws that grip or nip whatever is put between them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quarter"
+    }
    }
   },
   {
