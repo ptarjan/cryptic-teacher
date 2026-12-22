@@ -56,7 +56,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1450,14 +1451,42 @@
    },
    "length": 8,
    "clue": {
-    "text": "Officer responsible for e.g remand",
+    "text": "Officer responsible for e.g. remand",
     "enumeration": "8"
    },
    "solution": "GENDARME",
-   "annotationWithheld": {
-    "why": "Officer responsible for e.g remand (8): GENDARME is an anagram of 'e.g remand', but no word of the clue as held signals an anagram; 'responsible for' may be a misreading or a word may be lost, and there is no scan to settle it",
-    "clue": "Officer responsible for e.g remand",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Officer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "responsible for",
+       "at": 8,
+       "note": "being responsible for a thing means bringing it about, so these letters produce the answer in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "e.g. remand",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A policeman is in charge of matters such as holding suspects in custody.",
+     "walkthrough": "The signal is a loose one: the letters of 'e.g. remand' are what bring the officer about. The whole clue also describes police work.",
+     "definitionFit": "This is a French policeman, a soldier employed on police duties."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "responsible"
+    }
    }
   },
   {

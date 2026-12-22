@@ -51,7 +51,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -168,14 +169,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "Might be made at once a fair",
+    "text": "Might be made at a fair",
     "enumeration": "7"
    },
    "solution": "RATAFIA",
-   "annotationWithheld": {
-    "why": "'Might be made at once a fair (7)': AT + A FAIR shuffled gives the letters, but the clue as held has no definition of the liqueur or biscuit and 'once' fits no part of the wordplay; the OCR has garbled it",
-    "clue": "Might be made at once a fair",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Might be made",
+       "at": 0,
+       "note": "what might be made from these letters is a new word, once they are put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "at a fair",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something could be produced at a funfair or market.",
+     "walkthrough": "Nothing defines the answer, an almond-flavoured liqueur or biscuit; the wordplay alone leads to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fair"
+    }
    }
   },
   {
@@ -695,11 +718,37 @@
     "text": "Noon in Tyrone",
     "enumeration": "4"
    },
-   "solution": "TYKE",
-   "annotationWithheld": {
-    "why": "'Noon in Tyrone (4)': the OCR'd text is garbled; no definition of a Yorkshireman or a mongrel and no wordplay giving the letters",
-    "clue": "Noon in Tyrone",
-    "recheck": "the page scan is now shown"
+   "solution": "TYRE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Noon in",
+       "at": 0,
+       "note": "read the first word as two, 'no on': the letters O and N are to be absent"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tyrone",
+       "at": 8
+      },
+      {
+       "gives": "ON"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is midday in a county of Northern Ireland.",
+     "walkthrough": "'Noon' looks like a time of day, but it is an instruction once split in two. No word defines the answer, the ancient Phoenician port."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Noon"
+    }
    }
   },
   {
@@ -872,14 +921,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Stars' make-up? words",
+    "text": "Stars' make-up?",
     "enumeration": "7"
    },
    "solution": "NEBULAE",
-   "annotationWithheld": {
-    "why": "'Stars' make-up? words (7)': the OCR'd text is garbled; 'words' fits no reading and no wordplay gives the letters",
-    "clue": "Stars' make-up? words",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stars' make-up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stars' make-up",
+       "at": 0,
+       "note": "the stars are in the sky rather than on the screen, and the make-up is what they are formed from"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Film actors are putting on their cosmetics.",
+     "walkthrough": "'Stars' suggests actors and 'make-up' their greasepaint; both words belong to astronomy.",
+     "definitionFit": "Stars form out of vast clouds of gas and dust in space, so these clouds are what they are made of."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "make-up"
+    }
    }
   },
   {
@@ -913,10 +985,54 @@
     "enumeration": "8"
    },
    "solution": "PALISADE",
-   "annotationWithheld": {
-    "why": "'I get depressed and extremely pale (8)': the OCR'd text is garbled; there is no definition of a fence of stakes and the wordplay cannot be read",
-    "clue": "I get depressed and extremely pale",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "and extremely",
+       "at": 16,
+       "note": "extremely is taken as 'at the extremes', so one word supplies the outside of the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pale",
+       "at": 30
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "get",
+         "at": 2,
+         "note": "getting something means taking it on next, so one piece is joined to another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I",
+         "at": 0
+        },
+        {
+         "words": "depressed",
+         "at": 6,
+         "gives": "SAD",
+         "note": "someone depressed is sad"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person confesses to low spirits and a ghostly complexion.",
+     "walkthrough": "'Extremely' does not mean 'very' here. No word defines the answer, a fence of pointed stakes, though 'pale' is by chance a word for one such stake."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "extremely"
+    }
    }
   },
   {

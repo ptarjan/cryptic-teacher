@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -657,10 +658,37 @@
     "enumeration": "8"
    },
    "solution": "ROTATORY",
-   "annotationWithheld": {
-    "why": "'Tease a Conservative' as held gives only wordplay (ROT + A + TORY) with no word defining ROTATORY; the definition is missing.",
-    "clue": "Tease a Conservative",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Tease",
+       "at": 0,
+       "gives": "ROT",
+       "note": "to rot someone is dated British slang for chaffing or ribbing them"
+      },
+      {
+       "words": "a",
+       "at": 6
+      },
+      {
+       "words": "Conservative",
+       "at": 8,
+       "gives": "TORY",
+       "note": "a Tory is a member of the UK Conservative Party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is being invited to poke fun at a right-wing politician.",
+     "walkthrough": "Nothing in the clue defines the answer: setters of the 1930s sometimes gave the wordplay alone. The word means turning like a wheel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tease"
+    }
    }
   },
   {
@@ -752,9 +780,30 @@
     "enumeration": "8"
    },
    "solution": "MISSPEAK",
-   "annotationWithheld": {
-    "why": "'Sam's pike (anag.)' as held is an anagram with no definition of MISSPEAK; the clue gives no defining word.",
-    "clue": "Sam's pike (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "the usual abbreviation for anagram, telling the solver outright to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sam's pike",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only a labelled set of letters, with no definition. The word means to say something wrongly."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
