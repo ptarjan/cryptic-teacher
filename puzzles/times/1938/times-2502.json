@@ -21,7 +21,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -669,7 +670,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "We in short The claim of the: parasol (two words)",
+    "text": "The claim of the parasol",
     "enumeration": "3,5",
     "separators": [
      {
@@ -679,10 +680,32 @@
     ]
    },
    "solution": "EYESHADE",
-   "annotationWithheld": {
-    "why": "Held as \"We in short The claim of the: parasol\": \"We in short\" is stray text from 5 down; the clue is probably \"The claim of the parasol\" (I shade), but no scan shows it.",
-    "clue": "We in short The claim of the: parasol (two words)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The claim of the parasol",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The claim of the parasol",
+       "at": 0,
+       "note": "imagine the sunshade boasting of what it does for its owner; its two-word boast is to be heard, not read"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The parasol is imagined speaking in the first person. Said aloud, its boast about keeping off the sun sounds the same as something worn on the forehead.",
+     "definitionFit": "What a sunshade could say of its work sounds like the name of a visor that keeps glare from the face."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "claim"
+    }
    }
   },
   {
@@ -976,14 +999,66 @@
    },
    "length": 5,
    "clue": {
-    "text": "Artless villain who and becomes sweet has lost his head but gained an eye",
+    "text": "Artless villain who has lost his head but gained an eye",
     "enumeration": "5"
    },
    "solution": "NAIVE",
-   "annotationWithheld": {
-    "why": "Held as \"Artless villain who and becomes sweet has lost his head but gained an eye\": \"and becomes sweet\" is stray text from 14 down; without it (K)NAVE round I works, but no scan shows it.",
-    "clue": "Artless villain who and becomes sweet has lost his head but gained an eye",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Artless",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "but gained",
+       "at": 38,
+       "note": "gaining something means taking it in, so an extra piece goes inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "who has lost his head",
+         "at": 16,
+         "note": "the head of a word is its first letter, and here it is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "villain",
+         "at": 8,
+         "gives": "KNAVE",
+         "note": "a knave is an old word for a rogue"
+        },
+        {
+         "gives": "K"
+        }
+       ]
+      },
+      {
+       "words": "an eye",
+       "at": 49,
+       "gives": "I",
+       "note": "the name of the letter I is said just like the word eye"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A simple-minded crook is beheaded but somehow ends up with an extra eye.",
+     "walkthrough": "'Artless villain' reads as one person, a clumsy crook; 'Artless' stands alone as the definition.",
+     "definitionFit": "Someone without guile or cunning is innocent and unsophisticated."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Artless"
+    }
    }
   },
   {
@@ -1031,14 +1106,45 @@
    },
    "length": 4,
    "clue": {
-    "text": "Minced oath due to late rising in against",
+    "text": "Minced oath due to late rising in France",
     "enumeration": "4"
    },
-   "solution": "BRAT",
-   "annotationWithheld": {
-    "why": "'Minced oath due to late rising in against': 'in against' looks like stray OCR text, and the minced oath is DRAT, not the BRAT held; no wordplay in the words held gives BRAT.",
-    "clue": "Minced oath due to late rising in against",
-    "recheck": "the page scan is now shown"
+   "solution": "DRAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Minced oath",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "rising in France",
+       "at": 24,
+       "note": "rising sends the letters upwards in a down entry, and 'in France' says the word is a French one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "late",
+       "at": 19,
+       "gives": "TARD",
+       "note": "tard is the French word for late"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in France has overslept and is swearing mildly about it.",
+     "walkthrough": "A minced oath is a swear word softened to make it harmless. The first letter is not crossed, so only the wordplay settles it.",
+     "definitionFit": "It is a mild exclamation of annoyance, softened from a stronger curse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rising"
+    }
    }
   },
   {
@@ -1087,14 +1193,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "Is this what Rotarians live in any water?",
+    "text": "Is this what Rotarians live in?",
     "enumeration": "5"
    },
    "solution": "WHIRL",
-   "annotationWithheld": {
-    "why": "Held as \"Is this what Rotarians live in any water?\": \"any water\" is stray text from 11 across; the clue is probably \"Is this what Rotarians live in?\", but no scan shows it.",
-    "clue": "Is this what Rotarians live in any water?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is this what Rotarians live in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is this what Rotarians live in",
+       "at": 0,
+       "note": "Rotarians are members of a businessmen's club, but the name suggests people who rotate"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Rotarians belong to Rotary, an international club of business people. The clue takes the name literally, as if its members spent their lives spinning.",
+     "definitionFit": "People forever going round would live in a state of giddy spinning."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Rotarians"
+    }
    }
   },
   {

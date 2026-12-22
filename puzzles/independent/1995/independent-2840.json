@@ -49,7 +49,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1657,14 +1658,58 @@
    },
    "length": 8,
    "clue": {
-    "text": "Stand payment endlessly? great wealth",
+    "text": "Stand payment endlessly? Certainly, having source of great wealth",
     "enumeration": "8"
    },
    "solution": "TREASURE",
-   "annotationWithheld": {
-    "why": "Held as 'Stand payment endlessly? great wealth': a word is missing before lower-case 'great'. TREA is TREAT (stand payment) endlessly and 'great wealth' is the definition, but nothing left gives SURE.",
-    "clue": "Stand payment endlessly? great wealth",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "source of great wealth",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endlessly",
+         "at": 14,
+         "note": "endlessly means without an end, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Stand payment",
+         "at": 0,
+         "gives": "TREAT",
+         "note": "to stand payment for others is to pay for their food or drink"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      },
+      {
+       "words": "Certainly",
+       "at": 25,
+       "gives": "SURE",
+       "note": "'certainly' is a way of saying yes, of course"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Can someone keep paying for ever? Yes, if they are very rich.",
+     "walkthrough": "'Endlessly' seems to mean 'for ever', but it takes the end off a word.",
+     "definitionFit": "A hoard of gold and jewels makes whoever finds it very rich."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "endlessly"
+    }
    }
   },
   {
