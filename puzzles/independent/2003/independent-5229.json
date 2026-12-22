@@ -49,7 +49,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -410,14 +411,65 @@
    },
    "length": 4,
    "clue": {
-    "text": "between Israel and Babylon",
+    "text": "Place of exile sandwiched between Israel and Babylon",
     "enumeration": "4"
    },
    "solution": "ELBA",
-   "annotationWithheld": {
-    "why": "The clue as held, 'between Israel and Babylon', starts in lower case and has lost its opening word: the definition (an island) is missing, and no scan is held to supply it.",
-    "clue": "between Israel and Babylon",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Place of exile",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "sandwiched",
+         "at": 15,
+         "note": "a sandwich filling lies in the middle, so look at the letters where the two names face each other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Israel",
+         "at": 34,
+         "gives": "EL"
+        }
+       ]
+      },
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "between",
+         "at": 26,
+         "note": "between points to the inner sides of the two names, where one stops and the other starts"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Babylon",
+         "at": 45,
+         "gives": "BA"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A place of banishment lies somewhere between two lands of the Bible.",
+     "walkthrough": "The Jews were exiled to Babylon, so the clue seems biblical. Leave out 'and', put the two names together, and the answer runs across the join.",
+     "definitionFit": "Napoleon was banished to this Mediterranean island in 1814."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "exile"
+    }
    }
   },
   {
@@ -701,7 +753,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Poor item's high cost",
+    "text": "Poor item's high cost one eventually goes off?",
     "enumeration": "4,4",
     "separators": [
      {
@@ -711,10 +763,52 @@
     ]
    },
    "solution": "TIMEBOMB",
-   "annotationWithheld": {
-    "why": "The clue as held, 'Poor item's high cost', gives only the wordplay (anagram of ITEM plus BOMB, a high cost); the definition is missing, apparently cut off, and no scan is held to supply it.",
-    "clue": "Poor item's high cost",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one eventually goes off?",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Poor",
+         "at": 0,
+         "note": "something poor is badly made, so the letters need making again"
+        }
+       ],
+       "parts": [
+        {
+         "words": "item's",
+         "at": 5,
+         "gives": "ITEM",
+         "note": "only the word before the 's gives letters; the 's is a link"
+        }
+       ]
+      },
+      {
+       "words": "high cost",
+       "at": 12,
+       "gives": "BOMB",
+       "note": "a bomb is British slang for a lot of money, as in 'it cost a bomb'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shoddy goods are expensive, and in the end they turn bad.",
+     "walkthrough": "'goes off' suggests food turning bad, but here it means explodes.",
+     "definitionFit": "This device explodes after a delay set in advance."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "goes"
+    }
    }
   },
   {
@@ -1059,7 +1153,7 @@
    },
    "length": 6,
    "clue": {
-    "text": "Cooked millet, just like",
+    "text": "Cooked millet, just like Titania?",
     "enumeration": "3,3",
     "separators": [
      {
@@ -1069,10 +1163,38 @@
     ]
    },
    "solution": "ILLMET",
-   "annotationWithheld": {
-    "why": "The clue as held, 'Cooked millet, just like', breaks off after 'like': the anagram of MILLET is there, but the end of the definition is missing and no scan is held to supply it.",
-    "clue": "Cooked millet, just like",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "just like Titania?",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Cooked",
+       "at": 0,
+       "note": "cooking changes the ingredients, so the letters are turned into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "millet",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dish of grain is prepared the way the fairy queen would make it.",
+     "walkthrough": "In A Midsummer Night's Dream, Oberon greets his queen with a line about an unlucky encounter by moonlight; the definition relies on it.",
+     "definitionFit": "Oberon uses these words of the fairy queen when they come across each other by moonlight in Shakespeare's play."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "like"
+    }
    }
   },
   {

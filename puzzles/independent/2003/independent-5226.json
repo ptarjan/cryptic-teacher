@@ -49,7 +49,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -539,14 +540,54 @@
    },
    "length": 8,
    "clue": {
-    "text": "Greed — charge laid",
+    "text": "Greed — charge laid against a financial centre",
     "enumeration": "8"
    },
    "solution": "RAPACITY",
-   "annotationWithheld": {
-    "why": "Held as 'Greed — charge laid': charge gives RAP, but 'laid' cannot give ACITY, so the clue looks cut short after 'laid' (a phrase for A CITY seems to be missing)",
-    "clue": "Greed — charge laid",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Greed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "laid against",
+       "at": 15,
+       "note": "laid against means placed touching, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "charge",
+       "at": 8,
+       "gives": "RAP",
+       "note": "a rap is a criminal charge, as in 'a murder rap'"
+      },
+      {
+       "words": "a",
+       "at": 28
+      },
+      {
+       "words": "financial centre",
+       "at": 30,
+       "gives": "CITY",
+       "note": "the City is London's financial district"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bankers stand accused of avarice.",
+     "walkthrough": "'charge laid against' is a legal phrase, but 'laid against' only sets pieces next to each other. The City is London's banking district.",
+     "definitionFit": "Both name an excessive desire for money or possessions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "laid"
+    }
    }
   },
   {

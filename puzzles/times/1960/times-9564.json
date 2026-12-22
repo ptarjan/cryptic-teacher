@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -530,14 +531,61 @@
    },
    "length": 8,
    "clue": {
-    "text": "The + lady, of the Constellation has near — beer at a French resort",
+    "text": "The lady of the Constellation has near — beer at a French resort",
     "enumeration": "8"
    },
    "solution": "BERENICE",
-   "annotationWithheld": {
-    "why": "The OCR text 'The + lady, of the Constellation has near — beer at a French resort' is garbled (a stray '+', 'near' unexplained); no reliable reading lets the wordplay build BERENICE without guessing several words",
-    "clue": "The + lady, of the Constellation has near — beer at a French resort",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The lady of the Constellation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 46,
+       "note": "at puts one piece right beside the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "near",
+         "at": 34,
+         "note": "near means almost but not quite, so the letters are right but not in their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "beer",
+         "at": 41
+        }
+       ]
+      },
+      {
+       "words": "a French resort",
+       "at": 49,
+       "gives": "NICE",
+       "note": "Nice is a seaside resort on the French Riviera"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lady named after stars drinks a weak brew on holiday in France.",
+     "walkthrough": "Near-beer is a drink with hardly any alcohol; split it, and it is almost 'beer'. The constellation is Coma Berenices, the hair of an Egyptian queen.",
+     "definitionFit": "She was the Egyptian queen whose hair, in legend, was set among the stars as Coma Berenices."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "near"
+    }
    }
   },
   {
