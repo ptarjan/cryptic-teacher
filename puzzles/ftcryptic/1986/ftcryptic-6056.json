@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -192,7 +193,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "Re-write history but talk about something else 16, 3.",
+    "text": "Re-write history but talk about something else",
     "enumeration": "6,3,6",
     "separators": [
      {
@@ -206,10 +207,29 @@
     ]
    },
    "solution": "CHANGETHERECORD",
-   "annotationWithheld": {
-    "why": "Re-write history but talk about something else 16, 3. (6,3,6): the stray '16, 3.' ran into the clue from the column and no scan crop is available to read them off",
-    "clue": "Re-write history but talk about something else 16, 3.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Re-write history",
+      "at": 0,
+      "meaning": "to alter the account of what happened in the past"
+     },
+     {
+      "text": "talk about something else",
+      "at": 21,
+      "meaning": "what a bored listener asks for, as if a disc had been playing for too long"
+     }
+    ],
+    "explanation": {
+     "surface": "A propagandist falsifies the past but then drops the subject.",
+     "walkthrough": "The first half takes the phrase literally, with an archive being altered; the second is the idiom from the days of the gramophone.",
+     "definitionFit": "Altering the archive falsifies the past, and the idiom asks a bore to move on to a new topic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "history"
+    }
    }
   },
   {
@@ -563,10 +583,50 @@
     "enumeration": "5"
    },
    "solution": "IDOLA",
-   "annotationWithheld": {
-    "why": "False notions' return regarded in special odium (5): no reading of 'return regarded in special odium' builds the letters, so the OCR has likely garbled a word and no scan is available",
-    "clue": "False notions' return regarded in special odium",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "False notions'",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "return",
+       "at": 15,
+       "note": "to return is to go back, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "regarded in",
+         "at": 22,
+         "note": "something regarded in a phrase is seen inside it, so look within the words that follow"
+        }
+       ],
+       "parts": [
+        {
+         "words": "special odium",
+         "at": 34
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mistaken ideas have come back and are particularly hated.",
+     "walkthrough": "The apostrophe belongs only to the surface. The plural is Latin: Francis Bacon used it for the fallacies that cloud human thinking.",
+     "definitionFit": "Bacon's Latin term covers the fallacies, such as those of the tribe and the cave, that mislead the mind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
    }
   },
   {
@@ -578,14 +638,50 @@
    },
    "length": 9,
    "clue": {
-    "text": "Frost-flag put out on boundary-",
+    "text": "Frost-flag put out on boundary",
     "enumeration": "9"
    },
    "solution": "PERIMETER",
-   "annotationWithheld": {
-    "why": "Frost-flag put out on boundary- (9): the hyphens look like OCR damage where the container indicator for frost inside flag stood, and 'put out on' has no job as held; no scan is available",
-    "clue": "Frost-flag put out on boundary-",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "boundary",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put out on",
+       "at": 11,
+       "note": "put out here means placed on the outside, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "flag",
+       "at": 6,
+       "gives": "PETER",
+       "note": "the Blue Peter is the flag a ship flies when about to sail"
+      },
+      {
+       "words": "Frost",
+       "at": 0,
+       "gives": "RIME",
+       "note": "rime is a white frost formed from freezing fog"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricket marker warning of ice is set at the edge of the field.",
+     "walkthrough": "'Put out' suggests extinguishing or a jumble; read it literally as 'placed outside'. The hyphen in 'Frost-flag' is only there for the picture.",
+     "definitionFit": "Each is the line that runs round the outer edge of an area."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flag"
+    }
    }
   },
   {
@@ -1001,10 +1097,46 @@
     "enumeration": "6"
    },
    "solution": "FLEXOR",
-   "annotationWithheld": {
-    "why": "Joint-operator recognised for getting round law (6): FOR round LEX gives the letters, but 'recognised' has no job as held (neither link nor piece), so a word is likely misread by the OCR; no scan is available",
-    "clue": "Joint-operator recognised for getting round law",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Joint-operator recognised",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "getting round",
+       "at": 30,
+       "note": "getting round something means surrounding it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "for",
+       "at": 26,
+       "gives": "FOR"
+      },
+      {
+       "words": "law",
+       "at": 44,
+       "gives": "LEX",
+       "note": "lex is the Latin word for law"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A business partner is well known for dodging legislation.",
+     "walkthrough": "The joint is an elbow or knee, not a shared business. 'Recognised' adds only that this is an established anatomical term.",
+     "definitionFit": "It is a muscle that bends a limb at the elbow, knee or similar hinge."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Joint-operator"
+    }
    }
   },
   {
