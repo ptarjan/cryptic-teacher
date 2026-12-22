@@ -48,7 +48,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -440,14 +441,68 @@
    },
    "length": 9,
    "clue": {
-    "text": "Wisecrack over bishops, say, in",
+    "text": "Wisecrack over bishops, say, in alien gear",
     "enumeration": "9"
    },
    "solution": "EQUIPMENT",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Wisecrack over bishops, say, in', stops at 'in': QUIP + MEN go inside E..T, but the words giving ET and the whole definition are missing from the scan text.",
-    "clue": "Wisecrack over bishops, say, in",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gear",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 29,
+       "note": "in tells you that one part of the wordplay goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "alien",
+       "at": 32,
+       "gives": "ET",
+       "note": "ET is the extra-terrestrial of Spielberg's 1982 film"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "over",
+         "at": 10,
+         "note": "in a down clue, over means one part is written above the next"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Wisecrack",
+         "at": 0,
+         "gives": "QUIP",
+         "note": "a quip is a witty remark"
+        },
+        {
+         "words": "bishops, say",
+         "at": 15,
+         "gives": "MEN",
+         "note": "bishops are examples of chess men"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone cracks a joke about clergymen wearing foreign clothes.",
+     "walkthrough": "'Alien gear' suggests strange clothing, but the two words do separate jobs. The bishops belong on a chessboard, and 'say' marks them as an example.",
+     "definitionFit": "Gear is the kit or apparatus needed for a particular activity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bishops"
+    }
    }
   },
   {
