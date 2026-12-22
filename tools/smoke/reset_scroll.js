@@ -3,17 +3,40 @@
 "use strict";
 const T = require("./harness");
 const { ROOT, allPuzzles, assert, currentEntry, docListeners, document, entryId, ev, fs, groupsOf,
-  kd, openFromPicker, openPuz, path, registry, storage, takeRung } = T;
+  kd, openFromPicker, openPuz, path, registry, storage, takeRung, winListeners } = T;
 // --- reset ---
-registry["reset-puzzle"].onclick();
 // Reset leaves a record rather than a hole. An absent save reads as "never
 // played this puzzle", so the other device would hand the whole grid straight
 // back on the next pull — the reset has to be a thing that happened, with a
 // time on it, for the merge to have anything to obey.
 {
-  const after = JSON.parse(storage[Object.keys(storage).find((k) => /^ct:[a-z0-9]+-\d+$/.test(k))] || "{}");
-  assert(after.clearedAt > 0 && Object.keys(after.letters || {}).length === 0,
-    "resetting records when it happened, so the reset itself can reach the other device");
+  // The record of the puzzle on screen, which is the one reset acts on. Never
+  // "the first save in the store": that is the boot puzzle's, and what it holds
+  // is whatever the sections above happened to leave in it.
+  const id = JSON.parse(storage["ct:last"]);
+  const key = `ct:${id}`;
+  const save = () => JSON.parse(storage[key] || "{}");
+  const others = () => JSON.stringify(Object.keys(storage)
+    .filter((k) => k !== key && /^ct:[a-z0-9]+-\d+$/.test(k)).map((k) => [k, storage[k]]));
+  // A pending save is written at once when the window loses focus.
+  const flush = () => (winListeners.blur || []).forEach((fn) => fn());
+  const entry = global.window.CRYPTIC_PUZZLES[id].entries.find((e) => !e.offGrid);
+  registry["clue-" + entryId(entry)].listeners.click[0]();
+  kd(ev("Q"));
+  flush();
+  assert(Object.keys(save().letters || {}).length > 0, `${id}: there is a saved letter for reset to clear`);
+  kd(ev("Z"));   // and a save still waiting in its debounce, which must not bring it back
+  const rest = others();
+  const from = Date.now();
+  registry["reset-puzzle"].onclick();
+  const wiped = () => {
+    const s = save();
+    return s.clearedAt >= from && ["letters", "letterAt", "hintsShown"].every((f) => !Object.keys(s[f] || {}).length);
+  };
+  assert(wiped(), `${id}: resetting records when it happened, so the reset itself can reach the other device: ${storage[key]}`);
+  flush();
+  assert(wiped(), `${id}: a save pending at the reset does not undo it: ${storage[key]}`);
+  assert(others() === rest, `${id}: reset leaves the other puzzles' saves alone`);
 }
 
 // --- picking a clue scrolls once, and lands in the same place every time ---

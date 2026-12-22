@@ -214,4 +214,4 @@ const rowHasNumber = (html, num) => html.includes(`data-number="${num}"`);
 Object.assign(T, { CTQuotes, EVENTS, LADDER, ROOT, appSrc, assert, beacons, canonicalLink, clueText,
   cpToIdx, defTexts, dismissNext, docListeners, document, entryId, fs, groupsOf, htmlEsc, numberOf,
   nuxLine, panelHTML, path, piecesTold, pp, printedClue, readBuilt, registry, reported, rowHasNumber,
-  rungTemplateProse, saveFromAnotherTab, settledWords, storage, stripTags });
+  rungTemplateProse, saveFromAnotherTab, settledWords, storage, stripTags, winListeners });

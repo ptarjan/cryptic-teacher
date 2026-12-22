@@ -212,7 +212,7 @@ global.realSetTimeout(() => {
   // passes for one range of puzzle numbers is asserting the wrong thing.
   assert(storage["ct:" + openId], `progress persisted to localStorage under ct:${openId}, got ` +
     JSON.stringify(Object.keys(storage)));
-  const saved = JSON.parse(storage[Object.keys(storage).find((k) => /^ct:[a-z0-9]+-\d/.test(k))]);
+  const saved = JSON.parse(storage["ct:" + openId] || "null");
   // Without a timestamp the merge cannot tell two devices apart, so this is
   // written whether or not sync is on — turning it on later must not find a
   // pile of undated saves.
