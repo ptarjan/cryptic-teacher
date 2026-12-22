@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -162,14 +163,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "You'll get them if cruise patient?",
+    "text": "You'll get them if you're patient",
     "enumeration": "5"
    },
    "solution": "DOSES",
-   "annotationWithheld": {
-    "why": "Held as 'You'll get them if cruise patient?': 'cruise' makes no sense for DOSES and looks like an OCR garble (perhaps 'you're a'); no scan or reprint to repair it.",
-    "clue": "You'll get them if cruise patient?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You'll get them if you're patient",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You'll get them if you're patient",
+       "at": 0,
+       "note": "patient is a noun here: someone under a doctor's care, who is given measured amounts of medicine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Good things come to those who wait calmly.",
+     "walkthrough": "The clue sounds like advice about waiting. Make the patient a sick person and ask what the doctor hands out.",
+     "definitionFit": "Someone being treated is given medicine in measured portions."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "patient"
+    }
    }
   },
   {
@@ -228,9 +252,9 @@
    },
    "solution": "RELATES",
    "annotationWithheld": {
-    "why": "Held as the single word 'Tells': a bare definition with no wordplay or cryptic reading, likely cut short in the feed; no scan to recover it.",
+    "why": "The scan prints the single word 'Tells (7)', as held: a plain definition with no wordplay and no cryptic reading, so there is no mechanism to hint.",
     "clue": "Tells",
-    "recheck": "the page scan is now shown"
+    "answer": "RELATES"
    }
   },
   {
@@ -284,14 +308,54 @@
    },
    "length": 5,
    "clue": {
-    "text": "If you want friendship, you'll find it have latin trans in a girl",
+    "text": "If you want friendship, you'll find it in a girl",
     "enumeration": "5"
    },
    "solution": "AMITY",
-   "annotationWithheld": {
-    "why": "Held as 'If you want friendship, you'll find it have latin trans in a girl': AMITY is IT in AMY, but 'have latin trans' is stray text from 17-down that the OCR merged in; no scan to recover the clue.",
-    "clue": "If you want friendship, you'll find it have latin trans in a girl",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If you want friendship",
+      "at": 0,
+      "note": "the clue addresses a solver who is looking for a word for friendly relations"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "you'll find",
+       "at": 24,
+       "note": "to find something is to come upon it somewhere, so one piece is come upon within another"
+      },
+      {
+       "text": "in",
+       "at": 39,
+       "note": "in shows that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a girl",
+       "at": 42,
+       "gives": "AMY",
+       "note": "Amy is a girl's name"
+      },
+      {
+       "words": "it",
+       "at": 36
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice to a lonely person: a young woman will make a good companion.",
+     "walkthrough": "'It' seems to refer back to friendship, but the two letters of the word itself are used.",
+     "definitionFit": "Friendly relations between people or nations are what someone wanting friendship seeks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "it"
+    }
    }
   },
   {
@@ -303,7 +367,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Silence! said let (two words)",
+    "text": "Silence! said Hamlet (two words)",
     "enumeration": "3,4",
     "separators": [
      {
@@ -313,10 +377,33 @@
     ]
    },
    "solution": "THEREST",
-   "annotationWithheld": {
-    "why": "Held as 'Silence! said let (two words)': the quotation 'The rest is silence' was said by Hamlet, so 'let' is a cut-off 'Hamlet'; the feed is garbled and no scan gives the printed words.",
-    "clue": "Silence! said let (two words)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Silence! said Hamlet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Silence! said Hamlet",
+       "at": 0,
+       "note": "not an order to be quiet: it points to the prince's dying line in Shakespeare, in which he says what silence is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Prince of Denmark orders everyone to be quiet.",
+     "walkthrough": "Hamlet is not calling for quiet. Recall his last words in Shakespeare's play, a sentence that ends in 'silence', and take what comes before the verb.",
+     "definitionFit": "Hamlet's dying words equate this with silence, so it is what he called silence."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Silence"
+    }
    }
   },
   {
@@ -370,14 +457,40 @@
    },
    "length": 5,
    "clue": {
-    "text": "New S",
+    "text": "H 1 S",
     "enumeration": "5"
    },
    "solution": "HONES",
-   "annotationWithheld": {
-    "why": "Held as 'New S': the clue is cut short in the feed and gives no parse for HONES; no scan to recover it.",
-    "clue": "New S",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "H",
+       "at": 0
+      },
+      {
+       "words": "1",
+       "at": 2,
+       "gives": "ONE",
+       "note": "the figure 1 is written out as a word"
+      },
+      {
+       "words": "S",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It looks like the pronoun for something belonging to a man.",
+     "walkthrough": "No word defines the answer. The middle character is a figure, not a capital I; the result means sharpens on a stone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "1"
+    }
    }
   },
   {
@@ -475,10 +588,32 @@
     "enumeration": "5"
    },
    "solution": "BOYNE",
-   "annotationWithheld": {
-    "why": "Held as 'One by the river': BOYNE is the letters of ONE BY, but no word signals the anagram, so as held the clue gives no honest parse; no scan to check for a lost indicator.",
-    "clue": "One by the river",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the river",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "One by",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is standing on the bank of a stream.",
+     "walkthrough": "'By the river' looks like a position on the bank, but 'by' belongs with 'One'. The river is in Ireland, the site of a famous battle in 1690.",
+     "definitionFit": "This is an Irish waterway, known for William III's victory over James II in 1690."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "by"
+    }
    }
   },
   {
@@ -894,9 +1029,9 @@
    },
    "solution": "ARTISTE",
    "annotationWithheld": {
-    "why": "Held as the single word 'Performer': a bare definition with no wordplay or cryptic reading, likely cut short in the feed; no scan to recover it.",
+    "why": "The scan prints the single word 'Performer (7)', as held: a plain definition with no wordplay and no cryptic reading, so there is no mechanism to hint.",
     "clue": "Performer",
-    "recheck": "the page scan is now shown"
+    "answer": "ARTISTE"
    }
   },
   {
@@ -986,14 +1121,42 @@
    },
    "length": 5,
    "clue": {
-    "text": "A shipwreck is a to bacon",
+    "text": "A shipwreck is a pest",
     "enumeration": "5"
    },
    "solution": "APHIS",
-   "annotationWithheld": {
-    "why": "Held as 'A shipwreck is a to bacon': APHIS is A SHIP wrecked, but the rest is garbled (a word missing after 'a', and 'to bacon' strayed from 19-down); no scan to recover the definition.",
-    "clue": "A shipwreck is a to bacon",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a pest",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wreck",
+       "at": 6,
+       "note": "to wreck something is to smash it up, so the letters are broken apart and put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A ship",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vessel lost at sea is a nuisance.",
+     "walkthrough": "'Shipwreck' has to be split in two: the first half goes with 'A', and the second half says what happens to them.",
+     "definitionFit": "This is the scientific name for a greenfly or similar sap-sucking insect, which gardeners fight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shipwreck"
+    }
    }
   },
   {
@@ -1005,7 +1168,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Word or market (by two words)",
+    "text": "Word or market (two words)",
     "enumeration": "5,4",
     "separators": [
      {
@@ -1015,10 +1178,37 @@
     ]
    },
    "solution": "MOTORMART",
-   "annotationWithheld": {
-    "why": "Held as 'Word or market (by two words)': garbled in the feed, giving no parse for MOTOR MART; no scan to recover it.",
-    "clue": "Word or market (by two words)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Word",
+       "at": 0,
+       "gives": "MOT",
+       "note": "mot is the French for word, used in English for a witty remark, as in bon mot"
+      },
+      {
+       "words": "or",
+       "at": 5
+      },
+      {
+       "words": "market",
+       "at": 8,
+       "gives": "MART",
+       "note": "a mart is a market or trading place"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A choice between a word and a place to trade.",
+     "walkthrough": "No word defines the answer: the three clue words simply run together, and the result is a place where cars are sold."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
    }
   },
   {
@@ -1030,14 +1220,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "One sort of dean pest",
+    "text": "One sort of dean",
     "enumeration": "5"
    },
    "solution": "RURAL",
-   "annotationWithheld": {
-    "why": "Held as 'One sort of dean pest': the clue for RURAL (as in rural dean) is garbled with the stray word 'pest'; no scan to recover the printed words.",
-    "clue": "One sort of dean pest",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One sort of dean",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One sort of dean",
+       "at": 0,
+       "note": "a dean may head a cathedral or a college, but another kind of dean looks after a group of country parishes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A particular type of senior clergyman or college official.",
+     "walkthrough": "The answer is the describing word that goes before 'dean'. In the Church of England, one kind of dean supervises a group of parishes, outside the cathedral.",
+     "definitionFit": "The word goes before 'dean' in the title of a priest who oversees a group of parishes."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1054,9 +1265,9 @@
    },
    "solution": "SCHEDULES",
    "annotationWithheld": {
-    "why": "Held as the single word 'Lists': a bare definition with no wordplay or cryptic reading, likely cut short in the feed; no scan to recover it.",
+    "why": "The scan prints the single word 'Lists (9)', as held: a plain definition with no wordplay and no cryptic reading, so there is no mechanism to hint.",
     "clue": "Lists",
-    "recheck": "the page scan is now shown"
+    "answer": "SCHEDULES"
    }
   },
   {
@@ -1072,10 +1283,32 @@
     "enumeration": "5"
    },
    "solution": "ROHAN",
-   "annotationWithheld": {
-    "why": "Held as \"Norah's tree\": ROHAN is the letters of NORAH, but no anagram indicator appears and 'tree' does not define ROHAN, so the clue is garbled as held; no scan to recover it.",
-    "clue": "Norah's tree",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tree",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Norah",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl has a tree of her own.",
+     "walkthrough": "'Tree' suggests ROWAN, but Norah has an H and no W. The tree wanted is an Indian one, found in larger dictionaries.",
+     "definitionFit": "This is an East Indian timber species, also called the Indian redwood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Norah's"
+    }
    }
   },
   {
