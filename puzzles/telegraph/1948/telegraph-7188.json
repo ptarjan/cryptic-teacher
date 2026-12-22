@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -630,15 +631,39 @@
    },
    "length": 5,
    "clue": {
-    "text": "A pointer to successful of the garden",
+    "text": "A pointer to successful exploitation of the garden",
     "enumeration": "5"
    },
    "solution": "DIGIT",
-   "annotationWithheld": {
-    "why": "'A pointer to successful of the garden': a word is missing after 'successful' (perhaps 'use' or 'care'), and no copy of the clue supplies it. The answer is a pointer (finger), also read as DIG IT.",
-    "clue": "A pointer to successful of the garden",
-    "answer": "DIGIT",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A pointer",
+      "at": 0,
+      "note": "something on the hand that is used for pointing"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "DIG IT",
+     "parts": [
+      {
+       "words": "successful exploitation of the garden",
+       "at": 13,
+       "note": "read as a two-word instruction, this is what a gardener must do to the soil to make good use of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Here is a hint on how to make a garden productive.",
+     "walkthrough": "'A pointer' looks like a helpful tip; it is part of the hand.",
+     "definitionFit": "A finger is what one points with."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pointer"
+    }
    }
   },
   {
