@@ -47,10 +47,23 @@
    "25-across": "STITCH",
    "26-across": "THREEPLY",
    "27-across": "DRAWTHELINE"
+  },
+  "looked": {
+   "4-down": {
+    "answer": "JEHOL",
+    "sure": 96,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "ROSACE",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -93,7 +106,6 @@
      "definitionFit": "The royal fool told jokes to the king; a lawyer who tells jokes before the judge could be given the same title."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "barrister"
@@ -109,7 +121,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Hark, tis man is dismissed! (sparrows three words)",
+    "text": "Strange, the batsman is dismissed! (three words)",
     "enumeration": "3,3,3",
     "separators": [
      {
@@ -123,10 +135,40 @@
     ]
    },
    "solution": "ODDMANOUT",
-   "annotationWithheld": {
-    "why": "Held as 'Hark, tis man is dismissed! (sparrows three words)': OCR has mixed in words from 6 down, and the clue's own opening is lost.",
-    "clue": "Hark, tis man is dismissed! (sparrows three words)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Strange",
+       "at": 0,
+       "gives": "ODD",
+       "note": "strange means peculiar, or odd"
+      },
+      {
+       "words": "the batsman",
+       "at": 9,
+       "gives": "MAN",
+       "note": "the batsman is simply a man at the crease"
+      },
+      {
+       "words": "is dismissed",
+       "at": 21,
+       "gives": "OUT",
+       "note": "in cricket a dismissed batsman is out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something peculiar happens at the cricket: a batsman loses his wicket.",
+     "walkthrough": "No word defines the phrase, which names the one who does not fit with the rest; the clue only spells it out piece by piece."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Strange"
+    }
    }
   },
   {
@@ -138,14 +180,32 @@
    },
    "length": 5,
    "clue": {
-    "text": "Food of aerobatics browning",
+    "text": "Food of aerobatics",
     "enumeration": "5"
    },
    "solution": "ROLLS",
-   "annotationWithheld": {
-    "why": "Held as 'Food of aerobatics browning': 'browning' has strayed in from the attribution in 6 down, and the rest may be incomplete.",
-    "clue": "Food of aerobatics browning",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Food",
+      "at": 0,
+      "meaning": "small individual loaves of bread"
+     },
+     {
+      "text": "aerobatics",
+      "at": 8,
+      "meaning": "stunts in which an aircraft turns over about its long axis"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one odd thing, a diet for stunt pilots; cut it in two and each part means the same word.",
+     "definitionFit": "Small loaves are eaten with a meal, and pilots turn their aircraft right over in displays."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Food"
+    }
    }
   },
   {
@@ -157,14 +217,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "Scene of Sino- the tardier Japanese conflict",
+    "text": "Scene of Sino-Japanese conflict",
     "enumeration": "5"
    },
    "solution": "JEHOL",
-   "annotationWithheld": {
-    "why": "Held as 'Scene of Sino- the tardier Japanese conflict': 'the tardier' has strayed in from 7 down.",
-    "clue": "Scene of Sino- the tardier Japanese conflict",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scene of Sino-Japanese conflict",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Scene of Sino-Japanese conflict",
+       "at": 0,
+       "note": "a plain piece of 1930s news: a province north of the Great Wall that Japan seized from China in 1933"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A place where Chinese and Japanese forces fought.",
+     "walkthrough": "There is no wordplay: the clue relies on newspaper readers of 1937 knowing the province, which has since been divided up and lost its name.",
+     "definitionFit": "Japanese troops overran this Chinese province in 1933 and added it to Manchukuo."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -207,7 +288,6 @@
      "definitionFit": "These caterpillars spin a luxurious thread, and their name ends in an angler's usual bait."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "absurd",
      "misdirectedWord": "bait"
@@ -248,7 +328,6 @@
      "definitionFit": "The missing word in Browning's line is the overhanging roof edge where sparrows nest."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -287,7 +366,6 @@
      "definitionFit": "One word means a person who goes without food, the converse of an eater, and also quicker, the converse of tardier."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Conversely"
@@ -366,7 +444,6 @@
      "definitionFit": "A bare pronoun stands here for a man's first name, as in Lord Churchill's."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Head"
     }
@@ -402,7 +479,6 @@
      "definitionFit": "Servants' uniform is one sense; the other is feeling bilious, as if an organ of digestion were out of order."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Uniformly"
@@ -443,7 +519,6 @@
      "definitionFit": "Grilled cuts of beef, which when spoken could equally be the money that punters lay on a bet."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -497,7 +572,6 @@
      "definitionFit": "Gardeners spread this mixture of grit and chemicals on grass to kill moss and weeds."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "and"
     }
@@ -537,7 +611,6 @@
      "definitionFit": "A knight's metal outfit is a suit that has real strength, unlike the bridge player's."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "suit"
@@ -553,13 +626,36 @@
    },
    "length": 9,
    "clue": {
-    "text": "A low horsy\" entertainment? (two words)"
+    "text": "\"A low horsy\" entertainment? (two words)"
    },
    "solution": "ROYALSHOW",
-   "annotationWithheld": {
-    "why": "'A low horsy\" entertainment?': the answer is an anagram of 'A low horsy', but no word signals the anagram, and a stray quotation mark suggests the clue is incomplete.",
-    "clue": "A low horsy\" entertainment? (two words)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "entertainment",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "A low horsy",
+       "at": 1,
+       "note": "no word signals the shuffle; setters of the day left that out, and only the quotation marks set these letters apart"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody sneers at a vulgar amusement for the horse-riding set.",
+     "walkthrough": "The surface hints at the real event, the Royal Agricultural Society's annual fair, where horses are judged.",
+     "definitionFit": "The great agricultural fair, with its horses, cattle and displays, was a popular day out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "low"
+    }
    }
   },
   {
@@ -594,7 +690,6 @@
      ]
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -608,14 +703,37 @@
    },
    "length": 3,
    "clue": {
-    "text": "Blackbird aviary in one short of food one case",
+    "text": "Blackbird aviary in one case",
     "enumeration": "3"
    },
    "solution": "PIE",
-   "annotationWithheld": {
-    "why": "Held as 'Blackbird aviary in one short of food one case': words have strayed in from 22 down.",
-    "clue": "Blackbird aviary in one short of food one case",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blackbird aviary in one case",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Blackbird aviary in one case",
+       "at": 0,
+       "note": "in the nursery rhyme Sing a Song of Sixpence, four and twenty blackbirds are baked under a crust"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody keeps blackbirds in a cage of their own.",
+     "walkthrough": "'In one case' means on one occasion, the nursery rhyme Sing a Song of Sixpence, and it also hints at the pastry case.",
+     "definitionFit": "In the rhyme the dish held two dozen live birds, which began to sing when it was opened."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "case"
+    }
    }
   },
   {
@@ -627,7 +745,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Sunrise near apparently sup London? (two plied)",
+    "text": "Sunrise near London? (two words)",
     "enumeration": "4,5",
     "separators": [
      {
@@ -637,10 +755,33 @@
     ]
    },
    "solution": "EASTSHEEN",
-   "annotationWithheld": {
-    "why": "Held as 'Sunrise near apparently sup London? (two plied)': fragments of 22 down's 'apparently supplied' have strayed in.",
-    "clue": "Sunrise near apparently sup London? (two plied)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sunrise near London",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sunrise near London",
+       "at": 0,
+       "note": "sunrise is a brightness in one quarter of the sky, and that description is also the name of a district by Richmond Park"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dawn breaks over the outskirts of the capital.",
+     "walkthrough": "The place is a suburb in south-west London, between Richmond and Barnes; in 1937 it lay in Surrey, just outside the city.",
+     "definitionFit": "The suburb's name describes the glow of dawn, which appears on that side of the sky."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Sunrise"
+    }
    }
   },
   {
@@ -652,7 +793,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Obvious failure of perhaps tube two-up (two words)",
+    "text": "Obvious failure of a tube hold-up (two words)",
     "enumeration": "4,4",
     "separators": [
      {
@@ -662,10 +803,33 @@
     ]
    },
    "solution": "FLATTYRE",
-   "annotationWithheld": {
-    "why": "Held as 'Obvious failure of perhaps tube two-up': OCR has mixed in words from neighbouring clues, and the clue's own wording cannot be recovered.",
-    "clue": "Obvious failure of perhaps tube two-up (two words)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Obvious failure of a tube hold-up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Obvious failure of a tube hold-up",
+       "at": 0,
+       "note": "the tube is the inflated rubber one inside a wheel, and its job is to hold the car up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A robbery on the London Underground plainly goes wrong.",
+     "walkthrough": "A hold-up on the Tube sounds like a robbery or a delay on the London Underground, but a road wheel has a tube that holds something up.",
+     "definitionFit": "When the inner tube loses its air it no longer holds the vehicle up, as anyone can see."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hold-up"
+    }
    }
   },
   {
@@ -709,7 +873,6 @@
      "definitionFit": "A shed built against the wall of a house is detached on all sides but one."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "Incline"
     }
@@ -724,14 +887,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "My Tess has Dolphin's Head method",
+    "text": "My Tess has method",
     "enumeration": "6"
    },
    "solution": "SYSTEM",
-   "annotationWithheld": {
-    "why": "Held as 'My Tess has Dolphin's Head method': 'Dolphin's Head' has strayed in from 9 across, so the anagram's indicator may be missing too.",
-    "clue": "My Tess has Dolphin's Head method",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "method",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "My Tess",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody praises Tess for going about things in an orderly way.",
+     "walkthrough": "Only 'has' stands between the letters and the definition, so spotting that the six letters of 'My Tess' fit the answer is the whole trick.",
+     "definitionFit": "An organised way of doing things, such as a filing scheme, is a method."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tess"
+    }
    }
   },
   {
@@ -768,7 +953,6 @@
      "definitionFit": "To be outstanding is to do best; spoken, the verb sounds like an unknown quantity making a sale."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "unknown"
@@ -809,7 +993,6 @@
      "definitionFit": "Dumas fils's novel La Dame aux Camélias, the source of La Traviata, made this shrub's bloom famous."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "flower"
     }
@@ -849,7 +1032,6 @@
      "definitionFit": "A Beefeater guards the Tower of London; without the beef, what remains still names someone having a meal."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "short"
@@ -890,7 +1072,6 @@
      "definitionFit": "Cockneys, working-class Londoners, leave the letter H off the start of words, so it is what they drop."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "drop"
@@ -906,14 +1087,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "Window designed colour by a flower expert?",
+    "text": "Window designed by a flower expert?",
     "enumeration": "6"
    },
    "solution": "ROSACE",
-   "annotationWithheld": {
-    "why": "Held as 'Window designed colour by a flower expert?': 'colour' has strayed in from another clue, and the wording is uncertain.",
-    "clue": "Window designed colour by a flower expert?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Window designed by a flower expert",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Window designed by a flower expert",
+       "at": 0,
+       "note": "a round church window with tracery like petals takes its name from a garden flower"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener turns to designing windows.",
+     "walkthrough": "The name of the window is built on the name of a flower, which is why the clue pictures a florist as its designer.",
+     "definitionFit": "It is an architect's term for a circular window patterned like an open bloom."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flower"
+    }
    }
   },
   {
@@ -950,7 +1153,6 @@
      "definitionFit": "William Cobbett's 1830 book of horseback journeys through the English countryside puts this adjective before 'Rides'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -985,7 +1187,6 @@
      "definitionFit": "A pain in the side is a minor ailment; and in the proverb one made in time saves nine, the number of a cat's lives."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "feline"
@@ -1026,7 +1227,6 @@
      "definitionFit": "Wool or wood made up of a trio of strands or layers bonded together."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Materialistic"
@@ -1077,7 +1277,6 @@
      "definitionFit": "The idiom means to set a limit; literally it is a pencil-and-ruler job."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "draughtsmanship"
