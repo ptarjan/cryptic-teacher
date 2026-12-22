@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1594,15 +1595,59 @@
    },
    "length": 7,
    "clue": {
-    "text": "Drug city street, say, is con-",
+    "text": "Drug from city street, say, is contaminated",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "ECSTASY",
-   "annotationWithheld": {
-    "why": "Held as: Drug city street, say, is con- . The clue is cut short at a line-break hyphen, so the anagram indicator for SAY (EC + ST + anagram, probably con-fused) is missing, with no scan or reprint to supply it",
-    "clue": "Drug city street, say, is con-",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drug",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "city",
+       "at": 10,
+       "gives": "EC",
+       "note": "EC is the postal district of the City of London"
+      },
+      {
+       "words": "street",
+       "at": 15,
+       "gives": "ST"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is contaminated",
+         "at": 28,
+         "note": "something contaminated is no longer in its pure state, so the letters are disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "say",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Narcotics bought on a city street may well be impure.",
+     "walkthrough": "'Say' looks like 'for example', but its three letters are needed as they stand. The City is London's financial district, whose postcodes begin EC.",
+     "definitionFit": "It is the street name of MDMA, the illegal pill of the rave scene."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
    }
   },
   {
