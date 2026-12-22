@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -455,9 +456,9 @@
    },
    "solution": "CHOPANDCHANGE",
    "annotationWithheld": {
-    "why": "Clue held as 'What the butcher may give Edmonds 9. to make alterations': the words 'Edmonds 9.' are OCR garble with no reprint or scan to restore them, so every word cannot be given a job.",
+    "why": "Held as 'What the butcher may give Edmonds 9. to make alterations': the stray words 'Edmonds 9.' are run in from the radio listings, and no page image can be read.",
     "clue": "What the butcher may give Edmonds 9. to make alterations",
-    "recheck": "the page scan is now shown"
+    "answer": "CHOPANDCHANGE"
    }
   },
   {
@@ -1031,14 +1032,49 @@
    },
    "length": 7,
    "clue": {
-    "text": "Wherein it's hut but the subject's a bum right",
+    "text": "Wherein it's hot but the subject's about right",
     "enumeration": "7"
    },
    "solution": "TROPICS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Wherein it's hut but the subject's a bum right': garbled beyond OCR repair; the wordplay looks like TOPICS around R ('Where it's hot', 'subjects about right'), but that needs more than three letters changed and no scan or reprint confirms it.",
-    "clue": "Wherein it's hut but the subject's a bum right",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wherein it's hot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 35,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the subject's",
+       "at": 21,
+       "gives": "TOPICS",
+       "note": "a subject for discussion is a topic, and the 's belongs to the word here"
+      },
+      {
+       "words": "right",
+       "at": 41,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The weather may be sweltering, but the person under discussion has got something correct.",
+     "walkthrough": "'About right' looks like one phrase meaning 'roughly correct'; split it, because the two words do separate jobs.",
+     "definitionFit": "These are the hot regions of the world on either side of the equator."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {

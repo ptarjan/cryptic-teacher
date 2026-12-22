@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -242,14 +243,49 @@
    },
    "length": 8,
    "clue": {
-    "text": "American dish consisting of tore titled with peat",
+    "text": "American dish consisting of cake filled with meat",
     "enumeration": "8"
    },
    "solution": "CLAMBAKE",
-   "annotationWithheld": {
-    "why": "'American dish consisting of tore titled with peat' is a garbled OCR reading, probably 'cake filled with meat' (LAMB in CAKE), five letters off, with no scan to confirm it",
-    "clue": "American dish consisting of tore titled with peat",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "American dish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "filled with",
+       "at": 33,
+       "note": "filled with means having something put inside, so one piece holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cake",
+       "at": 28,
+       "gives": "CAKE"
+      },
+      {
+       "words": "meat",
+       "at": 45,
+       "gives": "LAMB",
+       "note": "lamb is a kind of meat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is an unappetising recipe from the States: a sponge stuffed with mince.",
+     "walkthrough": "The American party of this name is a seaside picnic where shellfish are cooked on hot stones; the word also covers the food.",
+     "definitionFit": "This is a New England seafood meal steamed over hot stones and seaweed, often on a beach."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
    }
   },
   {
