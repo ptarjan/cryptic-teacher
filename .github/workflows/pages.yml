@@ -238,7 +238,13 @@ jobs:
           --date 2026-07-29
           --annotated-by unknown
       - name: Wait for the puzzle shims
-        run: bash tools/cache_bg.sh wait restore shims
+        run: |
+          bash tools/cache_bg.sh wait restore shims
+          # Their gzipped copies, which only the stage step reads: of the very shims restored, or none. The stage
+          # step trusts a copy newer than its shim, so copies of a later set could pass for these.
+          of=$(bash tools/cache_bg.sh output shims cache-matched-key)
+          of=${of#puzzle-shims-}   # never empty in the key: the cache service matches a key's prefix too
+          CB_KEY="shim-gz-${of:-none-restored}" CB_PATH=.shim-gz-cache.tar CB_UNPACK=1 bash tools/cache_bg.sh bg restore gz
       # The cards and the IndexNow manifest start only now, once the shims are
       # here: started with the other restores they shared the runner's bandwidth
       # with the ones the reindex waits for. Nothing reads the cards until Draw
@@ -330,7 +336,9 @@ jobs:
       # Only the site goes up, not the checkout: tools/stage_site.py names what
       # PUBLISH covers as a tar file list, and tar reads those files where they are.
       - name: List the site
-        run: python3 tools/stage_site.py --list "$RUNNER_TEMP/site.list"
+        run: |
+          bash tools/cache_bg.sh wait restore gz
+          python3 tools/stage_site.py --list "$RUNNER_TEMP/site.list"
       # Both read every published page and write nothing the archive holds, so
       # they run in the background beside Archive and Upload. Wait for the site
       # checks collects them before the deploy, so a broken link ships nothing.
@@ -434,6 +442,14 @@ jobs:
           CB_PACK: shims
           CB_PATH: .shim-cache.tar
         run: bash tools/cache_bg.sh bg save shims
+      - name: Save the shims' gzipped copies
+        if: ${{ steps.rowwarmth.outputs.cold == 'true' || github.event_name == 'schedule' || fromJSON(steps.pages.outputs.rendered || '0') > 800 }}
+        env:
+          CB_KEY: shim-gz-${{ github.sha }}
+          CB_GATE: "1"
+          CB_PACK: gz
+          CB_PATH: .shim-gz-cache.tar
+        run: bash tools/cache_bg.sh bg save gz
       # The cards' first bytes, which the test run reads (tools/card_heads.py), saved with the cards and
       # under their key: it fetches the 2.2 GB itself when it finds a set without them.
       - name: Keep the heads of the social cards

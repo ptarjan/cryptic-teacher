@@ -4,7 +4,7 @@
 #
 #   CB_KEY=k CB_PATH=$'p1\np2' [CB_RESTORE_KEYS=$'k1\nk2'] [CB_UNPACK=1] \
 #     bash tools/cache_bg.sh bg restore NAME          # returns at once
-#   CB_KEY=k CB_PATH=p [CB_PACK=pages|shims|heads] [CB_GATE=1] \
+#   CB_KEY=k CB_PATH=p [CB_PACK=pages|shims|gz|heads] [CB_GATE=1] \
 #     bash tools/cache_bg.sh bg save NAME             # returns at once
 #   bash tools/cache_bg.sh wait restore NAME...       # a restore that failed is a warning: a cold cache
 #   bash tools/cache_bg.sh wait save                  # every save started; one that failed fails the step

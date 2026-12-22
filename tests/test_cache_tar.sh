@@ -29,16 +29,19 @@ bash "$tool" pack pages "$tmp/pages.tar" >/dev/null
 [ "$(listed "$tmp/pages.tar")" = ".page-cache.pickle puzzles/cryptic/index.html puzzles/times-1/index.html puzzles/times-2/index.html " ] \
   || fail "pages packed: $(listed "$tmp/pages.tar")"
 bash "$tool" pack shims "$tmp/shims.tar" >/dev/null
-[ "$(listed "$tmp/shims.tar")" = "puzzles/shims.gz.json puzzles/shims.md5.json puzzles/times-1.js puzzles/times-1.js.gz " ] \
-  || fail "shims packed: $(listed "$tmp/shims.tar")"
+[ "$(listed "$tmp/shims.tar")" = "puzzles/shims.md5.json puzzles/times-1.js " ] || fail "shims packed: $(listed "$tmp/shims.tar")"
+bash "$tool" pack gz "$tmp/gz.tar" >/dev/null
+[ "$(listed "$tmp/gz.tar")" = "puzzles/shims.gz.json puzzles/times-1.js.gz " ] || fail "gzipped shims packed: $(listed "$tmp/gz.tar")"
 
 # Unpack into a fresh checkout: the files come back, mtimes kept, tar gone.
 export CACHE_TAR_ROOT=$tmp/b
 mkdir -p "$tmp/b/puzzles"
 cp "$tmp/pages.tar" "$tmp/b/.page-cache.tar"
 cp "$tmp/shims.tar" "$tmp/b/.shim-cache.tar"
+cp "$tmp/gz.tar" "$tmp/b/.shim-gz-cache.tar"
 bash "$tool" unpack .page-cache.tar | grep "4 file(s)" >/dev/null || fail "unpack pages count"
-bash "$tool" unpack .shim-cache.tar | grep "4 file(s)" >/dev/null || fail "unpack shims count"
+bash "$tool" unpack .shim-cache.tar | grep "2 file(s)" >/dev/null || fail "unpack shims count"
+bash "$tool" unpack .shim-gz-cache.tar | grep "2 file(s)" >/dev/null || fail "unpack gzipped shims count"
 [ ! -e "$tmp/b/.page-cache.tar" ] && [ ! -e "$tmp/b/.shim-cache.tar" ] || fail "tar left behind"
 cmp -s "$tmp/a/puzzles/times-2/index.html" "$tmp/b/puzzles/times-2/index.html" || fail "page differs"
 cmp -s "$tmp/a/.page-cache.pickle" "$tmp/b/.page-cache.pickle" || fail "store differs"

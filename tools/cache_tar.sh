@@ -2,7 +2,7 @@
 # The deploy's caches of files that live directly in puzzles/, carried as one
 # tar file each instead of an actions/cache glob over puzzles/.
 #
-#   bash tools/cache_tar.sh pack pages|shims TAR   # before Save the ...
+#   bash tools/cache_tar.sh pack pages|shims|gz TAR   # before Save the ...
 #   bash tools/cache_tar.sh pack heads TAR         # the social cards' first bytes (tools/card_heads.py)
 #   bash tools/cache_tar.sh unpack TAR             # after Restore the ...
 #
@@ -24,7 +24,7 @@ set -euo pipefail
 cd "${CACHE_TAR_ROOT:-$(dirname "$0")/..}"  # CACHE_TAR_ROOT: tests/test_cache_tar.sh
 case "${1:-}" in
   pack)
-    [ $# -eq 3 ] || { echo "usage: $0 pack pages|shims|heads TAR" >&2; exit 2; }
+    [ $# -eq 3 ] || { echo "usage: $0 pack pages|shims|gz|heads TAR" >&2; exit 2; }
     [ "$2" != heads ] || exec python3 tools/card_heads.py --keep "$3"
     case "$2" in
       pages)  # every page puzzles/<dir>/index.html and the page cache's keys
@@ -33,13 +33,12 @@ case "${1:-}" in
           [ -f .page-cache.pickle ] && printf '%s\0' .page-cache.pickle
           return 0
         } ;;
-      shims)  # the puzzle shims, their gzipped copies, that manifest and
-              # tools/shim_record.py's record of the shims' hashes
-        list() {
-          find puzzles -maxdepth 1 -type f \( -name '*.js' -o -name '*.js.gz' \
-            -o -name shims.gz.json -o -name shims.md5.json \) -print0
-        } ;;
-      *) echo "$0: pack what? pages, shims or heads, not '$2'" >&2; exit 2 ;;
+      shims)  # the puzzle shims and tools/shim_record.py's record of their hashes
+        list() { find puzzles -maxdepth 1 -type f \( -name '*.js' -o -name shims.md5.json \) -print0; } ;;
+      gz)     # the shims' gzipped copies and their manifest: only the deploy ships them, and in one tar with
+              # the shims they were half of the 1.6 GB each test job that builds the index fetched and read past
+        list() { find puzzles -maxdepth 1 -type f \( -name '*.js.gz' -o -name shims.gz.json \) -print0; } ;;
+      *) echo "$0: pack what? pages, shims, gz or heads, not '$2'" >&2; exit 2 ;;
     esac
     tmp="$3.$$.tmp"
     list | tar --null -cf - -T - | zstd -q -T0 -f -o "$tmp"
@@ -56,5 +55,5 @@ case "${1:-}" in
     rm -f "$2"   # not shipped, and ~200MB of disk
     echo "cache_tar: $n file(s) from $2"
     ;;
-  *) echo "usage: $0 pack pages|shims|heads TAR | unpack TAR" >&2; exit 2 ;;
+  *) echo "usage: $0 pack pages|shims|gz|heads TAR | unpack TAR" >&2; exit 2 ;;
 esac
