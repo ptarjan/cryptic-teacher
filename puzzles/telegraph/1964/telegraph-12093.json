@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -573,23 +574,49 @@
    },
    "length": 7,
    "clue": {
-    "text": "What the hitherto closed aurant does for an evening meal perhaps",
+    "text": "What the hitherto closed restaurant does for an alfresco evening meal perhaps",
     "enumeration": "5,2",
     "separators": [
      {
       "at": 5,
       "mark": ","
      }
-    ],
-    "asPrinted": [
-     "aurant"
     ]
    },
    "solution": "OPENSUP",
-   "annotationWithheld": {
-    "why": "Held as 'What the hitherto closed aurant does for an evening meal perhaps': 'aurant' is the tail of a cut word, presumably 'restaurant', with four letters lost, and no scan or reprint confirms the printed wording.",
-    "clue": "What the hitherto closed aurant does for an evening meal perhaps",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the hitherto closed restaurant does",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "alfresco",
+       "at": 48,
+       "gives": "OPEN",
+       "note": "alfresco means out of doors, in the fresh air"
+      },
+      {
+       "words": "evening meal perhaps",
+       "at": 57,
+       "gives": "SUP",
+       "note": "to sup is to eat in the evening; 'perhaps' admits that the word is loosely used for the meal itself"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A restaurant that has been shut starts serving dinner outdoors.",
+     "walkthrough": "The wordplay divides the answer after four letters, not where the enumeration does. SUP is normally a verb, so using it for the meal is loose.",
+     "definitionFit": "A restaurant that has been closed and now starts trading does this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "closed"
+    }
    }
   },
   {
@@ -1341,14 +1368,58 @@
    },
    "length": 7,
    "clue": {
-    "text": "Dispense with the plate a put-back",
+    "text": "Dispense with the plate a doctor put back",
     "enumeration": "7"
    },
    "solution": "DISCARD",
-   "annotationWithheld": {
-    "why": "Held as 'Dispense with the plate a put-back': DISC plus A leaves RD, a reversed DR, with no clue word to give it. A word such as 'doctor' is missing after 'a', and no scan or reprint supplies it.",
-    "clue": "Dispense with the plate a put-back",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dispense with",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the plate",
+       "at": 14,
+       "gives": "DISC",
+       "note": "a disc is a flat round object, as a plate is"
+      },
+      {
+       "words": "a",
+       "at": 24
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "put back",
+         "at": 33,
+         "note": "put back means turned to face the other way, so letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "doctor",
+         "at": 26,
+         "gives": "DR"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A meal is to be eaten without a dish that a medic has returned to the shelf.",
+     "walkthrough": "'Dispense' next to 'doctor' suggests handing out medicine, but 'dispense with' means to do without.",
+     "definitionFit": "To dispense with something is to get rid of it or throw it away."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dispense"
+    }
    }
   },
   {

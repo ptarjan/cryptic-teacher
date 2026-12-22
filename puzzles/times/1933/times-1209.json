@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -451,14 +452,56 @@
    },
    "length": 7,
    "clue": {
-    "text": "It would be a curse to a male, in a six manner of speaking pence",
+    "text": "It would be a curse to a male, in a manner of speaking",
     "enumeration": "7"
    },
    "solution": "DICTION",
-   "annotationWithheld": {
-    "why": "'It would be a curse to a male, in a six manner of speaking pence': the stray words 'six' and 'pence' have run in from another clue, and no scan is held to read the print from",
-    "clue": "It would be a curse to a male, in a six manner of speaking pence",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a manner of speaking",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "It would be",
+       "at": 0,
+       "note": "'it would be' says what the answer turns into once another piece is joined on, so that piece must come off"
+      },
+      {
+       "text": "to",
+       "at": 20,
+       "note": "'to' marks what has to be attached to the answer to make the longer word, so it is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a curse",
+       "at": 12,
+       "gives": "MALEDICTION",
+       "note": "a malediction is a curse"
+      },
+      {
+       "words": "a male",
+       "at": 23,
+       "gives": "MALE",
+       "note": "male is the clue's own word, the part to be attached"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something would, so to speak, bring bad luck on a man.",
+     "walkthrough": "'In a manner of speaking' passes for a throwaway 'so to say', but it holds the definition. The clue works backwards, telling you what the answer becomes with a piece added.",
+     "definitionFit": "A person's style of enunciation is their way of talking."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "speaking"
+    }
    }
   },
   {
@@ -665,14 +708,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "Own without pos",
+    "text": "Own without possessing",
     "enumeration": "5"
    },
    "solution": "ADMIT",
-   "annotationWithheld": {
-    "why": "'Own without pos' is cut short: it probably ran on as 'possessing', whose tail strayed into 23-down as 'sossing', but no scan is held to confirm it",
-    "clue": "Own without pos",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Own without possessing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Own without possessing",
+       "at": 0,
+       "note": "'own' can mean to have, but also to confess, as in owning up, and that needs no property"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue looks like a contradiction until 'own' is taken as in 'own up'; 'without possessing' rules out the everyday sense.",
+     "definitionFit": "To own a fault is to confess it, which involves no possession at all."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Own"
+    }
    }
   },
   {
@@ -967,14 +1032,34 @@
    },
    "length": 7,
    "clue": {
-    "text": "Hemp rot (anag sossing.)",
+    "text": "Hemp rot (anag.)",
     "enumeration": "7"
    },
    "solution": "MORPETH",
-   "annotationWithheld": {
-    "why": "'Hemp rot (anag sossing.)': the stray 'sossing' has run in from another clue, and no scan is held to read the print from",
-    "clue": "Hemp rot (anag sossing.)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 10,
+       "note": "'anag.' is short for anagram, a plain instruction to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hemp rot",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Nothing in the clue defines the answer, as was common in the 1930s: it is a market town in Northumberland, in the north-east of England."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1028,14 +1113,44 @@
    },
    "length": 4,
    "clue": {
-    "text": "Nothing beyond six",
+    "text": "Nothing beyond sixpence",
     "enumeration": "4"
    },
    "solution": "OVID",
-   "annotationWithheld": {
-    "why": "'Nothing beyond six' is cut short: O + VI leaves the D unexplained, and the lost word is probably the 'pence' that strayed into 11-across, but no scan is held to confirm it",
-    "clue": "Nothing beyond six",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "beyond",
+       "at": 8,
+       "note": "beyond means on the far side of, so it fixes the order in which the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nothing",
+       "at": 0,
+       "gives": "O",
+       "note": "nothing is zero, written as the letter O"
+      },
+      {
+       "words": "sixpence",
+       "at": 15,
+       "gives": "VID",
+       "note": "VI is six in Roman numerals and D is the old British abbreviation for a penny"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a sixpenny coin to their name and no more.",
+     "walkthrough": "The clue has no definition: the answer is the Roman poet who wrote the Metamorphoses. D for a penny comes from the Latin denarius."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sixpence"
+    }
    }
   },
   {
@@ -1095,14 +1210,36 @@
    },
    "length": 4,
    "clue": {
-    "text": "The spirit of the",
+    "text": "The spirit of the Navy",
     "enumeration": "4"
    },
    "solution": "GROG",
-   "annotationWithheld": {
-    "why": "'The spirit of the' is cut short: the noun after 'the' (perhaps Navy) is lost and no scan is held",
-    "clue": "The spirit of the",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The spirit of the Navy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The spirit of the Navy",
+       "at": 0,
+       "note": "'spirit' can be morale, but it is also strong drink, such as sailors were once given"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a tribute to naval morale, but the spirit is for drinking. British sailors received a daily ration of rum and water.",
+     "definitionFit": "Rum diluted with water was the traditional drink of British sailors."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spirit"
+    }
    }
   },
   {
@@ -1203,14 +1340,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "\"Journey's End an army\"",
+    "text": "\"Journey's End\"",
     "enumeration": "7"
    },
    "solution": "STATION",
-   "annotationWithheld": {
-    "why": "'\"Journey's End an army\"': the stray words 'an army' have run in from 14-across, and no scan is held to read the print from",
-    "clue": "\"Journey's End an army\"",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Journey's End",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Journey's End",
+       "at": 1,
+       "note": "the quotation marks suggest a title, but the words can be taken literally, as where a traveller gets off"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The quotation marks point to R. C. Sherriff's First World War play of 1928, Journey's End. Ignore the theatre and think of a train passenger.",
+     "definitionFit": "A railway trip finishes when the train pulls in at one of these."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "End"
+    }
    }
   },
   {
@@ -1271,14 +1430,36 @@
    },
    "length": 13,
    "clue": {
-    "text": "Not much, though these parallel bars it might take a crane to lift it",
+    "text": "Not much, though it might take a crane to lift it",
     "enumeration": "13"
    },
    "solution": "FEATHERWEIGHT",
-   "annotationWithheld": {
-    "why": "'Not much, though these parallel bars it might take a crane to lift it': the stray words 'these parallel bars' have run in from 18-across, and no scan is held to read the print from",
-    "clue": "Not much, though these parallel bars it might take a crane to lift it",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not much, though it might take a crane to lift it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not much, though it might take a crane to lift it",
+       "at": 0,
+       "note": "a crane lifts heavy loads, but it is also a bird, whose plumage weighs hardly anything"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Something needing a crane should be enormous, which clashes with 'Not much'. Make the crane a long-legged bird and the contradiction goes.",
+     "definitionFit": "It describes something very light, and plumes are just what a bird such as a crane carries aloft."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "crane"
+    }
    }
   }
  ]
