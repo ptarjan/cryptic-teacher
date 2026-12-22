@@ -21,7 +21,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -635,7 +636,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "None around Brown is first in the second quarter list",
+    "text": "None around Brown is first in the list",
     "enumeration": "6,3",
     "separators": [
      {
@@ -645,11 +646,44 @@
     ]
    },
    "solution": "NUMBERONE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'None around Brown is first in the second quarter list'. The words 'second quarter' are stray text from a neighbouring column (the same two words also break up the Milton quotation at 24 across); the definition should be 'first in the list'. No scan exists to read the clue from.",
-    "clue": "None around Brown is first in the second quarter list",
-    "answer": "NUMBERONE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "first in the list",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 5,
+       "note": "around means on both sides, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "None",
+       "at": 0
+      },
+      {
+       "words": "Brown",
+       "at": 12,
+       "gives": "UMBER",
+       "note": "umber is a brown earth used as a pigment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody near Brown stands higher on the list.",
+     "walkthrough": "'Brown' looks like a surname because of its capital, but it is the colour.",
+     "definitionFit": "The item at the head of any ranking carries the figure 1."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Brown"
+    }
    }
   },
   {
@@ -1240,15 +1274,35 @@
    },
    "length": 9,
    "clue": {
-    "text": "\"To sport with — in the second quarter shade \" (Milton)",
+    "text": "\"To sport with — in the shade\" (Milton)",
     "enumeration": "9"
    },
    "solution": "AMARYLLIS",
-   "annotationWithheld": {
-    "why": "Clue as held: '\"To sport with — in the second quarter shade \" (Milton)'. The words 'second quarter' are stray text from a neighbouring column (they also break up 11 across); Milton's line in Lycidas ends 'in the shade'. No scan exists to read the clue from.",
-    "clue": "\"To sport with — in the second quarter shade \" (Milton)",
-    "answer": "AMARYLLIS",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"To sport with — in the shade\" (Milton)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"To sport with — in the shade\" (Milton)",
+       "at": 0,
+       "note": "a quotation with one word left out: the poet names a shepherdess with whom others idle away their time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet thinks of idling under the trees with a companion.",
+     "walkthrough": "The line is from John Milton's elegy 'Lycidas' (1637); the name is a shepherdess's in classical pastoral verse, and also a flower's.",
+     "definitionFit": "It is the missing name in Milton's line, that of a country girl from pastoral poetry."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {

@@ -93,7 +93,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1230,14 +1231,63 @@
    },
    "length": 6,
    "clue": {
-    "text": "Fifty-nine Eire endlessly cordial",
+    "text": "Fifty-nine in Eire endlessly cordial",
     "enumeration": "6"
    },
    "solution": "ELIXIR",
-   "annotationWithheld": {
-    "why": "'Fifty-nine Eire endlessly cordial': ELIXIR is LIX (59) inside EIR (Eire without its last letter), but the clue as held has no word signalling the insertion; an 'in' may have been lost in the scan.",
-    "clue": "Fifty-nine Eire endlessly cordial",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cordial",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endlessly",
+         "at": 19,
+         "note": "endlessly means without its end, so the last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Eire",
+         "at": 14
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "Fifty-nine",
+       "at": 0,
+       "gives": "LIX",
+       "note": "LIX is 59 in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fifty-nine people in Ireland are warm and friendly without ever stopping.",
+     "walkthrough": "'Cordial' looks like an adjective meaning friendly, but here it is a noun, a drink taken as a tonic.",
+     "definitionFit": "Both words name a sweetened, strengthening drink taken as a medicine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cordial"
+    }
    }
   },
   {

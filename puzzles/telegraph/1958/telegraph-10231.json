@@ -84,11 +84,17 @@
     "answer": "STANDEASY",
     "sure": 98,
     "flag": false
+   },
+   "20-across": {
+    "answer": "RETURNS",
+    "sure": 93,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -777,14 +783,47 @@
    },
    "length": 3,
    "clue": {
-    "text": "Clasping without any cling, but REUNION venomous",
+    "text": "Clasping without any cling, but venomous",
     "enumeration": "3"
    },
    "solution": "ASP",
-   "annotationWithheld": {
-    "why": "Held as 'Clasping without any cling, but REUNION venomous': cl-ASP-ing less CLING gives ASP, but the defining words are garbled by OCR (REUNION) and no scan gives what was printed",
-    "clue": "Clasping without any cling, but REUNION venomous",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "venomous",
+      "at": 32,
+      "note": "an adjective in the clue, standing for a creature of that kind"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without any",
+       "at": 9,
+       "note": "without any means lacking, so some letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Clasping",
+       "at": 0
+      },
+      {
+       "words": "cling",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's embrace has no real grip to it, yet it is full of poison.",
+     "walkthrough": "The letters to be lost are not all together in 'Clasping': some go from the front and the rest from the back.",
+     "definitionFit": "This small snake, said to have killed Cleopatra, has a poisonous bite."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Clasping"
+    }
    }
   },
   {
@@ -940,14 +979,32 @@
    },
    "length": 7,
    "clue": {
-    "text": "Formal reports not without profit leir operational air",
+    "text": "Formal reports not without profit",
     "enumeration": "7"
    },
    "solution": "RETURNS",
-   "annotationWithheld": {
-    "why": "Held as 'Formal reports not without profit leir operational air': the tail is OCR garble and no scan gives the printed words",
-    "clue": "Formal reports not without profit leir operational air",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Formal reports",
+      "at": 0,
+      "meaning": "official statements sent in, such as those made for income tax"
+     },
+     {
+      "text": "not without profit",
+      "at": 15,
+      "meaning": "the double negative means that there are gains coming back on an investment"
+     }
+    ],
+    "explanation": {
+     "surface": "Official accounts turn out to be worth the trouble of reading.",
+     "walkthrough": "'Not without profit' is a roundabout way of saying that there are gains, and it is the gains that are wanted.",
+     "definitionFit": "Tax statements are official submissions, and the yields on an investment are its gains."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "profit"
+    }
    }
   },
   {

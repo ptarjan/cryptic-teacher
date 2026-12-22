@@ -107,7 +107,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -327,14 +328,56 @@
    },
    "length": 4,
    "clue": {
-    "text": "They are heard in table-turning, coming back in",
+    "text": "They are heard in table-turning, coming back in 10",
     "enumeration": "4"
    },
    "solution": "RAPS",
-   "annotationWithheld": {
-    "why": "'They are heard in table-turning, coming back in': the clue is cut short after 'in'; whatever comes back to give RAPS (SPAR, perhaps a reference to 10 across) is missing.",
-    "clue": "They are heard in table-turning, coming back in",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are heard in table-turning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "coming back",
+       "at": 33,
+       "note": "coming back means returning, so the letters are read in the opposite direction"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 45,
+         "note": "in means that the letters lie within a longer word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "10",
+         "at": 48,
+         "gives": "SPARKING",
+         "note": "10 points to the answer at 10 across, a word for boxing practice"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Spirits make themselves heard at a seance and return at ten o'clock.",
+     "walkthrough": "The 10 is a cross-reference to 10 across. Table-turning is the seance practice in which a table moves, supposedly pushed by spirits.",
+     "definitionFit": "Sharp knocks on the table were taken as messages from the dead at a seance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "10"
+    }
    }
   },
   {
