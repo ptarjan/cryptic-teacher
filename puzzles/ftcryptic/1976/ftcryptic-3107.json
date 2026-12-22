@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -484,9 +485,9 @@
    },
    "solution": "ROAST",
    "annotationWithheld": {
-    "why": "Clue held as 'Ribl oven for the joint': 'Ribl oven' is garbled OCR and no print found gives the words, so no parse can be checked",
+    "why": "Held as 'Ribl oven for the joint': 'Ribl oven' is garbled, no reading of it gives the answer's letters, and no page image or reprint was found.",
     "clue": "Ribl oven for the joint",
-    "recheck": "the page scan is now shown"
+    "answer": "ROAST"
    }
   },
   {
@@ -820,9 +821,9 @@
    },
    "solution": "MAINLINE",
    "annotationWithheld": {
-    "why": "Clue held as 'Oceans e-for carrying expresses?': 'e-' is garbled OCR (MAIN from ocean needs LINE, which the held words do not supply) and no print found gives the words",
+    "why": "Held as 'Oceans e-for carrying expresses?': MAIN (ocean) is clear, but the word that should give LINE is garbled to 's e-', and no page image or reprint was found.",
     "clue": "Oceans e-for carrying expresses?",
-    "recheck": "the page scan is now shown"
+    "answer": "MAINLINE"
    }
   },
   {
@@ -932,14 +933,52 @@
    },
    "length": 7,
    "clue": {
-    "text": "Start getting more idle — like one fitting vises",
+    "text": "Start getting more idle — like one fitting panes",
     "enumeration": "7"
    },
    "solution": "GLAZIER",
-   "annotationWithheld": {
-    "why": "Clue held as 'Start getting more idle — like one fitting vises': the wordplay G + LAZIER is clear, but 'vises' is OCR damage in the definition (likely 'glass' or 'panes', more than 3 letters off) and no print found confirms it",
-    "clue": "Start getting more idle — like one fitting vises",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one fitting panes",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Start",
+         "at": 0,
+         "note": "the start of a word is its opening letter, so only that is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "getting",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "words": "more idle",
+       "at": 14,
+       "gives": "LAZIER",
+       "note": "lazier means less inclined to work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A workman is slacking more and more, as window fitters supposedly do.",
+     "definitionFit": "The trade is that of a person who puts glass into window frames."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Start"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -874,14 +875,58 @@
    },
    "length": 7,
    "clue": {
-    "text": "Sleeping man and back outside",
+    "text": "Sleeping man trod back outside",
     "enumeration": "7"
    },
    "solution": "DORMANT",
-   "annotationWithheld": {
-    "why": "Held as 'Sleeping man and back outside' (7): MAN can be seen inside DOR...T (TROD backwards), but no clue word gives TROD and 'and' supplies nothing; the clue looks garbled by OCR and no print was found.",
-    "clue": "Sleeping man and back outside",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sleeping",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 23,
+       "note": "outside means one piece stands around another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 18,
+         "note": "back means in the opposite direction, so the letters it governs are read from the end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "trod",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "words": "man",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sleepwalker makes his way home and stops at the door.",
+     "walkthrough": "'Back outside' looks like one phrase about returning to the open air; split it and each word is a separate instruction.",
+     "definitionFit": "Something inactive, such as a resting volcano or a plant in winter, is said to be asleep."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {

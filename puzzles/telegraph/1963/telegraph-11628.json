@@ -61,7 +61,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1087,10 +1088,52 @@
     "enumeration": "4"
    },
    "solution": "TONE",
-   "annotationWithheld": {
-    "why": "'It helps to give an air which men get on the Continent': TONE (the paper's answer) fits 'give an air', but nothing accounts for 'which men get on the Continent'; the line may be misread.",
-    "clue": "It helps to give an air which men get on the Continent",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It helps to give an air",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "which",
+       "at": 24,
+       "note": "which points back to the thing being sought, the part still lacking from a longer word"
+      },
+      {
+       "text": "get",
+       "at": 34,
+       "note": "get means acquire, so the longer word is what results once this piece has been gained, and here it is taken away again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "on the Continent",
+       "at": 38,
+       "gives": "MENTONE",
+       "note": "Mentone is the Italian name, long used in English, of the French Riviera resort of Menton"
+      },
+      {
+       "words": "men",
+       "at": 30,
+       "gives": "MEN",
+       "note": "the word is used just as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Men who travel in Europe pick up a certain sophisticated manner.",
+     "walkthrough": "Work backwards: the 'men' joined to the answer would make a place on the Continent, the Riviera resort of Mentone.",
+     "definitionFit": "An air is a melody, and a musical sound of definite pitch helps to make one up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "air"
+    }
    }
   },
   {
