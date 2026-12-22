@@ -48,7 +48,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -939,14 +940,59 @@
    },
    "length": 8,
    "clue": {
-    "text": "Artiste put out about CHESS English writing",
+    "text": "Artiste put out about English writing",
     "enumeration": "8"
    },
    "solution": "TREATISE",
-   "annotationWithheld": {
-    "why": "Held as: Artiste put out about CHESS English writing. The stray word CHESS is a neighbouring column heading read into the clue by OCR; no scan is cached to confirm the printed text (likely: Artiste put out about English writing).",
-    "clue": "Artiste put out about CHESS English writing",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "writing",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 16,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "put out",
+         "at": 8,
+         "note": "put out can mean dislocated, so the letters it applies to are disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Artiste",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "English",
+       "at": 22,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An annoyed performer objects to the way something has been written.",
+     "walkthrough": "'Put out' reads as annoyed, and 'about' as the cause of the annoyance; each is really an instruction.",
+     "definitionFit": "It is a formal written work dealing with one subject at length."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -1066,14 +1112,62 @@
    },
    "length": 6,
    "clue": {
-    "text": "19 I believe there's a hold- ALWAYS up south of centre of Luton",
+    "text": "I believe there's a hold-up south of centre of Luton",
     "enumeration": "6"
    },
    "solution": "THEIST",
-   "annotationWithheld": {
-    "why": "Held as: 19 I believe there's a hold- ALWAYS up south of centre of Luton. The stray 19 and ALWAYS are page furniture read into the clue by OCR; no scan is cached to confirm the printed text (likely: I believe there's a hold-up south of centre of Luton).",
-    "clue": "19 I believe there's a hold- ALWAYS up south of centre of Luton",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I believe",
+      "at": 0,
+      "note": "the phrase is spoken by someone who declares a faith"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "south of",
+       "at": 28,
+       "note": "in a down entry, south of means lower in the grid, so one piece goes beneath another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "centre of",
+         "at": 37,
+         "note": "the centre of a word is the letter standing at its midpoint"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Luton",
+         "at": 47
+        }
+       ]
+      },
+      {
+       "words": "a hold-up",
+       "at": 18,
+       "gives": "HEIST",
+       "note": "a hold-up can be an armed robbery"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver suspects traffic is stuck just below a Bedfordshire town.",
+     "walkthrough": "Luton is a town north of London, so the clue sounds like a traffic report; the hold-up is a robbery.",
+     "definitionFit": "Someone who says 'I believe' is professing faith in a god."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hold-up"
+    }
    }
   },
   {

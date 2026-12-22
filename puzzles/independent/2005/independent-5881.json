@@ -33,7 +33,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -932,14 +933,42 @@
    },
    "length": 9,
    "clue": {
-    "text": "Complaint made with NELSON U G E R D care given after SMASH disturbance",
+    "text": "Complaint made with care given after disturbance",
     "enumeration": "9"
    },
    "solution": "GRIEVANCE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Complaint made with NELSON U G E R D care given after SMASH disturbance': stray OCR text ('NELSON U G E R D', 'SMASH') inside it and no scan; probably 'Complaint made with care given after disturbance', anagram of CARE GIVEN.",
-    "clue": "Complaint made with NELSON U G E R D care given after SMASH disturbance",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Complaint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "after disturbance",
+       "at": 31,
+       "note": "a disturbance upsets the order of things, so the letters end up rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "care given",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient objects to treatment received following an upset.",
+     "walkthrough": "'Care given' sounds like nursing, but the two words are only raw letters.",
+     "definitionFit": "It is a cause for protest, or the protest made about it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "care"
+    }
    }
   },
   {
@@ -1037,14 +1066,51 @@
    },
    "length": 7,
    "clue": {
-    "text": "Old city in part Glimpse of France, not tasteless",
+    "text": "Old city in part of France, not tasteless",
     "enumeration": "7"
    },
    "solution": "SAVOURY",
-   "annotationWithheld": {
-    "why": "Clue held as 'Old city in part Glimpse of France, not tasteless': stray OCR word 'Glimpse' splits 'part of France' and no scan; probably UR in SAVOY, definition 'not tasteless'.",
-    "clue": "Old city in part Glimpse of France, not tasteless",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not tasteless",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "part of France",
+       "at": 12,
+       "gives": "SAVOY",
+       "note": "Savoy is a region in the French Alps"
+      },
+      {
+       "words": "Old city",
+       "at": 0,
+       "gives": "UR",
+       "note": "Ur was an ancient city of Mesopotamia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A historic French town that has some style.",
+     "walkthrough": "'Not tasteless' suggests elegance, but the taste is on the tongue. Ur, in modern Iraq, is a favourite ancient city of setters.",
+     "definitionFit": "Food that is not tasteless has flavour, often a salty or spicy one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tasteless"
+    }
    }
   },
   {

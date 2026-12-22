@@ -60,7 +60,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1009,15 +1010,54 @@
    },
    "length": 9,
    "clue": {
-    "text": "Is spread all over the",
+    "text": "Is spread all over the place and left, in this?",
     "enumeration": "9",
     "countFrom": "grid"
    },
    "solution": "DISPERSAL",
-   "annotationWithheld": {
-    "why": "Clue held as 'Is spread all over the' is cut short: IS SPREAD anagrams to eight of the nine letters, but the words giving the final L and the definition are missing.",
-    "clue": "Is spread all over the",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is spread all over the place and left, in this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "all over the place",
+         "at": 10,
+         "note": "all over the place means in disorder, so the letters are scattered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Is spread",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "left",
+       "at": 33,
+       "gives": "L"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Something is scattered everywhere and abandoned.",
+     "walkthrough": "The whole clue is both the wordplay and the definition: 'in this' points at the answer, a scattering.",
+     "definitionFit": "When things are scattered widely and left there, this is the process."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
