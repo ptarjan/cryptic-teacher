@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -237,7 +238,7 @@
    },
    "length": 5,
    "clue": {
-    "text": "Ulster Unionist, hard about of agreement, gives sort of agreement",
+    "text": "Ulster Unionist, hard about hospitals, gives a sort of agreement",
     "enumeration": "2-3",
     "separators": [
      {
@@ -247,11 +248,57 @@
     ]
    },
    "solution": "UHHUH",
-   "annotationWithheld": {
-    "why": "'Ulster Unionist, hard about of agreement, gives sort of agreement': the words 'hard about of agreement' are garbled (a word is lost or 'of agreement' is a stray repeat), and what is left gives only U, U and one H, not the three Hs needed. No scan, and a search found no other print.",
-    "clue": "Ulster Unionist, hard about of agreement, gives sort of agreement",
-    "answer": "UHHUH",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a sort of agreement",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 22,
+         "note": "about can mean surrounding, so one part goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ulster Unionist",
+         "at": 0,
+         "gives": "UU",
+         "note": "UU is the abbreviation for Ulster Unionist, a Northern Irish party label"
+        },
+        {
+         "words": "hospitals",
+         "at": 28,
+         "gives": "HH",
+         "note": "H is the map and road-sign abbreviation for hospital, and the plural gives two"
+        }
+       ]
+      },
+      {
+       "words": "hard",
+       "at": 17,
+       "gives": "H",
+       "note": "H is the abbreviation for hard, as on pencils"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tough Northern Irish politician reaches a deal of some kind over health care.",
+     "walkthrough": "An Ulster Unionist is a Northern Irish politician who supports the union with Britain.",
+     "definitionFit": "It is an informal grunt meaning yes, so it expresses assent."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "agreement"
+    }
    }
   },
   {
@@ -1573,15 +1620,32 @@
    },
    "length": 8,
    "clue": {
-    "text": "Battery operated, not",
+    "text": "Battery operated, not depending on string?",
     "enumeration": "8"
    },
    "solution": "CORDLESS",
-   "annotationWithheld": {
-    "why": "'Battery operated, not' (8): the clue stops after 'not', so the words that should follow it are missing. 'Battery operated' defines the answer, but 'not' alone cannot give CORD + LESS. No scan, and a search found no other print.",
-    "clue": "Battery operated, not",
-    "answer": "CORDLESS",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Battery operated",
+      "at": 0,
+      "meaning": "running on its own power, with no lead to the mains"
+     },
+     {
+      "text": "not depending on string",
+      "at": 18,
+      "meaning": "taken literally: having no twine to hang from or be tied with"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Depending' keeps its old literal sense of hanging, and the electric lead is swapped for a piece of twine.",
+     "definitionFit": "A battery-powered tool needs no electric lead, and something without twine does not hang from it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "depending"
+    }
    }
   }
  ]

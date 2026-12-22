@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -378,15 +379,59 @@
    },
    "length": 8,
    "clue": {
-    "text": "I have to leave!",
+    "text": "Devon town lies in a certain direction: I have to leave!",
     "enumeration": "8"
    },
    "solution": "CREDITON",
-   "annotationWithheld": {
-    "why": "The clue as held is only 'I have to leave!', which is cut short: the words defining the Devon town and the rest of the anagram fodder (perhaps 'direction' losing its I) are missing, and no scan or reprint was found.",
-    "clue": "I have to leave!",
-    "answer": "CREDITON",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Devon town",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "lies in a certain",
+       "at": 11,
+       "note": "this says the result is to be found in some particular version, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "have to leave",
+         "at": 42,
+         "note": "having to leave means going away, so something is taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "direction",
+         "at": 29
+        },
+        {
+         "words": "I",
+         "at": 40,
+         "gives": "I"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor to the West Country knows which way the place is but must be off.",
+     "walkthrough": "The anagram signal is a loose one: the town 'lies in a certain' form of the next word. Devon is a county in south-west England.",
+     "definitionFit": "It is a real market town a few miles north-west of Exeter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "direction"
+    }
    }
   },
   {
@@ -398,15 +443,56 @@
    },
    "length": 8,
    "clue": {
-    "text": "Bo' approaches minor ordeal with the most amiable expression.",
+    "text": "Bob approaches a minor ordeal with the most amiable expression.",
     "enumeration": "8"
    },
    "solution": "SWEETEST",
-   "annotationWithheld": {
-    "why": "The clue as held begins \"Bo' approaches minor ordeal\"; 'minor ordeal' gives WEE TEST, but the garbled \"Bo'\" does not account for the opening S, and no scan or reprint was found to show the printed word.",
-    "clue": "Bo' approaches minor ordeal with the most amiable expression.",
-    "answer": "SWEETEST",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with the most amiable expression",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "approaches",
+       "at": 4,
+       "note": "approaches means comes up to, so one part is set next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bob",
+       "at": 0,
+       "gives": "S",
+       "note": "a bob was slang for a shilling, abbreviated to S in old British money"
+      },
+      {
+       "words": "a minor",
+       "at": 15,
+       "gives": "WEE",
+       "note": "wee is a chiefly Scottish word for small or minor"
+      },
+      {
+       "words": "ordeal",
+       "at": 23,
+       "gives": "TEST",
+       "note": "a test can be a trying experience"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Bob faces a small trial with a friendly smile.",
+     "walkthrough": "'Bob' looks like a man's name; it is the old British shilling, written s.",
+     "definitionFit": "Someone wearing the kindest, most charming look could be described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bob"
+    }
    }
   },
   {
@@ -514,15 +600,69 @@
    },
    "length": 7,
    "clue": {
-    "text": "Conciliate a particular locality a town initially.",
+    "text": "Conciliate a particular locality including a town initially.",
     "enumeration": "7"
    },
    "solution": "PLACATE",
-   "annotationWithheld": {
-    "why": "The clue as held, 'Conciliate a particular locality a town initially', needs PLACE (a particular locality) round A + T, but no word in it signals the insertion; one seems to be missing, and no scan exists to restore it.",
-    "clue": "Conciliate a particular locality a town initially.",
-    "answer": "PLACATE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conciliate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "including",
+       "at": 33,
+       "note": "including means containing, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a particular locality",
+       "at": 11,
+       "gives": "PLACE",
+       "note": "a place is a particular spot or area"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 43,
+         "gives": "A"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "initially",
+           "at": 50,
+           "note": "initially means at the start, so only an opening letter is used"
+          }
+         ],
+         "parts": [
+          {
+           "words": "town",
+           "at": 45
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes peace with a district, starting with one of its towns.",
+     "definitionFit": "Both verbs mean to calm someone's anger or win them over."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "initially"
+    }
    }
   },
   {
@@ -534,15 +674,41 @@
    },
    "length": 6,
    "clue": {
-    "text": "Spread out in all languages. directions in a confusion of detail.",
+    "text": "Spread out in all directions in a confusion of detail.",
     "enumeration": "6"
    },
    "solution": "DILATE",
-   "annotationWithheld": {
-    "why": "The clue as held, 'Spread out in all languages. directions in a confusion of detail', has the stray word 'languages.' run into its definition; the anagram of DETAIL is sound but there is no scan to read the true wording from.",
-    "clue": "Spread out in all languages. directions in a confusion of detail.",
-    "answer": "DILATE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spread out in all directions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in a confusion of",
+       "at": 29,
+       "note": "confusion means disorder, so letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "detail",
+       "at": 47
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Too many small facts are scattered everywhere in a muddle.",
+     "definitionFit": "To widen or expand, as the pupils of the eyes do, is to spread outwards all round."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "detail"
+    }
    }
   },
   {
@@ -964,15 +1130,44 @@
    },
    "length": 6,
    "clue": {
-    "text": "Found in a glass, filled to the Sunday brim in Ireland? Yes and no!",
+    "text": "Found in a glass, filled to the brim in Ireland? Yes — and no!",
     "enumeration": "6"
    },
    "solution": "RIMINI",
-   "annotationWithheld": {
-    "why": "The clue as held, 'Found in a glass, filled to the Sunday brim in Ireland? Yes and no!', has the stray word 'Sunday' run into it; the hidden run in 'brim in Ireland' is sound but there is no scan to read the true wording from.",
-    "clue": "Found in a glass, filled to the Sunday brim in Ireland? Yes and no!",
-    "answer": "RIMINI",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Found in a glass, filled to the brim in Ireland? Yes — and no!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Found in",
+       "at": 0,
+       "note": "found in means lying within, so a run of letters is to be picked out of the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a glass, filled to the brim in Ireland",
+       "at": 9
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A drinker looks for something in a very full glass in an Irish bar.",
+     "walkthrough": "The closing 'Yes—and no!' is the setter's comment: the place is in the clue's words, but it is not in Ireland. It is a resort on Italy's Adriatic coast.",
+     "definitionFit": "The name can be found in the clue's wording, yes, but the town itself is an Italian seaside resort."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Ireland"
+    }
    }
   },
   {

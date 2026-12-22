@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -999,14 +1000,61 @@
    },
    "length": 8,
    "clue": {
-    "text": "Pastime for bone-carrier church in church",
+    "text": "Pastime for bone-carrier in church",
     "enumeration": "8"
    },
    "solution": "CRIBBAGE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Pastime for bone-carrier church in church': RIB + BAG (bone, carrier) in CE (church) gives the answer, so the first 'church' has no job and looks like an OCR duplicate; no scan to confirm.",
-    "clue": "Pastime for bone-carrier church in church",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pastime",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "in shows that some letters are placed within others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "church",
+       "at": 28,
+       "gives": "CE",
+       "note": "CE is the abbreviation for Church of England"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "bone",
+         "at": 12,
+         "gives": "RIB",
+         "note": "a rib is one of the bones of the chest"
+        },
+        {
+         "words": "carrier",
+         "at": 17,
+         "gives": "BAG",
+         "note": "a bag is used to carry things, as in carrier bag"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody who carries bones about has a hobby to follow at a place of worship.",
+     "walkthrough": "The hyphenated 'bone-carrier' must be split into two separate words. CE is the Church of England.",
+     "definitionFit": "It is a card game for passing the time, scored with pegs on a board."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "carrier"
+    }
    }
   },
   {
