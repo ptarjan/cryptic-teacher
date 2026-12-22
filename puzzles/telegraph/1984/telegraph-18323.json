@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1420,7 +1421,7 @@
    },
    "length": 13,
    "clue": {
-    "text": "Piece of' office equipment 1 — throw out before it can be 1. reconditioned",
+    "text": "Piece of office equipment I — throw out before it can be reconditioned",
     "enumeration": "6,7",
     "separators": [
      {
@@ -1430,10 +1431,72 @@
     ]
    },
    "solution": "FILINGCABINET",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Piece of' office equipment 1 — throw out before it can be 1. reconditioned'. OCR-garbled; parse appears to be I in FLING plus an anagram of IT CAN BE, but no container indicator survives in the printed text and no scan is available.",
-    "clue": "Piece of' office equipment 1 — throw out before it can be 1. reconditioned",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Piece of office equipment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 40,
+       "note": "before fixes the order, one piece coming ahead of the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 36,
+         "note": "out here means on the outside, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "throw",
+         "at": 30,
+         "gives": "FLING",
+         "note": "to fling something is to throw it with force"
+        },
+        {
+         "words": "I",
+         "at": 26
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "reconditioned",
+         "at": 57,
+         "note": "something reconditioned has been rebuilt, so the letters are put together afresh"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it can be",
+         "at": 47
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An impatient worker bins a machine that could still have been repaired.",
+     "walkthrough": "'Throw out' looks like one phrase meaning 'discard', but its two words do separate jobs.",
+     "definitionFit": "This is a set of deep drawers in which paper records are stored."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {

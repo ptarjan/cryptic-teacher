@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -542,9 +543,9 @@
    },
    "solution": "ENID",
    "annotationWithheld": {
-    "why": "Clue held as 'Eofin une English girl' is OCR garble for ENID; no reliable reading of the printed words recovers the wordplay.",
+    "why": "The scan reads 'Enfin une English girl' (4): 'English girl' defines the answer and 'une' gives I (one), but 'Enfin' would have to supply both END and the 'in' that places I inside it, one word doing two jobs.",
     "clue": "Eofin une English girl",
-    "recheck": "the page scan is now shown"
+    "answer": "ENID"
    }
   },
   {
@@ -1153,14 +1154,45 @@
    },
    "length": 4,
    "clue": {
-    "text": "Blimey, histen! Have heart!",
+    "text": "Blimey, listen! Have a heart!",
     "enumeration": "4"
    },
    "solution": "CORE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Blimey, histen! Have heart!' is OCR garble ('histen'); COR (blimey) is clear but the printed words do not yield the final E.",
-    "clue": "Blimey, histen! Have heart!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "heart",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CORE",
+     "indicators": [
+      {
+       "text": "listen",
+       "at": 8,
+       "note": "listen tells you to use your ears, so the word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Blimey",
+       "at": 0,
+       "gives": "COR",
+       "note": "'Cor!' is a British exclamation of surprise, like 'Blimey!'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone exclaims and begs to be heard with a little compassion.",
+     "walkthrough": "'Have a heart!' reads as a plea for mercy, but only the heart matters, as the central part of something. Both exclamations are British slang.",
+     "definitionFit": "The heart of a matter, or of an apple, is its central part."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heart"
+    }
    }
   },
   {

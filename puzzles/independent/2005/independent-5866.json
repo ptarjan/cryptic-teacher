@@ -48,7 +48,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -468,7 +469,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "Users — authors — get MONAS variant in this",
+    "text": "Users — authors — get variant in this",
     "enumeration": "6,9",
     "separators": [
      {
@@ -478,10 +479,48 @@
     ]
    },
    "solution": "ROGETSTHESAURUS",
-   "annotationWithheld": {
-    "why": "Held as \"Users — authors — get MONAS variant in this\": the anagram is users + authors + get, but 'MONAS' is OCR noise with no job, too long to repair without the scan (probably '... get variant in this').",
-    "clue": "Users — authors — get MONAS variant in this",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Users — authors — get variant in this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "variant",
+       "at": 22,
+       "note": "a variant is an altered form, so the letters are to be put into a different arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Users",
+       "at": 0
+      },
+      {
+       "words": "authors",
+       "at": 8
+      },
+      {
+       "words": "get",
+       "at": 18
+      }
+     ]
+    },
+    "spelling": "ROGET'S THESAURUS",
+    "andLit": true,
+    "explanation": {
+     "surface": "Writers and other users find an alternative version of something in here.",
+     "walkthrough": "The whole clue doubles as the definition: writers go to this reference book when they want a different word.",
+     "definitionFit": "Writers consult Peter Mark's famous reference book to find a synonym, a different way of saying something."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "variant"
+    }
    }
   },
   {
@@ -885,11 +924,6 @@
      "op": "charade",
      "indicators": [
       {
-       "text": "putting",
-       "at": 14,
-       "note": "putting tells you to place one piece in position"
-      },
-      {
        "text": "on",
        "at": 30,
        "note": "in a down clue on means above, so one piece sits on top of another"
@@ -897,10 +931,10 @@
      ],
      "parts": [
       {
-       "words": "blossom",
-       "at": 22,
+       "words": "putting blossom",
+       "at": 14,
        "gives": "PROSPER",
-       "note": "to blossom is to prosper or thrive"
+       "note": "to blossom is to thrive or do well; 'putting' only leads into it"
       },
       {
        "op": "first",
@@ -908,7 +942,7 @@
         {
          "text": "head of",
          "at": 33,
-         "note": "the head of a word is its first letter"
+         "note": "the head of a word is the letter at its very front"
         }
        ],
        "parts": [
@@ -922,6 +956,7 @@
     },
     "explanation": {
      "surface": "An actor in A Midsummer Night's Dream crowns the fairy king with flowers.",
+     "walkthrough": "'Blossom' looks like a flower for the fairy king's hair, but it is a verb here.",
      "definitionFit": "The exiled Duke of Milan in The Tempest is a character from one of the Bard's plays."
     },
     "features": {

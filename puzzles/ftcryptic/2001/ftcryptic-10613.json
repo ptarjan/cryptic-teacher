@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -846,14 +847,32 @@
    },
    "length": 8,
    "clue": {
-    "text": "Who had many adventures? (Sounds like \"you lessees' ultimately)",
+    "text": "Who had many adventures? (Sounds like \"you lessees\" ultimately)",
     "enumeration": "8"
    },
    "solution": "ODYSSEUS",
-   "annotationWithheld": {
-    "why": "clue as held: 'Who had many adventures? (Sounds like \"you lessees' ultimately)' is OCR-garbled, a quotation mark is unmatched and no reading of the bracket's words sounds like or builds the answer",
-    "clue": "Who had many adventures? (Sounds like \"you lessees' ultimately)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Who had many adventures",
+      "at": 0,
+      "meaning": "a Greek hero whose ten-year voyage home from Troy is told by Homer"
+     },
+     {
+      "text": "Sounds like \"you lessees\" ultimately",
+      "at": 26,
+      "meaning": "say 'you lessees' quickly to get Ulysses, the Roman name; ultimately, at the origin, he was a Greek"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The bracket gives a sound-alike of the hero's Latin name, and 'ultimately' sends you back to the Greek original.",
+     "definitionFit": "The hero of Homer's epic wandered for ten years, and the Romans knew the same man as Ulysses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "lessees"
+    }
    }
   },
   {

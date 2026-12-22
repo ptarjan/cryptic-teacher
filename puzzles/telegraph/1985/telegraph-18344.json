@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1274,14 +1275,59 @@
    },
    "length": 5,
    "clue": {
-    "text": "An Islamite artist with outstanding level of intelligence go after",
+    "text": "An Islamite artist with outstanding level of intelligence I go after",
     "enumeration": "5"
    },
    "solution": "IRAQI",
-   "annotationWithheld": {
-    "why": "Clue as held, 'An Islamite artist with outstanding level of intelligence go after', is garbled: RA (artist) and IQ (level of intelligence) are visible, but no reading of 'outstanding' and 'go after' builds I+RA+QI.",
-    "clue": "An Islamite artist with outstanding level of intelligence go after",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An Islamite",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "with outstanding",
+         "at": 19,
+         "note": "read outstanding as standing out: the second item stands outside the first, holding it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "level of intelligence",
+         "at": 36,
+         "gives": "IQ",
+         "note": "IQ, intelligence quotient, is a score of mental ability"
+        },
+        {
+         "words": "artist",
+         "at": 12,
+         "gives": "RA",
+         "note": "RA is a Royal Academician, a member of Britain's Royal Academy of Arts"
+        }
+       ]
+      },
+      {
+       "words": "I",
+       "at": 58
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brilliant Muslim painter attracts a devoted follower.",
+     "walkthrough": "'Outstanding' looks like praise for the painter, but it describes position.",
+     "definitionFit": "Most people of this Middle Eastern nationality are Muslims, so the definition works by example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outstanding"
+    }
    }
   },
   {
@@ -1293,14 +1339,78 @@
    },
    "length": 8,
    "clue": {
-    "text": "After leave I see about returning 1. maybe",
+    "text": "After leave I see about returning 1, maybe",
     "enumeration": "8"
    },
    "solution": "EQUITIES",
-   "annotationWithheld": {
-    "why": "Clue as held, 'After leave I see about returning 1. maybe', gives QUIT (leave) and SE(I)E reversed, but QUIT must go inside that reversed run after its first E and no word signals the insertion; 'After' does not, so the clue looks misprinted.",
-    "clue": "After leave I see about returning 1. maybe",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "1, maybe",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 18,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 24,
+         "note": "returning means going back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "see",
+         "at": 14,
+         "gives": "SEE",
+         "note": "the word see is used just as it is printed"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "After",
+         "at": 0,
+         "note": "after fixes the order, one piece following another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "leave",
+         "at": 6,
+         "gives": "QUIT",
+         "note": "to leave a job is to give it up"
+        },
+        {
+         "words": "I",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone back from a holiday thinks about coming home again.",
+     "walkthrough": "The final '1' is the clue number: 1 across in this puzzle is a kind of company stock.",
+     "definitionFit": "1 across names ordinary stock in a company, and this is another word for such holdings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leave"
+    }
    }
   },
   {
