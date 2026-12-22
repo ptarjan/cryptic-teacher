@@ -48,10 +48,18 @@
    "2-down": "RIO",
    "6-down": "EMEND",
    "23-down": "URSA"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "CURDSANDWHEY",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -63,7 +71,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "Serves art Having some relationship with but not quite the same thing as the Milky Way (three words)",
+    "text": "Having some relationship with but not quite the same thing as the Milky Way (three words)",
     "enumeration": "5,3,4",
     "separators": [
      {
@@ -77,10 +85,32 @@
     ]
    },
    "solution": "CURDSANDWHEY",
-   "annotationWithheld": {
-    "why": "Held as 'Serves art Having some relationship with but not quite the same thing as the Milky Way': the words 'Serves art' ran in from 14 across and there is no scan crop to read.",
-    "clue": "Serves art Having some relationship with but not quite the same thing as the Milky Way (three words)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having some relationship with but not quite the same thing as the Milky Way",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Having some relationship with but not quite the same thing as the Milky Way",
+       "at": 0,
+       "note": "the Milky Way is a band of stars, but here milky is literal, and way sounds like the liquid left when milk is separated"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Think of milk, not stars: 'Way' sounds like the watery part of separated milk, and the dish is what Miss Muffet ate in the nursery rhyme.",
+     "definitionFit": "It is a dish made from separated milk, so it is related to milk but not the same thing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Milky"
+    }
    }
   },
   {
@@ -277,14 +307,48 @@
    },
    "length": 5,
    "clue": {
-    "text": "You'll find me in by its consuming at the finish",
+    "text": "You'll find me in at the finish",
     "enumeration": "5"
    },
    "solution": "EMEND",
-   "annotationWithheld": {
-    "why": "Held as 'You'll find me in by its consuming at the finish': 'by its consuming' ran in from 1 down and may have replaced words of this clue; no scan crop to read.",
-    "clue": "You'll find me in by its consuming at the finish",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "You'll find",
+       "at": 0,
+       "note": "the solver is told that something is to be found within"
+      },
+      {
+       "text": "in at",
+       "at": 15,
+       "note": "one part is located inside another, as someone in at an event is there within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the finish",
+       "at": 21,
+       "gives": "END",
+       "note": "the finish is the end"
+      },
+      {
+       "words": "me",
+       "at": 12,
+       "gives": "ME"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A runner promises to be there when the race is over.",
+     "walkthrough": "No word defines the answer: old Times clues sometimes gave wordplay alone. The word means to correct a text."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "finish"
+    }
    }
   },
   {
@@ -340,10 +404,28 @@
     "enumeration": "8"
    },
    "solution": "STAYLACE",
-   "annotationWithheld": {
-    "why": "Held as 'An invitation to trimming not to go': the words are out of order ('An invitation not to go' is STAY, 'trimming' is LACE, parted by line mixing), and no scan crop to read.",
-    "clue": "An invitation to trimming not to go",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "STAY LACE",
+     "parts": [
+      {
+       "words": "An invitation to trimming not to go",
+       "at": 0,
+       "note": "the words are a request, addressed to a decorative edging, to remain where it is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone politely asks a decoration not to leave.",
+     "walkthrough": "No word defines the answer: old Times clues sometimes gave wordplay alone. It is a cord for fastening a corset."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "trimming"
+    }
    }
   },
   {
@@ -462,14 +544,34 @@
    },
    "length": 11,
    "clue": {
-    "text": "A dead sphere (aren't.)",
+    "text": "A dead sphere (anag.)",
     "enumeration": "11"
    },
    "solution": "SPEARHEADED",
-   "annotationWithheld": {
-    "why": "Held as 'A dead sphere (aren't.)': the label should be 'anag.' but the OCR misread is too large to repair without a scan, and no scan crop exists.",
-    "clue": "A dead sphere (aren't.)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 15,
+       "note": "this is the standard short form of anagram, telling you outright to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A dead sphere",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "No word defines the answer: old Times clues sometimes gave only the letters and a label. The word means led an attack."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -731,14 +833,40 @@
    },
    "length": 9,
    "clue": {
-    "text": "A cheap tense by characters that go the sound of it",
+    "text": "A cheap tense by the sound of it",
     "enumeration": "9"
    },
    "solution": "PENITENCE",
-   "annotationWithheld": {
-    "why": "Held as 'A cheap tense by characters that go the sound of it': 'characters that go' ran in from 9 across, splitting 'by the sound of it', with no scan crop to read.",
-    "clue": "A cheap tense by characters that go the sound of it",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PENITENCE",
+     "indicators": [
+      {
+       "text": "by the sound of it",
+       "at": 14,
+       "note": "this says to go by what is heard and not by how it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A cheap tense",
+       "at": 0,
+       "gives": "PENNYTENSE",
+       "note": "something cheap costs a penny, and the grammatical word is kept as it is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A verb form seems, from what one hears, to cost very little.",
+     "walkthrough": "No word defines the answer: old Times clues sometimes gave wordplay alone. The word means sorrow for having done wrong."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cheap"
+    }
    }
   },
   {
@@ -1013,14 +1141,34 @@
    },
    "length": 3,
    "clue": {
-    "text": "It has a trouble fakir",
+    "text": "It has a troublesome fakir",
     "enumeration": "3"
    },
-   "solution": "IDI",
-   "annotationWithheld": {
-    "why": "Held as 'It has a trouble fakir': garbled, and nothing in it yields IDI; no scan crop to read.",
-    "clue": "It has a trouble fakir",
-    "recheck": "the page scan is now shown"
+   "solution": "IPI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It has a troublesome fakir",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It has a troublesome fakir",
+       "at": 0,
+       "note": "a fakir is a Muslim holy man, and one from a village in Waziristan led a revolt against British rule in the 1930s"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This was topical when printed in 1938: the holy man, known by the name of his village, was leading a rebellion on the North-West Frontier of British India.",
+     "definitionFit": "It is the Waziristan village whose fakir led tribal resistance to the British from 1936."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
