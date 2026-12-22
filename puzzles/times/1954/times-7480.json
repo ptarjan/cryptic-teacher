@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -258,8 +259,9 @@
    },
    "solution": "ORAN",
    "annotationWithheld": {
-    "why": "Zero not allowed here (4) for ORAN: zero gives O, but no reading found for 'not allowed' as RAN or for a definition of the Algerian port",
-    "clue": "Zero not allowed here"
+    "why": "The scan reads 'Zero not allowed here (4)', as held: 'Zero' gives O, but no reading of 'not allowed' gives RAN and only 'here' could point to the Algerian port, so no parse was found",
+    "clue": "Zero not allowed here",
+    "answer": "ORAN"
    }
   },
   {
@@ -519,9 +521,30 @@
     "enumeration": "8"
    },
    "solution": "UTRICLES",
-   "annotationWithheld": {
-    "why": "Tie curls (anag.) (8) for UTRICLES: the clue is anagram fodder and label only, with no clue word defining the answer and no preamble to define it",
-    "clue": "Tie curls (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "anag. is the short form of anagram, an open instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tie curls",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only letters and a label, with no definition. The answer is a botanical and anatomical word for small sacs."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -638,9 +661,34 @@
     "enumeration": "4"
    },
    "solution": "COCO",
-   "annotationWithheld": {
-    "why": "Company double (4) for COCO: CO twice, but no clue word defines the answer and there is no preamble to define it",
-    "clue": "Company double"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "repeat",
+     "indicators": [
+      {
+       "text": "double",
+       "at": 8,
+       "note": "double means two times over, so the piece is written out twice"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Company",
+       "at": 0,
+       "gives": "CO",
+       "note": "Co. is the abbreviation for company in business names"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two actors look alike in a theatre troupe.",
+     "walkthrough": "The clue has no definition: both words are wordplay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "double"
+    }
    }
   },
   {
@@ -759,9 +807,43 @@
     "enumeration": "8"
    },
    "solution": "BIGAMIST",
-   "annotationWithheld": {
-    "why": "Large before a fog (8) for BIGAMIST: BIG + A + MIST, but no clue word defines the answer and there is no preamble to define it",
-    "clue": "Large before a fog"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 6,
+       "note": "before means in front of, so this piece comes ahead of the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Large",
+       "at": 0,
+       "gives": "BIG",
+       "note": "big means large"
+      },
+      {
+       "words": "a",
+       "at": 13
+      },
+      {
+       "words": "fog",
+       "at": 15,
+       "gives": "MIST",
+       "note": "a mist is a thin fog"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something huge looms up in front of a bank of cloud.",
+     "walkthrough": "The clue has no definition: all its words are wordplay."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -866,9 +948,40 @@
     "enumeration": "4"
    },
    "solution": "AMOK",
-   "annotationWithheld": {
-    "why": "All right next morning (4) for AMOK: AM + OK, but no clue word defines the answer and there is no preamble to define it",
-    "clue": "All right next morning"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "next",
+       "at": 10,
+       "note": "next means following on, so one piece comes straight after another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "morning",
+       "at": 15,
+       "gives": "AM",
+       "note": "a.m. is the abbreviation for the hours before noon"
+      },
+      {
+       "words": "All right",
+       "at": 0,
+       "gives": "OK",
+       "note": "OK means all right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has recovered by the following day.",
+     "walkthrough": "'Next morning' reads as the day after, but 'next' only fixes the order. The clue has no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "next"
+    }
    }
   },
   {
@@ -934,9 +1047,39 @@
     "enumeration": "6"
    },
    "solution": "MORASS",
-   "annotationWithheld": {
-    "why": "Supplicate in writings (6) for MORASS: ORA in MSS, but no clue word defines the answer and there is no preamble to define it",
-    "clue": "Supplicate in writings"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in means within, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "writings",
+       "at": 14,
+       "gives": "MSS",
+       "note": "MSS is the abbreviation for manuscripts"
+      },
+      {
+       "words": "Supplicate",
+       "at": 0,
+       "gives": "ORA",
+       "note": "ora is the Latin command 'pray', as in 'ora pro nobis' (pray for us)"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody begs for something by letter.",
+     "walkthrough": "The clue has no definition. 'Supplicate' needs the Latin word for 'pray', familiar from the motto 'ora et labora'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1047,10 +1190,40 @@
     "enumeration": "8"
    },
    "solution": "ANDORRAN",
-   "annotationWithheld": {
-    "why": "Doubled after a common alternative term in a statement (8) for ANDORRAN: AND/OR + RAN, but no clue word defines the answer and there is no preamble to define it",
-    "clue": "Doubled after a common alternative term in a statement",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 8,
+       "note": "after means following, so this piece comes behind the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a common alternative term in a statement",
+       "at": 14,
+       "gives": "ANDOR",
+       "note": "and/or is often written in statements to offer alternatives"
+      },
+      {
+       "words": "Doubled",
+       "at": 0,
+       "gives": "RAN",
+       "note": "to double is to go at a run, as in the army order 'at the double'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something was made twice as big following a usual phrase in a declaration.",
+     "walkthrough": "'Doubled' suggests something said twice, but it is the military sense of moving at a run. The clue has no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Doubled"
+    }
    }
   },
   {

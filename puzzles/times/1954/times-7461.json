@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -82,7 +83,6 @@
      "definitionFit": "The bobolink is a North American songbird of the blackbird family."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "missing"
     }
@@ -130,7 +130,6 @@
      "definitionFit": "Bow-wow is nursery language for a dog, the pet the song's child is denied."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -180,7 +179,6 @@
      "definitionFit": "A bangle is a rigid bracelet worn purely as ornament."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Letter"
     }
@@ -222,7 +220,6 @@
      "definitionFit": "A limited company caps its shareholders' liability; a limited train stops at few stations."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "company"
@@ -264,7 +261,6 @@
      "definitionFit": "Pepys wrote of 'pretty, witty Nell' Gwyn, the Restoration actress."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -299,7 +295,6 @@
      "definitionFit": "A pom-pom is a quick-firing automatic cannon; poms are Pomeranians, so two of them are dogs."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "dogs"
@@ -342,7 +337,6 @@
      "definitionFit": "Willems, the hero of An Outcast of the Islands, is a man cast off by society."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "insular"
@@ -385,7 +379,6 @@
      "definitionFit": "A partisan is a committed supporter of a party or cause, though the clue only plays on its letters."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -399,13 +392,54 @@
    },
    "length": 8,
    "clue": {
-    "text": "Broken. lute dropped in an old lake",
+    "text": "Broken lute dropped in an old lake",
     "enumeration": "8"
    },
    "solution": "MULETEER",
-   "annotationWithheld": {
-    "why": "Broken lute dropped in an old lake: wordplay is the anagram of LUTE inside MEER, but no clue word defines a mule driver",
-    "clue": "Broken. lute dropped in an old lake"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "dropped in",
+       "at": 12,
+       "note": "something dropped in lands inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an old lake",
+       "at": 23,
+       "gives": "MEER",
+       "note": "meer is an old spelling of mere, a lake"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Broken",
+         "at": 0,
+         "note": "broken means no longer in one piece, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lute",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A damaged musical instrument is thrown into ancient waters.",
+     "walkthrough": "The clue has no definition. 'Old' points to an old spelling of the lake."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "old"
+    }
    }
   },
   {
@@ -443,7 +477,6 @@
      "definitionFit": "The line ends with a building whose sails turn in the breeze to grind corn, the missing word."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -461,9 +494,52 @@
     "enumeration": "6"
    },
    "solution": "STEROL",
-   "annotationWithheld": {
-    "why": "Let us return, there's an alternative interruption: wordplay rev(LETS with OR inside) gives the letters, but no clue word defines a steroid alcohol",
-    "clue": "Let us return, there's an alternative interruption"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "return",
+       "at": 7,
+       "note": "to return is to go back, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "interruption",
+         "at": 38,
+         "note": "an interruption breaks into something, so one piece is set within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Let us",
+         "at": 0,
+         "gives": "LETS",
+         "note": "let us is commonly shortened to let's"
+        },
+        {
+         "words": "there's an alternative",
+         "at": 15,
+         "gives": "OR",
+         "note": "or is the word that introduces an alternative"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone suggests going back because a different disturbance has come up.",
+     "walkthrough": "'Return' acts on everything once the interruption has been made. The clue has no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
    }
   },
   {
@@ -501,7 +577,6 @@
      "definitionFit": "Caliban, Prospero's slave in The Tempest, is the witch Sycorax's son."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -549,7 +624,6 @@
      "definitionFit": "Young owls are covered in down and feathers."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Feathery"
     }
@@ -603,7 +677,6 @@
      "definitionFit": "A cabalist is a member of a secret faction, a plotter given to scheming."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "intriguing"
     }
@@ -622,9 +695,33 @@
     "enumeration": "7"
    },
    "solution": "VIKINGS",
-   "annotationWithheld": {
-    "why": "Six monarchs: wordplay VI + KINGS gives the letters, but no clue word defines Norse raiders",
-    "clue": "Six monarchs"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Six",
+       "at": 0,
+       "gives": "VI",
+       "note": "VI is six in Roman numerals"
+      },
+      {
+       "words": "monarchs",
+       "at": 4,
+       "gives": "KINGS",
+       "note": "kings are monarchs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Half a dozen crowned heads are gathered.",
+     "walkthrough": "The clue has no definition: both words are wordplay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Six"
+    }
    }
   },
   {
@@ -640,9 +737,32 @@
     "enumeration": "12"
    },
    "solution": "ADMINISTRATE",
-   "annotationWithheld": {
-    "why": "It makes Marie distant: a reverse anagram (the answer's letters rearrange into MARIE DISTANT) with no clue word defining the answer",
-    "clue": "It makes Marie distant"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It makes",
+       "at": 0,
+       "note": "it makes says that the answer can be turned into these words, so the same letters are in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Marie distant",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something causes a woman to become cold and aloof.",
+     "walkthrough": "The clue works from the answer outwards: rearranged, the answer makes the last two words. Nothing defines it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "distant"
+    }
    }
   },
   {
@@ -681,7 +801,6 @@
      "definitionFit": "A squatter occupies land or a building without right, and to squat is also to crouch."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "takes"
@@ -697,14 +816,55 @@
    },
    "length": 8,
    "clue": {
-    "text": "Sixpence each way on Mixed. Gin",
+    "text": "Sixpence each way on Mixed Gin",
     "enumeration": "8"
    },
    "solution": "DIVIDING",
-   "annotationWithheld": {
-    "why": "Sixpence each way on Mixed Gin: wordplay VI D read both ways then GIN rearranged, but no clue word defines the answer",
-    "clue": "Sixpence each way on Mixed. Gin",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 18,
+       "note": "in a down clue, a piece on another sits above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sixpence each way",
+       "at": 0,
+       "gives": "DIVID",
+       "note": "sixpence in old money is VI d; each way spells it both up and down from one shared V"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Mixed",
+         "at": 21,
+         "note": "mixed means stirred together, so the letters change their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Gin",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A punter puts a small each-way bet on a horse called Mixed Gin.",
+     "walkthrough": "An each-way bet backs a horse to win or be placed; here 'each way' means in both directions. 'd' was the sign for old pence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "way"
+    }
    }
   },
   {
@@ -742,7 +902,6 @@
      "definitionFit": "Don Quixote's attack on the mills was romantic and impractical, the adverb's exact sense."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "tilted"
     }
@@ -783,7 +942,6 @@
      "definitionFit": "The sonnet's missing adjective means obsolete, a creed past its use."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -823,7 +981,6 @@
      "definitionFit": "In Tennyson's Gareth and Lynette the knight wins and, by some accounts, weds the lady who mocked him."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -885,7 +1042,6 @@
      "definitionFit": "Busoni was an Italian composer and virtuoso pianist, the man the pronoun points to."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "substitute"
     }
@@ -920,7 +1076,6 @@
      "definitionFit": "Penned means written with a pen, and also shut in a pen, held captive."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "detention"
@@ -997,7 +1152,6 @@
      "definitionFit": "Agiotage is speculation in stocks and currency exchange, a dealing done for business profit."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Trifle"
     }
@@ -1016,9 +1170,28 @@
     "enumeration": "6"
    },
    "solution": "INFUSE",
-   "annotationWithheld": {
-    "why": "Where the time to go off is fixed: wordplay IN + FUSE (in a fuse the delay is set), but no clue word defines the answer, to steep or instil",
-    "clue": "Where the time to go off is fixed"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN FUSE",
+     "parts": [
+      {
+       "words": "Where the time to go off is fixed",
+       "at": 0,
+       "note": "the delay before a bomb explodes is set by its detonating cord or device, so the words name that location"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks where the hour of departure is settled.",
+     "walkthrough": "'Go off' suggests leaving, but it is a bomb that goes off here. The clue has no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "off"
+    }
    }
   },
   {
@@ -1056,7 +1229,6 @@
      "definitionFit": "A foil is a light fencing sword, and to foil an attack is to defeat it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -1097,7 +1269,6 @@
      "definitionFit": "Triton is the Greek merman god who calms or raises the waves by blowing a conch."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "horn-blower"
     }
@@ -1116,9 +1287,30 @@
     "enumeration": "8"
    },
    "solution": "POLTROON",
-   "annotationWithheld": {
-    "why": "Torn loop (anag): the fodder rearranges to the letters, but no clue word defines a coward",
-    "clue": "Torn loop (anag)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 11,
+       "note": "anag is the short form of anagram, an open instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Torn loop",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only letters and a label, with no definition. The answer is an old word for a coward."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1156,7 +1348,6 @@
      "definitionFit": "The King James Proverbs 20:1 calls strong drink violent and furious, the word that completes the quotation."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1202,7 +1393,6 @@
      "definitionFit": "Maeterlinck's 1908 play L'Oiseau bleu is about a quest for a bird of happiness."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "ornithology"
     }

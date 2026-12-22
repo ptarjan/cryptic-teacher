@@ -57,7 +57,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -417,14 +418,66 @@
    },
    "length": 4,
    "clue": {
-    "text": "Bird's egg, not entirely 22 without marks",
+    "text": "Bird's egg, not entirely without marks",
     "enumeration": "4"
    },
    "solution": "SMEE",
-   "annotationWithheld": {
-    "why": "Held as \"Bird's egg, not entirely 22 without marks\": garbled OCR with a stray clue number; the wordplay for SMEE seems to need \"Bird seen\" (SEE(n) outside M), and no scan shows the true text",
-    "clue": "Bird's egg, not entirely 22 without marks",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird's",
+      "at": 0,
+      "note": "the 's stands for 'has' and joins the bird to the wordplay"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 25,
+       "note": "without can mean outside, the opposite of within, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not entirely",
+         "at": 12,
+         "note": "not entirely means incomplete, so a word loses its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "egg",
+         "at": 7,
+         "gives": "SEED",
+         "note": "a seed, like an egg, is the germ from which something grows"
+        },
+        {
+         "gives": "D"
+        }
+       ]
+      },
+      {
+       "words": "marks",
+       "at": 33,
+       "gives": "M",
+       "note": "M is the abbreviation for marks, such as the old German currency"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Part of a bird's egg has no speckles on it.",
+     "walkthrough": "'Without marks' looks like 'lacking marks', but 'without' has its old sense of outside.",
+     "definitionFit": "This is a name for a duck such as the smew or wigeon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -760,14 +813,42 @@
    },
    "length": 10,
    "clue": {
-    "text": "Shiners got squandered, 15 17 18 20 21 22 23 leaving very little cash",
+    "text": "Shiners got squandered, leaving very little cash",
     "enumeration": "10"
    },
    "solution": "SHOESTRING",
-   "annotationWithheld": {
-    "why": "Held as \"Shiners got squandered, 15 17 18 20 21 22 23 leaving very little cash\": the clue numbers of the column are run into the text (anagram of SHINERS GOT), and no scan shows the true text",
-    "clue": "Shiners got squandered, 15 17 18 20 21 22 23 leaving very little cash",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very little cash",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "squandered",
+       "at": 12,
+       "note": "squandered means scattered or thrown about, so the letters are dispersed into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Shiners got",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wasted their bright coins and is now nearly broke.",
+     "walkthrough": "'Shiners' are coins in old slang, which makes the spending story convincing; here the word is only letters.",
+     "definitionFit": "To run something on this is to manage with a tiny budget."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shiners"
+    }
    }
   },
   {
@@ -779,7 +860,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Ponder swimming the there Channel, with this Every result?",
+    "text": "Ponder swimming the Channel, with this result?",
     "enumeration": "3-7",
     "separators": [
      {
@@ -789,10 +870,49 @@
     ]
    },
    "solution": "ENDPRODUCT",
-   "annotationWithheld": {
-    "why": "Held as \"Ponder swimming the there Channel, with this Every result?\": the words \"there\" and \"Every\" are strays from neighbouring print with no job in the clue, and no scan shows the true text",
-    "clue": "Ponder swimming the there Channel, with this Every result?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "result",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "swimming",
+         "at": 7,
+         "note": "swimming suggests moving about fluidly, so the letters drift into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ponder",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "the Channel",
+       "at": 16,
+       "gives": "DUCT",
+       "note": "a duct is a channel or pipe that carries fluid, air or cables"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Think about crossing from England to France in the water, and what would come of it.",
+     "walkthrough": "'The Channel' with its capital suggests the sea between England and France, but any channel will do.",
+     "definitionFit": "What a process finally yields is its outcome."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Channel"
+    }
    }
   },
   {
@@ -1036,14 +1156,43 @@
    },
    "length": 6,
    "clue": {
-    "text": "Black cat's sprightliness work,",
+    "text": "Black cat's sprightliness",
     "enumeration": "6"
    },
    "solution": "BOUNCE",
-   "annotationWithheld": {
-    "why": "Held as \"Black cat's sprightliness work,\": \"work,\" is a stray word from neighbouring print (B + OUNCE, def sprightliness), and no scan shows the true text",
-    "clue": "Black cat's sprightliness work,",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sprightliness",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Black",
+       "at": 0,
+       "gives": "B",
+       "note": "B is the abbreviation for black, as on pencils"
+      },
+      {
+       "words": "cat's",
+       "at": 6,
+       "gives": "OUNCE",
+       "note": "ounce is an old name for the snow leopard, a big cat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dark-coloured pet is lively on its feet.",
+     "walkthrough": "An 'ounce' is a snow leopard as well as a weight, a favourite crossword cat.",
+     "definitionFit": "Someone full of energy and vitality has a spring in the step."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cat's"
+    }
    }
   },
   {
@@ -1209,14 +1358,50 @@
    },
    "length": 4,
    "clue": {
-    "text": "Ground Trencher holding river fish",
+    "text": "Trencher holding river fish",
     "enumeration": "4"
    },
    "solution": "CARP",
-   "annotationWithheld": {
-    "why": "Held as \"Ground Trencher holding river fish\": \"Ground\" is a stray word from neighbouring print (R in CAP, def fish), and no scan shows the true text",
-    "clue": "Ground Trencher holding river fish",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fish",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 9,
+       "note": "holding means keeping something within, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Trencher",
+       "at": 0,
+       "gives": "CAP",
+       "note": "a trencher, or trencher cap, is the square academic hat also called a mortarboard"
+      },
+      {
+       "words": "river",
+       "at": 17,
+       "gives": "R",
+       "note": "R is the map abbreviation for river"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wooden plate has a freshwater catch served on it.",
+     "walkthrough": "'Trencher' suggests a wooden plate, but it is also a mortarboard. 'River fish' looks like one phrase and must be split.",
+     "definitionFit": "This is a freshwater species often kept in ponds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Trencher"
+    }
    }
   },
   {

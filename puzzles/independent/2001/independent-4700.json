@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1186,14 +1187,78 @@
    },
    "length": 8,
    "clue": {
-    "text": "Cut off end of programme",
+    "text": "Cut off end of programme after outrage about article",
     "enumeration": "8"
    },
    "solution": "INSULATE",
-   "annotationWithheld": {
-    "why": "Clue as held is only 'Cut off end of programme (8)': it gives a definition 'Cut off' and a final E at most, so the words giving INSULAT are missing; no scan crop and a search found nothing.",
-    "clue": "Cut off end of programme",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cut off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 25,
+       "note": "after means following, so one piece comes behind the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 39,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "outrage",
+         "at": 31,
+         "gives": "INSULT",
+         "note": "an insult is an outrage or gross offence"
+        },
+        {
+         "words": "article",
+         "at": 45,
+         "gives": "A",
+         "note": "a is the indefinite article in grammar"
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end of",
+         "at": 8,
+         "note": "the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "programme",
+         "at": 15
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Broadcasters stopped a show early when people were angered by a newspaper piece.",
+     "walkthrough": "'Cut off end of programme' reads as one action, but the definition stops after two words.",
+     "definitionFit": "To shield something from its surroundings is to isolate it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
    }
   },
   {
