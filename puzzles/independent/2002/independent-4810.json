@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1376,15 +1377,56 @@
    },
    "length": 5,
    "clue": {
-    "text": "find a port worker",
+    "text": "Rode off after this man to find a port worker",
     "enumeration": "5"
    },
    "solution": "STEVE",
-   "annotationWithheld": {
-    "why": "The clue as held, 'find a port worker', starts in lower case and has lost its opening words; STEVE is the start of STEVEDORE, but the words giving the definition and the DORE part are missing.",
-    "clue": "find a port worker",
-    "answer": "STEVE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this man",
+      "at": 15,
+      "note": "the phrase stands for a particular man's first name"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 9,
+       "note": "one piece comes after the wanted word, so it has to be taken away from the longer word"
+      },
+      {
+       "text": "to find",
+       "at": 24,
+       "note": "the longer word is what you would find once the piece had been added"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a port worker",
+       "at": 32,
+       "gives": "STEVEDORE",
+       "note": "a stevedore loads and unloads ships at the docks"
+      },
+      {
+       "words": "Rode off",
+       "at": 0,
+       "gives": "DORE",
+       "note": "off can mean gone wrong, so the letters of 'rode' are put out of order"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rider sets out in pursuit of someone who can lead them to a docker.",
+     "walkthrough": "The clue says what the answer becomes when a piece is added, so work back from the docker.",
+     "definitionFit": "It is a man's first name, short for Stephen or Steven."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rode"
+    }
    }
   },
   {
