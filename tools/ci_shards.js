@@ -17,11 +17,16 @@
 // with six or eight scripts at a time (the means of runs 51172664653, 51174357285 and their fast tiers, and of lab
 // 51175335520); shard 0's x64 seconds are SLOW times as many, and are divided by that here.
 const COST = {
+  "tests/test_puzzle_invariants.py 0/3": 18,
+  "tests/test_puzzle_invariants.py 1/3": 18,
+  "tests/test_puzzle_invariants.py 2/3": 18,
+  "tests/test_validate_scope.py 0/3": 31,
+  "tests/test_validate_scope.py 1/3": 31,
+  "tests/test_validate_scope.py 2/3": 20,
   "tests/test_durable.sh": 54,
   "tests/test_file_archive_org_puzzles.py": 52,
   "tests/test_edition_queue.py 6/8": 49,
   "tests/test_file_trove_puzzles.sh 0/3": 48,
-  "tests/test_puzzle_invariants.py": 46,
   "tests/test_edition_queue.py 4/8": 45,
   "tests/test_edition_queue.py 0/8": 42,
   "tests/test_no_media_scans.py": 42,
@@ -217,7 +222,7 @@ const DEFAULT_COST = 0.7;   // the mean of the 411 scripts with no row on run 50
 // waiting for the others' cores. Any other sliced script starts its own slices.
 const SLICED = { "tests/test_edition_queue.py": 8, "tests/test_file_trove_puzzles.sh": 3, "tests/test_prereset_pool.sh": 3, "tests/test_paper_mode.js": 3,
   "tests/test_shim_format.py": 3, "tests/test_shim_annotated_stamp.py": 2,
-  "tests/test_validate_scope.py": 3 };
+  "tests/test_validate_scope.py": 3, "tests/test_puzzle_invariants.py": 3 };
 const deal = (files) => files.flatMap((f) => (SLICED[f]
   ? Array.from({ length: SLICED[f] }, (_, i) => `${f} ${i}/${SLICED[f]}`) : [f]));
 

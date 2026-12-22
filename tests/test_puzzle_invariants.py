@@ -10,6 +10,10 @@
 # deliberate shapes (cryptic-30098's blank 12-across, cryptic-23053's corrected
 # answer, a Times prize the filer cannot date yet) must still write. The
 # cross-puzzle DATE check is asked of synthetic rows and then of the corpus.
+#
+# Three slices (tests/_slices.py): the corpus is shared out by series, whole ones, since the DATE check compares the
+# puzzles of one series only. The cases before it are quick, and run in each.
+import _slices; _slices.start(__file__, globals(), slices=3)
 import contextlib
 import io
 import os
@@ -32,6 +36,7 @@ import quotes
 import series as series_meta
 import tempfile
 
+SLICE, SLICES = (int(x) for x in os.environ["CI_SLICE"].split("/"))
 tmp_dirs = []
 fails = 0
 
@@ -218,12 +223,22 @@ def sweep():
     dates("book-years", [("book", 1001, None, "book-1001"),
                          ("book", 1002, None, "book-1002")])
 
-    held, flags = [], []
+    held, flags, astray = [], [], []
+    by_name = {}
     for path in fetcher.puzzle_files():
+        by_name.setdefault(path.name.rpartition("-")[0], []).append(path)
+    shares = [[] for _ in range(SLICES)]
+    for name in sorted(by_name, key=lambda n: (-len(by_name[n]), n)):   # the largest first, each to the smallest share
+        min(shares, key=len).extend(by_name[name])
+    for path in shares[SLICE]:
         z = fetcher.read_puzzle_file(path)
+        if (series_meta.of(z) or "cryptic") != path.name.rpartition("-")[0]:
+            astray.append(z["id"])   # its series' other puzzles may be in another slice
         held.append((series_meta.of(z), z["number"], pi.date_of(z), z["id"]))
         pi.check_setter(z, flags)
     pi.check_dates(held, flags)
+    print(f"ASTRAY {astray[:5]}")
+    print(f"READ {len(shares[SLICE])} of {sum(map(len, shares))} puzzles, slice {SLICE} of {SLICES}")
     print("CORPUS " + ("; ".join(f"{f} {pid} {w}" for f, pid, w in flags[:5]) or "clean"))
 
 
@@ -268,11 +283,13 @@ same("rising dates pass", grep('^DATES rising '), "DATES rising 0")
 same("two numbers on one day are flagged", grep('^DATES same-day '), "DATES same-day 1")
 same("a later number dated earlier is flagged", grep('^DATES backwards '), "DATES backwards 1")
 same("book years are not a sequence", grep('^DATES book-years '), "DATES book-years 0")
+same("each file is named by its series, which the slices go by", grep('^ASTRAY '), "ASTRAY []")
+print(grep('^READ '))
 same("the corpus's setters and dates are clean", grep('^CORPUS '), "CORPUS clean")
 
 if fails:
     print("\n".join([l for l in out.splitlines()
-                     if not re.match(r"(WROTE|REFUSED|DATES|ACQUIRED|CORPUS) ", l)][:20]))
+                     if not re.match(r"(WROTE|REFUSED|DATES|ACQUIRED|ASTRAY|READ|CORPUS) ", l)][:20]))
     print(f"puzzle_invariants: {fails} check(s) failed")
     sys.exit(1)
 print("puzzle_invariants: all checks passed")
