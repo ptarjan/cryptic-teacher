@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -842,14 +843,61 @@
    },
    "length": 7,
    "clue": {
-    "text": "Doughboy eating gooey choc dumplings",
+    "text": "Doughboy eating gooey choc 'n' dumplings",
     "enumeration": "7"
    },
    "solution": "GNOCCHI",
-   "annotationWithheld": {
-    "why": "'Doughboy eating gooey choc dumplings' is GI round an anagram of CHOC, which leaves the N of GNOCCHI with no clue word; a word may be lost from the OCR, and no scan or search gives it",
-    "clue": "Doughboy eating gooey choc dumplings",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dumplings",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "eating",
+       "at": 9,
+       "note": "eating something takes it in, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Doughboy",
+       "at": 0,
+       "gives": "GI",
+       "note": "a doughboy was an American infantryman, especially in the First World War"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "gooey",
+         "at": 16,
+         "note": "gooey means soft and sticky, so the letters it goes with lose their shape and run together"
+        }
+       ],
+       "parts": [
+        {
+         "words": "choc 'n'",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boy made of dough tucks into sticky chocolate dumplings.",
+     "walkthrough": "'Doughboy' is also a word for a dumpling, which fits the picture of food but is not the sense needed.",
+     "definitionFit": "They are small Italian ones, made from potato or semolina."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Doughboy"
+    }
    }
   },
   {
