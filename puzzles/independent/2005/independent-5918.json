@@ -68,7 +68,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1033,14 +1034,61 @@
    },
    "length": 7,
    "clue": {
-    "text": "Repeals — minister TEAMEDU ratifies about a quarter",
+    "text": "Repeals — minister ratifies about a quarter",
     "enumeration": "7"
    },
    "solution": "REVOKES",
-   "annotationWithheld": {
-    "why": "Held as 'Repeals — minister TEAMEDU ratifies about a quarter': the stray 'TEAMEDU' was run into the clue and hides what the paper printed there (REV + OKS about E otherwise).",
-    "clue": "Repeals — minister TEAMEDU ratifies about a quarter",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Repeals",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "minister",
+       "at": 10,
+       "gives": "REV",
+       "note": "Rev, short for Reverend, is the title of a church minister"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 28,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ratifies",
+         "at": 19,
+         "gives": "OKS",
+         "note": "to OK something is to approve or ratify it"
+        },
+        {
+         "words": "a quarter",
+         "at": 34,
+         "gives": "E",
+         "note": "E is the abbreviation for east, one of the four quarters of the compass"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician cancels some laws and approves roughly twenty-five per cent of others.",
+     "walkthrough": "The minister is a clergyman, not a politician, and the quarter is a compass point, not a fraction.",
+     "definitionFit": "To repeal a law or a licence is to cancel it officially."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quarter"
+    }
    }
   },
   {

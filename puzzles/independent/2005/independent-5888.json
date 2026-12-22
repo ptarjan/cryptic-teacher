@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -353,17 +354,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "Office with many Tuesday's soluti locks",
-    "enumeration": "5",
-    "asPrinted": [
-     "soluti"
-    ]
+    "text": "Office with many locks",
+    "enumeration": "5"
    },
    "solution": "CHAIR",
-   "annotationWithheld": {
-    "why": "clue held as 'Office with many Tuesday's soluti locks': OCR has merged in stray text ('Tuesday's soluti'); the parse C (many) + HAIR (locks) for 'Office' needs the clue as printed, which is not available",
-    "clue": "Office with many Tuesday's soluti locks",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Office",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "many",
+       "at": 12,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred, a large number"
+      },
+      {
+       "words": "locks",
+       "at": 17,
+       "gives": "HAIR",
+       "note": "locks are tresses growing on the head"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A workplace is kept very secure.",
+     "walkthrough": "'Office' is a position held, not a room, and the locks need a comb and not a key.",
+     "definitionFit": "The word can mean the post of a professor or of the person who presides over a meeting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "locks"
+    }
    }
   },
   {

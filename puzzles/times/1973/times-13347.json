@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1216,14 +1217,44 @@
    },
    "length": 4,
    "clue": {
-    "text": "Oddly enough. Eleanora, is '.employed",
+    "text": "Oddly enough Eleanora is employed",
     "enumeration": "4"
    },
    "solution": "USED",
-   "annotationWithheld": {
-    "why": "Clue as printed (scan confirms): 'Oddly enough Eleanora is employed (4)' for USED. 'employed' defines USED, but no parse of 'Oddly enough Eleanora is' gives USED: odd letters of the words do not give it and it is not hidden; the clue seems corrupt.",
-    "clue": "Oddly enough. Eleanora, is '.employed",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "employed",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Oddly enough",
+       "at": 0,
+       "note": "oddly suggests something strange or out of order, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Eleanora",
+       "at": 13,
+       "gives": "DUSE",
+       "note": "Eleonora Duse was a celebrated Italian actress, often spelt Eleanora in English"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Surprisingly, a woman called Eleanora has found a job.",
+     "walkthrough": "You need the surname of a famous Eleanora before anything can be rearranged: the Italian actress, a rival of Sarah Bernhardt.",
+     "definitionFit": "A tool that is employed for a purpose is being put to work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "employed"
+    }
    }
   },
   {

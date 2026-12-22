@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -807,10 +808,63 @@
     "enumeration": "4"
    },
    "solution": "CYST",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Sore but determined, we hear, when in first', gives no parse to CYST: no reading of 'determined, we hear' and 'when in first' builds the letters, and the OCR text may be garbled.",
-    "clue": "Sore but determined, we hear, when in first",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sore",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "when",
+       "at": 30,
+       "note": "when sets a condition: the answer makes the full sound only with something extra attached"
+      },
+      {
+       "text": "first",
+       "at": 38,
+       "note": "first says the extra piece stands at the front, so it is the front that comes off here"
+      }
+     ],
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "INCYST",
+       "indicators": [
+        {
+         "text": "we hear",
+         "at": 21,
+         "note": "we hear means a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "determined",
+         "at": 9,
+         "gives": "INSIST",
+         "note": "someone determined to have their way will insist on it"
+        }
+       ]
+      },
+      {
+       "words": "in",
+       "at": 35,
+       "gives": "IN"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is hurt but resolute at the start.",
+     "walkthrough": "The clue describes the answer with 'in' put first: the pair, spoken together, sounds like a word for being determined. 'Determined' is a loose guide to that verb.",
+     "definitionFit": "It is a swelling under the skin filled with fluid, which can be a painful place on the body."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sore"
+    }
    }
   },
   {

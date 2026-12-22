@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -246,10 +247,61 @@
     ]
    },
    "solution": "TWENTYONE",
-   "annotationWithheld": {
-    "why": "Held as 'Majority once departed in Power right away (6-3)': the wordplay T(WENT)YONE needs TYRONE (the actor Tyrone Power) with R away, and the word Tyrone is missing from the held text.",
-    "clue": "Majority once departed in Power right away",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Majority once",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in tells you that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "away",
+         "at": 38,
+         "note": "away means gone, so something is removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Power",
+         "at": 26,
+         "gives": "TYRONE",
+         "note": "Tyrone Power was a Hollywood film star of the 1930s to 1950s"
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      },
+      {
+       "words": "departed",
+       "at": 14,
+       "gives": "WENT",
+       "note": "to have departed is to have left, or gone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A party that used to dominate parliament lost office immediately.",
+     "walkthrough": "'Power' is a surname, not political control: think of the star of The Mark of Zorro. 'Right away' splits into two separate words.",
+     "definitionFit": "Until 1970 a person in Britain legally came of age at this number of years, not eighteen."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Power"
+    }
    }
   },
   {

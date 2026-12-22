@@ -25,7 +25,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1213,11 +1214,45 @@
     "text": "With cat he's at home in Spain",
     "enumeration": "4"
    },
-   "solution": "ELAN",
-   "annotationWithheld": {
-    "why": "Clue held and printed as 'With cat he's at home in Spain (4)' for ELAN: no parse found; 'cat' may be a misprint (e.g. for 'eclat') and no source confirms the intended wordplay.",
-    "clue": "With cat he's at home in Spain",
-    "recheck": "the page scan is now shown"
+   "solution": "ALAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "With",
+       "at": 0,
+       "note": "with says the answer needs a companion to make the longer word, so take that companion away again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "at home in Spain",
+       "at": 14,
+       "gives": "CATALAN",
+       "note": "a native of Barcelona and its region, in north-east Spain"
+      },
+      {
+       "words": "cat",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man and his pet have settled down happily in Spain.",
+     "walkthrough": "Work backwards: the answer together with the word 'cat' makes someone from the region round Barcelona.",
+     "definitionFit": "The pronoun stands for a male person, and this is a man's first name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cat"
+    }
    }
   },
   {
