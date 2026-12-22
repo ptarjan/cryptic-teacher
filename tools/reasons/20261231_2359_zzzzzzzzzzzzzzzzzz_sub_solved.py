@@ -9,7 +9,7 @@ Due: a written row with a blank light whose cached words give other column cuts 
 from fix_reasons import Reason
 
 TEXT = "Page whose clue column was cut by the numbers of the solution list printed under it, read without that cut since"
-REREAD = "2026-12-31T23:59:00+00:00"  # the lander stamps the push minute (UTC)
+REREAD = "2026-12-22T21:00:00+00:00"  # the lander stamps the push minute (UTC)
 
 
 def due(row):

@@ -9,7 +9,7 @@ reply's own tests (fa.spaced_due)."""
 from fix_reasons import Reason
 
 TEXT = "Page left blank on a clue its close-up read under a neighbour's tail or letter-spaced, taken since"
-REREAD = "2026-12-31T23:59:00+00:00"  # land_batch stamps the push minute (UTC)
+REREAD = "2026-12-22T21:00:00+00:00"  # land_batch stamps the push minute (UTC)
 
 
 def due(row):
