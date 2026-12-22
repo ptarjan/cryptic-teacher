@@ -488,6 +488,10 @@ jobs:
         env:
           SHA: ${{ github.sha }}
           SHARD: ${{ matrix.shard }}
+          SHARDS: ${{ strategy.job-total }}
+          CB_PATH: |-   # of the facts; each other restore names its own
+            ~/.cache/cryptic-teacher/code_reach/files
+            ~/.cache/cryptic-teacher/solved
         run: |
           restore() { CB_KEY="$2-$SHA" CB_RESTORE_KEYS="$2-" CB_PATH="$3" CB_UNPACK="${4:-}" bash tools/cache_bg.sh bg restore "$1"; }
           restore rows row-cache $'.git/ct-rows.sqlite*\n~/.cache/cryptic-teacher/code_reach'
@@ -501,8 +505,14 @@ jobs:
           # What the scripts ask of each tools/ file (tools/code_facts.py), by its bytes: the deploy's store,
           # restored with the rows, holds only the modules a build reaches, and each queue process parsed the rest.
           # And the grid solver's answers to the grids the tests give it every time (tests/_solved.py).
-          # Each shard keeps its own: under one key the first shard done was the only one saved, every hour.
-          restore facts "test-facts-$SHARD" $'~/.cache/cryptic-teacher/code_reach/files\n~/.cache/cryptic-teacher/solved'
+          # Each shard saves its own and reads them all (a few MB each, one after the other: they share files):
+          # a script dealt to another shard finds the answers it left on the last one. Every answer is named by
+          # all it depends on, so one it cannot use is only not found.
+          bash tools/bg_job.sh start restore-facts bash -c '
+            for ((s = 0; s < SHARDS; s++)); do
+              CB_KEY="test-facts-$s-$SHA" CB_RESTORE_KEYS="test-facts-$s-" bash tools/cache_bg.sh run restore "facts$s" ||
+                echo "::warning title=Cache restore failed::facts$s: carrying on without"
+            done'
           echo "ACTIONS_RUNTIME_TOKEN=" >> "$GITHUB_ENV"
       - *smoke-setup
       - name: Run this shard of the test scripts
@@ -568,7 +578,8 @@ jobs:
           path: |
             ~/.cache/cryptic-teacher/code_reach/files
             ~/.cache/cryptic-teacher/solved
-          key: test-facts-${{ matrix.shard }}-${{ steps.made.outputs.hour }}
+          # By commit, not by the hour: a later run of the hour could not save what it had made.
+          key: test-facts-${{ matrix.shard }}-${{ github.sha }}
 
   # The single check that means the suite is green, with a result of its own on every run, red or green:
   # the red-CI alarm is cleared by this job succeeding, so skipping it on a green run to save its runner

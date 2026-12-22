@@ -16,7 +16,7 @@ from pathlib import Path
 
 GROUP = re.compile(r"##\[group\](tests/\S+(?: \d+/\d+)?) \((\d+)s, exit")
 ROW = re.compile(r'^  "(tests/[^"]+)": (\d+),$', re.M)
-MIN_SECONDS = 20  # quicker ones are DEFAULT_COST's business
+MIN_SECONDS = 4  # quicker ones are DEFAULT_COST's business; at 20 a shard's 5-19 s scripts, ~400 s in all, went uncounted
 ROOT = Path(__file__).resolve().parent.parent
 
 
