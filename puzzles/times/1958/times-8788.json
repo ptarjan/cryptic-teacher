@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -166,9 +167,31 @@
     "enumeration": "9"
    },
    "solution": "ANGOSTURA",
-   "annotationWithheld": {
-    "why": "'A goat runs (anag.)': the anagram of A GOAT RUNS gives the answer, but the clue as held has no word defining it (a bitters or a tree bark).",
-    "clue": "A goat runs (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "anag. is the setter's plain label for an anagram, so the letters are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A goat runs",
+       "at": 0,
+       "note": "these nine letters are the raw material"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition: the clue is only a set of letters and the label 'anag.', as Times puzzles of the 1950s sometimes printed."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -640,10 +663,44 @@
     "enumeration": "8"
    },
    "solution": "SENTINEL",
-   "annotationWithheld": {
-    "why": "'Opening pair of the eleven instructed to bat': SENT IN (instructed to bat) plus EL (opening pair of eleven) gives the letters, but the clue as held has no word defining the answer (a guard or watchman); the defining word seems lost in the OCR, perhaps carried into 16-down as 'watcher'.",
-    "clue": "Opening pair of the eleven instructed to bat",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "instructed to bat",
+       "at": 27,
+       "gives": "SENTIN",
+       "note": "in cricket, a batsman or side told to go and bat is sent in"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Opening pair of the",
+         "at": 0,
+         "note": "an opening pair is the first two, so only the first two letters are used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "eleven",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricket captain tells his first two batsmen to go out to the wicket.",
+     "walkthrough": "There is no definition, as sometimes in Times puzzles of the 1950s. In cricket the opening pair are the first two batsmen; here they are two letters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pair"
+    }
    }
   },
   {
@@ -791,9 +848,9 @@
    },
    "solution": "GONFALON",
    "annotationWithheld": {
-    "why": "'Flag?. No., no- Yes!': the definition 'Flag' fits, but the rest is garbled in the OCR and gives no wordplay that builds the answer.",
+    "why": "The scan prints 'Flag? No,, no-Yes!' with a doubled comma, in effect the clue as held. 'Flag' defines GONFALON, but 'No, no-Yes!' gives no wordplay that builds the letters.",
     "clue": "Flag?. No., no- Yes!",
-    "recheck": "the page scan is now shown"
+    "answer": "GONFALON"
    }
   },
   {
@@ -1064,10 +1121,40 @@
     "enumeration": "5"
    },
    "solution": "EVENT",
-   "annotationWithheld": {
-    "why": "'Something that happened in '75': 'Something that happened' defines the answer, but \"in '75\" gives no wordplay for it as held; the OCR seems to have garbled the rest.",
-    "clue": "Something that happened in '75",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something that happened",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in says that the answer lies inside the letters of the next piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "'75",
+       "at": 27,
+       "gives": "SEVENTYFIVE",
+       "note": "the figure is written out in words to give the letters to search"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone recalls an incident from a year in the seventies.",
+     "walkthrough": "'75 looks like a year, but it has to be spelt out as a number before the answer can be seen in it.",
+     "definitionFit": "An occurrence is a thing that has taken place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "'75"
+    }
    }
   },
   {
@@ -1083,9 +1170,34 @@
     "enumeration": "9"
    },
    "solution": "RELAPSING",
-   "annotationWithheld": {
-    "why": "'Pigs learn from it': PIGS LEARN is an anagram of the answer, but the clue as held has no definition and no word signalling the anagram from the answer's side.",
-    "clue": "Pigs learn from it"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from it",
+       "at": 11,
+       "note": "from it says that these words can be made out of the answer, so their letters are the same in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pigs learn",
+       "at": 0,
+       "note": "these nine letters are the raw material"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Farm animals pick up a lesson from something.",
+     "walkthrough": "There is no definition, as sometimes in Times puzzles of the 1950s. The clue says that its first two words can be made from the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "learn"
+    }
    }
   },
   {

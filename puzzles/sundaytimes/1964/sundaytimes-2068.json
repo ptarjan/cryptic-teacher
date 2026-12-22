@@ -54,11 +54,17 @@
     "answer": "EATONESHEARTOUT",
     "sure": 97,
     "flag": false
+   },
+   "19-across": {
+    "answer": "ELSE",
+    "sure": 88,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1001,14 +1007,30 @@
    },
    "length": 4,
    "clue": {
-    "text": "Otherwise.",
+    "text": "Otherwise otherwise.",
     "enumeration": "4"
    },
    "solution": "ELSE",
-   "annotationWithheld": {
-    "why": "Clue held as the single word 'Otherwise.': it defines ELSE but the rest of the clue, with any wordplay or second definition, is missing",
-    "clue": "Otherwise.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Otherwise",
+      "at": 0,
+      "meaning": "in the sense 'if not', as in a warning after 'or'"
+     },
+     {
+      "text": "otherwise",
+      "at": 10,
+      "meaning": "in the sense 'in another way' or 'besides', as in 'how could it be done?'"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The same word is printed twice, so the solver has to find two uses of it that one short word covers.",
+     "definitionFit": "It follows 'or' to mean 'if not', and follows 'how' or 'what' to mean 'differently' or 'besides'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1441,14 +1463,64 @@
    },
    "length": 8,
    "clue": {
-    "text": "To begin lessons when the boys there is surprising.",
+    "text": "To begin lessons when the boys aren't there is surprising.",
     "enumeration": "8"
    },
    "solution": "STARTLES",
-   "annotationWithheld": {
-    "why": "Clue held as 'To begin lessons when the boys there is surprising.': START + LES(SONS) needs a word such as 'aren't' before 'there' to signal the removal of SONS, and it is missing",
-    "clue": "To begin lessons when the boys there is surprising.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "is surprising",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "To begin",
+       "at": 0,
+       "gives": "START",
+       "note": "to start is to begin"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "when",
+         "at": 17,
+         "note": "when sets the condition under which the letters are to be used"
+        },
+        {
+         "text": "aren't there",
+         "at": 31,
+         "note": "aren't there means absent, so some letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lessons",
+         "at": 9
+        },
+        {
+         "words": "the boys",
+         "at": 22,
+         "gives": "SONS",
+         "note": "sons are the boys of a family"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A teacher oddly opens class while the pupils are still absent.",
+     "walkthrough": "The boys who 'aren't there' are missing from the word 'lessons' itself.",
+     "definitionFit": "Something that gives you a sudden shock takes you unawares."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lessons"
+    }
    }
   }
  ]

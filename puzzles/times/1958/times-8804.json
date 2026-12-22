@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -567,14 +568,37 @@
    },
    "length": 4,
    "clue": {
-    "text": "Maybe what they can' in the U.S.A.",
+    "text": "Maybe what they can in the U.S.A.",
     "enumeration": "4"
    },
    "solution": "EATS",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Maybe what they can' in the U.S.A.', is cut or garbled by OCR (stray apostrophe after 'can'); no parse yields EATS and no reprint found.",
-    "clue": "Maybe what they can' in the U.S.A.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Maybe what they can in the U.S.A.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Maybe what they can in the U.S.A.",
+       "at": 0,
+       "note": "'can' is a verb here: to put food in tins, which is what Americans call canning"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Americans are able to do something unspecified in their own country.",
+     "walkthrough": "'Can' looks like 'are able to', but it is the American verb for putting food in tins, so the clue asks what goes into them.",
+     "definitionFit": "Food is the thing Americans put into cans, and this is a slangy plural for food."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "can"
+    }
    }
   },
   {
@@ -1402,10 +1426,33 @@
     "enumeration": "9"
    },
    "solution": "NIGHTMARE",
-   "annotationWithheld": {
-    "why": "Clue as held, 'It's contained in the margin', gives no parse for NIGHTMARE; likely cut or garbled by OCR, and no reprint found.",
-    "clue": "It's contained in the margin",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It's contained in",
+       "at": 0,
+       "note": "the letters needed are all contained in the words that follow, waiting to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the margin",
+       "at": 18,
+       "note": "these nine letters are the whole supply for the answer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has been written at the edge of the page.",
+     "walkthrough": "The clue has no definition, as Times clues of the 1950s sometimes did not: it only says where the letters are to be found."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "margin"
+    }
    }
   }
  ]
