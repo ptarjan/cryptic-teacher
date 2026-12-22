@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -249,15 +250,61 @@
    },
    "length": 6,
    "clue": {
-    "text": "One employed to clean care",
+    "text": "One employed to clean insignia, not bad, showing care",
     "enumeration": "6"
    },
    "solution": "CHARGE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'One employed to clean care'. CHAR is the cleaner and 'care' the definition, but no words are printed for the remaining GE, so part of the clue is missing.",
-    "clue": "One employed to clean care",
-    "answer": "CHARGE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "care",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One employed to clean",
+       "at": 0,
+       "gives": "CHAR",
+       "note": "a char, short for charwoman, is an old British word for a paid cleaner"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not",
+         "at": 32,
+         "note": "not rules something out, so a run of letters has to be left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "insignia",
+         "at": 22,
+         "gives": "BADGE",
+         "note": "insignia are marks of rank or membership, such as a badge"
+        },
+        {
+         "words": "bad",
+         "at": 36,
+         "gives": "BAD",
+         "note": "these three letters are used just as the clue prints them"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cleaner looks after some respectable-looking regalia with great attention.",
+     "walkthrough": "'Not bad' reads as mild praise of the insignia, but it is an instruction to take those three letters away.",
+     "definitionFit": "Both are nouns for responsibility over someone, as when a child is in a nanny's keeping."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bad"
+    }
    }
   },
   {
@@ -884,7 +931,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Exceptional person, revolutionary doctor!",
+    "text": "Exceptional person, revolutionary doctor I support, maintaining right",
     "enumeration": "4,4",
     "separators": [
      {
@@ -894,11 +941,72 @@
     ]
    },
    "solution": "RAREBIRD",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Exceptional person, revolutionary doctor!'. 'Exceptional person' defines it and 'revolutionary doctor' gives RD (DR turned round), but no words are printed for RAREBI, so part of the clue is missing.",
-    "clue": "Exceptional person, revolutionary doctor!",
-    "answer": "RAREBIRD",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exceptional person",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "maintaining",
+       "at": 52,
+       "note": "maintaining can mean keeping or holding, so one part is held within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "revolutionary",
+         "at": 20,
+         "note": "revolutionary suggests turning round, so a run of letters is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "doctor",
+           "at": 34,
+           "gives": "DR",
+           "note": "Dr is the abbreviated title of a doctor"
+          },
+          {
+           "words": "I",
+           "at": 41
+          },
+          {
+           "words": "support",
+           "at": 43,
+           "gives": "BEAR",
+           "note": "to bear a weight is to support it"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "right",
+       "at": 64,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A supporter praises a remarkable radical medic, while insisting on being correct.",
+     "walkthrough": "'Revolutionary doctor' suggests Che Guevara, and tempts you to turn only the doctor; the turn covers 'I support' as well.",
+     "definitionFit": "The phrase, from the Latin 'rara avis', describes somebody of a kind seldom met."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "revolutionary"
+    }
    }
   },
   {
@@ -1235,7 +1343,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Argument presented by",
+    "text": "Argument presented by good teacher prevailing finally after commotion",
     "enumeration": "4-4",
     "separators": [
      {
@@ -1245,11 +1353,68 @@
     ]
    },
    "solution": "DINGDONG",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Argument presented by'. 'Argument' defines it, but the clue stops at 'by', so the words that give the rest, wordplay or a second definition, are missing.",
-    "clue": "Argument presented by",
-    "answer": "DINGDONG",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Argument",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 54,
+       "note": "after tells you the order: what is named before this word comes later in the line"
+      }
+     ],
+     "parts": [
+      {
+       "words": "commotion",
+       "at": 60,
+       "gives": "DIN",
+       "note": "a din is a loud, confused noise"
+      },
+      {
+       "words": "good",
+       "at": 22,
+       "gives": "G",
+       "note": "G is the abbreviation for good, as a mark on schoolwork"
+      },
+      {
+       "words": "teacher",
+       "at": 27,
+       "gives": "DON",
+       "note": "a don is a university teacher, especially at Oxford or Cambridge"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 46,
+         "note": "finally points to the end of a word, so only its closing letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "prevailing",
+         "at": 35
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A capable schoolteacher makes a case and wins the class over once the uproar dies down.",
+     "walkthrough": "'Argument' looks like a reasoned case put by the teacher, but here it is a noisy row.",
+     "definitionFit": "Informally, this is a fierce quarrel, named from the clanging of bells."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Argument"
+    }
    }
   },
   {
@@ -1634,16 +1799,86 @@
    },
    "length": 9,
    "clue": {
+    "text": "Uncouth expression of disgust by man in altercation with knight",
     "enumeration": "5-4",
     "separators": [
      {
       "at": 5,
       "mark": "-"
      }
-    ],
-    "missing": true
+    ]
    },
-   "solution": "ROUGHHEWN"
+   "solution": "ROUGHHEWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Uncouth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 37,
+         "note": "in places one part of the wordplay within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "altercation",
+         "at": 40,
+         "gives": "ROW",
+         "note": "a row, rhyming with cow, is a British word for a noisy quarrel"
+        },
+        {
+         "op": "charade",
+         "indicators": [
+          {
+           "text": "by",
+           "at": 30,
+           "note": "by means next to, so two parts stand side by side"
+          }
+         ],
+         "parts": [
+          {
+           "words": "expression of disgust",
+           "at": 8,
+           "gives": "UGH",
+           "note": "ugh is what people say when something revolts them"
+          },
+          {
+           "words": "man",
+           "at": 33,
+           "gives": "HE",
+           "note": "he is the pronoun for a man"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "knight",
+       "at": 57,
+       "gives": "N",
+       "note": "N is the chess abbreviation for a knight, because K is the king"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone quarrelling with a knight makes a coarse noise of revulsion.",
+     "walkthrough": "'Uncouth' seems to describe the expression of disgust, but it stands alone as the definition. The knight is a chess piece.",
+     "definitionFit": "Said of timber or stone cut crudely, it extends to people who lack polish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "knight"
+    }
+   }
   },
   {
    "number": 27,
@@ -1654,15 +1889,56 @@
    },
    "length": 6,
    "clue": {
-    "text": "Sermon with energy cosy",
+    "text": "Sermon with energy preferred to one seen as cosy",
     "enumeration": "6"
    },
    "solution": "HOMELY",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Sermon with energy cosy'. HOMILY is the sermon, 'energy' E and 'cosy' the definition, but no words are printed for the I that E has to replace, so part of the clue is missing.",
-    "clue": "Sermon with energy cosy",
-    "answer": "HOMELY",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cosy",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "preferred to",
+       "at": 19,
+       "note": "if one thing is preferred to another, it is chosen in its place, so letters are swapped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sermon",
+       "at": 0,
+       "gives": "HOMILY",
+       "note": "a homily is a sermon, or any moralising talk"
+      },
+      {
+       "words": "one",
+       "at": 32,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "energy",
+       "at": 12,
+       "gives": "E",
+       "note": "E is the physics symbol for energy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lively address from the pulpit goes down better than one that is merely comfortable.",
+     "walkthrough": "'One' seems to stand for another sermon, but it is simply the numeral.",
+     "definitionFit": "In British use both describe a place that is simple, snug and welcoming."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
    }
   },
   {
@@ -1674,10 +1950,72 @@
    },
    "length": 6,
    "clue": {
-    "enumeration": "6",
-    "missing": true
+    "text": "Men treated with compassion, having lost power, displaying antagonism",
+    "enumeration": "6"
    },
-   "solution": "ENMITY"
+   "solution": "ENMITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "antagonism",
+      "at": 59
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "treated",
+         "at": 4,
+         "note": "to treat something is to process or work on it, so letters are put into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Men",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "having lost",
+         "at": 29,
+         "note": "having lost something means being without it, so a letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "compassion",
+         "at": 17,
+         "gives": "PITY",
+         "note": "pity is compassion for someone who is suffering"
+        },
+        {
+         "words": "power",
+         "at": 41,
+         "gives": "P",
+         "note": "P is the physics symbol for power"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fallen leaders are shown kindness, yet respond with resentment.",
+     "walkthrough": "'Treated with compassion' reads as one phrase about kindness; split it, and 'treated' belongs to the men alone.",
+     "definitionFit": "Each is a noun for active hostility or ill will between people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "treated"
+    }
+   }
   }
  ]
 }
