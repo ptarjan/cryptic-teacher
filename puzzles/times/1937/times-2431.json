@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -141,14 +142,49 @@
    },
    "length": 7,
    "clue": {
-    "text": "It puts a period to the words",
+    "text": "It puts a period to the den",
     "enumeration": "7"
    },
    "solution": "LAIRAGE",
-   "annotationWithheld": {
-    "why": "It puts a period to the words: LAIR + AGE needs a word for den, and 'the words' gives none; the OCR has likely garbled the last word and no print is available",
-    "clue": "It puts a period to the words",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "It puts a",
+       "at": 0,
+       "note": "putting something to another thing joins it on, so the pieces stand side by side"
+      },
+      {
+       "text": "to the",
+       "at": 17,
+       "note": "to marks the thing being added to, so that piece comes first and the other follows it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "den",
+       "at": 24,
+       "gives": "LAIR",
+       "note": "a den is an animal's lair"
+      },
+      {
+       "words": "period",
+       "at": 10,
+       "gives": "AGE",
+       "note": "an age is a long period of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something brings the life of a den to an end.",
+     "walkthrough": "'Puts a period to' is an old phrase for ending something; here the period is a stretch of time. Nothing defines the answer, a place where cattle are rested on the way to market."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "period"
+    }
    }
   },
   {
@@ -463,14 +499,48 @@
    },
    "length": 7,
    "clue": {
-    "text": "Country with mental little power about it",
+    "text": "Country with mental power about it",
     "enumeration": "7"
    },
    "solution": "BRITAIN",
-   "annotationWithheld": {
-    "why": "Country with men little power about it: BR(IT)AIN needs 'mental power' for BRAIN, and the OCR 'men little' is more than three letters from 'mental', with no print available",
-    "clue": "Country with mental little power about it",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 26,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mental power",
+       "at": 13,
+       "gives": "BRAIN",
+       "note": "a person's brain is their mental power"
+      },
+      {
+       "words": "it",
+       "at": 32,
+       "gives": "IT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nation has intellectual strength at its disposal.",
+     "definitionFit": "It is the island nation made up of England, Scotland and Wales."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -1140,9 +1210,9 @@
    },
    "solution": "SCOFFER",
    "annotationWithheld": {
-    "why": "He laughs, largely the with the chest: S + COFFER needs a piece for S, and 'largely the with the' is garbled in the OCR with no print available",
+    "why": "The page scan prints 'He laughs, largely with the chest (7)'. 'He laughs' defines SCOFFER and 'the chest' gives COFFER, but no clue word supplies the S; 'largely' only says that the chest makes up most of the answer.",
     "clue": "He laughs, largely the with the chest",
-    "recheck": "the page scan is now shown"
+    "answer": "SCOFFER"
    }
   },
   {
@@ -1278,7 +1348,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Oriental joint in browning's patriot outer London (two words)",
+    "text": "Oriental joint in outer London (two words)",
     "enumeration": "4,3",
     "separators": [
      {
@@ -1288,10 +1358,40 @@
     ]
    },
    "solution": "EASTHAM",
-   "annotationWithheld": {
-    "why": "Oriental joint in browning's patriot outer London: EAST + HAM fits, but 'in browning's patriot' is OCR carry-over from 17-across with no print available",
-    "clue": "Oriental joint in browning's patriot outer London (two words)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in outer London",
+      "at": 15,
+      "note": "the phrase says where the place is, and the answer is the place itself"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Oriental",
+       "at": 0,
+       "gives": "EAST",
+       "note": "oriental means of the east, and the noun does duty for the adjective in the place name"
+      },
+      {
+       "words": "joint",
+       "at": 9,
+       "gives": "HAM",
+       "note": "a ham is a joint of meat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is an Asian dive on the edge of the capital.",
+     "walkthrough": "'Joint' suggests a seedy bar or restaurant, but it is one from the butcher.",
+     "definitionFit": "It is a district on the eastern side of London, beyond the old inner boroughs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "joint"
+    }
    }
   }
  ]

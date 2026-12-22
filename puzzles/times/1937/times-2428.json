@@ -21,7 +21,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -163,14 +164,31 @@
    },
    "length": 4,
    "clue": {
-    "text": "It's expensive, awaken",
+    "text": "It's expensive, darling",
     "enumeration": "4"
    },
    "solution": "DEAR",
-   "annotationWithheld": {
-    "why": "'It's expensive, awaken' as held gives no parse for DEAD: the clue seems cut or garbled in the OCR and no scan or reprint is available",
-    "clue": "It's expensive, awaken",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's expensive",
+      "at": 0,
+      "meaning": "it costs a lot of money"
+     },
+     {
+      "text": "darling",
+      "at": 16,
+      "meaning": "a fond word for someone you love"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one remark to a loved one about a price; cut it at the comma and each half means the same word.",
+     "definitionFit": "Something costly is described by this word, and it is also a tender name for a loved one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "darling"
+    }
    }
   },
   {
@@ -273,14 +291,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "The obliteration of and singer four singer",
+    "text": "The obliteration of a singer",
     "enumeration": "7"
    },
    "solution": "ERASING",
-   "annotationWithheld": {
-    "why": "'The obliteration of and singer four singer' as held is garbled in the OCR (repeated 'singer', stray 'four'); no scan or reprint gives the words for ERASING",
-    "clue": "The obliteration of and singer four singer",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The obliteration of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "a singer",
+       "at": 20,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vocalist is completely wiped out.",
+     "definitionFit": "To rub something out is to remove every trace of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "obliteration"
+    }
    }
   },
   {
@@ -728,14 +767,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "Figure of a horse bombast in the middle of the day",
+    "text": "Figure of a horse in the middle of the day",
     "enumeration": "7"
    },
    "solution": "NONAGON",
-   "annotationWithheld": {
-    "why": "'Figure of a horse bombast in the middle of the day' as held: NAG inside NOON gives NONAGON but 'bombast' has no job, apparently an OCR intrusion; no scan or reprint gives the true word",
-    "clue": "Figure of a horse bombast in the middle of the day",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Figure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the middle of the day",
+       "at": 21,
+       "gives": "NOON",
+       "note": "noon is twelve o'clock, the middle of the day"
+      },
+      {
+       "words": "a horse",
+       "at": 10,
+       "gives": "NAG",
+       "note": "a nag is a horse, often an old or worn-out one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The outline of a horse can be seen at midday.",
+     "walkthrough": "'Figure' looks like the shape of the horse, but it is one from geometry.",
+     "definitionFit": "It is a flat shape in geometry with nine sides."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Figure"
+    }
    }
   },
   {
@@ -747,14 +822,52 @@
    },
    "length": 7,
    "clue": {
-    "text": "It suggests a weight certain to be re from the head",
+    "text": "It suggests a weight certain to be removed from the head",
     "enumeration": "7"
    },
    "solution": "TONSURE",
-   "annotationWithheld": {
-    "why": "'It suggests a weight certain to be re from the head' as held is cut short ('re' for a word such as 'removed'): TON + SURE is clear but the definition is incomplete and no scan or reprint gives it",
-    "clue": "It suggests a weight certain to be re from the head",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to be removed from the head",
+      "at": 29,
+      "note": "the phrase describes the hair that is shaved off, and the answer is the name for that shaving"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "It suggests",
+       "at": 0,
+       "note": "the answer suggests these pieces when it is split, so they are set side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a weight",
+       "at": 12,
+       "gives": "TON",
+       "note": "a ton is a unit of weight"
+      },
+      {
+       "words": "certain",
+       "at": 21,
+       "gives": "SURE",
+       "note": "certain means sure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It feels as though a burden is bound to be lifted from someone's mind.",
+     "walkthrough": "A monk's crown was shaved as a sign of his calling; what is removed from the head is hair.",
+     "definitionFit": "It is the shaving of a monk's crown, or the bare patch left when the hair is gone."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "weight"
+    }
    }
   },
   {
@@ -1062,14 +1175,31 @@
    },
    "length": 4,
    "clue": {
-    "text": "Reckless outbreak order",
+    "text": "Reckless outbreak",
     "enumeration": "4"
    },
    "solution": "RASH",
-   "annotationWithheld": {
-    "why": "'Reckless outbreak order' as held: Reckless and outbreak each define RASH, but 'order' has no job, apparently an OCR intrusion; no scan or reprint gives the true clue",
-    "clue": "Reckless outbreak order",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reckless",
+      "at": 0,
+      "meaning": "acting too hastily, without thinking of the danger"
+     },
+     {
+      "text": "outbreak",
+      "at": 9,
+      "meaning": "a crop of red spots breaking out on the skin"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one wild eruption; cut it in two and each word leads to the same answer.",
+     "definitionFit": "Someone hasty and careless is described by this word, and it is also a breaking out of spots on the skin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outbreak"
+    }
    }
   },
   {
@@ -1085,10 +1215,34 @@
     "enumeration": "7"
    },
    "solution": "ODORANT",
-   "annotationWithheld": {
-    "why": "'Fragrant plea for bombast' as held: RANT may be bombast but 'plea for' gives no ODO, so the clue seems garbled; no scan or reprint gives the words",
-    "clue": "Fragrant plea for bombast",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fragrant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "O DO RANT",
+     "parts": [
+      {
+       "words": "plea for bombast",
+       "at": 9,
+       "note": "the words someone might cry out when begging a speaker to be loud and pompous"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is making a sweet-smelling request for pompous language.",
+     "walkthrough": "Imagine the plea as spoken words, beginning with an old-fashioned exclamation.",
+     "definitionFit": "Something with a sweet smell gives off a scent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "plea"
+    }
    }
   },
   {
@@ -1100,14 +1254,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "Entertaining nights the day",
+    "text": "Entertaining nights",
     "enumeration": "7"
    },
    "solution": "ARABIAN",
-   "annotationWithheld": {
-    "why": "'Entertaining nights the day' as held is garbled (it alludes to the Arabian Nights' Entertainments) and gives no parse; no scan or reprint gives the words",
-    "clue": "Entertaining nights the day",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Entertaining nights",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Entertaining nights",
+       "at": 0,
+       "note": "a famous collection of Eastern stories is known as these Nights, or as their Entertainments"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The tales Scheherazade told over a thousand and one nights were long published in English as the Nights' Entertainments.",
+     "definitionFit": "It is the word that goes before Nights in the title of Scheherazade's tales, told to entertain a king."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "nights"
+    }
    }
   },
   {
@@ -1119,7 +1295,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "The nick of time moved from the (three words)",
+    "text": "The nick of time (three words)",
     "enumeration": "3,8,4",
     "separators": [
      {
@@ -1133,10 +1309,31 @@
     ]
    },
    "solution": "THEELEVENTHHOUR",
-   "annotationWithheld": {
-    "why": "'The nick of time moved from the' as held is cut short: 'The nick of time' defines it but the rest of the wordplay is missing and no scan or reprint gives it",
-    "clue": "The nick of time moved from the (three words)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The nick of time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The nick of time",
+       "at": 0,
+       "note": "the last possible moment, only just early enough to be of use"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a plain equivalent: one idiom for the last moment stands for another, which comes from the parable of the labourers in the vineyard.",
+     "definitionFit": "Both are idioms for the last moment at which something can still be done."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nick"
+    }
    }
   }
  ]
