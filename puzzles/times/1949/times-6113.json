@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -81,10 +82,50 @@
     "enumeration": "7"
    },
    "solution": "EPISODE",
-   "annotationWithheld": {
-    "why": "Mince pies with poetry (7): wordplay gives EPIS + ODE but no clue word is left to define the answer; the definition seems lost in the OCR feed",
-    "clue": "Mince pies with poetry",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 11,
+       "note": "with means accompanied by, so the next piece is set alongside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Mince",
+         "at": 0,
+         "note": "to mince is to chop up finely, so the letters are cut up and rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pies",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "words": "poetry",
+       "at": 16,
+       "gives": "ODE",
+       "note": "an ode is a lyric poem, a piece of poetry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Christmas treats are served while verses are read out.",
+     "walkthrough": "Mince pies are small British Christmas tarts, but here 'Mince' is an instruction. As in many old Times clues, no word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mince"
+    }
    }
   },
   {
@@ -585,14 +626,52 @@
    },
    "length": 8,
    "clue": {
-    "text": "Her following is a con rooms, fused noise",
+    "text": "Her following is a confused noise",
     "enumeration": "8"
    },
    "solution": "HEROINES",
-   "annotationWithheld": {
-    "why": "Her following is a con rooms, fused noise (8): HER plus an anagram of NOISE is visible, but 'is a con rooms' is garbled in the OCR feed and leaves no readable definition or indicator",
-    "clue": "Her following is a con rooms, fused noise",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following is a",
+       "at": 4,
+       "note": "following means coming next, so another piece is placed behind"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Her",
+       "at": 0
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confused",
+         "at": 19,
+         "note": "confused means mixed up, so the letters are put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "noise",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman's fans make a muddled din.",
+     "walkthrough": "'Her following' looks like a crowd of admirers, but 'following' only says what comes next. As in many old Times clues, no word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "following"
+    }
    }
   },
   {
@@ -1009,14 +1088,51 @@
    },
    "length": 10,
    "clue": {
-    "text": "It shows that it may be risky to have got cross at the s, bath the finish",
+    "text": "It shows that it may be risky to have got cross at the finish",
     "enumeration": "10"
    },
    "solution": "ENDANGERED",
-   "annotationWithheld": {
-    "why": "It shows that it may be risky to have got cross at the s, bath the finish (10): ANGERED with END is visible, but 'at the s, bath the finish' is garbled in the OCR feed",
-    "clue": "It shows that it may be risky to have got cross at the s, bath the finish",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It shows that it may be risky",
+      "at": 0,
+      "note": "the definition is a loose sentence describing a state of being at risk, not a matching part of speech"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 48,
+       "note": "at gives a position, so the two pieces stand next to each other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the finish",
+       "at": 51,
+       "gives": "END",
+       "note": "the finish of something is its end"
+      },
+      {
+       "words": "to have got cross",
+       "at": 30,
+       "gives": "ANGERED",
+       "note": "someone who has got cross has been angered"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Losing your temper at the close of an event could be dangerous.",
+     "walkthrough": "The clue tells the pieces in the opposite order to the grid: the crossness is 'at the finish', so the finish is written first.",
+     "definitionFit": "Something in this state is exposed to harm, so its position is a risky one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cross"
+    }
    }
   },
   {

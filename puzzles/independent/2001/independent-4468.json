@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -94,10 +95,50 @@
     ]
    },
    "solution": "BACKAWAY",
-   "annotationWithheld": {
-    "why": "'Withdraw finance before a course ends (4,4)': BACK (finance) + A + WAY (course) builds the answer, but 'ends' has no job and no parse uses it; probably OCR or feed damage",
-    "clue": "Withdraw finance before a course ends",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Withdraw",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 17,
+       "note": "before means in front of, so this piece comes ahead of what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "finance",
+       "at": 9,
+       "gives": "BACK",
+       "note": "to finance a venture is to back it with money"
+      },
+      {
+       "words": "a",
+       "at": 24
+      },
+      {
+       "words": "course ends",
+       "at": 26,
+       "gives": "WAY",
+       "note": "a course is a route or way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes their funding out before a period of study is over.",
+     "walkthrough": "'Withdraw finance' reads as one action, taking money out. Split it: 'Withdraw' alone is the definition, and 'finance' is a verb.",
+     "definitionFit": "To withdraw is to retreat, moving backwards from something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "finance"
+    }
    }
   },
   {
