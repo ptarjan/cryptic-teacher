@@ -3362,10 +3362,26 @@ def reused_from_store(i, key, again):
             showcase.with_meta(file_facts, meta.get(pid)), (key, hit, True, None))
 
 
+def none_current(stored):
+    """Whether every stored entry asked for an asset whose stamp has moved since: then reuse_page() passes no
+    page in the first pass, and asking the ~104,000 one by one was 21-35 s of finding that out (runs
+    50928779728, 50930011675). The first current entry ends the look."""
+    moved = collections.Counter()
+    for entry in stored.values():
+        old = [rel for rel, url in entry[0] if _asset(rel) != url]
+        if not old:
+            return False
+        moved.update(old)
+    if moved:
+        print("page cache: no stored page is current; moved: " + ", ".join(
+            f"{rel} {n}" for rel, n in moved.most_common(6)), file=sys.stderr)
+    return True
+
+
 def reuse_first(n, none_can=False):
     """[(index, result)] for the pages of 0..n-1 that reuse_page() can reuse,
     and the indexes it cannot. `none_can`: the store is another code's
-    (page_cache.by_other_code), so no page is asked.
+    (page_cache.by_other_code) or none of it is current (none_current), so no page is asked.
 
     A warm cache reuses nearly every page, and in puzzle_page_job that costs
     more in the pipe than in the check: each result carries the page's clue
@@ -3636,7 +3652,7 @@ def outputs(check=False, first=False, limit=None, first_ids=frozenset()):
     _PAGES = solved, series_neighbours(stubs), meta, check, fp, stored
     keep, reused, why = {}, 0, collections.Counter()
     if first:
-        got, missed = reuse_first(len(solved), page_cache.by_other_code(fp))
+        got, missed = reuse_first(len(solved), page_cache.by_other_code(fp) or none_current(stored))
         took("the reuse check", started)
         CARRIED_FILE.unlink(missing_ok=True)
         if limit is not None and not check and fp:

@@ -72,6 +72,16 @@ try:
 finally:
     b.reuse_verdict = kept_verdict
 assert asked == [0], "one page is asked, for the tables the workers share, and no other"
+# none_current(): one entry whose every asset is as it was asked for is enough to ask the pages.
+kept_asset, b._asset = b._asset, lambda rel: f"{rel}?v=2"
+try:
+    now, old = (("a.js", "a.js?v=2"),), (("a.js", "a.js?v=2"), ("b.css", "b.css?v=1"))
+    assert b.none_current({"k": (old,), "l": (old,)}), "each entry holds a moved stamp"
+    assert not b.none_current({"k": (old,), "l": (now,)}), "one entry is current"
+    assert not b.none_current({"k": ((),)}), "a page that asked for no asset is current"
+    assert b.none_current({}), "an empty store has no page to give"
+finally:
+    b._asset = kept_asset
 
 # --- gzip_shim(): reads only a shim newer than its .gz.
 with tempfile.TemporaryDirectory() as d:
