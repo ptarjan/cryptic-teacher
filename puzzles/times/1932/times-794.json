@@ -64,7 +64,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -392,7 +393,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "What reputedly no",
+    "text": "Still uninformed (two words).",
     "enumeration": "2,5",
     "separators": [
      {
@@ -402,10 +403,31 @@
     ]
    },
    "solution": "NOWISER",
-   "annotationWithheld": {
-    "why": "Held as 'What reputedly no', which is the opening of 15 across printed by mistake: the real clue for NO WISER is missing",
-    "clue": "What reputedly no",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Still uninformed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Still uninformed",
+       "at": 0,
+       "note": "'still' means even now, after being told: the person has heard the explanation and has learned nothing from it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Still' could suggest someone keeping quiet or motionless; here it means 'even now', after an explanation that did not help.",
+     "definitionFit": "Someone who has gained no knowledge from what they were told remains as ignorant as before."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Still"
+    }
    }
   },
   {
@@ -459,15 +481,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Home is confused.",
+    "text": "Home is confused in this country.",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "BOHEMIA",
-   "annotationWithheld": {
-    "why": "Held as 'Home is confused.': an anagram of HOME gives OHEM, but nothing in the clue supplies the B, I and A or a definition, so words are missing",
-    "clue": "Home is confused.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Home is confused in this country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Home is confused in this country",
+       "at": 0,
+       "note": "the four letters of 'Home', jumbled, sit in the middle of the country's name; the clue does not supply the other three letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The domestic scene in one nation is a muddle.",
+     "walkthrough": "Only four of the seven letters come from the clue, so crossings must supply the rest. The country is a historic kingdom of central Europe, now the western part of the Czech Republic.",
+     "definitionFit": "It was a kingdom in central Europe, and its name has a jumbled 'home' within it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Home"
+    }
    }
   },
   {
@@ -554,7 +598,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Metropolitan district — the original home, possibly, of",
+    "text": "Metropolitan district — the original home, possibly, of 11.",
     "enumeration": "4,3",
     "separators": [
      {
@@ -564,10 +608,29 @@
     ]
    },
    "solution": "WESTHAM",
-   "annotationWithheld": {
-    "why": "Held as 'Metropolitan district — the original home, possibly, of': the clue is cut short after 'of', so the second half is missing",
-    "clue": "Metropolitan district — the original home, possibly, of",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Metropolitan district",
+      "at": 0,
+      "meaning": "a part of east London, known for its football club"
+     },
+     {
+      "text": "the original home, possibly, of 11",
+      "at": 24,
+      "meaning": "11 across is a pork delicacy from Somerset, so its source might be punningly named as a cured meat from that side of England"
+     }
+    ],
+    "explanation": {
+     "surface": "A district of the capital may be where something or someone first came from.",
+     "walkthrough": "'Home' suggests a birthplace for the fellows of 11 across, but they are a dish of cured pig's cheek from the West Country, the south-west of England.",
+     "definitionFit": "It is an area of east London, and its name also sounds like cured pork from the side of England where 11 across is made."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "home"
+    }
    }
   },
   {
@@ -1031,9 +1094,56 @@
    },
    "length": 7,
    "clue": {
-    "missing": true
+    "text": "A suspicious character who's left his card behind."
    },
-   "solution": "SHARPER"
+   "solution": "SHARPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A suspicious character who's left his card behind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "who's left his",
+       "at": 23,
+       "note": "to have left something is to have gone away without it, so some letters are dropped"
+      },
+      {
+       "text": "behind",
+       "at": 43,
+       "note": "something left behind is no longer carried, which completes the signal to drop letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A suspicious character",
+       "at": 0,
+       "gives": "CARDSHARPER",
+       "note": "a cardsharper is a swindler who cheats at card games"
+      },
+      {
+       "words": "card",
+       "at": 38,
+       "note": "the word is used as its own letters, the ones that go"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A shady caller has gone, leaving a visiting card at the house.",
+     "walkthrough": "The 'card' looks like a visiting card, but it is a playing card, the cheat's tool of trade. The whole clue also describes the answer.",
+     "definitionFit": "This is a swindler, and the word is the longer name for a cheat at the gaming table with its opening part dropped."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "card"
+    }
+   }
   },
   {
    "number": 20,
