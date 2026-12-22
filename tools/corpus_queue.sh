@@ -6,6 +6,10 @@
 # no rebuild here. The job it starts rebuilds them in its own session.
 # shellcheck disable=SC2034  # read by the sourced nightly_worktree.sh
 CT_GENERATED=none
+# The tick reads tools/ and state outside the repo, never puzzles/; the full pass
+# it starts takes a full tree of its own (tools/ocr_full_pass.sh).
+# shellcheck disable=SC2034  # read by the sourced nightly_worktree.sh
+CT_SPARSE="tools"
 . "$(dirname "$0")/nightly_worktree.sh"
 cd "$(dirname "$0")/.." || exit 1
 exec python3 tools/corpus_queue.py "$@"

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-# Are job worktrees kept while the disk has room, and swept only when it is
-# short? tools/tree_sweep.py sweep()/sweep_idle() ask disk_low() (shutil
-# .disk_usage on the filesystem holding the root) before removing anything:
-# a re-cut tree reads the whole corpus, so a tree is reused unless space runs out.
+# Are job worktrees kept for reuse, swept sooner when the disk is short, and
+# removed anyway once no job has used one for UNUSED_DAYS? tools/tree_sweep.py
+# sweep()/sweep_idle() ask disk_low() (shutil.disk_usage on the filesystem
+# holding the root).
 #
 #     python3 tests/test_tree_sweep.py
 import os
@@ -42,6 +42,11 @@ def low(total_gb, free_gb):
 
 real_usage, real_removable, real_run = shutil.disk_usage, ts.removable, subprocess.run
 
+check("scratch, shim records and a data lock do not keep a tree",
+      [bool(ts.REGENERABLE.match(p)) for p in ("puzzles/shims.lazy", "puzzles/shims.md5.json", "puzzles/.x.js.part",
+                                               "tools/data/blind_misses.lock", "tools/_crop.png")], [True] * 5)
+check("a fetched file still does", bool(ts.REGENERABLE.match("raw/page.pdf")), False)
+
 check("plentiful disk is not low", low(450, 206), False)
 check("under the byte floor is low", low(450, 30), True)
 check("under the fraction is low", low(2000, 250), True)
@@ -72,9 +77,13 @@ with tempfile.TemporaryDirectory() as t:
     fresh()
     ts.shutil.disk_usage = disk(450, 206)
     check("sweep keeps idle trees when the disk has room", ts.sweep(main, root, names, log=logs.append), [])
-    check("sweep_idle keeps old trees when the disk has room",
-          ts.sweep_idle(main, root, hours=0, log=logs.append, now=2e10), [])
+    soon = max(ts.last_run(main, root / n) for n in names) + 24 * 3600
+    check("sweep_idle keeps a day-old tree when the disk has room",
+          ts.sweep_idle(main, root, hours=0, log=logs.append, now=soon), [])
     check("nothing was removed with room to spare", (removed, sorted(p.name for p in root.iterdir())), ([], names))
+    check("sweep_idle removes a tree no job used for days, room or not",
+          ts.sweep_idle(main, root, log=logs.append, now=soon + ts.UNUSED_DAYS * 24 * 3600), names)
+    fresh()
     ts.shutil.disk_usage = disk(450, 20)
     check("sweep removes idle trees when the disk is low", ts.sweep(main, root, names, log=logs.append), names)
     fresh()

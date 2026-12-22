@@ -13,7 +13,7 @@
 
    Across processes (tools/fake_dom.js, tests/test_push_hold.js, and CI's build
    step before any test starts) the work is skipped when the output is already
-   newer than everything it is derived from — see current() — which is the
+   newer than everything it is derived from — see staleReason() — which is the
    ordinary state of both a developer's tree and a CI job whose build step has
    already run.
 
@@ -84,7 +84,7 @@ function newest(dir, keep) {
    which is a rebuild that cannot fix what it is reacting to. A checkout with
    the manifest but not the shims cannot load a puzzle, and that is what this
    catches. */
-function staleReason() {
+function staleReason({ shims = true } = {}) {
   const out = ["index.json", "idx/head-live.json"].map((f) => {
     try { return fs.statSync(path.join(PUZZLES, f)).mtimeMs; } catch (e) { return 0; }
   });
@@ -94,7 +94,7 @@ function staleReason() {
   try {
     const src = scanPuzzles();
     if (src.at > builtAt) return `a puzzle source is newer than the index by ${((src.at - builtAt) / 1000).toFixed(1)}s`;
-    if (!src.shimmed) return "a puzzle has no shim";
+    if (shims && !src.shimmed) return "a puzzle has no shim";
 
     for (const [dir, keep] of [[path.join(ROOT, "tools"), (f) => f.endsWith(".py")],
                                [path.join(ROOT, "tools", "data"), () => true]]) {
@@ -113,8 +113,6 @@ function staleReason() {
     return null;
   } catch (e) { return `unreadable (${e.message})`; }   // anything unreadable is a tree to rebuild
 }
-
-const current = () => staleReason() === null;
 
 // puzzles/shims.lazy: the last --reindex-from-deploy made only the shims that
 // were missing or of a changed puzzle, and did not check the rest against
@@ -175,8 +173,10 @@ function reindex() {
 function scoped(ids) {
   built = true;
   requireCorpus();
-  if (current()) {
-    if (shimsUnchecked()) {
+  // A job's tree keeps no shims between runs (tools/nightly_worktree.sh), so a
+  // missing one does not make the index stale: write these puzzles' own.
+  if (staleReason({ shims: false }) === null) {
+    if (shimsUnchecked() || !ids.every((id) => fs.existsSync(path.join(PUZZLES, `${id}.js`)))) {
       refuseWhileBuilding("their shims are written beside the index");
       execFileSync("python3", [path.join(ROOT, "tools", "fetch_puzzle.py"), "--write-shims", ...ids],
         { cwd: ROOT, stdio: ["ignore", "ignore", "inherit"] });

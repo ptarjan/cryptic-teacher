@@ -414,8 +414,12 @@ if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ "${CT_NO_WORKTREE:-0}" != 1 ]; then
   # sparse set never deletes an untracked file: nothing fetched is lost.
   if [ -n "$_ct_tree" ]; then
     if [ -n "${CT_SPARSE:-}" ]; then
+      # .claude is in the cone: it holds a tracked file, so the share link made
+      # below for a tree without it read as that file deleted, and no sparse
+      # tree counted as clean (CT_REMOVE_TREE and tree_sweep kept them all).
+      [ -L "$_ct_tree/.claude" ] && rm -f "$_ct_tree/.claude"
       # shellcheck disable=SC2086  # CT_SPARSE is a word list
-      git -C "$_ct_tree" sparse-checkout set --cone $CT_SPARSE >/dev/null 2>&1 ||
+      git -C "$_ct_tree" sparse-checkout set --cone .claude $CT_SPARSE >/dev/null 2>&1 ||
         echo "WORKTREE: sparse-checkout set failed in $_ct_tree — it stays as it is" >&2
     elif [ "$(git -C "$_ct_tree" config --worktree --get core.sparseCheckout 2>/dev/null)" = true ]; then
       git -C "$_ct_tree" sparse-checkout disable >/dev/null 2>&1 || true
@@ -510,6 +514,14 @@ if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ "${CT_NO_WORKTREE:-0}" != 1 ]; then
     # own cache alone (shared config) and drops it here: the index fell to 156 KB.
     git -C "$_ct_tree" config core.untrackedCache keep >/dev/null 2>&1 || true
     git -C "$_ct_tree" update-index --no-untracked-cache >/dev/null 2>&1 || true
+    # The puzzle shims (puzzles/<id>.js[.gz], untracked build output) were ~3 GB
+    # of every tree that had rebuilt them. Only a node harness reads one, and it
+    # makes what it lacks (tools/reindex.js), so the last run's go here and
+    # CT_SHIMS_ON_DEMAND (tools/fetch_puzzle.py) has the rebuild make none back.
+    if [ -d "$_ct_tree/puzzles" ]; then
+      find "$_ct_tree/puzzles" -maxdepth 1 -type f \( -name '*.js' -o -name '*.js.gz' \) -delete 2>/dev/null || true
+    fi
+    export CT_SHIMS_ON_DEMAND=1
     # The generated files are not tracked, so a tree just reset to origin/master
     # has either none of them (a tree made tonight) or the ones the last run
     # left, describing files the reset has since changed. A job that reads

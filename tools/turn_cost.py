@@ -84,7 +84,9 @@ def _save_cache(cache):
 def sessions(since_days=None):
     """Yield (started, api_calls, text_turns) for every annotation transcript,
     or, with since_days, every one whose file was written within that many days
-    (a session cannot have started after its transcript's last write)."""
+    (a session cannot have started after its transcript's last write). One whose
+    file is gone since it was read (tools/transcript_prune.py keeps 14 days) is
+    counted from its cached row."""
     cache, seen, saved = _load_cache(), {}, time.monotonic()
     cut = None if since_days is None else datetime.datetime.now().timestamp() - since_days * 86400
     for path in transcripts():
@@ -107,6 +109,12 @@ def sessions(since_days=None):
                 _save_cache(cache)
                 saved = time.monotonic()
         seen[key] = [sig, row]
+        if row and row[3]:
+            yield datetime.datetime.fromisoformat(row[0]), row[1], row[2]
+    present, root = {str(p) for p in transcripts()}, str(CLAUDE_DIR / "projects") + os.sep
+    for key, (sig, row) in cache.items():
+        if key in present or not key.startswith(root) or (cut is not None and sig[1] < cut):
+            continue
         if row and row[3]:
             yield datetime.datetime.fromisoformat(row[0]), row[1], row[2]
     # Entries outside this run's window are kept: a --weeks run reads them.

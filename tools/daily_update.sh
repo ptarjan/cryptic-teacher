@@ -414,6 +414,10 @@ unit_checks() {
   if step turn_cost; then
     python3 tools/turn_cost.py 2>&1 || true
   fi
+  # The job trees' session transcripts past every reader's window (2-3 GB a day).
+  if step transcript_prune; then
+    python3 tools/transcript_prune.py 2>&1 || true
+  fi
   return 0
 }
 

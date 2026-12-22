@@ -4425,6 +4425,10 @@ def _record_made(seen, made):
 #: leaves every shim as its row says.
 LAZY_SHIMS = "shims.lazy"
 
+#: Set to 1 by tools/nightly_worktree.sh in a job's tree: the lazy rebuild makes
+#: no missing shim there either (~110k of them were ~3 GB a tree).
+SHIMS_ON_DEMAND = "CT_SHIMS_ON_DEMAND"
+
 
 def write_shims(ids):
     """Write the shim of each puzzle in `ids` that is not already what
@@ -4472,7 +4476,10 @@ def reindex_from_deploy(lazy=True):
     commit = index and _deployed_usable(index)
     if not commit:
         rebuilt = reindex_changed()
-        return "no index: full reindex" if rebuilt is None else f"re-read {rebuilt} changed puzzle file(s)"
+        line = "no index: full reindex" if rebuilt is None else f"re-read {rebuilt} changed puzzle file(s)"
+        # A harness (not lazy) reads every shim, and a job's tree keeps none.
+        made = 0 if lazy else write_shims([f.stem for f in puzzle_files() if not shim_path(f).exists()])
+        return f"{line}, wrote {made} missing shim(s)" if made else line
     files = {f.stem: f for f in puzzle_files()}
     changed = (_changed_ids(commit) | _queue_moved_ids(commit)) & files.keys()
     kept = {key: [r for r in index[key] if r["id"] in files] for key in ("puzzles", "unlisted")}
@@ -4486,13 +4493,14 @@ def reindex_from_deploy(lazy=True):
     names = {shim_path(f).name for f in files.values()}
     seen = {k: s for k, s in sigs.items() if k in names}
     stale, unchecked = [], 0
+    on_demand = lazy and os.environ.get(SHIMS_ON_DEMAND) == "1"
     for key in kept:
         for r in kept[key]:
             if r["id"] in changed:
                 continue
             cur = _shim_current(files[r["id"]], r.get("v"), sigs, seen, read=not lazy)
-            if cur is None or (cur is False and lazy and shim_path(files[r["id"]]).exists()):
-                unchecked += 1   # lazy: not known, or known stale; left as it is
+            if cur is None or (cur is False and lazy and (on_demand or shim_path(files[r["id"]]).exists())):
+                unchecked += 1   # lazy: not known, known stale, or not wanted until read; left as it is
             elif not cur:
                 stale.append((files[r["id"]], r["v"]))
     import parallel

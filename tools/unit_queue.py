@@ -380,8 +380,8 @@ IDLE_SWEEP_EVERY = 3600
 
 def sweep_idle_trees():
     """Drop every job tree (not only this queue's) whose job has not run for
-    tree_sweep.IDLE_HOURS, but only while the disk is short of space
-    (tree_sweep.disk_low); otherwise trees are kept for reuse. At most hourly."""
+    tree_sweep.UNUSED_DAYS, or for IDLE_HOURS while the disk is short of space
+    (tree_sweep.disk_low). At most hourly."""
     import tree_sweep
     stamp = STATE / "idle_sweep.stamp"
     root = Path(tree_sweep.worktree_root())

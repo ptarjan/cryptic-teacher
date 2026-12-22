@@ -76,6 +76,15 @@ fi
 CT_GENERATED=none
 # shellcheck disable=SC2034  # read by the sourced nightly_worktree.sh
 CT_SALVAGE_PATHS="puzzles clues_only"
+# A tick only plans (tools/book_units.py: the queue's ledger and
+# tools/book_queue.py) and files nothing, so its tree holds no puzzles/; a unit
+# files from its own full tree, acquire_book-N.
+if [ $# -eq 0 ]; then
+  # shellcheck disable=SC2034  # read by the sourced nightly_worktree.sh
+  CT_SPARSE="tools"
+  # shellcheck disable=SC2034
+  CT_SALVAGE_PATHS=""
+fi
 . "$(dirname "$0")/nightly_worktree.sh"
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$REPO" || exit 1

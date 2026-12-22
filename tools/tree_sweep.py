@@ -1,20 +1,18 @@
-"""Remove job worktrees under ~/.cryptic-teacher that nothing is using, when the disk is short.
+"""Remove job worktrees under ~/.cryptic-teacher that nothing is using.
 
     python3 tools/tree_sweep.py idle [--hours H] [--dry-run] [--force]   # every tree unused for H hours
 
-Every job tree tools/nightly_worktree.sh makes is a full checkout: 2.7 GB of
-tracked files, plus ~2 GB of generated puzzle shims in a tree that rebuilds
-them, plus the staged site in the nightly's. Re-cutting one reads the whole
-corpus, so a tree is kept for reuse (nightly_worktree.sh fetches and resets it
-to the wanted revision) and is swept only while the filesystem holding the
-root is short of space: disk_low(), free under LOW_FREE_FRACTION of the disk
-or under LOW_FREE_BYTES. With room to spare nothing is removed, whatever its
-age (`--force` overrides). When space is short, a tree goes when it is not in use:
-  * sweep(): unit_queue.tick drops a queue's slot trees (<TREE>-1 ..
-    <TREE>-<SLOTS>) once nothing in the queue is running, started or waiting;
-  * sweep_idle(): any tree under the root whose job has not started a run for
-    IDLE_HOURS (unit_queue.tick, at most hourly). A job that ticks every few
-    minutes keeps its tree; a daily or hand-started job's goes between runs.
+A full job tree (tools/nightly_worktree.sh) is ~4 GB of tracked files. Re-cutting
+one reads the whole corpus, so a tree is kept for reuse (nightly_worktree.sh
+fetches and resets it to the wanted revision), but not for ever:
+  * sweep_idle() (unit_queue.tick, at most hourly): any tree under the root
+    whose job has not started a run for UNUSED_DAYS goes, whatever room the disk
+    has. A job that runs daily or more often keeps its tree.
+  * While the filesystem holding the root is short of space (disk_low(): free
+    under LOW_FREE_FRACTION of the disk or under LOW_FREE_BYTES), sweep_idle()
+    takes a tree after IDLE_HOURS, and sweep() lets unit_queue.tick drop a
+    queue's slot trees (<TREE>-1 .. <TREE>-<SLOTS>) once nothing in the queue is
+    running, started or waiting.
 The next run's lease rebuilds a missing tree from the shared object store.
 
 The safety rule is nightly_worktree.sh's CT_REMOVE_TREE one, plus a guard for
@@ -41,24 +39,30 @@ from pathlib import Path
 
 #: Ignored paths a tree makes again by itself: the share symlinks
 #: nightly_worktree.sh adds, python bytecode, what ct_generated writes
-#: (fetch_puzzle.py --reindex: shims, index, idx; build_abbreviations.py), and
-#: what the nightly's site build stages (tools/stage_site.py).
+#: (fetch_puzzle.py --reindex: shims and their records, index, idx;
+#: build_abbreviations.py), what the nightly's site build stages
+#: (tools/stage_site.py), a killed write's .part, a data lock, and the scratch a
+#: model run leaves as tools/_* (git-ignored for that).
 REGENERABLE = re.compile(
     r"^(?:"
     r"\.alert-state|\.usage_cache\.json|\.claude/?|tools/data/minutecryptic/?"
     r"|(?:.*/)?__pycache__/"
     r"|abbreviations\.js"
-    r"|puzzles/[^/]+\.js(?:\.gz)?|puzzles/shims\.gz\.json|puzzles/index\.(?:json|html)|puzzles/idx/|puzzles/series/"
+    r"|puzzles/[^/]+\.js(?:\.gz)?|puzzles/shims\.(?:gz\.json|md5\.json|lazy)|puzzles/index\.(?:json|html)|puzzles/idx/|puzzles/series/"
+    r"|(?:.*/)?\.[^/]+\.part|tools/data/[^/]+\.lock|tools/_[^/]+"
     r"|puzzles/(?:[a-z]+\d*-)?\d+/"  # a staged puzzle page dir: puzzles/<id>/index.html
     r"|(?:abbreviations|difficulty|indicators|learn|og|showcase|progress)/"
     r"|sitemap(?:-[^/]+)?\.xml"
     r"|sync/\.wrangler/"
     r")$")
 
-#: How long a tree may go without a run before sweep_idle() takes it.
+#: How long a tree may go without a run before sweep_idle() takes it when space is short.
 IDLE_HOURS = 12
 
-#: Trees are swept only when the filesystem has less free than either of these.
+#: And with room to spare: a tree no job has used for this long is waste.
+UNUSED_DAYS = 3
+
+#: The filesystem is short of space with less free than either of these.
 LOW_FREE_FRACTION = 0.15
 LOW_FREE_BYTES = 40 * 1024 ** 3
 
@@ -158,12 +162,15 @@ def last_run(main, tree):
 
 
 def sweep_idle(main, root, hours=IDLE_HOURS, log=print, dry=False, now=None, force=False):
-    """Remove every worktree under `root` whose job has not run for `hours`."""
+    """Remove every worktree under `root` whose job has not run for `hours`;
+    with room on the disk (and no `force`), for UNUSED_DAYS at least."""
     now = time.time() if now is None else now
+    if not (force or disk_low(root)):
+        hours = max(hours, UNUSED_DAYS * 24)
     names = sorted(d.name for d in Path(root).iterdir()
                    if d.is_dir() and not d.is_symlink() and (d / ".git").is_file()
                    and now - last_run(main, d) > hours * 3600)
-    return sweep(main, root, names, log=log, dry=dry, force=force)
+    return sweep(main, root, names, log=log, dry=dry, force=True)
 
 
 def worktree_root():
@@ -183,7 +190,7 @@ def main(argv=None):
     idle = sub.add_parser("idle", help="remove every tree unused for --hours")
     idle.add_argument("--hours", type=float, default=IDLE_HOURS)
     idle.add_argument("--dry-run", action="store_true")
-    idle.add_argument("--force", action="store_true", help="sweep even when the disk has room")
+    idle.add_argument("--force", action="store_true", help="use --hours even when the disk has room")
     a = p.parse_args(argv)
     sweep_idle(main_checkout(), worktree_root(), a.hours, log=print, dry=a.dry_run, force=a.force)
     return 0
