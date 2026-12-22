@@ -418,6 +418,11 @@ unit_checks() {
   if step transcript_prune; then
     python3 tools/transcript_prune.py 2>&1 || true
   fi
+  # The scan crops past grid_ocr_cache.CROP_CAPS (annotation runs cut 1-2 GB a day).
+  # The filer's queue caps them hourly, but only on a machine whose queue runs.
+  if step crop_cap; then
+    python3 tools/file_archive_org_puzzles.py --crop-cap evict 2>&1 || true
+  fi
   return 0
 }
 
