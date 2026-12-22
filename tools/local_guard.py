@@ -10,7 +10,8 @@ that says so, rather than a memory of a rule it has since forgotten.
 Wired in .claude/settings.json (matcher "Bash"). Claude Code feeds the hook
 JSON on stdin ({"tool_name": "Bash", "tool_input": {"command": ...}, ...});
 a refusal is printed as a PreToolUse permissionDecision "deny" and exit 0.
-Anything else (allowed, or input it cannot read) prints nothing and exits 0:
+A hint run's `for` loop over literal words is handed back written out
+(tools/unroll_loops.py). Anything else (allowed, or input it cannot read) prints nothing and exits 0:
 a guard that wedges every Bash call on a parse error is worse than a leak.
 
 Only agent tool calls pass through a hook. The scheduled jobs (LaunchAgents,
@@ -36,6 +37,8 @@ import os
 import re
 import shlex
 import sys
+
+import unroll_loops
 
 REASON = ("Paul: run it in CI, not on this box - push and let tests.yml (or a "
           "workflow_dispatch) do it. Blocked by tools/local_guard.py: %s")
@@ -232,12 +235,22 @@ def main():
         return 0
     if data.get("tool_name") != "Bash":
         return 0
-    why = verdict((data.get("tool_input") or {}).get("command", ""))
+    tool_input = data.get("tool_input") or {}
+    command = tool_input.get("command", "")
+    # A hint run's (CT_TASK_PUZZLE: tools/puzzle_worker.sh) loop over literal words, written out:
+    # the CLI refuses the loop's variable, and checks the plain commands one by one.
+    plain = unroll_loops.unroll(command) if os.environ.get("CT_TASK_PUZZLE") else None
+    why = verdict(command) or (plain and verdict(plain))
     if why:
         print(json.dumps({"hookSpecificOutput": {
             "hookEventName": "PreToolUse",
             "permissionDecision": "deny",
             "permissionDecisionReason": REASON % why}}))
+    elif plain:
+        # No permissionDecision: an "allow" here would skip the check.
+        print(json.dumps({"hookSpecificOutput": {
+            "hookEventName": "PreToolUse",
+            "updatedInput": {**tool_input, "command": plain}}}))
     return 0
 
 
