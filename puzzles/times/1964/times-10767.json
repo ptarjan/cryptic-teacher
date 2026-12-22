@@ -62,7 +62,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -837,10 +838,32 @@
     "enumeration": "8"
    },
    "solution": "INSECURE",
-   "annotationWithheld": {
-    "why": "\"Nice? Sure, but not safe\": NICE + SURE is an anagram of the answer but no word signals the rearrangement; 'not safe' is the definition and 'but' is no anagram indicator",
-    "clue": "Nice? Sure, but not safe",
-    "recheck": "Anagrams with no signal word are now accepted for this source and year: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not safe",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Nice? Sure",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Asked whether something is nice, a speaker agrees but warns that it is dangerous.",
+     "walkthrough": "The question and its reply look like conversation, but together they are only a supply of letters.",
+     "definitionFit": "Something poorly guarded or likely to give way is at risk, which is what both expressions say."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Nice"
+    }
    }
   },
   {
@@ -1223,15 +1246,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "A pet's. something one might get stuck with",
+    "text": "A pet's something one might get stuck with",
     "enumeration": "5"
    },
    "solution": "PASTE",
-   "annotationWithheld": {
-    "why": "The scan prints 'A pet's something one might get stuck with' (5): A PET'S rearranges to the answer and the rest defines it, but no clue word signals the anagram",
-    "clue": "A pet's. something one might get stuck with",
-    "answer": "PASTE",
-    "recheck": "Anagrams with no signal word are now accepted for this source and year: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "something one might get stuck with",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "A pet's",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An animal may turn out to be a burden its owner cannot get rid of.",
+     "walkthrough": "'Get stuck with' suggests being saddled with an unwanted animal; take 'stuck' literally, as with glue.",
+     "definitionFit": "It is an adhesive, so paper or card can literally be stuck with it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stuck"
+    }
    }
   },
   {
