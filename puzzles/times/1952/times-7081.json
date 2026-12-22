@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -550,10 +551,41 @@
     "enumeration": "5"
    },
    "solution": "RIDGE",
-   "annotationWithheld": {
-    "why": "Clue held as 'It goes off on a cart' for RIDGE: no parse or definition found linking the words to the answer; possibly garbled in OCR, and no scan or reprint gives the rest.",
-    "clue": "It goes off on a cart",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 12,
+       "note": "the answer makes the longer word only when it is set on to another piece, so that piece has to be taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It goes off",
+       "at": 0,
+       "gives": "CARTRIDGE",
+       "note": "a cartridge goes off when a gun is fired"
+      },
+      {
+       "words": "a cart",
+       "at": 15,
+       "gives": "CART",
+       "note": "the cart is the piece that has to be there before the longer word is complete"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is taken away on a farm vehicle.",
+     "walkthrough": "The clue tells you what the answer becomes when it is added to 'a cart': something that explodes in a gun. There is no definition; the answer is a long narrow hilltop."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "off"
+    }
    }
   },
   {
@@ -735,14 +767,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "Cereal, repast morning the morning",
+    "text": "Cereal repast in the morning",
     "enumeration": "7"
    },
    "solution": "OATMEAL",
-   "annotationWithheld": {
-    "why": "Clue held as 'Cereal, repast morning the morning' for OATMEAL: the clue is garbled in OCR (a repeated phrase and no word for OAT), and no scan or reprint gives the printed text.",
-    "clue": "Cereal, repast morning the morning",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cereal repast in the morning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cereal",
+       "at": 0,
+       "gives": "OAT",
+       "note": "the oat is a cereal crop"
+      },
+      {
+       "words": "repast",
+       "at": 7,
+       "gives": "MEAL",
+       "note": "a repast is an occasion of eating, such as lunch or dinner"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone sits down to a bowl of something at breakfast.",
+     "walkthrough": "The first two words build the answer, and the whole clue also describes it: it is what porridge is made from.",
+     "definitionFit": "Porridge, a traditional breakfast dish, is made from this ground grain."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {

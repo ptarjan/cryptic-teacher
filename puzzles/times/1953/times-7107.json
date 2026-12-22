@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -410,10 +411,30 @@
     "enumeration": "9"
    },
    "solution": "SIDESTEPS",
-   "annotationWithheld": {
-    "why": "Clue held as the single word 'Dodges': a plain definition with no wordplay or cryptic reading, likely cut short in the newspaper OCR.",
-    "clue": "Dodges",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dodges",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dodges",
+       "at": 0,
+       "note": "a plain definition with no wordplay: think of moving out of the way of a tackle or a question"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight definition with no wordplay, which Times setters of the day allowed; the crossing letters have to do the rest.",
+     "definitionFit": "To avoid a blow or an awkward question by moving out of its way is to do this."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -471,9 +492,40 @@
     "enumeration": "9"
    },
    "solution": "LARCHWOOD",
-   "annotationWithheld": {
-    "why": "Clue held as 'Companion of Honour interrupts a cricketer': CH inside LARWOOD gives the letters but no word defines the answer, so the definition seems lost.",
-    "clue": "Companion of Honour interrupts a cricketer"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "interrupts",
+       "at": 20,
+       "note": "to interrupt is to break in on something, so one piece is set within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a cricketer",
+       "at": 31,
+       "gives": "LARWOOD",
+       "note": "Harold Larwood was the England fast bowler of the 1932-33 Bodyline tour of Australia"
+      },
+      {
+       "words": "Companion of Honour",
+       "at": 0,
+       "gives": "CH",
+       "note": "CH is the abbreviation for this British honour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A distinguished person breaks in while a player is speaking.",
+     "walkthrough": "The clue is all wordplay, with no definition: the answer is a tree's timber. The cricketer is Harold Larwood, England's fast bowler of the Bodyline tour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Companion"
+    }
    }
   },
   {
@@ -690,10 +742,32 @@
     ]
    },
    "solution": "SWINGTO",
-   "annotationWithheld": {
-    "why": "Clue held as 'Two sing to close': TWO SING rearranged gives the letters, but no word signals an anagram, so a word seems lost in OCR.",
-    "clue": "Two sing to close",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to close",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Two sing",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out, so these letters are simply rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pair of singers bring the concert to an end.",
+     "walkthrough": "Nothing in the clue tells you to rearrange 'Two sing'; a modern setter would have to add a signal.",
+     "definitionFit": "A door or gate that moves on its hinges until it is shut does this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "close"
+    }
    }
   },
   {
@@ -806,9 +880,34 @@
     ]
    },
    "solution": "COLLIEDOG",
-   "annotationWithheld": {
-    "why": "Clue held as 'Cool ? Gelid (anag.)': COOL GELID rearranged gives the letters, but no word defines the answer, so the definition seems lost.",
-    "clue": "Cool ? Gelid (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "this is the standard abbreviation for anagram, telling you outright to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cool",
+       "at": 0
+      },
+      {
+       "words": "Gelid",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A bare anagram with no definition: the answer is a Scottish herding breed."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -866,10 +965,47 @@
     "enumeration": "5"
    },
    "solution": "EVILS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Mischief of much silver': SILVE(R) rearranged gives the letters, but no word signals the anagram, so the clue seems garbled in OCR.",
-    "clue": "Mischief of much silver",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Mischief of",
+       "at": 0,
+       "note": "mischief means disorder and trouble-making, so the letters are upset and settle in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "much",
+         "at": 12,
+         "note": "much of something is most of it but not all, so a letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "silver",
+         "at": 17
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A large sum of money leads to trouble.",
+     "walkthrough": "'Mischief' also hints at the meaning, wrongs or harms, but its job in the clue is to upset the letters, so there is no separate definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "silver"
+    }
    }
   },
   {
@@ -1147,9 +1283,9 @@
    },
    "solution": "RINGOUZEL",
    "annotationWithheld": {
-    "why": "Clue held as 'Circle ooze, will this bird ?': RING plus OOZE'LL sounding like OUZEL needs a homophone signal no clue word gives, so a word seems lost in OCR.",
+    "why": "The page prints 'Circle ooze, will this bird ?' just as held: RING plus OOZE'LL said aloud gives OUZEL, but no clue word signals a homophone, so the wordplay cannot be marked up honestly.",
     "clue": "Circle ooze, will this bird ?",
-    "recheck": "the page scan is now shown"
+    "answer": "RINGOUZEL"
    }
   },
   {
@@ -1165,10 +1301,30 @@
     "enumeration": "5"
    },
    "solution": "INURE",
-   "annotationWithheld": {
-    "why": "Clue held as the single word 'Habituate': a plain definition with no wordplay, likely cut short in the newspaper OCR.",
-    "clue": "Habituate",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Habituate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Habituate",
+       "at": 0,
+       "note": "a plain definition with no wordplay: think of making someone used to something, often something unpleasant"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight definition with no wordplay, which Times setters of the day allowed; the crossing letters have to do the rest.",
+     "definitionFit": "Both verbs mean to accustom someone to a thing, especially hardship, until it no longer troubles them."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
