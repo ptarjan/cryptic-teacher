@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -582,9 +583,9 @@
    },
    "solution": "ENSEAL",
    "annotationWithheld": {
-    "why": "Clue held as \"Elena's. to close impressively\": ELENAS rearranges to the answer, but no word signals an anagram; the stray full stop suggests an '(anag.)' tag lost in OCR, and no print to confirm it was found.",
+    "why": "Scan prints the clue as 'Elena's to close impressively'. ELENAS rearranges to the answer and 'to close impressively' (with a seal) defines it, but no word is left to signal the anagram.",
     "clue": "Elena's. to close impressively",
-    "recheck": "the page scan is now shown"
+    "answer": "ENSEAL"
    }
   },
   {
@@ -1298,14 +1299,42 @@
    },
    "length": 7,
    "clue": {
-    "text": "Made a car dote by turns",
+    "text": "Made a tar dote by turns",
     "enumeration": "7"
    },
    "solution": "ROTATED",
-   "annotationWithheld": {
-    "why": "Clue held as \"Made a car dote by turns\": 'by turns' can signal an anagram and the definition fits, but A CAR DOTE has eight letters and a C the answer lacks; a word seems misread (perhaps 'rat' for 'car'), and no print confirms it.",
-    "clue": "Made a car dote by turns",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "by turns",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Made a",
+       "at": 0,
+       "note": "to be made a different thing is to be reworked, so the letters are formed into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tar dote",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone caused a sailor to be besotted now and then.",
+     "walkthrough": "'By turns' looks like the instruction to rearrange, but it is the definition; 'Made a' does that job.",
+     "definitionFit": "When a duty or a crop is shared out in succession, each one taking its place in the cycle, it is done by turns."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tar"
+    }
    }
   },
   {

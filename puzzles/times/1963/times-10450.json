@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -76,10 +77,32 @@
     "enumeration": "8"
    },
    "solution": "PLETHORA",
-   "annotationWithheld": {
-    "why": "'Abundance — and some !' as held: the gap before the exclamation mark suggests a word is missing, and no wordplay can be read from what remains",
-    "clue": "Abundance — and some !",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Abundance — and some !",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Abundance — and some !",
+       "at": 0,
+       "note": "'and some' is a colloquial way of saying 'and a good deal more', so this is more than plenty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speaker boasts of having plenty, and then more.",
+     "walkthrough": "'And some' is not a vague addition but the slang phrase meaning 'and then a lot more', which turns plenty into too much.",
+     "definitionFit": "Strictly the word means an excess, not just plenty, so it is abundance and more besides."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "some"
+    }
    }
   },
   {
@@ -617,14 +640,68 @@
    },
    "length": 10,
    "clue": {
-    "text": "Fatal flower, got in the: S.E. after dark",
+    "text": "Fatal flower, got in the S.E. after dark",
     "enumeration": "10"
    },
    "solution": "NIGHTSHADE",
-   "annotationWithheld": {
-    "why": "'Fatal flower, got in the: S.E. after dark' as held: 'the: S.E.' looks garbled by OCR (probably 'the shade'), more than three letters from any readable wordplay, and there is no scan",
-    "clue": "Fatal flower, got in the: S.E. after dark",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fatal flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 30,
+       "note": "after tells you that this part follows another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dark",
+       "at": 36,
+       "gives": "NIGHT",
+       "note": "the dark is the time between sunset and sunrise"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 18,
+         "note": "in shows that one piece sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the S.E.",
+         "at": 21,
+         "gives": "SE",
+         "note": "S.E. is the abbreviation for south-east"
+        },
+        {
+         "words": "got",
+         "at": 14,
+         "gives": "HAD",
+         "note": "got can mean possessed or obtained"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A deadly bloom is acquired in south-east England once the sun has set.",
+     "walkthrough": "In crosswords 'flower' is often a river, something that flows, but here it really is a plant.",
+     "definitionFit": "Its best-known kind, belladonna, is a highly poisonous plant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "got"
+    }
    }
   },
   {
@@ -682,10 +759,32 @@
     "enumeration": "9"
    },
    "solution": "SIGNIFIED",
-   "annotationWithheld": {
-    "why": "'Meant, this ? Certainly' as held: the gap before the question mark suggests words are missing, and no wordplay can be read from what remains",
-    "clue": "Meant, this ? Certainly",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Meant, this ? Certainly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Meant, this ? Certainly",
+       "at": 0,
+       "note": "a question about the answer word itself: is 'meant' what this word meant? Yes, it is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether a thing was intended, and is assured that it was.",
+     "walkthrough": "'This' is the answer itself. Ask whether it meant 'meant', and the reply is 'Certainly', since that is its definition.",
+     "definitionFit": "A word or gesture that stood for something conveyed that sense, so it meant it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "this"
+    }
    }
   },
   {
