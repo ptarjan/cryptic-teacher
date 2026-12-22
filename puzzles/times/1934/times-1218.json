@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -374,7 +375,7 @@
    },
    "length": 13,
    "clue": {
-    "text": "Leave out backwards no plump poultry' (: three words)",
+    "text": "Leave out backwards no plump poultry",
     "enumeration": "5,2,6",
     "separators": [
      {
@@ -388,10 +389,56 @@
     ]
    },
    "solution": "TIMONOFATHENS",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Leave out backwards no plump poultry' (: three words)', is garbled by OCR: rev(OMIT) gives TIMO, but the pieces for N OF ATHENS (seemingly 'of fat hens' less a letter) cannot be recovered from the text, and no reprint was found.",
-    "clue": "Leave out backwards no plump poultry' (: three words)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backwards",
+         "at": 10,
+         "note": "backwards tells you to read a piece from its end to its start"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Leave out",
+         "at": 0,
+         "gives": "OMIT",
+         "note": "to omit something is to leave it out"
+        }
+       ]
+      },
+      {
+       "words": "no",
+       "at": 20
+      },
+      {
+       "words": "plump",
+       "at": 23,
+       "gives": "FAT",
+       "note": "plump means fat"
+      },
+      {
+       "words": "poultry",
+       "at": 29,
+       "gives": "HENS",
+       "note": "hens are poultry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A muddled cook is told to omit birds, but not the well-fed ones.",
+     "walkthrough": "No word defines the answer, as older Times clues sometimes allowed. It is a play by Shakespeare about a generous man who comes to hate mankind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "backwards"
+    }
    }
   },
   {
