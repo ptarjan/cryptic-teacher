@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -853,14 +854,55 @@
    },
    "length": 6,
    "clue": {
-    "text": "Queen at edge of board",
+    "text": "One of the players keeps Queen at edge of board",
     "enumeration": "6"
    },
    "solution": "DEALER",
-   "annotationWithheld": {
-    "why": "Clue held as 'Queen at edge of board': DEAL + ER fits, but no clue word is left to define the answer, so the definition was lost in the OCR feed.",
-    "clue": "Queen at edge of board",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the players",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "keeps",
+       "at": 19,
+       "note": "keeps means holds on to, so the two pieces stay joined together"
+      },
+      {
+       "text": "at edge of",
+       "at": 31,
+       "note": "at the edge of something means placed at its end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "board",
+       "at": 42,
+       "gives": "DEAL",
+       "note": "deal is a plank of fir or pine wood"
+      },
+      {
+       "words": "Queen",
+       "at": 25,
+       "gives": "ER",
+       "note": "ER is Elizabeth Regina, the Queen when this puzzle appeared"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chess player leaves their most powerful piece at the side.",
+     "walkthrough": "'Queen' and 'board' suggest chess, but the game is cards, the monarch is Elizabeth II and the board is timber.",
+     "definitionFit": "This person hands out the cards at the table, and usually plays too."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "board"
+    }
    }
   },
   {
@@ -1217,9 +1259,9 @@
    },
    "solution": "BEER",
    "annotationWithheld": {
-    "why": "Clue held as 'What may be pulled by BR?': 'BR' reads as an OCR garble (likely 'bar' or 'barman') and no reprint confirms the words.",
+    "why": "Scan reads exactly as held, 'What may be pulled by BR? (4)'. 'What may be pulled' defines BEER, but 'by BR' has no reading that explains it or gives the letters.",
     "clue": "What may be pulled by BR?",
-    "recheck": "the page scan is now shown"
+    "answer": "BEER"
    }
   },
   {

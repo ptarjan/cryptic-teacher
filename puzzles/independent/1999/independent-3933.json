@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -83,14 +84,62 @@
    },
    "length": 5,
    "clue": {
-    "text": "Gold to be put up when city",
+    "text": "Gold to be put up when after apartment in Italian city",
     "enumeration": "5"
    },
    "solution": "PADUA",
-   "annotationWithheld": {
-    "why": "Clue held as 'Gold to be put up when city' (5): 'when' gives no letters toward PAD, so a word of the clue appears garbled or missing; no scan or reprint found",
-    "clue": "Gold to be put up when city",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Italian city",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "when after",
+       "at": 18,
+       "note": "coming after something means standing later in the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "apartment",
+       "at": 29,
+       "gives": "PAD",
+       "note": "a pad is an informal word for a flat"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to be put up",
+         "at": 5,
+         "note": "in a down clue, putting something up means writing it from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Gold",
+         "at": 0,
+         "gives": "AU",
+         "note": "Au is the chemical symbol for gold"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A buyer hunting a flat in Italy must offer gold for it.",
+     "walkthrough": "'Put up' suggests paying a deposit; in a down entry it gives a direction instead.",
+     "definitionFit": "It is a university city in the Veneto, near Venice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -153,13 +202,36 @@
    },
    "length": 14,
    "clue": {
-    "text": "Feature of a gambling in Yorkshire city"
+    "text": "Feature of a gambling club with a single member?"
    },
    "solution": "ONEARMEDBANDIT",
-   "annotationWithheld": {
-    "why": "Clue held as 'Feature of a gambling in Yorkshire city', a fragment: 'in Yorkshire city' belongs to 20-across and the rest of the clue is missing; no scan or reprint found",
-    "clue": "Feature of a gambling in Yorkshire city",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feature of a gambling club with a single member",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Feature of a gambling club with a single member",
+       "at": 0,
+       "note": "'member' is read as a limb, and the feature is the gaming machine worked by pulling its lone lever"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A casino has a sadly small membership.",
+     "walkthrough": "'With a single member' seems to describe the club, but it describes the feature; the member is a limb, not a subscriber.",
+     "definitionFit": "It is slang for a fruit machine, which has one lever at its side and takes your money."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "member"
+    }
    }
   },
   {

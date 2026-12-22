@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1179,10 +1180,44 @@
     "enumeration": "9"
    },
    "solution": "ARTILLERY",
-   "annotationWithheld": {
-    "why": "Clue held as 'Be out of place for the gunners' (OCR): no parse gives ARTILLERY from 'Be out of place'; a word is likely misread or missing",
-    "clue": "Be out of place for the gunners",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the gunners",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "out of",
+       "at": 3,
+       "note": "out of means leaving, so some letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "place",
+       "at": 10,
+       "gives": "ABERTILLERY",
+       "note": "Abertillery is a town in Monmouthshire, South Wales"
+      },
+      {
+       "words": "Be",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Soldiers manning the guns feel they do not belong.",
+     "walkthrough": "'Be out of place' reads as one phrase, to be unsuitable. Break it up: the word 'be' leaves the name of a place, a mining town in South Wales.",
+     "definitionFit": "It is the branch of an army that fires the big guns."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "place"
+    }
    }
   },
   {

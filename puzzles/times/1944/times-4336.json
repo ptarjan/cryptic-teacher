@@ -52,7 +52,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -360,10 +361,32 @@
     "enumeration": "7"
    },
    "solution": "NICOTIA",
-   "annotationWithheld": {
-    "why": "Clue as held 'One, might make it a coin': the anagram of 'it a coin' gives the model's NICOTIA, but no clue word defines it (tobacco), so the clue looks garbled in the OCR and the answer is unconfirmed.",
-    "clue": "One, might make it a coin",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "One, might make",
+       "at": 0,
+       "note": "the wanted word is the 'one' that might make the words that follow, so their letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it a coin",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody thinks an object could be turned into money.",
+     "walkthrough": "Nothing here defines the word, a literary name for tobacco, from Jean Nicot, who brought it to France. 'One' just stands for it: it might make 'it a coin'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coin"
+    }
    }
   },
   {
