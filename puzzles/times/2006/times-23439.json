@@ -55,7 +55,8 @@
   ]
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1340,14 +1341,50 @@
    },
    "length": 5,
    "clue": {
-    "text": "Agency that's good, located in Algerian Mr. 234 R port",
+    "text": "Agency that's good, located in Algerian port",
     "enumeration": "5"
    },
    "solution": "ORGAN",
-   "annotationWithheld": {
-    "why": "The clue as held reads \"Agency that's good, located in Algerian Mr. 234 R port\": 'Mr. 234 R' looks like stray OCR text splitting 'Algerian port', and no scan is held to confirm it. Without it, G (good) inside ORAN gives ORGAN, which fits every crossing.",
-    "clue": "Agency that's good, located in Algerian Mr. 234 R port",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Agency",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "located in",
+       "at": 20,
+       "note": "something located in a place sits within it, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Algerian port",
+       "at": 31,
+       "gives": "ORAN",
+       "note": "Oran is a port city on the Mediterranean coast of Algeria"
+      },
+      {
+       "words": "good",
+       "at": 14,
+       "gives": "G",
+       "note": "G is the abbreviation for good, as in school marks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reputable agency has its offices in a North African harbour city.",
+     "walkthrough": "The agency here is no business with an office: the word has an older sense, the means by which something is done.",
+     "definitionFit": "Both can mean an instrument or means of action, as when a body such as a court acts for the state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Agency"
+    }
    }
   },
   {
