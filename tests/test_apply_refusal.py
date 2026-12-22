@@ -91,6 +91,16 @@ check("a swap in a checked cell does not fire", not swaps(
     "PRIMATES", "Churchmen", {(i, 0): {"a": 1, "b": 1} for i in range(8)}))
 check("notSwap lets the answer stand", not swaps(
     "PRIMATES", "Churchmen", rejects={"15-across": "PRIVATES"}))
+# timesjumbo-1228 SNIPEFISH, answered SPINEFISH: an unlisted compound whose anagram makes another in the unchecked cells.
+snipe = {**hw, "entries": [{**hw["entries"][0], "length": 9, "position": {"x": 0, "y": 0}, "direction": "across",
+                            "clue": {"text": "Swimmer, first in pool, finishes exercises", "enumeration": "9"}}]}
+snipe_cells = {(i, 0): {"a": 1, "b": 1} if i % 2 == 0 else {"a": 1} for i in range(9)}
+orders = lambda ans, cells=snipe_cells, **kw: apply_solution.check_anagram(
+    snipe, {"15-across": ans}, {"15-across": "Swimmer"}, cells, **kw)
+check("an unlisted compound with a rival order is refused, the rival named", "SNIPEFISH" in "".join(orders("SPINEFISH")))
+check("a rival the crossings rule out does not fire", not orders(
+    "SPINEFISH", {(i, 0): {"a": 1, "b": 1} for i in range(9)}))
+check("notCompound lets the answer stand", not orders("SPINEFISH", rejects={"15-across": "SNIPEFISH"}))
 # book-30071 EFFLORESCENT, book-30088 FANCIFUL: it stands between the anagram's letters and their indicator.
 for text, d, ans in (("Effect loners achieve to make blossoming possible", "blossoming", "EFFLORESCENT"),
                      ("Una and Cliff in imaginative dance", "imaginative", "FANCIFUL")):

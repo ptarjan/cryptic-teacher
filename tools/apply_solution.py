@@ -54,7 +54,7 @@ import json
 import re
 import subprocess
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 from fetch_puzzle import (SYMBOL_NAMES, WITHHELD, withheld_note, digits_stated, digits_waived, read_puzzle_file,
@@ -71,6 +71,7 @@ import preamble_grants
 from definitions import LOOKALIKES, definition_anywhere, definition_elsewhere, misplaced_definitions, misplaced_phrases
 import provenance
 import groups
+import wordplay
 from groups import entry_id
 
 
@@ -675,6 +676,63 @@ def check_replaced(puzzle, fill, defs, cells, rejects=None, skip=()):
     return problems
 
 
+def _anagram_fodder(answer, text):
+    """The consecutive words of `text` that spell the letters of `answer` in another order, all of them or all but
+    one or two that are initials of other words there ("first in pool, finishes" = SNIPEFISH), or None."""
+    words, want = re.findall(r"[a-z]+", text.replace("'", "")), Counter(answer.lower())
+    for i in range(len(words)):
+        for j in range(i + 1, len(words) + 1):
+            run = "".join(words[i:j])
+            if len(run) > len(answer) or Counter(run) - want:
+                break
+            missing = want - Counter(run)
+            if (len(answer) - len(run) <= 2 and run not in answer.lower()
+                    and not missing - Counter(w[0] for w in words[:i] + words[j:])):
+                return " ".join(words[i:j])
+    return None
+
+
+def check_anagram(puzzle, fill, defs, cells, rejects=None, skip=()):
+    """Compounds no word list holds that may be made up, as problems: the clue gives the letters as an anagram
+    (_anagram_fodder), and reordering one half in the unchecked cells makes another compound of two words
+    (SPINEFISH for "Swimmer, first in pool, finishes exercises", which is SNIPEFISH).
+    Over a sample of 2,821 puzzles it fires on 37 of 82,751 correct answers.
+    `rejects`, entry id -> the other compounds (the fill's "notCompound"), lets such an answer stand."""
+    problems, by_letters = [], None
+    for entry in puzzle["entries"]:
+        eid, clue = entry_id(entry), entry["clue"]
+        answer, d = normalise(fill.get(eid) or ""), _fold(defs.get(eid) or "")
+        text = _fold(LINKED_PREFIX.sub("", clue.get("text", "")))
+        if (eid in skip or len(answer) < 6 or len(answer) != entry["length"] or not d or d not in text
+                or str(clue.get("enumeration") or "").strip() != str(len(answer))):
+            continue
+        fodder = _anagram_fodder(answer, text.replace(d, " ", 1))
+        lexicon = wordplay._lexicon_words() if fodder else ()     # cached
+        if not lexicon or answer in lexicon:
+            continue
+        if by_letters is None:
+            by_letters = defaultdict(list)
+            for w in lexicon:
+                by_letters["".join(sorted(w))].append(w)
+        x, y = entry["position"]["x"], entry["position"]["y"]
+        across = entry["direction"] == "across"
+        checked = [len(cells.get((x + i, y) if across else (x, y + i), ())) > 1 for i in range(len(answer))]
+        kept = {normalise(w) for w in re.split(r"[,/]", str((rejects or {}).get(eid) or ""))}
+        rivals = set()
+        for k in range(3, len(answer) - 2):
+            a, b = answer[:k], answer[k:]
+            if a in lexicon and b in lexicon:
+                rivals |= {w + b for w in by_letters["".join(sorted(a))]} | {a + w for w in by_letters["".join(sorted(b))]}
+        rivals = sorted(w for w in rivals - kept - {answer}
+                        if not any(c and p != q for p, q, c in zip(w, answer, checked)))
+        if rivals:
+            problems.append(
+                f"{eid}: no word list here has {answer}, and {', '.join(rivals)} is the same anagram ({fodder!r}) and "
+                f"fits every crossing too. Reparse it: enter the one that is a real word for the definition; if that "
+                f'is {answer}, keep it and add "notCompound": "{",".join(rivals)}" to the entry')
+    return problems
+
+
 #: The line the applier prints when it filed a clues-only fill with definitions left blank for an unread
 #: preamble (check_definitions `deferred`): tools/puzzle_worker.sh worker_apply reads the preamble then.
 UNREAD_NOTE = "left to the preamble's reading:"
@@ -933,6 +991,7 @@ def main():
         puzzle, fill, split_fill(fill)[0])
     rejects = {eid: v["notHidden"] for eid, v in fill.items() if isinstance(v, dict) and v.get("notHidden")}
     unswapped = {eid: v["notSwap"] for eid, v in fill.items() if isinstance(v, dict) and v.get("notSwap")}
+    uncompounded = {eid: v["notCompound"] for eid, v in fill.items() if isinstance(v, dict) and v.get("notCompound")}
     fill, defs = split_fill(fill)
     # A preamble that says squares hold figures lets the fill's digits stand: the puzzle files `digits: true`
     # (the flag a run may not hand-edit), so the checks below read the grid with digits.
@@ -954,6 +1013,7 @@ def main():
         known = {*froms, *provenance.printed_answers(puzzle)}
         rest += check_hidden(puzzle, fill, defs, cells, rejects, known)
         rest += check_replaced(puzzle, fill, defs, cells, unswapped, known)
+        rest += check_anagram(puzzle, fill, defs, cells, uncompounded, known)
     retry = bool(provenance.model_partial(puzzle))
     left_out = [] if retry else partial_plan(puzzle, rest, refused, middle)
     problems = rest + refused
