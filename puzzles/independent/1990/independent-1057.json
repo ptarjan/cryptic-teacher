@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -382,14 +383,60 @@
    },
    "length": 9,
    "clue": {
-    "text": "Dubious books making a chap pry, and containing Shy",
+    "text": "Dubious books making a chap pry, and containing nothing",
     "enumeration": "9"
    },
    "solution": "APOCRYPHA",
-   "annotationWithheld": {
-    "why": "Held as 'Dubious books making a chap pry, and containing Shy': the final word(s), which should give O (love, nothing, duck), were overwritten by 'Shy' from the next clue, 7-down; no scan crop or reprint gives them",
-    "clue": "Dubious books making a chap pry, and containing Shy",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dubious books",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "containing",
+       "at": 37,
+       "note": "containing means holding something within, so one piece sits in the interior of the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "making",
+         "at": 14,
+         "note": "making signals construction, so the letters that follow are material to be put together in a new way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a chap pry",
+         "at": 21
+        }
+       ]
+      },
+      {
+       "words": "nothing",
+       "at": 48,
+       "gives": "O",
+       "note": "nothing is zero, written as the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shady account books leave a man curious, but there is nothing in them.",
+     "walkthrough": "'Dubious' looks like the signal for rearranging letters, but it belongs to the definition; 'making' does that job.",
+     "definitionFit": "These biblical writings are left out of the accepted canon because their authenticity is doubted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "books"
+    }
    }
   },
   {
