@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -354,14 +355,44 @@
    },
    "length": 6,
    "clue": {
-    "text": "You shall not in",
+    "text": "You shall not in France",
     "enumeration": "6"
    },
    "solution": "USHANT",
-   "annotationWithheld": {
-    "why": "'You shall not in': U + SHANT accounts for 'You shall not', but 'in' has no job and no words define the island; the clue looks cut short or garbled.",
-    "clue": "You shall not in",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in France",
+      "at": 14,
+      "note": "this points to a place that is part of France, not to a French word"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "You",
+       "at": 0,
+       "gives": "U",
+       "note": "the letter U sounds like the word you and is often written for it"
+      },
+      {
+       "words": "shall not",
+       "at": 4,
+       "gives": "SHANT",
+       "note": "shan't is the contraction of shall not, used here without its apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is forbidden to do something while on French soil.",
+     "walkthrough": "'In France' suggests that a word must be translated into French, but it only says where the place is.",
+     "definitionFit": "It is the English name of an island off the coast of Brittany, so it is a place that belongs to France."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "France"
+    }
    }
   },
   {
@@ -495,14 +526,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "Where to find iron",
+    "text": "Where to find iron Mac",
     "enumeration": "7"
    },
    "solution": "MINORCA",
-   "annotationWithheld": {
-    "why": "'Where to find iron': IRON gives only four of the seven letters and nothing gives M, C and A. The stray 'mac' in 29 across may belong here (IRON MAC is an anagram of the answer), but the clue as printed is not recoverable.",
-    "clue": "Where to find iron",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Where to find",
+       "at": 0,
+       "note": "this invites you to search within the letters that follow and discover a place among them, in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "iron Mac",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks for directions to a tough Scotsman.",
+     "walkthrough": "No separate word defines the answer, a Balearic island; 'Where' only hints that it is a place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "iron"
+    }
    }
   },
   {

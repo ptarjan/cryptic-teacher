@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -191,9 +192,38 @@
     "enumeration": "4"
    },
    "solution": "INST",
-   "annotationWithheld": {
-    "why": "'The sly look has gone from Leinster' (4): LEINSTER less LEER gives INST, but no clue word defines INST (instant, this month)",
-    "clue": "The sly look has gone from Leinster"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "has gone from",
+       "at": 13,
+       "note": "something that has gone from a place is no longer there, so letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Leinster",
+       "at": 27
+      },
+      {
+       "words": "The sly look",
+       "at": 0,
+       "gives": "LEER",
+       "note": "a leer is a sly or lecherous look"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People in an Irish province have stopped looking crafty.",
+     "walkthrough": "The departing letters are not all together but keep their order. No word defines the answer, an abbreviation in old business letters for 'of this month'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Leinster"
+    }
    }
   },
   {
@@ -1025,9 +1055,52 @@
     "enumeration": "5"
    },
    "solution": "BOGUS",
-   "annotationWithheld": {
-    "why": "'The omnibus is about to go back' (5): BUS around a turned GO gives BOGUS, but no clue word defines BOGUS",
-    "clue": "The omnibus is about to go back"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is about",
+       "at": 12,
+       "note": "about can mean surrounding, so one piece stands on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The omnibus",
+       "at": 0,
+       "gives": "BUS",
+       "note": "bus is the everyday shortening of omnibus"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 27,
+         "note": "back means in the opposite direction, so letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to go",
+         "at": 21,
+         "gives": "GO",
+         "note": "to go is the infinitive of the verb, which is simply go"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A public vehicle is on the point of making its return journey.",
+     "walkthrough": "'About to' reads as one phrase meaning 'on the point of', but it must be split. No word of the clue defines the answer, which means sham."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -1116,10 +1189,39 @@
     "enumeration": "4"
    },
    "solution": "SAGA",
-   "annotationWithheld": {
-    "why": "'City of wisdom' (4) held as SAGA: no reading of 'wisdom' gives SAGA; the city or answer may be misprinted",
-    "clue": "City of wisdom",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 5,
+       "note": "of marks the first thing as belonging to the second, so it is a part that can be taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wisdom",
+       "at": 8,
+       "gives": "SAGACITY",
+       "note": "sagacity is wisdom or good judgment"
+      },
+      {
+       "words": "City",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somewhere there is a town famous for its learned inhabitants.",
+     "walkthrough": "The answer is what must be put before 'city' to make a word for wisdom. Nothing in the clue defines the answer, a long heroic story."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "City"
+    }
    }
   },
   {
@@ -1135,9 +1237,30 @@
     "enumeration": "8"
    },
    "solution": "INTROMIT",
-   "annotationWithheld": {
-    "why": "'Mint riot (anag.)' (8): the anagram gives INTROMIT, but no clue word defines it",
-    "clue": "Mint riot (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 11,
+       "note": "this is the standard abbreviation for anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mint riot",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only the letters and a label, with no definition; the answer is a rare verb meaning to insert."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {

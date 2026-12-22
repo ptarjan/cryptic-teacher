@@ -54,7 +54,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -111,7 +112,6 @@
      "surface": "A town whose gas supply has been switched on."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -126,14 +126,36 @@
    },
    "length": 4,
    "clue": {
-    "text": "He had no grand",
+    "text": "He had no grandmother",
     "enumeration": "4"
    },
    "solution": "SETH",
-   "annotationWithheld": {
-    "why": "Held as 'He had no grand': the clue is cut short, probably 'grandparents' (Seth was the son of Adam and Eve), and no scan gives the rest.",
-    "clue": "He had no grand",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He had no grandmother",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He had no grandmother",
+       "at": 0,
+       "note": "taken literally: his mother and father had no parents of their own, which points to the first family in Genesis"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue sounds like an orphan's sad story, but think of a man whose parents were never born to anyone.",
+     "definitionFit": "A son of Adam and Eve, whose parents were created rather than born, could have no grandparents at all."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "grandmother"
+    }
    }
   },
   {
@@ -179,7 +201,6 @@
      "definitionFit": "It is played with clubs and a small ball over eighteen holes."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "up"
     }
@@ -194,14 +215,63 @@
    },
    "length": 9,
    "clue": {
-    "text": "Puss and he get the misfortune lard back",
+    "text": "Puss and he get the lard back",
     "enumeration": "9"
    },
    "solution": "CATHEDRAL",
-   "annotationWithheld": {
-    "why": "Held as 'Puss and he get the misfortune lard back': 'misfortune' has strayed in from 7-down and has no job; the wordplay is CAT + HE + LARD reversed.",
-    "clue": "Puss and he get the misfortune lard back",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 5,
+       "note": "and joins one piece to the next, so they stand side by side"
+      },
+      {
+       "text": "get the",
+       "at": 12,
+       "note": "to get something is to have it added, so another piece is attached at the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Puss",
+       "at": 0,
+       "gives": "CAT",
+       "note": "puss is a familiar name for a cat"
+      },
+      {
+       "words": "he",
+       "at": 9
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 25,
+         "note": "back means travelling the other way, so letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lard",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cat and its owner recover some stolen cooking fat.",
+     "walkthrough": "No word of the clue defines the answer, a large church: setters of the 1930s sometimes gave the wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -234,7 +304,6 @@
      "definitionFit": "A natural gift is an aptitude, and the same word named a large sum in the ancient world."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -248,14 +317,49 @@
    },
    "length": 6,
    "clue": {
-    "text": "It shows when mother hikers are upset",
+    "text": "It shows when hikers are upset",
     "enumeration": "6"
    },
    "solution": "SHRIEK",
-   "annotationWithheld": {
-    "why": "Held as 'It shows when mother hikers are upset': 'mother' has strayed in from another clue and has no job; the wordplay is an anagram of HIKERS.",
-    "clue": "It shows when mother hikers are upset",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It shows when hikers are upset",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It shows when",
+       "at": 0,
+       "note": "this says that something appears once the letters have been treated as the clue describes"
+      },
+      {
+       "text": "are upset",
+       "at": 21,
+       "note": "things that are upset have been knocked over and disordered, so letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hikers",
+       "at": 14
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Ramblers cannot hide their distress when something goes wrong.",
+     "walkthrough": "The whole clue does both jobs: it gives the wordplay and also describes the noise distressed walkers might make.",
+     "definitionFit": "A piercing cry is what might reveal that walkers are distressed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -267,14 +371,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "Lot that might be mother licked into shape",
+    "text": "Lot that might be licked into shape",
     "enumeration": "5"
    },
    "solution": "HEAPS",
-   "annotationWithheld": {
-    "why": "Held as 'Lot that might be mother licked into shape': 'mother' has strayed in from another clue and has no job; the wordplay is an anagram of SHAPE.",
-    "clue": "Lot that might be mother licked into shape",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lot",
+      "at": 0,
+      "note": "lot is singular here where the answer is plural; both are used loosely for a large quantity"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "that might be licked into",
+       "at": 4,
+       "note": "licking something into a new form means working on it until it is rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "shape",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rough group of people could be trained until they are presentable.",
+     "walkthrough": "To lick something into shape is to make it presentable; here 'shape' is itself the material to be worked on.",
+     "definitionFit": "Both are informal words for a large amount of something, as in having plenty of time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shape"
+    }
    }
   },
   {
@@ -311,7 +445,6 @@
      "definitionFit": "Being fated to bad luck was blamed on astrology; for a play, the leading actors are the poor ones."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -350,7 +483,6 @@
      ]
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -389,7 +521,6 @@
      "definitionFit": "Poe's 1843 story has a murderer betrayed by the beating of his victim's heart, which the title describes with this word."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -428,7 +559,6 @@
      "definitionFit": "Someone who has tumbled is now on the ground, having lost their footing."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "tumbler"
     }
@@ -464,7 +594,6 @@
      "definitionFit": "It is a hard smack, and also the old dialect name for clothing in 'ne'er cast' one 'till May be out'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Blow"
     }
@@ -504,7 +633,6 @@
      "definitionFit": "Dogs under canvas would still want their own little shelter, where soldiers have tents."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Terriers"
@@ -545,7 +673,6 @@
      "definitionFit": "In the proverb from Isaac Watts, the devil finds mischief for idle hands: work, but hardly the right kind."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "unemployment"
@@ -586,7 +713,6 @@
      "definitionFit": "Those who dissect bodies know exactly what lies within them."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "inside"
@@ -633,7 +759,6 @@
      "definitionFit": "Fairgrounds pair the roundabouts with another ride, whose tune would share its name with a jazz style of the 1930s."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "roundabout"
@@ -676,7 +801,6 @@
      "definitionFit": "It is a market place on the River Trent in Nottinghamshire, England."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "floodlighting"
@@ -716,7 +840,6 @@
      ]
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -764,7 +887,6 @@
      "definitionFit": "A person who spreads fear by violence is certainly a scoundrel."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -778,14 +900,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "Those who practise information it take a great the interest in it",
+    "text": "Those who practise it take a great interest in it",
     "enumeration": "5"
    },
    "solution": "USURY",
-   "annotationWithheld": {
-    "why": "Held as 'Those who practise information it take a great the interest in it': stray words from neighbouring clues ('information', 'the') are mixed in, and no scan gives the clean text.",
-    "clue": "Those who practise information it take a great the interest in it",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Those who practise it take a great interest in it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Those who practise it take a great interest in it",
+       "at": 0,
+       "note": "interest here is the money charged on a loan, and a great deal of it is taken"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like praise for keen hobbyists, but 'interest' is meant in its financial sense.",
+     "definitionFit": "Lending money at an extortionate rate means that the lender collects a great deal of interest."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "interest"
+    }
    }
   },
   {
@@ -797,14 +941,48 @@
    },
    "length": 8,
    "clue": {
-    "text": "It seems dull with often seen two one less to tea",
+    "text": "It seems dull with one less to tea",
     "enumeration": "8"
    },
    "solution": "TONELESS",
-   "annotationWithheld": {
-    "why": "Held as 'It seems dull with often seen two one less to tea': 'often seen two' has strayed in from 31-across and has no job; the wordplay is ONE LESS added to T.",
-    "clue": "It seems dull with often seen two one less to tea",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It seems dull",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 28,
+       "note": "to shows one piece being attached to another, so they stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tea",
+       "at": 31,
+       "gives": "T",
+       "note": "tea is the name of a letter as it sounds, the letter T"
+      },
+      {
+       "words": "one less",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tea party is a dreary affair because somebody has not turned up.",
+     "walkthrough": "'One less' looks like an instruction to take something away, but its letters are used just as they stand.",
+     "definitionFit": "A voice or colour without variety or life comes across as dull."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "less"
+    }
    }
   },
   {
@@ -816,14 +994,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "It's a bit of a blow turned on",
+    "text": "It's a bit of a blow",
     "enumeration": "6"
    },
    "solution": "BREEZE",
-   "annotationWithheld": {
-    "why": "Held as 'It's a bit of a blow turned on': 'turned on' has strayed in from 1-across and has no job beside the definition.",
-    "clue": "It's a bit of a blow turned on",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's a bit of a blow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's a bit of a blow",
+       "at": 0,
+       "note": "blow here is what the wind does, and a bit of it is only a light one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'A bit of a blow' usually means a disappointment; here it is a matter of weather.",
+     "definitionFit": "A light wind is only a small amount of blowing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blow"
+    }
    }
   },
   {
@@ -869,7 +1069,6 @@
      "definitionFit": "The globe is slightly flattened at the poles, and this is the geometer's word for that shape."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "earthly"
     }
@@ -917,7 +1116,6 @@
      "definitionFit": "A complaint can be an illness, and this one makes the glands of the neck swell."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "complaint"
     }
@@ -957,7 +1155,6 @@
      "definitionFit": "The simple lad of the nursery rhyme met a pieman but had no penny to pay."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "simply"
@@ -973,7 +1170,7 @@
    },
    "length": 6,
    "clue": {
-    "text": "State of way tumbler victimize a band leader (two words seen in the)",
+    "text": "Novel way to victimize a band leader (two words)",
     "enumeration": "3,3",
     "separators": [
      {
@@ -983,10 +1180,39 @@
     ]
    },
    "solution": "ROBROY",
-   "annotationWithheld": {
-    "why": "Held as 'State of way tumbler victimize a band leader (two words seen in the)': words of neighbouring clues are mixed in; the clue is probably 'Victimize a band leader', ROB + ROY (Fox).",
-    "clue": "State of way tumbler victimize a band leader (two words seen in the)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Novel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "way to victimize",
+       "at": 6,
+       "gives": "ROB",
+       "note": "one way to victimize people is to steal from them, to rob them"
+      },
+      {
+       "words": "a band leader",
+       "at": 23,
+       "gives": "ROY",
+       "note": "Harry Roy was a British dance band leader popular in the 1930s"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has found an original method of persecuting a dance band's conductor.",
+     "walkthrough": "'Novel' reads as an adjective meaning new, but it is a noun: the book is by Sir Walter Scott.",
+     "definitionFit": "It is the title of Sir Walter Scott's 1817 work of fiction about a Highland outlaw."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Novel"
+    }
    }
   },
   {
@@ -1039,7 +1265,6 @@
      "definitionFit": "Mussolini's title as Italian leader; 'he' is all the clue says of the dictator."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "red"
@@ -1080,7 +1305,6 @@
      "definitionFit": "The other hand or side: the reverse direction from the right."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Right"
@@ -1121,7 +1345,6 @@
      "definitionFit": "Ali Baba told the robbers' cave to open, calling the door by this name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Opening"
@@ -1162,7 +1385,6 @@
      "definitionFit": "It is a beauty treatment for the hands, so nails are just where the money goes."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "nail"
@@ -1178,14 +1400,31 @@
    },
    "length": 6,
    "clue": {
-    "text": "Just fails to win novelty?",
+    "text": "Just fails to win support",
     "enumeration": "6"
    },
    "solution": "SECOND",
-   "annotationWithheld": {
-    "why": "Held as 'Just fails to win novelty?': 'novelty?' has strayed in from 16-across and has no job; the clue is probably 'Just fails to win'.",
-    "clue": "Just fails to win novelty?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just fails to win",
+      "at": 0,
+      "meaning": "narrowly missing victory means finishing as runner-up"
+     },
+     {
+      "text": "support",
+      "at": 18,
+      "meaning": "to support a motion in a debate is to back its proposer formally"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue reads as one failure to attract backing; cut it before 'support' and each part leads to the same word.",
+     "definitionFit": "The runner-up in a race is placed next after the winner, and a debater's backer formally supports the proposer's motion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "support"
+    }
    }
   },
   {
@@ -1228,7 +1467,6 @@
      "definitionFit": "The secondary choice is the one just below the top, and Edna Best was a well-known actress in 1937."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Edna"
