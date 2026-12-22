@@ -253,6 +253,24 @@ check("... and a store cut off is asked again", [0, 10], code_facts.kept_many([[
 put("helper", HELPER + "\n# edited\n")
 check("... as is one of another tree", [7], code_facts.kept_many([["m", 0]], lambda i: 7))
 
+# --- `asked` and `warm`: what one tree was asked is answered for the next in one process, and by its own code
+fresh()
+QS = [("main", ["Thing"]), ("helper", ["shared"])]
+was = [code_reach.key(m, set(r)) for m, r in QS]
+code_reach.modules("main")
+check("asked: the questions of this tree are kept for the next", True, code_facts.keep_asked() >= 3)
+put("helper", (tree / "helper.py").read_text() + "\n\ndef shared(x):\n    return x, 'edited'\n")
+fresh()
+check("warm answers each of them", True, code_facts.warm() >= 3)
+following, code_reach.reach = code_reach.reach, None   # an answer not kept would call it
+code_reach._MEMO.clear()
+kept = [code_reach.key(m, set(r)) for m, r in QS]
+code_reach.reach = following
+parsed = [code_reach.key(m, set(r), texts={"": ""}) for m, r in QS]
+check("... for the code as it now is", (True, False), (kept == parsed, kept[1] == was[1]))
+code_facts._asked().write_text('["[')
+check("... and a list cut off is no list", 0, code_facts.warm())
+
 # --- this repo's own tree: the keys the live queue, the desktop reader and the row caches are kept under
 code_facts._make = real_make
 code_reach.TOOLS, code_reach.STORE = real_tools, tmp / "real"

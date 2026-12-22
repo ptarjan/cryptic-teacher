@@ -680,7 +680,6 @@ jobs:
       run:
         shell: bash .github/offline.sh {0}
     steps:
-      - *early-pip
       # What git holds of an earlier push, but for the contents of puzzles/: 50 MB, there in a second, where
       # asking GitHub for all of it took 9. These two steps are fast-tests.yml's, which saves the store.
       - name: Restore the light git store
@@ -746,8 +745,7 @@ jobs:
       - uses: ./.github/actions/setup
         continue-on-error: true
         with:
-          node-version: "24"
-          pip: *packages
+          node-version: "24"   # no packages: nothing that makes the index is one, and waiting for them held it 2 s
       - name: Build the index the other jobs take
         id: light-index
         continue-on-error: true
