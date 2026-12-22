@@ -62,7 +62,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -366,13 +367,49 @@
    },
    "length": 7,
    "clue": {
-    "text": "In which lines of traffic go about south east",
+    "text": "In which lines of traffic go about south south east",
     "enumeration": "7"
    },
    "solution": "RUSSETS",
-   "annotationWithheld": {
-    "why": "In which lines of traffic go about south east: RUTS round SSE gives RUSSETS, but the clue as held has no definition (apples) and only one 'south' for SSE; words look lost in the scan",
-    "clue": "In which lines of traffic go about south east"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In which",
+       "at": 0,
+       "note": "'in which' says that one thing is found inside another"
+      },
+      {
+       "text": "go about",
+       "at": 26,
+       "note": "to go about something is to surround it, so one piece encloses the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lines of traffic",
+       "at": 9,
+       "gives": "RUTS",
+       "note": "ruts are the tracks that wheels wear in a road"
+      },
+      {
+       "words": "south south east",
+       "at": 35,
+       "gives": "SSE",
+       "note": "SSE is the compass abbreviation for this direction"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Streams of cars head roughly in one compass direction.",
+     "walkthrough": "'Go about' reads as 'travel roughly', but it means 'surround'. No word defines the answer, a kind of apple; Times setters of the day allowed that."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -967,14 +1004,37 @@
    },
    "length": 9,
    "clue": {
-    "text": "Ladies die when thought poole too perfect",
+    "text": "Ladies die when thought too perfect",
     "enumeration": "9"
    },
    "solution": "IDEALISED",
-   "annotationWithheld": {
-    "why": "Ladies die when thought poole too perfect: LADIES DIE is an anagram of IDEALISED, but the clue as held is garbled ('poole') and has no anagram indicator",
-    "clue": "Ladies die when thought poole too perfect",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "thought too perfect",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Ladies die",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Women perish once people consider them flawless.",
+     "walkthrough": "'Thought' is a verb here: considered to be better than the truth.",
+     "definitionFit": "To see someone as flawless is to regard them as better than they really are."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "die"
+    }
    }
   },
   {

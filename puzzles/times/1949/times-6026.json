@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -40,9 +41,60 @@
     ]
    },
    "solution": "PARENTHESIS",
-   "annotationWithheld": {
-    "why": "He gets a half-sister after his progenitor: a pure charade (PARENT + HE + SIS) in the 1949 style, with no word that defines a parenthesis",
-    "clue": "He gets a half-sister after his progenitor"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 22,
+       "note": "after means what is named first comes later in the word"
+      },
+      {
+       "text": "gets a",
+       "at": 3,
+       "note": "to get something is to gain it, so another piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "his progenitor",
+       "at": 28,
+       "gives": "PARENT",
+       "note": "a progenitor is a father or mother"
+      },
+      {
+       "words": "He",
+       "at": 0
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half",
+         "at": 10,
+         "note": "half says that only three of the six letters are kept"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sister",
+         "at": 15
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boy gains a half-sister through his father's second marriage.",
+     "walkthrough": "'Half-sister' is a family relation on the surface, but here it is half of the word itself. No word defines the answer, a bracketed aside."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "half-sister"
+    }
    }
   },
   {
@@ -228,7 +280,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "The vehicle overturns and a penny falls into, the juice",
+    "text": "The vehicle overturns and a penny falls into the juice",
     "enumeration": "3,6",
     "separators": [
      {
@@ -238,9 +290,71 @@
     ]
    },
    "solution": "SUBJUDICE",
-   "annotationWithheld": {
-    "why": "The vehicle overturns and a penny falls into the juice: SUB (BUS reversed) + JU(D)ICE gives SUB JUDICE, but no word defines the answer",
-    "clue": "The vehicle overturns and a penny falls into, the juice"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 22,
+       "note": "'and' joins the two parts of the clue side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "overturns",
+         "at": 12,
+         "note": "to overturn is to be upset, so the piece is written backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The vehicle",
+         "at": 0,
+         "gives": "BUS",
+         "note": "a bus is a public road vehicle"
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "falls into",
+         "at": 34,
+         "note": "what falls into something ends up inside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the juice",
+         "at": 45,
+         "gives": "JUICE",
+         "note": "juice is taken as it stands"
+        },
+        {
+         "words": "a penny",
+         "at": 26,
+         "gives": "D",
+         "note": "D is the abbreviation for an old penny, from the Latin denarius"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A road accident tips a coin into somebody's drink.",
+     "walkthrough": "'D' stood for a penny in Britain before 1971. No word defines the answer, a legal term for a case still before the court."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "penny"
+    }
    }
   },
   {
@@ -387,14 +501,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "Only facing The call-boy doesn't get confined to barracks",
+    "text": "The call-boy doesn't get confined to barracks",
     "enumeration": "5"
    },
    "solution": "ALLOY",
-   "annotationWithheld": {
-    "why": "The call-boy doesn't get confined to barracks (scan; the feed prepends 'Only facing' from the next column): CALLBOY less C, B gives ALLOY but no word defines an alloy",
-    "clue": "Only facing The call-boy doesn't get confined to barracks",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "doesn't get",
+       "at": 13,
+       "note": "not getting something means being without it, so some letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The call-boy",
+       "at": 0,
+       "gives": "CALLBOY",
+       "note": "a call-boy summons actors when they are due on stage"
+      },
+      {
+       "words": "confined to barracks",
+       "at": 25,
+       "gives": "CB",
+       "note": "CB is the army abbreviation for this punishment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A theatre lad escapes a soldier's punishment.",
+     "walkthrough": "The two letters lost are not side by side: one goes from the start and one from the middle. No word defines the answer, a mixture of metals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "confined"
+    }
    }
   },
   {
@@ -544,9 +688,43 @@
     "enumeration": "8"
    },
    "solution": "WINNOWED",
-   "annotationWithheld": {
-    "why": "Get in now, we'd provide accommodation: WED holding IN NOW gives WINNOWED, but 'Get' is an instruction and no word defines winnowed",
-    "clue": "Get in now, we'd provide accommodation"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Get",
+       "at": 0,
+       "note": "'Get' tells the solver to take something in"
+      },
+      {
+       "text": "provide accommodation",
+       "at": 17,
+       "note": "to accommodate something is to house it, so one piece holds the other inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "we'd",
+       "at": 12,
+       "gives": "WED",
+       "note": "the letters of 'we'd' without the apostrophe"
+      },
+      {
+       "words": "in now",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hosts urge someone to come inside, promising a place to stay.",
+     "walkthrough": "No word of the clue defines the answer, which means separated from the chaff; Times setters of the day allowed that."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "accommodation"
+    }
    }
   },
   {
@@ -738,9 +916,64 @@
     "enumeration": "7"
    },
    "solution": "LOLLARD",
-   "annotationWithheld": {
-    "why": "The heart of 7 turns over in a peer: OLLA (SALLOW less S, W, reversed) inside LORD gives LOLLARD, but no word defines a Lollard",
-    "clue": "The heart of 7. turns over in a peer"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "note": "in means inside, so one piece is enclosed by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a peer",
+       "at": 30,
+       "gives": "LORD",
+       "note": "a lord is a member of the peerage"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns over",
+         "at": 16,
+         "note": "to turn over is to face the other way, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "hidden",
+         "indicators": [
+          {
+           "text": "The heart of",
+           "at": 0,
+           "note": "the heart is the inner part, so letters are taken from inside a word"
+          }
+         ],
+         "parts": [
+          {
+           "words": "7",
+           "at": 13,
+           "gives": "SALLOW",
+           "note": "7 is the answer at 7 down, an unhealthy yellowish colour"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nobleman's heart gives a sudden lurch.",
+     "walkthrough": "The 'heart' is loose, as the letters taken are a little left of centre. No word defines the answer, a follower of the reformer John Wycliffe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heart"
+    }
    }
   },
   {
@@ -756,9 +989,30 @@
     "enumeration": "8"
    },
    "solution": "NUMERALS",
-   "annotationWithheld": {
-    "why": "Mean slur (anag.): the anagram of MEAN SLUR gives NUMERALS, but the clue has no defining word",
-    "clue": "Mean slur (anag)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 11,
+       "note": "the usual abbreviation for anagram, telling the solver to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mean slur",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only letters and a label. No word defines the answer, which means figures such as 1, 2 and 3."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
