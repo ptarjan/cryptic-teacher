@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -52,7 +53,6 @@
      "definitionFit": "One sense is the mythical Gemini brother, the other the fine baking sugar spelt the same way."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "takes"
     }
@@ -103,7 +103,6 @@
      "definitionFit": "The idiom 'storm in a teacup' puts the tempest inside this cupful of the drink."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "storm"
@@ -159,7 +158,6 @@
      "definitionFit": "The physicist's term is a substance's density relative to water."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "solemnity"
     }
@@ -178,10 +176,33 @@
     "enumeration": "4"
    },
    "solution": "OAST",
-   "annotationWithheld": {
-    "why": "Clue held as 'Mixed horse-feed .' gives an anagram of OATS but no definition of the kiln; the stray full stop suggests words lost in OCR",
-    "clue": "Mixed horse-feed .",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Mixed",
+       "at": 0,
+       "note": "things that are mixed are stirred together, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "horse-feed",
+       "at": 6,
+       "gives": "OATS",
+       "note": "oats are the cereal grain commonly fed to horses"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "No word defines the answer, which is a kiln for drying hops, a familiar sight in Kent. The feed has to be named before its letters are mixed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mixed"
+    }
    }
   },
   {
@@ -230,7 +251,6 @@
      "definitionFit": "A daughter's husband is the relation her parents acquire, and Marian's would be the outlaw Robin."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -273,7 +293,6 @@
      "definitionFit": "A corn grows on the sole or toes, and hiking means travelling by walking."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "corn"
     }
@@ -314,7 +333,6 @@
      "definitionFit": "Macbeth hesitates and cannot make up his mind, showing indecision."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -364,7 +382,6 @@
      "definitionFit": "Mrs Gummidge's catchphrase, in Yarmouth dialect, calls herself a forsaken solitary creature."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -382,10 +399,50 @@
     "enumeration": "6"
    },
    "solution": "WEEDED",
-   "annotationWithheld": {
-    "why": "Clue held as 'Rising river in dew' builds the letters (DEE inside DEW, all reversed) but has no word defining the answer; a defining word appears lost in OCR",
-    "clue": "Rising river in dew",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Rising",
+       "at": 0,
+       "note": "in a down clue something that rises is written upwards, so it is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 13,
+         "note": "'in' tells you that one piece sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dew",
+         "at": 16
+        },
+        {
+         "words": "river",
+         "at": 7,
+         "gives": "DEE",
+         "note": "the Dee is a river of Wales and north-west England, with a namesake in Scotland"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Water swells on a damp and dewy morning.",
+     "walkthrough": "No word defines the answer: the clue is all wordplay. The result is what a gardener has done to a tidy bed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rising"
+    }
    }
   },
   {
@@ -419,7 +476,6 @@
      "definitionFit": "An insurance policy protects, and a gunman keeps a target in his sights."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -474,7 +530,6 @@
      "definitionFit": "A gathering where journalists question a speaker is a staged scene, often arranged and rearranged."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Spencer"
     }
@@ -515,7 +570,6 @@
      "definitionFit": "The fencing sword has a capped point, and the same word means to frustrate an opponent's attempt."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -581,7 +635,6 @@
      "definitionFit": "A French young lady is exactly a 'she' who is French."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "fashion"
     }
@@ -628,7 +681,6 @@
      "definitionFit": "A person who resets fractured limbs, read as one who puts down a bone for a dog."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "dog"
@@ -648,10 +700,30 @@
     "enumeration": "8"
    },
    "solution": "EPISODES",
-   "annotationWithheld": {
-    "why": "Clue held as 'Is so deep (anag.)' gives only an anagram of IS SO DEEP with no definition of the answer; the defining words appear lost in OCR",
-    "clue": "Is so deep (anag.)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 12,
+       "note": "the usual abbreviation for anagram, saying openly that the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Is so deep",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Old Times puzzles often gave a bare anagram like this, with no definition. The result means instalments of a serial."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -690,7 +762,6 @@
      "definitionFit": "The ballad title gives Saunders the office-worker title as if it were his first name."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -730,7 +801,6 @@
      "definitionFit": "The wine harvest is yearly, while describing something as a classic year marks it as exceptional."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -794,7 +864,6 @@
      "definitionFit": "Rich food may not sit well with someone, and to say yes is to concur."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Digest"
     }
@@ -835,7 +904,6 @@
      "definitionFit": "Small sharp metal nails share their metal with cans but are used for fixing carpets, not sealing."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -876,7 +944,6 @@
      "definitionFit": "A rooster's cry, and also gloating, as a boastful person does."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "cocky"
@@ -919,7 +986,6 @@
      "definitionFit": "The ancient region round Athens was a country, its name starting with a top-storey room."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "stories"
@@ -967,7 +1033,6 @@
      "definitionFit": "Property in houses and ground is solid, tangible land, unlike a fairy-tale island."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -1008,7 +1073,6 @@
      "definitionFit": "The imperial measure is named after the lower limbs' ends, which differ from person to person."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -1056,7 +1120,6 @@
      "definitionFit": "Zeus's wife was queen of the Greek deities."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "artist"
     }
@@ -1104,7 +1167,6 @@
      "definitionFit": "A pot that shrills when its water boils is said to whistle."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "boiling"
@@ -1152,7 +1214,6 @@
      "definitionFit": "Plain unbuttered loaf slices have no topping and are no lavish meal."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -1194,7 +1255,6 @@
      "definitionFit": "The girl's name is said like the verb meaning to transport."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "fetching"

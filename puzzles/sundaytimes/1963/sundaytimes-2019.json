@@ -94,11 +94,22 @@
     "answer": "DESPAIR",
     "sure": 98,
     "flag": false
+   },
+   "7-down": {
+    "answer": "REIGN",
+    "sure": 99,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "MISPROPORTIONED",
+    "sure": 96,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -156,14 +167,42 @@
    },
    "length": 7,
    "clue": {
-    "text": "Artificer, amicable chap, whose like porcelain.",
+    "text": "Artificer, amicable chap, whose product is like porcelain",
     "enumeration": "7"
    },
    "solution": "CERAMIC",
-   "annotationWithheld": {
-    "why": "Clue as held 'Artificer, amicable chap, whose like porcelain.' has lost words after 'whose'; the answer is hidden in 'Artificer, amicable' but the words signalling that are missing.",
-    "clue": "Artificer, amicable chap, whose like porcelain.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like porcelain",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "whose product is",
+       "at": 26,
+       "note": "a product comes out of its maker, so these words yield a run of their own letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Artificer, amicable chap",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A friendly craftsman turns out goods resembling fine china.",
+     "walkthrough": "The surface describes a potter, so the whole clue seems to be about the man. He is only the stretch of letters to search; the definition is about his wares.",
+     "definitionFit": "Porcelain is fired clay, and this adjective covers anything made that way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "product"
+    }
    }
   },
   {
@@ -420,14 +459,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "\"Father is worth ambition though\" (Milton).",
+    "text": "\"To —— is worth ambition though in hell\" (Milton)",
     "enumeration": "5"
    },
    "solution": "REIGN",
-   "annotationWithheld": {
-    "why": "Clue as held 'Father is worth ambition though (Milton)' is a garbled quotation: 'To - is worth ambition though in hell' has lost its gap and last words.",
-    "clue": "\"Father is worth ambition though\" (Milton).",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To —— is worth ambition though in hell\" (Milton)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "To —— is worth ambition though in hell\" (Milton)",
+       "at": 1,
+       "note": "a quotation with one word missing: Satan is speaking in Paradise Lost, and he goes on to compare ruling below with serving above"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A line of Milton's has lost a word.",
+     "walkthrough": "This is a quotation to complete, with no wordplay. The next line of Paradise Lost is the famous one that prefers ruling in hell to serving in heaven.",
+     "definitionFit": "Satan would sooner rule in hell than serve in heaven, and the gap needs that verb of kingship."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -532,14 +592,37 @@
    },
    "length": 15,
    "clue": {
-    "text": "Like a case of a lack of proper",
+    "text": "Like a case of a lack of proper relations",
     "enumeration": "15"
    },
    "solution": "MISPROPORTIONED",
-   "annotationWithheld": {
-    "why": "Clue as held 'Like a case of a lack of proper' is cut short: whatever followed 'proper' is missing and there is no scan.",
-    "clue": "Like a case of a lack of proper",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like a case of a lack of proper relations",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like a case of a lack of proper relations",
+       "at": 0,
+       "note": "relations here are the ratios between the parts of a thing, not members of a family or a love affair"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone seems to be involved in an improper affair, or short of respectable relatives.",
+     "walkthrough": "'Proper relations' hints at family or scandal. Think instead of how the sizes of a thing's parts relate to one another.",
+     "definitionFit": "When parts are the wrong size for each other, their relations are not proper ones."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "relations"
+    }
    }
   },
   {

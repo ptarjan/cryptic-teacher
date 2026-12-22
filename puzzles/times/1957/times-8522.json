@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -123,14 +124,61 @@
    },
    "length": 9,
    "clue": {
-    "text": "Ross and with a long turned up tail",
+    "text": "Ross and I with a long turned up tail",
     "enumeration": "9"
    },
    "solution": "ROSSIGNOL",
-   "annotationWithheld": {
-    "why": "'Ross and with a long turned up tail' as held has no definition (rossignol, a nightingale) and no wordplay giving ROSS + IGNOL; the clue looks cut short or garbled in the OCR",
-    "clue": "Ross and with a long turned up tail",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 5,
+       "note": "'and' adds the next piece on to the one before it"
+      },
+      {
+       "text": "with a",
+       "at": 11,
+       "note": "'with a' says that a further piece is attached to what we have"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ross",
+       "at": 0
+      },
+      {
+       "words": "I",
+       "at": 9
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned up tail",
+         "at": 23,
+         "note": "a tail that turns up is a last part written upwards, as this is a down clue"
+        }
+       ],
+       "parts": [
+        {
+         "words": "long",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ross and the speaker are out with a creature whose long tail curls upwards.",
+     "walkthrough": "No word defines the answer: every word is building material. The result is the French word for a nightingale."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tail"
+    }
    }
   },
   {
@@ -1185,11 +1233,27 @@
     "text": "Leigh Hunt's story is a song of Kipling's",
     "enumeration": "6"
    },
-   "solution": "BIMINI",
-   "annotationWithheld": {
-    "why": "'Leigh Hunt's story is a song of Kipling's' as held: no source found linking Leigh Hunt or Kipling to the word, so neither definition can be confirmed; the clue may be garbled in the OCR",
-    "clue": "Leigh Hunt's story is a song of Kipling's",
-    "recheck": "the page scan is now shown"
+   "solution": "RIMINI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leigh Hunt's story",
+      "at": 0,
+      "meaning": "Hunt's long poem of 1816 tells the tale of Paolo and Francesca, and its title is 'The Story of' this Italian town"
+     },
+     {
+      "text": "a song of Kipling's",
+      "at": 22,
+      "meaning": "a marching song of the Roman legions in Puck of Pook's Hill takes its title from the same Adriatic town"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Both halves are literary titles naming one Italian seaside town. The printed grid shows a different first letter, which no crossing answer checks.",
+     "definitionFit": "Hunt's narrative poem and Kipling's marching song both take their titles from the same Adriatic town."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {

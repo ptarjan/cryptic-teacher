@@ -44,7 +44,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -852,14 +853,79 @@
    },
    "length": 12,
    "clue": {
-    "text": "Inhabitant of colony in concerned with number",
+    "text": "Inhabitant of colony in desert — busy, not cold — concerned with number",
     "enumeration": "12"
    },
    "solution": "QUANTITATIVE",
-   "annotationWithheld": {
-    "why": "Held as 'Inhabitant of colony in concerned with number': ANT in ... defined by 'concerned with number', but the words giving QUITATIVE's letters (perhaps QUIT + ATIVE) are missing after 'in', so the clue appears cut.",
-    "clue": "Inhabitant of colony in concerned with number",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "concerned with number",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 21,
+         "note": "'in' tells you that one piece sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "desert",
+         "at": 24,
+         "gives": "QUIT",
+         "note": "to desert is to leave or abandon"
+        },
+        {
+         "words": "Inhabitant of colony",
+         "at": 0,
+         "gives": "ANT",
+         "note": "a colony can be a nest of insects, and this is one of them"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not",
+         "at": 39,
+         "note": "'not' rules something out, so a letter has to go"
+        }
+       ],
+       "parts": [
+        {
+         "words": "busy",
+         "at": 33,
+         "gives": "ACTIVE",
+         "note": "busy means having plenty going on"
+        },
+        {
+         "words": "cold",
+         "at": 43,
+         "gives": "C",
+         "note": "C is the abbreviation for cold, as on a tap"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A settler lives in a hot, bustling wilderness and is preoccupied with figures.",
+     "walkthrough": "'Desert' looks like a place of sand but is a verb, stressed on its second syllable, and the colony's inhabitant is an insect rather than a settler.",
+     "definitionFit": "Research of this kind deals in measurable amounts and statistics rather than descriptions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "desert"
+    }
    }
   },
   {

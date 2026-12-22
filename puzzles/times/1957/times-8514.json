@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -62,7 +63,6 @@
      "definitionFit": "The phrase describes a rigidly erect posture, built from a verb for fleeing and an adjective for being honest."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -102,7 +102,6 @@
      "definitionFit": "Shakespeare's final stage of life ends in total forgetfulness, the state the answer names."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -120,9 +119,52 @@
     "enumeration": "8"
    },
    "solution": "TESTATOR",
-   "annotationWithheld": {
-    "why": "'Return of duties at a cricket match': TEST + reversed ROTA gives the letters, but no clue word defines a maker of a will",
-    "clue": "Return of duties at a cricket match"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at a",
+       "at": 17,
+       "note": "'at' places one piece right up against the other, joining them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cricket match",
+       "at": 22,
+       "gives": "TEST",
+       "note": "a Test is an international cricket match played over several days"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Return of",
+         "at": 0,
+         "note": "a return is a journey back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "duties",
+         "at": 10,
+         "gives": "ROTA",
+         "note": "a rota is a list showing whose turn it is to do which jobs"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Players or officials go back to their jobs at a cricket ground.",
+     "walkthrough": "No word defines the answer: the clue is all wordplay. The result is a person who has made a will."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Return"
+    }
    }
   },
   {
@@ -161,7 +203,6 @@
      "definitionFit": "A flat-bottomed boat propelled by pushing a pole against the riverbed is a classic Oxford and Cambridge river craft."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Poles"
@@ -204,7 +245,6 @@
      "definitionFit": "Read whole, the word means extreme or strong; split, it names the grammatical category that separates present from past."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "present"
@@ -260,7 +300,6 @@
      "definitionFit": "The phrase means unpleasant facts about oneself that one would rather not hear."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -274,14 +313,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "Like this see, and this wrote Browning",
+    "text": "\"Like this ——, see, and this ——,\" wrote Browning",
     "enumeration": "5"
    },
    "solution": "TRESS",
-   "annotationWithheld": {
-    "why": "'Like this see, and this wrote Browning (5)' is garbled in the OCR feed; no reading gives the answer",
-    "clue": "Like this see, and this wrote Browning",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like this ——, see, and this ——,\" wrote Browning",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like this ——, see, and this ——,\" wrote Browning",
+       "at": 1,
+       "note": "a quotation with the same word missing twice: the speaker is showing off one lock of hair after another"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A line of Browning's has lost the same word twice.",
+     "walkthrough": "This is a quotation to complete, with no wordplay. The dash at the end runs the sentence on into the next clue.",
+     "definitionFit": "Browning's speaker holds up one lock of hair and then another, and the word fills both gaps."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -297,10 +357,30 @@
     "enumeration": "7"
    },
    "solution": "BELOVED",
-   "annotationWithheld": {
-    "why": "'—of his this (7)' is cut short in the OCR feed; the rest of the clue is missing",
-    "clue": "—of his this",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of his this",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "of his this",
+       "at": 1,
+       "note": "the dash carries on from the clue before, so it reads 'wrote Browning of his this': the word names the person a love poet writes about"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The dash joins this to the clue before, which ends 'wrote Browning'. Read on, and 'this' stands for the woman the poet is describing.",
+     "definitionFit": "A love poet writes of his sweetheart, the dear one whose hair he has just been praising."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -338,7 +418,6 @@
      "definitionFit": "Going at top speed is going all out; a knocked-down boxer lies stretched prone on the canvas."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -379,7 +458,6 @@
      "definitionFit": "The English novelist wrote a famous dystopia set in a future year."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -426,7 +504,6 @@
      "definitionFit": "The hour a British pub stops serving and turns its customers out."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "disbarred"
@@ -495,7 +572,6 @@
      "definitionFit": "The town on Lake Geneva is a famous spa resort known for its mineral water."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "comeback"
     }
@@ -537,7 +613,6 @@
      "definitionFit": "Nautical miles per hour are measured in this unit of speed."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -578,7 +653,6 @@
      "definitionFit": "The adjective means not in love, with the affections unharmed."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -612,7 +686,6 @@
      "definitionFit": "In French the word means slender or small; a restaurant's bill of fare lists many dishes."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -668,7 +741,7 @@
    },
    "solution": "CURRENTS",
    "annotationWithheld": {
-    "why": "'Mongrel hirings in progress': CUR + RENTS gives the letters, but 'in progress' is an adjective phrase and does not define a plural noun",
+    "why": "'Mongrel hirings in progress': CUR + RENTS gives the letters, but 'in progress' has no job in the clue: it is neither an indicator nor a piece, and it means 'current', not the plural noun",
     "clue": "Mongrel hirings in progress"
    }
   },
@@ -707,7 +780,6 @@
      "definitionFit": "Schreiner's novel is set on a farm in the Karoo of South Africa, so the farm belongs to that continent."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -755,7 +827,6 @@
      "definitionFit": "Something mysterious or enigmatic in meaning is puzzling."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "low"
     }
@@ -770,7 +841,7 @@
    },
    "length": 11,
    "clue": {
-    "text": "Whence a I without the post may come",
+    "text": "Whence a 1 without the post may come",
     "enumeration": "4,3,4",
     "separators": [
      {
@@ -784,10 +855,33 @@
     ]
    },
    "solution": "FROMTHEBLUE",
-   "annotationWithheld": {
-    "why": "'Whence a I without the post may come' is garbled in the OCR feed ('a I'); the missing word is not recoverable without a scan",
-    "clue": "Whence a I without the post may come",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whence a 1 without the post may come",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Whence a 1 without the post may come",
+       "at": 0,
+       "note": "'1' means the answer at 1 across; take away the part that means a post, and what remains is a flash of lightning, proverbially from a clear sky"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A solitary figure seems to be arriving from somewhere without any mail.",
+     "walkthrough": "'1' is a reference to 1 across, not a number, and the 'post' is a vertical timber, not the mail. What is left of that answer is something that proverbially arrives without warning.",
+     "definitionFit": "A sudden shock is proverbially a thunderbolt falling out of a clear sky."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "post"
+    }
    }
   },
   {
@@ -825,7 +919,6 @@
      "definitionFit": "The word means both short units of time and the official notes of a meeting."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -866,7 +959,6 @@
      "definitionFit": "Orwell's fable about animals taking over is set on an agricultural holding."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -925,7 +1017,6 @@
      "definitionFit": "The Academy Award statuette bears a man's name and goes to film stars of either sex."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "name"
@@ -975,7 +1066,6 @@
      "definitionFit": "Dried coconut kernel, the stuff inside coconuts, is pressed for oil."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "nuts"
     }
@@ -1024,7 +1114,6 @@
      "definitionFit": "Mischievous behaviour like a little demon's is devilish in a playful way."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1058,7 +1147,6 @@
      "definitionFit": "A woman's name, and a former coin of India worth a sixteenth of a rupee."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1098,7 +1186,6 @@
      "definitionFit": "Goldsmith's line says satisfaction fades where riches and liberty rule."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }

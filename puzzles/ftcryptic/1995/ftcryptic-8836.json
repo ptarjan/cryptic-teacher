@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -212,14 +213,50 @@
    },
    "length": 8,
    "clue": {
-    "text": "Milk producer cast tout is glowering",
+    "text": "Milk producer cast out is glowering",
     "enumeration": "8"
    },
    "solution": "SCOWLING",
-   "annotationWithheld": {
-    "why": "Clue held as 'Milk producer cast tout is glowering': COW inside SLING (cast) gives the answer, but 'tout' supplies nothing and no container indicator is present; the printed word is likely an OCR misread (perhaps 'about') that no search confirmed.",
-    "clue": "Milk producer cast tout is glowering",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "glowering",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 19,
+       "note": "'out' puts one piece on the outside of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cast",
+       "at": 14,
+       "gives": "SLING",
+       "note": "to cast something is to throw or hurl it"
+      },
+      {
+       "words": "Milk producer",
+       "at": 0,
+       "gives": "COW",
+       "note": "the farm animal that gives milk"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sacked dairy farmer glares angrily.",
+     "walkthrough": "'Cast out' reads as thrown out, one idea; split it, so that 'cast' gives letters and 'out' says where they go.",
+     "definitionFit": "To glower is to frown angrily at someone, which is the same dark look."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {

@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -758,14 +759,75 @@
    },
    "length": 7,
    "clue": {
-    "text": "Last of commercials lost, cut off",
+    "text": "Last of commercials during break, with volume lost, cut off",
     "enumeration": "7"
    },
    "solution": "ISOLATE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Last of commercials lost, cut off'. 'cut off' defines ISOLATE, but nothing in 'Last of commercials lost' gives ISO+LATE or any other build of it; words appear to be missing or misread, and no scan or reprint was found.",
-    "clue": "Last of commercials lost, cut off",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cut off",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "during",
+       "at": 20,
+       "note": "'during' means in the course of, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "with volume lost",
+         "at": 34,
+         "note": "V is the abbreviation for volume, and 'lost' says that this letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "break",
+         "at": 27,
+         "gives": "VIOLATE",
+         "note": "to break a law or a treaty is to breach it"
+        },
+        {
+         "gives": "V"
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "Last of",
+         "at": 0,
+         "note": "'last of' picks out the final letter of what it is attached to"
+        }
+       ],
+       "parts": [
+        {
+         "words": "commercials",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The final advert in the interval was silenced when the sound failed.",
+     "walkthrough": "The surface keeps you in front of the television, where a 'break' is for adverts and 'volume' is loudness. Here 'break' is a verb, as with a law.",
+     "definitionFit": "Snow can cut off a village, leaving it separated from everywhere else."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "break"
+    }
    }
   },
   {
