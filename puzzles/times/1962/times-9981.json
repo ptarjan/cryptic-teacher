@@ -56,7 +56,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -308,14 +309,34 @@
    },
    "length": 4,
    "clue": {
-    "text": "\" 'Tis not through of thy happy \u0000across the columns lot'\" (Keats)",
+    "text": "\"'Tis not through —— of thy happy lot\" (Keats)",
     "enumeration": "4"
    },
    "solution": "ENVY",
-   "annotationWithheld": {
-    "why": "Held as 'Tis not through of thy happy across the columns lot (Keats): stray newspaper text is mixed into the quotation and its blank is lost; no scan to restore it.",
-    "clue": "\" 'Tis not through of thy happy \u0000across the columns lot'\" (Keats)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"'Tis not through —— of thy happy lot\" (Keats)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"'Tis not through —— of thy happy lot\" (Keats)",
+       "at": 0,
+       "note": "a line of poetry with one word left out, which the solver must supply"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line is from 'Ode to a Nightingale': the poet says his heartache does not come from resenting the bird's happiness.",
+     "definitionFit": "The missing word is the resentment felt at another's good fortune, which Keats denies feeling towards the nightingale."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1334,14 +1355,65 @@
    },
    "length": 9,
    "clue": {
-    "text": "And sign for a lid-. picnic-basket left on the beach",
+    "text": "And sign for a lidless picnic-basket left on the beach",
     "enumeration": "9"
    },
    "solution": "AMPERSAND",
-   "annotationWithheld": {
-    "why": "Held as 'And sign for a lid-. picnic-basket left on the beach': the OCR cut 'lidless' to 'lid-', and that word is the deletion indicator; no scan to restore it.",
-    "clue": "And sign for a lid-. picnic-basket left on the beach",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "And sign",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "left on",
+       "at": 37,
+       "note": "left on sets the pieces next to one another, the first resting against the second"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "lidless",
+         "at": 15,
+         "note": "a thing without its lid lacks its top, so the opening letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "picnic-basket",
+         "at": 23,
+         "gives": "HAMPER",
+         "note": "a hamper is a large basket for carrying a picnic"
+        },
+        {
+         "gives": "H"
+        }
+       ]
+      },
+      {
+       "words": "the beach",
+       "at": 45,
+       "gives": "SAND",
+       "note": "sand is what a beach is made of"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A signpost points to an open basket abandoned at the seaside.",
+     "walkthrough": "'And' looks like a joining word that opens the sentence, but it is the word the sign stands for.",
+     "definitionFit": "The character & is the printed symbol for the word 'and'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "And"
+    }
    }
   },
   {

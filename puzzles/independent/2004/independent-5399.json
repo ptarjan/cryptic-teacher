@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -153,14 +154,73 @@
    },
    "length": 7,
    "clue": {
-    "text": "cereal in a tub",
+    "text": "Fruit and a good deal of cereal in a tub",
     "enumeration": "7"
    },
    "solution": "APRICOT",
-   "annotationWithheld": {
-    "why": "Clue held as 'cereal in a tub' (7) for APRICOT: the start is missing (no definition of the fruit), and the visible words do not build the answer; no reprint found.",
-    "clue": "cereal in a tub",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 35
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 32,
+         "note": "in puts one piece within the letters of another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tub",
+         "at": 37,
+         "gives": "POT",
+         "note": "a pot is a tub, as for yoghurt"
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "a good deal of",
+           "at": 10,
+           "note": "a good deal of something is most of it but not all, so the end is dropped"
+          }
+         ],
+         "parts": [
+          {
+           "words": "cereal",
+           "at": 25,
+           "gives": "RICE",
+           "note": "rice is a cereal crop"
+          },
+          {
+           "gives": "E"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Breakfast is a plastic container of muesli with something healthy added.",
+     "definitionFit": "It is a small orange-coloured stone fruit related to the plum."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "deal"
+    }
    }
   },
   {
@@ -1180,7 +1240,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "Drunk not supporting",
+    "text": "Drunk not supporting Sunderland, say?",
     "enumeration": "3,5,3,4",
     "separators": [
      {
@@ -1198,10 +1258,28 @@
     ]
    },
    "solution": "THEWORSEFORWEAR",
-   "annotationWithheld": {
-    "why": "Clue held as 'Drunk not supporting' (3,5,3,4) for THEWORSEFORWEAR: 'Drunk' defines, but no reading of 'not supporting' builds or defines the rest of the phrase; the clue looks cut short and no reprint was found.",
-    "clue": "Drunk not supporting",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drunk",
+      "at": 0,
+      "meaning": "a colloquial phrase for someone showing the effects of alcohol"
+     },
+     {
+      "text": "not supporting Sunderland, say?",
+      "at": 6,
+      "meaning": "Sunderland stands on a river in north-east England, and a person hostile to the place is no friend of that river"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Sunderland is a city and football club at the mouth of the River Wear in north-east England. Read the last word of the answer as that river.",
+     "definitionFit": "The idiom describes someone the drink has got to, and a pun on Sunderland's river makes it a lack of support for the city."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "supporting"
+    }
    }
   },
   {
