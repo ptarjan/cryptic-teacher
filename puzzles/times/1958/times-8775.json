@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1000,15 +1001,63 @@
    },
    "length": 5,
    "clue": {
-    "text": "Going in the same direction, the sun",
+    "text": "Going in the same direction, the sun gets wrong. Follow?",
     "enumeration": "5",
     "countFrom": "grid"
    },
    "solution": "ENSUE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Going in the same direction, the sun (5)': no reading of 'the sun' builds ENSUE without a missing or misread word, and the definition 'Going in the same direction' does not fit as printed.",
-    "clue": "Going in the same direction, the sun",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Follow?",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Going in",
+       "at": 0,
+       "note": "going in means entering, so one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the same direction",
+       "at": 9,
+       "gives": "EE",
+       "note": "E is the abbreviation for east, and the same direction again gives a second E"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "gets wrong",
+         "at": 37,
+         "note": "something that gets wrong falls out of its proper order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the sun",
+         "at": 29,
+         "gives": "SUN",
+         "note": "the sun supplies its own three letters"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The sun goes astray while following the same path as somebody else.",
+     "walkthrough": "'Going in the same direction' reads as one phrase; split it after 'in'. The direction is a compass point, used twice.",
+     "definitionFit": "To follow is to come after something, often as its result."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Going"
+    }
    }
   },
   {
@@ -1024,10 +1073,32 @@
     "enumeration": "9"
    },
    "solution": "FOREIGNER",
-   "annotationWithheld": {
-    "why": "Clue held as 'Grief Nero disguises (9)': GRIEF NERO is an anagram of FOREIGNER, but no word is left to define it; the clue appears cut short.",
-    "clue": "Grief Nero disguises",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disguises",
+       "at": 11,
+       "note": "to disguise something is to change how it looks, so the letters take on a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Grief Nero",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Roman emperor Nero hides his sorrow.",
+     "walkthrough": "No word here defines the answer: Times clues of the 1950s sometimes gave the wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disguises"
+    }
    }
   },
   {
@@ -1062,9 +1133,9 @@
    },
    "solution": "ROBES",
    "annotationWithheld": {
-    "why": "Clue held as 'Dignified wear, complete with rewards for service (5)': OBES are rewards for service, but no clue word gives the R of ROBES; the clue seems misread or cut.",
+    "why": "The scan prints the clue as held, 'Dignified wear, complete with rewards for service (5)': OBES are rewards for service, but no clue word gives the R of ROBES.",
     "clue": "Dignified wear, complete with rewards for service",
-    "recheck": "the page scan is now shown"
+    "answer": "ROBES"
    }
   },
   {

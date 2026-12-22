@@ -57,7 +57,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -489,10 +490,68 @@
     "enumeration": "3"
    },
    "solution": "ESK",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Eskimo loses one third of a second running'. ESKIMO less I (one) and MO (a second) leaves ESK, a river ('running'), but 'third of' has no job; the clue may be misread.",
-    "clue": "Eskimo loses one third of a second running",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "running",
+      "at": 35,
+      "note": "the answer is the name of a river, and rivers run"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "loses",
+       "at": 7,
+       "note": "to lose something is to be without it, so letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Eskimo",
+       "at": 0
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 13,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "third of",
+           "at": 17,
+           "note": "a third of a word is two letters out of six, here the opening two"
+          }
+         ],
+         "parts": [
+          {
+           "words": "a second",
+           "at": 26,
+           "gives": "MOMENT",
+           "note": "a second is a moment, a very short time"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Arctic runner drops a fraction of a second in a race.",
+     "walkthrough": "The phrase 'one third of a second' has to be split after 'one'. 'Running' describes water: several rivers in Scotland and northern England share this name.",
+     "definitionFit": "It is a river name in Scotland and Cumbria, and a river is running water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "running"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1067,14 +1068,38 @@
    },
    "length": 7,
    "clue": {
-    "text": "Water below 52' FRight",
+    "text": "Water below 32°F? Right",
     "enumeration": "7"
    },
    "solution": "JUSTICE",
-   "annotationWithheld": {
-    "why": "Clue held as \"Water below 52' FRight (7)\": OCR garble; ICE (water below 32F) and JUST/right are visible, but the printed wording cannot be recovered without the scan.",
-    "clue": "Water below 52' FRight",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Right",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "JUST ICE",
+     "parts": [
+      {
+       "words": "Water below 32°F?",
+       "at": 0,
+       "note": "32°F is the freezing point, so below it water is simply frozen and nothing more"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone checks a fact about the temperature at which water freezes.",
+     "walkthrough": "'Right?' looks like a request for confirmation, but it is a noun here: what is morally right.",
+     "definitionFit": "Right, as a noun, can mean fairness, as in a fight for what is right."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Right"
+    }
    }
   },
   {
