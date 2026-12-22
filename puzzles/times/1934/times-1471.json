@@ -21,7 +21,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -47,9 +48,44 @@
     ]
    },
    "solution": "BEDANDBREAKFAST",
-   "annotationWithheld": {
-    "why": "Clue as held 'Plant and smash quickly (three words)': BED + AND + BREAK + FAST is wordplay only with no defining word, but the feed folds the word count '(three words)' into the clue text, so the wordplay-only form cannot cover every word.",
-    "clue": "Plant and smash quickly (three words)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Plant",
+       "at": 0,
+       "gives": "BED",
+       "note": "to bed a seedling is to plant it in the soil"
+      },
+      {
+       "words": "and",
+       "at": 6
+      },
+      {
+       "words": "smash",
+       "at": 10,
+       "gives": "BREAK",
+       "note": "to break something is to smash it"
+      },
+      {
+       "words": "quickly",
+       "at": 16,
+       "gives": "FAST",
+       "note": "fast can be an adverb meaning quickly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to put a seedling in the ground and then wreck it at once.",
+     "walkthrough": "No word defines the answer, as was allowed in early Times puzzles. It is what a British guest house offers: a night's stay and a morning meal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Plant"
+    }
    }
   },
   {
@@ -500,14 +536,48 @@
    },
    "length": 4,
    "clue": {
-    "text": "Put back most of the treat",
+    "text": "Put back most of the divot",
     "enumeration": "4"
    },
    "solution": "OVID",
-   "annotationWithheld": {
-    "why": "Clue as held 'Put back most of the treat' (4) for OVID: reversal of most of a word for turf (DIVOT) fits, but 'treat' cannot give it and no definition of the poet is present; the clue appears garbled by OCR.",
-    "clue": "Put back most of the treat",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Put back",
+       "at": 0,
+       "note": "put back is taken as set down backwards, so the letters run the other way"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "most of the",
+         "at": 9,
+         "note": "most of something is all but a little, so the end is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "divot",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A golfer is reminded to replace the turf cut up by a shot.",
+     "walkthrough": "No word defines the answer, as was allowed in early Times puzzles: it is the Roman poet of the Metamorphoses. A divot is a lump of turf cut out by a golf club."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -643,14 +713,42 @@
    },
    "length": 6,
    "clue": {
-    "text": "Fashion to the Navy her four words is up-to date",
+    "text": "Fashion to the Navy is up-to-date",
     "enumeration": "6"
    },
    "solution": "MODERN",
-   "annotationWithheld": {
-    "why": "Clue as held 'Fashion to the Navy her four words is up-to date' (6) for MODERN: MODE + RN fits, but 'her four words' is stray text from another clue and no reprint restores the original.",
-    "clue": "Fashion to the Navy her four words is up-to date",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "up-to-date",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fashion",
+       "at": 0,
+       "gives": "MODE",
+       "note": "a mode is a fashion or style"
+      },
+      {
+       "words": "the Navy",
+       "at": 11,
+       "gives": "RN",
+       "note": "RN is the abbreviation for the Royal Navy, Britain's navy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sailors consider stylish clothes to be the very latest thing.",
+     "definitionFit": "Something of the present day is current rather than old-fashioned."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fashion"
+    }
    }
   },
   {
@@ -703,14 +801,53 @@
    },
    "length": 6,
    "clue": {
-    "text": "To shout back quickly three makes the golfer",
+    "text": "To shout back makes the golfer",
     "enumeration": "6"
    },
    "solution": "TOLLEY",
-   "annotationWithheld": {
-    "why": "Clue as held 'To shout back quickly three makes the golfer' (6) for TOLLEY: TO + YELL reversed fits, but 'quickly three' is stray text from another clue and no reprint restores the original.",
-    "clue": "To shout back quickly three makes the golfer",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the golfer",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "To",
+       "at": 0
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 9,
+         "note": "back means in the opposite direction, so the letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "shout",
+         "at": 3,
+         "gives": "YELL",
+         "note": "to yell is to shout loudly"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Yelling a reply is what marks out a player on the links.",
+     "walkthrough": "The golfer is Cyril Tolley, an Englishman who won the Amateur Championship in 1920 and 1929 and was well known to readers in 1934.",
+     "definitionFit": "Cyril Tolley was a leading English amateur player of the 1920s and 1930s."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -871,14 +1008,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "These concerns which have been! should inspire con-compared to liberal",
+    "text": "These concerns should inspire confidence",
     "enumeration": "6"
    },
    "solution": "TRUSTS",
-   "annotationWithheld": {
-    "why": "Clue as held 'These concerns which have been! should inspire con-compared to liberal' (6) for TRUSTS: the text is garbled with words from another clue and no reprint restores it.",
-    "clue": "These concerns which have been! should inspire con-compared to liberal",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These concerns should inspire confidence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "These concerns should inspire confidence",
+       "at": 0,
+       "note": "concerns can be business firms, and the name for this kind of combine also means relies upon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain worries ought, oddly, to make people feel more secure.",
+     "walkthrough": "'Concerns' suggests worries, but here they are businesses, and their name is also a word for having confidence.",
+     "definitionFit": "They are large business combinations, and the same word means has faith in."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "concerns"
+    }
    }
   },
   {
@@ -989,10 +1149,33 @@
     "enumeration": "4"
    },
    "solution": "STOA",
-   "annotationWithheld": {
-    "why": "Clue as held 'Porch of oats' (4) for STOA: an anagram of OATS fits but no word signals it, so the clue appears cut short in the feed and no reprint restores it.",
-    "clue": "Porch of oats",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Porch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "oats",
+       "at": 9,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a house entrance made of cereal.",
+     "walkthrough": "Early Times puzzles sometimes printed an anagram with nothing to announce it. The porch is an ancient Greek one.",
+     "definitionFit": "In ancient Greece it was a covered walk with columns; the Stoics took their name from one in Athens."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "oats"
+    }
    }
   },
   {
@@ -1101,9 +1284,42 @@
     ]
    },
    "solution": "LIGHTASAFEATHER",
-   "annotationWithheld": {
-    "why": "Clue as held 'Fire a strong-box at her (four words)': LIGHT + A + SAFE + AT HER is wordplay only with no defining word, but the feed folds the word count '(four words)' into the clue text, so the wordplay-only form cannot cover every word.",
-    "clue": "Fire a strong-box at her (four words)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fire",
+       "at": 0,
+       "gives": "LIGHT",
+       "note": "to light something is to set fire to it"
+      },
+      {
+       "words": "a",
+       "at": 5
+      },
+      {
+       "words": "strong-box",
+       "at": 7,
+       "gives": "SAFE",
+       "note": "a safe is a strong metal box for valuables"
+      },
+      {
+       "words": "at her",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is ordered to shoot a heavy metal chest at a woman.",
+     "walkthrough": "No word defines the answer, as was allowed in early Times puzzles. It is a familiar comparison for something that weighs next to nothing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Fire"
+    }
    }
   }
  ]
