@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1050,15 +1051,52 @@
    },
    "length": 6,
    "clue": {
-    "text": "Rate possible railway or road? called",
+    "text": "Rate possible railway or road?",
     "enumeration": "6",
     "countFrom": "grid"
    },
    "solution": "ARTERY",
-   "annotationWithheld": {
-    "why": "Held as 'Rate possible railway or road? called': ARTE (anagram of rate) + RY with 'road' defining, but the word 'called' after the question mark is stray or misplaced OCR and there is no scan to read it from.",
-    "clue": "Rate possible railway or road? called",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "road",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "possible",
+         "at": 5,
+         "note": "possible suggests one arrangement these letters could take, so they are to be reordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Rate",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "railway",
+       "at": 14,
+       "gives": "RY"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to judge which of two transport schemes might be feasible.",
+     "definitionFit": "A main route carrying a lot of traffic is called this, by comparison with the vessels that carry blood from the heart."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rate"
+    }
    }
   },
   {

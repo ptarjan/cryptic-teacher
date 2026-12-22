@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -827,10 +828,56 @@
     "enumeration": "6"
    },
    "solution": "UNCLAD",
-   "annotationWithheld": {
-    "why": "Clue 'Small town invaded by untidy clan not fit to be seen in public': an anagram of 'clan' leaves UD for 'Small town', which no reading supports; the clue as held looks garbled",
-    "clue": "Small town invaded by untidy clan not fit to be seen in public",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not fit to be seen in public",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "invaded by",
+       "at": 11,
+       "note": "being invaded means having something come inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Small town",
+       "at": 0,
+       "gives": "UD",
+       "note": "UD is short for urban district, the old British unit of local government for a small town"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "untidy",
+         "at": 22,
+         "note": "untidy means out of order, so the letters it goes with need rearranging"
+        }
+       ],
+       "parts": [
+        {
+         "words": "clan",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scruffy family overruns a little town and nobody wants to look at them.",
+     "walkthrough": "Urban districts were the councils that ran many smaller English and Welsh towns until 1974, so this abbreviation was familiar when the clue appeared.",
+     "definitionFit": "Someone with no clothes on is not in a decent state to go out among other people."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "clan"
+    }
    }
   },
   {
