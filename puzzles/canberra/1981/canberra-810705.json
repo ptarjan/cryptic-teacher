@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1145,10 +1146,39 @@
     "enumeration": "5"
    },
    "solution": "SELLS",
-   "annotationWithheld": {
-    "why": "Vends 45 inches on board (5): 'on board' must both give SS (a steamship) and signal ELL going inside it, one phrase doing two jobs",
-    "clue": "Vends 45 inches on board",
-    "recheck": "the word means 'in X' (canned = in a tin, aboard = in SS), which the check allows as a bare ins() when the leaf's note spells that phrase"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vends",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "on board",
+       "at": 16,
+       "gives": "SS",
+       "note": "on board means in SS, the letters of a steamship, so the other piece sits between them"
+      },
+      {
+       "words": "45 inches",
+       "at": 6,
+       "gives": "ELL",
+       "note": "an ell is an old English cloth measure of 45 inches"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone trades a short length of goods to passengers on a ship.",
+     "walkthrough": "An ell was the measure English drapers used for cloth. 'On board' is read as being within a steamship, whose abbreviation is SS.",
+     "definitionFit": "To vend is to offer goods for money, as a trader does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "board"
+    }
    }
   },
   {

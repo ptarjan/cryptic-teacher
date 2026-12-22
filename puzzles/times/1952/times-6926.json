@@ -61,7 +61,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -306,14 +307,34 @@
    },
    "length": 6,
    "clue": {
-    "text": "Sid won (mag.)",
+    "text": "Sid won (anag.)",
     "enumeration": "6"
    },
    "solution": "DISOWN",
-   "annotationWithheld": {
-    "why": "Clue as held 'Sid won (mag.)' has no definition: the letters of SID WON give the answer, but 'mag.' is likely an OCR slip for 'anag.' and nothing defines the word.",
-    "clue": "Sid won (mag.)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 9,
+       "note": "anag. is short for anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sid won",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Every word is wordplay, a style the older Times allowed, so nothing defines the answer: it means to refuse to acknowledge as one's own."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -701,9 +722,31 @@
     "enumeration": "4"
    },
    "solution": "MYRA",
-   "annotationWithheld": {
-    "why": "Clue as held 'My academic distinction' gives MY plus RA (Royal Academician) but has no definition for the answer; a word appears lost.",
-    "clue": "My academic distinction"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "My",
+       "at": 0
+      },
+      {
+       "words": "academic distinction",
+       "at": 3,
+       "gives": "RA",
+       "note": "RA is Royal Academician, a title for an artist elected to Britain's Royal Academy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scholar speaks proudly of an honour from the university.",
+     "walkthrough": "The 'academic' is an artist of the Royal Academy in London, not a scholar. Every word is wordplay, so nothing defines the answer, a woman's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "academic"
+    }
    }
   },
   {
