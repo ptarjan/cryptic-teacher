@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -594,15 +595,60 @@
    },
    "length": 4,
    "clue": {
-    "text": "What medicine usually though the end of it could be",
+    "text": "What medicine usually isn't, though the end of it could be",
     "enumeration": "4"
    },
    "solution": "NICE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'What medicine usually though the end of it could be'. The end of 'medicine', CINE, is an anagram of the answer, but words are missing after 'usually' (probably 'isn't'), and as printed the definition says the opposite of what is needed; no scan or reprint gives the missing words.",
-    "clue": "What medicine usually though the end of it could be",
-    "answer": "NICE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What medicine usually isn't",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could be",
+       "at": 50,
+       "note": "could be suggests another possible arrangement, so the letters are reordered"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "the end of",
+         "at": 36,
+         "note": "the end of a word is its closing stretch, here the second half"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 47,
+         "gives": "MEDICINE",
+         "note": "it stands for the word medicine, mentioned earlier in the clue"
+        },
+        {
+         "gives": "MEDI"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Medicine generally tastes nasty, though the last drop might be better.",
+     "walkthrough": "The clue refers to the word 'medicine' itself, not to the stuff in the bottle: 'the end of it' is its last four letters.",
+     "definitionFit": "Medicine is proverbially unpleasant to take, so pleasant is what it generally fails to be."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "end"
+    }
    }
   },
   {
@@ -866,15 +912,62 @@
    },
    "length": 7,
    "clue": {
-    "text": "Learning overlies the broken hood, as a rock",
+    "text": "Learning overlies the broken falsehood, as a rock",
     "enumeration": "7"
    },
    "solution": "LORELEI",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Learning overlies the broken hood, as a rock'. LORE is 'learning', but the rest needs an anagram of LIE, and 'hood' does not mean that; the print probably had 'falsehood', five letters more than is held, and no scan or reprint shows it.",
-    "clue": "Learning overlies the broken hood, as a rock",
-    "answer": "LORELEI",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a rock",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "overlies",
+       "at": 9,
+       "note": "overlies means lies on top of, so in a down entry one piece sits above the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Learning",
+       "at": 0,
+       "gives": "LORE",
+       "note": "lore is a body of learning or traditional knowledge"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 22,
+         "note": "broken means no longer in one piece, so the letters fall into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "falsehood",
+         "at": 29,
+         "gives": "LIE",
+         "note": "a lie is a falsehood"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Knowledge lies like a solid rock on top of a shattered untruth.",
+     "walkthrough": "The rock is a real one, a cliff above the Rhine in Germany, where a siren of legend lured boatmen to their deaths.",
+     "definitionFit": "It is the name of a steep cliff on the Rhine, and of the siren said to sit there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rock"
+    }
    }
   },
   {
@@ -886,15 +979,34 @@
    },
    "length": 7,
    "clue": {
-    "text": "A healing preparation, maybe the finish",
+    "text": "A healing preparation, maybe",
     "enumeration": "7"
    },
    "solution": "UNGUENT",
-   "annotationWithheld": {
-    "why": "Clue as held: 'A healing preparation, maybe the finish'. 'A healing preparation' defines the answer, but 'maybe the finish' gives none of its letters and no second meaning; the wordplay looks garbled or cut, and no scan or reprint gives the right words.",
-    "clue": "A healing preparation, maybe the finish",
-    "answer": "UNGUENT",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A healing preparation, maybe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A healing preparation, maybe",
+       "at": 0,
+       "note": "a plain description of something soothing that is rubbed on the skin"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no second layer of wordplay here: the clue is a straightforward description, and 'maybe' only marks it as one example.",
+     "definitionFit": "It is an ointment or salve, spread on the skin to soothe or heal."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {

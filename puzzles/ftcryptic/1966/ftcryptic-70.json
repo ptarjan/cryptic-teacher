@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -775,14 +776,59 @@
    },
    "length": 8,
    "clue": {
-    "text": "Burlesque effort about agar-garment",
+    "text": "Burlesque effort about a garment",
     "enumeration": "8"
    },
    "solution": "TRAVESTY",
-   "annotationWithheld": {
-    "why": "Burlesque effort about agar-garment: OCR garbled 'a gar-ment' (line-break hyphen) into 'agar-garment'; the parse is TRY around A + VEST, but the stored clue text cannot be repaired to 'a garment' here",
-    "clue": "Burlesque effort about agar-garment",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Burlesque",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 17,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "effort",
+       "at": 10,
+       "gives": "TRY",
+       "note": "a try is an effort or attempt"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 23
+        },
+        {
+         "words": "garment",
+         "at": 25,
+         "gives": "VEST",
+         "note": "a vest is a garment"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A comic stage show makes an attempt at jokes on the subject of clothing.",
+     "walkthrough": "'About' looks like 'on the subject of', but here it means 'around'. In Britain a vest is an undergarment; in America it is a waistcoat.",
+     "definitionFit": "Each is a mocking or grotesque imitation of something serious."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {

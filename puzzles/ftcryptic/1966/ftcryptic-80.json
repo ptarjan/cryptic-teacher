@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -175,7 +176,41 @@
     "text": "Vegetable, the last portion I have",
     "enumeration": "6"
    },
-   "solution": "ENDIVE"
+   "solution": "ENDIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vegetable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the last portion",
+       "at": 11,
+       "gives": "END",
+       "note": "the end of something is its last portion"
+      },
+      {
+       "words": "I have",
+       "at": 28,
+       "gives": "IVE",
+       "note": "I have shortens to I've, written here without its apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner is down to the final helping of greens.",
+     "walkthrough": "'The last portion' sounds like a serving of food, but it only means the final part of anything.",
+     "definitionFit": "It is a leafy plant with bitter, curly leaves, eaten in salads."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "portion"
+    }
+   }
   },
   {
    "number": 5,
@@ -236,7 +271,29 @@
     "text": "Produces Ancient Roman poems",
     "enumeration": "4"
    },
-   "solution": "LAYS"
+   "solution": "LAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Produces",
+      "at": 0,
+      "meaning": "what a hen does with an egg"
+     },
+     {
+      "text": "Ancient Roman poems",
+      "at": 9,
+      "meaning": "Macaulay's collection of narrative ballads about early Rome uses this word in its title"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Lord Macaulay's 'Lays of Ancient Rome' (1842), a book of ballads once learnt by heart in British schools, is behind the second half.",
+     "definitionFit": "A hen that produces eggs does this, and it is also an old word for ballads such as Macaulay's on Rome."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Produces"
+    }
+   }
   },
   {
    "number": 6,
@@ -722,14 +779,43 @@
    },
    "length": 8,
    "clue": {
-    "text": "The ban is not in time, ceed with the list",
+    "text": "The ban is not in time, so proceed with the list",
     "enumeration": "8"
    },
    "solution": "TABULATE",
-   "annotationWithheld": {
-    "why": "The ban is not in time, ceed with the list: TABU + LATE fits, but the clue is garbled ('ceed', likely '(pro)ceed') and no scan gives the printed words",
-    "clue": "The ban is not in time, ceed with the list",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "proceed with the list",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The ban",
+       "at": 0,
+       "gives": "TABU",
+       "note": "tabu is a variant spelling of taboo, a ban set by custom"
+      },
+      {
+       "words": "not in time",
+       "at": 11,
+       "gives": "LATE",
+       "note": "late means not in time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prohibition has come too late, so work on the list can go ahead.",
+     "walkthrough": "'Tabu' is the less common spelling of 'taboo'.",
+     "definitionFit": "To arrange facts or figures in columns is to set them out as a list."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "time"
+    }
    }
   },
   {
@@ -853,7 +939,7 @@
    },
    "length": 6,
    "clue": {
-    "text": "Pet gets its foot block of wood",
+    "text": "Pet gets its foot twisted in a block of wood",
     "enumeration": "3-3",
     "separators": [
      {
@@ -863,10 +949,58 @@
     ]
    },
    "solution": "LAPDOG",
-   "annotationWithheld": {
-    "why": "Pet gets its foot block of wood: LAP + DOG fits the definition 'Pet', but 'gets its foot' gives nothing and seems garbled, and no scan gives the printed words",
-    "clue": "Pet gets its foot block of wood",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a block of wood",
+       "at": 29,
+       "gives": "LOG",
+       "note": "a log is a thick block of wood"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "twisted",
+         "at": 18,
+         "note": "twisted means bent out of shape, so the letters change their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "its foot",
+         "at": 9,
+         "gives": "PAD",
+         "note": "a pad is the soft-soled foot of an animal"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unlucky animal has caught and wrenched its paw in some timber.",
+     "walkthrough": "The clue seems to split neatly into two words, as the enumeration does, but the wordplay cuts across that break.",
+     "definitionFit": "It is a small animal kept for company, one that likes to sit on its owner's knees."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "foot"
+    }
    }
   },
   {
@@ -1323,14 +1457,34 @@
    },
    "length": 9,
    "clue": {
-    "text": "a long farewell to all (Shakespeare my shakespeare)",
+    "text": "\"… a long farewell to all my ——\" (Shakespeare)",
     "enumeration": "9"
    },
    "solution": "GREATNESS",
-   "annotationWithheld": {
-    "why": "a long farewell to all (Shakespeare my shakespeare): garbled OCR of the Henry VIII line 'Farewell, a long farewell, to all my greatness'; no scan gives the printed clue",
-    "clue": "a long farewell to all (Shakespeare my shakespeare)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"… a long farewell to all my ——\" (Shakespeare)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"… a long farewell to all my ——\" (Shakespeare)",
+       "at": 0,
+       "note": "a line from a play with its last word left blank; it names the high standing the speaker has lost"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Cardinal Wolsey says this in 'Henry VIII' when he falls from the king's favour and loses his power.",
+     "definitionFit": "The missing word means eminence and power, the things Wolsey must give up."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]

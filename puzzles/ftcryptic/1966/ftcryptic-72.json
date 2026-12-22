@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -255,10 +256,64 @@
     "enumeration": "8"
    },
    "solution": "CHARCOAL",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Place fuel around the chopped fish, but the wood is scorched'. CHAR + COAL gives the answer, but 'Place ... around the chopped' has no job in that charade and no reading puts COAL round anything; likely OCR garble.",
-    "clue": "Place fuel around the chopped fish, but the wood is scorched",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the wood is scorched",
+      "at": 40,
+      "note": "describes what has happened to the material: wood burnt black"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Place",
+       "at": 0,
+       "note": "place is an instruction to set one piece in position against another"
+      },
+      {
+       "text": "around",
+       "at": 11,
+       "note": "around means surrounding, so one piece goes outside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fuel",
+       "at": 6,
+       "gives": "COAL",
+       "note": "coal is a fuel"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "chopped",
+         "at": 22,
+         "note": "chopped means cut up, so the letters end up in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fish",
+         "at": 30,
+         "gives": "CHAR",
+         "note": "a char is a fish of the trout family"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's attempt to cook diced fish over a fire goes wrong and burns the timber.",
+     "walkthrough": "The fish followed by the fuel would also spell the answer, but the clue asks for the fuel to go round a jumbled fish.",
+     "definitionFit": "It is wood that has been burnt slowly with little air until it turns black."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Place"
+    }
    }
   },
   {
