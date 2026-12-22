@@ -137,11 +137,17 @@
     "answer": "POOLS",
     "sure": 97,
     "flag": false
+   },
+   "12-across": {
+    "answer": "TALON",
+    "sure": 88,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -645,14 +651,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "May assist a predatory female in her man.",
+    "text": "May assist a predatory female in hooking her man.",
     "enumeration": "5"
    },
    "solution": "TALON",
-   "annotationWithheld": {
-    "why": "Held as 'May assist a predatory female in her man.': a word such as 'catching' has dropped out after 'in', so the sentence the cryptic definition depends on is incomplete.",
-    "clue": "May assist a predatory female in her man.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "May assist a predatory female in hooking her man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "May assist a predatory female in hooking her man",
+       "at": 0,
+       "note": "'predatory' and 'hooking' are taken literally, as if she were a bird of prey seizing a victim"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A determined woman is out to catch herself a husband.",
+     "walkthrough": "'Predatory' and 'hooking' describe a husband-hunter; take them literally, and think what a bird of prey catches things with.",
+     "definitionFit": "A hooked claw is what a hunting bird uses to seize its prey."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hooking"
+    }
    }
   },
   {
@@ -1163,14 +1192,54 @@
    },
    "length": 5,
    "clue": {
-    "text": "Proposal,",
+    "text": "Proposal, elicited during service with a Tory following.",
     "enumeration": "5"
    },
    "solution": "OFFER",
-   "annotationWithheld": {
-    "why": "Held as 'Proposal,': the clue breaks off at the comma and everything after its first word is missing.",
-    "clue": "Proposal,",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Proposal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "with a",
+       "at": 34,
+       "note": "with a says what must be joined on to make the longer word, so it has to come off again"
+      },
+      {
+       "text": "following",
+       "at": 46,
+       "note": "following says that the extra piece stands at the end of the longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "elicited during service",
+       "at": 10,
+       "gives": "OFFERTORY",
+       "note": "the money collected from the congregation in a church service"
+      },
+      {
+       "words": "Tory",
+       "at": 41,
+       "note": "these letters are the ones to be taken away"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A suggestion comes up at a church service, and a Conservative speaks next.",
+     "walkthrough": "The clue works backwards: it says what the answer would become if 'Tory' came after it, namely the collection taken in church.",
+     "definitionFit": "Putting forward a price or a marriage is making a suggestion for someone to accept."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "service"
+    }
    }
   },
   {

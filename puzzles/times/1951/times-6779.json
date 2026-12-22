@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -290,10 +291,50 @@
     ]
    },
    "solution": "CORNETPLAYER",
-   "annotationWithheld": {
-    "why": "Clue 'Let pay get mixed in the corner' is wordplay only (an anagram of LET PAY inside CORNER) with no defining word for the musician",
-    "clue": "Let pay get mixed in the corner",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the corner",
+       "at": 21,
+       "gives": "CORNER",
+       "note": "the word corner is used as it stands"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "get mixed",
+         "at": 8,
+         "note": "to get mixed is to be stirred up, so the letters change their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Let pay",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wages are allowed to become muddled up in a corner of the room.",
+     "walkthrough": "The clue is wordplay throughout, with no separate definition, as Times setters of the 1950s allowed; the answer is a brass musician."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "corner"
+    }
    }
   },
   {
@@ -1065,9 +1106,30 @@
     "enumeration": "9"
    },
    "solution": "EPITOMIZE",
-   "annotationWithheld": {
-    "why": "Clue 'Tie imp, Zoe (anag.)' is a bare anagram with no defining word, so no definition can be given",
-    "clue": "Tie imp, Zoe (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "anag. is short for anagram, a plain label telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tie imp, Zoe",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Times puzzles of the 1950s sometimes gave only the letters and the label 'anag.', with no definition."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {

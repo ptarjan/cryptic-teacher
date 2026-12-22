@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -386,9 +387,51 @@
     "enumeration": "10"
    },
    "solution": "ASTRONOMER",
-   "annotationWithheld": {
-    "why": "Confused moron in flower: RONOM (an anagram of MORON) in ASTER gives the letters, but no word of the clue defines the answer",
-    "clue": "Confused moron in flower"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "flower",
+       "at": 18,
+       "gives": "ASTER",
+       "note": "an aster is a daisy-like garden flower"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Confused",
+         "at": 0,
+         "note": "confused means muddled, so the letters are put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "moron",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bewildered fool is standing among the blooms.",
+     "walkthrough": "The clue is wordplay throughout, with no separate definition, as Times setters of the 1950s allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Confused"
+    }
    }
   },
   {
@@ -618,9 +661,30 @@
     "enumeration": "10"
    },
    "solution": "SENTIMENTS",
-   "annotationWithheld": {
-    "why": "Ten miss ten (anag.): the letters give the answer, but no word of the clue defines it",
-    "clue": "Ten miss ten (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "anag. is short for anagram, a plain label telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ten miss ten",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Times puzzles of the 1950s sometimes gave only the letters and the label 'anag.', with no definition."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -636,10 +700,63 @@
     "enumeration": "8"
    },
    "solution": "KATTEGAT",
-   "annotationWithheld": {
-    "why": "Phonetic puss at the broken gate: KAT and a scramble of GATE give most of the letters, but no word of the clue defines the answer and the second T has no source",
-    "clue": "Phonetic puss at the broken gate",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at the",
+       "at": 14,
+       "note": "at the sets one piece next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "KATT",
+       "indicators": [
+        {
+         "text": "Phonetic",
+         "at": 0,
+         "note": "phonetic means spelt according to sound, so the word is respelt as it is heard"
+        }
+       ],
+       "parts": [
+        {
+         "words": "puss",
+         "at": 9,
+         "gives": "CAT",
+         "note": "puss is a pet name for a cat"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 21,
+         "note": "something broken is in bits, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gate",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cat waits beside a damaged garden gate.",
+     "walkthrough": "The phonetic spelling is a free one, doubling the last letter. The clue is wordplay throughout, with no separate definition; the answer is the strait between Denmark and Sweden."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Phonetic"
+    }
    }
   },
   {
@@ -741,9 +858,68 @@
     "enumeration": "6"
    },
    "solution": "WAPITI",
-   "annotationWithheld": {
-    "why": "Turning I'm between it and a paw: IT + I + PAW read backwards gives the letters, but no word of the clue defines the answer",
-    "clue": "Turning I'm between it and a paw"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Turning",
+       "at": 0,
+       "note": "turning means facing the other way, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "between",
+         "at": 12,
+         "note": "between puts one piece in the middle, with something on each side"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "indicators": [
+          {
+           "text": "and",
+           "at": 23,
+           "note": "and joins the two outside pieces"
+          }
+         ],
+         "parts": [
+          {
+           "words": "it",
+           "at": 20
+          },
+          {
+           "words": "a paw",
+           "at": 27,
+           "gives": "PAW",
+           "note": "a paw is an animal's foot, and the word is used as it stands"
+          }
+         ]
+        },
+        {
+         "words": "I'm",
+         "at": 8,
+         "gives": "I",
+         "note": "the speaker, I, is the one placed in the middle"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody rolls over, caught between an object and an animal's foot.",
+     "walkthrough": "The clue is wordplay throughout, with no separate definition, as Times setters of the 1950s allowed; the answer is a large North American deer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Turning"
+    }
    }
   },
   {
@@ -812,10 +988,43 @@
     ]
    },
    "solution": "ATRANDOM",
-   "annotationWithheld": {
-    "why": "Mixed art and high order: ART AND scrambled plus OM gives the letters, but 'Mixed' would have to be both the anagram signal and the definition",
-    "clue": "Mixed art and high order",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Mixed",
+         "at": 0,
+         "note": "mixed means jumbled together, so the letters change their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "art and",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "words": "high order",
+       "at": 14,
+       "gives": "OM",
+       "note": "OM is the Order of Merit, a high British honour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The clue speaks of varied artwork and excellent organisation.",
+     "walkthrough": "The 'and' is part of the letters to be mixed, not a link. The clue is wordplay throughout, with no separate definition, as Times setters of the 1950s allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
    }
   },
   {
@@ -977,9 +1186,32 @@
     "enumeration": "4"
    },
    "solution": "ODER",
-   "annotationWithheld": {
-    "why": "Seen in moderation: the letters are within MODERATION, but no word of the clue defines the answer",
-    "clue": "Seen in moderation"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Seen in",
+       "at": 0,
+       "note": "seen in says that the letters are visible inside the word that follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "moderation",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is witnessed only occasionally, without excess.",
+     "walkthrough": "The clue is wordplay throughout, with no separate definition, as Times setters of the 1950s allowed; the answer is a river on the German-Polish border."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "moderation"
+    }
    }
   },
   {
@@ -1008,9 +1240,38 @@
     "enumeration": "7"
    },
    "solution": "HERONRY",
-   "annotationWithheld": {
-    "why": "She is objectively on the railway: HER + ON + RY gives the letters, but no word of the clue defines the answer",
-    "clue": "She is objectively on the railway"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "She is objectively",
+       "at": 0,
+       "gives": "HER",
+       "note": "in grammar the objective case of she is her"
+      },
+      {
+       "words": "on",
+       "at": 19
+      },
+      {
+       "words": "the railway",
+       "at": 22,
+       "gives": "RY",
+       "note": "Ry is a standard abbreviation for railway"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Viewed impartially, a woman is travelling by train.",
+     "walkthrough": "'Objectively' is a grammar term here, asking for the objective case. The clue is wordplay throughout, with no separate definition, as Times setters of the 1950s allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "objectively"
+    }
    }
   },
   {
@@ -1108,9 +1369,52 @@
     "enumeration": "4"
    },
    "solution": "OTIS",
-   "annotationWithheld": {
-    "why": "Take a back seat at zero: SIT + O read backwards gives the letters, but no word of the clue defines the answer",
-    "clue": "Take a back seat at zero"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 17,
+       "note": "at sets one piece next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "zero",
+       "at": 20,
+       "gives": "O",
+       "note": "the figure 0 looks like the letter O"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Take a back",
+         "at": 0,
+         "note": "take a back tells you to go backwards, so the letters are read in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "seat",
+         "at": 12,
+         "gives": "SIT",
+         "note": "to seat yourself is to sit"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone modestly withdraws to the rear at the start of the countdown.",
+     "walkthrough": "'Take a back seat' has to be broken up, with 'back' as an instruction. The clue is wordplay throughout, with no separate definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
