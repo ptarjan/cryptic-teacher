@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -551,14 +552,49 @@
    },
    "length": 8,
    "clue": {
-    "text": "Animal eating least amount is Airdrie (0). 7,000 One with brown hair",
+    "text": "Animal eating least amount is one with brown hair",
     "enumeration": "8"
    },
    "solution": "BRUNETTE",
-   "annotationWithheld": {
-    "why": "The clue as held reads 'Animal eating least amount is Airdrie (0). 7,000 One with brown hair': the stray football-results words 'Airdrie (0). 7,000' have run in from another column, and there is no scan to read the true wording from (the parse is NET inside BRUTE).",
-    "clue": "Animal eating least amount is Airdrie (0). 7,000 One with brown hair",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one with brown hair",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "eating",
+       "at": 7,
+       "note": "eating something takes it inside, so one piece goes into another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Animal",
+       "at": 0,
+       "gives": "BRUTE",
+       "note": "a brute is a beast, an animal as opposed to a human being"
+      },
+      {
+       "words": "least amount",
+       "at": 14,
+       "gives": "NET",
+       "note": "a net amount is the smallest figure, what is left when everything has been deducted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A creature that hardly touches its food turns out to have a brown coat.",
+     "definitionFit": "It is the usual word for a woman whose hair is dark brown."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "eating"
+    }
    }
   },
   {
@@ -1246,14 +1282,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "Person of our time who appeals to Blackburn Rovers () those with money to spend",
+    "text": "Person of our time who appeals to those with money to spend",
     "enumeration": "5"
    },
    "solution": "ADMAN",
-   "annotationWithheld": {
-    "why": "The clue as held reads 'Person of our time who appeals to Blackburn Rovers () those with money to spend': the stray football-results words 'Blackburn Rovers ()' have run in from another column, and there is no scan to read the true wording from (the parse is AD + MAN).",
-    "clue": "Person of our time who appeals to Blackburn Rovers () those with money to spend",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "who appeals to those with money to spend",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "our time",
+       "at": 10,
+       "gives": "AD",
+       "note": "AD, Anno Domini, marks the years of the present era, so it labels our time"
+      },
+      {
+       "words": "Person",
+       "at": 0,
+       "gives": "MAN",
+       "note": "a man is a person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some modern figure is popular with wealthy shoppers.",
+     "walkthrough": "'Of our time' is the era we count our years in, Anno Domini.",
+     "definitionFit": "Someone in advertising makes a living by appealing to people who have cash to spend."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "appeals"
+    }
    }
   },
   {

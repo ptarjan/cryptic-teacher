@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -783,17 +784,58 @@
    },
    "length": 5,
    "clue": {
-    "text": "Know Norse god's almost hu- Norwich morous",
-    "enumeration": "5",
-    "asPrinted": [
-     "hu-"
-    ]
+    "text": "Know Norse god's almost humorous",
+    "enumeration": "5"
    },
    "solution": "WITTY",
-   "annotationWithheld": {
-    "why": "Held as \"Know Norse god's almost hu- Norwich morous (5)\": the stray word 'Norwich' has run in from another column, in the middle of 'humorous'",
-    "clue": "Know Norse god's almost hu- Norwich morous",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "humorous",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Know",
+       "at": 0,
+       "gives": "WIT",
+       "note": "to wit is an old verb meaning to know, surviving in the phrase 'to wit'"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 17,
+         "note": "almost means not quite all, so the final letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Norse god's",
+         "at": 5,
+         "gives": "TYR",
+         "note": "Tyr is the Norse god of war, who gave his name to Tuesday"
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You should be aware that a Scandinavian deity is rather funny.",
+     "walkthrough": "'Almost' seems to soften 'humorous', but it belongs to the god before it.",
+     "definitionFit": "Someone humorous makes clever, amusing remarks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "almost"
+    }
    }
   },
   {
@@ -1167,17 +1209,41 @@
    },
    "length": 7,
    "clue": {
-    "text": "Old chap needs very good per- COCA-COLA sonal assistant",
-    "enumeration": "7",
-    "asPrinted": [
-     "sonal"
-    ]
+    "text": "Old chap needs very good personal assistant",
+    "enumeration": "7"
    },
    "solution": "GRANDPA",
-   "annotationWithheld": {
-    "why": "Held as \"Old chap needs very good per- COCA-COLA sonal assistant (7)\": the stray word 'COCA-COLA' has run in from another column, in the middle of 'personal'",
-    "clue": "Old chap needs very good per- COCA-COLA sonal assistant",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old chap",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "very good",
+       "at": 15,
+       "gives": "GRAND",
+       "note": "grand can mean excellent, as in 'a grand day out'"
+      },
+      {
+       "words": "personal assistant",
+       "at": 25,
+       "gives": "PA"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly gentleman ought to hire a first-rate secretary.",
+     "definitionFit": "A child's name for a parent's father, who is likely to be an old chap."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "needs"
+    }
    }
   },
   {
@@ -1189,14 +1255,46 @@
    },
    "length": 7,
    "clue": {
-    "text": "Egghead, say, could raise this in bolton",
+    "text": "Egg'ead, say, could raise this in disapproval?",
     "enumeration": "7"
    },
    "solution": "EYEBROW",
-   "annotationWithheld": {
-    "why": "Held as \"Egghead, say, could raise this in bolton (7)\": the stray words 'in bolton' appear to have run in from another column, and the true end of the clue is unknown",
-    "clue": "Egghead, say, could raise this in bolton",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "could raise this in disapproval",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "EYEBROW",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 9,
+       "note": "say asks for the word to be spoken, so it is taken as it sounds and not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Egg'ead",
+       "at": 0,
+       "gives": "IGHBROW",
+       "note": "an egghead is a highbrow, an intellectual; the missing h tells you to drop the h there too, as a Cockney speaker would"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An intellectual might bring something up because he does not approve.",
+     "walkthrough": "'Say' looks like 'for example', but it is an instruction to speak. The dropped h in the first word shows whose accent to use.",
+     "definitionFit": "People lift one of these hairy arches over the eyes to show that they disapprove."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "say"
+    }
    }
   },
   {

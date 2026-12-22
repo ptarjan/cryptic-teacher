@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -150,14 +151,31 @@
    },
    "length": 8,
    "clue": {
-    "text": "Brief way to give ti on",
+    "text": "Brief way to give recommendation",
     "enumeration": "8"
    },
    "solution": "ADVOCATE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Brief way to give ti on'. 'ti on' is OCR damage with letters lost; 'Brief' defines ADVOCATE but the rest cannot be read, and there is no scan crop.",
-    "clue": "Brief way to give ti on",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brief",
+      "at": 0,
+      "meaning": "in British slang a brief is a barrister, a lawyer who pleads in court"
+     },
+     {
+      "text": "way to give recommendation",
+      "at": 6,
+      "meaning": "to speak in favour of a course of action"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Brief' looks like an adjective, 'short'; here it is a noun, British slang for a lawyer.",
+     "definitionFit": "One sense is a lawyer who pleads for a client; the other is to argue publicly in favour of something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Brief"
+    }
    }
   },
   {
@@ -242,14 +260,47 @@
    },
    "length": 4,
    "clue": {
-    "text": "Common difficulty ration",
+    "text": "Common difficulty causing irritation",
     "enumeration": "4"
    },
    "solution": "ITCH",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Common difficulty ration'. The definition is cut: probably 'irritation' (HITCH with its H dropped by a common speaker), but the missing letters exceed an OCR misread and there is no scan crop.",
-    "clue": "Common difficulty ration",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "irritation",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Common",
+       "at": 0,
+       "note": "common speech, as in a Cockney accent, drops the h from the start of a word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "difficulty",
+       "at": 7,
+       "gives": "HITCH",
+       "note": "a hitch is a snag or temporary difficulty"
+      },
+      {
+       "gives": "H"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A problem that many people share is getting on their nerves.",
+     "walkthrough": "'Common' does not mean widespread here: it describes an accent, the one that says ''ouse' for 'house'.",
+     "definitionFit": "An irritation of the skin makes you want to scratch."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Common"
+    }
    }
   },
   {
@@ -702,7 +753,7 @@
    },
    "length": 13,
    "clue": {
-    "text": "Minor tremors of little canoe?",
+    "text": "Minor tremors of little significance?",
     "enumeration": "2,5,6",
     "separators": [
      {
@@ -716,10 +767,28 @@
     ]
    },
    "solution": "NOGREATSHAKES",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Minor tremors of little canoe?'. 'canoe' is OCR damage for a longer word ('significance' or 'importance') that cannot be recovered, and there is no scan crop.",
-    "clue": "Minor tremors of little canoe?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Minor tremors",
+      "at": 0,
+      "meaning": "tremors are movements of the ground, and minor ones are not big"
+     },
+     {
+      "text": "of little significance",
+      "at": 14,
+      "meaning": "an idiom for something unimportant or not very good"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first half takes the idiom literally, as a description of feeble earthquakes; the second gives its usual meaning.",
+     "definitionFit": "Taken literally, it describes feeble earthquakes; as an idiom, it means unimportant or unimpressive."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tremors"
+    }
    }
   },
   {
