@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -305,14 +306,61 @@
    },
    "length": 7,
    "clue": {
-    "text": "Detailed department's",
+    "text": "Detailed department's to be located in one US state",
     "enumeration": "7"
    },
    "solution": "INDEPTH",
-   "annotationWithheld": {
-    "why": "Clue held as 'Detailed department's (7)': with only 'department's' after the definition, nothing supplies the IN and H of the answer; the clue appears cut short in OCR and no search found the full text.",
-    "clue": "Detailed department's",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Detailed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one",
+       "at": 39,
+       "gives": "I",
+       "note": "one is the Roman numeral I"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "to be located in",
+         "at": 22,
+         "note": "to be located in something is to be inside it, so one piece is placed within the rest"
+        }
+       ],
+       "parts": [
+        {
+         "words": "US state",
+         "at": 43,
+         "gives": "NH",
+         "note": "NH is the postal abbreviation for New Hampshire"
+        },
+        {
+         "words": "department's",
+         "at": 9,
+         "gives": "DEPT",
+         "note": "dept is the abbreviation for department; the 's is short for 'is'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An itemised section of an organisation will be based in a single part of America.",
+     "walkthrough": "'One US state' looks like a single item, but 'one' and 'US state' give separate pieces.",
+     "definitionFit": "An examination like this is thorough and covers every particular."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
    }
   },
   {
@@ -1003,14 +1051,49 @@
    },
    "length": 8,
    "clue": {
-    "text": "with one collection of public comments",
+    "text": "German nobleman ready with one collection of public comments",
     "enumeration": "8"
    },
    "solution": "GRAFFITI",
-   "annotationWithheld": {
-    "why": "Clue held as 'with one collection of public comments (8)': the opening words are missing, so nothing supplies the GRAF/FIT part of the answer; OCR cut the clue and no search found the full text.",
-    "clue": "with one collection of public comments",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "collection of public comments",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "German nobleman",
+       "at": 0,
+       "gives": "GRAF",
+       "note": "a Graf is a German count"
+      },
+      {
+       "words": "ready",
+       "at": 16,
+       "gives": "FIT",
+       "note": "fit can mean ready, as in fit to drop"
+      },
+      {
+       "words": "one",
+       "at": 27,
+       "gives": "I",
+       "note": "one is the Roman numeral I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A count from Germany has prepared a set of remarks for the people.",
+     "walkthrough": "'Public' here means written in public places, such as on walls.",
+     "definitionFit": "These are remarks and drawings that people scrawl on walls for everyone to see."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "public"
+    }
    }
   },
   {

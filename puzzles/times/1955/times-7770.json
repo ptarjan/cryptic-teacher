@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -74,9 +75,33 @@
     "enumeration": "6"
    },
    "solution": "OCCURS",
-   "annotationWithheld": {
-    "why": "Clue as held, 'The officer commanding bad dogs', gives OC + CURS by wordplay but has no word defining the answer (happens).",
-    "clue": "The officer commanding bad dogs"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The officer commanding",
+       "at": 0,
+       "gives": "OC",
+       "note": "OC is the army abbreviation for officer commanding"
+      },
+      {
+       "words": "bad dogs",
+       "at": 23,
+       "gives": "CURS",
+       "note": "curs are mongrels, or bad-tempered dogs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A military man is in charge of some unruly hounds.",
+     "walkthrough": "'Commanding' looks like a verb with the dogs as its object, but it belongs to the officer's title. No word defines the answer; setters of the day allowed that."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "commanding"
+    }
    }
   },
   {
@@ -132,9 +157,52 @@
     "enumeration": "6"
    },
    "solution": "RUMPUS",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Take some spirit and drink up', gives RUM + PUS (SUP turned) by wordplay but has no word defining the answer (a row).",
-    "clue": "Take some spirit and drink up"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 17,
+       "note": "and adds the next piece on to this one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Take some spirit",
+       "at": 0,
+       "gives": "RUM",
+       "note": "rum is a spirit, distilled from sugar cane"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 27,
+         "note": "in a down clue up means towards the top, so the letters are read from the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "words": "drink",
+         "at": 21,
+         "gives": "SUP",
+         "note": "to sup is to drink, a little at a time"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to have a tot of liquor and finish the glass.",
+     "walkthrough": "'Drink up' looks like one instruction, but 'up' has its own job in a down clue. No word defines the answer; setters of the day allowed that."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -534,9 +602,32 @@
     "enumeration": "6"
    },
    "solution": "PLACID",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Port of London Authority, Criminal Investigation Department', gives PLA + CID by wordplay but has no word defining the answer (calm).",
-    "clue": "Port of London Authority, Criminal Investigation Department"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Port of London Authority",
+       "at": 0,
+       "gives": "PLA",
+       "note": "PLA is the abbreviation for the body that runs the tidal Thames"
+      },
+      {
+       "words": "Criminal Investigation Department",
+       "at": 26,
+       "gives": "CID",
+       "note": "CID is the abbreviation for the detective branch of a British police force"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two official bodies are listed, one for the docks and one for detectives.",
+     "walkthrough": "No word defines the answer; setters of the day allowed that."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -745,9 +836,49 @@
     "enumeration": "8"
    },
    "solution": "VALERIAN",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Good-bye to the rain it could be', gives VALE + RIAN (RAIN rearranged) by wordplay but has no word defining the answer (a plant).",
-    "clue": "Good-bye to the rain it could be"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to the",
+       "at": 9,
+       "note": "to the attaches the next piece to this one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Good-bye",
+       "at": 0,
+       "gives": "VALE",
+       "note": "vale is the Latin word for farewell"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "it could be",
+         "at": 21,
+         "note": "it could be says the letters may turn into something else in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rain",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The wet weather may at last be over.",
+     "walkthrough": "The farewell is in Latin. No word defines the answer, a medicinal plant; setters of the day allowed that."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -819,13 +950,42 @@
    },
    "length": 6,
    "clue": {
-    "text": "O'Hara, O no — but he 'was",
+    "text": "O'Hara, O no — but he was",
     "enumeration": "6"
    },
    "solution": "KIMONO",
-   "annotationWithheld": {
-    "why": "Clue as held, 'O'Hara, O no — but he 'was', gives KIM + ONO by wordplay but has no word defining the answer (a robe).",
-    "clue": "O'Hara, O no — but he 'was"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "but he was",
+       "at": 15,
+       "note": "but he was insists that the name is right, and holds it next to the words of protest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "O'Hara",
+       "at": 0,
+       "gives": "KIM",
+       "note": "Kimball O'Hara is the boy hero of Kipling's novel, known by his short name"
+      },
+      {
+       "words": "O no",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone protests about O'Hara, but is contradicted.",
+     "walkthrough": "O'Hara is the hero of a Kipling novel, not Scarlett of Gone with the Wind. No word defines the answer, a Japanese robe; setters of the day allowed that."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "O'Hara"
+    }
    }
   },
   {
@@ -1019,13 +1179,42 @@
    },
    "length": 6,
    "clue": {
-    "text": "101. inter alia",
+    "text": "101 inter alia",
     "enumeration": "6"
    },
    "solution": "ALICIA",
-   "annotationWithheld": {
-    "why": "Clue as held, '101. inter alia', gives CI inside ALIA by wordplay but has no word defining the answer (a girl's name).",
-    "clue": "101. inter alia"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inter",
+       "at": 4,
+       "note": "inter is Latin for among or between, so one piece goes inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "alia",
+       "at": 10
+      },
+      {
+       "words": "101",
+       "at": 0,
+       "gives": "CI",
+       "note": "101 in Roman numerals is C for a hundred and I for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The number 101 is mentioned among other things.",
+     "walkthrough": "'Inter alia' is a Latin phrase meaning 'among other things', but here its two words do separate jobs. No word defines the answer, a girl's name; setters of the day allowed that."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "inter"
+    }
    }
   },
   {
@@ -1041,10 +1230,44 @@
     "enumeration": "8"
    },
    "solution": "CABOCHON",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Taxi ? Oh in Ireland, get on', gives CAB + OCH + ON by wordplay but has no word defining the answer (a polished gem); 'get' may be an OCR misread of 'gem', which no scan confirms.",
-    "clue": "Taxi ? Oh in Ireland, get on",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "get",
+       "at": 22,
+       "note": "to get something is to gain it, so the next piece is added at the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Taxi",
+       "at": 0,
+       "gives": "CAB",
+       "note": "a cab is a taxi"
+      },
+      {
+       "words": "Oh in Ireland",
+       "at": 7,
+       "gives": "OCH",
+       "note": "och is an exclamation used in Ireland and Scotland"
+      },
+      {
+       "words": "on",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A passenger in Ireland hails a cab and is told to climb aboard.",
+     "walkthrough": "No word defines the answer, a gem polished but not cut in facets; setters of the day allowed that."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "get"
+    }
    }
   },
   {

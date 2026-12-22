@@ -61,7 +61,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1274,9 +1275,52 @@
     "enumeration": "5"
    },
    "solution": "ALLOA",
-   "annotationWithheld": {
-    "why": "Held as \"Either way nothing prevents it being all\": O (nothing) inside ALLA, which spells 'all' from either end, suggests ALLOA, but no word defines the Scottish town and 'all' has to give ALLA, so there is no sound parse.",
-    "clue": "Either way nothing prevents it being all"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "prevents",
+       "at": 19,
+       "note": "to prevent is to get in the way, so one piece stands in the middle of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "palindrome",
+       "indicators": [
+        {
+         "text": "Either way",
+         "at": 0,
+         "note": "either way means it can be read in both directions with the same result"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it being all",
+         "at": 28,
+         "gives": "ALLA",
+         "note": "going down or going up, the run of letters starts by spelling 'all'"
+        }
+       ]
+      },
+      {
+       "words": "nothing",
+       "at": 11,
+       "gives": "O",
+       "note": "nothing is zero, written as a round letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Whichever option is taken, there is no obstacle to having the lot.",
+     "walkthrough": "No word defines the answer, a town in Scotland near the River Forth; setters of the day allowed that."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {
@@ -1413,14 +1457,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "No 'ace in a foundered canoe",
+    "text": "No ace in a foundered canoe",
     "enumeration": "5"
    },
    "solution": "OCEAN",
-   "annotationWithheld": {
-    "why": "Held as \"No 'ace in a foundered canoe\": CANOE (and NO ACE) anagrams to OCEAN, but the words \"No 'ace\" have no clear job and may be an OCR loss ('No place'?), so the definition cannot be established.",
-    "clue": "No 'ace in a foundered canoe",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in a foundered canoe",
+       "at": 7,
+       "note": "a foundered canoe is a wreck, so what is found in it is broken up and rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No ace",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A canoe has sunk, and no champion was aboard.",
+     "walkthrough": "No word strictly defines the answer, though it is where a canoe might founder. The word 'canoe' also holds exactly the same five letters as 'No ace'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ace"
+    }
    }
   },
   {
