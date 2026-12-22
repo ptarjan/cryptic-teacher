@@ -15,8 +15,62 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-22",
+  "check": "34 entries, 61 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
+  "printed": {
+   "1-across": "PARTTIME",
+   "1-down": "POTTER",
+   "2-down": "REPAIR",
+   "3-down": "TOWERS",
+   "4-down": "MARINE",
+   "6-down": "AUDIENCE",
+   "7-down": "TOGETHER",
+   "8-down": "DOORPOST",
+   "9-across": "TAPEWORM",
+   "10-across": "ADAGIO",
+   "11-across": "EMIGRANT",
+   "12-down": "TAKEOUT",
+   "13-across": "FEETUP",
+   "14-across": "EAR",
+   "16-across": "ACCESS",
+   "17-down": "IMMORTAL",
+   "18-down": "IGNITION",
+   "19-across": "DISEASE",
+   "19-down": "DESERTER",
+   "20-across": "MAGNET",
+   "23-down": "ENDIVE",
+   "24-down": "DOMINO",
+   "25-down": "STAGED",
+   "26-across": "OLIVER",
+   "27-across": "TURNCOAT",
+   "28-across": "THIRTY",
+   "29-across": "STRIKING",
+   "30-across": "LINERS",
+   "31-across": "FREEHOLD"
+  },
+  "looked": {
+   "5-across": {
+    "answer": "PASTED",
+    "sure": 93,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "FIT",
+    "sure": 97,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "BUTTER",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -27,7 +81,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Not fully employed with it returned to me",
+    "text": "Not fully employed with the role it returned to me",
     "enumeration": "4-4",
     "separators": [
      {
@@ -36,7 +90,55 @@
      }
     ]
    },
-   "solution": "PARTTIME"
+   "solution": "PARTTIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not fully employed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "role",
+       "at": 28,
+       "gives": "PART",
+       "note": "a role is what an actor plays on stage"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 36,
+         "note": "something returned has come back the way it went, so read it from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 33
+        }
+       ]
+      },
+      {
+       "words": "me",
+       "at": 48
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone short of work gets an old acting job handed back.",
+     "walkthrough": "'Not fully' looks like an instruction to trim a word, but it belongs to the definition.",
+     "definitionFit": "Someone who works only some of the usual hours is not in full employment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "returned"
+    }
+   }
   },
   {
    "number": 1,
@@ -50,7 +152,31 @@
     "text": "Does he turn his time at the wheel to good effect, or just dawdle?",
     "enumeration": "6"
    },
-   "solution": "POTTER"
+   "solution": "POTTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does he turn his time at the wheel to good effect",
+      "at": 0,
+      "meaning": "a craftsman who shapes clay on a spinning wheel"
+     },
+     {
+      "text": "just dawdle?",
+      "at": 54,
+      "meaning": "to move or act in an idle, unhurried way"
+     }
+    ],
+    "explanation": {
+     "surface": "A driver either makes good progress or idles along.",
+     "walkthrough": "'At the wheel' suggests driving, but this wheel is the one on which clay is shaped.",
+     "definitionFit": "As a noun it is a maker of clay vessels; as a verb it means to go about things slowly."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wheel"
+    }
+   }
   },
   {
    "number": 2,
@@ -64,7 +190,41 @@
     "text": "Put right a couple of sappers maybe",
     "enumeration": "6"
    },
-   "solution": "REPAIR"
+   "solution": "REPAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put right",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "sappers maybe",
+       "at": 22,
+       "gives": "RE",
+       "note": "sappers are the Royal Engineers of the British Army, abbreviated RE"
+      },
+      {
+       "words": "a couple of",
+       "at": 10,
+       "gives": "PAIR",
+       "note": "a couple is two of something, a pair"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody corrects two army engineers.",
+     "walkthrough": "'Put right' looks like an order aimed at the soldiers, but it stands alone as the definition.",
+     "definitionFit": "To mend something broken is to set it right again."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sappers"
+    }
+   }
   },
   {
    "number": 3,
@@ -78,7 +238,31 @@
     "text": "Tractors built with a view to the landscape?",
     "enumeration": "6"
    },
-   "solution": "TOWERS"
+   "solution": "TOWERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tractors",
+      "at": 0,
+      "meaning": "vehicles or people that pull something behind them"
+     },
+     {
+      "text": "built with a view to the landscape?",
+      "at": 9,
+      "meaning": "tall structures from whose tops you can see for miles"
+     }
+    ],
+    "explanation": {
+     "surface": "Farm machines are designed to suit the countryside.",
+     "walkthrough": "'With a view to' usually means 'with the aim of'; here the building really does have a view.",
+     "definitionFit": "One sense is things that pull loads along; the other is high buildings that look out over the country."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "view"
+    }
+   }
   },
   {
    "number": 4,
@@ -92,7 +276,35 @@
     "text": "The fighting man who initially put an end to 9 across",
     "enumeration": "6"
    },
-   "solution": "MARINE"
+   "solution": "MARINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The fighting man who initially put an end to 9 across",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The fighting man who initially put an end to 9 across",
+       "at": 0,
+       "note": "a kind of soldier whose initial is the same letter that finishes the 9 across answer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier was the first to finish off a creature.",
+     "walkthrough": "'Initially put an end to' points at the grid: his first letter is also the last letter of 9 across. Nothing in the clue spells out the rest.",
+     "definitionFit": "He is a soldier trained to serve on land and at sea, so 'the fighting man' describes him."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "end"
+    }
+   }
   },
   {
    "number": 5,
@@ -103,8 +315,33 @@
    },
    "length": 6,
    "clue": {
-    "text": "Commonly thrashed for stuck up?",
+    "text": "Commonly thrashed for being stuck up?",
     "enumeration": "6"
+   },
+   "solution": "PASTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Commonly thrashed",
+      "at": 0,
+      "meaning": "'commonly' marks slang: soundly beaten, as in a heavy defeat"
+     },
+     {
+      "text": "being stuck up?",
+      "at": 22,
+      "meaning": "fixed to a wall with glue, as a poster is"
+     }
+    ],
+    "explanation": {
+     "surface": "A snob gets a beating for being too haughty.",
+     "walkthrough": "'Stuck up' suggests snobbish, but here it is literal: put on a wall with glue.",
+     "definitionFit": "One sense is slang for being beaten heavily; the other is what happens to a poster on a wall."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stuck"
+    }
    }
   },
   {
@@ -119,7 +356,30 @@
     "text": "The house at which dignitaries receive visitors",
     "enumeration": "8"
    },
-   "solution": "AUDIENCE"
+   "solution": "AUDIENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The house",
+      "at": 0,
+      "meaning": "in the theatre, the people watching a show"
+     },
+     {
+      "text": "at which dignitaries receive visitors",
+      "at": 10,
+      "meaning": "a formal interview granted by a pope or monarch"
+     }
+    ],
+    "explanation": {
+     "surface": "Important people welcome their guests at a grand home.",
+     "walkthrough": "'House' suggests a building, but theatre people use it for those watching, as in 'a full house'.",
+     "definitionFit": "It means the spectators in a theatre, and also a formal meeting with a ruler or pope."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "house"
+    }
+   }
   },
   {
    "number": 7,
@@ -133,7 +393,37 @@
     "text": "The common aim of rival suitors?",
     "enumeration": "8"
    },
-   "solution": "TOGETHER"
+   "solution": "TOGETHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "common",
+      "at": 4,
+      "note": "what people have in common they have jointly, so an adjective stands loosely for an adverb"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "TO GET HER",
+     "parts": [
+      {
+       "words": "aim of rival suitors?",
+       "at": 11,
+       "note": "each man hopes to win the same woman, so think how he would state his purpose"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two men competing for one woman have the same ambition.",
+     "walkthrough": "'Common aim' reads as one phrase, but 'common' alone is the definition, and a loose one. Rivals are the last people you would expect to be so united.",
+     "definitionFit": "Things people hold in common are held jointly, as a group and not separately."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "common"
+    }
+   }
   },
   {
    "number": 8,
@@ -153,7 +443,31 @@
      }
     ]
    },
-   "solution": "DOORPOST"
+   "solution": "DOORPOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perhaps a job for a commissionaire",
+      "at": 0,
+      "meaning": "a commissionaire is a uniformed attendant at a hotel or theatre entrance, and a job is also a position"
+     },
+     {
+      "text": "on which something hinges",
+      "at": 35,
+      "meaning": "The upright at the side of an entrance carries the hinges on which it swings."
+     }
+    ],
+    "explanation": {
+     "surface": "A uniformed attendant's employment depends on some deciding matter.",
+     "walkthrough": "'Hinges' suggests 'depends', but here the hinges are real metal ones.",
+     "definitionFit": "The upright at the side of an entrance carries the hinges on which it swings."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hinges"
+    }
+   }
   },
   {
    "number": 9,
@@ -164,10 +478,52 @@
    },
    "length": 8,
    "clue": {
-    "text": "The early bird's prize finishing line does no man or beast!",
+    "text": "The early bird's prize after the finishing line does no good to man or beast!",
     "enumeration": "8"
    },
-   "solution": "TAPEWORM"
+   "solution": "TAPEWORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "does no good to man or beast!",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 23,
+       "note": "after tells you that one part comes later than the other, whatever the clue's order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "finishing line",
+       "at": 33,
+       "gives": "TAPE",
+       "note": "runners break a tape stretched across the end of a race"
+      },
+      {
+       "words": "The early bird's prize",
+       "at": 0,
+       "gives": "WORM",
+       "note": "the proverb says the early bird catches the worm"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird that wins the race gets a prize that is bad for everyone.",
+     "walkthrough": "The definition is a verb phrase describing the creature, a parasite of the gut in people and animals alike.",
+     "definitionFit": "This parasite lives in the intestines of humans and animals and harms both."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "line"
+    }
+   }
   },
   {
    "number": 10,
@@ -181,7 +537,55 @@
     "text": "Slow girl I go round with",
     "enumeration": "6"
    },
-   "solution": "ADAGIO"
+   "solution": "ADAGIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "girl",
+       "at": 5,
+       "gives": "ADA",
+       "note": "Ada is a girl's name"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "round with",
+         "at": 15,
+         "note": "to go round something is to surround it, so one part encloses another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "go",
+         "at": 12
+        },
+        {
+         "words": "I",
+         "at": 10
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker keeps company with a girl who is not very bright.",
+     "walkthrough": "'Slow girl' reads as one phrase, but 'Slow' stands alone as a musical direction.",
+     "definitionFit": "In a musical score this Italian term tells the player to take the passage at a leisurely pace."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Slow"
+    }
+   }
   },
   {
    "number": 11,
@@ -195,7 +599,46 @@
     "text": "Space very short I admit, and he may go a long way to get home",
     "enumeration": "8"
    },
-   "solution": "EMIGRANT"
+   "solution": "EMIGRANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he may go a long way to get home",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Space very short",
+       "at": 0,
+       "gives": "EM",
+       "note": "an em is a small unit of space in printing"
+      },
+      {
+       "words": "I",
+       "at": 17
+      },
+      {
+       "words": "admit",
+       "at": 19,
+       "gives": "GRANT",
+       "note": "to grant a point is to admit it is true"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody confesses to having little room, and another man faces a long journey back.",
+     "walkthrough": "'To get home' means to acquire a new home in another country, not to return to the old one.",
+     "definitionFit": "Someone who leaves his country to settle abroad may travel far to find a new home."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "home"
+    }
+   }
   },
   {
    "number": 12,
@@ -206,7 +649,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Call for your partner, or over call your partner?",
+    "text": "Call for your partner, or overcall your partner?",
     "enumeration": "4,3",
     "separators": [
      {
@@ -215,7 +658,31 @@
      }
     ]
    },
-   "solution": "TAKEOUT"
+   "solution": "TAKEOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Call for your partner",
+      "at": 0,
+      "meaning": "to collect someone and escort them on a date"
+     },
+     {
+      "text": "overcall your partner?",
+      "at": 26,
+      "meaning": "in bridge, to bid a different suit over the one your partner has bid"
+     }
+    ],
+    "explanation": {
+     "surface": "Bridge players wonder which bid to make with the person opposite.",
+     "walkthrough": "Both halves sound like bridge, a card game in which partners 'call', or bid. The first is about collecting a companion for the evening.",
+     "definitionFit": "It means to escort someone on a date, and in bridge to replace a partner's bid with another suit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Call"
+    }
+   }
   },
   {
    "number": 13,
@@ -235,7 +702,51 @@
      }
     ]
    },
-   "solution": "FEETUP"
+   "solution": "FEETUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at leisure?",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Payment",
+       "at": 0,
+       "gives": "FEE",
+       "note": "a fee is a sum paid for a service"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 12,
+         "note": "going back means travelling in the opposite direction, so read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "put",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sum of money is returned when it suits.",
+     "walkthrough": "'Put back' looks like one verb, but the two words do separate jobs.",
+     "definitionFit": "Someone relaxing may rest with the legs raised on a stool, so the phrase suggests taking it easy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 14,
@@ -249,7 +760,35 @@
     "text": "A receiver in the sound sense",
     "enumeration": "3"
    },
-   "solution": "EAR"
+   "solution": "EAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A receiver in the sound sense",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A receiver in the sound sense",
+       "at": 0,
+       "note": "'sound' is noise rather than sensible, and the 'sense' is hearing, so think of what receives noise"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A telephone or radio set is defined in a sensible way.",
+     "walkthrough": "'In the sound sense' looks like a remark about meaning; it is one of the five senses, the one that deals with sound.",
+     "definitionFit": "This organ picks up noises, so it is the receiver for the sense of hearing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sense"
+    }
+   }
   },
   {
    "number": 15,
@@ -262,6 +801,30 @@
    "clue": {
     "text": "Ailment suggesting that one is nevertheless in first-class health",
     "enumeration": "3"
+   },
+   "solution": "FIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ailment",
+      "at": 0,
+      "meaning": "a sudden seizure or attack of illness"
+     },
+     {
+      "text": "in first-class health",
+      "at": 44,
+      "meaning": "strong and well, as regular exercise makes you"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two meanings contradict each other, as 'nevertheless' points out: the illness is spelt like a word for perfect health.",
+     "definitionFit": "As a noun it is a sudden attack of illness; as an adjective it means healthy and in good shape."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "suggesting"
+    }
    }
   },
   {
@@ -273,10 +836,48 @@
    },
    "length": 6,
    "clue": {
-    "text": "Approach that gives the nalas helper a start",
+    "text": "Approach that gives the criminal's helper a start",
     "enumeration": "6"
    },
-   "solution": "ACCESS"
+   "solution": "ACCESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Approach",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "a start",
+       "at": 42,
+       "note": "the start of something is its opening part, so only the beginning is kept"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the criminal's helper",
+       "at": 20,
+       "gives": "ACCESSORY",
+       "note": "in law an accessory is someone who assists in a crime without committing it"
+      },
+      {
+       "gives": "ORY"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A way in gives a crook's accomplice an advantage.",
+     "walkthrough": "'A start' means the opening stretch here, six letters rather than just one.",
+     "definitionFit": "Both words can mean a way of reaching a place, such as the road up to a house."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "start"
+    }
+   }
   },
   {
    "number": 16,
@@ -289,6 +890,49 @@
    "clue": {
     "text": "Buttons' departure from the passage is far from wise",
     "enumeration": "3"
+   },
+   "solution": "ASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "far from wise",
+      "at": 39,
+      "note": "this describes a person who is a fool, so an adjective phrase stands for a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "departure from",
+       "at": 9,
+       "note": "a departure means leaving, so these letters go away from the longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the passage",
+       "at": 24,
+       "gives": "PASSAGE",
+       "note": "a passage is a corridor or a stretch of text"
+      },
+      {
+       "words": "Buttons'",
+       "at": 0,
+       "gives": "PAGE",
+       "note": "Buttons is a nickname for a page, a boy servant in a jacket with rows of buttons"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is foolish of the servant to leave the corridor.",
+     "walkthrough": "Buttons is the pageboy in the British pantomime Cinderella. His letters leave in order but not all together.",
+     "definitionFit": "Calling somebody this says that he is a fool, the opposite of a wise person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Buttons'"
+    }
    }
   },
   {
@@ -303,7 +947,35 @@
     "text": "One who has no end of a living!",
     "enumeration": "8"
    },
-   "solution": "IMMORTAL"
+   "solution": "IMMORTAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who has no end of a living!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One who has no end of a living!",
+       "at": 0,
+       "note": "'no end of' is taken literally, and 'living' is being alive rather than earning money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody enjoys a very good income.",
+     "walkthrough": "'No end of a living' sounds like a splendid income, but it is a life that never finishes.",
+     "definitionFit": "A god or other being who will never die has a life without an end."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "living"
+    }
+   }
   },
   {
    "number": 18,
@@ -317,7 +989,35 @@
     "text": "Switch it on for a start",
     "enumeration": "8"
    },
-   "solution": "IGNITION"
+   "solution": "IGNITION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Switch it on for a start",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Switch it on for a start",
+       "at": 0,
+       "note": "'for a start' is taken literally, as getting an engine going"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The first thing to do is to turn the device on.",
+     "walkthrough": "'For a start' sounds like 'to begin with', but it is the starting of a car's engine.",
+     "definitionFit": "A driver turns this on with a key to make the car's engine start."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "start"
+    }
+   }
   },
   {
    "number": 19,
@@ -328,10 +1028,51 @@
    },
    "length": 7,
    "clue": {
-    "text": "To die swallowing vast ties of water is no cure",
+    "text": "To die swallowing vast quantities of water is no cure for it!",
     "enumeration": "7"
    },
-   "solution": "DISEASE"
+   "solution": "DISEASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "is no cure for it!",
+      "at": 43,
+      "note": "'it' is whatever needs curing, which is what this phrase asks you to name"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "swallowing",
+       "at": 7,
+       "note": "what is swallowed ends up inside the swallower, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "die",
+       "at": 3
+      },
+      {
+       "words": "vast quantities of water",
+       "at": 18,
+       "gives": "SEAS",
+       "note": "seas are huge bodies of water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drowning yourself by drinking an ocean will not make you well.",
+     "walkthrough": "The definition works through 'it': the thing for which drinking yourself to death would be no remedy.",
+     "definitionFit": "The 'it' that calls for a cure is an illness, and dying does not remedy one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "swallowing"
+    }
+   }
   },
   {
    "number": 19,
@@ -345,7 +1086,35 @@
     "text": "Mostly a long, dry stretch is what he'll get if the army catches him!",
     "enumeration": "8"
    },
-   "solution": "DESERTER"
+   "solution": "DESERTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mostly a long, dry stretch is what he'll get if the army catches him!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mostly a long, dry stretch is what he'll get if the army catches him!",
+       "at": 0,
+       "note": "a stretch is a spell in prison as well as an expanse of land, and this man has run away from his unit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man caught by the army faces a long march through barren land.",
+     "walkthrough": "'Mostly a long, dry stretch' plays two ways: most of the answer's letters name an arid region, and a 'stretch' is also a term in prison.",
+     "definitionFit": "A soldier who runs away from the army can expect a prison sentence when caught."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stretch"
+    }
+   }
   },
   {
    "number": 20,
@@ -359,7 +1128,35 @@
     "text": "Its ends are poles apart, but equally attractive",
     "enumeration": "6"
    },
-   "solution": "MAGNET"
+   "solution": "MAGNET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its ends are poles apart, but equally attractive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its ends are poles apart, but equally attractive",
+       "at": 0,
+       "note": "'poles' are north and south, and 'attractive' means able to pull iron"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two very different things are each as pretty as the other.",
+     "walkthrough": "'Poles apart' usually means totally different; here each end really is a pole, and each pulls iron just as strongly.",
+     "definitionFit": "A bar of this kind has a north and a south pole, and both draw iron towards them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "attractive"
+    }
+   }
   },
   {
    "number": 21,
@@ -372,6 +1169,40 @@
    "clue": {
     "text": "But upset it will hold water",
     "enumeration": "3"
+   },
+   "solution": "TUB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it will hold water",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 4,
+       "note": "something upset has been overturned, so its order runs the other way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "But",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An overturned container will still keep its contents.",
+     "walkthrough": "'It will hold water' often describes a sound argument; here it is a literal vessel.",
+     "definitionFit": "A wide open container, such as one for washing, is made to be filled with water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "But"
+    }
    }
   },
   {
@@ -385,6 +1216,31 @@
    "clue": {
     "text": "Pat, maybe; the chap who is always raising objections?",
     "enumeration": "6"
+   },
+   "solution": "BUTTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pat, maybe",
+      "at": 0,
+      "meaning": "a pat is a small lump of a dairy spread"
+     },
+     {
+      "text": "the chap who is always raising objections?",
+      "at": 12,
+      "meaning": "someone who keeps saying 'but'"
+     }
+    ],
+    "explanation": {
+     "surface": "Pat may be the man who argues with everything.",
+     "walkthrough": "'Pat' looks like a man's name, but it is a small portion of something spread on bread. The objector is a person forever saying 'but'.",
+     "definitionFit": "It is the spread served in pats, and a humorous name for a person who keeps saying 'but'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Pat"
+    }
    }
   },
   {
@@ -399,7 +1255,48 @@
     "text": "Plant that supplies the objective I have to follow",
     "enumeration": "6"
    },
-   "solution": "ENDIVE"
+   "solution": "ENDIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to follow",
+       "at": 41,
+       "note": "to follow is to come later, so this part is placed second"
+      }
+     ],
+     "parts": [
+      {
+       "words": "objective",
+       "at": 24,
+       "gives": "END",
+       "note": "an end is an aim or purpose, as in 'a means to an end'"
+      },
+      {
+       "words": "I have",
+       "at": 34,
+       "gives": "IVE",
+       "note": "I have is contracted to I've, with the apostrophe ignored"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A factory provides the target that the speaker must pursue.",
+     "walkthrough": "'I have to follow' reads as an obligation, but 'I have' and 'to follow' do separate jobs.",
+     "definitionFit": "This is a leafy vegetable with bitter leaves, eaten in salads."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Plant"
+    }
+   }
   },
   {
    "number": 24,
@@ -413,7 +1310,31 @@
     "text": "It is usually spotted at a masked ball",
     "enumeration": "6"
    },
-   "solution": "DOMINO"
+   "solution": "DOMINO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is usually spotted",
+      "at": 0,
+      "meaning": "a small oblong gaming tile marked with dots"
+     },
+     {
+      "text": "at a masked ball",
+      "at": 22,
+      "meaning": "a hooded cloak worn with a mask covering the eyes"
+     }
+    ],
+    "explanation": {
+     "surface": "People tend to notice something at a costume dance.",
+     "walkthrough": "'Spotted' suggests noticed, but here it means marked with spots.",
+     "definitionFit": "It is a gaming tile with spots on it, and also a cloak and mask worn at masquerades."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spotted"
+    }
+   }
   },
   {
    "number": 25,
@@ -427,7 +1348,31 @@
     "text": "Did a bit of coaching and put on the play",
     "enumeration": "6"
    },
-   "solution": "STAGED"
+   "solution": "STAGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Did a bit of coaching",
+      "at": 0,
+      "meaning": "travelled one section of a journey by horse-drawn coach"
+     },
+     {
+      "text": "put on the play",
+      "at": 26,
+      "meaning": "presented a drama in a theatre"
+     }
+    ],
+    "explanation": {
+     "surface": "A drama teacher trained the actors and produced their show.",
+     "walkthrough": "'Coaching' suggests training the actors, but it is travel by stagecoach, whose journeys were divided into sections.",
+     "definitionFit": "Presenting a play in a theatre is one sense; travelling a section by coach is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "coaching"
+    }
+   }
   },
   {
    "number": 26,
@@ -441,7 +1386,30 @@
     "text": "It has Cromwellian associations, with Bath?",
     "enumeration": "6"
    },
-   "solution": "OLIVER"
+   "solution": "OLIVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It has Cromwellian associations",
+      "at": 0,
+      "meaning": "the first name of Cromwell, who ruled England as Lord Protector in the 1650s"
+     },
+     {
+      "text": "with Bath?",
+      "at": 33,
+      "meaning": "a word that follows Bath, the English city, in the name of a biscuit"
+     }
+    ],
+    "explanation": {
+     "surface": "The city of Bath is said to have links with Cromwell.",
+     "walkthrough": "A Bath biscuit of this name is a hard, dry cracker eaten with cheese, invented by a doctor in the English city of Bath.",
+     "definitionFit": "It is the first name of Cromwell the Lord Protector, and it follows Bath in the name of a cracker."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bath"
+    }
+   }
   },
   {
    "number": 27,
@@ -455,7 +1423,36 @@
     "text": "Renegade advice to one who can't afford a new suit",
     "enumeration": "8"
    },
-   "solution": "TURNCOAT"
+   "solution": "TURNCOAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Renegade",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "TURN COAT",
+     "parts": [
+      {
+       "words": "advice to one who can't afford a new suit",
+       "at": 9,
+       "note": "thrifty people had a worn garment unpicked and remade with the inner side of the cloth outwards"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traitor offers tips to someone too poor to buy clothes.",
+     "walkthrough": "Tailors once gave a worn jacket new life by remaking it inside out, so the advice would save the price of a suit.",
+     "definitionFit": "Both words name a person who deserts one side or cause and joins the opposing one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "suit"
+    }
+   }
   },
   {
    "number": 28,
@@ -469,7 +1466,35 @@
     "text": "The result of adding ten to the score",
     "enumeration": "6"
    },
-   "solution": "THIRTY"
+   "solution": "THIRTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The result of adding ten to the score",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The result of adding ten to the score",
+       "at": 0,
+       "note": "a score is also a set of twenty, so this is a simple sum"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A player's points total goes up by ten.",
+     "walkthrough": "'Score' suggests a running total in a game, but it is the old word for twenty.",
+     "definitionFit": "A score is twenty, and ten more brings the total to this number."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "score"
+    }
+   }
   },
   {
    "number": 29,
@@ -483,7 +1508,31 @@
     "text": "Most impressive, even though failing to work",
     "enumeration": "8"
    },
-   "solution": "STRIKING"
+   "solution": "STRIKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Most impressive",
+      "at": 0,
+      "meaning": "so remarkable that it catches the eye"
+     },
+     {
+      "text": "failing to work",
+      "at": 29,
+      "meaning": "refusing to do one's job as an industrial protest"
+     }
+    ],
+    "explanation": {
+     "surface": "Something is splendid although it is broken.",
+     "walkthrough": "'Failing to work' suggests a faulty machine, but these are workers who have walked out. 'Even though' links the two meanings.",
+     "definitionFit": "It can describe something remarkable to look at, or employees who have stopped work in a dispute."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "failing"
+    }
+   }
   },
   {
    "number": 30,
@@ -497,7 +1546,31 @@
     "text": "Rulers all at sea?",
     "enumeration": "6"
    },
-   "solution": "LINERS"
+   "solution": "LINERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rulers",
+      "at": 0,
+      "meaning": "things that rule straight marks on paper"
+     },
+     {
+      "text": "all at sea?",
+      "at": 7,
+      "meaning": "large passenger ships, which spend their time on the ocean"
+     }
+    ],
+    "explanation": {
+     "surface": "Monarchs are completely confused.",
+     "walkthrough": "'All at sea' normally means bewildered; here it is literal. The rulers are tools or people that rule lines, not kings.",
+     "definitionFit": "One sense is things that draw straight marks; the other is big passenger ships on the ocean."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Rulers"
+    }
+   }
   },
   {
    "number": 31,
@@ -508,10 +1581,39 @@
    },
    "length": 8,
    "clue": {
-    "text": "The kind of property which suably includes priceless",
+    "text": "The kind of property which presumably includes priceless cargo",
     "enumeration": "8"
    },
-   "solution": "FREEHOLD"
+   "solution": "FREEHOLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The kind of property",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "FREE HOLD",
+     "parts": [
+      {
+       "words": "presumably includes priceless cargo",
+       "at": 27,
+       "note": "'priceless' is taken as costing nothing, and cargo travels in the storage space below a ship's deck"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A building is thought to contain a shipment of enormous value.",
+     "walkthrough": "'Priceless' normally means beyond price, but here it means without any price at all.",
+     "definitionFit": "In English law this is land or a house owned outright, as opposed to leased for a term."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "priceless"
+    }
+   }
   }
  ]
 }
