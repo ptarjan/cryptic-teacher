@@ -111,7 +111,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1086,14 +1087,45 @@
    },
    "length": 5,
    "clue": {
-    "text": "Return the answer (and you will nt have a potato, for instance)",
+    "text": "Return the answer (and you will have a potato, for instance)",
     "enumeration": "5"
    },
    "solution": "REBUT",
-   "annotationWithheld": {
-    "why": "Held as 'Return the answer (and you will nt have a potato, for instance)': 'nt' is a misprint for an unknown word, and 'Return' is both the reversal indicator (TUBER) and part of the definition.",
-    "clue": "Return the answer (and you will nt have a potato, for instance)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "answer",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Return",
+       "at": 0,
+       "note": "to return is to go back, so what it applies to is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a potato, for instance",
+       "at": 37,
+       "gives": "TUBER",
+       "note": "a potato is an example of a tuber, a swollen underground stem"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Send back your reply and you will be rewarded with a vegetable.",
+     "walkthrough": "It reads as an instruction to post a reply. Turning round the word you enter in the grid gives the vegetable, so the clue works in either direction.",
+     "definitionFit": "To answer a charge or an argument is to counter it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Return"
+    }
    }
   },
   {

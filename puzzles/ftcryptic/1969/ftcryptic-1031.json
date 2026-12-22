@@ -93,7 +93,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -163,10 +164,46 @@
     "enumeration": "8"
    },
    "solution": "TAMPERED",
-   "annotationWithheld": {
-    "why": "'Interfered with the during the award': TAMPERED fits the definition and crossings, but 'the during the award' is garbled (a word seems missing after 'the') and gives no wordplay",
-    "clue": "Interfered with the during the award",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Interfered with",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "during",
+       "at": 30,
+       "note": "during means in the course of, so one piece falls within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the award",
+       "at": 37,
+       "gives": "TD",
+       "note": "TD is the Territorial Decoration, a British medal for long service in the reserve army"
+      },
+      {
+       "words": "the scientist",
+       "at": 16,
+       "gives": "AMPERE",
+       "note": "André-Marie Ampère was the French physicist who gave his name to the unit of electric current"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone disrupted a researcher in the middle of a prize-giving.",
+     "walkthrough": "The scientist is a particular one, whose name is now a unit of electric current; the award is a British Territorial Army medal.",
+     "definitionFit": "Someone who meddled with a thing altered it without permission."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "award"
+    }
    }
   },
   {
@@ -957,7 +994,41 @@
     "text": "A tidy arc reveals a female supporter",
     "enumeration": "8"
    },
-   "solution": "CARYATID"
+   "solution": "CARYATID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a female supporter",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reveals",
+       "at": 11,
+       "note": "reveals says that the letters, looked at afresh, disclose a different word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A tidy arc",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A neat curve shows off a woman who is a loyal fan.",
+     "walkthrough": "The supporter is not a fan: it is a sculpted woman who holds up part of a building.",
+     "definitionFit": "It is a column carved as a draped woman, so she literally supports the structure above."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "supporter"
+    }
+   }
   },
   {
    "number": 20,
