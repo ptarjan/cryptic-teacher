@@ -39,10 +39,15 @@ permissions:
   contents: read
 
 # A running suite is never cancelled (a push every few minutes cancelled each
-# 1-minute run before it gave a verdict); one pending run per ref holds the
-# newest push.
+# 1-minute run before it gave a verdict). Two groups per ref, by odd and even
+# run number, as tests.yml has them: a push right behind another is tested
+# beside it, and one pending run in each group holds the newest pushes.
 concurrency:
-  group: ${{ github.event_name == 'workflow_dispatch' && format('fast-dispatch-{0}', github.run_id) || format('fast-{0}', github.ref) }}
+  group: >-
+    ${{ github.event_name == 'workflow_dispatch' && format('fast-dispatch-{0}', github.run_id)
+    || format('fast-{0}-{1}', github.ref, (endsWith(github.run_number, '1') || endsWith(github.run_number, '3')
+    || endsWith(github.run_number, '5') || endsWith(github.run_number, '7') || endsWith(github.run_number, '9'))
+    && 'odd' || 'even') }}
   cancel-in-progress: false
 
 jobs:

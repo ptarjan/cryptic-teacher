@@ -606,7 +606,7 @@ jobs:
   # fetcher, a test or a doc stays incremental; an edit to a rule, a table or
   # this workflow's check jobs does not. That, no base to diff against, a manual
   # run or the nightly schedule: the full check, spread across the runner's
-  # cores and, in the annotate job, across 8 runners.
+  # cores and, in the annotate job, across 12 runners.
   #
   # The checkout fetches no file contents up front (blob:none); the folders of
   # the puzzles a run checks are added after the diff.
@@ -683,7 +683,7 @@ jobs:
             echo "no puzzle changed since the last deploy"
           fi
 
-  # A full check's eighths, one runner each. Every puzzle is checked by exactly
+  # A full check's twelfths, one runner each. Every puzzle is checked by exactly
   # one shard (`--shard i/n`: the puzzles whose id hashes to i of n) and the
   # backlog ratchet is per puzzle, so each shard enforces its own slice. Skipped
   # unless validate chose the full check. The jobs API names the copies
@@ -692,8 +692,8 @@ jobs:
     name: annotate
     needs: validate
     if: ${{ needs.validate.outputs.mode == 'full' }}
-    # Arm: a core there is a whole one (tests.yml), so an eighth takes about what a sixteenth did on x64,
-    # and four at a time end about when eight at a time did.
+    # Arm: a core there is a whole one (tests.yml) and checks 55 puzzles a second, to an x64 one's 40
+    # (four at a time; runs 50935226013 and 50930011621).
     runs-on: ubuntu-24.04-arm
     # No group here: a shard queued behind another run's was replaced by the newer
     # run's, which cancelled the shard of a build still running. The validate
@@ -702,10 +702,11 @@ jobs:
     strategy:
       fail-fast: false
       # Half at a time: GitHub gives the repo 20 runners at once, and while this held eight of them the
-      # next push's tests waited up to 70 s for theirs. The build beside these takes longer than they do.
-      max-parallel: 4
+      # next push's tests waited up to 70 s for theirs. Six keep up with the build beside them, which takes
+      # about 8 minutes to its deploy; four took 10 (run 50935226013).
+      max-parallel: 6
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
     env:
       # check_all defaults to 2 workers, to spare the household host; a runner is
       # 4 vCPU and shared with nothing.
@@ -745,7 +746,7 @@ jobs:
       # Beside the check, tools/drop_superseded.py cancels the run when its build
       # was replaced in the "pages" group and so can never deploy: the shards and
       # requeue stop holding runners.
-      - name: Check an eighth of the annotations
+      - name: Check a twelfth of the annotations
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
@@ -755,7 +756,7 @@ jobs:
           python3 tools/drop_superseded.py "$REPO" "$RUN_ID" "$ATTEMPT" --watch &
           watcher=$!
           trap 'kill "$watcher" 2>/dev/null || true' EXIT
-          python3 tools/validate_annotations.py --shard ${{ matrix.shard }}/8 --drift-out "$RUNNER_TEMP/drift.${{ matrix.shard }}.json"
+          python3 tools/validate_annotations.py --shard ${{ matrix.shard }}/12 --drift-out "$RUNNER_TEMP/drift.${{ matrix.shard }}.json"
       - name: Keep what the shard flagged
         uses: actions/upload-artifact@v6
         with:
