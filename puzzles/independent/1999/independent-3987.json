@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -265,13 +266,77 @@
    },
    "length": 11,
    "clue": {
-    "text": "Old King walled up in shelter (a messy place) -"
+    "text": "Old King walled up in shelter (a messy place) — an inappropriate attitude to royalty"
    },
    "solution": "LESEMAJESTY",
-   "annotationWithheld": {
-    "why": "Clue held as 'Old King walled up in shelter (a messy place) -' with no enumeration: it is cut short after the dash, so the definition is missing (wordplay LE(SEMAJ)E + STY is complete).",
-    "clue": "Old King walled up in shelter (a messy place) -",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an inappropriate attitude to royalty",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "walled",
+         "at": 9,
+         "note": "something walled has barriers on both sides, so one piece is enclosed by another"
+        },
+        {
+         "text": "in",
+         "at": 19,
+         "note": "in signals that a piece sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "shelter",
+         "at": 22,
+         "gives": "LEE",
+         "note": "lee is the sheltered side of something, away from the wind"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "up",
+           "at": 16,
+           "note": "in a down answer up means towards the top, so the piece is written from bottom to top"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Old King",
+           "at": 0,
+           "gives": "JAMES",
+           "note": "James was the name of two kings of England and seven of Scotland"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "a messy place",
+       "at": 31,
+       "gives": "STY",
+       "note": "a sty is where pigs live, and so any filthy room"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A former monarch is imprisoned in squalor, which is no way to treat royalty.",
+     "walkthrough": "'Walled up' is split: 'walled ... in' encloses the king, and 'up' turns him over.",
+     "definitionFit": "The term, French for injured majesty, covers insulting a sovereign, or any presumptuous behaviour."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -1663,14 +1728,70 @@
    },
    "length": 8,
    "clue": {
-    "text": "Female, victim of swan, succour retreating, not quite given succour",
+    "text": "Female, victim of swan, retreating, not quite given succour",
     "enumeration": "8"
    },
    "solution": "ADELAIDE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Female, victim of swan, succour retreating, not quite given succour' is garbled: 'succour' appears twice and no word defines the city; wordplay rev(LEDA) + AIDE(D) is visible but the definition is lost.",
-    "clue": "Female, victim of swan, succour retreating, not quite given succour",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Female",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "retreating",
+         "at": 24,
+         "note": "retreating means going back, so the piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "victim of swan",
+         "at": 8,
+         "gives": "LEDA",
+         "note": "in Greek myth Zeus took the form of a swan to seduce or rape Leda"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not quite",
+         "at": 36,
+         "note": "not quite means falling just short, so the last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "given succour",
+         "at": 46,
+         "gives": "AIDED",
+         "note": "someone given succour has been helped, or aided"
+        },
+        {
+         "gives": "D"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman attacked by a swan backs away but does not get enough help.",
+     "walkthrough": "The city is not mentioned: the definition is simply a woman's name. The swan was Zeus in disguise.",
+     "definitionFit": "It is a woman's name, borne by the queen of William IV after whom the Australian city was called."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retreating"
+    }
    }
   }
  ]

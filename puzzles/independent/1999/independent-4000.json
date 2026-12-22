@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -276,13 +277,59 @@
    },
    "length": 8,
    "clue": {
-    "text": "Word in French, true, may be encountered around northern"
+    "text": "Word in French, true, may be encountered around northern Canadian city"
    },
    "solution": "MONTREAL",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Word in French, true, may be encountered around northern', has no count and no definition: MOT around N plus REAL gives the letters, but the defining word (presumably 'city') is cut off, and no search found the full text.",
-    "clue": "Word in French, true, may be encountered around northern",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Canadian city",
+      "at": 57
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "may be encountered around",
+         "at": 22,
+         "note": "to be found around something is to surround it, so one stretch encloses another piece"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Word in French",
+         "at": 0,
+         "gives": "MOT",
+         "note": "the French for 'word' is mot"
+        },
+        {
+         "words": "northern",
+         "at": 48,
+         "gives": "N"
+        }
+       ]
+      },
+      {
+       "words": "true",
+       "at": 16,
+       "gives": "REAL",
+       "note": "true and real both mean genuine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A French word is sometimes heard in the north of a city in Canada.",
+     "walkthrough": "'Word in French, true' reads as a comment on the language, but it is two separate pieces, a French noun and an English adjective, and they are joined before anything goes inside.",
+     "definitionFit": "It is the largest city of Quebec, in Canada."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "true"
+    }
    }
   },
   {

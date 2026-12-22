@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1485,14 +1486,58 @@
    },
    "length": 7,
    "clue": {
-    "text": "A study do for surgery of gland",
+    "text": "A study I do for surgery of gland",
     "enumeration": "7"
    },
    "solution": "ADENOID",
-   "annotationWithheld": {
-    "why": "Clue as held 'A study do for surgery of gland' (7): A + DEN (study) gives ADEN, but OID needs an I the clue does not supply beside 'do'; probably a word lost in OCR, not confirmed by search.",
-    "clue": "A study do for surgery of gland",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of gland",
+      "at": 25,
+      "note": "'of' makes this an adjective, meaning glandular"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "study",
+       "at": 2,
+       "gives": "DEN",
+       "note": "a den is a private room for working in"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "for surgery",
+         "at": 13,
+         "note": "surgery cuts and rearranges, so the letters are moved into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I do",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A medical student writes up an operation on a gland.",
+     "walkthrough": "'Study' is a room here, not a piece of research, and the definition is the adjective rather than the lump of tissue at the back of the nose.",
+     "definitionFit": "As an adjective it means glandular, or relating to the glandular tissue behind the nose."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "study"
+    }
    }
   },
   {

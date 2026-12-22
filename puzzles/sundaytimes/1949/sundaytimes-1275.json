@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -410,7 +411,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Fit arts the.",
+    "text": "Fit arts for the premier.",
     "enumeration": "2,5",
     "separators": [
      {
@@ -421,9 +422,9 @@
    },
    "solution": "ATFIRST",
    "annotationWithheld": {
-    "why": "Fit arts the. (2,5): AT FIRST is an anagram of 'Fit arts', but the clue as held breaks off after 'the', so the definition and anagram indicator are missing and there is no scan",
-    "clue": "Fit arts the.",
-    "recheck": "the page scan is now shown"
+    "why": "The scan reads 'Fit arts for the premier. (2,5)'. 'Fit arts' is an exact anagram of AT FIRST, but the only word that could signal the anagram is 'Fit', which is already part of the fodder.",
+    "clue": "Fit arts for the premier.",
+    "answer": "ATFIRST"
    }
   },
   {
@@ -708,14 +709,44 @@
    },
    "length": 8,
    "clue": {
-    "text": "Extended square sure in don.",
+    "text": "Extended square measure in London.",
     "enumeration": "8"
    },
    "solution": "LONGACRE",
-   "annotationWithheld": {
-    "why": "Extended square sure in don. (8): evidently 'Extended square measure in London' (LONG + ACRE, a London street), but the clue as held has lost letters from 'measure' and 'London', more than a misprint repair allows, and there is no scan",
-    "clue": "Extended square sure in don.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in London",
+      "at": 24,
+      "note": "the definition gives only where the answer is: it is the name of a London street"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Extended",
+       "at": 0,
+       "gives": "LONG",
+       "note": "something extended is lengthy"
+      },
+      {
+       "words": "square measure",
+       "at": 9,
+       "gives": "ACRE",
+       "note": "an acre is a unit for measuring area, 4,840 square yards"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A public square in the capital has been made bigger.",
+     "walkthrough": "'Square' looks like Trafalgar or Leicester Square, but it belongs with 'measure', a unit of area. The place is a street by Covent Garden.",
+     "definitionFit": "It is a street in the Covent Garden district of the capital, once known for its coachbuilders."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "square"
+    }
    }
   },
   {

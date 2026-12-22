@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -926,11 +927,53 @@
     "text": "Medico with the same confusion",
     "enumeration": "6"
    },
-   "solution": "BREAMS",
-   "annotationWithheld": {
-    "why": "'Medico with the same confusion' as held: no reading of 'Medico' and 'the same' gives letters that rearrange to BREAMS (MB + SAME has two Ms and no R), so a word is probably misread and no other print was found.",
-    "clue": "Medico with the same confusion",
-    "recheck": "the page scan is now shown"
+   "solution": "DREAMS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 7,
+       "note": "with means accompanied by, so the next piece stands beside this one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Medico",
+       "at": 0,
+       "gives": "DR",
+       "note": "a medico is a doctor, abbreviated to Dr"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confusion",
+         "at": 21,
+         "note": "confusion is a state of disorder, so the letters lose their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the same",
+         "at": 12,
+         "gives": "SAME",
+         "note": "the word 'same' itself supplies these letters"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor is just as muddled as everyone else.",
+     "walkthrough": "No word defines the answer: like many clues of its day, this one is wordplay from end to end."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "same"
+    }
    }
   },
   {
