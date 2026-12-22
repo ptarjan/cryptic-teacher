@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -239,10 +240,50 @@
     "countFrom": "grid"
    },
    "solution": "ENDURED",
-   "annotationWithheld": {
-    "why": "Held as 'The end is about a rude mixture.': END + RUDE rearranged gives the letters, but no word of the clue as held defines the answer and 'is about a' has no job, so words seem lost in the OCR.",
-    "clue": "The end is about a rude mixture.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is about a",
+       "at": 8,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The end",
+       "at": 0,
+       "gives": "END",
+       "note": "the end is taken as the plain word, without its article"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixture",
+         "at": 24,
+         "note": "a mixture has its ingredients stirred together, so letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rude",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The finale concerns some coarse concoction.",
+     "walkthrough": "'About' looks like 'concerning', but it means wrapped around. No word defines the answer, which means lasted or put up with."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -254,15 +295,38 @@
    },
    "length": 5,
    "clue": {
-    "text": "The right oar for a gamb",
+    "text": "The right oar for a gambler.",
     "enumeration": "5",
     "countFrom": "grid"
    },
    "solution": "SWEEP",
-   "annotationWithheld": {
-    "why": "Held as 'The right oar for a gamb': the clue is cut short ('gamb' for gamble, probably the sweepstake sense), so the second definition cannot be quoted.",
-    "clue": "The right oar for a gamb",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The right oar for a gambler",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The right oar for a gambler",
+       "at": 0,
+       "note": "a long oar shares its name with a pooled bet on a race, which is why it would suit a betting man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A betting man is choosing the best oar for his boat.",
+     "walkthrough": "The long oar used to steer or row a barge has the same name as the short form of 'sweepstake', a pooled bet on a horse race.",
+     "definitionFit": "It is a long oar, and also short for a sweepstake, which is a form of betting."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "oar"
+    }
    }
   },
   {
@@ -437,15 +501,35 @@
    },
    "length": 9,
    "clue": {
-    "text": "Repainted (anag.). this.",
+    "text": "Repainted (anag.).",
     "enumeration": "9",
     "countFrom": "grid"
    },
    "solution": "PERTAINED",
-   "annotationWithheld": {
-    "why": "Held as 'Repainted (anag.). this.': the anagram of REPAINTED is sound, but 'this.' is OCR debris with no job and no definition survives.",
-    "clue": "Repainted (anag.). this.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 11,
+       "note": "anag is short for anagram, a plain instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Repainted",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Early Times puzzles sometimes gave only the letters and the label, with no definition; the word means related or belonged."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -579,14 +663,36 @@
    },
    "length": 3,
    "clue": {
-    "text": "The portmanteau was very heavy so I left it at the cloak-room",
+    "text": "The portmanteau was very heavy so I left it at the cloak-room (hidden).",
     "enumeration": "3",
     "countFrom": "grid"
    },
    "solution": "OIL",
-   "annotationWithheld": {
-    "why": "Held as 'The portmanteau was very heavy so I left it at the cloak-room': the answer sits hidden in 'so I left', but no clue word defines it, so the definition seems lost.",
-    "clue": "The portmanteau was very heavy so I left it at the cloak-room"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "hidden",
+       "at": 63,
+       "note": "hidden says the letters already stand in order inside the words of the clue"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The portmanteau was very heavy so I left it at the cloak-room",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A weary traveller deposits a weighty suitcase at the station.",
+     "walkthrough": "The run crosses the words 'so I left'. No word defines the answer, a fuel or lubricant; a portmanteau is a large travelling case."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -910,15 +1016,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "\"The the is more deadly than the male.\"",
+    "text": "\"The female of the —— is more deadly than the male.\"",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "SPECIES",
-   "annotationWithheld": {
-    "why": "Held as '\"The the is more deadly than the male.\"': Kipling's line reads 'The female of the species is more deadly than the male', and the OCR has dropped 'female of' and the blank, so the clue cannot be quoted.",
-    "clue": "\"The the is more deadly than the male.\"",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The female of the —— is more deadly than the male",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The female of the —— is more deadly than the male",
+       "at": 1,
+       "note": "a line of Kipling's verse with one word left out, the word for a kind of animal"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line is the refrain of Rudyard Kipling's 1911 poem comparing women with she-bears and cobras; supply the missing word.",
+     "definitionFit": "This biological term for a kind of creature fills the gap in Kipling's refrain."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1049,15 +1175,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Two beasts' in precious metal.",
+    "text": "Two beasts in precious metal.",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "BULLION",
-   "annotationWithheld": {
-    "why": "Held as \"Two beasts' in precious metal.\": BULL and LION share their L (BUL-L-ION), an overlap no charade can state, and 'in' has no job, so a word seems lost in the OCR.",
-    "clue": "Two beasts' in precious metal.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Two beasts in precious metal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Two beasts in precious metal",
+       "at": 0,
+       "note": "the metal's name contains two animals, one from the farm and one from the jungle, which share a letter where they meet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two animals have been cast in gold or silver.",
+     "walkthrough": "Both beasts can be read in the answer, a BULL and then a LION, but they overlap by one L, so they cannot simply be set side by side.",
+     "definitionFit": "This is gold or silver in bars, and both animals can be read in its name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -1069,18 +1217,36 @@
    },
    "length": 3,
    "clue": {
-    "text": "White if tional. EGGNOG RANDOM E DI S PE E MU S R G GI M A E N S T R U S H E",
+    "text": "White if conventional.",
     "enumeration": "3",
-    "asPrinted": [
-     "tional."
-    ],
     "countFrom": "grid"
    },
    "solution": "LIE",
-   "annotationWithheld": {
-    "why": "Held as 'White if tional. EGGNOG RANDOM ...': the clue ('White ...') is run together with grid OCR debris, so its words cannot be recovered.",
-    "clue": "White if tional. EGGNOG RANDOM E DI S PE E MU S R G GI M A E N S T R U S H E",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "White if conventional",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "White if conventional",
+       "at": 0,
+       "note": "a harmless untruth told out of politeness is called white, and social convention excuses it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The colour has nothing to do with paint: 'white' is what we call a polite fib, such as saying one is not at home to a caller.",
+     "definitionFit": "A white one is a harmless falsehood told to keep up social conventions."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "White"
+    }
    }
   },
   {
@@ -1151,9 +1317,9 @@
    },
    "solution": "EAR",
    "annotationWithheld": {
-    "why": "Held as 'Anagram 36 of across or 16 down, in': the words are scrambled by the OCR and the linked anagram clues have no definitions.",
+    "why": "The scan reads 'Anagram of 36 across or 16 down.': three linked anagram clues with no definitions; 'or 16 down' names an alternative fodder, so no single parse gives each word one job.",
     "clue": "Anagram 36 of across or 16 down, in",
-    "recheck": "the page scan is now shown"
+    "answer": "EAR"
    }
   },
   {
@@ -1409,15 +1575,35 @@
    },
    "length": 9,
    "clue": {
-    "text": "What the be Pilgrim Fathers did.",
+    "text": "What the Pilgrim Fathers did.",
     "enumeration": "9",
     "countFrom": "grid"
    },
    "solution": "EMIGRATED",
-   "annotationWithheld": {
-    "why": "Held as 'What the be Pilgrim Fathers did.': 'the be' is OCR debris, perhaps a lost word, so the clue as held cannot be quoted honestly.",
-    "clue": "What the be Pilgrim Fathers did.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the Pilgrim Fathers did",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What the Pilgrim Fathers did",
+       "at": 0,
+       "note": "the Pilgrim Fathers were English Puritans who sailed on the Mayflower in 1620 to settle in America"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A schoolroom question about the Puritans who sailed on the Mayflower.",
+     "definitionFit": "They left their own country to settle permanently in another."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
