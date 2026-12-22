@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -305,14 +306,47 @@
    },
    "length": 4,
    "clue": {
-    "text": "Combination of parties, just obstruction.",
+    "text": "Combination of parties, just short of obstruction.",
     "enumeration": "4"
    },
    "solution": "BLOC",
-   "annotationWithheld": {
-    "why": "Held as 'Combination of parties, just obstruction': the deletion indicator that shortens BLOCK (probably 'short of') is missing after 'just', and no scan is available.",
-    "clue": "Combination of parties, just obstruction.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Combination of parties",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "just short of",
+       "at": 24,
+       "note": "stopping just short of something means not quite reaching its end, so a closing letter is lost"
+      }
+     ],
+     "parts": [
+      {
+       "words": "obstruction",
+       "at": 38,
+       "gives": "BLOCK",
+       "note": "a block is something that stands in the way"
+      },
+      {
+       "gives": "K"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A coalition of parties comes close to bringing business to a halt.",
+     "walkthrough": "'Just short of obstruction' sounds like parliamentary tactics, but it describes a word that is not quite finished.",
+     "definitionFit": "Parties or countries that act together as a group form an alliance of this kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
    }
   },
   {
@@ -831,14 +865,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "Bully type, as it were, Theseus.",
+    "text": "Bully type, as it were, despatched by Theseus.",
     "enumeration": "8"
    },
    "solution": "MINOTAUR",
-   "annotationWithheld": {
-    "why": "Held as 'Bully type, as it were, Theseus': the words joining 'as it were' to 'Theseus' (such as 'killed by' or 'to') are missing, and no scan is available to tell which.",
-    "clue": "Bully type, as it were, Theseus.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bully type, as it were, despatched by Theseus",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bully type, as it were, despatched by Theseus",
+       "at": 0,
+       "note": "'bully' is to be taken as 'like a bull', and 'despatched' means killed, as the Greek hero did in the Cretan labyrinth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Theseus sends a rather overbearing fellow on his way.",
+     "walkthrough": "'As it were' warns that 'bully' is being stretched: it does not mean a thug here but something bull-like. 'Despatched' is killed, not sent.",
+     "definitionFit": "Theseus slew this half-man, half-bull monster in the labyrinth at Crete."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bully"
+    }
    }
   },
   {
@@ -1072,9 +1129,9 @@
    },
    "solution": "ROUTE",
    "annotationWithheld": {
-    "why": "Held as 'Inside out, that's the way!': OUT is inside R...E, but the word giving RE (such as 'Engineers') or the fodder OUTER is missing from the clue, and no scan is available.",
+    "why": "The scan prints 'Inside out, that's the way! (5)', the same as held: OUT sits inside R...E, but no clue word gives the R and E, and OUTER, the possible anagram fodder, is not in the clue.",
     "clue": "Inside out, that's the way!",
-    "recheck": "the page scan is now shown"
+    "answer": "ROUTE"
    }
   },
   {

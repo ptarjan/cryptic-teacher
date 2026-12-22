@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -375,10 +376,46 @@
     "enumeration": "5"
    },
    "solution": "SYNOD",
-   "annotationWithheld": {
-    "why": "'Sign of assent given to small county council running church' (5): SYNOD reads S + Y + NOD with 'council running church' the definition, but no clue word plainly supplies Y ('county' is not a recognised abbreviation for Y), so a word looks garbled or missing.",
-    "clue": "Sign of assent given to small county council running church",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "council running church",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "given to",
+       "at": 15,
+       "note": "when one thing is given to another it is added on to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "small county",
+       "at": 24,
+       "gives": "SY",
+       "note": "small asks for a shortened form, and Sy is a written abbreviation of Surrey, the English county"
+      },
+      {
+       "words": "Sign of assent",
+       "at": 0,
+       "gives": "NOD",
+       "note": "a nod is a movement of the head that means yes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A minor local authority that manages a church receives approval.",
+     "walkthrough": "'Small county council' looks like one body, but it splits after 'county'. Surrey is a county south of London.",
+     "definitionFit": "This is an assembly of clergy, and often lay people, that governs a church."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "council"
+    }
    }
   },
   {
