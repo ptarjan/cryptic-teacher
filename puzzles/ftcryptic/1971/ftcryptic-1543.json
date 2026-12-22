@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -371,14 +372,50 @@
    },
    "length": 8,
    "clue": {
-    "text": "The whole of the engineers being",
+    "text": "The whole of the engineers in being",
     "enumeration": "8"
    },
    "solution": "ENTIRETY",
-   "annotationWithheld": {
-    "why": "'The whole of the engineers being': RE (engineers) goes inside ENTITY (being), but the clue as held has no word to signal the insertion; a word such as 'in' may have been lost.",
-    "clue": "The whole of the engineers being",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The whole",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "note": "in tells you one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "being",
+       "at": 30,
+       "gives": "ENTITY",
+       "note": "an entity is a being, a thing that exists"
+      },
+      {
+       "words": "engineers",
+       "at": 17,
+       "gives": "RE",
+       "note": "RE is the abbreviation for the Royal Engineers, a corps of the British Army"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An entire corps of engineers has come into existence.",
+     "walkthrough": "'In being' looks like a phrase meaning 'in existence'; split it, and 'being' is a noun.",
+     "definitionFit": "The complete amount of something, with nothing left out, is meant by both."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "being"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1369,14 +1370,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "There is evil in the moment conceited scoundrel",
+    "text": "There is evil in the conceited scoundrel",
     "enumeration": "7"
    },
    "solution": "VILLAIN",
-   "annotationWithheld": {
-    "why": "Clue as held: 'There is evil in the moment conceited scoundrel'. ILL (evil) in VAIN (conceited) gives the answer, but 'moment' has no job and looks like a stray word from the neighbouring 8-down ('in the moment you'); no scan exists to confirm the printed wording.",
-    "clue": "There is evil in the moment conceited scoundrel",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "scoundrel",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in tells you one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "conceited",
+       "at": 21,
+       "gives": "VAIN",
+       "note": "vain means having too high an opinion of yourself"
+      },
+      {
+       "words": "evil",
+       "at": 9,
+       "gives": "ILL",
+       "note": "ill can mean evil or harm, as in 'speak ill of someone'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boastful rogue has wickedness lurking inside him.",
+     "walkthrough": "'Conceited' looks like a description of the scoundrel, but the two words do separate jobs.",
+     "definitionFit": "Both words name a wicked, dishonest person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "conceited"
+    }
    }
   },
   {
