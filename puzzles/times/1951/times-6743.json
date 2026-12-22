@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -74,9 +75,53 @@
     "enumeration": "6"
    },
    "solution": "FALCON",
-   "annotationWithheld": {
-    "why": "Fall short before study (6): FAL(L) + CON gives FALCON, but no word in the clue defines it",
-    "clue": "Fall short before study"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 11,
+       "note": "before says that one piece stands in front of the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "short",
+         "at": 5,
+         "note": "short means lacking its full length, so a letter is dropped from the end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Fall",
+         "at": 0
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      },
+      {
+       "words": "study",
+       "at": 18,
+       "gives": "CON",
+       "note": "con is an old verb meaning to study or learn by heart"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody fails to reach the mark before getting down to their books.",
+     "walkthrough": "'Fall short' reads as one phrase about failing; split it, and 'short' is an instruction about the word beside it. No word here defines the answer, a bird of prey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
    }
   },
   {
@@ -272,13 +317,54 @@
    },
    "length": 7,
    "clue": {
-    "text": "One cubic' centimetre in game",
+    "text": "One cubic centimetre in game",
     "enumeration": "7"
    },
    "solution": "PICCOLO",
-   "annotationWithheld": {
-    "why": "One cubic' centimetre in game (7): I + CC inside POLO gives PICCOLO, but no word in the clue defines it",
-    "clue": "One cubic' centimetre in game"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in says that some letters are placed inside others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "game",
+       "at": 24,
+       "gives": "POLO",
+       "note": "polo is a team game played on horseback"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "One",
+         "at": 0,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "cubic centimetre",
+         "at": 4,
+         "gives": "CC"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tiny volume of something turns up during a match.",
+     "walkthrough": "'One cubic centimetre' reads as a single measurement, but the number and the unit are separate pieces. No word here defines the answer, a small flute."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "game"
+    }
    }
   },
   {
@@ -814,9 +900,30 @@
     "enumeration": "7"
    },
    "solution": "ABELARD",
-   "annotationWithheld": {
-    "why": "Lead bar (anag.) (7): LEAD BAR rearranged gives ABELARD, but no word in the clue defines it",
-    "clue": "Lead bar (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 10,
+       "note": "anag. is short for anagram, a plain instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lead bar",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue gives only the letters and the instruction. The answer is the medieval French scholar who loved Héloïse."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1049,9 +1156,33 @@
     "enumeration": "4"
    },
    "solution": "MOTH",
-   "annotationWithheld": {
-    "why": "Ends of 27 (4): the first and last pairs of the 27-across answer give MOTH, but no word in the clue defines it",
-    "clue": "Ends of 27"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "outer",
+     "indicators": [
+      {
+       "text": "Ends of",
+       "at": 0,
+       "note": "the ends of a word are the letters at its beginning and its finish, here two from each side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "27",
+       "at": 8,
+       "gives": "MONOLITH",
+       "note": "the number points to the answer at 27 across, a single great block of stone"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The 'ends' are two letters from each side, not one. No word here defines the answer, a night-flying insect."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "27"
+    }
    }
   },
   {
@@ -1121,10 +1252,49 @@
     "enumeration": "8"
    },
    "solution": "MONOLITH",
-   "annotationWithheld": {
-    "why": "Confusion of a lion embraced by a moth (8): NOLI (LION mixed) inside MOTH gives MONOLITH, but no word in the clue defines it",
-    "clue": "Confusion of a lion embraced by a moth",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embraced by a",
+       "at": 20,
+       "note": "to be embraced is to be held in someone's arms, so some letters are held inside others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "moth",
+       "at": 34
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Confusion of a",
+         "at": 0,
+         "note": "confusion is disorder, so the letters that follow are put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lion",
+         "at": 15
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bewildered big cat is being hugged by a flying insect.",
+     "walkthrough": "The clue is all instruction, with no word to define the answer: a single large upright block of stone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Confusion"
+    }
    }
   },
   {

@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -147,14 +148,70 @@
    },
    "length": 5,
    "clue": {
-    "text": "stuck in marsh",
+    "text": "Pretend one gets initially stuck in marsh",
     "enumeration": "5"
    },
    "solution": "FEIGN",
-   "annotationWithheld": {
-    "why": "Clue held as 'stuck in marsh (5)': the start of the clue is cut off, so the definition and the piece placed inside FEN (IG) have no clue words.",
-    "clue": "stuck in marsh",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pretend",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "stuck in",
+       "at": 27,
+       "note": "something stuck in a place is held inside it, so some letters go within others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "marsh",
+       "at": 36,
+       "gives": "FEN",
+       "note": "a fen is an area of low wet land"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 8,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "initially",
+           "at": 17,
+           "note": "initially means at the start, so only the opening letter is taken"
+          }
+         ],
+         "parts": [
+          {
+           "words": "gets",
+           "at": 12
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Act as though somebody is trapped at first in boggy ground.",
+     "definitionFit": "Both mean to put on a false show, as with an illness that is not real."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "initially"
+    }
    }
   },
   {
@@ -319,10 +376,57 @@
     "enumeration": "9"
    },
    "solution": "BEDFELLOW",
-   "annotationWithheld": {
-    "why": "Clue held as 'Spouse's chap stumbled in introduction (9)': FELLOW (chap) and FELL (stumbled) both fit, but no parse accounts for BED from 'introduction', so a word seems lost or misread in the OCR.",
-    "clue": "Spouse's chap stumbled in introduction",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spouse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in says that some letters are placed inside others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "introduction",
+       "at": 26,
+       "gives": "BOW",
+       "note": "a bow is a first public appearance, as in making one's bow"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "chap",
+         "at": 9,
+         "gives": "ED",
+         "note": "Ed is a man's name, standing for any chap"
+        },
+        {
+         "words": "stumbled",
+         "at": 14,
+         "gives": "FELL",
+         "note": "someone who stumbled and went down fell"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A husband or wife's friend tripped over the words while being introduced.",
+     "walkthrough": "'Chap' tempts you to write FELLOW straight in, but that leaves the opening letters unexplained; it is a short man's name instead.",
+     "definitionFit": "A husband or wife shares one's mattress at night, which is the literal sense of the word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "introduction"
+    }
    }
   },
   {
@@ -664,14 +768,72 @@
    },
    "length": 7,
    "clue": {
-    "text": "in attempt to show marital oddity",
+    "text": "One magazine rebuffed in attempt to show marital oddity",
     "enumeration": "7"
    },
    "solution": "TRIGAMY",
-   "annotationWithheld": {
-    "why": "Clue held as 'in attempt to show marital oddity (7)': the start of the clue is cut off, so the piece placed inside TRY (IGAM) has no clue words.",
-    "clue": "in attempt to show marital oddity",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "marital oddity",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in says that some letters are placed inside others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "attempt",
+       "at": 25,
+       "gives": "TRY",
+       "note": "a try is an attempt at something"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "One",
+         "at": 0,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "rebuffed",
+           "at": 13,
+           "note": "rebuffed means driven back, so the letters run backwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "magazine",
+           "at": 4,
+           "gives": "MAG"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A periodical was turned down when it tried to expose something strange about a marriage.",
+     "walkthrough": "'One magazine' reads as a single thing, but only the periodical is turned back, not the number.",
+     "definitionFit": "Having three husbands or wives at once is a very unusual state of wedlock."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "rebuffed"
+    }
    }
   },
   {
@@ -1164,9 +1326,9 @@
    },
    "solution": "APHRODITE",
    "annotationWithheld": {
-    "why": "Clue held as 'Apparently the Dior is cut for a goddess (9)': no parse gives the answer's letters from these words (the Dior plus AP leaves 'Apparently' and 'cut' unexplained), so the clue is likely garbled in the OCR.",
+    "why": "The scan prints the clue exactly as held, 'Apparently the Dior is cut for a goddess'. 'The Dior' rearranged gives HRODITE, but the opening AP has no sound source: 'Apparently' is not known to be shortened to AP, and 'cut' would have to signal both that shortening and the anagram.",
     "clue": "Apparently the Dior is cut for a goddess",
-    "recheck": "the page scan is now shown"
+    "answer": "APHRODITE"
    }
   },
   {

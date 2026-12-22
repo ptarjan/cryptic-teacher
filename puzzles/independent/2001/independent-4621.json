@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1185,14 +1186,62 @@
    },
    "length": 7,
    "clue": {
-    "text": "Social worker in time out",
+    "text": "Social worker in Montreal possibly taking time out",
     "enumeration": "7"
    },
    "solution": "ALMONER",
-   "annotationWithheld": {
-    "why": "Social worker in time out: 'Social worker' defines ALMONER, but 'in time out' gives no letters for it (ALONER around M would need a word for recluse); the clue seems garbled in the OCR, and no reprint was found.",
-    "clue": "Social worker in time out",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Social worker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 26,
+       "note": "possibly says the letters could stand in another order, so they are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "taking",
+         "at": 35,
+         "note": "taking, completed by a later word, says that something is to be removed"
+        },
+        {
+         "text": "out",
+         "at": 47,
+         "note": "out completes the instruction to remove something from the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Montreal",
+         "at": 17
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A care professional in a Canadian city may be having a break from the job.",
+     "walkthrough": "'Taking time out' reads as having a rest; it is a removal, carried out before the letters are mixed.",
+     "definitionFit": "It is the old title for a hospital official who looked after patients' welfare, a job now done by medical care staff."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "time"
+    }
    }
   },
   {
