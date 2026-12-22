@@ -5,6 +5,9 @@
 # Needs the restored caches (the action restores them first) and the toolchain.
 # CT_SHIMS_WAIT: a command that ends once the shims are unpacked, for a caller whose restore of them still
 # runs; the reindex does what needs none of them first (fetch_puzzle.SHIMS_WAIT).
+# CT_INDEX_HAND=TAR: pack the index once it is built, for the run's other jobs (tools/handed_index.py).
+# CT_INDEX_TAKE=TAR: take the one a job of this run has built, which `cache_bg.sh bg restore handed` brings; one that
+# does not come in time, or does not fit this checkout, is built here as ever.
 # STORE_STATS non-empty: print what the restored row store holds (reads all of it).
 set -euo pipefail
 export CT_ROW_TIMES=1
@@ -12,6 +15,15 @@ export CT_VIEW_SPOOL=1
 export CT_SHIMS_JS_ONLY=1   # no test reads the deploy's .js.gz copies
 : "${RUNNER_TEMP:=${TMPDIR:-/tmp}}"
 STORE_STATS=${STORE_STATS:-}
+
+if [ -n "${CT_INDEX_TAKE:-}" ]; then
+  bash tools/cache_bg.sh wait restore handed
+  if [ -f "$CT_INDEX_TAKE" ]; then
+    bash -c "${CT_SHIMS_WAIT:?the shims come from the deploy, not with the index}"
+    if python3 tools/handed_index.py take "$CT_INDEX_TAKE"; then exit 0; fi
+  fi
+  echo "::warning title=Index built here::the run's own did not come, or did not fit; this job makes it again"
+fi
 
 ls -l .git/ct-rows.sqlite* .shim-cache.tar 2>/dev/null || true
 # What the restored row store holds, by the code that made each row, so the next cut of
@@ -46,5 +58,5 @@ abbr=$!
 wait "$abbr"
 echo "(shim unpack and abbreviations, side by side: $((SECONDS - t0))s)"
 python3 tools/fetch_puzzle.py --reindex
-python3 tools/prune_shims.py
+if [ -n "${CT_INDEX_HAND:-}" ]; then python3 tools/handed_index.py pack "$CT_INDEX_HAND"; else python3 tools/prune_shims.py; fi
 if [ -n "${stats:-}" ]; then wait "$stats" || true; cat "$RUNNER_TEMP/row-store-stats.log"; fi

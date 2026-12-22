@@ -8,12 +8,17 @@ shim. Run after `fetch_puzzle.py --reindex` in pages.yml and tests.yml.
 import json
 import pathlib
 
-d = pathlib.Path("puzzles")
-index = json.loads((d / "index.json").read_text(encoding="utf-8"))
-keep = {p["file"] for p in index["puzzles"] + index.get("unlisted", [])}
-gone = [f for f in d.glob("*.js") if f.name not in keep]
-# and the .gz stage_site.py made of one
-gone += [f for f in d.glob("*.js.gz") if f.name[:-3] not in keep]
-for f in gone:
-    f.unlink()
-print(f"removed {len(gone)} shim(s) no puzzle has")
+
+def prune(d):
+    index = json.loads((d / "index.json").read_text(encoding="utf-8"))
+    keep = {p["file"] for p in index["puzzles"] + index.get("unlisted", [])}
+    gone = [f for f in d.glob("*.js") if f.name not in keep]
+    # and the .gz stage_site.py made of one
+    gone += [f for f in d.glob("*.js.gz") if f.name[:-3] not in keep]
+    for f in gone:
+        f.unlink()
+    print(f"removed {len(gone)} shim(s) no puzzle has")
+
+
+if __name__ == "__main__":
+    prune(pathlib.Path("puzzles"))

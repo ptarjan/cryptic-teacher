@@ -7,7 +7,8 @@
 #   test        every other script, six at a time on each runner
 #   tests-passed  the one verdict, reported on every run: the red-CI alarm keys on it
 #
-# No job waits for another's output. Unchanged work is cached, not skipped: the
+# No job needs another's output: the shards take the smoke job's index when it comes in time, and build their
+# own when it does not (tools/handed_index.py). Unchanged work is cached, not skipped: the
 # smoke test checks the puzzles with no standing pass (tools/ci_cache.js), the
 # integrity check reads a row cache, and the page build re-renders what moved.
 # nightly-smoke.yml works through whatever a code change left unchecked.
@@ -92,8 +93,10 @@ jobs:
             .git/refs/ct
           key: git-store-${{ github.sha }}
           restore-keys: git-store-
-      - &checkout
-        name: Check out
+      # The deploy's own checkout (pages.yml, Check out) in two steps, so that a job's cache restores, which wait on
+      # the network, start before the 7 s of writing files and not after. tests/test_ci_checkout.sh holds the two to it.
+      - &fetch
+        name: Fetch the commit
         shell: bash
         env:
           TOKEN: ${{ github.token }}
@@ -117,6 +120,13 @@ jobs:
             limit=$((limit * 2)); echo "fetch failed; trying again for up to ${limit}s"
             rm -f .git/shallow.lock; sleep 3
           done
+          # What starts the restores, ahead of the rest.
+          git checkout -q refs/remotes/origin/master -- .github tools/cache_bg.sh tools/bg_job.sh tools/cache_tar.sh tools/ci_shards.js
+      - &checkout
+        name: Check out
+        shell: bash
+        run: |
+          set -euo pipefail
           # Writing ~54k files is inflating and writing, which parallel checkout
           # spreads over the cores (checkout.workers=0 is one per core).
           git -c checkout.workers=0 checkout -q --force -B master refs/remotes/origin/master
@@ -286,8 +296,7 @@ jobs:
           nohup bash -c '"$0" -m pip install --disable-pip-version-check -q $PACKAGES; touch "$1.done"' \
             "$py/bin/python3" "$log" > "$log" 2>&1 < /dev/null &
       - *restore-git
-      - *checkout
-      - *write-behind
+      - *fetch
       # The index's two stores, restored beside the steps below as pages.yml does it
       # (tools/cache_bg.sh). The credentials that takes are blanked again before any
       # later step runs repo code.
@@ -296,6 +305,7 @@ jobs:
         shell: bash
         env:
           SHA: ${{ github.sha }}
+          HANDED: &handed index-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
         run: |
           restore() { CB_KEY="$2-$SHA" CB_RESTORE_KEYS="$2-" CB_PATH="$3" CB_UNPACK="${4:-}" bash tools/cache_bg.sh bg restore "$1"; }
           restore rows row-cache $'.git/ct-rows.sqlite*\n~/.cache/cryptic-teacher/code_reach'
@@ -305,7 +315,14 @@ jobs:
           restore passes-0 smoke-push-0 '~/smoke-push-0.json'
           restore passes-1 smoke-push-1 '~/smoke-push-1.json'
           restore passes-night smoke-night '~/smoke-night.json'
+          # Both halves need the index at once and build it; the shards that read it take the one saved first (the
+          # other's save finds the key taken). It is named by this commit, run and attempt, so no other run's is taken
+          # for it. Begun here, while there are credentials: it waits for the build to make the file.
+          CB_KEY="$HANDED" CB_PATH='~/handed-index.tar' bash tools/bg_job.sh start hand-index \
+            bash -c 'until [ -e ~/handed-index.tar ]; do sleep 0.2; done; bash tools/cache_bg.sh run save handed'
           echo "ACTIONS_RUNTIME_TOKEN=" >> "$GITHUB_ENV"
+      - *checkout
+      - *write-behind
       # The smoke test takes these before the backlog. Against the push's parent, or the
       # commit's own (a dispatch, a forced push). `shell: bash`: it needs the network.
       - &changed-puzzles
@@ -331,7 +348,7 @@ jobs:
           bash tools/cache_bg.sh wait restore rows
           export CT_SHIMS_WAIT="bash tools/cache_bg.sh wait restore shims"
           # index.html as the page build leaves it, written beside the index.
-          CT_INDEX_BESIDE=build_seo_pages.write_home bash tools/ci_corpus_index.sh 2>&1 | tee "$RUNNER_TEMP/index.log"
+          CT_INDEX_BESIDE=build_seo_pages.write_home CT_INDEX_HAND="$HOME/handed-index.tar" bash tools/ci_corpus_index.sh 2>&1 | tee "$RUNNER_TEMP/index.log"
       # A push that moves the code the index's rows are keyed by leaves every job that builds the index to
       # make all ~111,000 (7 minutes), and the next push's too, until a deploy saves them, which waits for
       # its own checks: so this job saves them as soon as it has made them.
@@ -386,8 +403,7 @@ jobs:
       - *late-writes
       - *early-pip
       - *restore-git
-      - *checkout
-      - *write-behind
+      - *fetch
       # The deploy's four big stores, as the smoke job restores its two.
       - uses: ./.github/actions/cache-env
       - name: Start the cache restores
@@ -412,6 +428,8 @@ jobs:
           restore passes-1 smoke-push-1 '~/smoke-push-1.json'
           restore passes-night smoke-night '~/smoke-night.json'
           echo "ACTIONS_RUNTIME_TOKEN=" >> "$GITHUB_ENV"
+      - *checkout
+      - *write-behind
       - *changed-puzzles
       - *smoke-setup
       # The page build starts beside the index build: its puzzle list, the last build's pages and their store
@@ -476,8 +494,7 @@ jobs:
       - *late-writes
       - *early-pip
       - *restore-git
-      - *checkout
-      - *write-behind
+      - *fetch
       # The deploy's stores, restored beside the setup as the smoke job does it: the index's two, the
       # clue index (tools/clue_index.py: without it each script that asks which puzzles share a clue
       # read all ~111k files first, test_scan_reread 134 s), and two these shards save below, each by
@@ -489,15 +506,19 @@ jobs:
         env:
           SHA: ${{ github.sha }}
           SHARD: ${{ matrix.shard }}
+          HANDED: *handed
           CB_PATH: |-   # of the facts; each other restore names its own
             ~/.cache/cryptic-teacher/code_reach/files
             ~/.cache/cryptic-teacher/solved
         run: |
           restore() { CB_KEY="$2-$SHA" CB_RESTORE_KEYS="$2-" CB_PATH="$3" CB_UNPACK="${4:-}" bash tools/cache_bg.sh bg restore "$1"; }
           restore rows row-cache $'.git/ct-rows.sqlite*\n~/.cache/cryptic-teacher/code_reach'
-          # Only the shards that build the index unpack the shims (tools/ci_shards.js, LATE_SHARDS).
+          # Only the shards with scripts that read the index unpack the shims and take it from the smoke job that has
+          # it first, 25 to 30 s from here (tools/ci_shards.js, LATE_SHARDS). When it has not come in 45 s (that job
+          # waits for a runner, or makes every row again) each builds its own (tools/ci_corpus_index.sh).
           if [ "$SHARD" -lt "$(node -p 'require("./tools/ci_shards.js").LATE_SHARDS')" ]; then
             CT_SHIMS_JS_ONLY=1 restore shims puzzle-shims .shim-cache.tar 1
+            CB_POLL=45 CB_KEY="$HANDED" CB_PATH='~/handed-index.tar' bash tools/cache_bg.sh bg restore handed
           fi
           restore clue clue-index '~/.cache/cryptic-teacher/clue-keys-*.sqlite*'
           restore answers answer-lists $'.git/ct-corpus-answers.*\n.git/ct-filed-answers.*'
@@ -515,6 +536,8 @@ jobs:
                 echo "::warning title=Cache restore failed::facts$s: carrying on without"
             done'
           echo "ACTIONS_RUNTIME_TOKEN=" >> "$GITHUB_ENV"
+      - *checkout
+      - *write-behind
       - *smoke-setup
       - name: Run this shard of the test scripts
         env:
@@ -543,7 +566,7 @@ jobs:
           index=()
           if [ -s "$RUNNER_TEMP/late" ]; then
             index=(--late "$RUNNER_TEMP/late"
-              --build "env 'CT_SHIMS_WAIT=bash tools/cache_bg.sh wait restore shims' bash tools/ci_corpus_index.sh")
+              --build "env CT_INDEX_TAKE='$HOME/handed-index.tar' 'CT_SHIMS_WAIT=bash tools/cache_bg.sh wait restore shims' bash tools/ci_corpus_index.sh")
           else
             export CT_INDEX_BUILDING=1   # tools/reindex.js: one that wants it fails and says so, and never builds its own
           fi

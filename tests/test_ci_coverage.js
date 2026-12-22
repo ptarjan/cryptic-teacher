@@ -128,6 +128,14 @@ assert(smokeJob.includes('--save "$HOME/smoke-push-${{ matrix.half }}.json"') &&
   "each half saves its own passes");
 assert(pagesJob.includes(`--procs ${4 * halves.length} --owed ${(smokeJob.match(/--owed (\d+)/) || [])[1]} `),
   "the pages job plans for the puzzles the smoke job's halves take between them");
+// The index the smoke job hands on is this commit's, this run's and this attempt's, under one name on both sides; a shard
+// stops waiting for it and builds its own (tests/test_handed_index.py).
+const testShards = body.slice(body.search(/^ {2}test:$/m));
+assert(smokeJob.includes("HANDED: &handed index-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}\n") && testShards.includes("HANDED: *handed\n"),
+  "the handed index is named by the commit, the run and the attempt");
+assert(/CB_KEY="\$HANDED" CB_PATH='~\/handed-index\.tar' bash tools\/bg_job\.sh start hand-index/.test(smokeJob) &&
+  /CB_POLL=\d+ CB_KEY="\$HANDED" CB_PATH='~\/handed-index\.tar' bash tools\/cache_bg\.sh bg restore handed\n/.test(testShards),
+  "the smoke job saves the index where the shards look for it, and they give up waiting in the end");
 // The smoke job builds no pages and leaves out the checks that read them (onPages,
 // tools/smoke/harness.js); the pages job runs those. One without the other drops checks in silence.
 assert(/CT_SMOKE_PART: app\n/.test(smokeJob) && !/CT_SMOKE_PART=/.test(smokeJob),

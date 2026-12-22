@@ -1,0 +1,179 @@
+#!/usr/bin/env python3
+# Does a job that takes the index another job of its run built end with that very index, and refuse any other?
+#
+#     python3 tests/test_handed_index.py
+#
+# Two made-up checkouts of one commit: one builds an index (files written by hand here) and packs it, the other takes
+# it (tools/handed_index.py). Then the wait for it (tools/cache_bg.sh, CB_POLL) against a stand-in for actions/cache,
+# and tools/ci_corpus_index.sh choosing between the two: it builds its own whenever the handed one is not taken.
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO / "tools"))
+import handed_index as H
+
+fails = 0
+OLD = 1_700_000_000   # when the deploy's shims were written
+
+
+def check(name, ok, seen=""):
+    global fails
+    print(("  ok: " if ok else "  FAIL: ") + name + ("" if ok else f"\n    {seen}"))
+    fails += not ok
+
+
+def git(root, *args):
+    subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *args], cwd=root, check=True, capture_output=True)
+
+
+def put(path, text, at=None):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text)
+    if at:
+        os.utime(path, (at, at))
+
+
+def tree(root):
+    return {p.relative_to(root).as_posix(): p.read_bytes() for p in root.rglob("*") if p.is_file() and ".git/" not in p.as_posix()}
+
+
+def restored(root):
+    """The shims the deploy's cache brings: a-1 to a-3, and one whose puzzle is gone."""
+    for name in ("a-1", "a-2", "a-3", "gone-9"):
+        put(root / "puzzles" / f"{name}.js", f"old {name}", OLD)
+
+
+def built(root):
+    """What an index build leaves: a-2's shim is new, a-1's and a-3's are vouched for by the record."""
+    restored(root)
+    put(root / "puzzles/a-2.js", "newer a-2")
+    size = len("old a-1")
+    put(root / "puzzles" / H.shim_record.RECORD, json.dumps({f"{n}.js": ["0" * 8, size, OLD] for n in ("a-1", "a-2", "a-3")}))
+    put(root / "puzzles/index.json", json.dumps({"puzzles": [{"file": "a-1.js"}, {"file": "a-2.js"}], "unlisted": [{"file": "a-3.js"}]}))
+    put(root / "puzzles/idx/head-live.json", "head")
+    put(root / "puzzles/idx/part/1.json", "part")
+    put(root / "abbreviations.js", "glossary")
+
+
+def taken(tar, root):
+    """Why `take` refused, or ""."""
+    try:
+        H.take(tar, root)
+        return ""
+    except H.Unfit as err:
+        return str(err)
+
+
+def handing(tmp):
+    one = tmp / "one"
+    put(one / "puzzles/a/2020/a-1.json", "{}")
+    put(one / ".gitignore", "*.js\nindex.json\nidx\nshims.md5.json\n")
+    git(one, "init", "-q")
+    git(one, "add", ".")
+    git(one, "commit", "-qm", "one")
+
+    def another(name):
+        shutil.copytree(one, tmp / name)
+        restored(tmp / name)
+        return tmp / name
+
+    two, moved, short, later = map(another, ("two", "moved", "short", "later"))
+    built(one)
+    tar = tmp / "handed.tar"
+    H.pack(tar, one)
+    inside = subprocess.run(["tar", "--zstd", "-tf", tar], capture_output=True, text=True, check=True).stdout.split()
+    check("a shim the record does not vouch for travels, the others do not",
+          "puzzles/a-2.js" in inside and "puzzles/a-1.js" not in inside and "puzzles/a-3.js" not in inside, inside)
+
+    soon = time.time() + 5   # a checkout that wrote its sources after the index was made
+    os.utime(two / "puzzles/a/2020/a-1.json", (soon - 5, soon - 5))
+    check("it is taken", taken(tar, two) == "")
+    check("every file is the builder's, and the shim of no puzzle is gone", tree(two) == tree(one),
+          {k for k in tree(two).keys() | tree(one).keys() if tree(two).get(k) != tree(one).get(k)})
+    check("and it is newer than the sources", all((two / f).stat().st_mtime >= soon - 5 for f in ("puzzles/index.json", "puzzles/idx/head-live.json")))
+
+    def refused(name, root, tar, why):
+        before = tree(root)
+        said = taken(tar, root)
+        check(f"refused, and nothing touched: {name}", why in said and tree(root) == before, said)
+
+    put(moved / "puzzles/a-3.js", "old a-X", OLD + 60)   # the restore brought another deploy's shims
+    refused("a shim here is not the one it was built with", moved, tar, "1 shim(s) here are not the ones it was built with, a-3.js")
+    (short / "puzzles/a-1.js").unlink()
+    refused("a shim is missing here", short, tar, "a-1.js for one")
+    git(later, "commit", "-qm", "two", "--allow-empty")
+    refused("another commit's", later, tar, "built at")
+    cut = tmp / "cut.tar"
+    cut.write_bytes(tar.read_bytes()[:-40])
+    refused("a file that stops short", short, cut, "unreadable")
+    part = tmp / "part"
+    part.mkdir()
+    subprocess.run(["tar", "--zstd", "-xf", tar, "-C", part], check=True)
+    (part / "puzzles/idx/part/1.json").unlink()
+    subprocess.run(["tar", "--zstd", "-cf", tmp / "part.tar", "-C", part, H.MANIFEST, "abbreviations.js", "puzzles"], check=True)
+    refused("one of its files is not in it", short, tmp / "part.tar", "puzzles/idx/part/1.json for one")
+
+
+def waiting(tmp):
+    """cache_bg.sh against a stand-in that has the cache from the third time it is asked."""
+    entry = tmp / "action/dist/restore-only/index.js"
+    put(entry, """const fs = require("fs"), n = Number(fs.existsSync("asked") && fs.readFileSync("asked", "utf8")) + 1;
+fs.writeFileSync("asked", String(n));
+if (n >= Number(process.env.FROM)) { fs.writeFileSync("came", process.env.INPUT_KEY);
+  fs.appendFileSync(process.env.GITHUB_OUTPUT, "cache-hit<<D\\ntrue\\nD\\n"); }
+""")
+
+    def ask(name, since, poll):
+        at = tmp / name
+        at.mkdir()
+        done = subprocess.run(["bash", REPO / "tools/cache_bg.sh", "run", "restore", "handed"], cwd=at, capture_output=True, text=True,
+                              env={**os.environ, "RUNNER_TEMP": str(at), "CB_ACTION_DIR": str(tmp / "action"), "ACTIONS_RUNTIME_TOKEN": "t",
+                                   "CB_KEY": "index-1", "CB_PATH": "x", "FROM": str(since), **({"CB_POLL": poll} if poll else {})})
+        return done.returncode, int((at / "asked").read_text()), (at / "came").exists()
+
+    check("asked for until it is there", ask("polls", 3, "30") == (0, 3, True))
+    check("given up in the end", ask("late", 99, "2")[::2] == (1, False))
+    check("a restore that does not wait asks once", ask("once", 99, "") == (0, 1, False))
+
+
+def choosing(tmp):
+    """tools/ci_corpus_index.sh with its programs stubbed: what it ran, by whether the index came and fitted."""
+    root = tmp / "choose"
+    for name in ("cache_bg.sh", "cache_tar.sh"):
+        put(root / "tools" / name, f'echo "{name} $*" >> ran\n')
+    for name in ("build_abbreviations", "fetch_puzzle", "prune_shims"):
+        put(root / "tools" / f"{name}.py", f"print({name!r}, file=open('ran', 'a'))\n")
+    put(root / "tools/handed_index.py", "import os, sys\nprint('handed', sys.argv[1], file=open('ran', 'a'))\nsys.exit(int(os.environ.get('UNFIT', 0)))\n")
+    shutil.copy(REPO / "tools/ci_corpus_index.sh", root / "tools")
+
+    def ran(**env):
+        (root / "ran").unlink(missing_ok=True)
+        done = subprocess.run(["bash", "tools/ci_corpus_index.sh"], cwd=root, capture_output=True, text=True,
+                              env={**os.environ, "CT_SHIMS_WAIT": "echo shims >> ran", **env})
+        return done.returncode, (root / "ran").read_text().split("\n")[:-1]
+
+    here, away = str(root / "here"), str(root / "away")
+    put(root / "here", "tar")
+    wait = "cache_bg.sh wait restore handed"
+    check("one that came is taken once the shims are there, and nothing is built", ran(CT_INDEX_TAKE=here) == (0, [wait, "shims", "handed take"]))
+    own = ["build_abbreviations", "fetch_puzzle", "prune_shims"]
+    check("one that did not come is built here", ran(CT_INDEX_TAKE=away) == (0, [wait, *own]), ran(CT_INDEX_TAKE=away))
+    check("so is one that does not fit", ran(CT_INDEX_TAKE=here, UNFIT="1") == (0, [wait, "shims", "handed take", *own]))
+    check("the job that hands it on packs it after the build, and prunes there", ran(CT_INDEX_HAND=here) == (0, [*own[:2], "handed pack"]))
+    check("a build that cannot be packed is a failed build", ran(CT_INDEX_HAND=here, UNFIT="1")[0] != 0)
+
+
+with tempfile.TemporaryDirectory() as scratch:
+    for part in (handing, waiting, choosing):
+        at = Path(scratch) / part.__name__
+        at.mkdir()
+        part(at)
+print(f"{fails} failure(s)" if fails else "all passed")
+sys.exit(1 if fails else 0)

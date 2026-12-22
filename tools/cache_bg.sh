@@ -25,6 +25,8 @@
 # CB_PACK: pack CB_PATH first (tools/cache_tar.sh pack CB_PACK CB_PATH).
 # A save is followed by `prune_caches.py superseded KEY` when GH_TOKEN and GITHUB_REPOSITORY are set
 # (the job needs `actions: write`).
+# CB_POLL=S: a restore of a cache another job of the run is about to save: asked for again until CB_KEY itself is
+# there, for S seconds, after which the restore has failed.
 # CB_GATE=1: save only once the site checks (pages.yml's Start the site
 # checks, tools/bg_job.sh jobs links and indexnow) have both passed, which is what the
 # save steps' `steps.checks.outcome == 'success'` said when they ran after
@@ -32,6 +34,14 @@
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 tmp="${RUNNER_TEMP:-/tmp}"
+
+output() {  # output NAME KEY: what the restore NAME gave as KEY
+  # core.setOutput writes `key<<DELIM`, the value, then DELIM; accept `key=value` too.
+  awk -v k="$2" '
+    index($0, k "=") == 1 { v = substr($0, length(k) + 2) }
+    index($0, k "<<") == 1 { getline v }
+    END { print v }' "$tmp/cacheout.restore-$1" 2>/dev/null || true
+}
 
 run() {  # run restore|save NAME: the foreground body of a background job
   local mode=$1 name=$2
@@ -67,10 +77,17 @@ run() {  # run restore|save NAME: the foreground body of a background job
     mkdir -p "$scratch"
   fi
   local t0=$SECONDS
-  env ${scratch:+"RUNNER_TEMP=$scratch"} "INPUT_PATH=${CB_PATH:?}" "INPUT_KEY=${CB_KEY:?}" "INPUT_RESTORE-KEYS=${CB_RESTORE_KEYS:-}" \
-    INPUT_ENABLECROSSOSARCHIVE=false "INPUT_FAIL-ON-CACHE-MISS=false" "INPUT_LOOKUP-ONLY=false" \
-    "GITHUB_OUTPUT=$out" "GITHUB_STATE=$out.state" \
-    "$node" "$entry" || { [ -z "$scratch" ] || rm -rf "$scratch"; return 1; }
+  while :; do
+    env ${scratch:+"RUNNER_TEMP=$scratch"} "INPUT_PATH=${CB_PATH:?}" "INPUT_KEY=${CB_KEY:?}" "INPUT_RESTORE-KEYS=${CB_RESTORE_KEYS:-}" \
+      INPUT_ENABLECROSSOSARCHIVE=false "INPUT_FAIL-ON-CACHE-MISS=false" "INPUT_LOOKUP-ONLY=false" \
+      "GITHUB_OUTPUT=$out" "GITHUB_STATE=$out.state" \
+      "$node" "$entry" || { [ -z "$scratch" ] || rm -rf "$scratch"; return 1; }
+    [ -n "${CB_POLL:-}" ] && [ "$(output "$name" cache-hit)" != true ] || break
+    if [ $((SECONDS - t0)) -ge "$CB_POLL" ]; then
+      echo "cache_bg: $CB_KEY did not come within $CB_POLL s" >&2; [ -z "$scratch" ] || rm -rf "$scratch"; return 1
+    fi
+    sleep 1
+  done
   local t1=$SECONDS
   [ -z "$scratch" ] || rm -rf "$scratch"
   if [ "$mode" = restore ] && [ -n "${CB_UNPACK:-}" ]; then
@@ -118,10 +135,6 @@ case "${1:-}" in
     exit "$status" ;;
   output)
     [ $# -eq 3 ] || { echo "usage: $0 output NAME KEY" >&2; exit 2; }
-    # core.setOutput writes `key<<DELIM`, the value, then DELIM; accept `key=value` too.
-    awk -v k="$3" '
-      index($0, k "=") == 1 { v = substr($0, length(k) + 2) }
-      index($0, k "<<") == 1 { getline v }
-      END { print v }' "$tmp/cacheout.restore-$2" 2>/dev/null || true ;;
+    output "$2" "$3" ;;
   *) echo "usage: $0 bg|wait|output ..." >&2; exit 2 ;;
 esac

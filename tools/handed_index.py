@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""The corpus index, handed from the CI job that built it to jobs of the same run.
+
+    handed_index.py pack TAR    # after `fetch_puzzle.py --reindex`: prunes as prune_shims.py does, then packs
+    handed_index.py take TAR    # puts it in this checkout, or exits 1 having changed nothing, and says why
+
+tests.yml: the smoke jobs build the index first thing and save TAR in a cache named by the commit, the run and
+its attempt; the shards that read the index take it (tools/ci_corpus_index.sh), and build their own when it has
+not come or does not fit. Every one of them built the same index before, 20 to 30 s of all its cores.
+
+TAR holds what the build wrote and not the ~111,000 shims, which both sides restore from the deploy's cache. The
+two restores may bring different ones (a deploy can save between them), so a shim is in TAR unless
+tools/shim_record.py's record vouches for it by size and time, and `take` holds every other shim of the index
+to that record: one that is missing, or not the very file the build hashed, refuses the whole index.
+"""
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+import prune_shims
+import shim_record
+
+ROOT = Path(__file__).resolve().parent.parent
+MANIFEST = "handed-index.json"
+#: What `--reindex` and the glossary build write beside the shims, from the repo's root.
+WHOLE = ("abbreviations.js", "puzzles/index.json", f"puzzles/{shim_record.RECORD}")
+
+
+class Unfit(Exception):
+    """Why a handed index is not this checkout's."""
+
+
+def head(root):
+    return subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, check=True, capture_output=True, text=True).stdout.strip()
+
+
+def shims_on_disk(folder):
+    """{name: [size, mtime in whole seconds]} of the shims in `folder`."""
+    out = {}
+    with os.scandir(folder) as entries:
+        for e in entries:
+            if e.name.endswith(".js") and e.is_file():
+                st = e.stat()
+                out[e.name] = [st.st_size, st.st_mtime_ns // 10**9]
+    return out
+
+
+def vouched(record, name, sig):
+    """Whether the record holds this shim's hash at this size and time."""
+    known = record.get(name)
+    return isinstance(known, list) and known[1:] == sig
+
+
+def pack(tar, root=ROOT):
+    folder = root / "puzzles"
+    prune_shims.prune(folder)
+    record = json.loads((folder / shim_record.RECORD).read_text(encoding="utf-8"))
+    shims = shims_on_disk(folder)
+    loose = sorted(n for n, sig in shims.items() if not vouched(record, n, sig))
+    files = [*WHOLE, *(f"puzzles/{n}" for n in loose),
+             *sorted(p.relative_to(root).as_posix() for p in (folder / "idx").rglob("*") if p.is_file())]
+    with tempfile.TemporaryDirectory(dir=tar.parent) as tmp:
+        (Path(tmp) / MANIFEST).write_text(json.dumps({"commit": head(root), "files": files, "shims": sorted(shims)}))
+        part = Path(tmp) / "part"
+        subprocess.run(["tar", "--zstd", "-cf", part, "-C", tmp, MANIFEST, "-C", root, "--null", "-T", "-"],
+                       input="\0".join(files), text=True, check=True)
+        os.replace(part, tar)   # whole or not at all: the save waits for the name
+    print(f"handed index: packed {len(files)} file(s), {len(loose)} of them shims, {tar.stat().st_size / 1e6:.1f} MB")
+
+
+def take(tar, root=ROOT):
+    folder = root / "puzzles"
+    with tempfile.TemporaryDirectory(dir=tar.parent) as tmp:
+        new = Path(tmp)
+        done = subprocess.run(["tar", "--zstd", "-xf", tar, "-C", tmp], capture_output=True, text=True)
+        if done.returncode:
+            raise Unfit(f"unreadable: {done.stderr.strip()[-300:]}")
+        try:
+            told = json.loads((new / MANIFEST).read_text())
+            record = json.loads((new / "puzzles" / shim_record.RECORD).read_text(encoding="utf-8"))
+        except (OSError, ValueError) as err:
+            raise Unfit(f"incomplete: {err}")
+        if told["commit"] != head(root):
+            raise Unfit(f"built at {told['commit']}, and this is {head(root)}")
+        if absent := [f for f in {*WHOLE, *told["files"]} if not (new / f).is_file()]:
+            raise Unfit(f"{len(absent)} of its files are not in it, {min(absent)} for one")
+        came, here, want = shims_on_disk(new / "puzzles"), shims_on_disk(folder), set(told["shims"])
+        other = [n for n in want - came.keys() if n not in here or not vouched(record, n, here[n])]
+        if other:
+            raise Unfit(f"{len(other)} shim(s) here are not the ones it was built with, {min(other)} for one")
+        # From here on it is put in place. A build that has to start over after this writes all of it again.
+        shutil.rmtree(folder / "idx", ignore_errors=True)
+        for name in here.keys() - want:
+            (folder / name).unlink()
+        for f in told["files"]:
+            (root / f).parent.mkdir(parents=True, exist_ok=True)
+            shutil.move(new / f, root / f)
+    # tools/reindex.js asks whether the index is newer than its sources, which this checkout may have written since
+    # the index was made; the commit, above, is what says they are the same.
+    now = time.time()
+    for f in told["files"]:
+        if f.startswith("puzzles/idx/") or f == "puzzles/index.json":
+            os.utime(root / f, (now, now))
+    print(f"handed index: took {len(told['files'])} file(s) built at {told['commit'][:11]}; "
+          f"{len(want - came.keys())} shims are the ones it was built with, {len(here.keys() - want)} removed")
+
+
+def main(argv):
+    if len(argv) != 3 or argv[1] not in ("pack", "take"):
+        sys.exit(__doc__.split("\n\n")[1])
+    try:
+        (pack if argv[1] == "pack" else take)(Path(argv[2]).resolve())
+    except Unfit as err:
+        sys.exit(f"handed index: not taken: {err}")
+
+
+if __name__ == "__main__":
+    main(sys.argv)
