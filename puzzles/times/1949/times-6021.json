@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -63,7 +64,6 @@
      "definitionFit": "The Washington mansion is the official residence, and so the postal address, of the American president."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "address"
@@ -106,7 +106,6 @@
      "definitionFit": "Wicklow is a town on the east coast of Ireland, and its two halves describe a dim lamp."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "lighting"
@@ -157,7 +156,6 @@
      "definitionFit": "Indigence is poverty, a state of want in which a person lacks necessities."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "icing"
     }
@@ -176,9 +174,45 @@
     "enumeration": "5"
    },
    "solution": "EVERT",
-   "annotationWithheld": {
-    "why": "Clue 'Something to get on with in a football team' (5): EVERTON less ON gives the answer, but no clue word defines EVERT; the whole clue is wordplay.",
-    "clue": "Something to get on with in a football team"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Something to get",
+       "at": 0,
+       "note": "what we want is the part still to be found once the rest of the name is supplied"
+      },
+      {
+       "text": "with in",
+       "at": 20,
+       "note": "the missing part goes together with the other piece in the full name, so that other piece is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a football team",
+       "at": 28,
+       "gives": "EVERTON",
+       "note": "Everton is a football club in Liverpool"
+      },
+      {
+       "words": "on",
+       "at": 17,
+       "gives": "ON",
+       "note": "the word is used just as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A player needs some way of being friendly with the rest of the side.",
+     "walkthrough": "'Get on with' looks like one phrase about friendship; split it, and 'on' is a separate piece. No word defines the answer, which means to turn inside out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
    }
   },
   {
@@ -217,7 +251,6 @@
      "definitionFit": "An oasis is a fertile, watered spot in a desert, so it is ringed on every side by arid ground."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "surrounded"
     }
@@ -259,7 +292,6 @@
      "definitionFit": "A straggler lags behind the main group and strays from the proper route."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "course"
@@ -279,9 +311,44 @@
     "enumeration": "4"
    },
    "solution": "SOAP",
-   "annotationWithheld": {
-    "why": "Clue 'It would be so apparent to mother or father' (4): 'so apparent' less PARENT gives the answer, but no clue word defines SOAP; the whole clue is wordplay.",
-    "clue": "It would be so apparent to mother or father"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "It would be",
+       "at": 0,
+       "note": "'it' is the answer, and these words say what it would turn into with something added"
+      },
+      {
+       "text": "to",
+       "at": 24,
+       "note": "the answer is joined to the other piece to make the longer phrase, so that piece must be taken off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "so apparent",
+       "at": 12
+      },
+      {
+       "words": "mother or father",
+       "at": 27,
+       "gives": "PARENT",
+       "note": "a parent is either a mother or a father"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something would be very obvious to either of a child's parents.",
+     "walkthrough": "Ignore the space in 'so apparent' and the family word stands at its end. No word defines the answer, a washing bar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "apparent"
+    }
    }
   },
   {
@@ -329,7 +396,6 @@
      "definitionFit": "Outré means unconventional or bizarre, as a strange, roundabout path would be."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -370,7 +436,6 @@
      "definitionFit": "Mothers and fathers keep the human species going by producing children."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Race"
@@ -426,7 +491,6 @@
      "definitionFit": "Rented rooms are a large monthly expense, so rent for them is where the money goes."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "L.S.D."
     }
@@ -464,7 +528,6 @@
      "definitionFit": "Short thick sticks used as weapons; the same word as a verb is used in the idiom for straining to think."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "brains"
     }
@@ -518,7 +581,6 @@
      "definitionFit": "A cockerel is the male domestic fowl, a farmyard bird."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "bird"
@@ -534,14 +596,40 @@
    },
    "length": 5,
    "clue": {
-    "text": ". Delighted, indeed",
+    "text": "Delighted, indeed",
     "enumeration": "5"
    },
    "solution": "LIGHT",
-   "annotationWithheld": {
-    "why": "Clue '. Delighted, indeed' (5): the answer sits in DE-ED ('in deed') making 'Delighted', but no clue word defines LIGHT, and the leading full stop suggests OCR loss.",
-    "clue": ". Delighted, indeed",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "indeed",
+       "at": 11,
+       "note": "split it as 'in deed': the answer sits inside the word 'deed', so those four outer letters come away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Delighted",
+       "at": 0
+      },
+      {
+       "gives": "DEED"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is very pleased and says so with emphasis.",
+     "walkthrough": "The clue shows the finished result: put the answer in 'deed' and you get 'Delighted'. No word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "indeed"
+    }
    }
   },
   {
@@ -593,7 +681,6 @@
      "definitionFit": "A greyish-green shade named after the leaves of the herb."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "suits"
     }
@@ -612,9 +699,38 @@
     "enumeration": "5"
    },
    "solution": "WANDS",
-   "annotationWithheld": {
-    "why": "Clue 'Worthless part of London' (5): WANDSWORTH less WORTH gives the answer, but no clue word defines WANDS; the whole clue is wordplay.",
-    "clue": "Worthless part of London"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Worthless",
+       "at": 0,
+       "note": "read as 'worth-less': the letters of 'worth' are missing from the name"
+      }
+     ],
+     "parts": [
+      {
+       "words": "part of London",
+       "at": 10,
+       "gives": "WANDSWORTH",
+       "note": "Wandsworth is a district of south-west London"
+      },
+      {
+       "gives": "WORTH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A district of the capital is dismissed as having no value.",
+     "walkthrough": "'Worthless' reads as an insult, but it splits in two and tells you what to drop. No word defines the answer, a conjuror's sticks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Worthless"
+    }
    }
   },
   {
@@ -626,14 +742,35 @@
    },
    "length": 8,
    "clue": {
-    "text": ". Ghostly",
+    "text": "Ghostly",
     "enumeration": "8"
    },
    "solution": "SPECTRAL",
-   "annotationWithheld": {
-    "why": "Clue held as '. Ghostly' (8): a bare definition with no wordplay; the leading full stop suggests the OCR lost part of the clue.",
-    "clue": ". Ghostly",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ghostly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ghostly",
+       "at": 0,
+       "note": "a plain adjective for anything like an apparition; look for a more formal word from Latin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has the look of a phantom.",
+     "walkthrough": "A plain definition with no wordplay, as setters of the day allowed.",
+     "definitionFit": "Both adjectives describe something like an apparition or phantom."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -649,9 +786,32 @@
     "enumeration": "9"
    },
    "solution": "SPLINTERS",
-   "annotationWithheld": {
-    "why": "Clue 'One way to print less' (9): an anagram of PRINT LESS, but no clue word defines SPLINTERS; the whole clue is wordplay.",
-    "clue": "One way to print less"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "One way to",
+       "at": 0,
+       "note": "it offers one possible arrangement of the letters that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "print less",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tip for cutting down on the paper that comes off the press.",
+     "walkthrough": "The advice about saving ink is only a surface. No word defines the answer, which means slivers of wood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
    }
   },
   {
@@ -696,7 +856,6 @@
      "definitionFit": "Fizzy mixer water is added to whisky or brandy, diluting the alcohol."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "spirits"
@@ -739,7 +898,6 @@
      "definitionFit": "An odd fellow is a strange, unconventional person, which members of the society need not be."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Oddfellows"
@@ -778,7 +936,6 @@
      "definitionFit": "A claimant to a throne aspires to it, like the Old and Young Pretenders of Stuart history."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "engine"
@@ -817,7 +974,6 @@
      "definitionFit": "Puffins are North Atlantic seabirds with large striped beaks."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "tails"
     }
@@ -859,7 +1015,6 @@
      "definitionFit": "The word means foot garments and also hard blows, and blows are never welcome."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "clothes"
@@ -909,7 +1064,6 @@
      "definitionFit": "Scarabs are dung beetles, sacred in ancient Egypt."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "disguised"
     }
@@ -964,7 +1118,6 @@
      "definitionFit": "Arnold Bennett set his novels in a fictionalised group of Staffordshire pottery towns."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "novel"
     }
@@ -1006,7 +1159,6 @@
      "definitionFit": "The movable front of a helmet protects the wearer's face."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Face-saver"
@@ -1044,7 +1196,6 @@
      "definitionFit": "To remain is to linger; the plural noun names corsets or ropes that brace a mast."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Waits"
     }
@@ -1059,13 +1210,41 @@
    },
    "length": 5,
    "clue": {
-    "text": "Romanian runaway",
+    "text": "Rumanian runaway",
     "enumeration": "5"
    },
    "solution": "MANIA",
-   "annotationWithheld": {
-    "why": "Clue 'Romanian runaway' (5): the answer is ROMANIAN with its edges run away, but no clue word defines MANIA; the whole clue is wordplay.",
-    "clue": "Romanian runaway"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "runaway",
+       "at": 9,
+       "note": "split it as 'run away': the letters R, U and N leave the word beside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rumanian",
+       "at": 0,
+       "note": "the older spelling, with a U, is needed here"
+      },
+      {
+       "gives": "RUN"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fugitive from Bucharest is on the loose.",
+     "walkthrough": "The letters that leave are not side by side: the first two open the word and the third closes it. No word defines the answer, which means a craze."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "runaway"
+    }
    }
   },
   {
@@ -1099,7 +1278,6 @@
      "definitionFit": "The auxiliary verb expresses doubtful possibility; the noun means strength."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Questionable"
     }
@@ -1118,10 +1296,32 @@
     "enumeration": "7"
    },
    "solution": "INSTANT",
-   "annotationWithheld": {
-    "why": "Clue held as 'Current' (7): a single definition with no wordplay, likely part of the clue lost in OCR.",
-    "clue": "Current",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Current",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Current",
+       "at": 0,
+       "note": "think of time rather than water or electricity: business letters used the word wanted for the present month"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One word that might be about a river, a wire or the present time.",
+     "walkthrough": "A plain definition with no wordplay, as setters of the day allowed. Old business letters wrote 'the 5th inst.' for the 5th of this month.",
+     "definitionFit": "In old commercial letters it described a date in the present month, which is the month now running."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Current"
+    }
    }
   },
   {
@@ -1174,7 +1374,6 @@
      "definitionFit": "Sark is a small Channel Island, and in Scots dialect a shirt is a sark."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Insular"
     }
@@ -1222,7 +1421,6 @@
      "definitionFit": "The idiom for getting to the basic facts names these small metal tacks."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "hard"
