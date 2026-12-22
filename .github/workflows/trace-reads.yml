@@ -1,29 +1,17 @@
 # Keeps the record the quick run chooses from (quick-tests.yml, tools/ci_reads.py): what each test
-# script opens, seen by tools/ci_trace.py. Each push traces again the scripts it changed, so the
-# record is of the newest commit; the daily run traces every script, for what a script reads by the
-# date or since the runner image moved. A script that fails under the watch gets no entry, and the
+# script opens, seen by tools/ci_trace.py. Each hour the scripts whose inputs changed
+# since the record are traced again on the newest commit; the daily run traces every script, for what
+# a script reads by the date or since the runner image moved. A script that fails under the watch gets no entry, and the
 # quick run then runs it on every push. Nothing here is a verdict: tests.yml's is.
 name: Record what the tests read
 
 on:
-  push:
-    branches: [master]
-    # Keep in step with tests.yml's (tests/test_ci_reads.py).
-    paths-ignore:
-      - "puzzles/**/*.json"
-      - "puzzles/**/*.blog"
-      - "tools/data/source_clue_wrong/*.json"
-      - "tools/data/source_answer_wrong/*.json"
-      - "tools/data/setter_error.json"
-      - "tools/data/blog_disagree/*.json"
-      - "tools/data/shape_reannotate.json"
-      - "tools/data/shape_reannotate/*.json"
-      - "tools/annotation_backlog.json"
-      - "tools/data/blog_compare.json"
-      - "tools/data/blog_facts/inputs.sha256"
-      - "tools/data/corroboration_ledger.json"
+  # By the clock, not on a push: then the full run, the fast tier, the quick run and a deploy all want the
+  # 20 runners GitHub gives at once. Until the next record, what was changed since the last one runs in
+  # every quick run (tools/ci_reads.py compares with the record, not with the push before).
   schedule:
-    - cron: "37 5 * * *"
+    - cron: "7 * * * *"    # the scripts whose inputs changed since the record
+    - cron: "37 5 * * *"   # every script
   workflow_dispatch:
     inputs:
       all:
@@ -34,7 +22,7 @@ on:
 permissions:
   contents: read
 
-# One at a time, the newest push next: each starts from the record the one before it saved.
+# One at a time: each starts from the record the one before it saved.
 concurrency:
   group: trace-reads
   cancel-in-progress: false
@@ -109,7 +97,7 @@ jobs:
           restore-keys: test-reads-
       - name: Trace the scripts
         env:
-          ALL: ${{ (github.event_name == 'schedule' || inputs.all) && '--all' || '' }}
+          ALL: ${{ (github.event.schedule == '37 5 * * *' || inputs.all) && '--all' || '' }}
         run: |
           # Every Python and git a script starts loads these; both write only in ci_trace.py's namespaces.
           site=$(python3 -c 'import site; print(site.getsitepackages()[0])')

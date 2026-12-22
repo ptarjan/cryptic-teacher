@@ -87,6 +87,11 @@ class Selection(unittest.TestCase):
             self.assertEqual(chosen({path: "100644 new"}), set(ITEMS), path)
             self.assertTrue((ROOT / path).exists(), path)
 
+    def test_what_changed_since_the_record_runs_on_every_push_until_the_next(self):
+        since = {A: "100644 edited", "tools/two.py": "100644 edited"}
+        for push in ({}, {"docs/x.md": "100644 new"}, {"app.js": "100644 new"}):
+            self.assertLessEqual({A, B}, chosen({**since, **push}))
+
     def test_an_old_record_loses_nothing(self):
         # Two pushes since it was made: what each of them changed still runs.
         self.assertEqual(chosen({"tools/one.py": "100644 p1", "tools/two.py": "100644 p2"}), {A, B, G})
@@ -153,8 +158,15 @@ class Repository(unittest.TestCase):
             text = (WF / name).read_text(encoding="utf-8")
             return re.findall(r'^      - "([^"]+)"$', text[text.index("paths-ignore:"):text.index("\npermissions:")], re.M)
         self.assertTrue(ignored("tests.yml"))
-        for name in ("quick-tests.yml", "trace-reads.yml"):
-            self.assertEqual(ignored(name), ignored("tests.yml"), name)
+        self.assertEqual(ignored("quick-tests.yml"), ignored("tests.yml"))
+
+    def test_the_record_is_renewed_each_hour_and_whole_each_day(self):
+        trace = (WF / "trace-reads.yml").read_text(encoding="utf-8")
+        on = trace[trace.index("\non:\n"):trace.index("\npermissions:")]
+        self.assertEqual(re.findall(r'- cron: "([^"]+)"', on), ["7 * * * *", "37 5 * * *"])
+        self.assertNotRegex(on, r"(?m)^  (push|workflow_run|pull_request):")
+        self.assertIn("(github.event.schedule == '37 5 * * *' || inputs.all) && '--all'", trace)
+        self.assertRegex(trace, r"(?m)^concurrency:\n  group: trace-reads\n  cancel-in-progress: false$")
 
     def test_the_entry_points_are_the_ones_tests_yml_runs(self):
         body = (WF / "tests.yml").read_text(encoding="utf-8")

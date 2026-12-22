@@ -38,8 +38,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Each makes the same choice and takes its share of it; one with none ends there.
-        shard: [0, 1, 2, 3]
+        # Each makes the same choice and takes its share of it; one with none ends in ten seconds. Few,
+        # since the full run, the fast tier and a deploy want the same 20 runners at the same moment.
+        shard: [0, 1, 2]
     defaults:
       run:
         shell: bash .github/offline.sh {0}
