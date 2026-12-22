@@ -481,7 +481,8 @@ jobs:
           # What the scripts ask of each tools/ file (tools/code_facts.py), by its bytes: the deploy's store,
           # restored with the rows, holds only the modules a build reaches, and each queue process parsed the rest.
           # And the grid solver's answers to the grids the tests give it every time (tests/_solved.py).
-          restore facts test-facts $'~/.cache/cryptic-teacher/code_reach/files\n~/.cache/cryptic-teacher/solved'
+          # Each shard keeps its own: under one key the first shard done was the only one saved, every hour.
+          restore facts "test-facts-$SHARD" $'~/.cache/cryptic-teacher/code_reach/files\n~/.cache/cryptic-teacher/solved'
           echo "ACTIONS_RUNTIME_TOKEN=" >> "$GITHUB_ENV"
       - *smoke-setup
       - name: Run this shard of the test scripts
@@ -547,7 +548,7 @@ jobs:
           path: |
             ~/.cache/cryptic-teacher/code_reach/files
             ~/.cache/cryptic-teacher/solved
-          key: test-facts-${{ steps.made.outputs.hour }}
+          key: test-facts-${{ matrix.shard }}-${{ steps.made.outputs.hour }}
 
   # The single check that means the suite is green, with a result of its own on every run, red or green:
   # the red-CI alarm is cleared by this job succeeding, so skipping it on a green run to save its runner
