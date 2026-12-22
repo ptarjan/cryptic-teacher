@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -414,14 +415,14 @@
    },
    "length": 5,
    "clue": {
-    "text": "These empty cups achievements",
+    "text": "These empty cups are great achievements",
     "enumeration": "5"
    },
    "solution": "COUPS",
    "annotationWithheld": {
-    "why": "'These empty cups achievements': the parse is O (empty, nothing) in CUPS, defined by 'achievements', but no word signals the insertion: 'empty' would have to be both the O and the container indicator. A word may also be lost between 'cups' and 'achievements', and there is no scan",
-    "clue": "These empty cups achievements",
-    "recheck": "the page scan is now shown"
+    "why": "The scan prints 'These empty cups are great achievements (5)': the parse is O (nothing) in CUPS, but 'empty' would have to be both the O and the only signal that it goes inside.",
+    "clue": "These empty cups are great achievements",
+    "answer": "COUPS"
    }
   },
   {
@@ -473,14 +474,34 @@
    },
    "length": 5,
    "clue": {
-    "text": "Decorat. ve earthenware of forel make",
+    "text": "Decorative earthenware of foreign make",
     "enumeration": "5"
    },
    "solution": "DELFT",
-   "annotationWithheld": {
-    "why": "Held as 'Decorat. ve earthenware of forel make': two words are damaged in the OCR (probably 'Decorative' and 'foreign'), more than 3 letters in all, and there is no scan to read them from",
-    "clue": "Decorat. ve earthenware of forel make",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Decorative earthenware of foreign make",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Decorative earthenware of foreign make",
+       "at": 0,
+       "note": "think of tin-glazed pottery, often blue and white, named after the Dutch town that produced it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is close to a plain description: 'foreign' points to the Netherlands, and the pottery shares its name with a town there.",
+     "definitionFit": "This is the blue and white glazed pottery named after a Dutch town."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {

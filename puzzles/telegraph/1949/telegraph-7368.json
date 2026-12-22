@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -120,14 +121,50 @@
    },
    "length": 8,
    "clue": {
-    "text": "Depend on money indic since",
+    "text": "Depend on money inside not long since",
     "enumeration": "8"
    },
    "solution": "RECENTLY",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Depend on money indic since (8)'. The column is cut after 'indic' and words are missing before 'since'; RELY round CENT has no readable container indicator and the definition is incomplete.",
-    "clue": "Depend on money indic since",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not long since",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 16,
+       "note": "inside means within, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Depend on",
+       "at": 0,
+       "gives": "RELY",
+       "note": "to depend on is to rely on, and rely alone is used here"
+      },
+      {
+       "words": "money",
+       "at": 10,
+       "gives": "CENT",
+       "note": "a cent is a small coin, used here for money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has lately come to count on cash kept in the house.",
+     "walkthrough": "'Since' seems to begin a new thought, but 'not long since' is an old-fashioned way of saying 'not long ago'.",
+     "definitionFit": "Both mean a short time ago."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "since"
+    }
    }
   },
   {
@@ -151,17 +188,19 @@
       "meaning": "John, a London surgeon and teacher at St Bartholomew's Hospital around 1800"
      },
      {
-      "text": "biscuit",
-      "at": 31,
-      "meaning": "a hard, plain British biscuit flavoured with caraway seeds"
+      "text": "the biscuit",
+      "at": 27,
+      "meaning": "a hard, plain British kind flavoured with caraway seeds"
      }
     ],
     "explanation": {
-     "walkthrough": "The biscuit is a plain British one with caraway seeds, said to take its name from the doctor who recommended it for digestion.",
+     "walkthrough": "To 'take the biscuit' is a British idiom for being the most surprising thing of all. Here it is a real biscuit, said to be named after the doctor.",
      "definitionFit": "John was a celebrated London doctor around 1800, and the caraway-flavoured snack carries his name."
     },
     "features": {
-     "aptDefinition": false
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "biscuit"
     }
    }
   },
@@ -336,13 +375,31 @@
    },
    "length": 6,
    "clue": {
-    "text": "The opera to deliver the goods@ the"
+    "text": "The opera to deliver the goods"
    },
    "solution": "CARMEN",
-   "annotationWithheld": {
-    "why": "Clue as held: 'The opera to deliver the'. It is cut off after 'the', so the words completing the second half of the clue, and the count, are missing.",
-    "clue": "The opera to deliver the",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The opera",
+      "at": 0,
+      "meaning": "Bizet's work about a Spanish cigarette-factory girl"
+     },
+     {
+      "text": "to deliver the goods",
+      "at": 10,
+      "meaning": "an old word for the drivers of carts and vans, the people you would want for this job"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "To 'deliver the goods' usually means to do what was promised; here it is literal. A carman was a carrier or van driver.",
+     "definitionFit": "It is Bizet's opera, and also the old word for van drivers, whose job is delivering goods."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "goods"
+    }
    }
   },
   {
@@ -436,14 +493,57 @@
    },
    "length": 6,
    "clue": {
-    "text": "The place to take us fi north",
+    "text": "The place to take us from east to north",
     "enumeration": "6"
    },
    "solution": "EUSTON",
-   "annotationWithheld": {
-    "why": "Clue as held: 'The place to take us fi north (6)'. The column is cut at 'fi' (perhaps 'from' or 'further') and the words before 'north' are missing, so the reading cannot be settled.",
-    "clue": "The place to take us fi north",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The place to take us from east to north",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 21,
+       "note": "something that comes from a point follows on from it, so the next piece is written after the first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "east",
+       "at": 26,
+       "gives": "E"
+      },
+      {
+       "words": "us",
+       "at": 18
+      },
+      {
+       "words": "to",
+       "at": 31
+      },
+      {
+       "words": "north",
+       "at": 34,
+       "gives": "N"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Passengers need somewhere to begin a journey up the country.",
+     "walkthrough": "The whole clue also describes the answer, a London railway terminus whose trains run to the north-west of England and Scotland.",
+     "definitionFit": "It is the London railway terminus for trains to the north-west of England and Scotland."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "us"
+    }
    }
   },
   {
@@ -542,14 +642,45 @@
    },
    "length": 3,
    "clue": {
-    "text": "Part of the body that sounds likes letter",
+    "text": "Part of the body that sounds like a letter",
     "enumeration": "3"
    },
    "solution": "EYE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Part of the body that sou letter (3)'. The column is cut after 'sou' (probably 'sounds like a'), so the homophone indicator is missing and more than three letters would have to be supplied.",
-    "clue": "Part of the body that sou letter",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of the body",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "EYE",
+     "indicators": [
+      {
+       "text": "sounds like",
+       "at": 22,
+       "note": "sounds like says that the match is in the pronunciation, not the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a letter",
+       "at": 34,
+       "gives": "I",
+       "note": "the ninth letter of the alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bodily organ makes a noise like something from the alphabet.",
+     "walkthrough": "'A letter' could be one sent by post, but it is one from the alphabet.",
+     "definitionFit": "It is the organ of sight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
    }
   },
   {
@@ -758,14 +889,31 @@
    },
    "length": 8,
    "clue": {
-    "text": "Dog that has changed amity in history",
+    "text": "Dog that has changed its nationality in history",
     "enumeration": "8"
    },
    "solution": "ALSATIAN",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Dog that has changed ality in history (8)'. The column is cut before 'ality' (probably 'its nationality'), and more than three letters would have to be supplied.",
-    "clue": "Dog that has changed ality in history",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dog",
+      "at": 0,
+      "meaning": "a large breed often used by the police, also called a German shepherd"
+     },
+     {
+      "text": "that has changed its nationality in history",
+      "at": 4,
+      "meaning": "describes a person from a border region that has passed between France and Germany several times"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The region changed hands between France and Germany in 1871, 1918, 1940 and 1945, taking its people with it.",
+     "definitionFit": "It is the German shepherd breed, and also a person from a region that France and Germany have each ruled."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Dog"
+    }
    }
   },
   {
@@ -777,14 +925,32 @@
    },
    "length": 8,
    "clue": {
-    "text": "Unavailing and perhaps bare peru footed",
+    "text": "Unavailing and perhaps barefooted",
     "enumeration": "8"
    },
-   "solution": "ROOTLESS",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Unavailing and peru footed (8)'. The column is cut at 'peru' (perhaps 'perhaps bare-'), and 'Unavailing' defines BOOTLESS, not the answer held, ROOTLESS.",
-    "clue": "Unavailing and peru footed",
-    "recheck": "the page scan is now shown"
+   "solution": "BOOTLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unavailing",
+      "at": 0,
+      "meaning": "a literary word for useless, as in a fruitless errand"
+     },
+     {
+      "text": "perhaps barefooted",
+      "at": 15,
+      "meaning": "lacking heavy footwear, so possibly with nothing on the feet"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first sense is an old one, found in Shakespeare. The second takes the word literally, and 'perhaps' allows for shoes.",
+     "definitionFit": "It is an old word for useless, and taken literally it means without heavy footwear."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "barefooted"
+    }
    }
   },
   {
@@ -847,14 +1013,34 @@
    },
    "length": 3,
    "clue": {
-    "text": "Opening made perhaps",
+    "text": "Opening made perhaps by 16 across",
     "enumeration": "3"
    },
    "solution": "GAP",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Opening made perhaps (3)'. Words appear to be cut from the column between 'made' and 'perhaps', so 'made perhaps' has no readable job.",
-    "clue": "Opening made perhaps",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opening made perhaps by 16 across",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Opening made perhaps by 16 across",
+       "at": 0,
+       "note": "the number sends you to the answer at 16 across; think of the space left when something tears or divides"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The number is a cross-reference: solve 16 across first, and think what would be left in the material.",
+     "definitionFit": "It is an empty space or break, such as a tear would leave."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -907,7 +1093,7 @@
    },
    "length": 6,
    "clue": {
-    "text": "When you like, looking",
+    "text": "When you like, looking like a fabric",
     "enumeration": "2,4",
     "separators": [
      {
@@ -917,10 +1103,44 @@
     ]
    },
    "solution": "ATWILL",
-   "annotationWithheld": {
-    "why": "Clue as held: 'When you like, looking (2,4)'. The words after 'looking' are cut from the column, so the second half of the clue cannot be read.",
-    "clue": "When you like, looking",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When you like",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "looking like",
+       "at": 15,
+       "note": "the phrase has the look of something else when its pieces are written side by side and the space is moved"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 28
+      },
+      {
+       "words": "fabric",
+       "at": 30,
+       "gives": "TWILL",
+       "note": "twill is a woven cloth with diagonal ridges"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You may dress as a piece of cloth whenever the mood takes you.",
+     "walkthrough": "The space in the answer falls in a different place from the join between the pieces.",
+     "definitionFit": "Both mean whenever you please, as in soldiers told to fire freely."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "like"
+    }
    }
   },
   {
@@ -932,14 +1152,34 @@
    },
    "length": 6,
    "clue": {
-    "text": "Some mute inglorious may rest\" (Gray)",
+    "text": "\"Some mute inglorious —— here may rest\" (Gray)",
     "enumeration": "6"
    },
    "solution": "MILTON",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Some mute inglorious may rest\" (Gray) (6)'. The blank and the word 'here' of Gray's line are cut from the column, so the quotation has no gap to fill.",
-    "clue": "Some mute inglorious may rest\" (Gray)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Some mute inglorious —— here may rest\" (Gray)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Some mute inglorious —— here may rest\" (Gray)",
+       "at": 0,
+       "note": "a quotation with a gap: in his Elegy, Gray imagines a villager who might have been a great poet"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line is from Thomas Gray's 'Elegy Written in a Country Churchyard', and the gap holds the name of the poet of 'Paradise Lost'.",
+     "definitionFit": "Gray's line names the author of 'Paradise Lost' to stand for unrecognised genius."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
