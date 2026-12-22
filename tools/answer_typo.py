@@ -76,11 +76,13 @@ def judge(puzzle, eid, value, served, fixes, misread=False):
 EXACT_OPS = ("anagram", "hidden", "reversal")
 
 
-def exact_wordplay_builds(puzzle, entry, ann, mine, theirs):
+def exact_wordplay_builds(puzzle, entry, ann, mine, theirs, theirs_puzzle=None):
     """Whether `ann` is an exact letter-level wordplay (an anagram, a hidden or
     a reversal of the clue's own words, no part built further) that yields
     `mine` and cannot yield `theirs`. annotation.view judges each: it raises
-    when the tree does not spell the answer it is given."""
+    when the tree does not spell the answer it is given. `theirs_puzzle` is
+    `puzzle` as `theirs` leaves it, where the light changed is another of a
+    linked answer's."""
     import annotation
     tree = ann.get("wordplay") if isinstance(ann, dict) else None
     if (not isinstance(tree, dict) or tree.get("op") not in EXACT_OPS or "spelling" in ann
@@ -88,13 +90,50 @@ def exact_wordplay_builds(puzzle, entry, ann, mine, theirs):
             or any("op" in p or "words" not in p for p in tree.get("parts") or [])):
         return False
 
-    def builds(word):
+    def builds(word, held):
         try:
-            annotation.view(ann, {**entry, "solution": word}, puzzle)
+            annotation.view(ann, {**entry, "solution": word}, held)
         except ValueError:      # wordplay.WordplayError is one
             return False
         return True
-    return builds(mine) and not builds(theirs)
+    return builds(mine, puzzle) and not builds(theirs, theirs_puzzle or puzzle)
+
+
+def hint_proves_held(puzzle, new):
+    """{entry id: (held, read)} of the lights of held file `puzzle` whose answer
+    `new` ({entry id: letters}, a reading of the paper's printed grid) would
+    change on the reading's word alone: no other light (its read answer, else its
+    held one) has any of the new letters in the cells they differ on, and the
+    filed hint (the light's own, or its linked answer's) is exact_wordplay_builds
+    of the held answer and not the read one. Such a change is a misread
+    (ftcryptic-5273: FOOT WEAR read FOOT NEAR)."""
+    by_id = {entry_id(e): e for e in puzzle["entries"]}
+    held = {eid: e["solution"] for eid, e in by_id.items() if e.get("solution")}
+    word = {eid: new[eid] if len(new.get(eid) or "") == len(w) else w for eid, w in held.items()}
+    word.update({eid: w for eid, w in new.items() if eid in by_id and eid not in held})
+    at = {}
+    for eid, w in word.items():
+        for cell, ch in zip(corroborate.cells(by_id[eid]), w):
+            at.setdefault(cell, {})[eid] = ch
+    out = {}
+    for eid, was in held.items():
+        now = word[eid]
+        if now == was or any(ch == n for cell, w, n in zip(corroborate.cells(by_id[eid]), was, now) if w != n
+                             for other, ch in at[cell].items() if other != eid):
+            continue
+        for h in puzzle["entries"]:
+            hid = entry_id(h)
+            tree = (h.get("annotation") or {}).get("wordplay") or {}
+            # A part that `gives` letters was written to fit the held answer, so it proves nothing about it
+            # (times-1471: RUDE MEN TRY with "try gives TRI" for ERMINTRUDE, the print's ERMYNTRUDE right).
+            if (not h.get("annotation") or hid not in held or eid not in (h.get("group") or [hid])
+                    or any("gives" in p for p in tree.get("parts") or [])):
+                continue
+            read = {**puzzle, "entries": [{**e, "solution": now} if entry_id(e) == eid else e
+                                          for e in puzzle["entries"]]}
+            if exact_wordplay_builds(puzzle, h, h["annotation"], held[hid], now if hid == eid else held[hid], read):
+                out[eid] = (was, now)
+    return out
 
 
 def blind_typos(puzzle, wrong, held=None, data=None):

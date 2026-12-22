@@ -49861,6 +49861,15 @@ def _merge_answers(old, puzzle, reread, keep, drop, conflicts=None):
         del new[lid]
         if conflicts is not None:
             conflicts[lid] = {"held": was, "read": now, "took": "held"}
+    # So does one only the reading vouches for against the filed hint's own letters (answer_typo.hint_proves_held).
+    import answer_typo
+    for lid, (was, now) in answer_typo.hint_proves_held(old, new).items():
+        if lid in hand:
+            continue
+        kept[lid] = (was, now)
+        del new[lid]
+        if conflicts is not None:
+            conflicts[lid] = {"held": was, "read": now, "took": "held"}
     # A vouched held answer (an annotation stands behind it) the reading lacks, or reads one letter otherwise (the
     # shape of a misread: BITTER read JITTER, WAITER read WATTER), is kept like a hand-read one, and its letters
     # are sure to the crossings. A really different word stays open to change, the clash noted as ever.
