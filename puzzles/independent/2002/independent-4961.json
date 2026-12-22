@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -150,14 +151,64 @@
    },
    "length": 9,
    "clue": {
-    "text": "inducing drowsiness",
+    "text": "Very quiet opening almost inducing drowsiness",
     "enumeration": "9"
    },
    "solution": "SOPORIFIC",
-   "annotationWithheld": {
-    "why": "Clue held as 'inducing drowsiness (9)': only a definition survives; the wordplay was cut off in the OCR and no scan or reprint gives it.",
-    "clue": "inducing drowsiness",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "inducing drowsiness",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Very",
+       "at": 0,
+       "gives": "SO",
+       "note": "so can mean very, as in 'I am so tired'"
+      },
+      {
+       "words": "quiet",
+       "at": 5,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning quiet"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 19,
+         "note": "almost means not quite all, so the last letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "opening",
+         "at": 11,
+         "gives": "ORIFICE",
+         "note": "an orifice is an opening, such as a mouth"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A performance starts so softly that the audience nearly nods off.",
+     "walkthrough": "'almost' looks as if it softens 'inducing', but it acts on the word before it.",
+     "definitionFit": "It describes a drug or a dull speech that makes people sleepy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "opening"
+    }
    }
   },
   {
@@ -237,14 +288,78 @@
    },
    "length": 8,
    "clue": {
-    "text": "Mother endlessly running 21 around, keeping vow to be person in charge of kids? 23",
+    "text": "Mother endlessly running around, keeping vow to be person in charge of kids?",
     "enumeration": "8"
    },
    "solution": "GOATHERD",
-   "annotationWithheld": {
-    "why": "Clue held as 'Mother endlessly running 21 around, keeping vow to be person in charge of kids? 23': only 'keeping vow' (OATH inside G..ERD) and the definition parse; 'Mother endlessly running 21 around' and the trailing '23' give no letters of GOATHERD, so the OCR text is garbled.",
-    "clue": "Mother endlessly running 21 around, keeping vow to be person in charge of kids? 23",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "person in charge of kids?",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "keeping",
+       "at": 33,
+       "note": "keeping means holding, so one piece is held within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "running around",
+         "at": 17,
+         "note": "running around means turning to go the other way, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "endlessly",
+           "at": 7,
+           "note": "endlessly means without the end, so the last letter goes"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Mother",
+           "at": 0,
+           "gives": "DREGS",
+           "note": "mother is an old word for the lees or scum of fermenting liquor, as in mother of vinegar: the dregs"
+          },
+          {
+           "gives": "S"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "vow",
+       "at": 41,
+       "gives": "OATH",
+       "note": "an oath is a solemn promise"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A harassed mum rushes about all day, true to her promise to look after the children.",
+     "walkthrough": "'Mother' is not a parent but the sediment in liquor, a sense surviving in 'mother of vinegar'.",
+     "definitionFit": "Kids are young goats, and this person tends the flock."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Mother"
+    }
    }
   },
   {

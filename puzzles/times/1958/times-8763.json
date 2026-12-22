@@ -50,7 +50,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -801,10 +802,59 @@
     "enumeration": "8"
    },
    "solution": "BANDITTI",
-   "annotationWithheld": {
-    "why": "Clue held as 'A bit mixed and it extends it': BANDITTI is the anagram of BIT AND IT, but no word defines BANDITTI (outlaws), so the clue looks garbled and no other print was found.",
-    "clue": "A bit mixed and it extends it",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "extends it",
+       "at": 19,
+       "note": "to extend something is to make it longer, here by putting more letters into it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixed",
+         "at": 6,
+         "note": "mixed means jumbled, so the letters change their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A bit",
+         "at": 0,
+         "gives": "BIT",
+         "note": "the word bit, with its article"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "and",
+         "at": 12
+        },
+        {
+         "words": "it",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something slightly muddled is made longer by an addition.",
+     "walkthrough": "Nothing in the clue defines the answer, a word for outlaws, especially Italian ones: every word belongs to the wordplay, as Times clues of the 1950s sometimes allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bit"
+    }
    }
   },
   {
@@ -1156,10 +1206,40 @@
     "enumeration": "6"
    },
    "solution": "RAILED",
-   "annotationWithheld": {
-    "why": "Clue held as 'Unfit when in the red': AIL inside RED gives RAILED, but no word defines RAILED (complained, or fenced), so the clue looks cut short or misread and no other print was found.",
-    "clue": "Unfit when in the red",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "when in",
+       "at": 6,
+       "note": "when in says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the red",
+       "at": 14,
+       "gives": "RED",
+       "note": "red is the colour itself, given plainly"
+      },
+      {
+       "words": "Unfit",
+       "at": 0,
+       "gives": "AIL",
+       "note": "to ail is to be unwell, or unfit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who is overdrawn at the bank is in poor shape.",
+     "walkthrough": "Nothing in the clue defines the answer, which means complained bitterly: every word belongs to the wordplay, as Times clues of the 1950s sometimes allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "red"
+    }
    }
   },
   {

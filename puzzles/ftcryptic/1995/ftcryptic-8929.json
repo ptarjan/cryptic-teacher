@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -355,14 +356,42 @@
    },
    "length": 8,
    "clue": {
-    "text": "Unbelievers present at rob, robberies",
+    "text": "Unbelievers present at robberies",
     "enumeration": "8"
    },
    "solution": "ATHEISTS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Unbelievers present at rob, robberies': the page prints 'rob, beries' (robberies split by a stray comma), and the printedClue repair left a stray 'rob' in the held clue that no parse uses; AT + HEISTS needs 'Unbelievers present at robberies'",
-    "clue": "Unbelievers present at rob, robberies",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unbelievers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "present at",
+       "at": 12,
+       "gives": "AT",
+       "note": "at says where someone is, as in 'at the scene'"
+      },
+      {
+       "words": "robberies",
+       "at": 23,
+       "gives": "HEISTS",
+       "note": "heists are robberies, especially well-planned ones"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People without faith witness some thefts.",
+     "definitionFit": "They are people who hold that there is no god, so they do not believe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "present"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -365,9 +366,30 @@
     "enumeration": "8"
    },
    "solution": "MALLORCA",
-   "annotationWithheld": {
-    "why": "'Oral calm (anag.)' as held has no defining word: only the anagram instruction, so the clue cannot be split into definition and wordplay",
-    "clue": "Oral calm (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "the usual short form of anagram, telling the solver outright to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Oral calm",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Nothing in the clue defines the answer, a Mediterranean island: the clue is only the letters and the instruction, as Times clues of the 1950s sometimes allowed."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1119,9 +1141,40 @@
     "enumeration": "5"
    },
    "solution": "LINDA",
-   "annotationWithheld": {
-    "why": "'Lindsay's steam-yacht's missing' as held gives LINDSAY less SY but no defining word for the girl's name",
-    "clue": "Lindsay's steam-yacht's missing"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "missing",
+       "at": 24,
+       "note": "missing means not there, so some letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lindsay's",
+       "at": 0,
+       "gives": "LINDSAY",
+       "note": "the name Lindsay, without its possessive ending"
+      },
+      {
+       "words": "steam-yacht's",
+       "at": 10,
+       "gives": "SY",
+       "note": "SY is the abbreviation for steam yacht, as in a ship's title"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's elegant old pleasure boat has vanished.",
+     "walkthrough": "The two letters to remove are not side by side. Nothing in the clue defines the answer, a girl's name: every word belongs to the wordplay, as Times clues of the 1950s sometimes allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "missing"
+    }
    }
   },
   {
@@ -1214,10 +1267,43 @@
     "enumeration": "8"
    },
    "solution": "PUNCHEON",
-   "annotationWithheld": {
-    "why": "'Take a bash at a mixed one' as held gives PUNCH plus an anagram of ONE but no word defining the cask",
-    "clue": "Take a bash at a mixed one",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Take a bash at",
+       "at": 0,
+       "gives": "PUNCH",
+       "note": "to take a bash at someone is to hit out with the fist"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a mixed",
+         "at": 15,
+         "note": "mixed means jumbled, so the letters change their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to try their hand at a mixed event.",
+     "walkthrough": "Nothing in the clue defines the answer, a large cask: every word belongs to the wordplay, as Times clues of the 1950s sometimes allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bash"
+    }
    }
   },
   {

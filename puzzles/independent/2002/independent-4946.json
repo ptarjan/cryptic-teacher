@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1571,15 +1572,55 @@
    },
    "length": 5,
    "clue": {
-    "text": "Partially inverting",
+    "text": "Partially inverting regressive compound",
     "enumeration": "5",
     "countFrom": "grid"
    },
    "solution": "NITRE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Partially inverting (5)' has no definition: the answer is reversed hidden in 'inverting', so 'inverting' would be both the reversal indicator and the fodder; no scan or reprint gives the missing words.",
-    "clue": "Partially inverting",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "compound",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "regressive",
+       "at": 20,
+       "note": "regressive means going back, so the letters are read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "Partially",
+         "at": 0,
+         "note": "partially means only in part, so just some of the letters are used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "inverting",
+         "at": 10
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is turning a backward-looking compound half upside down.",
+     "walkthrough": "'inverting' looks like the word that turns things round, but it only supplies letters; the turning is done by 'regressive'.",
+     "definitionFit": "It is an old name for potassium nitrate, a chemical compound also known as saltpetre."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "inverting"
+    }
    }
   },
   {
