@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -436,14 +437,47 @@
    },
    "length": 5,
    "clue": {
-    "text": "Switzerland's surrounded by larger country",
+    "text": "Switzerland's surrounded by a larger country",
     "enumeration": "5"
    },
    "solution": "CHINA",
-   "annotationWithheld": {
-    "why": "Switzerland's surrounded by larger country: CH + IN + A needs an 'a' the held clue does not print ('by a larger country'), and no scan or reprint shows it",
-    "clue": "Switzerland's surrounded by larger country",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "larger country",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Switzerland's",
+       "at": 0,
+       "gives": "CH",
+       "note": "CH is the international vehicle code for Switzerland, from its Latin name Confoederatio Helvetica"
+      },
+      {
+       "words": "surrounded by",
+       "at": 14,
+       "gives": "IN",
+       "note": "a thing surrounded by something is in it"
+      },
+      {
+       "words": "a",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Landlocked Switzerland has a bigger neighbour on every side.",
+     "walkthrough": "'Surrounded by' looks like an instruction to put one piece inside another, but it simply supplies a short word.",
+     "definitionFit": "It is a state far bigger in area than the Alpine one mentioned first."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "surrounded"
+    }
    }
   },
   {
@@ -1135,14 +1169,38 @@
    },
    "length": 7,
    "clue": {
-    "text": "Cruelly treated dog, maybe, such Gyan, as this?",
+    "text": "Cruelly treated dog, maybe, such as this?",
     "enumeration": "7"
    },
    "solution": "WHIPPET",
-   "annotationWithheld": {
-    "why": "Cruelly treated dog, maybe, such Gyan, as this? — the stray word 'Gyan' has run into the clue and there is no crop to read the printed clue",
-    "clue": "Cruelly treated dog, maybe, such Gyan, as this?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "such as this",
+      "at": 28,
+      "note": "'this' points back to the dog, so the answer is one breed of dog"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "WHIP PET",
+     "parts": [
+      {
+       "words": "Cruelly treated dog, maybe",
+       "at": 0,
+       "note": "a dog is one example of an animal kept at home, and beating it with a lash would be cruel treatment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone points out an ill-used dog as an example.",
+     "walkthrough": "The grammar is loose: 'treated' describes the animal, while the split answer reads more like an order to beat it.",
+     "definitionFit": "'This' refers to the dog just mentioned, and the answer is a slender racing breed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -1392,14 +1450,53 @@
    },
    "length": 5,
    "clue": {
-    "text": "Very old nobleman, head of MacDonald Yorkists",
+    "text": "Very old nobleman, head of Yorkists",
     "enumeration": "5"
    },
    "solution": "EARLY",
-   "annotationWithheld": {
-    "why": "Very old nobleman, head of MacDonald Yorkists — the stray word 'MacDonald' has run into the clue; EARL plus the head of Yorkists needs no such word and there is no crop to read the printed clue",
-    "clue": "Very old nobleman, head of MacDonald Yorkists",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very old",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "nobleman",
+       "at": 9,
+       "gives": "EARL",
+       "note": "an earl is a British nobleman ranking below a marquess"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head of",
+         "at": 19,
+         "note": "the head of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Yorkists",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An aged lord leads the York side in the Wars of the Roses.",
+     "walkthrough": "'Very old' seems to describe the nobleman, but the two must be separated. The Yorkists were one side in England's Wars of the Roses.",
+     "definitionFit": "Something from near the beginning of history is ancient, as in the first civilisations."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
    }
   },
   {

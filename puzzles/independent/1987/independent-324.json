@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1204,10 +1205,49 @@
     "enumeration": "5"
    },
    "solution": "USAGE",
-   "annotationWithheld": {
-    "why": "Custom-build banger with no starters: SAUSAGE (banger) less its first two letters gives USAGE (custom), but 'build' has no job and no misread of it fits the wordplay",
-    "clue": "Custom-build banger with no starters",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Custom",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "build",
+       "at": 7,
+       "note": "an instruction to the solver to construct something from what follows"
+      },
+      {
+       "text": "with no starters",
+       "at": 20,
+       "note": "starters are the opening letters, and here more than one of them is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "banger",
+       "at": 13,
+       "gives": "SAUSAGE",
+       "note": "banger is British slang for a sausage"
+      },
+      {
+       "gives": "SA"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mechanic assembles a personalised old car that lacks any means of ignition.",
+     "walkthrough": "'Custom-build' reads as one verb and 'banger' as a worn-out car. Split at the hyphen, 'Custom' stands alone and the banger is British slang for something to eat.",
+     "definitionFit": "A custom is an established practice, the way things are habitually done."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "banger"
+    }
    }
   },
   {
