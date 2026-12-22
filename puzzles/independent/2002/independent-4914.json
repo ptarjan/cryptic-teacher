@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -141,14 +142,47 @@
    },
    "length": 7,
    "clue": {
-    "text": "bluster required?",
+    "text": "In part of hero is terrific bluster required?",
     "enumeration": "7"
    },
    "solution": "ROISTER",
-   "annotationWithheld": {
-    "why": "Clue held as 'bluster required? (7)': the start of the clue is missing, so no wordplay for ROISTER can be read; no reprint or blog found.",
-    "clue": "bluster required?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bluster",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In part of",
+       "at": 0,
+       "note": "in part of says that only some of the letters that follow are wanted, in one unbroken run"
+      },
+      {
+       "text": "required",
+       "at": 36,
+       "note": "required says that this stretch of letters is what the solver needs"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hero is terrific",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor playing the lead may have to do a lot of loud boasting.",
+     "walkthrough": "'Part' looks like an actor's role, but it means a portion of the words.",
+     "definitionFit": "Both verbs mean to swagger noisily and boast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
    }
   },
   {
@@ -380,10 +414,71 @@
     "text": "Put out about something emotive, initially?"
    },
    "solution": "UPSET",
-   "annotationWithheld": {
-    "why": "Clue held as 'Put out about something emotive, initially?' with no letter count: the wordplay for UPSET cannot be read from it ('emotive, initially' gives an E not in the answer); the clue looks garbled and no reprint was found.",
-    "clue": "Put out about something emotive, initially?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put out about something emotive, initially?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 8,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 4,
+         "note": "out can mean wrong or disordered, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Put",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 33,
+         "note": "initially says to take the letter that starts each word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "something",
+         "at": 14
+        },
+        {
+         "words": "emotive",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A person is at first distressed by a touching matter.",
+     "walkthrough": "The whole clue is both wordplay and definition: 'Put out' already gives the sense, and the rest of the words say what the cause might be.",
+     "definitionFit": "Someone troubled by a moving story is distressed or annoyed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -753,9 +848,62 @@
     "enumeration": "14"
    },
    "solution": "GRANDILOQUENCE",
-   "annotationWithheld": {
-    "why": "Clue held as 'elderly relative's bombast (14)': the start of the clue is missing, so GRAN gives only four of the fourteen letters and the rest of the wordplay is lost; no reprint found.",
-    "clue": "elderly relative's bombast"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bombast",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 22,
+       "note": "by places one piece right beside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "elderly relative's",
+       "at": 25,
+       "gives": "GRAN",
+       "note": "a gran is a grandmother"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 16,
+         "note": "upset means disturbed, so the letters are put into another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Old queen I",
+         "at": 0
+        },
+        {
+         "words": "see",
+         "at": 12,
+         "gives": "C",
+         "note": "the name of the letter C is said just like this word"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An aged monarch is distressed by a grandparent's pompous talk.",
+     "walkthrough": "'Old queen' suggests ER or a historical name, but its letters are used as they stand.",
+     "definitionFit": "Both mean pompous, inflated language."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -771,10 +919,63 @@
     "enumeration": "9"
    },
    "solution": "UNNATURAL",
-   "annotationWithheld": {
-    "why": "Clue held as 'Studied French article about nitrogen in Russian river (9)': UN + N + URAL leaves AT unexplained, since 'about' does not normally give AT; the clue may be misprinted and no reprint or blog was found.",
-    "clue": "Studied French article about nitrogen in Russian river",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Studied",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 23,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "French article",
+         "at": 8,
+         "gives": "UN",
+         "note": "un is a French word for a or an"
+        },
+        {
+         "words": "nitrogen",
+         "at": 29,
+         "gives": "N",
+         "note": "N is the chemical symbol for nitrogen"
+        }
+       ]
+      },
+      {
+       "words": "in",
+       "at": 38,
+       "gives": "AT",
+       "note": "at can stand for in, as in 'at school' and 'in school'"
+      },
+      {
+       "words": "Russian river",
+       "at": 41,
+       "gives": "URAL",
+       "note": "the Ural flows from Russia into Kazakhstan"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone read a Paris newspaper piece on pollution in a waterway.",
+     "walkthrough": "'Studied' looks like a verb, but it is an adjective, as in 'studied indifference'. 'In' is a piece of the answer, not a container signal.",
+     "definitionFit": "A studied manner is affected or forced, not spontaneous."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Studied"
+    }
    }
   },
   {

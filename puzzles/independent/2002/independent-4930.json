@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -323,14 +324,70 @@
    },
    "length": 7,
    "clue": {
-    "text": "Marine creatures round a small island",
+    "text": "Marine creatures swimming until getting round a small island",
     "enumeration": "7"
    },
    "solution": "NAUTILI",
-   "annotationWithheld": {
-    "why": "Clue as held 'Marine creatures round a small island' (7): no parse of 'round a small island' gives the letters of NAUTILI, and a search of the exact text found no reprint; a word is likely misread or missing.",
-    "clue": "Marine creatures round a small island",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Marine creatures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "getting round",
+         "at": 32,
+         "note": "getting round something means surrounding it, so one piece goes outside another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "swimming",
+           "at": 17,
+           "note": "swimming suggests moving about in water, so these letters drift into a new order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "until",
+           "at": 26
+          }
+         ]
+        },
+        {
+         "words": "a",
+         "at": 46,
+         "gives": "A"
+        }
+       ]
+      },
+      {
+       "words": "small island",
+       "at": 48,
+       "gives": "I",
+       "note": "I is the abbreviation for island, its small form"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sea animals keep going in the water until they have circled an islet.",
+     "walkthrough": "'Getting round' takes in only the 'a'; the island is added at the end.",
+     "definitionFit": "These are molluscs with coiled, chambered shells that live in the ocean."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "swimming"
+    }
    }
   },
   {

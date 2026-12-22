@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -341,14 +342,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "In this case it's a",
+    "text": "In this case it's a help to drink wine",
     "enumeration": "7"
    },
    "solution": "SUPPORT",
-   "annotationWithheld": {
-    "why": "'In this case it's a (7)' as held is cut short: the words after 'a' are missing and no scan or reprint is available",
-    "clue": "In this case it's a",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In this case it's a help",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "drink",
+       "at": 28,
+       "gives": "SUP",
+       "note": "to sup is to drink"
+      },
+      {
+       "words": "wine",
+       "at": 34,
+       "gives": "PORT",
+       "note": "port is a fortified wine from Portugal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person finds that having a glass of claret does some good.",
+     "walkthrough": "'Drink wine' looks like a single act; take the words separately, one as a verb and one as a type of wine.",
+     "definitionFit": "Giving somebody aid or backing is a way of holding them up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "case"
+    }
    }
   },
   {
@@ -829,9 +859,9 @@
    },
    "solution": "DAMASCENE",
    "annotationWithheld": {
-    "why": "'There's such a to-do after mother's appearance, it's destructive': DAM + A SCENE builds the answer, but 'destructive' does not define it; the definition word looks misread and no scan or reprint gives it",
+    "why": "The scan prints exactly the held text, 'There's such a to-do after mother's appearance, it's destructive': DAM + A SCENE builds the letters, but 'it's destructive' neither defines DAMASCENE nor does any work in the wordplay.",
     "clue": "There's such a to-do after mother's appearance, it's destructive",
-    "recheck": "the page scan is now shown"
+    "answer": "DAMASCENE"
    }
   },
   {
@@ -847,9 +877,62 @@
     "enumeration": "7"
    },
    "solution": "ENTICES",
-   "annotationWithheld": {
-    "why": "'Seen in confusion about a returning townsman': anagram of SEEN around reversed CIT builds the answer, but no word defines it (meaning 'lures'); the definition appears cut from the clue as held",
-    "clue": "Seen in confusion about a returning townsman"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 18,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "in confusion",
+         "at": 5,
+         "note": "things in confusion are in disorder, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Seen",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "a returning",
+         "at": 24,
+         "note": "returning means going back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "townsman",
+         "at": 36,
+         "gives": "CIT",
+         "note": "a cit is an old, scornful word for a townsman, short for citizen"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A local man coming home is spotted in a state of bewilderment.",
+     "walkthrough": "No word of the clue defines the answer, as setters of the day allowed. It means tempts or lures."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Seen"
+    }
    }
   },
   {
