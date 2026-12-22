@@ -78,11 +78,17 @@
     "answer": "ROYALTY",
     "sure": 97,
     "flag": false
+   },
+   "24-down": {
+    "answer": "BILL",
+    "sure": 80,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1397,14 +1403,32 @@
    },
    "length": 4,
    "clue": {
-    "text": "Account increased by W-liam",
+    "text": "Account increased by William",
     "enumeration": "4"
    },
    "solution": "BILL",
-   "annotationWithheld": {
-    "why": "'Account increased by W-liam': the scan garbles the last word (probably William, giving a double definition of BILL), and 'increased by' then has no job, so it may be misread too",
-    "clue": "Account increased by W-liam",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Account increased by",
+      "at": 0,
+      "meaning": "what an account is increased by: a further invoice, adding to the sum owed"
+     },
+     {
+      "text": "William",
+      "at": 21,
+      "meaning": "a familiar short form of the man's name"
+     }
+    ],
+    "explanation": {
+     "surface": "A man called William has added to what is owed.",
+     "walkthrough": "'Increased by William' reads as one action; divide it before the name, and the first part describes what makes an account grow.",
+     "definitionFit": "An invoice adds to what a customer owes, and the same word is a pet form of a man's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "William"
+    }
    }
   },
   {
