@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -128,7 +129,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "He lost by a head does no doubt, but (three words)",
+    "text": "He lost by a head",
     "enumeration": "7,3,5",
     "separators": [
      {
@@ -142,10 +143,33 @@
     ]
    },
    "solution": "CHARLESTHEFIRST",
-   "annotationWithheld": {
-    "why": "Clue held as 'He lost by a head does no doubt, but (three words)': 'He lost by a head' defines the beheaded king, but 'does no doubt, but' is a fragment carried over from another clue and cannot be parsed",
-    "clue": "He lost by a head does no doubt, but (three words)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He lost by a head",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He lost by a head",
+       "at": 0,
+       "note": "to lose by a head is a narrow defeat on the racecourse, but this loser paid with his own head on the scaffold"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A racehorse or its rider was beaten by the narrowest of margins.",
+     "walkthrough": "In racing, a head is a winning margin. Here the loss is an execution: this king was beheaded in Whitehall in 1649.",
+     "definitionFit": "This Stuart king lost the Civil War and was then beheaded, so his defeat cost him a head."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -256,9 +280,62 @@
     "enumeration": "10"
    },
    "solution": "ASSISTANTS",
-   "annotationWithheld": {
-    "why": "Clue held as 'It's confused between a donkey and emmets': the wordplay ASS + IST (anagram of ITS) + ANTS gives the answer with no defining word, but 'and' is then a link word, which a wordplay-only clue cannot carry",
-    "clue": "It's confused between a donkey and emmets"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "between",
+       "at": 14,
+       "note": "something between two others has one of them on each side, so three pieces stand in a row"
+      },
+      {
+       "text": "and",
+       "at": 31,
+       "note": "this joins the last item to the row, so one more piece is added at the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a donkey",
+       "at": 22,
+       "gives": "ASS",
+       "note": "an ass is another name for a donkey"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confused",
+         "at": 5,
+         "note": "a confused thing is muddled, so the letters it applies to are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "It's",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "emmets",
+       "at": 35,
+       "gives": "ANTS",
+       "note": "emmet is an old dialect word for an ant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something bewildered cannot tell a donkey from some insects.",
+     "walkthrough": "Nothing in the clue defines the answer: every word belongs to the wordplay, as Times clues of the 1930s allowed. Emmets is a dialect word still heard in Cornwall."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "confused"
+    }
    }
   },
   {
@@ -366,14 +443,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "When a play is betaken the first part tween it does the second and emmets",
+    "text": "When a play is taken the first part it does the second",
     "enumeration": "7"
    },
    "solution": "OFFENDS",
-   "annotationWithheld": {
-    "why": "Clue held as 'When a play is betaken the first part tween it does the second and emmets': garbled OCR from several clues; no parse can be recovered",
-    "clue": "When a play is betaken the first part tween it does the second and emmets",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "When a play is taken the first part",
+       "at": 0,
+       "gives": "OFF",
+       "note": "a play that is withdrawn from the stage is said to be taken off"
+      },
+      {
+       "words": "it does the second",
+       "at": 36,
+       "gives": "ENDS",
+       "note": "a play whose run is over finishes, or ends"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drama has one part performed and then goes on to another.",
+     "walkthrough": "'The first part' and 'the second' are not acts of the play but the two halves of the answer, each filling a gap in the sentence. No word defines the whole."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
    }
   },
   {
@@ -561,17 +661,44 @@
    },
    "length": 8,
    "clue": {
-    "text": "Father'sembracing speaker (two a star",
-    "enumeration": "8",
-    "asPrinted": [
-     "(two"
-    ]
+    "text": "Father's embracing a star",
+    "enumeration": "8"
    },
    "solution": "DASTARDS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Father'sembracing speaker (two a star': OCR garbled; DA(STAR)DS seems meant but the words are broken",
-    "clue": "Father'sembracing speaker (two a star",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embracing",
+       "at": 9,
+       "note": "someone embracing another has their arms round them, so one piece goes round the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Father's",
+       "at": 0,
+       "gives": "DADS",
+       "note": "Dad's is an informal way to say Father's"
+      },
+      {
+       "words": "a star",
+       "at": 19,
+       "gives": "STAR",
+       "note": "the star is written as it stands, and its article adds no letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parent is hugging a famous performer.",
+     "walkthrough": "No word defines the answer, a habit of Times clues in the 1930s. The 'a' before 'star' is there only for the sentence and is not an extra letter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "star"
+    }
    }
   },
   {
@@ -703,14 +830,42 @@
    },
    "length": 5,
    "clue": {
-    "text": "It's cute to drop fatal \" consequences\"",
+    "text": "It's cute to drop an \"h\"",
     "enumeration": "5"
    },
    "solution": "CHUTE",
-   "annotationWithheld": {
-    "why": "Clue held as 'It's cute to drop fatal \" consequences\"': the end is a fragment from another clue, so the wordplay for the slide cannot be recovered",
-    "clue": "It's cute to drop fatal \" consequences\"",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "It's",
+       "at": 0,
+       "note": "'it' stands for the word wanted, which turns into what follows once the change is made"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cute",
+       "at": 5
+      },
+      {
+       "words": "to drop an \"h\"",
+       "at": 10,
+       "gives": "H",
+       "note": "the letter to be dropped is named outright, and the word wanted still has it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finds it charming when a speaker leaves the aitch off a word.",
+     "walkthrough": "Read it as a statement about the answer: take one letter away from it and 'cute' is left. No word defines the answer itself."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cute"
+    }
    }
   },
   {
