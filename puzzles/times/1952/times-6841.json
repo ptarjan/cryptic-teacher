@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -118,9 +119,30 @@
     "enumeration": "9"
    },
    "solution": "OSTRACISE",
-   "annotationWithheld": {
-    "why": "Cato' rises (anag.): the clue gives only anagram fodder (CATO RISES) and no definition, so no word defines OSTRACISE",
-    "clue": "Cato' rises (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "the standard abbreviation for anagram, telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cato' rises",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue gives only the letters and the label, a style The Times still used in the 1950s; nothing in it defines the word."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -250,14 +272,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "A risky: party.",
+    "text": "A risky party",
     "enumeration": "5"
    },
    "solution": "THIRD",
-   "annotationWithheld": {
-    "why": "A risky: party.: the clue as held is garbled (apparently a blank-filling clue for third-party risk) and no definition or wordplay can be read from it",
-    "clue": "A risky: party.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A risky party",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A risky party",
+       "at": 0,
+       "note": "in motor insurance, the policy covers risks to someone other than the insurer and the insured; that person is a numbered 'party'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The party is not a celebration but a person in a contract. British motorists must insure against injury to anyone besides themselves and the insurer.",
+     "definitionFit": "Insurance against harm to outsiders covers 'third-party risks', so this is the party linked with risk."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "party"
+    }
    }
   },
   {
@@ -370,10 +414,51 @@
     "enumeration": "5"
    },
    "solution": "REEDY",
-   "annotationWithheld": {
-    "why": "The Dee flows up in the railway: the wordplay R(EED)Y is clear, but no word of the clue as held defines REEDY ('The' looks like a misread of 'Thin' or similar)",
-    "clue": "The Dee flows up in the railway",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in says that one piece sits within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the railway",
+       "at": 20,
+       "gives": "RY",
+       "note": "Ry is an abbreviation for railway"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "flows up",
+         "at": 8,
+         "note": "in a down clue, flowing up means the letters run from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The Dee",
+         "at": 0,
+         "gives": "DEE",
+         "note": "the Dee is a river, and its name is used as it stands"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A river has burst its banks and is flooding the train tracks.",
+     "walkthrough": "Nothing in the clue defines the word; The Times of the 1950s allowed clues made of wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -449,9 +534,43 @@
     "enumeration": "9"
    },
    "solution": "LEISURELY",
-   "annotationWithheld": {
-    "why": "Cut the portrait painter ? I sure do: LE(I SURE)LY is clear, but the '?' and 'do' leave no word that defines LEISURELY in the clue as held",
-    "clue": "Cut the portrait painter ? I sure do"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Cut",
+       "at": 0,
+       "note": "to cut something is to open it up, so another piece can go inside"
+      },
+      {
+       "text": "do",
+       "at": 34,
+       "note": "'do' stands in for the verb already used, confirming who does the opening up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the portrait painter",
+       "at": 4,
+       "gives": "LELY",
+       "note": "Sir Peter Lely painted portraits at the court of Charles II"
+      },
+      {
+       "words": "I sure",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Asked whether they snub the artist, someone cheerfully admits it.",
+     "walkthrough": "The clue is a question and its reply: the reply tells you which words go into the painter. Nothing in the clue defines the adverb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cut"
+    }
    }
   },
   {
@@ -1194,13 +1313,66 @@
    },
    "length": 9,
    "clue": {
-    "text": "Hero loses his head catching' the taxi and all",
+    "text": "Hero loses his head catching the taxi and all",
     "enumeration": "9"
    },
    "solution": "CABALLERO",
-   "annotationWithheld": {
-    "why": "Hero loses his head catching' the taxi and all: CAB + ALL + (H)ERO gives the letters, but no clue word defines CABALLERO in the clue as held",
-    "clue": "Hero loses his head catching' the taxi and all"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 38,
+       "note": "and joins one piece to the next"
+      },
+      {
+       "text": "catching",
+       "at": 20,
+       "note": "catching the others means coming up behind them, so this piece goes last"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the taxi",
+       "at": 29,
+       "gives": "CAB",
+       "note": "a taxi is a cab"
+      },
+      {
+       "words": "all",
+       "at": 42
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "loses his head",
+         "at": 5,
+         "note": "the head of a word is its first letter, which is taken off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Hero",
+         "at": 0
+        },
+        {
+         "gives": "H"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A panicking champion runs for a cab along with everyone else.",
+     "walkthrough": "Nothing in the clue defines the Spanish gentleman; The Times of the 1950s allowed clues made of wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -1300,9 +1472,30 @@
     "enumeration": "9"
    },
    "solution": "DISPERSES",
-   "annotationWithheld": {
-    "why": "Press side (anag.): the clue gives only anagram fodder (PRESS SIDE) and no definition, so no word defines DISPERSES",
-    "clue": "Press side (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "the standard abbreviation for anagram, telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Press side",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue gives only the letters and the label, a style The Times still used in the 1950s; nothing in it defines the word."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]

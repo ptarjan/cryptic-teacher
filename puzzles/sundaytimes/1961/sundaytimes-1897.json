@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1182,14 +1183,55 @@
    },
    "length": 7,
    "clue": {
-    "text": "After the turn leave in Victoria.",
+    "text": "After the turn I leave in Victoria.",
     "enumeration": "7"
    },
    "solution": "BENDIGO",
-   "annotationWithheld": {
-    "why": "Clue held as 'After the turn leave in Victoria.': BEND (turn) + GO (leave) gives BENDGO; the I of BENDIGO has no clue word, so a word (probably 'I') looks lost in OCR, and no scan is held to confirm.",
-    "clue": "After the turn leave in Victoria.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Victoria",
+      "at": 23,
+      "note": "a place in the Australian state of Victoria"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "says that the pieces which come next in the clue follow this one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "turn",
+       "at": 10,
+       "gives": "BEND",
+       "note": "a bend in a road is a turn"
+      },
+      {
+       "words": "I",
+       "at": 15
+      },
+      {
+       "words": "leave",
+       "at": 17,
+       "gives": "GO",
+       "note": "to leave is to go"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A passenger gets off in a district of London once the vehicle has gone round the corner.",
+     "walkthrough": "'Victoria' suggests the London railway station, but it is the Australian state.",
+     "definitionFit": "It is an Australian city, famous for its gold rush, in the state of Victoria."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Victoria"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -117,14 +118,14 @@
    },
    "length": 5,
    "clue": {
-    "text": "0'Sir Christopher is possessive",
+    "text": "O Sir Christopher is possessive",
     "enumeration": "5"
    },
    "solution": "OWNER",
    "annotationWithheld": {
-    "why": "Clue held as \"0'Sir Christopher is possessive\": O + WREN rearranged gives the answer, but no word signals an anagram, and the OCR has mangled the opening.",
-    "clue": "0'Sir Christopher is possessive",
-    "recheck": "the page scan is now shown"
+    "why": "The scan prints 'O Sir Christopher is possessive (5)': O + WREN has the right letters in the wrong order, and no clue word signals rearranging letters that are themselves only implied.",
+    "clue": "O Sir Christopher is possessive",
+    "answer": "OWNER"
    }
   },
   {
@@ -179,9 +180,30 @@
     "enumeration": "9"
    },
    "solution": "REGULATOR",
-   "annotationWithheld": {
-    "why": "Clue held as \"Regal tour (anag.)\": an anagram of REGAL TOUR with no definition at all, so no definition can be marked.",
-    "clue": "Regal tour (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "the standard abbreviation for anagram, telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Regal tour",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue gives only the letters and the label, a style The Times still used in the 1950s; nothing in it defines the word."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -278,10 +300,34 @@
     "enumeration": "7"
    },
    "solution": "HUTMENT",
-   "annotationWithheld": {
-    "why": "Clue held as \"Mutt ! hen needs accommodation\": MUTT + HEN rearranges to the answer and 'accommodation' defines it, but no clue word signals the anagram; the OCR '!' may hide the original indicator.",
-    "clue": "Mutt ! hen needs accommodation",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "needs accommodation",
+      "at": 11,
+      "note": "the phrase points to the thing needed, a place to be housed"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Mutt ! hen",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dog and a hen are both looking for somewhere to live.",
+     "walkthrough": "The clue prints no signal that the letters must be rearranged, which was common in The Times of the 1950s.",
+     "definitionFit": "A group of huts provides housing, typically for soldiers in a camp."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Mutt"
+    }
    }
   },
   {
@@ -401,9 +447,9 @@
    },
    "solution": "RUNUP",
    "annotationWithheld": {
-    "why": "Clue held as \"Hoist (3,2)\": a bare definition with no wordplay or cryptic reading; it may be cut short by the OCR.",
+    "why": "Clue held as 'Hoist (3,2)', and the scan prints exactly that: a bare one-word definition with no wordplay and no cryptic reading to explain.",
     "clue": "Hoist",
-    "recheck": "the page scan is now shown"
+    "answer": "RUNUP"
    }
   },
   {
@@ -522,9 +568,9 @@
    },
    "solution": "EXPEL",
    "annotationWithheld": {
-    "why": "Clue held as \"Put out (5)\": a bare definition with no wordplay or cryptic reading; it may be cut short by the OCR.",
+    "why": "Clue held as 'Put out (5)', and the scan prints exactly that: a bare definition with no wordplay and no cryptic reading to explain.",
     "clue": "Put out",
-    "recheck": "the page scan is now shown"
+    "answer": "EXPEL"
    }
   },
   {

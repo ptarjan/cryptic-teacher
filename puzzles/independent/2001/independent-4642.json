@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -517,14 +518,61 @@
    },
    "length": 7,
    "clue": {
-    "text": "Rome rising to welcome person Monday such as this?",
+    "text": "Rome rising to welcome person such as this?",
     "enumeration": "7"
    },
    "solution": "EMPEROR",
-   "annotationWithheld": {
-    "why": "Clue as held 'Rome rising to welcome person Monday such as this? (7)': EMOR (Rome rising) needs PER inside it, and no reading of 'person Monday' gives PER; likely an OCR or setting fault, and no reprint found.",
-    "clue": "Rome rising to welcome person Monday such as this?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "such as this",
+      "at": 30,
+      "note": "points back to the whole clue: the kind of person described"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to welcome",
+       "at": 12,
+       "note": "to welcome someone is to take them in, so one piece admits another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 5,
+         "note": "in a down clue, rising means the letters are read from the bottom upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Rome",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "person",
+       "at": 23,
+       "gives": "PER",
+       "note": "per. is an abbreviation for person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The citizens of an ancient city stand up to greet an important visitor.",
+     "walkthrough": "The definition leans on the whole picture: this is someone for whom the Roman crowd would get to its feet.",
+     "definitionFit": "The ruler of ancient Rome is exactly the kind of person for whom its citizens would stand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rising"
+    }
    }
   },
   {
@@ -730,14 +778,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "Number",
+    "text": "Number 20 of 24",
     "enumeration": "5"
    },
    "solution": "THREE",
-   "annotationWithheld": {
-    "why": "Clue as held 'Number (5)' is a bare definition with no wordplay; it looks cut short (perhaps a cross-reference like 12-across), and no reprint or search gives the rest.",
-    "clue": "Number",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Number",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "20",
+       "at": 7,
+       "note": "the solution at 20 down is a word for a rearrangement of letters, so it acts as the signal here"
+      }
+     ],
+     "parts": [
+      {
+       "words": "of 24",
+       "at": 10,
+       "gives": "THERE",
+       "note": "24 is a cross-reference to the solution at 24 down, which means 'at that point'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It looks like a label on one item in a numbered set.",
+     "walkthrough": "The two figures are cross-references to other clues, not quantities. 12 across has the very same wording, but there 'Number' means something that numbs.",
+     "definitionFit": "It is a whole quantity, one more than two."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "20"
+    }
    }
   },
   {
