@@ -3,6 +3,7 @@
     old = page_archive.opened(".page-cache.tar", ids)   # cache_tar.sh pack pages; None when there is none (a cold cache)
     old.hash          # {id: page_cache.file_hash() of puzzles/<id>/index.html as archived}
     old.store()       # page_cache.load()'s answer, from the archived store
+    old.scratch(id)   # a held page's copy outside the tree, for one to be written once, with its new text
     old.write(ids)    # those pages, on disk: at once for the `ids` given above, by a second pass for others
     old.write_all()   # every one
 
@@ -13,10 +14,14 @@ unpacking of 6 s took 14 to 36. Here each page is hashed as it passes, and only 
 renders are written. The rest are the carried ones: tests/test_og_tags.js skips them (the nightly renders and checks
 every page), and the few the smoke test opens it takes out of the archive (tools/smoke/harness.js builtPage).
 """
+import atexit
+import os
 import pickle
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 from hashlib import sha256
 from pathlib import Path
 
@@ -62,6 +67,9 @@ def opened(tar, ids=()):
 class Archive:
     def __init__(self, tar, ids):
         self.tar, self.hash, self.held, self.pickled = tar, {}, {}, None
+        # For scratch(): in memory where there is such a place, and gone with the process that opened the archive.
+        self.folder = tempfile.mkdtemp(prefix="ct-page-", dir="/dev/shm" if os.path.isdir("/dev/shm") else None)
+        atexit.register(shutil.rmtree, self.folder, True)
         with subprocess.Popen(["zstd", "-dqc", str(tar)], stdout=subprocess.PIPE, bufsize=1 << 22) as zstd:
             for name, data in members(zstd.stdout):
                 if page := PAGE.fullmatch(name):
@@ -97,6 +105,15 @@ class Archive:
         if far:
             subprocess.run(["tar", "-xf", str(self.tar.resolve()), "-C", str(puzzle_paths.PUZZLE_DIR.parent), "-T", "-"],
                            input="\n".join(far), text=True, check=True)
+
+    def scratch(self, pid):
+        """A copy of a held page outside the tree, this process's one such file, for a reader that will write the
+        page's new text in its place; None for one not held."""
+        if pid not in self.held:
+            return None
+        at = Path(self.folder) / f"{os.getpid()}.html"
+        at.write_bytes(self.held[pid])
+        return at
 
     def write_all(self):
         self.write(self.hash)

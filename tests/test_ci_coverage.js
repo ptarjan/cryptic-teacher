@@ -143,7 +143,8 @@ assert(smokeJob.includes('CT_INDEX_HAND="$HOME/handed-index.tar" bash tools/ci_c
 // tools/smoke/harness.js); the pages job runs those. One without the other drops checks in silence.
 assert(/CT_SMOKE_PART: app\n/.test(smokeJob) && !/CT_SMOKE_PART=/.test(smokeJob),
   "the smoke job runs the smoke test but for its checks of the built pages");
-assert(/^\s*CT_SMOKE_PART=pages node tools\/smoke_test\.js \|\| fails\+=/m.test(pagesJob) && pagesJob.includes("tools/build_seo_pages.py --reuse-first"),
+assert(/^\s*CT_SMOKE_PART=pages node tools\/smoke_test\.js; \} > "\$t\/checks\.log" 2>&1 & checks=\$!\n/m.test(pagesJob) &&
+  /^\s*wait "\$checks" \|\| fails\+=/m.test(pagesJob) && pagesJob.includes("tools/build_seo_pages.py --reuse-first"),
   "the pages job builds the pages and runs the smoke test's checks of them");
 const sections = fs.readdirSync(path.join(ROOT, "tools/smoke")).filter((f) => f.endsWith(".js"))
   .map((f) => fs.readFileSync(path.join(ROOT, "tools/smoke", f), "utf8")).join("\n");

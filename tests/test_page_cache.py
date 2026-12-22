@@ -241,7 +241,12 @@ try:
         got = B.reused_from_store(0, k, B.rematched(k))
         if got[3] != found or got[5][1][5] != found or got[5][1][4] != now:
             sys.exit(f"test_page_cache: the {k} entry's indicators are {got[3]}, not {found}")
+    # A build that waits for its index matches the moved entries meanwhile, and only those.
+    B.match_ahead(B._PAGES[5])
+    if B._MATCHED != {"moved": want}:
+        sys.exit(f"test_page_cache: matched ahead {B._MATCHED}, not the moved entry's {want}")
 finally:
+    B._MATCHED.clear()
     B.indicator_lexicon, B._PAGES = real, None
 # /indicators/ lists only words with an example clue to click.
 real_roles = B.role_lexicon

@@ -255,7 +255,7 @@ const { ROOT, appSrc, assert, builtPage, fs, onPages, path, readBuilt } = T;
     "/learn/ points at /abbreviations/ rather than duplicating the table");
   assert(/href="[^"]*abbreviations\/"/.test(learn),
     "/learn/ links to the standalone glossary");
-  });
+  }, true);
 }
 
 // --- the grid measures its container, never the window ---

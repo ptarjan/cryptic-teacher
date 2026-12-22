@@ -77,10 +77,25 @@ const builtPage = (rel) => {
 const PART = T.PART = process.env.CT_SMOKE_PART || "all";
 if (!["all", "app", "pages"].includes(PART)) throw new Error(`CT_SMOKE_PART is app or pages, not ${PART}`);
 T.pageChecks = [];
-T.onPages = (name, check) => {
+// tests.yml starts the pages part while they are still being built, as the app's boot and the index take it 6 s:
+// CT_PAGES_READY names the file that is there once they are. What only reads pages, whatever the app does (`any`),
+// is left until the first check that cannot be, so that all the waiting is done at one place.
+const waiting = [];
+const pagesBuilt = () => {
+  const ready = process.env.CT_PAGES_READY;
+  const began = Date.now();
+  while (ready && !fs.existsSync(ready)) { watchdog.beat(); Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 50); }
+  if (ready) console.log(`(waited ${((Date.now() - began) / 1000).toFixed(1)} s for the pages, from ${process.uptime().toFixed(1)} s in)`);
+};
+T.onPages = (name, check, any) => {
   if (PART === "app") return;
-  check();
-  T.pageChecks.push(name);
+  waiting.push([name, check]);
+  if (PART === "pages" && any) return;
+  if (!T.pageChecks.length) pagesBuilt();
+  for (const [each, run] of waiting.splice(0)) {
+    run();
+    T.pageChecks.push(each);
+  }
 };
 
 // The DOM stub and the app boot live in tools/fake_dom.js, because

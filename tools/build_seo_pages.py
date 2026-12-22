@@ -3283,6 +3283,17 @@ def restamp(path, moved, check):
     return text
 
 
+#: The archive a bounded build reads last build's pages from, set by outputs() before its workers fork.
+_ARCHIVE = None
+
+
+def stored_copy(path):
+    """Where to read the stored page that belongs at `path`: there, or, for one a bounded build holds in memory and
+    has not written (page_archive), a scratch copy. Written to its place and then again with its new stamps, each of
+    the 4,000 waited for the disk to end the first write: up to 11 s of a push (run 51143070808)."""
+    return path if not _ARCHIVE or path.exists() else _ARCHIVE.scratch(path.parent.name) or path
+
+
 def reuse_page(i, apply=True):
     """(result, key, why) for puzzle page i of the solved list: `result` is the
     stored page's puzzle_page_job() result when every check passes (its key,
@@ -3311,14 +3322,19 @@ def reuse_page(i, apply=True):
             # need not read the page: an app.js edit moves every page's, and
             # their files were hashed here and then again by who took them on.
             why = f"asset:{series}"
-        elif page_cache.file_hash(path) == digest:
+        elif page_cache.file_hash(at := stored_copy(path)) == digest:
             reused, stale, why = True, False, None
+            if at != path and not moved:
+                _ARCHIVE.write([path.parent.name])
             if moved:
                 # Only a stamp moved: the stored page is the render with the
                 # old ?v= values, so the new ones are written into it.
-                text = restamp(path, moved, check)
+                text = restamp(at, moved, check or at != path)
                 if text is None:
                     return None, key, f"asset:{series}"
+                if at != path:
+                    path.parent.mkdir(exist_ok=True)
+                    path.write_bytes(text.encode("utf-8"))
                 digest = page_cache.text_hash(text)
                 asked = tuple((rel, _asset(rel)) for rel, _ in asked)
                 reused, stale, why = False, True, f"asset:{series}"
@@ -3347,8 +3363,36 @@ def reuse_verdict(i):
 def rematched(key):
     """The stored entry's candidates matched against a lexicon that moved since
     the entry was made, None when it did not."""
-    entry = _PAGES[5][key]
+    return matched_entry(_PAGES[5][key])
+
+
+def matched_entry(entry):
+    """rematched() of one stored entry."""
     return None if entry[4] == indicator_lexicon_hash() else indicator_found(entry[3])
+
+
+#: {store key: rematched() of it}, once match_ahead() has run: what carry_stale() then need not match itself.
+_MATCHED = {}
+
+
+def match_ahead(stored):
+    """Every stored entry matched against today's lexicon, into _MATCHED. No index is asked, so a build that waits
+    for one does it meanwhile: 100,000 pages took 12 s after the wait (run 51145360832)."""
+    keys = [key for key, entry in stored.items() if entry[4] != indicator_lexicon_hash()]
+    if not keys:
+        return
+    indicator_found([])  # the lexicon, read once, before the fork
+    global _TO_MATCH
+    _TO_MATCH = stored
+    _MATCHED.update(zip(keys, parallel.pmap(_matched_key, keys, chunksize=256)))
+
+
+#: The store match_ahead()'s workers read, there before the fork.
+_TO_MATCH = None
+
+
+def _matched_key(key):
+    return matched_entry(_TO_MATCH[key])
 
 
 def reused_from_store(i, key, again):
@@ -3474,7 +3518,11 @@ def carry_stale(missed, limit, first, on_disk):
     print(f"page cache: carrying {len(carry)} of {len(missed)} page(s) the code moved "
           f"(limit {limit}); the nightly renders them", file=sys.stderr)
     indicator_found([])  # the lexicon, read once, before the fork
-    again = parallel.pmap(rematched, [adoptable[i] for i in carry], chunksize=256)
+    late = [i for i in carry if adoptable[i] not in _MATCHED
+            and stored[adoptable[i]][4] != indicator_lexicon_hash()]
+    _MATCHED.update(zip((adoptable[i] for i in late),
+                        parallel.pmap(rematched, [adoptable[i] for i in late], chunksize=256)))
+    again = [_MATCHED.get(adoptable[i]) for i in carry]
     return {i: reused_from_store(i, adoptable[i], found) for i, found in zip(carry, again)}, render
 
 
@@ -3610,6 +3658,32 @@ def render_page(i, mark):
     return puz, text, blocks, found, file_facts, entry, mark
 
 
+def glossary_blocks(pages):
+    """{letters: [candidate]} for the letters the glossary has, over every page's own clue_blocks(): item 2 both of a
+    stored entry and of a puzzle_page_job() result."""
+    keys = {letters_of(k) for said in build_abbreviations.by_word().values() for k in said}
+    blocks = {}
+    for page in pages:
+        for key in page[2].keys() & keys:
+            blocks.setdefault(key, []).extend(page[2][key])
+    return blocks
+
+
+def best_found(results):
+    """{indicator: the best candidate for it} over every page's own indicator_found(), the first of equals."""
+    found = {}
+    for r in results:
+        for key, cand in r[3].items():
+            if key not in found or found[key][0] < cand[0]:
+                found[key] = cand
+    return found
+
+
+def glossary_puzzles(glossary):
+    """The ids of the puzzles the glossary page's words link into, each once."""
+    return [*dict.fromkeys(re.findall(r'[?]p=([^&"]+)&amp;c=', glossary))]
+
+
 def write_output(p, text, check):
     """Check one generated file and write it if it changed; whether it did."""
     assert_no_root_relative(p, text)
@@ -3620,6 +3694,68 @@ def write_output(p, text, check):
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(text, encoding="utf-8")
     return True
+
+
+def once():
+    """claim(path), which refuses a path claimed before."""
+    claimed = set()
+
+    def claim(p):
+        # Before the write for every page but the puzzle pages, whose paths
+        # are their ids and so cannot collide with each other.
+        if p in claimed:
+            raise SystemExit(f"{p.relative_to(ROOT)} is generated twice: two outputs "
+                             "claim one URL, and only one of them could be served")
+        claimed.add(p)
+    return claim
+
+
+def write_part(part, check):
+    """([(path, stale)], each kind of page's seconds, the page cards linked) of one part, its pages written.
+    A kind is the first part of a path under the site: where the step's "other pages" time goes."""
+    claim = once()
+    cards, done, spent, last = set(PAGE_CARDS), [], collections.Counter(), time.monotonic()
+    for p, text in part():
+        claim(p)
+        done.append((p, write_output(p, text, check)))
+        now = time.monotonic()
+        rel = p.relative_to(ROOT).parts
+        kind_of = rel[0] if rel[0] != "puzzles" or len(rel) < 3 else (
+            "puzzles/series" if rel[1] == "series" else "puzzles/<id>")
+        spent[kind_of] += now - last
+        last = now
+    return done, spent, {k: v for k, v in PAGE_CARDS.items() if k not in cards}
+
+
+def pages_of_index(stubs, check):
+    """write_part() of each of the three parts of the site that need the index alone, a process each: none reads what
+    another writes. outputs() runs this beside the puzzle pages and holds every path to theirs."""
+    if os.environ.get(INDEX_WAIT):
+        wait_for(INDEX_WAIT)
+    idx = index_json()
+    set_setters(idx)
+    meta = {p["id"]: p for p in idx["puzzles"]}
+
+    def lists():
+        yield from legacy_redirects(stubs)
+        live = meta.keys() | {p["id"] for p in idx.get("unlisted", [])}
+        derived = list(legacy_ids(stubs, live))
+        yield from derived
+        yield from renamed_ids_pages(stubs, live | {path.parent.name for path, _ in derived})
+        yield puzzle_paths.PUZZLE_DIR / "index.html", hub_page(idx)
+        yield from series_pages(idx)
+
+    def years():
+        yield from listing_pages(idx)
+        yield from setter_pages()
+
+    def labels():
+        yield ROOT / "learn" / "index.html", learn_page()
+        yield ROOT / "difficulty" / "index.html", difficulty_page(idx)
+        yield from label_pages(idx)
+        yield ROOT / "progress" / "index.html", progress_page(idx)
+
+    return [wait() for wait in [parallel.aside(write_part, part, check) for part in (lists, years, labels)]]
 
 
 def outputs(check=False, first=False, limit=None, first_ids=None):
@@ -3638,16 +3774,19 @@ def outputs(check=False, first=False, limit=None, first_ids=None):
     Pages are written as they are made and only their paths kept, because the
     site does not fit in memory: tens of thousands of puzzle pages.
     """
-    global _PAGES
+    global _PAGES, _ARCHIVE
     started = time.monotonic()
     solved = puzzles()
     stubs = [stub for _, stub in solved]
     neighbours = series_neighbours(stubs)
     took("the puzzle list", started)
+    # Begun before the stored pages are loaded: forked with those 5 GB in memory, whatever the two then touched was
+    # copied, and carrying the pages took 20 s, not 2 (lab run 51146552098).
+    apart = parallel.aside(pages_of_index, stubs, check)
     if os.environ.get(STORE_WAIT):
         os.environ["PAGE_STORE_MATCHED"] = wait_for(STORE_WAIT)
         took("the wait for the stored pages", started)
-    archive = None
+    archive = ahead = None
     if os.environ.get(PAGE_ARCHIVE):
         if not first or limit is None or check:
             raise SystemExit(f"{PAGE_ARCHIVE} goes with --reuse-first --render-limit: only those pages are written")
@@ -3669,15 +3808,21 @@ def outputs(check=False, first=False, limit=None, first_ids=None):
         # Of the code and the tracked files it names, none of which the index build writes (it restamps index.html).
         fp = page_cache.fingerprint()
         took("the page fingerprint", started)
+        if first:   # what else can be known of the stored pages without the index
+            none_can = page_cache.by_other_code(fp) or none_current(stored)
+            took("whether any is current", started)
+            if limit is not None and stored:
+                match_ahead(stored)
+                took("the stored indicators matched again", started)
+        if archive and stored:
+            # Nearly the pages this build's glossary will link, as it carries nearly every page the last one made.
+            ahead = parallel.aside(lambda: archive.write(
+                i for i in glossary_puzzles(abbreviations_page(glossary_blocks(stored.values()))) if i not in archive.held))
         wait_for(INDEX_WAIT)
         took("the wait for the index", started)
     first_ids = set(Path(first_ids).read_text(encoding="utf-8").split()) if first_ids else frozenset()
     idx = index_json()
-    if archive:   # pages the smoke test opens and this build does not make
-        plain = (p["id"] for p in idx["puzzles"] if not p.get("annotated") and p.get("hasSolutions") and "blog" not in p)
-        owed = parallel.aside(archive.write, [*itertools.islice(plain, 10)])   # degraded_open.js: the first
-    meta = {p["id"]: p for p in idx["puzzles"]}
-    # The whole-site copy checks go before any page is written, so a refusal writes nothing.
+    # The whole-site copy checks go before this process writes any page; a refusal ends the build.
     home = patch_homepage(idx)
     set_setters(idx)
     # The manifest is hand-written and generates nothing, but it is copy about
@@ -3685,30 +3830,55 @@ def outputs(check=False, first=False, limit=None, first_ids=None):
     # same rule as the pages that are generated.
     assert_names_all_papers("site.webmanifest",
                             (ROOT / "site.webmanifest").read_text(encoding="utf-8"), idx)
+    meta = {p["id"]: p for p in idx["puzzles"]}
+    claim = once()
+
+    claim(home[0])
+    yield home[0], write_output(*home, check)
+    if os.environ.get(HOME_READY):
+        Path(os.environ[HOME_READY]).touch()
     took("the index", started)
 
-    claimed = set()
+    def words():
+        glossary = abbreviations_page(glossary_blocks(results))
+        yield ROOT / "abbreviations" / "index.html", glossary
+        # Relative, like the puzzle pages: thousands of example links.
+        yield ROOT / "indicators" / "index.html", relative_links(indicators_page(best_found(results)), "../")
+        if archive:
+            opened_too(glossary_puzzles(glossary))
 
-    def claim(p):
-        # Before the write for every page but the puzzle pages, whose paths
-        # are their ids and so cannot collide with each other.
-        if p in claimed:
-            raise SystemExit(f"{p.relative_to(ROOT)} is generated twice: two outputs "
-                             "claim one URL, and only one of them could be served")
-        claimed.add(p)
+    def picks():
+        facts = [r[4] for r in results if r[4]["id"] in meta]
+        yield ROOT / "enjoyment" / "index.html", enjoyment_page(idx, facts)
+        secs = showcase.sections(facts)
+        yield ROOT / "showcase" / "index.html", showcase_page(secs, meta)
+        yield from showcase_list_pages(secs, meta)
+        yield from sitemaps(idx, [f"{BASE}/showcase/{slug}/"
+                                  for slug, *_, full in secs if full])
 
-    blocks, found, facts = {}, {}, []
+    def opened_too(ids):
+        """The puzzle pages the smoke test opens and this build carries, on disk: the clues the glossary links
+        (static_checks.js follows each) and the first puzzle with no hints (degraded_open.js). Those not written ahead
+        are taken from memory or made here: another pass through the archive takes longer than rendering a few."""
+        global _PAGES
+        plain = (p["id"] for p in idx["puzzles"] if not p.get("annotated") and p.get("hasSolutions") and "blog" not in p)
+        ids = [*ids, *itertools.islice(plain, 10)]
+        archive.write(i for i in ids if i in archive.held)
+        at = {stub["id"]: i for i, stub in enumerate(stubs)}
+        _PAGES = solved, neighbours, meta, check, fp, {}   # in this process alone: with nothing stored, each is rendered
+        made = [puzzle_page_job(at[i]) for i in ids if i in at and not (puzzle_paths.PUZZLE_DIR / i / "index.html").exists()]
+        print(f"build_seo_pages: {len(ids)} carried page(s) the smoke test opens, {len(made)} rendered for it", file=sys.stderr)
+
     if not os.environ.get(INDEX_WAIT):
         fp = page_cache.fingerprint()
         took("the page fingerprint", started)
+        if first:
+            none_can = page_cache.by_other_code(fp) or none_current(stored)
     if not fp:
         stored = {}
-    _PAGES = solved, neighbours, meta, check, fp, stored
+    _PAGES, _ARCHIVE = (solved, neighbours, meta, check, fp, stored), archive
     keep, reused, why = {}, 0, collections.Counter()
     if first:
-        none_can = page_cache.by_other_code(fp) or none_current(stored)
-        if archive:
-            owed()
         if archive and not none_can:
             archive.write_all()   # reuse_page() opens each page it asks about
         got, missed = reuse_first(len(solved), none_can)
@@ -3718,30 +3888,27 @@ def outputs(check=False, first=False, limit=None, first_ids=None):
             carried, missed = carry_stale(missed, limit, first_ids, on_disk)
             got.update(carried)
             took(f"carrying {len(carried)} page(s)", started)
-        if archive:
-            # To be restamped. One not held is of the `first_ids` or new, and is rendered: finding those ~60 took a
-            # second pass through the whole archive, 13 s beside a push's other work.
-            archive.write([stubs[i]["id"] for i in missed if stubs[i]["id"] in archive.held])
+        # Of an archive's pages, one not held is of the `first_ids` or new, and is rendered: finding those ~60 took a
+        # second pass through the whole archive, 13 s beside a push's other work.
         got.update(zip(missed, render_timed(missed)))
         took(f"the render of {len(missed)} page(s)", started)
         results = [got[j] for j in range(len(solved))]
     else:
         results = parallel.pmap(puzzle_page_job, range(len(solved)))
-    for path, stale, page_blocks, page_found, page_facts, kept in results:
+    if ahead:
+        ahead()
+        took("the wait for the pages the glossary links", started)
+    # The pages made of what the puzzle pages hold: that is gathered in their own processes, beside this one's walk.
+    made_of_pages = [parallel.aside(write_part, part, check) for part in (words, picks)]
+    for path, stale, *_, kept in results:
         if kept:
             reused += kept[2]
             keep[kept[0]] = kept[1]
             if kept[3]:
                 why[kept[3]] += 1
-        facts.append(page_facts)
-        for key, cands in page_blocks.items():
-            blocks.setdefault(key, []).extend(cands)
-        for key, cand in page_found.items():
-            if key not in found or found[key][0] < cand[0]:
-                found[key] = cand
         claim(path)
         yield path, stale
-    _PAGES = None
+    _PAGES = _ARCHIVE = None
     if fp:
         print(f"page cache: reused {reused} of {len(solved)} puzzle page(s)", file=sys.stderr)
         if why:
@@ -3759,67 +3926,12 @@ def outputs(check=False, first=False, limit=None, first_ids=None):
             took("the page store's save", started)
     took("the puzzle pages", started)
 
-    # The other pages in four parts of about the same work, a process each: none reads what another writes.
-    def lists():
-        yield from legacy_redirects(stubs)
-        live = meta.keys() | {p["id"] for p in idx.get("unlisted", [])}
-        derived = list(legacy_ids(stubs, live))
-        yield from derived
-        yield from renamed_ids_pages(stubs, live | {path.parent.name for path, _ in derived})
-        yield puzzle_paths.PUZZLE_DIR / "index.html", hub_page(idx)
-        yield from series_pages(idx)
-
-    def years():
-        yield from listing_pages(idx)
-        yield from setter_pages()
-
-    def words():
-        yield ROOT / "learn" / "index.html", learn_page()
-        glossary = abbreviations_page(blocks)
-        # The smoke test follows each of its links (static_checks.js).
-        linked = parallel.aside(archive.write, dict.fromkeys(re.findall(r'[?]p=([^&"]+)&amp;c=', glossary))) if archive else None
-        yield ROOT / "abbreviations" / "index.html", glossary
-        # Relative, like the puzzle pages: thousands of example links.
-        yield ROOT / "indicators" / "index.html", relative_links(indicators_page(found), "../")
-        yield ROOT / "difficulty" / "index.html", difficulty_page(idx)
-        yield from label_pages(idx)
-        if linked:
-            linked()
-
-    def picks():
-        yield ROOT / "enjoyment" / "index.html", enjoyment_page(idx, [f for f in facts if f["id"] in meta])
-        yield ROOT / "progress" / "index.html", progress_page(idx)
-        secs = showcase.sections(f for f in facts if f["id"] in meta)
-        yield ROOT / "showcase" / "index.html", showcase_page(secs, meta)
-        yield from showcase_list_pages(secs, meta)
-        yield from sitemaps(idx, [f"{BASE}/showcase/{slug}/"
-                                  for slug, *_, full in secs if full])
-        yield home
-
-    def write_part(part):
-        """([(path, stale)], each kind of page's seconds, the page cards linked) of one part, its pages written.
-        A kind is the first part of a path under the site: where the step's "other pages" time goes."""
-        cards, done, spent, last = set(PAGE_CARDS), [], collections.Counter(), time.monotonic()
-        for p, text in part():
-            claim(p)
-            done.append((p, write_output(p, text, check)))
-            now = time.monotonic()
-            rel = p.relative_to(ROOT).parts
-            kind_of = rel[0] if rel[0] != "puzzles" or len(rel) < 3 else (
-                "puzzles/series" if rel[1] == "series" else "puzzles/<id>")
-            spent[kind_of] += now - last
-            last = now
-        return done, spent, {k: v for k, v in PAGE_CARDS.items() if k not in cards}
-
-    spent, others = collections.Counter(), set()
-    for wait in [parallel.aside(write_part, part) for part in (lists, years, words, picks)]:
-        done, took_each, cards = wait()
+    spent = collections.Counter()
+    for done, took_each, cards in [*apart(), *(wait() for wait in made_of_pages)]:
         spent.update(took_each)
         PAGE_CARDS.update(cards)
         for p, stale in done:
-            if p in others:   # two parts claim it: write_part() saw only its own
-                raise SystemExit(f"{p.relative_to(ROOT)} is generated twice")
-            others.add(p)
+            claim(p)   # against the puzzle pages and the other parts: write_part() saw only its own
             yield p, stale
     print("build_seo_pages: other pages by kind: " + ", ".join(
         f"{k} {v:.1f}s" for k, v in spent.most_common(8)), file=sys.stderr)
@@ -3832,6 +3944,8 @@ def outputs(check=False, first=False, limit=None, first_ids=None):
 #: restored under, and one that ends once puzzles/index.json and the --first-ids file are written.
 STORE_WAIT = "CT_PAGE_STORE_WAIT"
 INDEX_WAIT = "CT_INDEX_WAIT"
+#: A file to make once index.html is written, before the puzzle pages: tests.yml starts the page checks then.
+HOME_READY = "CT_HOME_READY"
 #: And one that ends once nothing else is filling the disk. The store is 4.7 GB of objects; loaded while the index
 #: build's puzzle files were still being unpacked it took the memory their unwritten bytes were held in, and both
 #: went at the disk's speed: 24 to 63 s, not 5.

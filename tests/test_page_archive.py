@@ -38,6 +38,10 @@ with tempfile.TemporaryDirectory() as tmp:
     assert old.hash == {pid: sha256(body).hexdigest() for pid, body in PAGES.items()}
     assert old.store() == {"key": ("entry",)}
     assert not on_disk(), "a page was written that nothing asked for"
+    # A copy of one held, for the build to restamp: outside the tree, and of the others none.
+    copy = old.scratch("cryptic-0")
+    assert copy.read_bytes() == PAGES["cryptic-0"] and root not in copy.parents and not on_disk()
+    assert old.scratch("cryptic-3") is None and old.scratch("cryptic-9") is None
     # One handed over as it passed, one fetched by a second pass, one that is not archived.
     old.write(["cryptic-0", "cryptic-3", "cryptic-9"])
     assert on_disk() == {pid: PAGES[pid] for pid in ("cryptic-0", "cryptic-3")}, sorted(on_disk())

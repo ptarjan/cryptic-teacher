@@ -442,36 +442,39 @@ jobs:
       # Bounded: a code change re-renders the puzzles the smoke test is about to
       # sweep, new ones and the newest 4000; every other page stays as the deploy
       # wrote it and the nightly renders it (the og test skips those).
-      - name: Build the corpus index and the pages
+      # And what of the smoke test reads the pages (the `smoke` job runs all the rest of it) starts once index.html is
+      # there: it boots the app and reads the index beside the build, and waits for the pages where it opens the first.
+      - name: Build the corpus index and the pages, and check them
         run: |
           bash tools/cache_bg.sh wait restore rows passes-0 passes-1 passes-night
           t="$RUNNER_TEMP"
           # What it prints last names the code the restored pages were made by (page_cache.by_other_code).
           CT_PAGE_ARCHIVE=.page-cache.tar CT_PAGE_LOAD_WAIT="bash tools/cache_bg.sh wait restore shims" \
           CT_PAGE_STORE_WAIT="bash tools/cache_bg.sh wait restore pages heads cards >&2 && bash tools/cache_bg.sh output pages cache-matched-key" \
-          CT_INDEX_WAIT="until [ -e '$t/planned' ]; do sleep 0.1; done" \
+          CT_INDEX_WAIT="until [ -e '$t/planned' ]; do sleep 0.1; done" CT_HOME_READY="$t/home" \
             python3 tools/build_seo_pages.py --reuse-first --render-limit 4000 --first-ids "$t/first-ids" > "$t/pages.log" 2>&1 & pages=$!
           { until [ -e "$t/indexed" ]; do sleep 0.1; done
             node tools/smoke_run.js plan --cache "$HOME/smoke-push-0.json,$HOME/smoke-push-1.json,$HOME/smoke-night.json" --procs 8 --owed 8 --first "$t/changed-puzzles" > "$t/first-ids"
             touch "$t/planned"; } > "$t/plan.log" 2>&1 & plan=$!
-          # A half that fails stops the other, which would wait for it for ever.
-          trap 'kill $pages $plan 2>/dev/null || true' EXIT
+          export CT_PAGE_ARCHIVE=.page-cache.tar   # a page the build left packed is read from there
+          { until [ -e "$t/home" ]; do sleep 0.1; done
+            git status --porcelain > "$t/before"   # the index build restamped index.html
+            CT_PAGES_READY="$t/built" \
+            CT_SMOKE_PART=pages node tools/smoke_test.js; } > "$t/checks.log" 2>&1 & checks=$!
+          # A part that fails stops the others, which would wait for it for ever.
+          trap 'kill $pages $plan $checks 2>/dev/null || true' EXIT
           CT_INDEX_TAKE="$HOME/handed-index.tar" CT_INDEX_READY="$t/indexed" CT_SHIMS_WAIT="bash tools/cache_bg.sh wait restore shims" bash tools/ci_corpus_index.sh
           wait "$plan" || { cat "$t/plan.log"; echo "::error::the smoke test's plan failed"; exit 1; }
           rc=0; wait "$pages" || rc=$?
           cat "$t/pages.log"
-          exit "$rc"
-      # What of the smoke test reads the pages; the `smoke` job runs all the rest of it.
-      - name: Run the built-page checks and the social-card test
-        run: |
+          [ "$rc" = 0 ] || exit "$rc"
+          touch "$t/built"; echo "pages built at $(date +%T)"
           fails=()
-          before=$(git status --porcelain)   # the index build restamped index.html
-          node tests/test_og_tags.js > "$RUNNER_TEMP/og.log" 2>&1 & og=$!
-          export CT_PAGE_ARCHIVE=.page-cache.tar   # a page the build left packed is read from there
-          CT_SMOKE_PART=pages node tools/smoke_test.js || fails+=("tools/smoke_test.js, the built pages")
-          wait "$og" || fails+=("tests/test_og_tags.js")
-          cat "$RUNNER_TEMP/og.log"
-          if [ "$(git status --porcelain)" != "$before" ]; then git status --short | head -20; fails+=("a test left the working tree dirty"); fi
+          node tests/test_og_tags.js || fails+=("tests/test_og_tags.js")
+          echo "social cards checked at $(date +%T)"
+          wait "$checks" || fails+=("tools/smoke_test.js, the built pages")
+          cat "$t/checks.log"
+          if [ "$(git status --porcelain)" != "$(cat "$t/before")" ]; then git status --short | head -20; fails+=("a test left the working tree dirty"); fi
           if [ "${#fails[@]}" -gt 0 ]; then
             echo "FAILED: ${#fails[@]}"; printf '  - %s\n' "${fails[@]}"; exit 1
           fi
