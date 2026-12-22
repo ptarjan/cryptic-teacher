@@ -55,6 +55,41 @@ def workers():
     return cores
 
 
+def _tell(give, fn, args):
+    try:
+        out = True, fn(*args)
+    except BaseException as err:  # a refusal (SystemExit) is the caller's to raise again
+        out = False, err
+    give.send(out)
+    give.close()
+
+
+def aside(fn, *args):
+    """Start fn(*args) in a forked copy of this process and return a function that waits for it and gives
+    what it returned, or raises what it raised. For a long serial stretch beside another: what fn changes in
+    memory is lost, so it returns whatever the caller needs. Where pmap() would run serially, so does this."""
+    if workers() <= 1 or multiprocessing.current_process().daemon:
+        out = fn(*args)
+        return lambda: out
+    fork = multiprocessing.get_context("fork")
+    got, give = fork.Pipe(duplex=False)
+    child = fork.Process(target=_tell, args=(give, fn, args))
+    child.start()
+    give.close()
+
+    def wait():
+        try:
+            ok, out = got.recv()
+        except EOFError:
+            child.join()
+            raise RuntimeError(f"{fn.__name__} ended with no answer (exit {child.exitcode})") from None
+        child.join()
+        if not ok:
+            raise out
+        return out
+    return wait
+
+
 def pmap(fn, items, chunksize=64):
     global _FN
     items = list(items)
@@ -66,7 +101,8 @@ def pmap(fn, items, chunksize=64):
     # worker's collections then never walk it, and so never write to (copy) its pages.
     gc.freeze()
     try:
-        with multiprocessing.get_context("fork").Pool(n) as pool:
+        # A caller may run with the collector off (fetch_puzzle.reindex); its workers, thousands of items each, not.
+        with multiprocessing.get_context("fork").Pool(n, initializer=gc.enable) as pool:
             out = pool.map(_call, items, chunksize)
     finally:
         _FN = None

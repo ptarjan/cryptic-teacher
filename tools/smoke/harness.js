@@ -49,12 +49,25 @@ const nuxLine = (reg) => reg["spot-say"].textContent || reg["nux"].textContent;
 // command to run rather than an ENOENT stack trace from readFileSync: the path
 // alone does not tell anyone that the file is meant to be built, or by what.
 const readBuilt = (rel) => {
-  const file = path.join(ROOT, rel);
-  if (!fs.existsSync(file)) {
+  const page = builtPage(rel);
+  if (page === null) {
     console.error(`FAIL: ${rel} has not been built — run: python3 tools/build_seo_pages.py`);
     process.exit(1);
   }
-  return fs.readFileSync(file, "utf8");
+  return page;
+};
+
+// A built page's text, null when there is none. One the push's build carried from the last build may be in that
+// build's archive alone (CT_PAGE_ARCHIVE, tools/page_archive.py): a pass through it, seconds, so the build writes the
+// ones it knows are opened here.
+const builtPage = (rel) => {
+  const file = path.join(ROOT, rel);
+  if (fs.existsSync(file)) return fs.readFileSync(file, "utf8");
+  if (!process.env.CT_PAGE_ARCHIVE) return null;
+  const got = require("child_process").spawnSync("tar", ["-xOf", process.env.CT_PAGE_ARCHIVE, "--occurrence=1", rel],
+    { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 28 });
+  console.log(`(${rel} read from ${process.env.CT_PAGE_ARCHIVE}: exit ${got.status}, ${(got.stdout || "").length} characters)`);
+  return got.status === 0 ? got.stdout : null;
 };
 
 // The checks that read the built pages go through onPages(name, check), so that tests.yml can run
@@ -213,5 +226,5 @@ const rowHasNumber = (html, num) => html.includes(`data-number="${num}"`);
 
 Object.assign(T, { CTQuotes, EVENTS, LADDER, ROOT, appSrc, assert, beacons, canonicalLink, clueText,
   cpToIdx, defTexts, dismissNext, docListeners, document, entryId, fs, groupsOf, htmlEsc, numberOf,
-  nuxLine, panelHTML, path, piecesTold, pp, printedClue, readBuilt, registry, reported, rowHasNumber,
+  builtPage, nuxLine, panelHTML, path, piecesTold, pp, printedClue, readBuilt, registry, reported, rowHasNumber,
   rungTemplateProse, saveFromAnotherTab, settledWords, storage, stripTags, winListeners });

@@ -3,7 +3,7 @@
 // Part of tools/smoke_test.js: required in order, on the harness' shared object.
 "use strict";
 const T = require("./harness");
-const { ROOT, appSrc, assert, fs, onPages, path, readBuilt } = T;
+const { ROOT, appSrc, assert, builtPage, fs, onPages, path, readBuilt } = T;
 // --- the vendored decoder is the build vendor/README.md pins ---
 // A dependency nobody can diff is one nobody reads. The hash is written down in
 // prose next to the licence, and this is what stops the prose and the file
@@ -235,8 +235,7 @@ const { ROOT, appSrc, assert, fs, onPages, path, readBuilt } = T;
   const puzzleHtml = {};
   const dead = clueLinks.filter(([, id, frag]) => {
     if (!(id in puzzleHtml)) {
-      const f = path.join(ROOT, "puzzles", id, "index.html");
-      puzzleHtml[id] = fs.existsSync(f) ? fs.readFileSync(f, "utf8") : "";
+      puzzleHtml[id] = builtPage(`puzzles/${id}/index.html`) || "";
     }
     return !puzzleHtml[id].includes(`id="${frag}"`);
   });

@@ -79,12 +79,14 @@ Usage:
 
 import collections
 import functools
+import gc
 import hashlib
 import html
 import itertools
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 from datetime import date, datetime, timedelta
@@ -113,6 +115,7 @@ from fetch_puzzle import (  # one glob, one reader for every tool
     with_blog_facts)
 import puzzle_paths  # one puzzles/ for every tool
 import blog_store  # sidecar_of(): the blog-facts file beside a puzzle file
+import page_archive  # last build's pages, read without unpacking them all
 import page_cache  # last build's puzzle pages, reused when nothing moved
 import card_heads
 import annotation  # ABBR_ASKED: the abbreviation lookups a page re-checks
@@ -3423,10 +3426,10 @@ def reuse_first(n, none_can=False):
     return got, missed
 
 
-def disk_digest(i):
-    """The hash of puzzle page i's file on disk, None when there is none: what
+def page_digest(pid):
+    """The hash of a puzzle's page on disk, None when there is none: what
     a stored entry's digest says the page it describes is."""
-    return page_cache.file_hash(puzzle_paths.PUZZLE_DIR / _PAGES[0][i][1]["id"] / "index.html")
+    return page_cache.file_hash(puzzle_paths.PUZZLE_DIR / pid / "index.html")
 
 
 def budget_split(missed, ids, adoptable, first, limit):
@@ -3454,16 +3457,16 @@ def budget_split(missed, ids, adoptable, first, limit):
 CARRIED_FILE = ROOT / ".pages-carried.txt"
 
 
-def carry_stale(missed, limit, first):
+def carry_stale(missed, limit, first, on_disk):
     """(results, still_missed): a bounded build's carried pages, as the stored
     entry that wrote each file on disk describes it, and the indexes to render.
-    Writes CARRIED_FILE."""
+    `on_disk`: page_digest() of each page of the list. Writes CARRIED_FILE."""
     solved, _, _, _, _, stored = _PAGES
     by_digest = {entry[1]: key for key, entry in stored.items()}
     adoptable = {}
-    for i, digest in zip(missed, parallel.pmap(disk_digest, missed, chunksize=256)):
-        if digest in by_digest:
-            adoptable[i] = by_digest[digest]
+    for i in missed:
+        if on_disk[i] in by_digest:
+            adoptable[i] = by_digest[on_disk[i]]
     ids = [stub["id"] for _, stub in solved]
     render, carry = budget_split(missed, ids, adoptable, first, limit)
     CARRIED_FILE.write_text("".join(f"{ids[i]}\n" for i in carry), encoding="utf-8")
@@ -3618,7 +3621,7 @@ def write_output(p, text, check):
     return True
 
 
-def outputs(check=False, first=False, limit=None, first_ids=frozenset()):
+def outputs(check=False, first=False, limit=None, first_ids=None):
     """Every generated file as (path, stale): the puzzle pages first, written
     across the cores by puzzle_page_job(), then the rest, one at a time.
 
@@ -3626,7 +3629,7 @@ def outputs(check=False, first=False, limit=None, first_ids=frozenset()):
     process and sends only the rest to the workers (reuse_first); it is the
     deploy's fast path for a push that only added puzzles. `limit`
     (`--render-limit N`, with first) bounds the render: of the
-    pages whose key moved, those whose id is in `first_ids` and those with no
+    pages whose key moved, those whose id is in the file `first_ids` and those with no
     stored page on disk are rendered, then the newest up to N pages, and the
     rest stay as the last build wrote them (carry_stale), their facts read from
     the stored entry. That build's store is then not saved.
@@ -3635,9 +3638,42 @@ def outputs(check=False, first=False, limit=None, first_ids=frozenset()):
     site does not fit in memory: tens of thousands of puzzle pages.
     """
     global _PAGES
+    started = time.monotonic()
+    solved = puzzles()
+    stubs = [stub for _, stub in solved]
+    neighbours = series_neighbours(stubs)
+    took("the puzzle list", started)
+    if os.environ.get(STORE_WAIT):
+        os.environ["PAGE_STORE_MATCHED"] = wait_for(STORE_WAIT)
+        took("the wait for the stored pages", started)
+    archive = None
+    if os.environ.get(PAGE_ARCHIVE):
+        if not first or limit is None or check:
+            raise SystemExit(f"{PAGE_ARCHIVE} goes with --reuse-first --render-limit: only those pages are written")
+        # Handed over as they pass: the pages a build bounded so renders, and some for the new ones among them.
+        archive = page_archive.opened(os.environ[PAGE_ARCHIVE], [stub["id"] for stub in stubs[:limit + 500]])
+        took("the archive of the stored pages", started)
+    if os.environ.get(LOAD_WAIT):
+        wait_for(LOAD_WAIT)
+        took("the wait to load the store", started)
+    stored = archive.store() if archive else page_cache.load()
+    took("the page store's load", started)
+    # A bounded build asks this of every page it does not render, which is nearly all.
+    on_disk = None
+    if first and limit is not None and not check:
+        ids = [stub["id"] for stub in stubs]
+        on_disk = [archive.hash.get(i) for i in ids] if archive else parallel.pmap(page_digest, ids, chunksize=256)
+        took("the hashes of the stored pages", started)
+    if os.environ.get(INDEX_WAIT):
+        wait_for(INDEX_WAIT)
+        took("the wait for the index", started)
+    first_ids = set(Path(first_ids).read_text(encoding="utf-8").split()) if first_ids else frozenset()
     idx = index_json()
+    if archive:   # a second pass through it, beside what follows: the smoke test's puzzles, and the pages it opens
+        plain = (p["id"] for p in idx["puzzles"] if not p.get("annotated") and p.get("hasSolutions") and "blog" not in p)
+        owed = parallel.aside(archive.write, [*first_ids, *itertools.islice(plain, 10)])   # degraded_open.js: the first
     meta = {p["id"]: p for p in idx["puzzles"]}
-    # The whole-site copy checks go first, so a refusal writes nothing.
+    # The whole-site copy checks go before any page is written, so a refusal writes nothing.
     home = patch_homepage(idx)
     set_setters(idx)
     # The manifest is hand-written and generates nothing, but it is copy about
@@ -3645,10 +3681,7 @@ def outputs(check=False, first=False, limit=None, first_ids=frozenset()):
     # same rule as the pages that are generated.
     assert_names_all_papers("site.webmanifest",
                             (ROOT / "site.webmanifest").read_text(encoding="utf-8"), idx)
-    started = time.monotonic()
-    solved = puzzles()
-    stubs = [stub for _, stub in solved]
-    took("the puzzle list", started)
+    took("the index", started)
 
     claimed = set()
 
@@ -3663,18 +3696,25 @@ def outputs(check=False, first=False, limit=None, first_ids=frozenset()):
     blocks, found, facts = {}, {}, []
     fp = page_cache.fingerprint()
     took("the page fingerprint", started)
-    stored = page_cache.load() if fp else {}
-    took("the page store's load", started)
-    _PAGES = solved, series_neighbours(stubs), meta, check, fp, stored
+    if not fp:
+        stored = {}
+    _PAGES = solved, neighbours, meta, check, fp, stored
     keep, reused, why = {}, 0, collections.Counter()
     if first:
-        got, missed = reuse_first(len(solved), page_cache.by_other_code(fp) or none_current(stored))
+        none_can = page_cache.by_other_code(fp) or none_current(stored)
+        if archive:
+            owed()
+        if archive and not none_can:
+            archive.write_all()   # reuse_page() opens each page it asks about
+        got, missed = reuse_first(len(solved), none_can)
         took("the reuse check", started)
         CARRIED_FILE.unlink(missing_ok=True)
         if limit is not None and not check and fp:
-            carried, missed = carry_stale(missed, limit, first_ids)
+            carried, missed = carry_stale(missed, limit, first_ids, on_disk)
             got.update(carried)
             took(f"carrying {len(carried)} page(s)", started)
+        if archive:
+            archive.write([stubs[i]["id"] for i in missed])   # to be restamped, or compared with their render
         got.update(zip(missed, render_timed(missed)))
         took(f"the render of {len(missed)} page(s)", started)
         results = [got[j] for j in range(len(solved))]
@@ -3712,7 +3752,8 @@ def outputs(check=False, first=False, limit=None, first_ids=frozenset()):
             took("the page store's save", started)
     took("the puzzle pages", started)
 
-    def rest():
+    # The other pages in four parts of about the same work, a process each: none reads what another writes.
+    def lists():
         yield from legacy_redirects(stubs)
         live = meta.keys() | {p["id"] for p in idx.get("unlisted", [])}
         derived = list(legacy_ids(stubs, live))
@@ -3720,14 +3761,25 @@ def outputs(check=False, first=False, limit=None, first_ids=frozenset()):
         yield from renamed_ids_pages(stubs, live | {path.parent.name for path, _ in derived})
         yield puzzle_paths.PUZZLE_DIR / "index.html", hub_page(idx)
         yield from series_pages(idx)
+
+    def years():
         yield from listing_pages(idx)
+        yield from setter_pages()
+
+    def words():
         yield ROOT / "learn" / "index.html", learn_page()
-        yield ROOT / "abbreviations" / "index.html", abbreviations_page(blocks)
+        glossary = abbreviations_page(blocks)
+        # The smoke test follows each of its links (static_checks.js).
+        linked = parallel.aside(archive.write, dict.fromkeys(re.findall(r'[?]p=([^&"]+)&amp;c=', glossary))) if archive else None
+        yield ROOT / "abbreviations" / "index.html", glossary
         # Relative, like the puzzle pages: thousands of example links.
         yield ROOT / "indicators" / "index.html", relative_links(indicators_page(found), "../")
         yield ROOT / "difficulty" / "index.html", difficulty_page(idx)
         yield from label_pages(idx)
-        yield from setter_pages()
+        if linked:
+            linked()
+
+    def picks():
         yield ROOT / "enjoyment" / "index.html", enjoyment_page(idx, [f for f in facts if f["id"] in meta])
         yield ROOT / "progress" / "index.html", progress_page(idx)
         secs = showcase.sections(f for f in facts if f["id"] in meta)
@@ -3736,21 +3788,54 @@ def outputs(check=False, first=False, limit=None, first_ids=frozenset()):
         yield from sitemaps(idx, [f"{BASE}/showcase/{slug}/"
                                   for slug, *_, full in secs if full])
         yield home
-    # Each kind of page's seconds, by the first part of its path under the
-    # site: which of them the step's "other pages" time goes to.
-    spent, last = collections.Counter(), time.monotonic()
-    for p, text in rest():
-        claim(p)
-        yield p, write_output(p, text, check)
-        now = time.monotonic()
-        rel = p.relative_to(ROOT).parts
-        kind_of = rel[0] if rel[0] != "puzzles" or len(rel) < 3 else (
-            "puzzles/series" if rel[1] == "series" else "puzzles/<id>")
-        spent[kind_of] += now - last
-        last = now
+
+    def write_part(part):
+        """([(path, stale)], each kind of page's seconds, the page cards linked) of one part, its pages written.
+        A kind is the first part of a path under the site: where the step's "other pages" time goes."""
+        cards, done, spent, last = set(PAGE_CARDS), [], collections.Counter(), time.monotonic()
+        for p, text in part():
+            claim(p)
+            done.append((p, write_output(p, text, check)))
+            now = time.monotonic()
+            rel = p.relative_to(ROOT).parts
+            kind_of = rel[0] if rel[0] != "puzzles" or len(rel) < 3 else (
+                "puzzles/series" if rel[1] == "series" else "puzzles/<id>")
+            spent[kind_of] += now - last
+            last = now
+        return done, spent, {k: v for k, v in PAGE_CARDS.items() if k not in cards}
+
+    spent, others = collections.Counter(), set()
+    for wait in [parallel.aside(write_part, part) for part in (lists, years, words, picks)]:
+        done, took_each, cards = wait()
+        spent.update(took_each)
+        PAGE_CARDS.update(cards)
+        for p, stale in done:
+            if p in others:   # two parts claim it: write_part() saw only its own
+                raise SystemExit(f"{p.relative_to(ROOT)} is generated twice")
+            others.add(p)
+            yield p, stale
     print("build_seo_pages: other pages by kind: " + ", ".join(
         f"{k} {v:.1f}s" for k, v in spent.most_common(8)), file=sys.stderr)
     took("the other pages", started)
+
+
+#: Commands to wait on, for a build started before what it needs is there (tests.yml starts it beside the index
+#: build): one that ends once last build's pages and the card heads are unpacked, and prints the key they were
+#: restored under, and one that ends once puzzles/index.json and the --first-ids file are written.
+STORE_WAIT = "CT_PAGE_STORE_WAIT"
+INDEX_WAIT = "CT_INDEX_WAIT"
+#: And one that ends once nothing else is filling the disk. The store is 4.7 GB of objects; loaded while the index
+#: build's puzzle files were still being unpacked it took the memory their unwritten bytes were held in, and both
+#: went at the disk's speed: 24 to 63 s, not 5.
+LOAD_WAIT = "CT_PAGE_LOAD_WAIT"
+#: Last build's pages as the archive they were cached in, not unpacked (page_archive.py), for a bounded build.
+PAGE_ARCHIVE = "CT_PAGE_ARCHIVE"
+
+
+def wait_for(env):
+    """Run the command env variable `env` holds; the last line it printed. One that fails ends the build."""
+    out = subprocess.run(os.environ[env], shell=True, check=True, stdout=subprocess.PIPE, text=True).stdout
+    return (out.strip().splitlines() or [""])[-1]
 
 
 def took(what, since):
@@ -3917,10 +4002,19 @@ def option(argv, name):
         raise SystemExit(f"{name} takes a value")
 
 
+def write_home(idx):
+    """index.html as a full build leaves it, from the index: all the smoke test needs of a page build, which
+    the index build does for it while it writes the index (fetch_puzzle.INDEX_HOME)."""
+    write_output(*patch_homepage(idx), False)
+
+
 def main():
-    if "--home" in sys.argv:  # index.html alone, as a full build leaves it (tests.yml's smoke job)
-        write_output(*patch_homepage(index_json()), False)
+    if "--home" in sys.argv:  # index.html alone, as a full build leaves it
+        write_home(index_json())
         return 0
+    # The page store and the puzzle list are millions of objects that live to the end, and each full collection
+    # walked every one: a loop over the 111,000 puzzles that takes a tenth of a second took five.
+    gc.disable()
     check = "--check" in sys.argv
     # Each file is compared, written and dropped as it is made; only the paths
     # are kept, for orphans().
@@ -3928,9 +4022,8 @@ def main():
     limit, first_ids = option(sys.argv, "--render-limit"), option(sys.argv, "--first-ids")
     if limit is not None and not (limit.isdigit() and "--reuse-first" in sys.argv):
         raise SystemExit("--render-limit takes a page count, and goes with --reuse-first")
-    ids = set(Path(first_ids).read_text(encoding="utf-8").split()) if first_ids else frozenset()
     for p, changed in outputs(check, first="--reuse-first" in sys.argv,
-                              limit=None if limit is None else int(limit), first_ids=ids):
+                              limit=None if limit is None else int(limit), first_ids=first_ids):
         files.add(p)
         if changed:
             stale.append(p)

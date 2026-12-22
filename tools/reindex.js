@@ -60,6 +60,18 @@ function newest(dir, keep) {
   return at;
 }
 
+// CI's runs of many scripts after one index build (tools/run_scripts.py, tools/smoke_run.js) ask staleReason() once,
+// when the index is there, and hand every script the answer as the times of the very files it was asked of:
+// ~1.5 CPU s in each of ~40 processes went on listing and stat-ing the same ~220,000 files. An index written
+// since has other times and is asked about again. What a script leaves changed in the tree is run_scripts.py's
+// own check, at the end.
+const CHECKED = "CT_INDEX_CHECKED";
+const writtenAt = () => ["index.json", "idx/head-live.json"].map((f) => {
+  try { return fs.statSync(path.join(PUZZLES, f)).mtimeMs; } catch (e) { return 0; }
+});
+// For the environment of the scripts to come: {} when the index is stale, and each then says so itself.
+const checked = () => (staleReason() === null ? { [CHECKED]: writtenAt().join() } : {});
+
 /* Is the index on disk already the index this rebuild would write?
 
    True only when every input is OLDER than the output, which is what makes the
@@ -85,11 +97,10 @@ function newest(dir, keep) {
    the manifest but not the shims cannot load a puzzle, and that is what this
    catches. */
 function staleReason({ shims = true } = {}) {
-  const out = ["index.json", "idx/head-live.json"].map((f) => {
-    try { return fs.statSync(path.join(PUZZLES, f)).mtimeMs; } catch (e) { return 0; }
-  });
+  const out = writtenAt();
   const builtAt = Math.min(out[0], out[1]);
   if (!builtAt) return "puzzles/index.json or puzzles/idx/head-live.json is missing";
+  if (process.env[CHECKED] === out.join()) return null;
 
   try {
     const src = scanPuzzles();
@@ -189,4 +200,4 @@ function scoped(ids) {
       env: Object.assign({}, process.env, { CT_REINDEX_IDS: ids.join(",") }) });
 }
 
-module.exports = { reindex, scoped };
+module.exports = { reindex, scoped, checked };

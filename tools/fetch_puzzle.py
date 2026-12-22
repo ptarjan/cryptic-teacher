@@ -3943,15 +3943,46 @@ def plain_reindex_allowed():
 
 
 def reindex():
-    """_reindex(), with the corpus listed once for its three maps."""
-    with puzzle_paths.holding():
+    """_reindex(), with the corpus listed once for its three maps, and the cycle collector off: every row
+    lives until the index is written, and each full collection walked them all."""
+    import row_cache
+    with puzzle_paths.holding(), row_cache._collector_off():
         return _reindex()
 
 
 #: The command that ends once the browser's puzzle files (the shims) are in puzzles/, set where they are still
 #: being unpacked when the reindex starts (tools/ci_corpus_index.sh). Only the index's own rows read or write a
-#: shim, so the difficulty rows and the view digests, half the work of a warm run, are done before it is asked.
+#: shim, so the view digests are done before it is asked, and the ratings, which need no shim and no row of the
+#: index, are made in a process of their own beside the wait and the rows.
 SHIMS_WAIT = "CT_SHIMS_WAIT"
+#: A file to make once the index is written, for a page build started beside this run (build_seo_pages.INDEX_WAIT).
+INDEX_READY = "CT_INDEX_READY"
+#: Set, the site's front page is brought up to the index beside its writing (build_seo_pages.write_home), for a
+#: job that builds no other page.
+INDEX_HOME = "CT_INDEX_HOME"
+
+
+def _write_home(index):
+    import build_seo_pages   # its import is a second or two: in this process, not the one that writes
+    build_seo_pages.write_home(index)
+
+
+def _views_first():
+    """The corpus listing and every view's digest, which the ratings and the index's rows both start from:
+    read before the two part, so neither makes them again (puzzle_paths.snapshot)."""
+    import puzzle_integrity
+    import view_digest
+    view_digest.digests(puzzle_files(), puzzle_integrity.listing())
+
+
+def _badges():
+    """_scores(), each rating cut to what a row of the index says of it."""
+    ratings, snitch = _scores()
+    return {pid: _badge(r) for pid, r in ratings.items()}, snitch
+
+
+def _badge(rating):
+    return {k: rating[k] for k in ("band", "index", "percentile", "basis")}
 
 
 def _scores(scoped=False):
@@ -3986,11 +4017,13 @@ def _reindex():
     # a scoped index carries none.
     only = {i for i in os.environ.get("CT_REINDEX_IDS", "").split(",") if i}
     _phase("start")
+    import parallel
     import row_cache
     scored = None
     if os.environ.get(SHIMS_WAIT) and not only:
-        scored = _scores()
-        _phase("difficulty, before the shims")
+        _views_first()
+        _phase("view digests, before the shims")
+        scored = parallel.aside(_badges)
         subprocess.run(os.environ[SHIMS_WAIT], shell=True, check=True, stdout=sys.stderr)
         _phase("waiting for the shims")
     if only:
@@ -4003,8 +4036,9 @@ def _reindex():
                                  max_miss=None if full_reindex_allowed() else FULL_SCAN_MISSES)
         except row_cache.TooManyMisses as err:
             raise SystemExit(f"refusing a local full scan: {err}.\n{FULL_SCAN_ADVICE}")
-    ratings, snitch = scored or _scores(scoped=bool(only))
-    _phase("rows and difficulty")
+    _phase("rows")
+    ratings, snitch = scored() if scored else _scores(scoped=bool(only))
+    _phase("difficulty, or the wait for it")
 
     big = puzzle_tags.big_grids([(row["id"], row["series"], row.pop("area")) for row in puzzles])
     import renamed_ids
@@ -4019,12 +4053,7 @@ def _reindex():
         rating = ratings.get(row["id"])
         # Absent for puzzles with too little to go on — an unrated puzzle
         # shows no badge rather than a made-up one.
-        row["difficulty"] = rating and {
-            "band": rating["band"],
-            "index": rating["index"],
-            "percentile": rating["percentile"],
-            "basis": rating["basis"],
-        }
+        row["difficulty"] = rating and _badge(rating)
         # What solvers said of it; no key where they said too little.
         if row["id"] in joy:
             row["joy"] = joy[row["id"]]
@@ -4091,9 +4120,14 @@ def _reindex():
     if not only:
         index["build"] = index_build()
     _phase("tags, reprints, order")
+    home = parallel.aside(_write_home, index) if os.environ.get(INDEX_HOME) else None
     write_index(index)
+    if home:
+        home()
     if not only:  # every row made or reused with the shim it hashed: none left unchecked
         (puzzle_paths.PUZZLE_DIR / LAZY_SHIMS).unlink(missing_ok=True)
+    if os.environ.get(INDEX_READY):
+        Path(os.environ[INDEX_READY]).touch()
     _phase("write")
     return index
 
@@ -4619,11 +4653,13 @@ def write_index(index):
     the sum of the rows' `famHits`, never a count kept in a file. A scoped
     index (CT_REINDEX_IDS) counts only its own puzzles."""
     index["clueTypes"] = clue_types.with_counts(index["puzzles"] + index["unlisted"])
+    # The progressive index beside it (tools/index_idx.py): build output too, made while the whole one is.
+    import index_idx
+    import parallel
+    split = parallel.aside(index_idx.write, index, puzzle_paths.PUZZLE_DIR)
     compact = json.dumps(index, ensure_ascii=False, separators=COMPACT)
     (puzzle_paths.PUZZLE_DIR / "index.json").write_text(compact + "\n", encoding="utf-8")
-    # The progressive index beside it (tools/index_idx.py): build output too.
-    import index_idx
-    index_idx.write(index, puzzle_paths.PUZZLE_DIR)
+    split()
     # index.html is left alone: it is tracked and stored unstamped, and the
     # deploy workflow stamps its own checkout. A stamp written here would dirty
     # every tree that reindexed, the main checkout included, and a dirty main

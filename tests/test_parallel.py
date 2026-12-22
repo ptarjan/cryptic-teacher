@@ -43,6 +43,30 @@ _, status = os.wait()
 check("niced: the idle cores (load rounded up), and a serial pmap's results", 0, os.waitstatus_to_exitcode(status))
 check("pmap matches the serial loop", [x * x for x in range(500)], par.pmap(abs, [x * x for x in range(500)], chunksize=8))
 
+
+# aside(): the answer of a process of its own, and what it raised; a caller waiting on one that was killed is told.
+os.environ["CT_JOBS"] = "2"
+wait = par.aside(lambda n: (os.getpid(), list(range(n))), 200000)
+pid, out = wait()
+check("aside runs beside the caller and gives the whole answer", (True, 200000), (pid != os.getpid(), len(out)))
+
+
+def refuse():
+    raise SystemExit("no paper may be named")
+
+
+for name, fn, want in (("a refusal", refuse, "SystemExit no paper may be named"),
+                       ("a death", lambda: os._exit(9), "RuntimeError <lambda> ended with no answer (exit 9)")):
+    wait = par.aside(fn)
+    try:
+        got = wait()
+    except BaseException as err:
+        got = f"{type(err).__name__} {err}"
+    check(f"aside passes on {name}", want, got)
+os.environ["CT_JOBS"] = "1"
+check("one core: aside runs in this process", os.getpid(), par.aside(os.getpid)())
+del os.environ["CT_JOBS"]
+
 if fails:
     print("\n".join("FAIL: " + f for f in fails))
     raise SystemExit(1)

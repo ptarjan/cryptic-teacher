@@ -19,6 +19,7 @@ run, and OUT gets the scripts that passed, one per line. A script that fails
 here needs something this checkout lacks (the corpus, the index, the pages).
 """
 import argparse
+import json
 import os
 import re
 import shlex
@@ -117,6 +118,8 @@ class Turns:
             status, out = done.returncode, done.stdout
         except OSError as err:
             status, out = 127, str(err)
+        if status == 0:
+            os.environ.update(index_checked())
         with self.turn:
             self.log = f"::group::the index build ({time.monotonic() - began:.0f}s, exit {status})\n{out.rstrip()}\n::endgroup::"
             self.page = page_bytes()
@@ -148,6 +151,15 @@ class Turns:
                 self.late.append(item)
             self.turn.notify_all()
             return not retry
+
+
+def index_checked():
+    """tools/reindex.js checked(): the index just built, asked once whether it is current, for every script after."""
+    ask = "process.stdout.write(JSON.stringify(require('./tools/reindex.js').checked()))"
+    try:
+        return json.loads(subprocess.run(["node", "-e", ask], cwd=ROOT, check=True, capture_output=True, text=True).stdout)
+    except (OSError, ValueError, subprocess.CalledProcessError):
+        return {}   # no answer: each script asks
 
 
 def page_bytes():

@@ -45,7 +45,7 @@ function run(dir, opt) {
   fs.mkdirSync(dir, { recursive: true });
   const procs = +opt.procs || 4;
   const [shard, shards] = (opt.shard || "0/1").split("/").map(Number);
-  const children = [];
+  const children = [], checked = require("./reindex").checked();
   const timer = +opt.deadline > 0 ? setTimeout(() => {
     console.log(`(smoke: ${opt.deadline} s is up, stopping the slices still running)`);
     for (const c of children) c.kill("SIGKILL");
@@ -58,7 +58,7 @@ function run(dir, opt) {
     const profiled = opt.profile ? ["--cpu-prof", "--cpu-prof-interval", "2000", `--cpu-prof-dir=${dir}`, "-r", path.join(__dirname, "smoke_profile.js")] : [];
     const child = spawn(process.execPath, ["--max-old-space-size=3000", ...profiled, path.join(__dirname, "smoke_test.js")], {
       stdio: ["ignore", fd, fd],
-      env: { ...process.env, CI: "1", CI_SLICE: `${i}/${shards * procs}`, CT_CACHE: opt.cache || "",
+      env: { ...process.env, ...checked, CI: "1", CI_SLICE: `${i}/${shards * procs}`, CT_CACHE: opt.cache || "",
         CT_OWED: opt.owed || "25", CT_DEADLINE: opt.deadline || "", CT_FIRST: opt.first || "", CT_RESULTS_OUT: out },
     });
     children.push(child);
