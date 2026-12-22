@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1253,14 +1254,50 @@
    },
    "length": 8,
    "clue": {
-    "text": "Nymph in the hill at the following times: bull fight",
+    "text": "Nymph in the hill at the bull-fight",
     "enumeration": "8"
    },
    "solution": "TOREADOR",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Nymph in the hill at the following times: bull fight'. OREAD in TOR gives the answer, but 'following times:' looks like stray text from a neighbouring column, the definition 'bull fight' does not mean a bullfighter, and no page image exists to read the true wording.",
-    "clue": "Nymph in the hill at the following times: bull fight",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at the bull-fight",
+      "at": 18,
+      "note": "this says where he is found, so it points to a person who performs there"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the hill",
+       "at": 9,
+       "gives": "TOR",
+       "note": "a tor is a rocky hill, a word used in south-west England"
+      },
+      {
+       "words": "Nymph",
+       "at": 0,
+       "gives": "OREAD",
+       "note": "an oread is a mountain nymph in Greek myth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mythical maiden on high ground watches a Spanish spectacle.",
+     "walkthrough": "A tor is a rocky hill, as on Dartmoor in south-west England, and the nymph is aptly one of the mountain kind.",
+     "definitionFit": "He is the performer found in the ring, facing the bull."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
