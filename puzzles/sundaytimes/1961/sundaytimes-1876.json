@@ -119,11 +119,22 @@
     "answer": "THETHAMESONFIRE",
     "sure": 99,
     "flag": false
+   },
+   "15-across": {
+    "answer": "SCANDAL",
+    "sure": 99,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "EMERGENCES",
+    "sure": 96,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -776,14 +787,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "\"Love and tea.\" (Fielding.)",
+    "text": "\"Love and —— are the best sweeteners of tea.\" (Fielding.)",
     "enumeration": "7"
    },
    "solution": "SCANDAL",
-   "annotationWithheld": {
-    "why": "Clue held as '\"Love and tea.\" (Fielding.)': the middle of the quotation ('Love and scandal are the best sweeteners of tea') is missing, including the blank the solver fills.",
-    "clue": "\"Love and tea.\" (Fielding.)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Love and —— are the best sweeteners of tea",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Love and —— are the best sweeteners of tea",
+       "at": 1,
+       "note": "a quotation with a gap: besides romance, what kind of talk about other people's misdeeds makes a tea party enjoyable?"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wit gives his recipe for making a cup of tea more agreeable.",
+     "walkthrough": "The line is from Henry Fielding's comedy Love in Several Masques. The sweetener is the conversation, not sugar.",
+     "definitionFit": "Fielding's line says gossip about other people's disgrace makes tea-drinking pleasant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sweeteners"
+    }
    }
   },
   {
@@ -1000,14 +1034,37 @@
    },
    "length": 10,
    "clue": {
-    "text": "As made by débutantes (not pres necessities).",
+    "text": "As made by débutantes (not pressing necessities).",
     "enumeration": "10"
    },
    "solution": "EMERGENCES",
-   "annotationWithheld": {
-    "why": "Clue held as 'As made by débutantes (not pres necessities)': the bracket is cut short, probably 'not pressing necessities' (EMERGENCES, not EMERGENCIES), and no scan confirms the words.",
-    "clue": "As made by débutantes (not pres necessities).",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As made by débutantes (not pressing necessities)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "As made by débutantes (not pressing necessities)",
+       "at": 0,
+       "note": "débutantes were young women coming out into society; the bracket warns against a very similar word that means urgent situations"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Young society women are making things that nobody urgently needs.",
+     "walkthrough": "Débutantes 'came out' when they were formally presented to society. The bracket rules out the lookalike word with one more letter, which means crises.",
+     "definitionFit": "A débutante's formal entry into society is a coming out, and several of them make several."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pressing"
+    }
    }
   },
   {

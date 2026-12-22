@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -438,9 +439,47 @@
     "enumeration": "5"
    },
    "solution": "CABOT",
-   "annotationWithheld": {
-    "why": "'No company is attached to a rise in tobacco': TOBACCO less CO, reversed, gives CABOT, but no clue word defines the answer",
-    "clue": "No company is attached to a rise in tobacco"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "a rise in",
+       "at": 26,
+       "note": "in a down answer, a rise means the letters are read from the bottom to the top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "No company is attached to",
+         "at": 0,
+         "note": "no company attached means the usual abbreviation for company is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tobacco",
+         "at": 36
+        },
+        {
+         "gives": "CO"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Not one business is linked with an increase in the price of tobacco.",
+     "walkthrough": "Nothing in the clue defines the answer, the surname of the navigator John who sailed from Bristol to North America in 1497."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rise"
+    }
    }
   },
   {
@@ -456,10 +495,38 @@
     "enumeration": "5"
    },
    "solution": "TONAL",
-   "annotationWithheld": {
-    "why": "'Toenail that is missing': TOENAIL less IE gives TONAL, but no clue word defines the answer",
-    "clue": "Toenail that is missing",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "that is missing",
+       "at": 8,
+       "note": "'that is' shortens to i.e., and missing says those two letters are left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Toenail",
+       "at": 0
+      },
+      {
+       "gives": "I"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Part of somebody's foot has been lost.",
+     "walkthrough": "The two letters to drop are not side by side, and they do not stand in the order of the abbreviation. Nothing in the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "that"
+    }
    }
   },
   {
@@ -605,9 +672,31 @@
     "enumeration": "9"
    },
    "solution": "EMBRASURE",
-   "annotationWithheld": {
-    "why": "'Amber sure (anag.)': the anagram gives EMBRASURE, but no clue word defines the answer",
-    "clue": "Amber sure (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "anag. is the setter's plain label for an anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Amber sure",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Amber is certain about something.",
+     "walkthrough": "Nothing in the clue defines the answer, an opening in a castle wall or parapet for firing through."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -883,9 +972,62 @@
     "enumeration": "7"
    },
    "solution": "DYNAMIC",
-   "annotationWithheld": {
-    "why": "'Many turn up among detectives': MANY in CID, reversed, gives DYNAMIC, but no clue word defines the answer",
-    "clue": "Many turn up among detectives"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 13,
+       "note": "among means in the middle of, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 10,
+         "note": "in a down answer, up means the letters are read from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "detectives",
+         "at": 19,
+         "gives": "CID",
+         "note": "the CID, or Criminal Investigation Department, is the detective branch of a British police force"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 5,
+         "note": "to turn is to face the other way, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Many",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A large number of people arrive in a group of police investigators.",
+     "walkthrough": "'Turn up' reads as one phrase, and both the outer and the inner piece run upwards. 'Many' gives its own letters. Nothing in the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Many"
+    }
    }
   },
   {
@@ -1027,9 +1169,32 @@
     "enumeration": "5"
    },
    "solution": "HYTHE",
-   "annotationWithheld": {
-    "why": "'Part of the old smithy the poet described': HYTHE is in 'smithy the', but no clue word clearly defines the answer",
-    "clue": "Part of the old smithy the poet described"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Part of",
+       "at": 0,
+       "note": "part of means only a portion of the words that follow is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the old smithy the poet described",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One section of the blacksmith's forge in a well-known poem.",
+     "walkthrough": "The poem is Longfellow's 'The Village Blacksmith'. Nothing in the clue defines the answer, a town on the coast of Kent in England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Part"
+    }
    }
   },
   {
@@ -1045,9 +1210,38 @@
     "enumeration": "5"
    },
    "solution": "HOIST",
-   "annotationWithheld": {
-    "why": "'I am among many': I in HOST gives HOIST, but no clue word defines the answer",
-    "clue": "I am among many"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "am among",
+       "at": 2,
+       "note": "to be among things is to be in the middle of them, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "many",
+       "at": 11,
+       "gives": "HOST",
+       "note": "a host is a great number"
+      },
+      {
+       "words": "I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker is just one person in a crowd.",
+     "walkthrough": "'I' looks like the speaker but gives its own letter. Nothing in the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "I"
+    }
    }
   },
   {
