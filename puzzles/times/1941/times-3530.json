@@ -60,7 +60,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1112,14 +1113,50 @@
    },
    "length": 3,
    "clue": {
-    "text": "You may see her in",
+    "text": "You may see her in 11",
     "enumeration": "3"
    },
    "solution": "ANN",
-   "annotationWithheld": {
-    "why": "'You may see her in' as held: the clue is cut short after 'in', so the words that place the woman (A-N, probably ANN) are missing.",
-    "clue": "You may see her in",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "her",
+      "at": 12,
+      "note": "her stands for a woman, and the clue wants that woman's name"
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "You may see",
+       "at": 0,
+       "note": "you may see something by looking closely, so the wanted letters are there to be spotted"
+      },
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in says that the wanted letters lie inside a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "11",
+       "at": 19,
+       "gives": "MANNISH",
+       "note": "the number sends you to the word entered at 11 across, an adjective for a woman who resembles a man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You might catch sight of a certain woman at number eleven.",
+     "walkthrough": "'11' is not a house or an hour: it is a cross-reference to 11 across, so that light has to be solved first.",
+     "definitionFit": "The pronoun stands for a female person, and this is a common girl's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "11"
+    }
    }
   },
   {

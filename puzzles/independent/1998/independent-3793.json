@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -237,7 +238,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "I groped about, having a F",
+    "text": "I groped about, having a look inside for rodent",
     "enumeration": "7,3",
     "separators": [
      {
@@ -247,10 +248,61 @@
     ]
    },
    "solution": "PRAIRIEDOG",
-   "annotationWithheld": {
-    "why": "Clue as held: 'I groped about, having a F (7,3)'. The text is cut short after 'F': the words giving the other letters and the definition are missing.",
-    "clue": "I groped about, having a F",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rodent",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "having",
+       "at": 16,
+       "note": "having means holding, so one piece holds another"
+      },
+      {
+       "text": "inside",
+       "at": 30,
+       "note": "inside says that a piece goes within the rest"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 9,
+         "note": "about can mean here and there, so the letters are scattered into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I groped",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "a look",
+       "at": 23,
+       "gives": "AIR",
+       "note": "an air is a person's look or manner"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone fumbles around in the dark, peering in for a rat or mouse.",
+     "walkthrough": "'Look' is a noun here, the look someone has about them, not a glance.",
+     "definitionFit": "This burrowing animal of the North American plains is a ground squirrel, despite its canine name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "look"
+    }
    }
   },
   {
@@ -545,14 +597,62 @@
    },
    "length": 8,
    "clue": {
-    "text": "\u0000across the columns put in some water, and knocked back",
+    "text": "Sweet type of medication put in some water, and knocked back",
     "enumeration": "8"
    },
    "solution": "LOLLIPOP",
-   "annotationWithheld": {
-    "why": "Clue as held: 'across the columns put in some water, and knocked back (8)'. The start is lost and replaced by stray words: the definition and the words giving PILL (inside POOL, all turned back) are missing.",
-    "clue": "\u0000across the columns put in some water, and knocked back",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sweet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "knocked back",
+       "at": 48,
+       "note": "knocked back means sent in the opposite direction, so everything built so far is read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "put in",
+         "at": 25,
+         "note": "put in tells you to place one piece within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "some water",
+         "at": 32,
+         "gives": "POOL",
+         "note": "a pool is a small body of water"
+        },
+        {
+         "words": "type of medication",
+         "at": 6,
+         "gives": "PILL",
+         "note": "a pill is a form in which medicine is taken"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sugary medicine is dissolved in water and swallowed in one go.",
+     "walkthrough": "'Knocked back' suggests gulping down a drink. 'Sweet' looks like an adjective but is a noun: in Britain a sweet is a piece of candy.",
+     "definitionFit": "In Britain a sweet is a piece of candy, and this one comes on a stick."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sweet"
+    }
    }
   },
   {
@@ -1387,18 +1487,60 @@
    },
    "length": 8,
    "clue": {
-    "text": "Shy, squirming in irrita-",
+    "text": "Shy, squirming in irritation, revealing body shape",
     "enumeration": "8",
-    "asPrinted": [
-     "irrita-"
-    ],
     "countFrom": "grid"
    },
    "solution": "PHYSIQUE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Shy, squirming in irrita- (8)'. The text is cut short at a line-break hyphen: the rest of 'irritation' (PIQUE) and the whole definition are missing.",
-    "clue": "Shy, squirming in irrita-",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "body shape",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in tells you to place one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "irritation",
+       "at": 18,
+       "gives": "PIQUE",
+       "note": "pique is a feeling of irritation or wounded pride"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "squirming",
+         "at": 5,
+         "note": "squirming is twisting about, so the letters wriggle into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Shy",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bashful person wriggles with annoyance, showing off their figure.",
+     "definitionFit": "Someone's build or figure is the form and size of their body."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shy"
+    }
    }
   }
  ]
