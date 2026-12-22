@@ -43,7 +43,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1528,14 +1529,66 @@
    },
    "length": 6,
    "clue": {
-    "text": "Arrive in style after dropping 21 the French would be bright",
+    "text": "Arrive in style after dropping the French would be bright",
     "enumeration": "6"
    },
    "solution": "STARRY",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Arrive in style after dropping 21 the French would be bright'. ARR (arrive) in STY(LE) less LE gives STARRY, but '21' (ALTER, or an OCR misread) has no job and no scan is available to check it.",
-    "clue": "Arrive in style after dropping 21 the French would be bright",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bright",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "after dropping",
+         "at": 16,
+         "note": "to drop something is to let it go, so letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "style",
+         "at": 10
+        },
+        {
+         "words": "the French",
+         "at": 31,
+         "gives": "LE",
+         "note": "le is a French word for the"
+        }
+       ]
+      },
+      {
+       "words": "Arrive",
+       "at": 0,
+       "gives": "ARR",
+       "note": "arr is the abbreviation for arrive in transport timetables"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Making a grand entrance once rid of those Gallic companions would be clever.",
+     "walkthrough": "'the French' is not the people: it asks for a French word for 'the'.",
+     "definitionFit": "A sky full of points of light is a shining one, and eyes may shine in the same way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   }
  ]

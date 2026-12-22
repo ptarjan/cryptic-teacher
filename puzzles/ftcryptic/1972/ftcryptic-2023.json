@@ -73,7 +73,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1139,14 +1140,47 @@
    },
    "length": 7,
    "clue": {
-    "text": "On top of the world Jean is audibly concerned health",
+    "text": "On top of the world Jean is audibly concerned with health",
     "enumeration": "7"
    },
    "solution": "HYGIENE",
-   "annotationWithheld": {
-    "why": "Held as 'On top of the world Jean is audibly concerned health': HIGH + JEAN sounds like HYGIENE, but a word is missing between 'concerned' and 'health', so the definition is incomplete",
-    "clue": "On top of the world Jean is audibly concerned health",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "concerned with health",
+      "at": 36,
+      "note": "the answer is a noun for the practice that has this concern"
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "HYGIENE",
+     "indicators": [
+      {
+       "text": "audibly",
+       "at": 28,
+       "note": "audibly means the words are taken as they sound, not as they are spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "On top of the world Jean",
+       "at": 0,
+       "gives": "HIGHJEAN",
+       "note": "someone on top of the world is high, and Jean keeps her own name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Elated as she is, Jean can be heard worrying about her wellbeing.",
+     "walkthrough": "The name is said with a soft first letter, just as in the middle of the answer.",
+     "definitionFit": "Keeping clean to prevent disease is a branch of medical care."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "top"
+    }
    }
   },
   {
