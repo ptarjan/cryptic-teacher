@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1311,14 +1312,54 @@
    },
    "length": 5,
    "clue": {
-    "text": "Bachelor's regiment sword…",
+    "text": "Bachelor's lifted regiment sword…",
     "enumeration": "5"
    },
    "solution": "SABRE",
-   "annotationWithheld": {
-    "why": "Clue as held: \"Bachelor's regiment sword…\". RE (Royal Engineers) is 'regiment', but the first three letters, SAB, need BA'S turned round (or AB with the S moved to the front) and no word of the clue signals that; an indicator seems to be missing, there is no scan, and a search of the exact text found no other print.",
-    "clue": "Bachelor's regiment sword…",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sword",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "lifted",
+         "at": 11,
+         "note": "in a down entry, lifted means the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Bachelor's",
+         "at": 0,
+         "gives": "BAS",
+         "note": "a BA is a Bachelor of Arts, and the 's adds its S"
+        }
+       ]
+      },
+      {
+       "words": "regiment",
+       "at": 18,
+       "gives": "RE",
+       "note": "RE stands for the Royal Engineers, part of the British Army"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unmarried man's army unit has had its ceremonial weapon stolen or raised.",
+     "definitionFit": "It is a cavalry weapon with a curved blade, and a lighter version is used in fencing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bachelor's"
+    }
    }
   },
   {

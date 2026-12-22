@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -503,17 +504,41 @@
    },
    "length": 5,
    "clue": {
-    "text": "See series isner",
-    "enumeration": "5",
-    "asPrinted": [
-     "isner"
-    ]
+    "text": "See series is certainly not a winner",
+    "enumeration": "5"
    },
    "solution": "LOSER",
-   "annotationWithheld": {
-    "why": "Clue held as 'See series isner': garbled OCR. LO + SER is likely but the defining words are lost ('isner' is the remains of a longer phrase) and no scan is available.",
-    "clue": "See series isner",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "certainly not a winner",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "See",
+       "at": 0,
+       "gives": "LO",
+       "note": "lo is an old word telling someone to look or see"
+      },
+      {
+       "words": "series",
+       "at": 4,
+       "gives": "SER"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone advises watching a television series that is sure to be a flop.",
+     "definitionFit": "In any contest, the one who is beaten has definitely not come first."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "See"
+    }
    }
   },
   {
@@ -1115,14 +1140,48 @@
    },
    "length": 7,
    "clue": {
-    "text": "Seeing kinsman brings delight",
+    "text": "Seeing kinsman losing head brings delight",
     "enumeration": "7"
    },
    "solution": "ELATION",
-   "annotationWithheld": {
-    "why": "Clue held as 'Seeing kinsman brings delight': RELATION must lose its first letter, but no word as held signals that; 'Seeing' is probably an OCR remnant of a longer word such as 'Beheading', and no scan is available.",
-    "clue": "Seeing kinsman brings delight",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "delight",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "losing head",
+       "at": 15,
+       "note": "the head of a word is its first letter, and losing it means that letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "kinsman",
+       "at": 7,
+       "gives": "RELATION",
+       "note": "a kinsman is a relation, a member of the family"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Watching a family member being beheaded, or panicking, gives somebody pleasure.",
+     "walkthrough": "The grisly picture is only spelling: the head that goes is a first letter.",
+     "definitionFit": "Both words name a feeling of great joy or high spirits."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "head"
+    }
    }
   },
   {
