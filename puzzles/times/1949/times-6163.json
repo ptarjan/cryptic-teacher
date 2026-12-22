@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -65,7 +66,6 @@
      "definitionFit": "Read as a phrase, the two words describe a life with worry at no cost, an untroubled state."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -113,7 +113,6 @@
      "definitionFit": "The metal's compounds give a classic deep blue pigment used by painters and potters."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "blues"
@@ -154,7 +153,6 @@
      "definitionFit": "Historically the parish incumbent entitled to the full tithes bore this title, unlike a vicar."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -172,9 +170,55 @@
     "enumeration": "7"
    },
    "solution": "FLEMISH",
-   "annotationWithheld": {
-    "why": "Insert a slice of lemon in the fish (7): wordplay gives F(LEM)ISH, but no clue word defines FLEMISH",
-    "clue": "Insert a slice of lemon in the fish"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Insert",
+       "at": 0,
+       "note": "to insert is to put one thing into another"
+      },
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in shows that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the fish",
+       "at": 27,
+       "gives": "FISH",
+       "note": "the general word is used just as printed, with 'the' only as its article"
+      },
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "a slice of",
+         "at": 7,
+         "note": "a slice is a piece cut from a whole, so only part of the word is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lemon",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook is told to garnish the seafood with some citrus.",
+     "walkthrough": "Nothing in the clue defines the answer, which describes the people and language of northern Belgium."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "slice"
+    }
    }
   },
   {
@@ -190,9 +234,32 @@
     "enumeration": "4"
    },
    "solution": "ERIN",
-   "annotationWithheld": {
-    "why": "Found in an extinct monster in the Pacific (4): ERIN is hidden in 'monster in', but nothing defines ERIN (Ireland is not in the Pacific)",
-    "clue": "Found in an extinct monster in the Pacific"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Found in",
+       "at": 0,
+       "note": "found in says that the letters are already there, in a run inside the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an extinct monster in the Pacific",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Remains turn up inside a prehistoric sea creature in the ocean.",
+     "walkthrough": "Nothing in the clue defines the answer, a poetic name for Ireland, which is nowhere near the Pacific."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Found"
+    }
    }
   },
   {
@@ -208,9 +275,39 @@
     "enumeration": "6"
    },
    "solution": "SMITES",
-   "annotationWithheld": {
-    "why": "A little one in a ship (6): wordplay gives S(MITE)S, but no clue word defines SMITES",
-    "clue": "A little one in a ship"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in shows that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a ship",
+       "at": 16,
+       "gives": "SS",
+       "note": "SS stands for steamship, as in the names of vessels"
+      },
+      {
+       "words": "A little one",
+       "at": 0,
+       "gives": "MITE",
+       "note": "a mite is a small child"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small child is aboard a vessel.",
+     "walkthrough": "Nothing in the clue defines the answer, which means strikes hard."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -258,7 +355,6 @@
      "definitionFit": "A marshal is a high-ranking military officer, as in field marshal."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -311,7 +407,6 @@
      "definitionFit": "Taormina is a sunny Sicilian resort where a holidaymaker might well acquire a suntan."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -350,7 +445,6 @@
      "definitionFit": "Sheepish means bashful or awkwardly embarrassed, a trait the essayist's surname might suggest."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -369,9 +463,32 @@
     "enumeration": "8"
    },
    "solution": "BACTERIA",
-   "annotationWithheld": {
-    "why": "What can one get out of this? A car I bet (8): BACTERIA rearranges to 'a car I bet', but no clue word defines BACTERIA",
-    "clue": "What can one get out of this? A car I bet"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "What can one get out of this",
+       "at": 0,
+       "note": "it asks what can be made from the letters that follow, so they are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A car I bet",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gambler wonders what profit there is, and guesses at a motor vehicle.",
+     "walkthrough": "The question is an instruction to the solver. Nothing in the clue defines the answer, which means microscopic organisms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "get"
+    }
    }
   },
   {
@@ -383,14 +500,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "Most people in it wish to ane",
+    "text": "Most people in it wish to get out",
     "enumeration": "6"
    },
    "solution": "GROOVE",
-   "annotationWithheld": {
-    "why": "Most people in it wish to ane (6): the OCR text is garbled at 'ane' and no scan or reprint gives the word",
-    "clue": "Most people in it wish to ane",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Most people in it wish to get out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Most people in it wish to get out",
+       "at": 0,
+       "note": "the place is a figurative one, a dull routine that people long to escape"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nearly everyone inside some unpleasant place is keen to escape.",
+     "walkthrough": "It sounds like a prison; the thing people are stuck in is a habit.",
+     "definitionFit": "Someone stuck in a rut of dull routine usually longs to escape from it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -436,7 +576,6 @@
      "definitionFit": "Interim as an adverb is an old use meaning in the meantime."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "late"
@@ -456,9 +595,52 @@
     "enumeration": "6"
    },
    "solution": "LEONID",
-   "annotationWithheld": {
-    "why": "Noise turns to a lion (6): wordplay gives LEO + NID (DIN turned), but no clue word defines LEONID",
-    "clue": "Noise turns to a lion"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 12,
+       "note": "to here means up against, so one piece is set beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a lion",
+       "at": 15,
+       "gives": "LEO",
+       "note": "Leo is the Latin word for the animal, and the sign of the zodiac"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns",
+         "at": 6,
+         "note": "turns means goes the other way, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Noise",
+         "at": 0,
+         "gives": "DIN",
+         "note": "a din is a loud and unpleasant sound"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sound in the dark grows into a big cat.",
+     "walkthrough": "Nothing in the clue defines the answer, one of the meteors seen each November."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
    }
   },
   {
@@ -484,9 +666,63 @@
     ]
    },
    "solution": "ONTHEMAP",
-   "annotationWithheld": {
-    "why": "Father turns after getting on before them (2,3,3): wordplay gives ON + THEM + AP, but no clue word defines ON THE MAP",
-    "clue": "Father turns after getting on before them"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 30,
+       "note": "before gives the order, so one piece comes ahead of the next"
+      },
+      {
+       "text": "after",
+       "at": 13,
+       "note": "after gives the order, so one piece comes behind the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "getting on",
+       "at": 19,
+       "gives": "ON",
+       "note": "the word is used as printed: getting on something is being on it"
+      },
+      {
+       "words": "them",
+       "at": 37,
+       "gives": "THEM",
+       "note": "the word is used just as it is printed"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns",
+         "at": 7,
+         "note": "turns means goes the other way, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Father",
+         "at": 0,
+         "gives": "PA",
+         "note": "pa is a familiar name for a dad"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dad boards ahead of the family and then looks back.",
+     "walkthrough": "Nothing in the clue defines the answer, a phrase for being well known or important."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
    }
   },
   {
@@ -523,7 +759,6 @@
      "definitionFit": "A bill-poster pastes up notices, and an adhesive label is itself something that clings."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -542,9 +777,39 @@
     "enumeration": "12"
    },
    "solution": "CHITTERLINGS",
-   "annotationWithheld": {
-    "why": "Clings about a striking individual (12): wordplay gives C(HITTER)LINGS, but no clue word defines CHITTERLINGS",
-    "clue": "Clings about a striking individual"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 7,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Clings",
+       "at": 0
+      },
+      {
+       "words": "a striking individual",
+       "at": 13,
+       "gives": "HITTER",
+       "note": "someone who strikes is one who lands blows"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody hangs around a very good-looking person.",
+     "walkthrough": "'Striking' suggests good looks, but it is the action of giving blows. Nothing defines the answer, pigs' intestines cooked as food."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "striking"
+    }
    }
   },
   {
@@ -584,7 +849,6 @@
      "definitionFit": "Dentists fill cavities in teeth, and the same phrase as a noun means temporary makeshift replacements."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -624,7 +888,6 @@
      "definitionFit": "Statuary is sculpture collectively, the carved figures sculptors produce, and also an old word for a sculptor."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "figure"
@@ -671,7 +934,6 @@
      "definitionFit": "When the moon wholly covers the sun the daytime goes dark, as in a wartime blackout."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "black-out"
     }
@@ -733,7 +995,6 @@
      "definitionFit": "André Le Nôtre laid out the gardens of Versailles for Louis XIV."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "French"
     }
@@ -780,7 +1041,6 @@
      "definitionFit": "Stealth is furtive, secret action, a sly way of going about things."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -819,7 +1079,6 @@
      "definitionFit": "Advent means an arrival, especially the coming of Christ celebrated before Christmas."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -837,9 +1096,32 @@
     "enumeration": "6"
    },
    "solution": "AGONIC",
-   "annotationWithheld": {
-    "why": "Found in any example of Chicago nickel (6): AGONIC is hidden in 'Chicago nickel', but no clue word defines AGONIC",
-    "clue": "Found in any example of Chicago nickel"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Found in any example of",
+       "at": 0,
+       "note": "the letters are already there, in a run inside whatever is named next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Chicago nickel",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is present in every five-cent coin from an American city.",
+     "walkthrough": "Nothing in the clue defines the answer, which describes the line on a map where a compass points to true north."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Found"
+    }
    }
   },
   {
@@ -876,7 +1158,6 @@
      "definitionFit": "A patentee holds a patent, the exclusive right to make and sell an invention."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "drive"
@@ -923,7 +1204,6 @@
      "definitionFit": "An old sailor or pirate is a rover of the ocean, and Rover is a typical dog's name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -971,7 +1251,6 @@
      "definitionFit": "The rhea is a large flightless bird of South America, like a small ostrich."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -985,14 +1264,44 @@
    },
    "length": 6,
    "clue": {
-    "text": "Conversely it's away in Scotland, scotland",
+    "text": "Conversely it's away in Scotland",
     "enumeration": "6"
    },
    "solution": "AWAITS",
-   "annotationWithheld": {
-    "why": "Conversely it's away in Scotland, scotland (6): the OCR text repeats 'scotland' and no definition of AWAITS is legible; no scan or reprint gives the clue",
-    "clue": "Conversely it's away in Scotland, scotland",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Conversely",
+       "at": 0,
+       "note": "conversely means the other way about, so the two pieces change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "away in Scotland",
+       "at": 16,
+       "gives": "AWA",
+       "note": "awa is how a Scot says and spells away, as in 'Will ye no come back again' songs"
+      },
+      {
+       "words": "it's",
+       "at": 11,
+       "gives": "ITS",
+       "note": "the letters are used as printed, without the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "On the contrary, the thing has gone north of the border.",
+     "walkthrough": "'Conversely' swaps the order of the pieces; it does not turn any letters round. Nothing in the clue defines the answer, which means expects."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Conversely"
+    }
    }
   },
   {
@@ -1037,7 +1346,6 @@
      "definitionFit": "Chaldean describes an inhabitant of ancient Chaldea in southern Babylonia."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1076,7 +1384,6 @@
      "definitionFit": "Fashions in dress are styles, and a style is also a pointed tool or sundial pointer."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -1116,7 +1423,6 @@
      "definitionFit": "Tchaikovsky's Sixth Symphony is called the Pathétique, and the English word means arousing pity."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
