@@ -98,7 +98,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -535,14 +536,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "Strengthened new edition want",
+    "text": "Strengthened new edition in want",
     "enumeration": "6"
    },
    "solution": "NERVED",
-   "annotationWithheld": {
-    "why": "'Strengthened new edition want': RV (Revised Version, 'new edition') inside NEED ('want'), but no word in the clue signals the insertion; a word such as 'in' may have been lost from the print.",
-    "clue": "Strengthened new edition want",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strengthened",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "want",
+       "at": 28,
+       "gives": "NEED",
+       "note": "want can mean need, to be without something required"
+      },
+      {
+       "words": "new edition",
+       "at": 13,
+       "gives": "RV",
+       "note": "RV is the Revised Version, the new edition of the English Bible published in the 1880s"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fuller and improved printing of a book is wanted.",
+     "walkthrough": "'New edition' suggests an anagram of 'edition', but it is a particular book: the Revised Version of the Bible, shortened to its initials.",
+     "definitionFit": "To steel someone for an ordeal is to give them courage and strength."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "edition"
+    }
    }
   },
   {

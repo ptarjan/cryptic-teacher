@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -666,15 +667,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "The drink for the timid go astray!",
+    "text": "The drink for the timid about to go astray!",
     "enumeration": "6"
    },
    "solution": "SHERRY",
-   "annotationWithheld": {
-    "why": "Held as 'The drink for the timid go astray!': the parse is ERR (go astray) inside SHY (timid), but no word in the clue signals the insertion, and no page image exists to show whether one was lost",
-    "clue": "The drink for the timid go astray!",
-    "answer": "SHERRY",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The drink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 24,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "timid",
+       "at": 18,
+       "gives": "SHY",
+       "note": "timid means shy, lacking confidence"
+      },
+      {
+       "words": "to go astray",
+       "at": 30,
+       "gives": "ERR",
+       "note": "to err is to go wrong or stray from the right path"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nervous person on the brink of misbehaving needs a glass of something.",
+     "walkthrough": "'About to' looks like one phrase meaning 'on the point of'; split it, and 'about' is a word of position.",
+     "definitionFit": "It is a fortified wine from Jerez in Spain, often served before a meal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -837,10 +873,9 @@
    },
    "solution": "COT",
    "annotationWithheld": {
-    "why": "Held as 'Not as for Ascot': taking AS from ASCOT leaves COT, but no word of the clue defines COT, and no page image exists to show whether a definition was lost",
+    "why": "The scan confirms 'Not as for Ascot': taking AS from ASCOT leaves the answer, but no word of the printed clue defines it.",
     "clue": "Not as for Ascot",
-    "answer": "COT",
-    "recheck": "the page scan is now shown"
+    "answer": "COT"
    }
   },
   {
@@ -1327,15 +1362,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "How one should declaim cal work",
+    "text": "How one should declaim a metrical work",
     "enumeration": "6"
    },
    "solution": "RECITE",
-   "annotationWithheld": {
-    "why": "Held as 'How one should declaim cal work': the clue is garbled, with the start of the word ending 'cal' lost before 'work', and no page image exists to restore it",
-    "clue": "How one should declaim cal work",
-    "answer": "RECITE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How one should declaim a metrical work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How one should declaim a metrical work",
+       "at": 0,
+       "note": "a metrical work is a poem, and the clue asks for the verb for speaking one to an audience"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Metrical' is about the metre of verse, not the metric system.",
+     "definitionFit": "To perform a poem is to say it out loud from memory."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "metrical"
+    }
    }
   },
   {
