@@ -15,8 +15,58 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-22",
+  "check": "30 entries, 61 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
+  "printed": {
+   "1-across": "OUTOFSHAPE",
+   "2-down": "TURF",
+   "3-down": "FUNNEL",
+   "5-down": "PONDER",
+   "6-across": "THOU",
+   "7-down": "HOTDINNERS",
+   "8-down": "UNREWARDED",
+   "9-across": "SERENADING",
+   "10-across": "STIR",
+   "11-down": "DEMOLISHED",
+   "12-down": "BANDMASTER",
+   "13-across": "DEMOTED",
+   "13-down": "DEIGNED",
+   "14-down": "DECIDED",
+   "15-across": "ENAMEL",
+   "16-across": "REVIEW",
+   "17-across": "OLDAGEPENSIONER",
+   "18-across": "IMAGES",
+   "19-down": "SENILE",
+   "20-down": "HERALD",
+   "21-across": "DELETED",
+   "22-across": "HATE",
+   "24-down": "ONCE",
+   "25-across": "LIMITATION",
+   "26-across": "DIRK"
+  },
+  "looked": {
+   "4-down": {
+    "answer": "HADTOTOETHELINE",
+    "sure": 98,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "HEARSE",
+    "sure": 97,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "DEPENDABLE",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -27,7 +77,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Not in form, having a hoof set",
+    "text": "Not in form, having a hoof upset",
     "enumeration": "3,2,5",
     "separators": [
      {
@@ -40,7 +90,45 @@
      }
     ]
    },
-   "solution": "OUTOFSHAPE"
+   "solution": "OUTOFSHAPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not in form, having a hoof upset",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Not in form",
+       "at": 0,
+       "note": "something not in its proper form has lost its normal arrangement, so letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a hoof",
+       "at": 20
+      },
+      {
+       "words": "upset",
+       "at": 27
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A racehorse with a bad foot is not running at its best.",
+     "walkthrough": "'upset' looks like the anagram signal, but its letters are needed; 'Not in form' does that work, and the whole clue describes the lame horse.",
+     "definitionFit": "A horse with foot trouble is unfit, below its usual physical condition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "form"
+    }
+   }
   },
   {
    "number": 1,
@@ -53,6 +141,56 @@
    "clue": {
     "text": "Expel us to be given a turn outside",
     "enumeration": "4"
+   },
+   "solution": "OUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Expel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 28,
+       "note": "outside means one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "given a turn",
+         "at": 15,
+         "note": "something given a turn is turned about, so it is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "us",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We are to be thrown out and sent for a stroll outdoors.",
+     "walkthrough": "'Expel us' reads as one command; cut it after the first word, and 'us' is a piece of the answer.",
+     "definitionFit": "To force somebody from a position or place is to expel them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -67,7 +205,35 @@
     "text": "At the races the field includes it, of course",
     "enumeration": "4"
    },
-   "solution": "TURE"
+   "solution": "TURF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At the races the field includes it, of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "At the races the field includes it, of course",
+       "at": 0,
+       "note": "the field is also grass and the course is also a racecourse, so it is what the horses run on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One of the runners in a horse race is naturally among the field.",
+     "walkthrough": "In racing 'the field' means all the runners, and 'of course' sounds like 'naturally'. Take both as places: a grassy field, and the racecourse.",
+     "definitionFit": "The grass surface belongs to a racecourse, and racing itself goes by this name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 3,
@@ -81,7 +247,35 @@
     "text": "It can eliminate spills at awkward bottlenecks",
     "enumeration": "6"
    },
-   "solution": "FUNNEL"
+   "solution": "FUNNEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It can eliminate spills at awkward bottlenecks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It can eliminate spills at awkward bottlenecks",
+       "at": 0,
+       "note": "bottlenecks are taken literally as the necks of bottles, and the spills are of liquid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something prevents accidents where the traffic squeezes together.",
+     "walkthrough": "'bottlenecks' suggests narrow roads and 'spills' suggests tumbles; both are meant literally, about pouring liquid.",
+     "definitionFit": "This cone with a tube helps you pour liquid into a narrow bottle without spilling."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bottlenecks"
+    }
+   }
   },
   {
    "number": 4,
@@ -112,6 +306,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HADTOTOETHELINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was obliged not to overstep the mark",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Was obliged not to overstep the mark",
+       "at": 0,
+       "note": "the mark is a line on the ground that runners put their feet up to but not over"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody was compelled to behave within the limits.",
+     "walkthrough": "The first two words of the answer mean 'was obliged'. The other three are an idiom for obeying the rules, from standing with one's feet exactly at a mark.",
+     "definitionFit": "A person compelled to conform and obey the rules was obliged to stay within the limit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mark"
+    }
    }
   },
   {
@@ -126,7 +348,31 @@
     "text": "Just think of a boy with a jamjar for tiddlers!",
     "enumeration": "6"
    },
-   "solution": "PONDER"
+   "solution": "PONDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just think of",
+      "at": 0,
+      "meaning": "to consider or reflect on something"
+     },
+     {
+      "text": "a boy with a jamjar for tiddlers",
+      "at": 14,
+      "meaning": "a whimsical noun for somebody who goes to small pools, where tiddlers, tiny fish, are caught"
+     }
+    ],
+    "explanation": {
+     "surface": "We are invited to picture a child off to catch tiny fish.",
+     "walkthrough": "The second meaning is invented: a person who visits ponds, formed as 'hunter' is from 'hunt'. British children traditionally carried tiddlers, tiny fish, home in a jamjar.",
+     "definitionFit": "The first is to weigh something in the mind; the second is a fanciful name for a child fishing in small pools."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "think"
+    }
+   }
   },
   {
    "number": 6,
@@ -140,7 +386,35 @@
     "text": "Friends may use it for you alone",
     "enumeration": "4"
    },
-   "solution": "THOU"
+   "solution": "THOU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Friends may use it for you alone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Friends may use it for you alone",
+       "at": 0,
+       "note": "Friends with a capital are Quakers, and the old familiar pronoun they kept addresses one person only"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Close companions keep something reserved just for you.",
+     "walkthrough": "The capital of 'Friends' is disguised by opening the clue: these are Quakers, members of the Society of Friends, known for keeping the old singular form of address.",
+     "definitionFit": "Quakers traditionally said this in place of 'you' when addressing a single person."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Friends"
+    }
+   }
   },
   {
    "number": 7,
@@ -160,7 +434,41 @@
      }
     ]
    },
-   "solution": "HOTDINNERS"
+   "solution": "HOTDINNERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What crowds of customers herd to inns for",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "crowds of customers",
+       "at": 5,
+       "note": "crowds of customers jostle and mill about, so the letters are jostled into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "herd to inns",
+       "at": 25
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Throngs of people flock to pubs for something.",
+     "walkthrough": "The signal is a gentle one, since crowds only imply jostling. The whole clue also describes the answer: what pubs serve to the hungry.",
+     "definitionFit": "Cooked meals are what bring hungry people to a pub in large numbers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "herd"
+    }
+   }
   },
   {
    "number": 8,
@@ -174,7 +482,34 @@
     "text": "If the good deed was this, nothing came of it",
     "enumeration": "10"
    },
-   "solution": "UNREWARDED"
+   "solution": "UNREWARDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If the good deed was this, nothing came of it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If the good deed was this, nothing came of it",
+       "at": 0,
+       "note": "what might come of a good deed is a prize or some thanks, and here there was none"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A kind act turned out to be useless.",
+     "walkthrough": "'nothing came of it' suggests that the deed failed; it means only that the doer got nothing for it.",
+     "definitionFit": "A kindness that earned no thanks or payment brought its doer nothing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
+   }
   },
   {
    "number": 9,
@@ -185,10 +520,58 @@
    },
    "length": 10,
    "clue": {
-    "text": "Offering some music to perhaps, and to sing about",
+    "text": "Offering some music to endear perhaps, and to sing about",
     "enumeration": "10"
    },
-   "solution": "SERENADING"
+   "solution": "SERENADING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Offering some music",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 51,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sing",
+       "at": 46
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 30,
+         "note": "perhaps suggests other possibilities, so the letters may be taken in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "endear",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A performer hopes to win affection with a song.",
+     "definitionFit": "Someone performing a love song beneath a window is presenting music to a listener."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 10,
@@ -202,7 +585,35 @@
     "text": "Try to get a solution more quickly?",
     "enumeration": "4"
    },
-   "solution": "STIR"
+   "solution": "STIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Try to get a solution more quickly?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Try to get a solution more quickly?",
+       "at": 0,
+       "note": "a solution here is a liquid with something dissolved in it, and a spoon speeds it up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A solver tries to finish the puzzle in less time.",
+     "walkthrough": "'solution' suggests cracking a problem, but it is the chemical kind: think of sugar in tea.",
+     "definitionFit": "Agitating a liquid with a spoon makes a solid such as sugar dissolve faster."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "solution"
+    }
+   }
   },
   {
    "number": 11,
@@ -213,10 +624,38 @@
    },
    "length": 10,
    "clue": {
-    "text": "The fate of the unwanted but finally?",
+    "text": "The fate of the unwanted hut finally?",
     "enumeration": "10"
    },
-   "solution": "DEMOLISHED"
+   "solution": "DEMOLISHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The fate of the unwanted hut finally?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The fate of the unwanted hut finally?",
+       "at": 0,
+       "note": "an unwanted building is pulled down, and a word for a hut can be seen at the end of the spelling"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old shack nobody needs meets its end.",
+     "walkthrough": "'finally' does two things: it is the hut's last fate, and it hints that SHED, a hut, comes last in the answer. The opening letters have no clue of their own.",
+     "definitionFit": "A building that nobody wants is eventually knocked down."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "finally"
+    }
+   }
   },
   {
    "number": 12,
@@ -230,7 +669,35 @@
     "text": "He believes in using the stick even if his charges are only playing",
     "enumeration": "10"
    },
-   "solution": "BANDMASTER"
+   "solution": "BANDMASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He believes in using the stick even if his charges are only playing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He believes in using the stick even if his charges are only playing",
+       "at": 0,
+       "note": "the stick is a conductor's baton, and the playing is done on musical instruments"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A harsh teacher canes children who are merely having fun.",
+     "walkthrough": "It paints a cruel schoolteacher, but the 'stick' is a baton and the 'charges' are musicians.",
+     "definitionFit": "The conductor of a brass or military group waves a baton while the musicians play."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stick"
+    }
+   }
   },
   {
    "number": 13,
@@ -244,7 +711,48 @@
     "text": "Put down a bit of wit in the act",
     "enumeration": "7"
    },
-   "solution": "DEMOTED"
+   "solution": "DEMOTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in tells you that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the act",
+       "at": 25,
+       "gives": "DEED",
+       "note": "a deed is an act, something done"
+      },
+      {
+       "words": "a bit of wit",
+       "at": 9,
+       "gives": "MOT",
+       "note": "a mot is a witty remark, as in 'bon mot'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A comedian squeezes a small joke into the show.",
+     "walkthrough": "'act' suggests a stage turn, but it is simply something done.",
+     "definitionFit": "To put someone down in rank is to reduce them to a lower grade."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "act"
+    }
+   }
   },
   {
    "number": 13,
@@ -258,7 +766,32 @@
     "text": "Condescended",
     "enumeration": "7"
    },
-   "solution": "DEIGNED"
+   "solution": "DEIGNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Condescended",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Condescended",
+       "at": 0,
+       "note": "the clue is a plain definition: to have stooped to do something thought beneath one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay here: the single word is a straight definition, and the crossing letters do the rest.",
+     "definitionFit": "Both verbs describe lowering oneself to do something thought beneath one's dignity."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -272,7 +805,30 @@
     "text": "Resolved to be far from hesitant",
     "enumeration": "7"
    },
-   "solution": "DECIDED"
+   "solution": "DECIDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Resolved",
+      "at": 0,
+      "meaning": "made up one's mind, or settled a question"
+     },
+     {
+      "text": "far from hesitant",
+      "at": 15,
+      "meaning": "firm and definite, the opposite of wavering"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone has made a firm promise to stop dithering.",
+     "walkthrough": "The first half is a verb in the past tense and the second an adjective, as in 'a person of very firm views'.",
+     "definitionFit": "Having resolved is having made up one's mind; a person far from hesitant is firm and definite."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Resolved"
+    }
+   }
   },
   {
    "number": 15,
@@ -286,7 +842,35 @@
     "text": "Material for coats that bears its name inside",
     "enumeration": "6"
    },
-   "solution": "ENAMEL"
+   "solution": "ENAMEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Material for coats that bears its name inside",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Material for coats that bears its name inside",
+       "at": 0,
+       "note": "the coats are layers of a glossy paint, and the clue's word 'name' can be seen in the middle of the spelling"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tailor's cloth has the maker's label sewn into the lining.",
+     "walkthrough": "'coats' are coats of paint, not garments. The word 'name' really is inside the answer, but nothing in the clue supplies the outside letters, so this is a hint and not a full construction.",
+     "definitionFit": "This glossy paint is applied in layers, and those layers are called coats."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "coats"
+    }
+   }
   },
   {
    "number": 16,
@@ -297,10 +881,38 @@
    },
    "length": 6,
    "clue": {
-    "text": "Thanks to T.V. one can often see this display aa",
+    "text": "Thanks to T.V. one can often see this display again",
     "enumeration": "6"
    },
-   "solution": "REVIEW"
+   "solution": "REVIEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thanks to T.V. one can often see this display again",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Thanks to T.V. one can often see this display again",
+       "at": 0,
+       "note": "a display can be a military inspection, and seeing something again is what the two parts of the word say"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Television repeats let viewers watch a show a second time.",
+     "walkthrough": "The 'display' is a formal parade of troops or ships before a dignitary. The clue also plays on the prefix for 'again' followed by a word for 'see'.",
+     "definitionFit": "A ceremonial inspection of the forces is a display, often broadcast on television."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "display"
+    }
+   }
   },
   {
    "number": 17,
@@ -311,7 +923,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "\" Azed person: no lie\" (anag.)",
+    "text": "Aged person; no lie (anag.)",
     "enumeration": "3,3,9",
     "separators": [
      {
@@ -324,7 +936,44 @@
      }
     ]
    },
-   "solution": "OLDAGEPENSIONER"
+   "solution": "OLDAGEPENSIONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aged person; no lie (anag.)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 21,
+       "note": "this is the usual short form of anagram, telling you outright to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Aged person",
+       "at": 0
+      },
+      {
+       "words": "no lie",
+       "at": 13
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone insists, truthfully, that a person is elderly.",
+     "walkthrough": "The clue labels its own anagram, and the fodder is also a truthful description: 'no lie' vouches for it.",
+     "definitionFit": "Somebody drawing a state retirement income is an elderly person, and that is the truth."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -338,7 +987,46 @@
     "text": "The magician is outside, producing visions",
     "enumeration": "6"
    },
-   "solution": "IMAGES"
+   "solution": "IMAGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "visions",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 16,
+       "note": "outside means one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is",
+       "at": 13
+      },
+      {
+       "words": "The magician",
+       "at": 0,
+       "gives": "MAGE",
+       "note": "a mage is a magician or wizard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A conjuror stands outdoors, making apparitions appear.",
+     "walkthrough": "'is outside' seems to say where the magician stands, but it is the little word 'is' that goes on the outside.",
+     "definitionFit": "Visions are pictures seen in the mind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outside"
+    }
+   }
   },
   {
    "number": 19,
@@ -349,10 +1037,38 @@
    },
    "length": 6,
    "clue": {
-    "text": "Many old folk have become so, times out of mind soldiers within",
+    "text": "Many old folk have become so, times out of mind",
     "enumeration": "6"
    },
-   "solution": "SENILE"
+   "solution": "SENILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Many old folk have become so, times out of mind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Many old folk have become so, times out of mind",
+       "at": 0,
+       "note": "'time out of mind' means since long ago, but here being out of mind is also a matter of failing wits"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Countless elderly people have gone the same way since time immemorial.",
+     "walkthrough": "'Time out of mind' is an idiom for 'since long ago'; the clue also takes 'out of mind' as a loss of mental powers.",
+     "definitionFit": "Losing one's mental faculties through old age is what the clue describes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mind"
+    }
+   }
   },
   {
    "number": 20,
@@ -365,6 +1081,35 @@
    "clue": {
     "text": "Its burden is always, alas, a dead weight",
     "enumeration": "6"
+   },
+   "solution": "HEARSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its burden is always, alas, a dead weight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its burden is always, alas, a dead weight",
+       "at": 0,
+       "note": "the burden is what a vehicle carries, and the weight is dead in the literal sense"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is forever saddled with a heavy, useless load.",
+     "walkthrough": "'dead weight' is usually a figure of speech for a heavy load; here it is literally true, which explains the 'alas'.",
+     "definitionFit": "This vehicle carries the coffin to a funeral, so its load is a dead body."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dead"
+    }
    }
   },
   {
@@ -379,7 +1124,47 @@
     "text": "He arrived first and kept some soldiers within",
     "enumeration": "6"
    },
-   "solution": "HERALD"
+   "solution": "HERALD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He arrived first",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "within",
+       "at": 40,
+       "note": "within means one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "kept",
+       "at": 21,
+       "gives": "HELD",
+       "note": "held means kept"
+      },
+      {
+       "words": "some soldiers",
+       "at": 26,
+       "gives": "RA",
+       "note": "RA is the Royal Artillery, a regiment of the British Army"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The first man to arrive held some troops indoors.",
+     "definitionFit": "A forerunner comes ahead of others to announce their approach."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "kept"
+    }
+   }
   },
   {
    "number": 21,
@@ -393,7 +1178,41 @@
     "text": "Removed a hindrance indeed",
     "enumeration": "7"
    },
-   "solution": "DELETED"
+   "solution": "DELETED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Removed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "indeed",
+       "at": 20,
+       "gives": "DEED",
+       "note": "indeed is split into two words, so it means in 'deed'"
+      },
+      {
+       "words": "a hindrance",
+       "at": 8,
+       "gives": "LET",
+       "note": "a let is an old word for a hindrance, as in 'without let or hindrance'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody really did clear an obstacle out of the way.",
+     "walkthrough": "'indeed' looks like mere emphasis, but it is to be split in two. The old noun for 'hindrance' survives in tennis, where the net obstructs a serve.",
+     "definitionFit": "Text that has been struck out has been removed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "indeed"
+    }
+   }
   },
   {
    "number": 22,
@@ -407,7 +1226,46 @@
     "text": "Unworthy emotion for any male at heart",
     "enumeration": "4"
    },
-   "solution": "HATE"
+   "solution": "HATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unworthy emotion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "heart",
+       "at": 33,
+       "note": "the heart of something is its centre, so one piece goes in the middle of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "any male",
+       "at": 21,
+       "gives": "HE",
+       "note": "he is the pronoun for any male"
+      },
+      {
+       "words": "at",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Deep down, no man should harbour such a feeling.",
+     "walkthrough": "'at heart' reads as one phrase meaning 'deep down'; split it, and 'at' is what lies at the heart.",
+     "definitionFit": "Intense loathing is a feeling considered beneath a decent person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heart"
+    }
+   }
   },
   {
    "number": 23,
@@ -420,6 +1278,48 @@
    "clue": {
     "text": "I'm inside the weight, which may help my standing",
     "enumeration": "4"
+   },
+   "solution": "LIMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "which may help my standing",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 4,
+       "note": "inside means one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the weight",
+       "at": 11,
+       "gives": "LB",
+       "note": "lb is the abbreviation for a pound in weight"
+      },
+      {
+       "words": "I'm",
+       "at": 0,
+       "gives": "IM"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone trapped in a heavy object hopes it will improve their reputation.",
+     "walkthrough": "'standing' suggests reputation, but it is meant literally: being on one's feet.",
+     "definitionFit": "A leg is one of these, and it helps a person stand up."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "standing"
+    }
    }
   },
   {
@@ -434,7 +1334,34 @@
     "text": "Whatever happens only this is a unique event",
     "enumeration": "4"
    },
-   "solution": "ONCE"
+   "solution": "ONCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whatever happens only this is a unique event",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Whatever happens only this is a unique event",
+       "at": 0,
+       "note": "'only' belongs with the word to be found: the pair says that something takes place a single time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Come what may, this alone will be an unparalleled occasion.",
+     "walkthrough": "'Whatever happens' sounds like 'come what may'. Read it with the next words instead: anything that takes place a single time is unique.",
+     "definitionFit": "An event that takes place a single time and is never repeated is unique."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Whatever"
+    }
+   }
   },
   {
    "number": 25,
@@ -448,7 +1375,49 @@
     "text": "The learner with a form of flattery prevents one from going too far",
     "enumeration": "10"
    },
-   "solution": "LIMITATION"
+   "solution": "LIMITATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "prevents one from going too far",
+      "at": 36,
+      "note": "this is a verb phrase standing loosely for a noun: the thing that prevents it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 12,
+       "note": "with joins one piece to the next, side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The learner",
+       "at": 0,
+       "gives": "L",
+       "note": "L is the abbreviation for a learner, as on a British learner driver's L-plate"
+      },
+      {
+       "words": "a form of flattery",
+       "at": 17,
+       "gives": "IMITATION",
+       "note": "from the proverb that imitation is the sincerest form of flattery"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pupil who uses compliments keeps somebody from overstepping.",
+     "walkthrough": "The proverb says that copying someone is the sincerest form of flattery.",
+     "definitionFit": "A restriction or cap stops a person exceeding what is allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "learner"
+    }
+   }
   },
   {
    "number": 26,
@@ -462,7 +1431,34 @@
     "text": "Midshipmen sported it, mostly to annoy",
     "enumeration": "4"
    },
-   "solution": "DIRK"
+   "solution": "DIRK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Midshipmen sported it, mostly to annoy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Midshipmen sported it, mostly to annoy",
+       "at": 0,
+       "note": "sported means wore, and most of the weapon's name is a verb meaning to annoy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Young naval officers wore something chiefly to irritate people.",
+     "walkthrough": "'sported' means wore. 'mostly to annoy' hints that all but the first letter, IRK, means 'to annoy'; that first letter has no clue of its own.",
+     "definitionFit": "This short dagger was worn by midshipmen, the junior officers of the Royal Navy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mostly"
+    }
+   }
   },
   {
    "number": 27,
@@ -475,6 +1471,35 @@
    "clue": {
     "text": "Epithet for the rope one would choose to be let down by?",
     "enumeration": "10"
+   },
+   "solution": "DEPENDABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Epithet for the rope one would choose to be let down by?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Epithet for the rope one would choose to be let down by?",
+       "at": 0,
+       "note": "let down can mean lowered on a rope as well as disappointed, and a climber wants a rope that will only do the first"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone oddly picks the rope that will disappoint them.",
+     "walkthrough": "'let down' means both 'lowered' and 'failed'. You would choose to be lowered by a rope that never fails you.",
+     "definitionFit": "A rope trusted to lower you safely has to be reliable."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "down"
+    }
    }
   }
  ]
