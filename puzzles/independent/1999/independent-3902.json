@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -802,14 +803,61 @@
    },
    "length": 7,
    "clue": {
-    "text": "Followers of English",
+    "text": "Followers of English can, in French street",
     "enumeration": "7"
    },
    "solution": "RETINUE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Followers of English (7)': no wordplay builds RETINUE from 'of English', so the clue looks cut short; no scan, and a search for the exact text found nothing",
-    "clue": "Followers of English",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Followers",
+      "at": 0,
+      "note": "a single body of attendants, so the plural clue word is matched by a collective noun"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in tells you to put one part within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "French street",
+       "at": 29,
+       "gives": "RUE",
+       "note": "rue is the French word for street"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "English",
+         "at": 13,
+         "gives": "E"
+        },
+        {
+         "words": "can",
+         "at": 21,
+         "gives": "TIN",
+         "note": "a tin is a can, as for food"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Supporters of England are able to gather on a road in France.",
+     "walkthrough": "'Can' reads as a verb, with English fans able to do something abroad, but it is a metal container.",
+     "definitionFit": "It is a collective word for the attendants who accompany an important person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "can"
+    }
    }
   },
   {

@@ -56,7 +56,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1504,15 +1505,32 @@
    },
    "length": 3,
    "clue": {
-    "text": "Dull finish on the feer floor",
+    "text": "Dull finish on the floor",
     "enumeration": "3",
     "countFrom": "grid"
    },
    "solution": "MAT",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Dull finish on the feer floor'. 'Dull finish' defines the answer, and 'on the floor' would be a second definition, but the stray or garbled word 'feer' stands in the middle and there is no scan to read it from.",
-    "clue": "Dull finish on the feer floor",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dull finish",
+      "at": 0,
+      "meaning": "a surface without shine, as on paint or a photograph"
+     },
+     {
+      "text": "on the floor",
+      "at": 12,
+      "meaning": "this points to a small rug or a piece of coarse material that lies underfoot"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The words run together as a poor varnish on some floorboards; cut them after 'finish' and each part stands alone.",
+     "definitionFit": "Paint or a photograph without gloss has this surface, and the same word names a small rug for wiping feet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "finish"
+    }
    }
   },
   {

@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1189,13 +1190,61 @@
    },
    "length": 9,
    "clue": {
-    "text": "A mainly unpleasant continent for one"
+    "text": "A mainly unpleasant continent for one Romanov?"
    },
    "solution": "ANASTASIA",
-   "annotationWithheld": {
-    "why": "Clue held as 'A mainly unpleasant continent for one' with no enumeration: the wordplay gives A + NAST(y) + ASIA, but 'for one' alone cannot define the name, so the defining word looks cut off.",
-    "clue": "A mainly unpleasant continent for one",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one Romanov",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mainly",
+         "at": 2,
+         "note": "mainly means for the most part, so the word loses its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "unpleasant",
+         "at": 9,
+         "gives": "NASTY",
+         "note": "nasty means unpleasant"
+        },
+        {
+         "gives": "Y"
+        }
+       ]
+      },
+      {
+       "words": "continent",
+       "at": 20,
+       "gives": "ASIA",
+       "note": "Asia is the largest of the continents"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some Russian royal finds a whole land mass rather disagreeable.",
+     "walkthrough": "The Romanovs were the Russian imperial family. The best-known bearer of this name was the youngest daughter of Nicholas II, long rumoured to have escaped the 1918 shooting.",
+     "definitionFit": "The Tsar's youngest daughter, a Grand Duchess killed in 1918, belonged to this Russian dynasty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "continent"
+    }
    }
   },
   {

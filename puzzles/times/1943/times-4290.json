@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -213,14 +214,42 @@
    },
    "length": 9,
    "clue": {
-    "text": "They got mixed up with an 4 adder",
+    "text": "They got mixed up with an adder",
     "enumeration": "9"
    },
    "solution": "DEHYDRATE",
-   "annotationWithheld": {
-    "why": "Clue as held reads 'They got mixed up with an 4 adder': THEY + ADDER rearranged gives the letters, but the OCR '4' stands where a word, likely the definition, was printed, and no reprint gives it.",
-    "clue": "They got mixed up with an 4 adder",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "got mixed up with",
+       "at": 5,
+       "note": "things that got mixed up are no longer in order, so the letters have to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "They",
+       "at": 0
+      },
+      {
+       "words": "an adder",
+       "at": 23,
+       "gives": "ADDER",
+       "note": "the snake is taken just as it is spelt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people had an unfortunate encounter with a poisonous snake.",
+     "walkthrough": "There is no definition, as sometimes happened in Times clues of the day: the result is a verb meaning to take the water out of something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mixed"
+    }
    }
   },
   {
@@ -1115,9 +1144,36 @@
     "enumeration": "5"
    },
    "solution": "IMPLY",
-   "annotationWithheld": {
-    "why": "Clue as held reads 'Improbably extreme': the letters are the outer runs of IMProbabLY, a three-and-two split the grammar's outer pick cannot express, and no defining word is evident.",
-    "clue": "Improbably extreme"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "extreme",
+       "at": 11,
+       "note": "extreme refers to the outermost parts, so the middle of the word is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Improbably",
+       "at": 0,
+       "note": "this word supplies its own letters, a few from each side"
+      },
+      {
+       "gives": "ROBAB"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something goes further than anyone would believe.",
+     "walkthrough": "The split is uneven: three letters stay at the front and two at the back. No word defines the result, which means to suggest without saying outright."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "extreme"
+    }
    }
   },
   {

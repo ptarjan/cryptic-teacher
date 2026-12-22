@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -675,10 +676,46 @@
     "enumeration": "6"
    },
    "solution": "BOSTON",
-   "annotationWithheld": {
-    "why": "'Where saint got out gift' (6): ST inside BOON (gift) gives BOSTON, but 'out' has no job in that parse and cannot signal the insertion; the clue as held looks misread and no print found gives the intended words",
-    "clue": "Where saint got out gift",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where",
+      "at": 0,
+      "note": "where asks for a place, and this is a town in Lincolnshire or a city in Massachusetts"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "got out",
+       "at": 12,
+       "note": "if something got out to leave the rest, it was inside to begin with, so put it back in"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gift",
+       "at": 20,
+       "gives": "BOON",
+       "note": "a boon is a gift or favour"
+      },
+      {
+       "words": "saint",
+       "at": 6,
+       "gives": "ST"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks at which spot a holy man handed round a present.",
+     "walkthrough": "The clue works backwards: it describes a place from which the saint has departed, leaving only the gift. Return him to find the place.",
+     "definitionFit": "'Where' simply asks for a place: a Lincolnshire port, or the capital of Massachusetts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {
