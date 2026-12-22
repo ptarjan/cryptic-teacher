@@ -158,16 +158,21 @@ check("and the next run makes only the rest", run(), ([0, 9, 2], ["c-3"]))
 # The batches are paced to the deadline: at 0.5s a row with 0.8s left, the
 # first row's pace sizes the next batch to one row, and the map stops after
 # two, not after the whole batch (1024 cold views ran ~2 minutes past the
-# burn re-plan's deadline, and it was killed).
+# burn re-plan's deadline, and it was killed). By a clock only the rows move: on
+# a loaded runner the first row's 0.5s took all 0.8 (lab run 51148979879).
 import time as _time
+import types
+now = [_time.time()]
+clock = types.SimpleNamespace(**{**vars(_time), "time": lambda: now[0]})
+row_cache.time = budget.time = clock
 code_reach.key = lambda *a, **k: "paced code"
 row_cache.BATCH, row_cache.FIRST_BATCH = 1024, 1
-_os.environ["CT_DEADLINE"] = str(_time.time() + 0.8)
+_os.environ["CT_DEADLINE"] = str(now[0] + 0.8)
 parsed.clear()
 
 
 def slow(p):
-    _time.sleep(0.5)
+    now[0] += 0.5
     return parse(p)
 
 
@@ -183,6 +188,7 @@ check("batch_size: the rows the time left holds, at least one, at most BATCH",
        row_cache.batch_size(5, 0)], [20, 1, 1024, 1024])
 del _os.environ["CT_DEADLINE"]
 code_reach.key, row_cache.BATCH, row_cache.FIRST_BATCH = key, 1024, 64
+row_cache.time = budget.time = _time
 
 # Keys sort by their code, so a map reads its rows in one range scan; a row
 # stored under the bare sha1 key of before 2026-10-15 is still reused, and
