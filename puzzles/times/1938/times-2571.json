@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -62,7 +63,6 @@
      "definitionFit": "Royal attendants hold posts at court, and the phrase read literally describes people kept hanging about after arriving early."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "appointments"
@@ -111,7 +111,6 @@
      "definitionFit": "No defining word: the pieces build the name of a boiled sweet on a stick, the whole clue being wordplay in the old Times manner."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -158,7 +157,6 @@
      "definitionFit": "The crime novelist was a writer, and her surname reads as a word for people who utter words."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -200,7 +198,6 @@
      "definitionFit": "High explosive, abbreviated H.E. like His Excellency, is what causes a violent blast."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Excellency"
@@ -244,7 +241,6 @@
      "definitionFit": "Things set going are in preparation, and a rail passenger is literally riding inside the carriages."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -284,7 +280,6 @@
      "definitionFit": "Wordsworth's poem 'Character of the Happy Warrior' opens with this line about a fighting man."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -340,7 +335,6 @@
      "definitionFit": "No defining word: the pieces build the name of the Greek mythical king punished on a burning wheel, the clue being all wordplay."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -380,7 +374,6 @@
      "definitionFit": "Taking someone off is mimicking them for laughs, which is ridiculing them."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Taking"
     }
@@ -431,7 +424,6 @@
      "definitionFit": "This aristocratic amateur sleuth is the central character of the novelist's detective stories."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -455,9 +447,51 @@
     ]
    },
    "solution": "SPORTSGROUNDS",
-   "annotationWithheld": {
-    "why": "Clue held as 'A vessel going round the harbour, runs ashore (two words)': SS round PORT plus GROUNDS gives the answer with no defining word, but the enumeration note '(two words)' printed in the clue is then neither wordplay nor definition, so the wordplay-only form is refused.",
-    "clue": "A vessel going round the harbour, runs ashore (two words)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "going round",
+         "at": 9,
+         "note": "to go round something is to surround it, so one piece encloses another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A vessel",
+         "at": 0,
+         "gives": "SS",
+         "note": "SS is the abbreviation for steamship"
+        },
+        {
+         "words": "the harbour",
+         "at": 21,
+         "gives": "PORT",
+         "note": "a port is a place where ships shelter"
+        }
+       ]
+      },
+      {
+       "words": "runs ashore",
+       "at": 34,
+       "gives": "GROUNDS",
+       "note": "when a ship runs on to the shore, it grounds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship circles a harbour and then gets stranded on the beach.",
+     "walkthrough": "The whole clue is wordplay: no word in it defines the answer, which was allowed in Times puzzles of the 1930s."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vessel"
+    }
    }
   },
   {
@@ -504,7 +538,6 @@
      "definitionFit": "No defining word: the pieces leave the opening passage of a song or piece of music, the clue being all wordplay."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -550,7 +583,6 @@
      "definitionFit": "Keats's ode describes Ruth standing in tears amid a foreign land's grain crop."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -590,7 +622,6 @@
      "definitionFit": "The word, from the legendary king Ogyges, describes something of vast antiquity."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -636,7 +667,6 @@
      "definitionFit": "Ships or buildings refurbished for changed use undergo such alterations."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "strife"
     }
@@ -683,7 +713,6 @@
      "definitionFit": "Poetry without a regular metre cannot be scanned into metrical feet."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "footrule"
@@ -699,14 +728,34 @@
    },
    "length": 8,
    "clue": {
-    "text": "He",
+    "text": "He capers (anag.)",
     "enumeration": "8"
    },
    "solution": "PREACHES",
-   "annotationWithheld": {
-    "why": "Clue held as 'He' alone: no wordplay or definition yields the answer, so the clue appears cut short in the OCR.",
-    "clue": "He",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "this is short for anagram, a plain instruction to rearrange the letters given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "He capers",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only the letters and a label saying they are to be rearranged; nothing in it defines the answer."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -744,7 +793,6 @@
      "definitionFit": "A small motor vessel shares its name with the sliding of a new hull into water, without which no ship sails."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -803,7 +851,6 @@
      "definitionFit": "This vessel removes silt from harbours and rivers, making the water deeper."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "deepening"
     }
@@ -850,7 +897,6 @@
      "definitionFit": "An outing lasting from morning to evening is the day counterpart of a night tumble."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "nightfall"
@@ -892,7 +938,6 @@
      "definitionFit": "The small crustacean is a tiny haul, and the word also mocks a small, puny person."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "catch"
@@ -934,7 +979,6 @@
      "definitionFit": "Listening with care is listening attentively, and the diner is also full after eating."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -976,7 +1020,6 @@
      "definitionFit": "A navy's warships form a group of that name, and the newspaper street in London bears it too."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Admiralty"
@@ -1018,7 +1061,6 @@
      "definitionFit": "Shakespeare's Twelfth Night, named for the feast of January 6, has a shipwrecked heroine of this name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "January"
     }
@@ -1065,7 +1107,6 @@
      "definitionFit": "Freeman Wills Crofts's Scotland Yard officer is a fictional investigator whose name sounds Gallic though he is English."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -1112,7 +1153,6 @@
      "definitionFit": "These machines produce printed matter, and the second word as a verb means demands urgently."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "urgent"
