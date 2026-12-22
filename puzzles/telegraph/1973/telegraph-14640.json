@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -887,14 +888,69 @@
    },
    "length": 4,
    "clue": {
-    "text": "91 00",
+    "text": "9 — 1 + 0 = 0",
     "enumeration": "4"
    },
    "solution": "NONE",
-   "annotationWithheld": {
-    "why": "Held as '91 00' for NONE: the figures look like an OCR misreading (perhaps 'N1 00', N + ONE), and nothing held shows what the page printed; as it stands 91 gives no letters of the answer.",
-    "clue": "91 00",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "0",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "+",
+       "at": 6,
+       "note": "the plus sign says that the next piece is added to what is there"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "—",
+         "at": 2,
+         "note": "the minus sign says that the next piece is taken away from what is there"
+        }
+       ],
+       "parts": [
+        {
+         "words": "9",
+         "at": 0,
+         "gives": "NINE",
+         "note": "nine, written out as a word"
+        },
+        {
+         "words": "1",
+         "at": 4,
+         "gives": "I",
+         "note": "the Roman numeral for one is I"
+        }
+       ]
+      },
+      {
+       "words": "0",
+       "at": 8,
+       "gives": "O",
+       "note": "nought looks like the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has got a very simple sum badly wrong.",
+     "walkthrough": "The arithmetic is false in figures but true in letters: write the 9 as a word, treat the other two figures as the letters they resemble, and the sum works.",
+     "definitionFit": "Zero of something means not any of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "9"
+    }
    }
   },
   {

@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -31,14 +32,84 @@
    },
    "length": 12,
    "clue": {
-    "text": "Agents, hard up, needing rupees",
+    "text": "Fellow is sinking short drink with counter meal",
     "enumeration": "12"
    },
    "solution": "FISHANDCHIPS",
-   "annotationWithheld": {
-    "why": "The feed shows 'Agents, hard up, needing rupees' on 1-across, but that clue builds BROKERS (11-across, held as just 'Agents,'); the real clue for FISH AND CHIPS is missing and no reprint was found.",
-    "clue": "Agents, hard up, needing rupees",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "meal",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fellow",
+       "at": 0,
+       "gives": "F"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "sinking",
+         "at": 10,
+         "note": "to sink a drink is to swallow it, so one piece takes in the others"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is",
+         "at": 7
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "op": "deletion",
+           "indicators": [
+            {
+             "text": "short",
+             "at": 18,
+             "note": "short means that the word loses its last letter"
+            }
+           ],
+           "parts": [
+            {
+             "words": "drink",
+             "at": 24,
+             "gives": "SHANDY",
+             "note": "shandy is beer mixed with lemonade"
+            },
+            {
+             "gives": "Y"
+            }
+           ]
+          },
+          {
+           "words": "counter",
+           "at": 35,
+           "gives": "CHIP",
+           "note": "a chip is a counter used in gambling"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man downs a quick drink along with food served at the bar.",
+     "walkthrough": "'Counter meal' looks like bar food, but the two words are separate: the counter is one used in a casino.",
+     "definitionFit": "This is a classic British takeaway supper of battered cod or haddock and fried potatoes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "counter"
+    }
    }
   },
   {
@@ -547,10 +618,43 @@
     "enumeration": "7"
    },
    "solution": "BROKERS",
-   "annotationWithheld": {
-    "why": "Held as 'Agents, (7)', cut short; its remainder 'hard up, needing rupees' (BROKE + RS) was printed under 1-across in the OCR feed, and there is no scan to confirm it.",
-    "clue": "Agents, hard up, needing rupees",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Agents",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "needing",
+       "at": 17,
+       "note": "needing shows that the next piece has to be added"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hard up",
+       "at": 8,
+       "gives": "BROKE",
+       "note": "someone hard up has no money and is broke"
+      },
+      {
+       "words": "rupees",
+       "at": 25,
+       "gives": "RS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some representatives in India have run out of money.",
+     "definitionFit": "They are middlemen who buy and sell for other people, for example in shares or insurance."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {

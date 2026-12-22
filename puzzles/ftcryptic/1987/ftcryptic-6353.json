@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -669,14 +670,50 @@
    },
    "length": 8,
    "clue": {
-    "text": "in in newspaper reports of Wales perhaps",
+    "text": "¾in in newspaper reports of Wales perhaps",
     "enumeration": "8"
    },
    "solution": "PRINCESS",
-   "annotationWithheld": {
-    "why": "Clue held as 'in in newspaper reports of Wales perhaps': the opening words are garbled by OCR and no reprint or search recovers them.",
-    "clue": "in in newspaper reports of Wales perhaps",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of Wales perhaps",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 4,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "newspaper reports",
+       "at": 7,
+       "gives": "PRESS",
+       "note": "newspaper reports, taken together, are the press"
+      },
+      {
+       "words": "¾in",
+       "at": 0,
+       "gives": "INC",
+       "note": "three quarters of the four letters of 'inch' leaves the first three"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small cutting, under an inch long, turns up in press coverage of Wales.",
+     "walkthrough": "The fraction is not a measurement: 'in' stands for inch, a word of four letters, and three quarters of that word is wanted. 'Wales' is the royal title, not the country.",
+     "definitionFit": "Diana, for one, held this royal title followed by the words 'of Wales'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wales"
+    }
    }
   },
   {
