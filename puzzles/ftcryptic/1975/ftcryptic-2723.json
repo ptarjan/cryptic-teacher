@@ -67,7 +67,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -273,7 +274,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "It takes quite a bit just to on a horse",
+    "text": "It takes quite a bit just to go on a horse",
     "enumeration": "4,6",
     "separators": [
      {
@@ -283,10 +284,46 @@
     ]
    },
    "solution": "FAIRAMOUNT",
-   "annotationWithheld": {
-    "why": "Clue held as 'It takes quite a bit just to on a horse': a word is missing after 'to' (just = FAIR, A MOUNT = horse), and no scan crop supplies it",
-    "clue": "It takes quite a bit just to on a horse",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quite a bit",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to go on",
+       "at": 26,
+       "note": "going on something means being placed against it, so one piece is set next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "just",
+       "at": 21,
+       "gives": "FAIR",
+       "note": "just here means even-handed, as in a just decision"
+      },
+      {
+       "words": "a horse",
+       "at": 35,
+       "gives": "AMOUNT",
+       "note": "a mount is a horse for riding"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Climbing into the saddle demands a good deal of effort.",
+     "walkthrough": "'Just' looks like 'merely', but it is the adjective meaning equitable.",
+     "definitionFit": "Both phrases describe a considerable quantity without giving a figure."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "just"
+    }
    }
   },
   {

@@ -57,7 +57,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -613,14 +614,42 @@
    },
    "length": 5,
    "clue": {
-    "text": "Assume liability for fashionable dog able dog",
+    "text": "Assume liability for fashionable dog",
     "enumeration": "5"
    },
    "solution": "INCUR",
-   "annotationWithheld": {
-    "why": "Held as 'Assume liability for fashionable dog able dog': the stray words 'able dog' were run in by the scan (IN + CUR needs only 'fashionable dog') and no crop exists to read the printed clue.",
-    "clue": "Assume liability for fashionable dog able dog",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Assume liability",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fashionable",
+       "at": 21,
+       "gives": "IN",
+       "note": "in means currently in fashion"
+      },
+      {
+       "words": "dog",
+       "at": 33,
+       "gives": "CUR",
+       "note": "a cur is a mongrel or bad-tempered dog"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone agrees to pay for whatever a stylish pet gets up to.",
+     "definitionFit": "To run up a debt or cost is to become responsible for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Assume"
+    }
    }
   },
   {

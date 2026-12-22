@@ -59,11 +59,17 @@
     "answer": "REBATE",
     "sure": 93,
     "flag": false
+   },
+   "11-down": {
+    "answer": "USES",
+    "sure": 99,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -603,14 +609,34 @@
    },
    "length": 4,
    "clue": {
-    "text": "\"Sweet are the of news from 3. adversity\" (AYLI)",
+    "text": "\"Sweet are the —— of adversity\" (AYLI)",
     "enumeration": "4"
    },
    "solution": "USES",
-   "annotationWithheld": {
-    "why": "The clue as held, \"Sweet are the of news from 3. adversity\" (AYLI), has the stray words 'news from 3.' run in from the next column and its blank lost; dropping them changes more than 3 letters and there is no scan.",
-    "clue": "\"Sweet are the of news from 3. adversity\" (AYLI)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Sweet are the —— of adversity\" (AYLI)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Sweet are the —— of adversity\" (AYLI)",
+       "at": 0,
+       "note": "a quotation with one word missing: AYLI is As You Like It, and the banished Duke Senior says hardship brings benefits"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "AYLI is Shakespeare's As You Like It. In Act 2 the exiled Duke Senior tells his followers that hardship has its benefits.",
+     "definitionFit": "The missing word of Duke Senior's line means benefits or advantages."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -773,7 +799,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Just a little individual acquiting ing rank",
+    "text": "Just a little individual acqiring rank",
     "enumeration": "3,6",
     "separators": [
      {
@@ -783,10 +809,46 @@
     ]
    },
    "solution": "ONEDEGREE",
-   "annotationWithheld": {
-    "why": "The clue as held, 'Just a little individual acquiting ing rank', has a garbled 'acquiting ing' (evidently 'acquiring'), more than 3 letters off, with no scan to read. Parse: ONE + DEGREE.",
-    "clue": "Just a little individual acquiting ing rank",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just a little",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "acqiring",
+       "at": 25,
+       "note": "to acquire something is to gain it, so one piece picks up the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "individual",
+       "at": 14,
+       "gives": "ONE",
+       "note": "an individual is a single person or thing"
+      },
+      {
+       "words": "rank",
+       "at": 34,
+       "gives": "DEGREE",
+       "note": "a degree can be a person's rank or standing in society"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rather small person is moving up in the world.",
+     "walkthrough": "The paper itself drops a letter from 'acquiring'. 'Individual' looks like a person but supplies a number.",
+     "definitionFit": "A single step on a scale, such as a thermometer's, is only a slight amount."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rank"
+    }
    }
   },
   {
@@ -1183,14 +1245,55 @@
    },
    "length": 6,
    "clue": {
-    "text": "Chap for instance gets point 3.30-6. of riding school",
+    "text": "Chap for instance gets point of riding school",
     "enumeration": "6"
    },
    "solution": "MANEGE",
-   "annotationWithheld": {
-    "why": "The clue as held, 'Chap for instance gets point 3.30-6. of riding school', has a stray '3.30-6.' run in from the next column, with no scan to read. Parse: MAN + EG + E.",
-    "clue": "Chap for instance gets point 3.30-6. of riding school",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "riding school",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 18,
+       "note": "to get something is to gain it, so another piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Chap",
+       "at": 0,
+       "gives": "MAN",
+       "note": "a chap is an informal word for a man"
+      },
+      {
+       "words": "for instance",
+       "at": 5,
+       "gives": "EG",
+       "note": "EG is the abbreviation of the Latin exempli gratia, for example"
+      },
+      {
+       "words": "point",
+       "at": 23,
+       "gives": "E",
+       "note": "E is the abbreviation for east, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One fellow, at least, understands what learning about horses is for.",
+     "definitionFit": "The word covers both the place where horsemanship is taught and the art itself."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -596,7 +597,7 @@
    },
    "length": 6,
    "clue": {
-    "text": "Settle what's due for wages 17 and show a profit",
+    "text": "Settle what's due for wages and show a profit",
     "enumeration": "3,3",
     "separators": [
      {
@@ -606,10 +607,27 @@
     ]
    },
    "solution": "PAYOFF",
-   "annotationWithheld": {
-    "why": "Clue held as 'Settle what's due for wages 17 and show a profit': the '17' is a stray ran into the clue, and no scan crop is available to read the clue off",
-    "clue": "Settle what's due for wages 17 and show a profit",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Settle what's due for wages",
+      "at": 0,
+      "meaning": "to give a worker everything owed, usually on dismissal"
+     },
+     {
+      "text": "show a profit",
+      "at": 32,
+      "meaning": "to turn out well and bring in a return, as a gamble may"
+     }
+    ],
+    "explanation": {
+     "surface": "An employer clears the wage bill and still ends up in the black.",
+     "definitionFit": "It means both to give departing staff the money owed and to yield a good return."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Settle"
+    }
    }
   },
   {
@@ -912,14 +930,46 @@
    },
    "length": 6,
    "clue": {
-    "text": "Something like a callous tan writer they say",
+    "text": "Something like a callous Puritan writer they say",
     "enumeration": "6"
    },
    "solution": "BUNION",
-   "annotationWithheld": {
-    "why": "Clue held as 'Something like a callous tan writer they say': 'tan' has no job in the sound of the writer Bunyan and 'callous' looks garbled for 'callus', with no scan to read the clue off",
-    "clue": "Something like a callous tan writer they say",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something like a callous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "BUNION",
+     "indicators": [
+      {
+       "text": "they say",
+       "at": 40,
+       "note": "what people say is heard and not read, so a word is taken by its sound"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Puritan writer",
+       "at": 25,
+       "gives": "BUNYAN",
+       "note": "John Bunyan was the 17th-century Puritan preacher who wrote The Pilgrim's Progress"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that a strict religious author is rather unfeeling.",
+     "walkthrough": "The paper prints 'callous', the adjective for hard-hearted, where the hard patch of skin is spelt 'callus'. The writer is the author of The Pilgrim's Progress.",
+     "definitionFit": "It is a painful swelling on the foot, comparable to a patch of hardened skin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "callous"
+    }
    }
   },
   {

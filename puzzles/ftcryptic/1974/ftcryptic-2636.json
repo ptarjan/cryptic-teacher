@@ -63,7 +63,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1335,14 +1336,48 @@
    },
    "length": 5,
    "clue": {
-    "text": "Man leaves city father in was tree",
+    "text": "Man leaves city father in tree",
     "enumeration": "5"
    },
    "solution": "ALDER",
-   "annotationWithheld": {
-    "why": "Man leaves city father in was tree: ALDERMAN without MAN gives ALDER, a tree, but 'in was' is a garbled stretch of the scan with no job, and no crop exists to read it from",
-    "clue": "Man leaves city father in was tree",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tree",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "leaves",
+       "at": 4,
+       "note": "to leave is to go away, so some letters depart from a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "city father",
+       "at": 11,
+       "gives": "ALDERMAN",
+       "note": "an alderman was a senior member of a town or city council"
+      },
+      {
+       "words": "Man",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chap abandons a local dignitary up among the branches.",
+     "walkthrough": "A 'city father' is a senior member of a city council. 'Leaves' hints at foliage but is a verb here.",
+     "definitionFit": "It is a catkin-bearing relative of the birch, often found beside water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leaves"
+    }
    }
   },
   {

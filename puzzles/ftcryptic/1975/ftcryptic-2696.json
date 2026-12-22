@@ -78,7 +78,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -488,14 +489,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "Mends Ring, but some of it's square naturally",
+    "text": "Ring, but some of it's square naturally",
     "enumeration": "5"
    },
    "solution": "ARENA",
-   "annotationWithheld": {
-    "why": "Held as \"Mends Ring, but some of it's square naturally\": ARENA is hidden in 'square naturally' and defined by 'Ring', but 'Mends' has no job and looks like an OCR misread of an unknown word; no scan crop to read it from.",
-    "clue": "Mends Ring, but some of it's square naturally",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ring",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some of it's",
+       "at": 10,
+       "note": "some of a thing is only a part of it, so a run of letters is taken out of the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "square naturally",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A supposedly round shape turns out to have corners in places, as you might expect.",
+     "walkthrough": "The contrast of round and square is the bait: a boxing ring is square, and here 'ring' means a place for contests.",
+     "definitionFit": "A circus or boxing contest takes place in this enclosed space."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Ring"
+    }
    }
   },
   {
