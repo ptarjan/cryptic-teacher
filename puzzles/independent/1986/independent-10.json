@@ -104,7 +104,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -508,9 +509,9 @@
    },
    "solution": "OPENENDED",
    "annotationWithheld": {
-    "why": "Held as 'Twenty,' with no count: the rest of the clue is cut off, so neither the definition nor the wordplay for the answer can be read.",
+    "why": "Held as 'Twenty,', which the scan shows to be 8 down of the concise crossword printed below. The cryptic's own list of down clues goes from 7 straight to 13, so the page prints no clue for this light.",
     "clue": "Twenty,",
-    "recheck": "the page scan is now shown"
+    "answer": "OPENENDED"
    }
   },
   {
@@ -1434,14 +1435,55 @@
    },
    "length": 5,
    "clue": {
-    "text": "Return to deposit gold sever.",
+    "text": "Return to deposit gold sovereign",
     "enumeration": "5"
    },
    "solution": "ROYAL",
-   "annotationWithheld": {
-    "why": "Held as 'Return to deposit gold sever.': LAY + OR turned back gives ROYAL, but the definition 'sever.' is garbled or cut short (perhaps 'sovereign') and does not define the answer as held.",
-    "clue": "Return to deposit gold sever.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sovereign",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Return",
+       "at": 0,
+       "note": "to return is to go back, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "to deposit",
+         "at": 7,
+         "gives": "LAY",
+         "note": "to lay something is to put it down"
+        },
+        {
+         "words": "gold",
+         "at": 18,
+         "gives": "OR",
+         "note": "or is the heraldic word for gold"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody goes back to the bank to pay in an old gold coin.",
+     "walkthrough": "A gold sovereign is a British coin, so the two words want to stay together; split them, and the sovereign is about kings and queens.",
+     "definitionFit": "Used as a describing word, each means belonging to a king or queen, as in a monarch's power."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sovereign"
+    }
    }
   },
   {

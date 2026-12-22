@@ -50,7 +50,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -461,14 +462,48 @@
    },
    "length": 5,
    "clue": {
-    "text": "See across Yellow colour I accepted in a state of confusion",
+    "text": "Yellow colour I accepted in a state of confusion",
     "enumeration": "5"
    },
    "solution": "MAIZE",
-   "annotationWithheld": {
-    "why": "Held as 'See across Yellow colour I accepted in a state of confusion': 'See across' is stray OCR, probably from 5 down's 'See 1 across', and no scan is available to confirm; the rest parses as I in MAZE",
-    "clue": "See across Yellow colour I accepted in a state of confusion",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yellow colour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accepted in",
+       "at": 16,
+       "note": "something accepted in has been let inside, so one part goes within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a state of confusion",
+       "at": 28,
+       "gives": "MAZE",
+       "note": "a maze is a confusing tangle, and the word can also mean bewilderment"
+      },
+      {
+       "words": "I",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bewildered person has agreed to take a shade of yellow.",
+     "walkthrough": "'Accepted' reads as the speaker agreeing to something while muddled; split it off, and it is the speaker who gets let in.",
+     "definitionFit": "The cereal gives its name to a pale shade like that of ripe corn."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "accepted"
+    }
    }
   },
   {

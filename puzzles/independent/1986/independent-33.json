@@ -50,7 +50,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -294,9 +295,9 @@
    },
    "solution": "DEPOSIT",
    "annotationWithheld": {
-    "why": "Clue as held: 'Place I posted letter to'. 'Place' defines DEPOSIT and I POSTED is its anagram, but 'letter to' is no anagram indicator; a word is probably misread or missing.",
+    "why": "The scan prints 'Place I posted letter to (7)', as held. 'Place' defines DEPOSIT and I POSTED is its anagram, but 'letter to' is no anagram signal and has no other job, so the clue as printed does not parse.",
     "clue": "Place I posted letter to",
-    "recheck": "the page scan is now shown"
+    "answer": "DEPOSIT"
    }
   },
   {
@@ -410,14 +411,70 @@
    },
    "length": 5,
    "clue": {
-    "text": "Said I'd dropped off doctor go Daley ing to a dance",
+    "text": "Said I'd dropped off doctor going to a dance",
     "enumeration": "5"
    },
    "solution": "SAMBA",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Said I'd dropped off doctor go Daley ing to a dance'. The stray 'Daley' splits a word, probably 'going'; SA(id) + MB + A gives SAMBA, but no scan confirms the printed clue.",
-    "clue": "Said I'd dropped off doctor go Daley ing to a dance",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dance",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "going to",
+       "at": 28,
+       "note": "one thing going to another travels up to it, so the parts sit side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "dropped off",
+         "at": 9,
+         "note": "what has dropped off has fallen away, so some letters are lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Said",
+         "at": 0
+        },
+        {
+         "words": "I'd",
+         "at": 5,
+         "gives": "ID",
+         "note": "without its apostrophe this is simply the letters I and D"
+        }
+       ]
+      },
+      {
+       "words": "doctor",
+       "at": 21,
+       "gives": "MB",
+       "note": "MB is a medical degree, Bachelor of Medicine, used as an abbreviation for a doctor"
+      },
+      {
+       "words": "a",
+       "at": 37
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone reports having given a medic a lift on the way to a ball.",
+     "walkthrough": "'I'd dropped off' sounds like giving someone a lift, but it is the letters of 'I'd' that fall away.",
+     "definitionFit": "This lively Brazilian style, a feature of the Rio carnival, is an example of one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dropped"
+    }
    }
   },
   {
