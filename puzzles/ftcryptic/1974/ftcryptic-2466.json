@@ -83,7 +83,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1072,14 +1073,67 @@
    },
    "length": 7,
    "clue": {
-    "text": "Victory by south led astray English by cheat",
+    "text": "Victory by south led astray by cheat",
     "enumeration": "7"
    },
    "solution": "SWINDLE",
-   "annotationWithheld": {
-    "why": "'Victory by south led astray English by cheat': S + WIN + an anagram of LED already completes SWINDLE, so 'English' (E) is a spare letter; no parse uses every word without one E too many.",
-    "clue": "Victory by south led astray English by cheat",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cheat",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 8,
+       "pick": 1,
+       "note": "by means next to, so one piece stands directly beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "south",
+       "at": 11,
+       "gives": "S",
+       "note": "S is the compass abbreviation for south"
+      },
+      {
+       "words": "Victory",
+       "at": 0,
+       "gives": "WIN",
+       "note": "a victory is a win"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "astray",
+         "at": 21,
+         "note": "astray means off the proper course, so letters wander out of their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "led",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A southern general was misled by a trickster on the way to his triumph.",
+     "walkthrough": "'Victory by south' sounds like a battle report, but 'by' only sets the compass letter beside the victory.",
+     "definitionFit": "To cheat someone is to defraud them, especially of money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Victory"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -256,9 +257,9 @@
    },
    "solution": "IMPARTED",
    "annotationWithheld": {
-    "why": "Held as 'Communicated by a pert maid (8)': PERT MAID rearranges to the answer, but no clue word signals an anagram, so the indicator (likely a printed '(anag.)') is missing from the feed.",
+    "why": "The scan prints 'Communicated by a pert maid (8)' exactly as held: PERT MAID rearranges to IMPARTED, but no word of the clue signals an anagram.",
     "clue": "Communicated by a pert maid",
-    "recheck": "the page scan is now shown"
+    "answer": "IMPARTED"
    }
   },
   {
@@ -275,9 +276,9 @@
    },
    "solution": "MAESTEG",
    "annotationWithheld": {
-    "why": "Held as 'Gets me a place in Wales (7)': GETS ME A rearranges to the answer, but no clue word signals an anagram, so the indicator (likely a printed '(anag.)') is missing from the feed.",
+    "why": "The scan prints 'Gets me a place in Wales (7)' exactly as held: GETS ME A rearranges to MAESTEG, but no word signals an anagram unless 'place' is both the signal and part of the definition.",
     "clue": "Gets me a place in Wales",
-    "recheck": "the page scan is now shown"
+    "answer": "MAESTEG"
    }
   },
   {
@@ -858,14 +859,44 @@
    },
    "length": 8,
    "clue": {
-    "text": "A brawl indeed must be paid for walk",
+    "text": "A brawl indeed must be paid for",
     "enumeration": "8"
    },
    "solution": "DEFRAYED",
-   "annotationWithheld": {
-    "why": "Held as 'A brawl indeed must be paid for walk': FRAY goes inside DEED, but 'indeed' has to be both the container indicator 'in' and DEED, one word doing two jobs, and 'walk' is an unexplained OCR fragment.",
-    "clue": "A brawl indeed must be paid for walk",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "paid for",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "indeed",
+       "at": 8,
+       "gives": "DEED",
+       "note": "indeed is read as two words, in deed, so what goes with it sits in a deed"
+      },
+      {
+       "words": "A brawl",
+       "at": 0,
+       "gives": "FRAY",
+       "note": "a brawl is a noisy fight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Those who start a fight will certainly have to face the cost.",
+     "walkthrough": "'Indeed' looks like mere emphasis, but cut after its second letter it gives both an instruction and a word.",
+     "definitionFit": "Costs that have been met or settled have been paid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "indeed"
+    }
    }
   },
   {
@@ -1428,9 +1459,9 @@
    },
    "solution": "HOTELIER",
    "annotationWithheld": {
-    "why": "Held as 'There's toil here for an innkeeper (8)': TOIL HERE rearranges to the answer, but no clue word signals an anagram, so the indicator (likely a printed '(anag.)') is missing from the feed.",
+    "why": "The scan prints 'There's toil here for an innkeeper (8)' as held: TOIL HERE rearranges to HOTELIER, but no word of the clue signals an anagram.",
     "clue": "There's toil here for an innkeeper",
-    "recheck": "the page scan is now shown"
+    "answer": "HOTELIER"
    }
   },
   {
