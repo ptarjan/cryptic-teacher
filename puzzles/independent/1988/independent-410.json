@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -815,14 +816,66 @@
    },
    "length": 8,
    "clue": {
-    "text": "Child turned is fraudster",
+    "text": "Child having rubbish like this returned is fraudster",
     "enumeration": "8"
    },
    "solution": "IMPOSTOR",
-   "annotationWithheld": {
-    "why": "'Child turned is fraudster' (8) for IMPOSTOR: 'Child' gives IMP but no reading of 'turned is' gives OSTOR, and no search found a fuller printing; a word looks lost from the OCR",
-    "clue": "Child turned is fraudster",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fraudster",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Child",
+       "at": 0,
+       "gives": "IMP",
+       "note": "an imp is a mischievous child"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 31,
+         "note": "returned means sent back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "rubbish",
+           "at": 13,
+           "gives": "ROT",
+           "note": "rot is an informal word for nonsense or rubbish"
+          },
+          {
+           "words": "like this",
+           "at": 21,
+           "gives": "SO",
+           "note": "so can mean like this, as in 'do it so'"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A youngster who takes back worthless goods is accused of cheating.",
+     "walkthrough": "'Rubbish like this' reads as one phrase about shoddy goods, but it splits into two short words that turn together.",
+     "definitionFit": "Someone who pretends to be another person in order to deceive is committing fraud."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "returned"
+    }
    }
   },
   {
