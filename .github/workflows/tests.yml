@@ -75,6 +75,8 @@ jobs:
     name: generated files are current
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 40   # one usually; a slow disk with every integrity row to make again took over 25
+    env:
+      CT_ROWS_JOB: generated   # tools/row_share.py
     defaults:
       run:
         shell: bash .github/offline.sh {0}
@@ -145,6 +147,8 @@ jobs:
           restore facts integrity-facts '~/.cache/cryptic-teacher/integrity-rows-*.sqlite*'
           restore judged judged-rows '~/.cache/cryptic-teacher/judged-rows.sqlite*'
           restore rows row-cache $'.git/ct-rows.sqlite*\n~/.cache/cryptic-teacher/code_reach'
+          # On a push that leaves the view digests cold, this job's part of them goes out and the others' come in.
+          bash tools/bg_job.sh start row-share bash -c 'until [ -e ~/rows-share/made ]; do sleep 0.5; done; exec python3 tools/row_share.py net'
           CB_POLL=60 CB_KEY="$LIGHT" CB_PATH='~/light-index.tar' bash tools/cache_bg.sh bg restore light
           echo "ACTIONS_RUNTIME_TOKEN=" >> "$GITHUB_ENV"
       - &checkout
@@ -192,8 +196,9 @@ jobs:
           check code python3 tools/code_checks.py
           check prompt prompt
           # Its rows go in the store restored above; under .git a fresh clone has none, and each run made
-          # all of them (217 s of 229).
-          check integrity env CT_ROWS_STORE="$HOME/.cache/cryptic-teacher/judged-rows.sqlite" \
+          # all of them (217 s of 229). An edit to the view's code can leave its digests and its rows to make: one
+          # view a puzzle does for both (406 s in run 51167275445, 274 so).
+          check integrity env CT_VIEW_SPOOL=1 CT_ROWS_STORE="$HOME/.cache/cryptic-teacher/judged-rows.sqlite" \
             python3 tools/puzzle_integrity.py --quiet
           # The index every other job takes was made without the puzzle files: it is the one these files make.
           check index env -u CT_ROWS_STORE bash -c 'bash tools/cache_bg.sh wait restore rows light && python3 tools/light_index.py check ~/light-index.tar'
@@ -285,6 +290,8 @@ jobs:
       matrix:
         half: [0, 1, 2]
     timeout-minutes: 20   # a cold index (6 min) + the smoke deadline (7) + setup
+    env:
+      CT_ROWS_JOB: smoke-${{ matrix.half }}   # tools/row_share.py
     defaults:
       run:
         shell: bash .github/offline.sh {0}
@@ -318,6 +325,7 @@ jobs:
         run: |
           restore() { CB_KEY="$2-$SHA" CB_RESTORE_KEYS="$2-" CB_PATH="$3" CB_UNPACK="${4:-}" bash tools/cache_bg.sh bg restore "$1"; }
           restore rows row-cache $'.git/ct-rows.sqlite*\n~/.cache/cryptic-teacher/code_reach'
+          bash tools/bg_job.sh start row-share bash -c 'until [ -e ~/rows-share/made ]; do sleep 0.5; done; exec python3 tools/row_share.py net'
           CB_UNPACK_AFTER="$RUNNER_TEMP/checked-out" CT_SHIMS_JS_ONLY=1 restore shims puzzle-shims .shim-cache.tar 1
           # The index, built by `tests-passed` while this job checks out; the rest is for a push it cannot do.
           CB_POLL=45 CB_KEY="$LIGHT" CB_PATH='~/light-index.tar' bash tools/cache_bg.sh bg restore light
@@ -410,6 +418,8 @@ jobs:
     name: built pages and social cards
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 20   # a cold index (6 min) + bounded pages (2) + setup
+    env:
+      CT_ROWS_JOB: pages   # tools/row_share.py
     defaults:
       run:
         shell: bash .github/offline.sh {0}
@@ -429,6 +439,7 @@ jobs:
         run: |
           restore() { CB_KEY="$2-$SHA" CB_RESTORE_KEYS="$2-" CB_PATH="$3" CB_UNPACK="${4:-}" bash tools/cache_bg.sh bg restore "$1"; }
           restore rows row-cache $'.git/ct-rows.sqlite*\n~/.cache/cryptic-teacher/code_reach'
+          bash tools/bg_job.sh start row-share bash -c 'until [ -e ~/rows-share/made ]; do sleep 0.5; done; exec python3 tools/row_share.py net'
           CB_UNPACK_AFTER="$RUNNER_TEMP/checked-out" CT_SHIMS_JS_ONLY=1 restore shims puzzle-shims .shim-cache.tar 1
           # The index comes from the smoke job that has it first, as the shards take it (below).
           CB_POLL=75 CB_KEY="$HANDED" CB_PATH='~/handed-index.tar' bash tools/cache_bg.sh bg restore handed
@@ -510,6 +521,8 @@ jobs:
         # when it checks every annotation). More shards here would only make some of them queue.
         shard: [0, 1, 2, 3, 4, 5]
     timeout-minutes: 45
+    env:
+      CT_ROWS_JOB: tests-${{ matrix.shard }}   # tools/row_share.py
     defaults:
       run:
         shell: bash .github/offline.sh {0}
@@ -543,6 +556,7 @@ jobs:
         run: |
           restore() { CB_KEY="$2-$SHA" CB_RESTORE_KEYS="$2-" CB_PATH="$3" CB_UNPACK="${4:-}" bash tools/cache_bg.sh bg restore "$1"; }
           restore rows row-cache $'.git/ct-rows.sqlite*\n~/.cache/cryptic-teacher/code_reach'
+          bash tools/bg_job.sh start row-share bash -c 'until [ -e ~/rows-share/made ]; do sleep 0.5; done; exec python3 tools/row_share.py net'
           # Only the shards with scripts that read the index unpack the shims and take it from the smoke job that has
           # it first, 25 to 30 s from here (tools/ci_shards.js, LATE_SHARDS). When it has not come in 45 s (that job
           # waits for a runner, or makes every row again) each builds its own (tools/ci_corpus_index.sh).

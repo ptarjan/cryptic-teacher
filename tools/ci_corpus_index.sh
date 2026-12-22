@@ -32,7 +32,11 @@ if [ -n "${CT_INDEX_LIGHT:-}" ] && take light "$CT_INDEX_LIGHT"; then
   exit 0
 fi
 if [ -n "${CT_INDEX_TAKE:-}" ]; then
+  # Beside the wait, this job's part of what the builder of that index lacks after an edit to the view's code.
+  part=
+  if [ -n "${CT_ROWS_JOB:-}" ]; then python3 tools/row_share.py part & part=$!; fi
   if take handed "$CT_INDEX_TAKE"; then exit 0; fi
+  [ -z "$part" ] || wait "$part" || true
   echo "::warning title=Index built here::the run's own did not come, or did not fit; this job makes it again"
 fi
 

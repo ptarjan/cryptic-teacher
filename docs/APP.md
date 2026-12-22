@@ -880,6 +880,14 @@ times as long. So:
   `tools/shim_record.py`'s record of each shim's hash at its size and
   whole-second mtime, so the check reads only the shims whose stat moved. The authored puzzle's copy check reads
   `tools/clue_index.py`'s store under `~/.cache`, carried the same way.
+- **A row is keyed on what it reads, not on the code that makes that.**
+  The index, difficulty and integrity rows carry the digest of their
+  puzzle's view (`row_cache.VIEWED`), so an edit to the hint evaluator
+  makes again only the rows whose view it changed. A table that gains
+  puzzles daily (`solver_picks.json`) is in each row's deps, not in the
+  key. The digests themselves are all made again by such an edit: in
+  tests.yml each job makes a part and takes the others' through a cache
+  named by the run (`tools/row_share.py`).
 - **The puzzle pages are reused, not re-rendered.** pages.yml restores
   last build's `puzzles/<id>/index.html` files and `tools/page_cache.py`'s
   store. A page is rendered again only when its own inputs moved (its

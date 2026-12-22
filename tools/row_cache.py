@@ -28,6 +28,7 @@ worktree of the checkout and by nothing else (a fresh clone, CI, starts
 empty). Outside a git checkout, or when the store cannot be opened, the map
 runs in full and says why on stderr. Rows unused for PRUNE_DAYS are dropped; under CI
 (KEEP_NEWEST) a map that makes rows under a new code key also deletes the key it made before.
+Under CI, view digests a code change left cold are made a part to a job (tools/row_share.py).
 """
 import contextlib
 import gc
@@ -495,7 +496,7 @@ class TooManyMisses(Exception):
 
 
 def cached_map(name, fn, paths, roots=(), salt="", deps=None, prepare=None, listed=None, stale_ok=False,
-               max_miss=None, lazy=False, deps_now=None):
+               max_miss=None, lazy=False, deps_now=None, share=True):
     """[fn(p) for p in paths], each row reused when its file, its code and
     deps(p, row) are those it was made from. `name` is fn's module:
     code_reach.key(name, {fn.__name__, *roots}). `listed` is
@@ -540,6 +541,13 @@ def cached_map(name, fn, paths, roots=(), salt="", deps=None, prepare=None, list
         marks.append(("blobs", time.monotonic()))
         with _collector_off():
             stored, moved = _lookup(conn, code, keys, vals=not lazy)
+            shared = 0
+            if share and os.environ.get("CT_ROWS_JOB"):
+                import row_share   # CI: what this run's other jobs make joins the store, and is read from it
+                shared = row_share.fill(conn, f"{name}.{fn.__name__}", _prefix(code), [p for p in paths if keys[p] not in stored],
+                                        lambda some: cached_map(name, fn, some, roots, salt, deps, prepare, listed, share=False))
+                if shared:
+                    stored, moved = _lookup(conn, code, keys, vals=not lazy)
         marks.append(("lookup", time.monotonic()))
     except (OSError, sqlite3.Error) as err:
         print(f"row cache for {name}.{fn.__name__}: {err!r}; computing every row", file=sys.stderr)
@@ -711,7 +719,8 @@ def cached_map(name, fn, paths, roots=(), salt="", deps=None, prepare=None, list
     finally:
         conn.close()
     marks.append(("store", time.monotonic()))
-    _times(f"{name}.{fn.__name__}", len(paths), len(miss), marks)
+    # Shared rows count as made: tests.yml saves the store early when many were.
+    _times(f"{name}.{fn.__name__}", len(paths), len(miss) + shared, marks)
     if lazy:
         return _reached(paths, out, {keys[p]: moved.get(keys[p], keys[p]) for p in paths if p not in missed},
                         keys, packed, fn)
