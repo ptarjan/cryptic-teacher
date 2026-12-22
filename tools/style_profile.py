@@ -52,7 +52,7 @@ LEVELS = tuple(_ORDER)
 RULES = frozenset("""
 definition.required indicator.required indicator.documented
 indicator.straddle indicator.reversalDirection indicator.label
-anagram.fodderFromClue link.vocabulary link.clear link.notAnOrder coverage.allWordsClaimed
+anagram.fodderFromClue anagram.unsignalled link.vocabulary link.clear link.notAnOrder coverage.allWordsClaimed
 enumeration.words andlit.flagged puzzle.cdefCap answer.doubted house.noTwoEndLetters
 explanation.definitionFit explanation.walkthrough explanation.blockNotes explanation.partOfSpeech
 explanation.features explanation.surface authored.surface authored.twoPieces authored.puns

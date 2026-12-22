@@ -113,8 +113,9 @@ that is your `surface`, your `joke`. A patch (Working here) names its fields.
   and `del` names its own word (a container's "in", "outside", "circling"; a hidden word's
   "in" or its "'s" for "has"), so write `ins<in>`, not a bare `ins`. `ana`, `rev` and `sound` need
   theirs as much: a bare one is refused (noIndicator), and an old clue may print none ("Daily woman"
-  for LYDIA). Look for the word before the first check; only where the clue truly has none is it
-  `withheld`, in the first write. Copy clue words
+  for LYDIA). Look for the word before the first check; where the clue truly has none, a Times puzzle to
+  1959 files the bare `ana` with a note that says so (the grammar, at "Every op but +"), and any
+  other clue is `withheld`, in the first write. Copy clue words
   exactly (never the letters a piece gives, `[10]IO`: quote the clue's own words, `[To]IO`,
   and put a scan misprint in `printedClue`); `[in#2]` is the second "in". One phrase giving two pieces is quoted twice:
   `[Two bitters]COLD + [Two bitters#2]RAW`; bare letters are only the preamble's (or a
@@ -413,8 +414,8 @@ Working here:
   the words a feed or OCR cut, Read that puzzle's view and give those words as
   `printedClue`, the evidence naming that print, metro-10116 15-across from metro-10101
   3-down; never search the corpus for one); or one
-  whose only parse has a word doing two jobs (indicator and fodder at once, "preserved" as
-  CAN and the container), which the check refuses on purpose. The rest ships, and the
+  whose only parse has a word doing two jobs (indicator and fodder at once, "Rum genie" with
+  'Rum' in the anagram and its only signal), which the check refuses on purpose. The rest ships, and the
   reason is kept so the clue can be fixed later. Search first: clue databases and blogs
   often give the parse, and a misread of the clue (a word like "in" as a link, not an
   insertion) is not garble; if it proves sound, annotate it. Never withhold a clue to get
@@ -456,7 +457,13 @@ Generated from tools/wordplay.py, the parser `wp` must satisfy; do not read it t
     op<indicator>(...)    an operation; <indicator words> follow the op they
                           signal, one <...> per phrase; `+<under>` is an
                           indicator on the charade. Every op but + needs its
-                          indicator: no clue word signals it, the op is not there
+                          indicator: no clue word signals it, the op is not there. Two
+                          exceptions, each said in the leaf's note: a word that itself
+                          means "in X" ("tinned" is in a CAN) is a bare ins([tinned]CAN, x),
+                          note "tinned means in a can"; and in Times puzzles to 1959 only,
+                          where every other clue word is the definition or a link, a bare
+                          ana([the fodder]) for the whole answer, note "no word signals the
+                          shuffle; setters of the day left that out" ("Dry aim of many" MYRIAD)
     ana(x)                anagram of x's letters; ana(x + y + z) shuffles several
                           of the clue's own pieces as one pool. A single letter, a
                           pick at the answer's end, an abbreviation or a synonym

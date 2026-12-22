@@ -267,6 +267,7 @@ Sources: `.failed_inputs.json` (1,276 annotate rows), `~/.cache/annotate_cost_le
 |---|---|---|
 | Times 1930-1949 | no separate definition (wordplay-only clue) | wpOnly 11.6% / 10.6% vs 0.0% from 1950 |
 | Times 1930-1959 (end uncertain: 1960s residual 0.1%) | "(anag.)" label stands for the indicator | label 3.6 / 3.1 / 2.1% then 0.1% |
+| Times 1930-1959 | a whole-answer anagram with no signal ("Dry aim of many" MYRIAD); `anagram.unsignalled`, filed bare with a fodder note that says so | some 3,100 withheld clues give this as the reason (text match on the reasons, 12-22, approximate); stored hints showed none only because the check refused them |
 | Listener 1930s, Telegraph 1940s | same label | 2.2%, 1.8% (small n; annotation sparse) |
 | Genius (all); Listener and Azed puzzles WITH a preamble | indicators removed or replaced by the device; definition may be the preamble's | noInd 3-13%, defPre 6-7%; every sampled noIndicator clue was a device clue |
 | Azed, Listener, Mephisto (all eras) | enumeration counts letters, not words | code comment: Mephisto hyphens in 2 of 15,459; `answer_marks` |

@@ -203,7 +203,7 @@ from validate_shape_ops import (
     _moved_letter_ops, _SUBSTITUTE_WORD, _CONTAINER_WORD, _self_signed_ops, _HOLDER_WORD,
     _self_holding_containers, _lone_implicit_op, _lone_bare_sound, _lone_bare_first, _leaf_words,
     _paired_ends, _indicator_inside_run, _picks_with_indicator, _outer_in_boundary_container,
-    _chained_deletions, _substituting_containers, unindicated_ops, unindicated_marked_ops, unindicated_op_names, cdef_repeats, bad_arity, _claimed,
+    _chained_deletions, _substituting_containers, check_unsignalled_anagram, unindicated_ops, unindicated_marked_ops, unindicated_op_names, cdef_repeats, bad_arity, _claimed,
     span_overlaps, span_overlap_pairs, span_overlap_text, _with_places, in_definition, leaf_folds,
     repeated_selections, single_leaf, DEVICE_NOTE, bare_in_charade, anagram_of_container, _unchecked_ops,
     _spoon_swap_ok, step_verified, _verified_substitution, _verified_leaf, _SELECT_COMPOUND,
@@ -930,6 +930,7 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
         emit(style, "indicator.documented", errors, warnings, check_sound_is_not_a_letter_swap, tag, ann, errors, warnings)
         emit(style, "indicator.documented", errors, warnings, check_indicators, tag, wann, wc, errors, warnings)
         emit(style, "indicator.required", errors, warnings, check_unmarked_hidden_word, tag, wann, wc, errors)
+        emit(style, "anagram.unsignalled", errors, warnings, check_unsignalled_anagram, tag, ann, errors)
         emit(style, "explanation.walkthrough", errors, warnings, check_no_answer_in_early_rungs, tag, wann, wc, errors, warnings)
         emit(style, "explanation.blockNotes", errors, warnings, check_month_names_its_date, tag, ann, puzzle.get("date"), errors)
         emit(style, "explanation.blockNotes", errors, warnings, check_block_notes_dont_name_the_answer, tag, ann, errors, warnings, light_solutions(e, by_id))

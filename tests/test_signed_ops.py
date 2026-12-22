@@ -32,6 +32,26 @@ class SignedOps(unittest.TestCase):
     def test_a_note_that_does_not_say_in_x_leaves_it_unsigned(self):
         self.assertEqual(V.unindicated_ops(holder("a tin is a can")), 1)
 
+    def test_a_noted_unsignalled_anagram_is_the_eras_to_allow(self):
+        # times-6810 20a MON AMI, 22d NEATH
+        import style_profile
+
+        def bare(note, **extra):
+            return {"op": "anagram", "parts": [{"words": "Dry aim", "note": note, **extra}]}
+
+        said = bare("no word signals the shuffle")
+        self.assertEqual(counts(said), (0, 0))
+        self.assertEqual(V.unindicated_ops(bare("a dry target")), 1)
+        self.assertEqual(V.unindicated_ops(bare("no word signals the shuffle", gives="MYRIAD")), 1)
+        inside = {"op": "charade", "parts": [said, {"words": "king", "gives": "R"}]}
+        self.assertEqual(V.unindicated_ops(inside), 1)
+        for date, want in (("1952-01-01", 0), ("1959-12-31", 0), ("1960-01-01", 1), (None, 1)):
+            errors = []
+            style = style_profile.of({"id": "times-1", "date": date})
+            style_profile.emit(style, "anagram.unsignalled", errors, [], ops.check_unsignalled_anagram,
+                               "1A", {"wordplay": said}, errors)
+            self.assertEqual(len(errors), want, date)
+
     def test_a_pin_up_signs_its_reversal(self):
         tree = {"op": "reversal", "parts": [{"words": "a glamour girl", "gives": "PIN", "note": "a pin-up"}]}
         self.assertEqual(counts(tree), (0, 0))

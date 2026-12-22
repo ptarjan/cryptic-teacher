@@ -24,8 +24,12 @@
       "from": "1930-01-01",
       "to": "1959-12-31",
       "label": "Times 1930-1959",
-      "describe": "'(anag.)' and similar printed labels stand for the indicator.",
+      "describe": "'(anag.)' and similar printed labels stand for the indicator. Some whole-answer anagrams have no signal at all: file a bare ana() and say so in the fodder's note ('no word signals the shuffle').",
       "relax": {
+        "anagram.unsignalled": {
+          "level": "allow",
+          "evidence": "docs 2.4 (12-22): some 3,100 clues of Times 1930-1959 stand withheld for an anagram no word signals (a text match on the reasons, so approximate), many checked against the scan: 'Dry aim of many' MYRIAD, 'Civic but slain' ISTANBUL, 'Snorted? Rats!' RODENTS, 'A near showground' ARENA; times-6810 alone has two. The setters' habit, not a model gap. Not measured after 1959, so later Times stays strict."
+        },
         "indicator.label": {
           "level": "allow",
           "evidence": "docs 4.1 step 0: label in 3.9% (1930s), 2.9% (1940s), 1.9% (1950s) of all Times clues, then 0.1% in the 1960s (0.5% in 1960, 0.1% in 1961-62, none from 1963). The narrower 1959 cut-off is taken: the 1960-62 residual does not clearly need a wider band (docs 5, Q1)."

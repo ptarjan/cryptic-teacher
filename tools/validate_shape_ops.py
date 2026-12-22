@@ -469,6 +469,29 @@ def _phrase_signed(tree):
     return out
 
 
+_NO_SIGNAL = re.compile(r"\b(?:no word (?:in the clue |of the clue )?signals|nothing (?:in the clue )?signals|unsignalled)\b", re.I)
+
+
+def unsignalled_anagrams(tree):
+    """ids of the one whole-answer anagram the setter printed with no signal ("Dry aim of many" MYRIAD, "I'm Mona,
+    my friend, across the water" MON AMI), where the fodder's note says so ("no word signals the shuffle").
+    Only when the anagram is the whole wordplay and its fodder the clue's words as printed. The era that may do
+    it is the style profile's (anagram.unsignalled, validate_annotations.check_unsignalled_anagram)."""
+    if not isinstance(tree, dict) or tree.get("op") != "anagram" or tree.get("indicators") or tree.get("unchecked"):
+        return set()
+    kids = [p for p in tree.get("parts") or [] if isinstance(p, dict)]
+    if not kids or any("op" in p or not p.get("words") or p.get("gives") for p in kids):
+        return set()
+    return {id(tree)} if any(_NO_SIGNAL.search(str(p.get("note") or "")) for p in kids) else set()
+
+
+def check_unsignalled_anagram(tag, ann, errors):
+    """An anagram declared unsignalled is refused, except where the profile says the setters printed them."""
+    if any(unsignalled_anagrams(tree) for tree in annotation.trees(ann)):
+        errors.append(f"{tag}: an anagram noted as having no signal: this source's setters always give one, so name "
+                      f"the clue's indicator word, or parse the clue another way")
+
+
 def _chained_deletions(tree):
     """ids of bare deletions on the first-part chain under a deletion that has an indicator (round 17
     OPAL): del<Piss taken out of>(del(del(Pop Sails, P), I), S) - one indicator for the run of cuts."""

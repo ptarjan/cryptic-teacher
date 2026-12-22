@@ -864,7 +864,9 @@ WHY = {"noIndicator": "noIndicator debt: an op has no indicator word (docs/STYLE
                       "not the setter's): name the indicator the clue gives it, or parse the clue another way. "
                       "If the clue word itself means 'in X' (canned = in a tin, retired = in bed, owing money = "
                       "in debt) or 'X over' (collapse = keel over), file a bare ins()/rev() and spell the phrase "
-                      "in that leaf's note: \"canned means in a tin\". Each cut of two deletions needs its own "
+                      "in that leaf's note: \"canned means in a tin\". In Times puzzles to 1959 a whole-answer "
+                      "anagram may have no signal: say so in the fodder's note, \"no word signals the "
+                      "shuffle\". Each cut of two deletions needs its own "
                       "word; a '?' is no indicator",
        "anaSynonym": "a synonym is scrambled inside an anagram: only the clue's own words are "
                      "the fodder, the synonym joins the result in a charade",
