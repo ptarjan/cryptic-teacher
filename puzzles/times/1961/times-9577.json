@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -177,9 +178,9 @@
    },
    "solution": "ALLOWS",
    "annotationWithheld": {
-    "why": "Clue held as 'Sally's a bit con-. fused about cartoonist': the OCR has garbled the end, and no reading gives both a definition and wordplay for the full letters (LOW the cartoonist inside an anagram of SAL's leaves no defining word).",
+    "why": "Scan reads 'Sally's a bit confused about the cartoonist': LOW (the cartoonist) inside an anagram of SAL gives the letters, but no word defines the answer.",
     "clue": "Sally's a bit con-. fused about cartoonist",
-    "recheck": "the page scan is now shown"
+    "answer": "ALLOWS"
    }
   },
   {
@@ -330,10 +331,40 @@
     "enumeration": "5"
    },
    "solution": "INGLE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Broken marbles in the fireplace': 'the fireplace' defines the answer, but nothing in 'Broken marbles' builds its letters; a word appears lost or misread in the OCR.",
-    "clue": "Broken marbles in the fireplace",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the fireplace",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Broken",
+       "at": 0,
+       "note": "something broken is in pieces, so its letters no longer stand in their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "marbles",
+       "at": 7,
+       "gives": "ELGIN",
+       "note": "the famous marbles are the Elgin ones, the Parthenon sculptures in the British Museum"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some shattered glass toys, or statues, are lying in the hearth.",
+     "walkthrough": "'Marbles' are not the children's toys but the sculptures Lord Elgin brought from Athens to London. The clue leaves you to supply the name before rearranging it.",
+     "definitionFit": "It is an old, chiefly Scottish, word for a domestic fire or hearth, as in 'inglenook'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "marbles"
+    }
    }
   },
   {
@@ -421,9 +452,9 @@
    },
    "solution": "PILLAGES",
    "annotationWithheld": {
-    "why": "Clue held as 'So part of the chemist's stock-in — trade deteriorates': PILL plus AGES builds the letters, but no clue words are left to define plundering; the opening word seems misread.",
+    "why": "Scan prints 'So part of the chemist's stock-in-trade deteriorates' in full, as held: PILL + AGES gives the letters, but no word defines plundering.",
     "clue": "So part of the chemist's stock-in — trade deteriorates",
-    "recheck": "the page scan is now shown"
+    "answer": "PILLAGES"
    }
   },
   {
@@ -577,14 +608,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "The girl who keeps the \"\"Gift Shoppe \"?",
+    "text": "The girl who keeps the \"Gifte Shoppe\" ?",
     "enumeration": "7"
    },
    "solution": "ARTEMIS",
-   "annotationWithheld": {
-    "why": "Clue held as 'The girl who keeps the \"\"Gift Shoppe \"?': the goddess is the girl, but the quoted shop name looks garbled in the OCR and no reading builds the letters from it.",
-    "clue": "The girl who keeps the \"\"Gift Shoppe \"?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The girl who keeps the \"Gifte Shoppe\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The girl who keeps the \"Gifte Shoppe\"",
+       "at": 0,
+       "note": "a shop with such quaint spelling is run by a young lady with artistic pretensions; describe her in two words and say them together to hear a Greek goddess"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman runs a quaint little shop selling presents.",
+     "walkthrough": "The mock-old spelling pokes fun at the craft shops of the day. The clue rests wholly on a pun on the goddess's name, and never mentions the goddess herself.",
+     "definitionFit": "The huntress goddess's name sounds like a description of a young lady with artistic pretensions."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "keeps"
+    }
    }
   },
   {
