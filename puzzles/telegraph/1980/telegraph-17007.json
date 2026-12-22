@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -922,14 +923,42 @@
    },
    "length": 3,
    "clue": {
-    "text": "… before some of the",
+    "text": "… before some of the Reds",
     "enumeration": "3"
    },
    "solution": "ERE",
-   "annotationWithheld": {
-    "why": "Clue held as '... before some of the (3)': 'before' defines the answer, but the hidden-word fodder after 'the' is cut short in the OCR, so the run of letters cannot be shown",
-    "clue": "… before some of the",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "before",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some of",
+       "at": 9,
+       "note": "some of a phrase means only part of it is needed, a run of letters within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Reds",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody arrives ahead of a few of the communists.",
+     "walkthrough": "The dots only link this clue to the previous one, and play no part in the wordplay.",
+     "definitionFit": "An old poetic word for earlier than, found in many verses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Reds"
+    }
    }
   },
   {
@@ -1069,10 +1098,41 @@
     "enumeration": "3"
    },
    "solution": "ABE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Tout a bet for Lincoln?': the wordplay needs 'T out' (T removed from A BET), but the OCR joined it into the single word 'Tout', which cannot be both the letter and the indicator",
-    "clue": "Tout a bet out Lincoln?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lincoln",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Tout",
+       "at": 0,
+       "note": "cut this word after its first letter: it then says that letter is out, so it is removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a bet",
+       "at": 5
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A racecourse tipster takes a wager on the Lincoln Handicap.",
+     "walkthrough": "'Tout', 'bet' and 'Lincoln' all suggest racing, since the Lincoln is a British horse race. Breaking the first word in two gives an instruction about a single letter.",
+     "definitionFit": "The familiar short form of the first name of the American president in office during the Civil War."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lincoln"
+    }
    }
   },
   {

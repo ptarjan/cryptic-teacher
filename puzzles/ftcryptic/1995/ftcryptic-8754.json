@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -836,14 +837,61 @@
    },
    "length": 9,
    "clue": {
-    "text": "Some councillors come in come into the meeting",
+    "text": "Some councillors come in — come into the meeting",
     "enumeration": "9"
    },
    "solution": "ENCOUNTER",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Some councillors come in come into the meeting', is garbled by OCR (a doubled 'come in'); no parse of the words gives the EN...ER container and no reprint was found to restore it.",
-    "clue": "Some councillors come in come into the meeting",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the meeting",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "come in",
+       "at": 17,
+       "note": "to come in is to move inside, so one part goes within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "come into",
+       "at": 27,
+       "gives": "ENTER",
+       "note": "to come into a room is to enter it"
+      },
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "Some",
+         "at": 0,
+         "note": "some of a word means only a part of it is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "councillors",
+         "at": 5,
+         "gives": "COUN"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A few local politicians arrive and join a session in progress.",
+     "walkthrough": "'Come in' and 'come into' look like a repetition, but one is an instruction and the other is a word to be replaced.",
+     "definitionFit": "It is an occasion when people come face to face, often unexpectedly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "come"
+    }
    }
   },
   {

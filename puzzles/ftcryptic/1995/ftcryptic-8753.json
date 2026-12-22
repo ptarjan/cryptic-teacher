@@ -20,6 +20,14 @@
   "model": "opus",
   "date": "2026-12-08",
   "check": "32 entries, 62 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "21-down",
+    "was": "SLANT",
+    "now": "SCANT",
+    "date": "2026-12-22"
+   }
+  ],
   "looked": {
    "1-across": {
     "answer": "ORANGEMAN",
@@ -54,7 +62,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1256,11 +1265,47 @@
     "text": "Barely hearing with heel",
     "enumeration": "5"
    },
-   "solution": "SLANT",
-   "annotationWithheld": {
-    "why": "Clue held as 'Barely hearing with heel': 'heel' can define the answer but 'Barely hearing' gives none of its letters; probably an OCR misread (the same scan has 'he' for 'be'), and the answer is a guess.",
-    "clue": "Barely hearing with heel",
-    "recheck": "the page scan is now shown"
+   "solution": "SCANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Barely",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 15,
+       "note": "with sets one part next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hearing",
+       "at": 7,
+       "gives": "S",
+       "note": "the paper's misprint for 'bearing': S, for south, is a compass bearing"
+      },
+      {
+       "words": "heel",
+       "at": 20,
+       "gives": "CANT",
+       "note": "to heel is to tilt, as a ship does, and so is to cant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hard of hearing has something the matter with a foot.",
+     "walkthrough": "The newspaper prints 'hearing' where the wordplay needs 'bearing', a compass direction. 'Heel' is the nautical verb, to lean over, not part of a foot.",
+     "definitionFit": "Both say that an amount falls just short: barely a mile is not quite a full one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heel"
+    }
    }
   },
   {
