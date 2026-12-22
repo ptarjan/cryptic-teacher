@@ -58,7 +58,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -70,14 +71,31 @@
    },
    "length": 6,
    "clue": {
-    "text": "In Lombardy or London ends,",
+    "text": "In Lombardy or London",
     "enumeration": "6"
    },
    "solution": "POPLAR",
-   "annotationWithheld": {
-    "why": "Held as 'In Lombardy or London ends,': 'ends,' looks like a stray word run in from the next newspaper column, the clue may be cut short, and there is no scan to read.",
-    "clue": "In Lombardy or London ends,",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In Lombardy",
+      "at": 0,
+      "meaning": "Lombardy, in northern Italy, gives its name to a tall, slender tree"
+     },
+     {
+      "text": "London",
+      "at": 15,
+      "meaning": "a district in the East End of London, near the docks"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It seems to offer two places on a map; Lombardy supplies a variety of tree, London a district in its East End.",
+     "definitionFit": "The Lombardy poplar is a tall, narrow tree, and Poplar is a district of east London."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lombardy"
+    }
    }
   },
   {
@@ -487,7 +505,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "\" To step aside is human,\" include- Burns told them",
+    "text": "\"To step aside is human,\" Burns told them",
     "enumeration": "4,4",
     "separators": [
      {
@@ -497,10 +515,31 @@
     ]
    },
    "solution": "UNCOGUID",
-   "annotationWithheld": {
-    "why": "Held as '\" To step aside is human,\" include- Burns told them': 'include-' is a stray word run in from a neighbouring newspaper column, and there is no scan to read.",
-    "clue": "\" To step aside is human,\" include- Burns told them",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"To step aside is human,\" Burns told them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"To step aside is human,\" Burns told them",
+       "at": 0,
+       "note": "the line comes from a Robert Burns poem addressed to the rigidly righteous, and the Scots name for such people is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In Burns's poem 'to step aside' is to stray morally, not to make way; he is asking self-righteous people to judge others gently.",
+     "definitionFit": "Burns addressed his poem to the Unco Guid, Scots for people who are excessively pious and quick to condemn."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "step"
+    }
    }
   },
   {
