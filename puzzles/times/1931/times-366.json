@@ -79,7 +79,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -252,15 +253,55 @@
    },
    "length": 7,
    "clue": {
-    "text": "Sing about a of his claims to fabulous bird fame.",
+    "text": "Sing about a fabulous bird reversed.",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "SCORING",
-   "annotationWithheld": {
-    "why": "Held as 'Sing about a of his claims to fabulous bird fame': words of 23-across ('of his claims to fame') have run into it, and the definition and any word turning ROC into COR are not to be trusted",
-    "clue": "Sing about a of his claims to fabulous bird fame.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 5,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sing",
+       "at": 0
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "reversed",
+         "at": 27,
+         "note": "reversed means turned round, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a fabulous bird",
+         "at": 11,
+         "gives": "ROC",
+         "note": "the roc is the giant bird of Arabian legend, in the tales of Sinbad"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked for a song about a legendary bird that has been turned round.",
+     "walkthrough": "No word of the clue defines the answer, which old Times puzzles allowed. 'About' looks like the subject of the song but means 'round'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -919,15 +960,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "A official.",
+    "text": "A university official.",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "PROCTOR",
-   "annotationWithheld": {
-    "why": "Held as 'A official': the word between 'A' and 'official', probably 'University', is missing",
-    "clue": "A official.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A university official",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A university official",
+       "at": 0,
+       "note": "a plain description: at Oxford and Cambridge, one of the officers who keep student discipline"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "At Oxford and Cambridge these officers police undergraduate behaviour, once patrolling the streets at night with attendants called bulldogs.",
+     "definitionFit": "At Oxford and Cambridge this is the title of the officer in charge of student discipline."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -978,15 +1039,43 @@
    },
    "length": 6,
    "clue": {
-    "text": "Possibly this process may be bo",
+    "text": "Possibly this process may be boring.",
     "enumeration": "6",
     "countFrom": "grid"
    },
    "solution": "ROBING",
-   "annotationWithheld": {
-    "why": "Held as 'Possibly this process may be bo': the clue is cut short and the rest of it, probably an anagram's fodder, is missing",
-    "clue": "Possibly this process may be bo",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Possibly this process",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may be",
+       "at": 22,
+       "note": "may be says the letters could turn out as something else, so they take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "boring",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some unnamed procedure is likely to be tedious.",
+     "walkthrough": "The definition is vague on purpose: 'this process' is putting on ceremonial dress, as a judge or a peer does, and 'Possibly' only hedges it.",
+     "definitionFit": "Dressing in ceremonial garments, as judges and peers do, is a process."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "boring"
+    }
    }
   },
   {
@@ -998,15 +1087,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "A tail-less his.",
+    "text": "A tail-less historian.",
     "enumeration": "6",
     "countFrom": "grid"
    },
    "solution": "GIBBON",
-   "annotationWithheld": {
-    "why": "Held as 'A tail-less his': the last word is garbled, the noun (ape or monkey) replaced by 'his' from a neighbouring clue",
-    "clue": "A tail-less his.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A tail-less historian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A tail-less historian",
+       "at": 0,
+       "note": "one name serves both an animal without a tail and the author of a great history of Rome"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Edward, the 18th-century author of The Decline and Fall of the Roman Empire, shares his surname with a small ape, and apes have no tails.",
+     "definitionFit": "The surname of the author of The Decline and Fall of the Roman Empire is also a small ape, and apes lack tails."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tail-less"
+    }
    }
   },
   {
@@ -1192,15 +1303,35 @@
    },
    "length": 4,
    "clue": {
-    "text": "King of Rome, down is given one.",
+    "text": "King of Rome.",
     "enumeration": "4",
     "countFrom": "grid"
    },
    "solution": "NUMA",
-   "annotationWithheld": {
-    "why": "Held as 'King of Rome, down is given one': 'King of Rome' defines NUMA, but 'down is given one' is garbled or stray and yields no wordplay",
-    "clue": "King of Rome, down is given one.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "King of Rome",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "King of Rome",
+       "at": 0,
+       "note": "a plain description: one of the seven legendary kings who ruled before the Republic"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is the second of Rome's legendary kings, the successor of Romulus; his full name ends in Pompilius.",
+     "definitionFit": "Legend makes this the second ruler of the city, following Romulus."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1231,15 +1362,37 @@
    },
    "length": 4,
    "clue": {
-    "text": "No progress in this lock.",
+    "text": "8 down is given one.",
     "enumeration": "4",
     "countFrom": "grid"
    },
    "solution": "DROP",
-   "annotationWithheld": {
-    "why": "Held as 'No progress in this lock': this is the clue to 26-across (deadlock); the clue for DROP is missing",
-    "clue": "No progress in this lock.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "8 down is given one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "8 down is given one",
+       "at": 0,
+       "note": "the 'bird' at 8 down is a criminal fit for hanging, and this is what the hangman gives such a person"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "You need the entry at 8 down first: it names a villain who deserves to be hanged, not a real bird. The gift is the fall through the trapdoor.",
+     "definitionFit": "The hangman's trapdoor opens and the condemned person falls through it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "given"
+    }
    }
   },
   {
@@ -1355,15 +1508,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "Cut the favourite plural, for a bit down.",
+    "text": "Cut the favourite for a bit.",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "SNIPPET",
-   "annotationWithheld": {
-    "why": "Held as 'Cut the favourite plural, for a bit down': SNIP + PET for 'a bit', but 'plural' and 'down' are stray words run in from neighbouring clues",
-    "clue": "Cut the favourite plural, for a bit down.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bit",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cut",
+       "at": 0,
+       "gives": "SNIP",
+       "note": "to snip is to cut with scissors"
+      },
+      {
+       "words": "the favourite",
+       "at": 4,
+       "gives": "PET",
+       "note": "a pet is a favourite, as in teacher's pet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The most fancied runner is dropped for a while.",
+     "walkthrough": "'For a bit' reads as 'for a short time', but 'for' only joins the two halves and 'a bit' is a small piece.",
+     "definitionFit": "A small piece of something, such as text or news, is a bit of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bit"
+    }
    }
   }
  ]
