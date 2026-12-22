@@ -57,7 +57,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -969,14 +970,56 @@
    },
    "length": 10,
    "clue": {
-    "text": "Notoriously about supplies to go back",
+    "text": "Notoriously about to go back",
     "enumeration": "10"
    },
    "solution": "ARROGANTLY",
-   "annotationWithheld": {
-    "why": "Held as 'Notoriously about supplies to go back': ARRANTLY (notoriously) about OG (GO back) gives the letters, but 'supplies' has no job and no words define the answer, so the clue looks misread or cut",
-    "clue": "Notoriously about supplies to go back",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 12,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Notoriously",
+       "at": 0,
+       "gives": "ARRANTLY",
+       "note": "arrantly means in a downright, notorious way, as in 'an arrant knave'"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 24,
+         "note": "back means in the opposite direction, so what it governs is read from its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to go",
+         "at": 18,
+         "gives": "GO",
+         "note": "the verb go, with the 'to' of its infinitive"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is well known for always being on the point of returning.",
+     "walkthrough": "The clue has no separate definition, as sometimes happened in early Times puzzles: the wordplay uses every word. 'about to' has to be split."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -1329,7 +1372,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "A sliding seat for seamen in distress (healthy two words)",
+    "text": "A sliding seat for seamen in distress (two words)",
     "enumeration": "8,4",
     "separators": [
      {
@@ -1339,10 +1382,32 @@
     ]
    },
    "solution": "BREECHESBUOY",
-   "annotationWithheld": {
-    "why": "Held as 'A sliding seat for seamen in distress (healthy two words)': the stray word 'healthy' has run in from the end of 16 across, and there is no scan crop to read the clue from",
-    "clue": "A sliding seat for seamen in distress (healthy two words)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sliding seat for seamen in distress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A sliding seat for seamen in distress",
+       "at": 0,
+       "note": "a rescue device: a lifebelt with a canvas seat, run along a rope from a wrecked ship to the shore"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Unhappy sailors are rowing in a boat with movable seats.",
+     "walkthrough": "'sliding seat' suggests a racing boat, but the sailors are shipwrecked and are hauled ashore along a rope.",
+     "definitionFit": "It is a lifebelt fitted with canvas shorts, pulled along a line to bring people off a wreck."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "sliding"
+    }
    }
   }
  ]

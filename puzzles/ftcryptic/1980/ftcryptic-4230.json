@@ -58,7 +58,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1291,10 +1292,39 @@
     "enumeration": "5"
    },
    "solution": "LAGER",
-   "annotationWithheld": {
-    "why": "Convict returns drink: LAG is the convict, but nothing in 'returns' gives ER, and the answer backwards is REGAL, which no clue word means; the printed clue may be misread.",
-    "clue": "Convict returns drink",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drink",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Convict",
+       "at": 0,
+       "gives": "LAG",
+       "note": "a lag is British slang for a convict"
+      },
+      {
+       "words": "returns",
+       "at": 8,
+       "gives": "ER",
+       "note": "split as 're turns': the two letters of 're' turned round"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prisoner back inside asks for something from the bar.",
+     "walkthrough": "'returns' has to be cut in two, 're' and 'turns', so that it says what happens to 're'. An old lag is British slang for a habitual prisoner.",
+     "definitionFit": "It is a pale, fizzy beer, served cold."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "returns"
+    }
    }
   },
   {
