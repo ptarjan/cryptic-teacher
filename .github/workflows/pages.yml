@@ -701,12 +701,13 @@ jobs:
     timeout-minutes: 30
     strategy:
       fail-fast: false
-      # Half at a time: GitHub gives the repo 20 runners at once, and while this held eight of them the
-      # next push's tests waited up to 70 s for theirs. Six keep up with the build beside them, which takes
-      # about 8 minutes to its deploy; four took 10 (run 50935226013).
-      max-parallel: 6
+      # Many short shards, few at a time: GitHub gives the account 20 runners at once, and the next push's
+      # tests wait for one of these to end. Twelve shards, six at a time, kept them waiting up to 124 s;
+      # these end every 20-25 s. Five at a time still keep up with the build beside them, which takes
+      # about 8 minutes to its deploy. tools/wait_for_build.py counts them (SHARDS).
+      max-parallel: 5
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
     env:
       # check_all defaults to 2 workers, to spare the household host; a runner is
       # 4 vCPU and shared with nothing.
@@ -721,9 +722,21 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+      # One shard checks the authored puzzle; the other nineteen skip the two steps
+      # that make it ready (about 9 s each).
+      - name: See whether the authored puzzle is this shard's
+        id: authored
+        run: |
+          python3 - "${{ matrix.shard }}" "${{ strategy.job-total }}" >> "$GITHUB_OUTPUT" <<'EOF'
+          import sys
+          sys.path.insert(0, "tools")
+          from validate_annotations import shard_of
+          print("mine=" + str(shard_of("authored-1", int(sys.argv[2])) == int(sys.argv[1])).lower())
+          EOF
       # The build job's clue index (see Restore the clue index there): without it
       # the authored puzzle's copy check parses every puzzle file.
       - name: Restore the clue index
+        if: ${{ steps.authored.outputs.mine != 'false' }}
         uses: actions/cache/restore@v5
         with:
           path: ~/.cache/cryptic-teacher/clue-keys-*.sqlite*
@@ -733,11 +746,13 @@ jobs:
       # covers it. Its inputs are under tools/, so only a full check can see it
       # change.
       - name: Build the authored puzzle
+        if: ${{ steps.authored.outputs.mine != 'false' }}
         run: >-
           python3 tools/build_authored_puzzle.py
           --clues tools/data/authored_A001_clues.json --number 1
           --date 2026-07-29
           --annotated-by unknown
+          && test -f puzzles/authored/2026/authored-1.json
       # --drift-out lets a puzzle past its allowance in a rule the burn can redo
       # through (a rule edit or the nightly lexicon rebuild flags puzzles that were
       # committed clean) and writes what it flagged for the requeue job. Any other
@@ -746,7 +761,7 @@ jobs:
       # Beside the check, tools/drop_superseded.py cancels the run when its build
       # was replaced in the "pages" group and so can never deploy: the shards and
       # requeue stop holding runners.
-      - name: Check a twelfth of the annotations
+      - name: Check a twentieth of the annotations
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
@@ -756,7 +771,7 @@ jobs:
           python3 tools/drop_superseded.py "$REPO" "$RUN_ID" "$ATTEMPT" --watch &
           watcher=$!
           trap 'kill "$watcher" 2>/dev/null || true' EXIT
-          python3 tools/validate_annotations.py --shard ${{ matrix.shard }}/12 --drift-out "$RUNNER_TEMP/drift.${{ matrix.shard }}.json"
+          python3 tools/validate_annotations.py --shard ${{ matrix.shard }}/20 --drift-out "$RUNNER_TEMP/drift.${{ matrix.shard }}.json"
       - name: Keep what the shard flagged
         uses: actions/upload-artifact@v6
         with:
