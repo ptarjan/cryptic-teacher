@@ -22,6 +22,7 @@ that wait for the index build their own from their full checkouts. tests/test_li
 ways, and each push's `generated` job (tests.yml) runs `check`: the puzzles listed off the folders and every file and
 sidecar read there. That build takes a stored row's shim as this one does; the takers hold the shims.
 """
+import functools
 import hashlib
 import json
 import multiprocessing
@@ -135,6 +136,16 @@ def _found(pid):
 _FILED = {}
 
 
+@functools.cache
+def _series_listing(series):
+    """puzzle_paths._folder_listing(), off git; a file it names is fetched when it is opened."""
+    out = {}
+    for name in _listed_files():
+        if name.parent.parent.name == series:
+            out[name.stem] = None if name.stem in out else name
+    return out
+
+
 def _sidecars():
     """fetch_puzzle._sidecars_there(), off git."""
     return {os.path.join(str(ROOT), n) for n in _tracked() if n.endswith(blog_store.SUFFIX)}
@@ -187,6 +198,7 @@ def look_to_git():
     _tracked()
     puzzle_paths._all_puzzle_files = _listed_files
     puzzle_paths.find = _found
+    puzzle_paths._folder_listing = _series_listing   # find_listed's, from the 17th puzzle of a series on
     parallel.pmap = _made
     blog_store.hashes = _sidecar_hashes
     fetch_puzzle._sidecars_there = _sidecars
@@ -204,6 +216,10 @@ def build(tar):
         print(f"::notice title=Index left to the full checkouts::{err}")
         handed_index.pack_none(tar, str(err), ROOT)
         return
+    except BaseException as err:
+        # The others are told at once: they waited 45 s for one that had failed (run 51185608972).
+        handed_index.pack_none(tar, f"its build failed: {err}"[:300], ROOT)
+        raise
     finally:
         # The ratings are made in a process of their own, which a build that stops leaves waiting to be asked: the
         # end of this one would wait for it in turn, for ever.

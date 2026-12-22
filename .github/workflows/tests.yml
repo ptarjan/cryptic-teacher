@@ -516,9 +516,9 @@ jobs:
       fail-fast: false   # a red shard must not hide a second one
       matrix:
         # GitHub runs 20 jobs at once, over all of the account's repos (a Free account's limit). A code push asks for
-        # these, this suite's other six, the fast tier's five and the deploy's two (four more
+        # these, this suite's other six, the fast tier's six and the deploy's two (four more
         # when it checks every annotation). More shards here would only make some of them queue.
-        shard: [0, 1, 2, 3, 4, 5, 6]
+        shard: [0, 1, 2, 3, 4, 5]
     timeout-minutes: 45
     env:
       CT_ROWS_JOB: tests-${{ matrix.shard }}   # tools/row_share.py
@@ -774,7 +774,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           ME: tests-passed
-          JOBS: 12   # all but this one, a matrix's each (tests/test_ci_coverage.js counts them)
+          JOBS: 11   # all but this one, a matrix's each (tests/test_ci_coverage.js counts them)
         run: |
           # "<status> <conclusion> <name>" of each job, its newest attempt. GitHub not answering is asked again.
           ask() {

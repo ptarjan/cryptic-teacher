@@ -44,6 +44,11 @@ light_index.HASHES = Path(sys.argv[2])
 light_index.FEW = int(os.environ.get("FEW", light_index.FEW))
 if sys.argv[3] == "full":
     fetch_puzzle.reindex()
+elif sys.argv[3] == "list":
+    if sys.argv[4] == "git":
+        light_index.look_to_git()
+    for pid, path in sorted(puzzle_paths.folder_listing("times").items()):
+        print("listed", pid, path.relative_to(Path.cwd()))
 else:
     light_index.main(sys.argv[2:])
 """
@@ -124,6 +129,9 @@ def main(tmp):
     want = built(tree)
     shims = {p.name: hashlib.md5(p.read_bytes()).hexdigest()[:8] for p in (tree / "puzzles").glob("*.js")}
     check("it has every puzzle", set(shims) == {f"{n}.js" for n in names}, sorted(shims))
+    listed = lambda how: [x for x in run(tree, first, "list", how)[1].splitlines() if x.startswith("listed ")]
+    on_disk_list = listed("disk")
+    check("a series' files are listed off the disk", len(on_disk_list) == len(names), on_disk_list)
     full = tmp / "two"
     tree.rename(full)
 
@@ -146,6 +154,7 @@ def main(tmp):
     check("and is the full build's, byte for byte", got == want, sorted(k for k in got.keys() | want.keys() if got.get(k) != want.get(k)))
     on_disk = {p.stem for p in tree.glob("puzzles/times/2018/*.json")}
     check("having fetched the changed puzzles alone", on_disk == changed, (sorted(on_disk), sorted(changed), said))
+    check("a series is listed off git, as a build with many rows to make asks (run 51185608972)", listed("git") == on_disk_list, listed("git"))
     unpacked = tmp / "unpacked"
     unpacked.mkdir()
     subprocess.run(["tar", "--zstd", "-xf", str(tar), "-C", str(unpacked)], check=True)
@@ -160,6 +169,9 @@ def main(tmp):
     none = tmp / "none.tar"
     rc, said = run(tree, store("empty"), "build", str(none), CT_PUZZLE_ASK=str(ask), FEW="3")
     check("too many files to fetch: none built, and the others told", rc == 0 and "files to fetch, and 3 is the most" in said and none.exists(), said)
+    broken = tmp / "broken.tar"
+    rc, said = run(tree, store("empty-again"), "build", str(broken), CT_PUZZLE_ASK=str(tmp / "no-such-folder"))
+    check("a build that breaks fails, and the others are told there is none", rc != 0 and broken.exists(), said)
     shutil.rmtree(tree)
 
     # Held to a build from the files, in the full clone.
