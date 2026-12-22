@@ -136,42 +136,23 @@ def hint_proves_held(puzzle, new):
     return out
 
 
-def hinted(puzzle):
-    """The ids of `puzzle`'s entries holding a hint: what drop_stale_linked asks about after a change."""
-    return {entry_id(e) for e in puzzle["entries"] if e.get("annotation")}
-
-
-def drop_stale_linked(puzzle, changed, held_hints=()):
-    """The leaders whose linked answer's hint a change of answer left stale, dropped from `puzzle` in
-    place. A linked answer's hint is filed on its leader, so correcting another of its lights
-    (`changed`, entry ids) leaves it: it goes where annotation.view no longer checks it against the new
-    full answer. A leader the filer already stripped (`held_hints`, hinted() before the change) is one
-    too. Give the result to queue_stale once the puzzle is written."""
+def drop_stale_linked(puzzle, changed):
+    """Drop, in place, the hint a change of answer left stale on a linked
+    answer's leader. The hint is filed on the leader, so correcting another of
+    its lights (`changed`, entry ids) leaves it: it goes where annotation.view
+    no longer checks it against the new full answer. The leader then has no
+    hint, which puts the puzzle back in the annotate backlog
+    (fetch_puzzle.unannotated) as any dropped hint does; nothing else is
+    written."""
     import annotation
-    out = []
     for h in puzzle["entries"]:
         hid = entry_id(h)
-        if not any(eid != hid and eid in changed for eid in h.get("group") or []):
+        if not h.get("annotation") or not any(eid != hid and eid in changed for eid in h.get("group") or []):
             continue
-        if h.get("annotation"):
-            try:
-                annotation.view(h["annotation"], h, puzzle)
-                continue
-            except ValueError:      # wordplay.WordplayError is one
-                h.pop("annotation")
-        elif hid not in held_hints:
-            continue
-        out.append(h)
-    return out
-
-
-def queue_stale(pid, leaders):
-    """List drop_stale_linked's `leaders` of puzzle `pid` for re-annotation (tools/shape_queue.py)."""
-    if not leaders:
-        return
-    import mend_run_on_clues
-    import shape_queue
-    mend_run_on_clues.queue_clues({pid: [shape_queue.clue_key(e) for e in leaders]}, "answer_key_mend")
+        try:
+            annotation.view(h["annotation"], h, puzzle)
+        except ValueError:      # wordplay.WordplayError is one
+            h.pop("annotation")
 
 
 def blind_typos(puzzle, wrong, held=None, data=None):
@@ -230,8 +211,7 @@ def blind_typos(puzzle, wrong, held=None, data=None):
         sharded_table.update("source_answer_wrong", rows, data)
         if held and held.get("annotatedBy") and not puzzle.get("annotatedBy"):
             puzzle["annotatedBy"] = held["annotatedBy"]
-    queue_stale(puzzle["id"], drop_stale_linked(puzzle, {eid for eid, _, _ in standing},
-                                                hinted(held) if held else ()))
+    drop_stale_linked(puzzle, {eid for eid, _, _ in standing})
     return filed, standing
 
 

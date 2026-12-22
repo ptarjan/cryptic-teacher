@@ -18,7 +18,7 @@ that word is the answer before the puzzle's alteration, and its crossing partner
 print's answer, certain, which no reread, repair or merge changes or drops
 (file_archive_org_puzzles._merge_answers and improves, repair_fetched's blankers). The file's
 origin stays as it was; a model-solved file's solutions.printed takes the answer too. A linked answer's
-hint that no longer checks against a replaced light goes, and its leader is queued for re-annotation.
+hint that no longer checks against a replaced light goes, so its leader is annotated again.
 """
 import argparse
 import datetime
@@ -129,7 +129,6 @@ def apply(rows, write=False, replace=False):
         before = set(provenance.check(puzzle))
         failed = False
         was = {entry_id(e): e.get("solution") for e in puzzle["entries"]}
-        held_hints = answer_typo.hinted(puzzle)
         together = {(r[1], r[2]) for r in items} if replace else set()
         mutual = clashing(puzzle, items) if replace else None
         if mutual:
@@ -149,14 +148,13 @@ def apply(rows, write=False, replace=False):
             out["refused"] += [(r, "provenance: " + "; ".join(sorted(gained))) for r in items]
             continue
         changed = {entry_id(e) for e in puzzle["entries"] if e.get("solution") != was[entry_id(e)]}
-        stale = answer_typo.drop_stale_linked(puzzle, changed, held_hints)
+        answer_typo.drop_stale_linked(puzzle, changed)
         if write:
             try:
                 write_puzzle_file(path, puzzle)
             except puzzle_integrity.RefusedWrite as err:
                 out["refused"] += [(r, f"write refused: {err}") for r in items]
                 continue
-            answer_typo.queue_stale(pid, stale)
         out["done"] += items
     return out
 

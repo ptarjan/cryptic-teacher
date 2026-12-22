@@ -49879,7 +49879,6 @@ def _merge_answers(old, puzzle, reread, keep, drop, conflicts=None):
     letters = {rc: ch for e in puzzle["entries"] if entry_id(e) in new for rc, ch in zip(cells(e), e["solution"])}
     sure = {rc: ch for e in old["entries"] if (entry_id(e) in hand or entry_id(e) in standing) and e.get("solution")
             for rc, ch in zip(cells(e), e["solution"])}
-    held_hints = answer_typo.hinted(old)
     for e in old["entries"]:
         lid, was = entry_id(e), e.get("solution")
         if lid in hand and was or lid in kept or lid in standing:
@@ -49893,7 +49892,7 @@ def _merge_answers(old, puzzle, reread, keep, drop, conflicts=None):
             e["solution"] = now
             e.pop("annotation", None)
             changed[lid] = now
-    answer_typo.queue_stale(old.get("id"), answer_typo.drop_stale_linked(old, changed, held_hints))
+    answer_typo.drop_stale_linked(old, changed)
     return changed
 
 

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # A linked answer's hint is filed on its leader. Correcting another of its lights drops that hint where it no longer
-# checks against the new full answer and queues the leader for re-annotation (answer_typo.drop_stale_linked), and a
-# grade judges such a light by the leader's hint (answer_typo.blind_typos through hint_proves_held).
+# checks against the new full answer (answer_typo.drop_stale_linked), which puts the leader back in the annotate
+# backlog without a write to the re-annotation list, and a grade judges such a light by the leader's hint
+# (answer_typo.blind_typos through hint_proves_held).
 #
 #     python3 tests/test_stale_linked_hint.py
 import os
@@ -14,13 +15,14 @@ from pathlib import Path
 
 import _path  # puts tools/ on sys.path
 import answer_typo
+import fetch_puzzle
 import file_archive_org_puzzles as archive
 import hand_answers
 import shape_queue
 import sharded_table
 
 tmp = Path(tempfile.mkdtemp())
-shape_queue.PATH = tmp / "shape_reannotate.json"
+listed = shape_queue.stamp()
 (tmp / "data").mkdir()
 fails = 0
 
@@ -31,10 +33,9 @@ def check(name, ok):
     fails += not ok
 
 
-def queued():
-    got = [r["id"] for r in shape_queue.load_all()]
-    shape_queue.save_all([])
-    return got
+def due(held):
+    """The clue ids the annotate backlog waits on."""
+    return [cid for cid, _ in fetch_puzzle.unannotated(held)]
 
 
 def entry(number, direction, x, y, word, text="See 1 down"):
@@ -63,22 +64,21 @@ def merge(held, reading):
     for e in reading["entries"]:
         e.pop("annotation", None)
     archive.merge_answers(held, reading)
-    return held["entries"][0]
+    return held
 
 
-lead = merge(puzzle(crossing="NIT"), puzzle("NEAR", crossing="NIT"))
-check("a follower's confirmed correction drops the leader's stale hint", "annotation" not in lead)
-check("and queues the leader", queued() == ["ftcryptic-1#1d"])
+held = merge(puzzle(crossing="NIT"), puzzle("NEAR", crossing="NIT"))
+check("a follower's confirmed correction drops the leader's stale hint", "annotation" not in held["entries"][0])
+check("which the annotate backlog waits on", "1-down" in due(held))
 
-lead = merge(puzzle(fodder="Too far-ne", crossing="NIT"), puzzle("NEAR", crossing="NIT"))
-check("a hint that checks against the new answer stays", "annotation" in lead)
-check("and nothing is queued", queued() == [])
+held = merge(puzzle(fodder="Too far-ne", crossing="NIT"), puzzle("NEAR", crossing="NIT"))
+check("a hint that checks against the new answer stays", "annotation" in held["entries"][0])
 
 other = entry(4, "across", 0, 7, "CAT", "clue 4")
-lead = merge(puzzle(fodder="Too far-ne", extra=[other]), puzzle(fodder="Too far-ne", extra=[{**other, "solution": "COT"}]))
-check("a change outside the linked answer leaves its hint, checking or not", "annotation" in lead and queued() == [])
+held = merge(puzzle(fodder="Too far-ne", extra=[other]), puzzle(fodder="Too far-ne", extra=[{**other, "solution": "COT"}]))
+check("a change outside the linked answer leaves its hint, checking or not", "annotation" in held["entries"][0])
 
-# hand_answers: the same, on write only.
+# hand_answers: the same.
 path = tmp / "ftcryptic-1.json"
 path.write_text(json.dumps(puzzle()))
 wrote = []
@@ -86,12 +86,9 @@ hand_answers.puzzle_paths.find = lambda pid: path
 hand_answers.read_puzzle_file = lambda p: json.loads(Path(p).read_text())
 hand_answers.write_puzzle_file = lambda p, held: wrote.append(copy.deepcopy(held))
 rows = [("ftcryptic-1", 2, "across", "NEAR")]
-hand_answers.apply(rows, write=False, replace=True)
-check("a hand check run queues nothing", queued() == [])
 hand_answers.apply(rows, write=True, replace=True)
 check("a hand correction of a follower writes the leader unhinted", bool(wrote)
       and "annotation" not in wrote[0]["entries"][0])
-check("and queues it", queued() == ["ftcryptic-1#1d"])
 
 
 def graded(theirs, **kw):
@@ -107,16 +104,16 @@ def graded(theirs, **kw):
 now, filed, standing = graded("NEAR")
 check("a follower the leader's hint proves is the key's typo", filed == [("2-across", "WEAR", "NEAR")] and not standing)
 check("our answer and the leader's hint stand", now["entries"][1]["solution"] == "WEAR"
-      and "annotation" in now["entries"][0] and queued() == [])
+      and "annotation" in now["entries"][0])
 check("the row is the follower's", list(sharded_table.load("source_answer_wrong", tmp / "data")) == ["ftcryptic-1/2-across"])
 
 now, filed, standing = graded("NEAR", crossing="NIT")
 check("a key a crossing confirms is a miss", not filed and len(standing) == 1)
-check("which drops the leader's hint and queues it", "annotation" not in now["entries"][0]
-      and queued() == ["ftcryptic-1#1d"])
+check("which drops the leader's hint", "annotation" not in now["entries"][0] and "1-down" in due(now))
 
 now, filed, standing = graded("NEAR", fodder="Too far-ne")
-check("a hint that spells the key and not our guess is no proof", not filed and "annotation" in now["entries"][0]
-      and queued() == [])
+check("a hint that spells the key and not our guess is no proof", not filed and "annotation" in now["entries"][0])
+
+check("no run here wrote the re-annotation list", shape_queue.stamp() == listed)
 
 raise SystemExit(1 if fails else 0)

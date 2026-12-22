@@ -1053,7 +1053,6 @@ def main():
         # Nothing to solve: the paper printed every answer.
         raise SystemExit(f"{args.number} already has published solutions — refusing to overwrite")
 
-    held_hints = answer_typo.hinted(puzzle)
     held_words = {entry_id(e): e.get("solution") for e in puzzle["entries"]}
     for entry in puzzle["entries"]:
         if entry_id(entry) in left_out:
@@ -1093,9 +1092,8 @@ def main():
     for plan in link_see_pointers.proposals(puzzle):
         link_see_pointers.apply(puzzle, [plan])
         print(f"linked {' + '.join(plan['group'])} ({plan['enumeration']}) on the answers: {plan['kind']}")
-    stale = answer_typo.drop_stale_linked(
-        puzzle, {entry_id(e) for e in puzzle["entries"] if held_words[entry_id(e)] not in (None, "", e.get("solution"))},
-        held_hints)
+    answer_typo.drop_stale_linked(
+        puzzle, {entry_id(e) for e in puzzle["entries"] if held_words[entry_id(e)] not in (None, "", e.get("solution"))})
     detail = {
         "model": args.model,
         **({"effort": args.effort} if args.effort else {}),
@@ -1141,7 +1139,6 @@ def main():
         if args.view:
             print_view(puzzle["id"])
         return
-    answer_typo.queue_stale(puzzle["id"], stale)
     if answer_rows is not None:
         sharded_table.update("source_answer_wrong", answer_rows)
         print(f"filed {', '.join(typos)} as the paper's misprint (source_answer_wrong)")
