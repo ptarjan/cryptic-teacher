@@ -74,11 +74,17 @@
     "answer": "GALLEY",
     "sure": 99,
     "flag": false
+   },
+   "7-down": {
+    "answer": "SMALLBEER",
+    "sure": 98,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -377,7 +383,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Half of bitter is not cant",
+    "text": "Half of bitter is not significant",
     "enumeration": "5,4",
     "separators": [
      {
@@ -387,10 +393,29 @@
     ]
    },
    "solution": "SMALLBEER",
-   "annotationWithheld": {
-    "why": "Held as 'Half of bitter is not cant': the last word looks like the tail of a longer word broken over a line ('significant'), and no scan is available to confirm it; as held, nothing defines SMALL BEER.",
-    "clue": "Half of bitter is not cant",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Half of bitter",
+      "at": 0,
+      "meaning": "a half pint of the pub drink, a modest measure beside the usual pint"
+     },
+     {
+      "text": "not significant",
+      "at": 18,
+      "meaning": "trivial, of little account"
+     }
+    ],
+    "explanation": {
+     "surface": "Only part of someone's resentment really matters.",
+     "walkthrough": "'Bitter' is a British ale sold by the pint or the half, so a half is a little one. The same phrase names anything trivial.",
+     "definitionFit": "A half pint of ale is a modest drink, and the phrase also describes something trivial."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bitter"
+    }
    }
   },
   {
@@ -699,14 +724,43 @@
    },
    "length": 9,
    "clue": {
-    "text": "Tearing about with growing old",
+    "text": "Tearing about with racket growing old",
     "enumeration": "9"
    },
    "solution": "RAMPAGING",
-   "annotationWithheld": {
-    "why": "Held as 'Tearing about with growing old': 'growing old' gives AGING and 'Tearing about' defines RAMPAGING, but no word gives RAMP, so a word (perhaps after 'with') seems lost and no scan is available.",
-    "clue": "Tearing about with growing old",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tearing about",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "racket",
+       "at": 19,
+       "gives": "RAMP",
+       "note": "a ramp is old British slang for a swindle"
+      },
+      {
+       "words": "growing old",
+       "at": 26,
+       "gives": "AGING",
+       "note": "getting on in years"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly tennis player still dashes round the court.",
+     "walkthrough": "'Racket' is neither a tennis bat nor a noise but a swindle, a sense of 'ramp' in British slang.",
+     "definitionFit": "Someone tearing about is charging round wildly and out of control."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "racket"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -966,7 +967,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Recover a card for the patient As",
+    "text": "Recover a card for the patient",
     "enumeration": "3,4",
     "separators": [
      {
@@ -976,10 +977,28 @@
     ]
    },
    "solution": "GETWELL",
-   "annotationWithheld": {
-    "why": "Clue held as 'Recover a card for the patient As': the stray 'As' is column bleed, and no scan crop exists to read the true clue.",
-    "clue": "Recover a card for the patient As",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Recover",
+      "at": 0,
+      "meaning": "to return to health after an illness"
+     },
+     {
+      "text": "a card for the patient",
+      "at": 8,
+      "meaning": "the greeting sent to someone who is ill, named by the message it carries"
+     }
+    ],
+    "explanation": {
+     "surface": "A hospital visitor retrieves a greeting that the invalid has lost.",
+     "walkthrough": "'Recover' suggests finding something lost; it is about health. The card is known by the wish printed on it.",
+     "definitionFit": "Someone who recovers is healthy again, and the sick are sent cards bearing that wish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Recover"
+    }
    }
   },
   {
@@ -1098,14 +1117,50 @@
    },
    "length": 5,
    "clue": {
-    "text": "Coin for the writer with 10. spirit",
+    "text": "Coin for the writer with spirit",
     "enumeration": "5"
    },
    "solution": "PENGO",
-   "annotationWithheld": {
-    "why": "Clue held as 'Coin for the writer with 10. spirit': PEN + GO gives the coin, but '10.' is a stray word in the feed with no scan crop to read it off.",
-    "clue": "Coin for the writer with 10. spirit",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 20,
+       "note": "with sets one piece alongside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the writer",
+       "at": 9,
+       "gives": "PEN",
+       "note": "a pen is a thing that writes"
+      },
+      {
+       "words": "spirit",
+       "at": 25,
+       "gives": "GO",
+       "note": "go is an informal word for energy or vigour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lively author is paid in cash.",
+     "walkthrough": "'The writer' is the instrument, not an author. The coin was Hungary's currency until the forint replaced it in 1946.",
+     "definitionFit": "The pengo was the unit of money in Hungary between the wars."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "writer"
+    }
    }
   },
   {
