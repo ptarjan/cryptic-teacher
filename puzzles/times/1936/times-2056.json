@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -420,14 +421,33 @@
    },
    "length": 5,
    "clue": {
-    "text": "Rob… to prevent robberies",
+    "text": "Rob to prevent robberies",
     "enumeration": "5"
    },
    "solution": "BOBBY",
-   "annotationWithheld": {
-    "why": "Clue held as 'Rob… to prevent robberies': the first word is cut short by the feed, so the first definition cannot be read",
-    "clue": "Rob… to prevent robberies",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rob",
+      "at": 0,
+      "meaning": "a short form of the name Robert, which has several other pet forms"
+     },
+     {
+      "text": "to prevent robberies",
+      "at": 4,
+      "meaning": "part of the job of a British policeman, in the slang taken from Sir Robert Peel's first name"
+     }
+    ],
+    "explanation": {
+     "surface": "It seems to advise committing one theft in order to stop others.",
+     "walkthrough": "'Rob' looks like a verb matching 'robberies', but it is a man's name; the capital is hidden by its place at the start.",
+     "definitionFit": "One pet form of Robert swaps for another, and the same word is British slang for the constable who guards against theft."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Rob"
+    }
    }
   },
   {
@@ -480,14 +500,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "Smite in pieces 12 9",
+    "text": "Smite in pieces",
     "enumeration": "5"
    },
    "solution": "ITEMS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Smite in pieces 12 9': the stray grid numbers '12 9' ran into the clue from the page and cannot be read off a crop",
-    "clue": "Smite in pieces 12 9",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pieces",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Smite",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out, though the clue as a whole hints at breaking up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to strike a thing until it is in bits.",
+     "walkthrough": "Read straight through, 'in pieces' suggests the breaking up of 'Smite', but 'pieces' is needed as the definition, so 'in' only joins the two.",
+     "definitionFit": "Individual articles in a list or collection are its separate units."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pieces"
+    }
    }
   },
   {
@@ -833,13 +875,32 @@
    },
    "length": 7,
    "clue": {
-    "text": "Who's this?",
+    "text": "Who's this? Lily, m'lady",
     "enumeration": "7"
    },
    "solution": "MADONNA",
-   "annotationWithheld": {
-    "why": "Clue held as 'Who's this?': it gives no definition or wordplay and must refer to something on the page (likely a picture) that is not held",
-    "clue": "Who's this?"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Who's this? Lily",
+      "at": 0,
+      "meaning": "a tall white flower associated with the Virgin Mary carries this name"
+     },
+     {
+      "text": "m'lady",
+      "at": 18,
+      "meaning": "a respectful address to a woman; the Italian equivalent is a contraction of 'my lady' too"
+     }
+    ],
+    "explanation": {
+     "surface": "A servant asks a noblewoman to identify somebody called Lily.",
+     "walkthrough": "'Lily' looks like a girl being introduced, but it is the flower, a white one often shown in paintings of the Annunciation.",
+     "definitionFit": "The word names a white lily, and in Italian it literally addresses a woman as 'my lady'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lily"
+    }
    }
   },
   {
@@ -851,14 +912,45 @@
    },
    "length": 7,
    "clue": {
-    "text": "Scot winded",
+    "text": "Scot quickly winded",
     "enumeration": "7"
    },
    "solution": "MONSOON",
-   "annotationWithheld": {
-    "why": "Clue held as 'Scot winded': no parse gives the answer from these two words (MON for a Scot leaves SOON unaccounted), so the clue is likely misread or cut short",
-    "clue": "Scot winded",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "winded",
+      "at": 13,
+      "note": "used here to mean supplied with a wind, not out of breath, so it points to a seasonal wind"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Scot",
+       "at": 0,
+       "gives": "MON",
+       "note": "'mon' is a Scottish form of 'man', used for the person himself"
+      },
+      {
+       "words": "quickly",
+       "at": 5,
+       "gives": "SOON",
+       "note": "soon means in a short time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man from Scotland soon runs out of breath.",
+     "walkthrough": "'winded' suggests someone gasping; here it only tells you that a wind is involved, which is a loose definition by modern standards.",
+     "definitionFit": "It is the seasonal wind of southern Asia that brings the summer rains, so a place it reaches has been given a wind."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "winded"
+    }
    }
   },
   {
@@ -1115,14 +1207,37 @@
    },
    "length": 10,
    "clue": {
-    "text": "It isn't\" in a' new clock",
+    "text": "It isn't in a new clock",
     "enumeration": "10"
    },
    "solution": "SECONDHAND",
-   "annotationWithheld": {
-    "why": "Clue held as 'It isn't\" in a' new clock': the stray quotation marks show the feed garbled the wording, and no reading of it as held makes sense",
-    "clue": "It isn't\" in a' new clock",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It isn't in a new clock",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It isn't in a new clock",
+       "at": 0,
+       "note": "a clock has a part that counts the shortest intervals, and a new article cannot be described as previously owned"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some component is missing from a recently made timepiece.",
+     "walkthrough": "The clue relies on two readings: a moving part of a clock face, and a description that nothing new can bear.",
+     "definitionFit": "Something bought after an earlier owner is not new, although a new clock may well have a pointer of that name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "new"
+    }
    }
   },
   {

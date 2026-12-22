@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -343,14 +344,51 @@
    },
    "length": 5,
    "clue": {
-    "text": "Business lacks go in Pakistan Technology.",
+    "text": "Business lacks go in Pakistan",
     "enumeration": "5"
    },
    "solution": "INDUS",
-   "annotationWithheld": {
-    "why": "Held as 'Business lacks go in Pakistan Technology.': the stray word 'Technology.' has run in from another column (INDUSTRY less TRY, in Pakistan), and no scan crop is available",
-    "clue": "Business lacks go in Pakistan Technology.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Pakistan",
+      "at": 18,
+      "note": "it tells you where the thing is found, not what sort of thing it is"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "lacks",
+       "at": 9,
+       "note": "to lack something is to be without it, so a piece is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Business",
+       "at": 0,
+       "gives": "INDUSTRY",
+       "note": "industry is business or commercial production in general"
+      },
+      {
+       "words": "go",
+       "at": 15,
+       "gives": "TRY",
+       "note": "a go is an attempt, a try"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Commerce has no energy in one Asian country.",
+     "walkthrough": "'go' reads as energy or drive, but it is an attempt, as in 'have a go'.",
+     "definitionFit": "The great river that flows the length of the country to the Arabian Sea is found there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "go"
+    }
    }
   },
   {
@@ -1034,14 +1072,32 @@
    },
    "length": 5,
    "clue": {
-    "text": "One proverbial source of CS Japan Fund corporate strength",
+    "text": "One proverbial source of corporate strength",
     "enumeration": "5"
    },
    "solution": "UNITY",
-   "annotationWithheld": {
-    "why": "Held as 'One proverbial source of CS Japan Fund corporate strength': the stray words 'CS Japan Fund' have run in from another column, and no scan crop is available",
-    "clue": "One proverbial source of CS Japan Fund corporate strength",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One",
+      "at": 0,
+      "meaning": "the number, or the state of being single"
+     },
+     {
+      "text": "proverbial source of corporate strength",
+      "at": 4,
+      "meaning": "a proverb says that being joined together is what makes a group strong"
+     }
+    ],
+    "explanation": {
+     "surface": "A well-known saying explains why a company is powerful.",
+     "walkthrough": "'corporate' suggests big business, but it has its older sense of a body of people acting together.",
+     "definitionFit": "In mathematics it is the number one, and the proverb equates standing together with strength."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "corporate"
+    }
    }
   },
   {
