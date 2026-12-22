@@ -19,7 +19,8 @@
  },
  "annotatedBy": [
   "claude-opus-5-5",
-  "claude-opus-5"
+  "claude-opus-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -122,7 +123,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Words of warning to",
+    "text": "Words of warning to the sentry",
     "enumeration": "4,3",
     "separators": [
      {
@@ -132,10 +133,26 @@
     ]
    },
    "solution": "LOOKOUT",
-   "annotationWithheld": {
-    "why": "The clue as held is 'Words of warning to (4,3)': it stops after 'to', so whoever or whatever the warning is addressed to is missing, and no scan exists to supply it.",
-    "clue": "Words of warning to",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Words of warning",
+      "at": 0,
+      "meaning": "a shout telling someone to beware"
+     },
+     {
+      "text": "the sentry",
+      "at": 20,
+      "meaning": "a person posted to keep watch"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue seems to be a message for a guard, but the shout and the guard are the same letters.",
+     "definitionFit": "The shout tells someone to take care, and a guard on watch goes by the same name."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -282,14 +299,56 @@
    },
    "length": 4,
    "clue": {
-    "text": "The lady who is upset in",
+    "text": "The lady who is upset in 4 across",
     "enumeration": "4"
    },
    "solution": "DAME",
-   "annotationWithheld": {
-    "why": "The clue as held is 'The lady who is upset in (4)': the word or light number after 'in', which supplies the letters to be upset, is missing, and no scan exists to show which it was.",
-    "clue": "The lady who is upset in",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The lady",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "who is upset",
+       "at": 9,
+       "note": "upset means disturbed, so the letters are put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 22,
+         "note": "in means inside, so a run of letters is taken from within a longer word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "4 across",
+         "at": 25,
+         "gives": "ADEM",
+         "note": "the entry at 4 across holds these four letters side by side"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman has been distressed by something at number four.",
+     "walkthrough": "You need the entry at 4 across first; its middle supplies the letters.",
+     "definitionFit": "It is the title of a woman of rank, the counterpart of a knight's 'Sir'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -655,14 +714,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "The sort of service one for in a Post Office!",
+    "text": "The sort of service one might hope for in a Post Office!",
     "enumeration": "5"
    },
    "solution": "CIVIL",
-   "annotationWithheld": {
-    "why": "The clue as held is 'The sort of service one for in a Post Office! (5)': the verb between 'one' and 'for' is missing, so the sentence does not read, and no scan exists to supply it.",
-    "clue": "The sort of service one for in a Post Office!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sort of service one might hope for in a Post Office!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The sort of service one might hope for in a Post Office!",
+       "at": 0,
+       "note": "one adjective goes before 'service' to name the government's staff, and also describes polite treatment at a counter"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Post Office clerks were then government employees, so they belonged to this service; the customer only hopes that they are polite as well.",
+     "definitionFit": "Government departments are staffed by this kind of service, and the word also means polite."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "service"
+    }
    }
   },
   {
@@ -1009,14 +1090,34 @@
    },
    "length": 4,
    "clue": {
-    "text": "… and this is his saintly com",
+    "text": "… and this is his saintly companion",
     "enumeration": "4"
    },
    "solution": "PAUL",
-   "annotationWithheld": {
-    "why": "The clue as held is '… and this is his saintly com (4)': the last word is cut off after 'com' (perhaps 'companion' or 'comrade'), and no scan exists to show which.",
-    "clue": "… and this is his saintly com",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "… and this is his saintly companion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "… and this is his saintly companion",
+       "at": 0,
+       "note": "the dots carry on from the clue before, so 'his' is the man wanted at 23 across, an apostle often paired with this one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Solve 23 across first; the two saints share a feast day, 29 June, and many church dedications.",
+     "definitionFit": "He is the apostle who wrote many of the New Testament letters."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {

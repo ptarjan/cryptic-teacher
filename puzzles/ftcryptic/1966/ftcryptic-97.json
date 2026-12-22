@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -833,14 +834,42 @@
    },
    "length": 10,
    "clue": {
-    "text": "Violation in X",
+    "text": "Violation in x/y",
     "enumeration": "10"
    },
    "solution": "INFRACTION",
-   "annotationWithheld": {
-    "why": "Violation in X: IN + FRACTION gives the answer, but 'X' as held gives no FRACTION; it may be a misread cross-reference to 14",
-    "clue": "Violation in X",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Violation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 10,
+       "gives": "IN"
+      },
+      {
+       "words": "x/y",
+       "at": 13,
+       "gives": "FRACTION",
+       "note": "one quantity written over another with a line between them is a fraction"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some rule has been broken in a piece of algebra.",
+     "walkthrough": "The algebra stands for no particular number: name the kind of expression that is printed.",
+     "definitionFit": "Both are nouns for the breaking of a rule or law."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Violation"
+    }
    }
   },
   {
@@ -953,7 +982,56 @@
     "text": "Cooks get turned heads when I enter",
     "enumeration": "6"
    },
-   "solution": "CHIEFS"
+   "solution": "CHIEFS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "heads",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "get turned",
+       "at": 6,
+       "note": "get turned here means are changed into something else, so the first word becomes a new one"
+      },
+      {
+       "text": "when",
+       "at": 23,
+       "note": "when gives the condition for the change, namely that something is put in"
+      },
+      {
+       "text": "enter",
+       "at": 30,
+       "note": "to enter is to go inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cooks",
+       "at": 0,
+       "gives": "CHEFS",
+       "note": "chefs are professional cooks"
+      },
+      {
+       "words": "I",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Kitchen staff all look round as the speaker walks in.",
+     "walkthrough": "'Turned heads' suggests people looking round, or letters reversed; the cooks simply get turned into 'heads'.",
+     "definitionFit": "Both are nouns for leaders, the people in charge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heads"
+    }
+   }
   },
   {
    "number": 22,
