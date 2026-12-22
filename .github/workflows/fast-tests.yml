@@ -138,7 +138,7 @@ jobs:
   # says why).
   fast-passed:
     name: fast-passed
-    runs-on: ubuntu-slim   # as tests-passed in tests.yml
+    runs-on: ubuntu-latest   # not ubuntu-slim: that one queued a minute (22 Dec)
     needs: [fast]
     if: always()
     timeout-minutes: 5

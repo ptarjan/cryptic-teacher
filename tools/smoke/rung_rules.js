@@ -78,7 +78,8 @@ const { APP_BLOCKS, ARMED, CLUE_TYPES, ROOT, assert, clueText, confirmArmed, def
     for (const id of Object.keys(puzzles).sort()) {
       for (const e of puzzles[id].entries || []) {
         const a = e.annotation;
-        if (a && JSON.stringify(a.type) === JSON.stringify([name])) return { id, e, a };
+        // A clue flagged for redo (a.redo) has no blocks rung and no step-by-step to carry the line.
+        if (a && !a.redo && JSON.stringify(a.type) === JSON.stringify([name])) return { id, e, a };
       }
     }
     return null;
@@ -276,7 +277,8 @@ const { APP_BLOCKS, ARMED, CLUE_TYPES, ROOT, assert, clueText, confirmArmed, def
   for (const id of Object.keys(puzzles).sort()) {
     for (const e of puzzles[id].entries || []) {
       const a = e.annotation;
-      if (!a || JSON.stringify(a.type) !== '["double_definition"]' || defTexts(a).length < 2) continue;
+      // A clue flagged for redo (a.redo) has no blocks rung whatever its senses.
+      if (!a || a.redo || JSON.stringify(a.type) !== '["double_definition"]' || defTexts(a).length < 2) continue;
       const bl = a.blocks || [];
       if (!pure && bl.length === 2 && bl.every((b) => isDef(a, b) && plain(b))) pure = { id, e, bl };
       // A file holds a third sense as a third definition, whose block carries

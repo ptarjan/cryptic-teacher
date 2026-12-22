@@ -602,7 +602,7 @@ jobs:
   # (b31d65a5c28) left the alarm standing.
   tests-passed:
     name: tests-passed
-    runs-on: ubuntu-slim   # one small core is enough, and it starts in 3 s, not 6 (lab, 22 Dec)
+    runs-on: ubuntu-latest   # not ubuntu-slim: that one queued a minute (22 Dec)
     needs: [generated, smoke, pages, test]
     if: always()
     timeout-minutes: 5
