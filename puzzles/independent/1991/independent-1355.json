@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -344,14 +345,50 @@
    },
    "length": 5,
    "clue": {
-    "text": "Behind Loot for the sovereign in general",
+    "text": "Loot for the sovereign in general",
     "enumeration": "5"
    },
    "solution": "RIFLE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Behind Loot for the sovereign in general'. 'Behind' is a stray word run in from elsewhere on the page; the rest parses as L (sovereign) in RIFE (general), definition 'Loot'.",
-    "clue": "Behind Loot for the sovereign in general",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Loot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "one piece sits inside another, just as an object sits in a box"
+      }
+     ],
+     "parts": [
+      {
+       "words": "general",
+       "at": 26,
+       "gives": "RIFE",
+       "note": "rife means widespread or general"
+      },
+      {
+       "words": "the sovereign",
+       "at": 9,
+       "gives": "L",
+       "note": "a sovereign is a British gold coin worth one pound, and L is the old sign for a pound"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Plunder is gathered on behalf of the monarch.",
+     "walkthrough": "'Sovereign' suggests a king or queen, but it is the gold coin.",
+     "definitionFit": "To ransack a house or a drawer and steal from it is the verb sense shared here."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sovereign"
+    }
    }
   },
   {
@@ -1424,14 +1461,62 @@
    },
    "length": 5,
    "clue": {
-    "text": "There's a certain match-winning lead. craving for 22 after spring's cnd",
+    "text": "There's a certain craving for 22 after spring's end",
     "enumeration": "5"
    },
    "solution": "GREED",
-   "annotationWithheld": {
-    "why": "Clue as held: 'There's a certain match-winning lead. craving for 22 after spring's cnd'. 'There's a certain match-winning lead.' is stray text run in from a neighbouring column; the rest parses as G (end of spring) + REED (22), definition 'craving'.",
-    "clue": "There's a certain match-winning lead. craving for 22 after spring's cnd",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a certain craving",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 33,
+       "note": "one piece comes later than another, so this fixes their order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end",
+         "at": 48,
+         "note": "the end of a word is its final letter, so only that one is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "spring's",
+         "at": 39,
+         "gives": "SPRING",
+         "note": "the 's only shows possession or stands for 'is', so it adds no letters: the word before it gives these letters as it is written"
+        }
+       ]
+      },
+      {
+       "words": "22",
+       "at": 30,
+       "gives": "REED",
+       "note": "the answer at 22 down is the plant family to which this tall waterside plant belongs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Once the season is over, someone longs for a particular thing.",
+     "walkthrough": "The number stands for the answer at 22 down, and the wordplay wants a member of that family, not the answer itself.",
+     "definitionFit": "It is the selfish kind of longing, for more food or money than one needs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spring's"
+    }
    }
   },
   {
