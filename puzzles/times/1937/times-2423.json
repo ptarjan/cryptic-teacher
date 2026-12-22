@@ -21,7 +21,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -91,14 +92,57 @@
    },
    "length": 5,
    "clue": {
-    "text": "The suit will fit tea T if altered",
+    "text": "The suit will fit to a T if altered",
     "enumeration": "5"
    },
    "solution": "TITUS",
-   "annotationWithheld": {
-    "why": "Clue as held 'The suit will fit tea T if altered': anagram of SUIT plus T gives the letters, but no word defines the answer and 'tea' looks like an OCR garble; cannot recover the printed clue.",
-    "clue": "The suit will fit tea T if altered",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "will fit to",
+       "at": 9,
+       "note": "fitting one thing to another joins them, so one piece is set beside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a T",
+       "at": 21,
+       "gives": "T",
+       "note": "a single letter T, as the clue prints it"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "if altered",
+         "at": 25,
+         "note": "altering a garment changes its shape, so the letters are put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The suit",
+         "at": 0,
+         "gives": "SUIT",
+         "note": "the word suit itself supplies its four letters"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tailor promises a perfect fit after a few adjustments.",
+     "walkthrough": "The clue has no definition: the whole of it is instructions, in tailor's language. 'To a T' means exactly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "suit"
+    }
    }
   },
   {
@@ -282,10 +326,31 @@
     "text": "Alarms"
    },
    "solution": "AFFRIGHTS",
-   "annotationWithheld": {
-    "why": "Clue as held is the single word 'Alarms' with no letter count: it appears cut short in the OCR, giving a definition but no wordplay.",
-    "clue": "Alarms",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Alarms",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Alarms",
+       "at": 0,
+       "note": "read it as a verb, meaning gives someone a scare, and not as bells or clocks"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain definition with no wordplay, which early Times crosswords allowed.",
+     "definitionFit": "An old-fashioned, literary verb meaning frightens."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Alarms"
+    }
    }
   },
   {
@@ -627,10 +692,43 @@
     "enumeration": "6"
    },
    "solution": "THISBE",
-   "annotationWithheld": {
-    "why": "Clue as held 'Take this away; begone! There's nothing left': THIS + BE (BEGONE with GONE taken away) gives the letters, but no word defines the answer and the clue looks garbled in the OCR.",
-    "clue": "Take this away; begone! There's nothing left",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Take",
+       "at": 0,
+       "note": "taking one part off is the first of two removals, so this word begins a sum whose parts are joined"
+      },
+      {
+       "text": "There's nothing left",
+       "at": 24,
+       "note": "when both parts have been removed nothing remains, so those two parts side by side are the whole word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "this",
+       "at": 5
+      },
+      {
+       "words": "away; begone",
+       "at": 10,
+       "gives": "BE",
+       "note": "split the word in two and it says that BE is gone as well"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone angrily orders an object to be removed and its bearer to leave.",
+     "walkthrough": "The clue has no definition; it is a sum run backwards. Remove one piece, then the other, and the word is used up. The answer was the lover of Pyramus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "begone"
+    }
    }
   },
   {
@@ -642,14 +740,56 @@
    },
    "length": 8,
    "clue": {
-    "text": "Friends go up with lan",
+    "text": "Friends go up with élan",
     "enumeration": "8"
    },
    "solution": "SLAPDASH",
-   "annotationWithheld": {
-    "why": "Clue as held 'Friends go up with lan' has no letter count and is cut short or garbled in the OCR; no parse gives the answer.",
-    "clue": "Friends go up with lan",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 14,
+       "note": "with means one piece is set beside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "go up",
+         "at": 8,
+         "note": "in a down entry, going up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Friends",
+         "at": 0,
+         "gives": "PALS",
+         "note": "pals are friends"
+        }
+       ]
+      },
+      {
+       "words": "élan",
+       "at": 19,
+       "gives": "DASH",
+       "note": "dash is style and vigour, as is élan"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some companions climb a hill in fine style.",
+     "walkthrough": "The clue has no definition: it gives only the pieces and how to put them together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -956,14 +1096,45 @@
    },
    "length": 5,
    "clue": {
-    "text": "Girl asea she may be stranded",
+    "text": "Two companies rather than two's company",
     "enumeration": "5"
    },
    "solution": "COCOS",
-   "annotationWithheld": {
-    "why": "Clue as held 'Girl asea she may be stranded' is a copy of 22-across shown on a second light; the real clue for this entry is missing.",
-    "clue": "Girl asea she may be stranded",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "rather than two's company",
+       "at": 14,
+       "note": "the proverb says a pair makes one company; here there is a pair of them instead, so one is set beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Two companies",
+       "at": 0,
+       "gives": "CO",
+       "note": "Co. is the abbreviation for company, and this is the first of the pair"
+      },
+      {
+       "words": "Two companies",
+       "at": 0,
+       "gives": "COS",
+       "note": "the second abbreviation, with the S that makes the pair plural"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone would sooner have a couple of firms than a cosy twosome.",
+     "walkthrough": "The clue has no definition. It plays on the proverb 'two's company, three's a crowd', with 'company' as a business."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "company"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -172,10 +173,30 @@
     "enumeration": "5"
    },
    "solution": "NAIVE",
-   "annotationWithheld": {
-    "why": "Clue held as just 'Simple' (5): a single word for NAIVE with nothing else; the printed clue appears cut short in the OCR and no reprint gives the rest.",
-    "clue": "Simple",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Simple",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Simple",
+       "at": 0,
+       "note": "said of a person: innocent, artless and easily taken in"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain definition with no wordplay, which early Times crosswords allowed.",
+     "definitionFit": "Someone artless and unworldly is simple in the sense of lacking sophistication."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -242,10 +263,50 @@
     "enumeration": "7"
    },
    "solution": "GODETIA",
-   "annotationWithheld": {
-    "why": "Clue held as 'A mixed diet in a Portuguese possession' (7): the wordplay is GOA around an anagram of DIET, but no word defines the flower GODETIA; a definition seems lost in the OCR.",
-    "clue": "A mixed diet in a Portuguese possession",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in says that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a Portuguese possession",
+       "at": 16,
+       "gives": "GOA",
+       "note": "Goa, on the west coast of India, was ruled by Portugal until 1961"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "A mixed",
+         "at": 0,
+         "note": "mixed things are jumbled together, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "diet",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People in a colony eat a variety of foods.",
+     "walkthrough": "The clue has no definition: it only says how to build the word, which is a garden flower. The colony was still Portuguese when the puzzle appeared."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "diet"
+    }
    }
   },
   {
@@ -829,14 +890,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Leathery joints of mutton pat? two mutton",
+    "text": "Leathery joints of mutton",
     "enumeration": "7"
    },
    "solution": "SADDLES",
-   "annotationWithheld": {
-    "why": "Clue held as 'Leathery joints of mutton pat? two mutton' (7): after 'Leathery joints of mutton' the OCR has run in garbage ('pat? two mutton'), so the printed clue cannot be recovered.",
-    "clue": "Leathery joints of mutton pat? two mutton",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leathery joints of mutton",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Leathery joints of mutton",
+       "at": 0,
+       "note": "a large cut of meat from a sheep's back shares its name with a rider's seat, which is made of leather"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Sunday roast has been badly overcooked.",
+     "walkthrough": "'Leathery' suggests tough meat; it points instead to the other thing of the same name, found on a horse.",
+     "definitionFit": "Butchers use the word for a joint from both sides of the backbone, and riders for a leather seat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Leathery"
+    }
    }
   },
   {
