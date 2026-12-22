@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -172,10 +173,51 @@
     "enumeration": "10"
    },
    "solution": "NECROMANCY",
-   "annotationWithheld": {
-    "why": "Nancy has swallowed a mixed painter: every word is wordplay (CROME mixed, with A, inside NANCY) and no word defines NECROMANCY; the scan confirms the clue is complete",
-    "clue": "Nancy has swallowed a mixed painter",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "has swallowed",
+       "at": 6,
+       "note": "what has been swallowed is inside the swallower, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nancy",
+       "at": 0
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a mixed",
+         "at": 20,
+         "note": "something mixed has its parts stirred into a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "painter",
+         "at": 28,
+         "gives": "CROME",
+         "note": "John Crome was an English landscape painter, founder of the Norwich School"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl called Nancy has eaten a muddled artist.",
+     "walkthrough": "No word of the clue defines the answer: the wordplay is all there is. The painter is John Crome of Norwich."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Nancy"
+    }
    }
   },
   {
@@ -197,9 +239,30 @@
     ]
    },
    "solution": "SILVERPLATE",
-   "annotationWithheld": {
-    "why": "Vile plaster (anag.): pure anagram with no definition of SILVER PLATE, an old Times convention the check cannot express; scan confirms",
-    "clue": "Vile plaster (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 14,
+       "note": "the usual short form of 'anagram', telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Vile plaster",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Times clues of this period sometimes gave just the letters and the label, with no definition."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -342,9 +405,44 @@
     "enumeration": "9"
    },
    "solution": "CAMPANILE",
-   "annotationWithheld": {
-    "why": "Canvas settlement on a river: CAMP + A + NILE with no word defining CAMPANILE; scan confirms the clue is complete",
-    "clue": "Canvas settlement on a river"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 18,
+       "note": "in a down clue, what is on something else stands above it, so it comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Canvas settlement",
+       "at": 0,
+       "gives": "CAMP",
+       "note": "a camp is a settlement of tents, which are made of canvas"
+      },
+      {
+       "words": "a",
+       "at": 21
+      },
+      {
+       "words": "river",
+       "at": 23,
+       "gives": "NILE",
+       "note": "the Nile is the great river of Egypt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tents have been pitched on a riverbank.",
+     "walkthrough": "No word of the clue defines the answer: the wordplay is all there is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Canvas"
+    }
    }
   },
   {
@@ -356,13 +454,64 @@
    },
    "length": 8,
    "clue": {
-    "text": "Art is looking, up in a wrecked depot",
+    "text": "Art is looking up in a wrecked depot",
     "enumeration": "8"
    },
    "solution": "TETRAPOD",
-   "annotationWithheld": {
-    "why": "Art is looking up in a wrecked depot: ART reversed inside DEPOT anagrammed, with no word defining TETRAPOD; scan confirms",
-    "clue": "Art is looking, up in a wrecked depot"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "one piece is placed within another, as the preposition says"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a wrecked",
+         "at": 21,
+         "note": "something wrecked has been smashed out of its proper arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "depot",
+         "at": 31
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "is looking up",
+         "at": 4,
+         "note": "in a down clue, looking up means the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Art",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Painting is improving inside a ruined warehouse.",
+     "walkthrough": "'Looking up' suggests improvement, but in a down clue it is a direction. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "looking"
+    }
    }
   },
   {
@@ -433,9 +582,53 @@
     "enumeration": "7"
    },
    "solution": "CALUMET",
-   "annotationWithheld": {
-    "why": "Hybrid creature minced and swallowed by puss: MULE anagrammed inside CAT, with no word defining CALUMET; scan confirms",
-    "clue": "Hybrid creature minced and swallowed by puss"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "and swallowed by",
+       "at": 23,
+       "note": "what is swallowed ends up inside the swallower, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "puss",
+       "at": 40,
+       "gives": "CAT",
+       "note": "puss is a pet name for a cat"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "minced",
+         "at": 16,
+         "note": "mincing chops something up, so the letters lose their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Hybrid creature",
+         "at": 0,
+         "gives": "MULE",
+         "note": "a mule is the offspring of a donkey and a horse"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crossbred animal has been turned into pet food and eaten.",
+     "walkthrough": "No word of the clue defines the answer: the wordplay is all there is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "minced"
+    }
    }
   },
   {
@@ -1066,13 +1259,42 @@
    },
    "length": 4,
    "clue": {
-    "text": "Hearts'? He's discarded",
+    "text": "Hearts? He's discarded",
     "enumeration": "4"
    },
    "solution": "ARTS",
-   "annotationWithheld": {
-    "why": "Hearts? He's discarded: HEARTS less HE, with no word defining ARTS; scan confirms",
-    "clue": "Hearts'? He's discarded"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "discarded",
+       "at": 13,
+       "note": "to discard is to throw away, so some letters are thrown out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hearts",
+       "at": 0
+      },
+      {
+       "words": "He's",
+       "at": 8,
+       "gives": "HE",
+       "note": "the 's is short for 'is', which leaves the pronoun to be used"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A card player has thrown away a suit.",
+     "walkthrough": "Hearts are a card suit on the surface, but here the word itself loses letters. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hearts"
+    }
    }
   },
   {
@@ -1270,13 +1492,52 @@
    },
    "length": 9,
    "clue": {
-    "text": "Record. enumerations with something off, it seems",
+    "text": "Record enumerations with something off, it seems",
     "enumeration": "9"
    },
    "solution": "DISCOUNTS",
-   "annotationWithheld": {
-    "why": "Record enumerations with something off, it seems: DISC + COUNTS with a C taken off, all wordplay and no word defining DISCOUNTS",
-    "clue": "Record. enumerations with something off, it seems"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Record",
+       "at": 0,
+       "gives": "DISC",
+       "note": "a disc is a gramophone record"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "with something off, it seems",
+         "at": 20,
+         "note": "something appears to have been taken off, so a letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "enumerations",
+         "at": 7,
+         "gives": "COUNTS",
+         "note": "counts are acts of numbering things"
+        },
+        {
+         "gives": "C"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone notes down totals that appear not to add up.",
+     "walkthrough": "The two words would meet with a double C, and the 'something off' is one of the pair. No word of the clue strictly defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Record"
+    }
    }
   }
  ]

@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -417,16 +418,62 @@
    },
    "length": 9,
    "clue": {
-    "text": "Past dress worn by",
+    "text": "Past dress worn by queen, unusually large",
     "enumeration": "9",
     "countFrom": "grid"
    },
    "solution": "OVERGROWN",
-   "annotationWithheld": {
-    "why": "The clue as held, 'Past dress worn by (9)', is cut short: OVER (past) and GOWN (dress) are there, but the word after 'by' that gives R and the definition of OVERGROWN are both missing; no scan or reprint was found.",
-    "clue": "Past dress worn by",
-    "answer": "OVERGROWN",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unusually large",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Past",
+       "at": 0,
+       "gives": "OVER",
+       "note": "past can mean beyond or finished, as in 'the worst is past'"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "worn by",
+         "at": 11,
+         "note": "a garment that is worn has its wearer inside it, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dress",
+         "at": 5,
+         "gives": "GOWN",
+         "note": "a gown is a formal dress"
+        },
+        {
+         "words": "queen",
+         "at": 19,
+         "gives": "R",
+         "note": "R stands for Regina, Latin for queen"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An outsized old frock once belonged to a monarch.",
+     "walkthrough": "'Past dress' looks like one old garment, but the two words do separate jobs.",
+     "definitionFit": "Something that has become too big for its kind has grown beyond the normal size."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Past"
+    }
    }
   },
   {

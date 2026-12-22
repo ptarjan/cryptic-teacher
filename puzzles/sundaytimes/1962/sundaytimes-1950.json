@@ -109,11 +109,17 @@
     "answer": "PIGWASH",
     "sure": 98,
     "flag": false
+   },
+   "21-across": {
+    "answer": "SUSPENSEACCOUNT",
+    "sure": 97,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -431,14 +437,50 @@
    },
    "length": 9,
    "clue": {
-    "text": "In an emotional way? Yes, in anyhow.",
+    "text": "In an emotional way? Yes, in Lent, anyhow.",
     "enumeration": "9"
    },
    "solution": "INTENSELY",
-   "annotationWithheld": {
-    "why": "Held as \"In an emotional way? Yes, in anyhow\": a word is missing from the anagram fodder; 'Yes, in' gives only five of the nine letters, and L, E, N, T (perhaps 'lent') are not in the clue.",
-    "clue": "In an emotional way? Yes, in anyhow.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In an emotional way",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anyhow",
+       "at": 35,
+       "note": "anyhow can mean in a careless, disordered manner, so the letters fall in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Yes",
+       "at": 21
+      },
+      {
+       "words": "in",
+       "at": 26
+      },
+      {
+       "words": "Lent",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone admits to feeling worked up during the weeks before Easter.",
+     "walkthrough": "Lent looks like the season of fasting, but it is only there for its letters.",
+     "definitionFit": "Feeling something with great passion or strength is feeling it in a highly emotional manner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lent"
+    }
    }
   },
   {
@@ -1071,7 +1113,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "Financial hold-up — seems an alarming",
+    "text": "Financial hold-up — seems an alarming story!",
     "enumeration": "8,7",
     "separators": [
      {
@@ -1081,10 +1123,29 @@
     ]
    },
    "solution": "SUSPENSEACCOUNT",
-   "annotationWithheld": {
-    "why": "Held as \"Financial hold-up — seems an alarming\": the clue is cut short; the words after 'alarming' that complete the second description are missing.",
-    "clue": "Financial hold-up — seems an alarming",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Financial hold-up",
+      "at": 0,
+      "meaning": "in bookkeeping, a place where sums are held temporarily until it is settled where they belong"
+     },
+     {
+      "text": "an alarming story",
+      "at": 26,
+      "meaning": "a tale told so as to keep its audience anxious about what comes next"
+     }
+    ],
+    "explanation": {
+     "surface": "A bank robbery sounds like a frightening tale.",
+     "walkthrough": "The hold-up is a delay in bookkeeping, not a robbery: the money waits there until it can be properly classified.",
+     "definitionFit": "Bookkeepers park unclassified money in one temporarily; read literally, the words describe a thriller-like narrative."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hold-up"
+    }
    }
   },
   {

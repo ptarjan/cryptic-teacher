@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -316,14 +317,47 @@
    },
    "length": 5,
    "clue": {
-    "text": "No 'catch for the carpenter",
+    "text": "No catch for the carpenter",
     "enumeration": "5"
    },
    "solution": "ENTER",
-   "annotationWithheld": {
-    "why": "'No catch for the carpenter' (OCR, mangled start) gives CARPENTER less CARP, but no word survives as the definition of ENTER",
-    "clue": "No 'catch for the carpenter",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "No",
+       "at": 0,
+       "note": "no means there is none of something, so some letters are absent"
+      },
+      {
+       "text": "for the",
+       "at": 9,
+       "note": "this points to the word that has to go without the missing letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "carpenter",
+       "at": 17
+      },
+      {
+       "words": "catch",
+       "at": 3,
+       "gives": "CARP",
+       "note": "a carp is a fish, which an angler might catch"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woodworker has come home without any fish.",
+     "walkthrough": "The catch is an angler's, not a snag. No word of the clue defines the answer: the wordplay is all there is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "catch"
+    }
    }
   },
   {
@@ -386,9 +420,45 @@
     "enumeration": "6"
    },
    "solution": "UNRIPE",
-   "annotationWithheld": {
-    "why": "'One embraces Van Winkle in France' gives UNE around RIP, but the clue as held has no definition for UNRIPE",
-    "clue": "One embraces Van Winkle in France"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embraces",
+       "at": 4,
+       "note": "to embrace is to put one's arms round, so one piece goes round another"
+      },
+      {
+       "text": "in France",
+       "at": 24,
+       "note": "this says the word doing the embracing is to be put into French"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "UNE",
+       "note": "une is the feminine French word for one"
+      },
+      {
+       "words": "Van Winkle",
+       "at": 13,
+       "gives": "RIP",
+       "note": "Rip Van Winkle is the man who slept for twenty years in Washington Irving's story"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody hugs the famous sleeper on a French holiday.",
+     "walkthrough": "'In France' belongs with 'One', at the other end of the clue. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "One"
+    }
    }
   },
   {
@@ -1176,9 +1246,30 @@
     "enumeration": "8"
    },
    "solution": "ALIGHTED",
-   "annotationWithheld": {
-    "why": "'The glad I (anag.)' gives the letters of ALIGHTED but has no definition in the clue as held",
-    "clue": "The glad I (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 12,
+       "note": "the usual short form of 'anagram', telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The glad I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Times clues of this period sometimes gave just the letters and the label, with no definition."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {

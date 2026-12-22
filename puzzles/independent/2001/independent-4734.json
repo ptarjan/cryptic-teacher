@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -64,7 +65,6 @@
      "definitionFit": "A pigeon is slang for a gullible person, a dupe who is easily cheated."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Swine"
     }
@@ -137,7 +137,6 @@
      "definitionFit": "A popinjay is a vain, showy dandy, the same sort of person as a fop."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -151,14 +150,83 @@
    },
    "length": 9,
    "clue": {
-    "text": "Queen put up with the state, and extravagant",
+    "text": "Queen put up with the odd rogue going round being absurd",
     "enumeration": "9"
    },
    "solution": "GROTESQUE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Queen put up with the state, and extravagant': its tail belongs to 21-across's garbled clue and the true wordplay for GROTESQUE is missing; no source found.",
-    "clue": "Queen put up with the state, and extravagant",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "absurd",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "going round",
+       "at": 32,
+       "note": "going round means encircling, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "odd",
+         "at": 22,
+         "note": "odd means strange, so the letters appear in an unfamiliar order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rogue",
+         "at": 26
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 10,
+         "note": "in a down clue, up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "Queen",
+           "at": 0,
+           "gives": "Q",
+           "note": "Q is the abbreviation for queen, as on a playing card or in chess notation"
+          },
+          {
+           "words": "put",
+           "at": 6,
+           "gives": "SET",
+           "note": "to set something down is to put it there"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Her Majesty tolerated a peculiar rascal who was wandering about ridiculously.",
+     "walkthrough": "'Put up with' looks like 'tolerated'; split it, and 'up' becomes a direction in a down clue.",
+     "definitionFit": "Both describe something ridiculously distorted or out of keeping with sense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "put"
+    }
    }
   },
   {
@@ -190,7 +258,6 @@
      "definitionFit": "A shop that is trading is open, and something plain to see is open, not hidden."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -256,7 +323,6 @@
      "definitionFit": "A judgment is a considered view or verdict, an opinion one forms."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "project"
     }
@@ -321,7 +387,6 @@
      "definitionFit": "To unearth something is to dig it up, to discover it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -340,10 +405,75 @@
     "countFrom": "grid"
    },
    "solution": "GARGANTUAN",
-   "annotationWithheld": {
-    "why": "Clue held as 'Massive article, penned by eccentric hack, newspaper offered up': GAR (rag reversed) + AN fit, but no reading of 'eccentric hack' gives GTU; the word the wordplay needs (an anagram of GAUNT) seems misread, beyond a few letters.",
-    "clue": "Massive article, penned by eccentric hack, newspaper offered up",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Massive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "offered up",
+       "at": 53,
+       "note": "in a down clue, up means the letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "container",
+         "indicators": [
+          {
+           "text": "penned by",
+           "at": 17,
+           "note": "penned can mean shut in a pen, so one piece is enclosed by another"
+          }
+         ],
+         "parts": [
+          {
+           "words": "eccentric",
+           "at": 27,
+           "gives": "NUT",
+           "note": "a nut is an eccentric person"
+          },
+          {
+           "words": "article",
+           "at": 8,
+           "gives": "A",
+           "note": "a is the indefinite article in grammar"
+          }
+         ]
+        },
+        {
+         "words": "hack",
+         "at": 37,
+         "gives": "NAG",
+         "note": "a nag is a worn-out horse, as is a hack"
+        },
+        {
+         "words": "newspaper",
+         "at": 43,
+         "gives": "RAG",
+         "note": "a rag is an informal word for a newspaper"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An odd journalist wrote an enormous piece, and the paper published it.",
+     "walkthrough": "The surface is all journalism, but 'penned' means shut in, the hack is a horse, and 'eccentric' is a noun, not an anagram signal.",
+     "definitionFit": "Both mean enormous; the longer word comes from Rabelais's giant with the huge appetite."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hack"
+    }
    }
   },
   {
@@ -416,7 +546,6 @@
      "definitionFit": "Ennui is listless weariness, the boredom of having nothing to engage the mind."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -479,7 +608,6 @@
      "definitionFit": "A trough is a channel for water, like a gutter along a roof."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -534,7 +662,6 @@
      "definitionFit": "Nubile describes a young woman considered sexually appealing."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "character"
     }
@@ -582,7 +709,6 @@
      "definitionFit": "To prosecute a task is to pursue or continue it to the end, as in prosecuting a war."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -635,7 +761,6 @@
      "definitionFit": "A rondo is a musical form whose main theme recurs between contrasting sections."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -687,7 +812,6 @@
      "definitionFit": "Noel is another name for Christmas, the festive season."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "very"
     }
@@ -779,7 +903,6 @@
      "definitionFit": "Rip-roaring means wild, noisy and full of energy, which is boisterous."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "band"
     }
@@ -826,7 +949,6 @@
      "definitionFit": "A cushioned bench built into a bay window invites one to sit down there."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "settle"
@@ -910,7 +1032,6 @@
      "definitionFit": "To acquire something is to obtain or come to possess it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "copper"
     }
@@ -989,7 +1110,6 @@
      "definitionFit": "Hot air is boastful or meaningless talk with nothing behind it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Mariner"
     }
@@ -1044,7 +1164,6 @@
      "definitionFit": "Idiomatic describes usage natural to native speakers, the way a tongue is really spoken."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1123,7 +1242,6 @@
      "definitionFit": "A white lie is a harmless small untruth told to spare feelings, a minor piece of fiction."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Worked"
     }
@@ -1158,7 +1276,6 @@
      "definitionFit": "Tender means soft or easily hurt, and to tender is to offer or hand over formally."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1211,7 +1328,6 @@
      "definitionFit": "A rainbow is the arc of spectral colours seen when sunlight hits rain."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1269,7 +1385,6 @@
      "definitionFit": "Slavish means servile, fawning like a slave, which is sycophantic."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1346,7 +1461,6 @@
      "definitionFit": "Schist is a metamorphic stone that splits easily into thin layers."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "cracked"
     }
@@ -1417,7 +1531,6 @@
      "definitionFit": "To exercise a skill or power is to use it, to employ it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1481,7 +1594,6 @@
      "definitionFit": "A makeweight is someone included only to fill a gap, of little value in themselves."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "fashion"
     }
@@ -1549,7 +1661,6 @@
      "definitionFit": "Khmer is the official tongue of Cambodia."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1597,7 +1708,6 @@
      "definitionFit": "Smut is indecent or obscene material."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1643,7 +1753,6 @@
      "definitionFit": "An emir is a Muslim prince or commander."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1702,7 +1811,6 @@
      "definitionFit": "Lumme is a dated British exclamation of surprise, like 'Lord love me'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1762,7 +1870,6 @@
      "definitionFit": "Copper is one of the inexpensive common metals, as opposed to gold or silver."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Copper"
     }
@@ -1810,7 +1917,6 @@
      "definitionFit": "Yorktown, Virginia, is where British forces surrendered in 1781, ending the American War of Independence."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Troy"
     }
@@ -1875,7 +1981,6 @@
      "definitionFit": "An oracle is a source of wise, authoritative guidance."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }

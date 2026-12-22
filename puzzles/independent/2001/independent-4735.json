@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -302,14 +303,50 @@
    },
    "length": 4,
    "clue": {
-    "text": "Valley in Luxembourg",
+    "text": "Valley in Luxembourg captured by senior officer",
     "enumeration": "4"
    },
    "solution": "GLEN",
-   "annotationWithheld": {
-    "why": "Clue held as 'Valley in Luxembourg (4)': only the definition 'Valley' fits GLEN, and nothing in 'Luxembourg' supplies the letters; wordplay appears cut short, and searches found no fuller print.",
-    "clue": "Valley in Luxembourg",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Valley",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "captured by",
+       "at": 21,
+       "note": "a captive is held inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "senior officer",
+       "at": 33,
+       "gives": "GEN",
+       "note": "Gen is the abbreviation for General"
+      },
+      {
+       "words": "Luxembourg",
+       "at": 10,
+       "gives": "L",
+       "note": "L is the international vehicle registration code for Luxembourg"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A general has seized a dale in the Grand Duchy.",
+     "walkthrough": "'Valley in Luxembourg' looks like a place to find on a map, but the country is only there for its car sticker.",
+     "definitionFit": "It is a Scottish word for a narrow dale between hills."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Luxembourg"
+    }
    }
   },
   {
@@ -1467,10 +1504,43 @@
     "enumeration": "4"
    },
    "solution": "DAIS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Platform finally rejected composite (4)': 'finally rejected' gives D, but no reading of 'composite' gives AIS or any piece to complete DAIS; likely an OCR or print error, and no other print was found.",
-    "clue": "Platform finally rejected composite",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Platform",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "finally rejected",
+       "at": 9,
+       "note": "the final letter is thrown out, so the word loses its end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "composite",
+       "at": 26,
+       "gives": "DAISY",
+       "note": "in botany a composite is a plant of the family whose flower heads are made of many florets, such as a daisy"
+      },
+      {
+       "gives": "Y"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "After much debate, a rail stop made of mixed materials was turned down.",
+     "walkthrough": "'Composite' is a noun here: botanists use it for plants whose apparent single flower is a cluster of tiny ones.",
+     "definitionFit": "It is a raised stage at the end of a hall for speakers or a throne."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "composite"
+    }
    }
   },
   {
