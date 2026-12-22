@@ -54,7 +54,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -459,14 +460,43 @@
    },
    "length": 6,
    "clue": {
-    "text": "The species that is",
+    "text": "The species that is Sally",
     "enumeration": "6"
    },
    "solution": "SORTIE",
-   "annotationWithheld": {
-    "why": "Held as 'The species that is', cut short: the definition 'sally' has strayed into 24-across, which prints '(anag sally.)'.",
-    "clue": "The species that is",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sally",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The species",
+       "at": 0,
+       "gives": "SORT",
+       "note": "a species is a kind or sort of thing"
+      },
+      {
+       "words": "that is",
+       "at": 12,
+       "gives": "IE",
+       "note": "i.e. is short for the Latin id est, that is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone identifies a creature as a kind called Sally.",
+     "walkthrough": "'Sally' looks like a girl's name, because of its capital letter, but it is an ordinary noun.",
+     "definitionFit": "A sally is a sudden rush out from a besieged place to attack the enemy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sally"
+    }
    }
   },
   {
@@ -478,14 +508,56 @@
    },
    "length": 8,
    "clue": {
-    "text": "Quite the reverse of a practical joke by an insect in man",
+    "text": "Quite the reverse of a practical joke by an insect in Lancashire",
     "enumeration": "8"
    },
    "solution": "GARSTANG",
-   "annotationWithheld": {
-    "why": "Held as 'Quite the reverse of a practical joke by an insect in man': GNAT'S RAG backwards gives the answer, but 'in man' does not define a Lancashire town and looks garbled.",
-    "clue": "Quite the reverse of a practical joke by an insect in man",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Lancashire",
+      "at": 51,
+      "note": "a phrase of place that says where to find the answer, a town, not what kind of thing it is"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Quite the reverse of",
+       "at": 0,
+       "note": "the reverse of something is that thing turned about, so what follows is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a practical joke",
+         "at": 21,
+         "gives": "RAG",
+         "note": "a rag is a British word for a prank, especially by students"
+        },
+        {
+         "words": "by an insect",
+         "at": 38,
+         "gives": "GNATS",
+         "note": "a thing done by a gnat is a gnat's, which supplies the final S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Up north, something bites and it is not at all funny.",
+     "walkthrough": "'Quite the reverse of' seems to mean 'far from being', but it is an instruction about direction. Each piece turns where it stands.",
+     "definitionFit": "It is a small market town between Preston and Lancaster, in the north-west of England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reverse"
+    }
    }
   },
   {
@@ -854,9 +926,32 @@
     "enumeration": "8"
    },
    "solution": "ABSENTEE",
-   "annotationWithheld": {
-    "why": "Held as 'No little sand-hill ?': the pun seems to be ABSENT TEE (a golf tee was once a heap of sand), which has a T too many, and no word defines the answer.",
-    "clue": "No little sand-hill ?"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No little sand-hill",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No little sand-hill",
+       "at": 0,
+       "note": "golfers once drove the ball from a small heap of sand; if there is none, it is missing, and the words for that run together as one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Before wooden pegs, golfers set the ball on a pinch of sand. The pun runs two words together, so a T heard twice is written once.",
+     "definitionFit": "The word is for a person who is missing, and by a pun it says that the golfer's small mound is missing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "No"
+    }
    }
   },
   {
