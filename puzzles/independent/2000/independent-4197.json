@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1138,14 +1139,62 @@
    },
    "length": 5,
    "clue": {
-    "text": "It sweetens cheese, swallowing a drop of",
+    "text": "It sweetens cheese, swallowing a drop of Bordeaux",
     "enumeration": "5"
    },
    "solution": "BRIBE",
-   "annotationWithheld": {
-    "why": "It sweetens cheese, swallowing a drop of (5): clue cut short after 'of'; the word supplying B (BRI(B)E) is missing from the feed and no search found the full text",
-    "clue": "It sweetens cheese, swallowing a drop of",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It sweetens",
+      "at": 0,
+      "note": "to sweeten someone is slang for paying them to be favourable"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "swallowing",
+       "at": 20,
+       "note": "to swallow something is to take it inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cheese",
+       "at": 12,
+       "gives": "BRIE",
+       "note": "Brie is a soft French cheese"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "a drop of",
+         "at": 31,
+         "note": "a drop is a very small amount, so only the opening letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Bordeaux",
+         "at": 41
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sip of French wine makes the cheese taste sweeter.",
+     "walkthrough": "'Sweetens' suggests sugar, but it is people who are being sweetened here.",
+     "definitionFit": "A secret payment makes an official more amenable, as in the slang word sweetener."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sweetens"
+    }
    }
   },
   {

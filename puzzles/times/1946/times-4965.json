@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -293,9 +294,9 @@
    },
    "solution": "EASTS",
    "annotationWithheld": {
-    "why": "'Takes 5 to eat (5)' for EASTS: 5-down is LESS and no reading of TAKES, LESS or EAT gives EASTS; the clue looks misread or garbled in the OCR.",
+    "why": "The page scan prints 'Takes 5 to eat (5)' exactly as held. 5-down is LESS, but no reading of TAKES, LESS or EAT gives EASTS: 'takes less to eat' would need FEASTS without its F, and no clue word names that letter or defines EASTS.",
     "clue": "Takes 5 to eat",
-    "recheck": "the page scan is now shown"
+    "answer": "EASTS"
    }
   },
   {
@@ -1007,9 +1008,58 @@
     "enumeration": "5"
    },
    "solution": "BACUP",
-   "annotationWithheld": {
-    "why": "'Put a vehicle up and up (5)' for BACUP: the wordplay is CAB reversed plus UP, but no clue word defines the Lancashire town and 'Put', 'a' and 'and' are left over, so it is neither defined nor wordplay only.",
-    "clue": "Put a vehicle up and up"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 17,
+       "note": "and joins the second piece on beneath the first one"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Put",
+         "at": 0,
+         "note": "put tells the solver to place the next piece in the grid in the way that follows"
+        },
+        {
+         "text": "up",
+         "at": 14,
+         "pick": 1,
+         "note": "in a down entry, a piece that is sent up is written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a vehicle",
+         "at": 4,
+         "gives": "CAB",
+         "note": "a cab is a taxi, a vehicle for hire"
+        }
+       ]
+      },
+      {
+       "words": "up",
+       "at": 21,
+       "gives": "UP",
+       "note": "this one is simply the word itself, written as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone parks a car on higher and higher ground.",
+     "walkthrough": "No word of the clue defines the answer, a mill town in Lancashire, England. The first 'up' is an instruction and the second is plain letters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {

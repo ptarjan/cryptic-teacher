@@ -71,7 +71,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -572,10 +573,52 @@
     "enumeration": "7"
    },
    "solution": "CHARIOT",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Is it the talk about 7 across that confuses him?' CHAT about an anagram of ROI gives CHARIOT, but no word defines a chariot: 'him' cannot, and 'it' is mid-clue, so a word is probably missing or misread.",
-    "clue": "Is it the talk about 7 across that confuses him?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 15,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Is it the talk",
+       "at": 0,
+       "gives": "CHAT",
+       "note": "the question points to talk, and a chat is an informal talk"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "that confuses him",
+         "at": 30,
+         "note": "to confuse something is to muddle it, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "7 across",
+         "at": 21,
+         "gives": "ROI",
+         "note": "the solution at 7 across is the French word for a king"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gossip about somebody mentioned elsewhere in the puzzle may be bewildering him.",
+     "walkthrough": "No word of the clue defines the answer, a horse-drawn vehicle of the ancient world. 'Him' is the king whose French name stands at 7 across."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {

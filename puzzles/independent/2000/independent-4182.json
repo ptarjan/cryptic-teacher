@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -365,10 +366,63 @@
     ]
    },
    "solution": "EASTEREGG",
-   "annotationWithheld": {
-    "why": "Clue held as 'Have say about flower, for example, for consumer next month': 'flower' gives ASTER and the definition is the consumer's treat, but nothing in 'Have say' gives E + EGG around it; likely OCR garble and no reprint found.",
-    "clue": "Have say about flower, for example, for consumer next month",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for consumer next month",
+      "at": 36,
+      "note": "the puzzle appeared in March 2000, so next month is April, when a chocolate treat would be eaten"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Have",
+       "at": 0,
+       "note": "to have something is to hold it, so one piece holds others"
+      },
+      {
+       "text": "about",
+       "at": 9,
+       "note": "about can mean surrounding, so one piece goes round others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "say",
+       "at": 5,
+       "gives": "EG",
+       "note": "say can mean for example, which is e.g."
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "flower",
+         "at": 15,
+         "gives": "ASTER",
+         "note": "an aster is a daisy-like garden flower"
+        },
+        {
+         "words": "for example",
+         "at": 23,
+         "gives": "EG"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopper will be allowed to comment on a bloom in a few weeks.",
+     "walkthrough": "'Say' and 'for example' give the same two letters, once on the outside and once on the inside.",
+     "definitionFit": "A chocolate treat is for someone to consume in April, when the spring festival fell in 2000."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "consumer"
+    }
    }
   },
   {

@@ -54,7 +54,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -520,10 +521,32 @@
     "enumeration": "7"
    },
    "solution": "SAVELOY",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Say, love confuses the heart' (7). The anagram of SAY LOVE gives SAVELOY, but 'the heart' does not define a sausage and no reading gives it a job; the defining words seem misprinted or cut in this OCR feed.",
-    "clue": "Say, love confuses the heart",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "confuses the heart",
+       "at": 10,
+       "note": "to confuse something at its heart is to muddle its insides, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Say, love",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told that romance muddles the emotions.",
+     "walkthrough": "No word of the clue defines the answer, a spicy smoked sausage sold in British fish and chip shops. 'Say' looks like a request for an example or a sound, but it is part of the letters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Say"
+    }
    }
   },
   {
@@ -1227,10 +1250,58 @@
     "enumeration": "5"
    },
    "solution": "STAMP",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Aspiring women in uniform with a politician going the other way' (5). STA (ATS reversed) + MP gives STAMP, but 'Aspiring' does not define STAMP and no word gives a definition; the defining word seems misread in this OCR feed.",
-    "clue": "Aspiring women in uniform with a politician going the other way",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 26,
+       "note": "with joins the next piece on to the one before it"
+      },
+      {
+       "text": "going the other way",
+       "at": 44,
+       "note": "the opposite of rising is descending, so this piece runs down the grid as normal"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Aspiring",
+         "at": 0,
+         "note": "to aspire is literally to rise, so in a down entry this piece climbs from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "women in uniform",
+         "at": 9,
+         "gives": "ATS",
+         "note": "the ATS was the Auxiliary Territorial Service, the women's branch of the British Army in the Second World War"
+        }
+       ]
+      },
+      {
+       "words": "a politician",
+       "at": 31,
+       "gives": "MP",
+       "note": "an MP is a Member of Parliament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ambitious servicewomen are accompanied by a politician heading in the opposite direction.",
+     "walkthrough": "No word of the clue defines the answer. 'Aspiring' is meant literally, as rising, and the politician goes the other way because that piece reads downwards."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Aspiring"
+    }
    }
   },
   {

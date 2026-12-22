@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -216,10 +217,55 @@
     "enumeration": "5"
    },
    "solution": "RACER",
-   "annotationWithheld": {
-    "why": "'Someone running racecourse neglects Duke in set-up' as held: RACER fits 'Someone running' but no reading of 'racecourse neglects Duke in set-up' gives RACER (racecourse has no D to drop); the OCR has likely garbled a word and no search finds the printed clue.",
-    "clue": "Someone running racecourse neglects Duke in set-up",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Someone running",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "in set-up",
+       "at": 41,
+       "note": "in a down entry, something set up is written from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "neglects",
+         "at": 27,
+         "note": "to neglect something is to leave it out, so a letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "racecourse",
+         "at": 16,
+         "gives": "REDCAR",
+         "note": "Redcar is a racecourse on the coast of North Yorkshire, England"
+        },
+        {
+         "gives": "D"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The manager of a racetrack overlooks a nobleman in the arrangements.",
+     "walkthrough": "'Someone running racecourse' reads as a manager; stop after 'running' and the person is on the track.",
+     "definitionFit": "An athlete, horse or driver who competes for speed is running."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "running"
+    }
    }
   },
   {
