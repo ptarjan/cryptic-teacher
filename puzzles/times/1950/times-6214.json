@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -124,9 +125,52 @@
     "enumeration": "7"
    },
    "solution": "LENTILS",
-   "annotationWithheld": {
-    "why": "'Turned over French bed in a French town' (LENTILS): LIT reversed inside LENS builds the letters, but no clue word defines the answer",
-    "clue": "Turned over French bed in a French town"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in says that one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a French town",
+       "at": 26,
+       "gives": "LENS",
+       "note": "Lens is a mining town in northern France"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Turned over",
+         "at": 0,
+         "note": "a thing turned over is read from its other end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "French bed",
+         "at": 12,
+         "gives": "LIT",
+         "note": "lit is the French word for a bed"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone rolled in their sleep while staying in France.",
+     "walkthrough": "No word defines the answer, which is a kind of pulse for soup."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Turned"
+    }
    }
   },
   {
@@ -231,9 +275,31 @@
     "enumeration": "13"
    },
    "solution": "CONSTERNATION",
-   "annotationWithheld": {
-    "why": "'No stern action (anag.)' (CONSTERNATION): the anagram of NO STERN ACTION gives the letters, but no clue word defines the answer",
-    "clue": "No stern action (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 17,
+       "note": "the usual abbreviation for anagram, telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No stern action",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A bare anagram, common in the Times of the day: nothing defines the answer, a word for dismay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stern"
+    }
    }
   },
   {
@@ -374,9 +440,45 @@
     "enumeration": "7"
    },
    "solution": "GENEVAN",
-   "annotationWithheld": {
-    "why": "'Harrington gets the low-down first' (GENEVAN): GEN + EVAN (Evan Harrington, Meredith's novel) builds the letters, but no clue word defines the answer",
-    "clue": "Harrington gets the low-down first"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 11,
+       "note": "getting something means having it joined on to you"
+      },
+      {
+       "text": "first",
+       "at": 29,
+       "note": "first says which part comes at the front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the low-down",
+       "at": 16,
+       "gives": "GEN",
+       "note": "gen is British services slang for information"
+      },
+      {
+       "words": "Harrington",
+       "at": 0,
+       "gives": "EVAN",
+       "note": "Evan Harrington is the hero of George Meredith's novel of that name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Harrington is told the inside story before anyone else.",
+     "walkthrough": "Meredith's novels were stock knowledge for Times solvers of the day. No word defines the answer, a citizen of a Swiss city."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Harrington"
+    }
    }
   },
   {
@@ -398,9 +500,40 @@
     ]
    },
    "solution": "NUTTREE",
-   "annotationWithheld": {
-    "why": "'The smithy shade lacks a large box' (NUT TREE): CHESTNUT TREE (Longfellow's smithy) less CHEST builds the letters, but no clue word defines the answer",
-    "clue": "The smithy shade lacks a large box"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "lacks",
+       "at": 17,
+       "note": "to lack something is to be without it, so it is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The smithy shade",
+       "at": 0,
+       "gives": "CHESTNUTTREE",
+       "note": "Longfellow's village smithy stands 'under a spreading chestnut tree'"
+      },
+      {
+       "words": "a large box",
+       "at": 23,
+       "gives": "CHEST",
+       "note": "a chest is a big box for storage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The blacksmith's gloomy workshop has no big container.",
+     "walkthrough": "'Shade' is not a ghost or a colour but shelter from the sun, from Longfellow's poem The Village Blacksmith. No word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shade"
+    }
    }
   },
   {
@@ -464,10 +597,32 @@
     "enumeration": "4"
    },
    "solution": "TWIN",
-   "annotationWithheld": {
-    "why": "'This screw isn't double income' (TWIN): no parse found; the clue looks garbled in the OCR feed and no scan is held",
-    "clue": "This screw isn't double income",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This screw isn't double income",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This screw isn't double income",
+       "at": 0,
+       "note": "screw is old British slang for wages, but here it is a ship's propeller, and the ship has a pair of them"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Screw' was British slang for a salary, so a doubled screw ought to mean twice the pay; on a ship it only means two propellers.",
+     "definitionFit": "A ship with a pair of propellers is described by this word before 'screw', and it has nothing to do with doubled wages."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "screw"
+    }
    }
   },
   {
@@ -628,9 +783,31 @@
     ]
    },
    "solution": "STEERINGWHEEL",
-   "annotationWithheld": {
-    "why": "'See the new girl (anag.)' (STEERING WHEEL): the anagram of SEE THE NEW GIRL gives the letters, but no clue word defines the answer",
-    "clue": "See the new girl (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 18,
+       "note": "the usual abbreviation for anagram, telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "See the new girl",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A bare anagram, common in the Times of the day: nothing defines the answer, part of a car's controls."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "girl"
+    }
    }
   },
   {
@@ -818,14 +995,45 @@
    },
    "length": 4,
    "clue": {
-    "text": "Insular turn for a seaman road _",
+    "text": "Insular turn for a seaman",
     "enumeration": "4"
    },
    "solution": "ELBA",
-   "annotationWithheld": {
-    "why": "'Insular turn for a seaman road _' (ELBA): ABLE (seaman) reversed gives the letters, but 'road _' is garbled in the OCR feed (perhaps 'abroad') and no scan is held",
-    "clue": "Insular turn for a seaman road _",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Insular",
+      "at": 0,
+      "note": "strictly an adjective, 'of an island'; it is used loosely here to point to an island itself"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turn for",
+       "at": 8,
+       "note": "a turn makes something face the other way, so it is read from its other end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a seaman",
+       "at": 17,
+       "gives": "ABLE",
+       "note": "able is the rating of a trained sailor, as in 'able seaman'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor has a narrow-minded spell.",
+     "walkthrough": "'Insular' suggests narrow-minded, but here it has its literal sense, to do with an island. As an adjective it is a loose definition.",
+     "definitionFit": "It is the Mediterranean island where Napoleon was first exiled, so it is literally insular."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Insular"
+    }
    }
   },
   {
@@ -841,9 +1049,27 @@
     "enumeration": "5"
    },
    "solution": "ENDOW",
-   "annotationWithheld": {
-    "why": "'Marlow does so finish' (ENDOW): END + OW (the finish of Marlow) builds the letters, but no clue word defines the answer",
-    "clue": "Marlow does so finish"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "END OW",
+     "parts": [
+      {
+       "words": "Marlow does so finish",
+       "at": 0,
+       "note": "look at how the place name is spelt: its closing two letters are what it finishes with"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Marlow completes a job in that way.",
+     "walkthrough": "Marlow may suggest the dramatist or the Thames town, but only its spelling matters. No word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "finish"
+    }
    }
   },
   {

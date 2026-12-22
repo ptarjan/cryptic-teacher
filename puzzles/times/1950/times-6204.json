@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -30,14 +31,34 @@
    },
    "length": 8,
    "clue": {
-    "text": "Alice couldn't, according sties to the White Queen",
+    "text": "Alice couldn't, according to the White Queen",
     "enumeration": "8"
    },
    "solution": "SUBTRACT",
-   "annotationWithheld": {
-    "why": "Clue as held reads 'Alice couldn't, according sties to the White Queen': the stray OCR word 'sties' sits inside the cryptic definition and no print available gives the clean text.",
-    "clue": "Alice couldn't, according sties to the White Queen",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Alice couldn't, according to the White Queen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Alice couldn't, according to the White Queen",
+       "at": 0,
+       "note": "in Through the Looking-Glass the Queens test Alice on sums, and the White Queen declares which kind she cannot do"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In Lewis Carroll's Through the Looking-Glass, Alice is asked to take nine from eight, and then a bone from a dog.",
+     "definitionFit": "The White Queen says Alice cannot do this kind of arithmetic, taking one number from another."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -83,7 +104,6 @@
      "definitionFit": "A sloop is a small single-masted sailing boat, so these craft are a kind of ship."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "turn"
     }
@@ -124,7 +144,6 @@
      "definitionFit": "Batrachia is the former zoological term for the group of amphibians including frogs and toads."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "frogman's"
@@ -166,7 +185,6 @@
      "definitionFit": "The rowlock is the bracket on a boat's side that cradles and holds each oar during rowing."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -229,7 +247,6 @@
      "definitionFit": "Crown and Anchor is a betting game played with special dice, so it is a form of wager."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "stopping"
     }
@@ -270,7 +287,6 @@
      "definitionFit": "A morsel is a small mouthful or titbit of food."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "bit"
@@ -312,7 +328,6 @@
      "definitionFit": "The Orinoco is one of the longest rivers of South America, crossing Venezuela."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -352,7 +367,6 @@
      "definitionFit": "A spook is an informal word for a ghost or phantom."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "spirit"
@@ -405,7 +419,6 @@
      "definitionFit": "They are eel-like water creatures with sucking mouths."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "fishy"
@@ -453,7 +466,6 @@
      "definitionFit": "Turkish delight is a jelly sweet dusted with sugar, named for Turkey and for the pleasure it gives."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Virginian"
@@ -509,7 +521,6 @@
      "definitionFit": "A vehicle being pulled by another is under tow, not driving itself round anything."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "roundabout"
     }
@@ -528,9 +539,31 @@
     "enumeration": "9"
    },
    "solution": "OCULIFORM",
-   "annotationWithheld": {
-    "why": "Clue as held reads 'Rum, if cool (anag.)': the anagram of 'Rum, if cool' gives the letters, but no word defines the answer.",
-    "clue": "Rum, if cool (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "the usual abbreviation for anagram, telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rum, if cool",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A bare anagram, common in the Times of the day: nothing defines the answer, which means shaped like an eye."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rum"
+    }
    }
   },
   {
@@ -576,7 +609,6 @@
      "definitionFit": "It is a subdivision of a company of soldiers, so it is something you would find among military forces."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "on"
     }
@@ -617,7 +649,6 @@
      "definitionFit": "A door knocker is the hinged metal fitting a visitor raps to announce arrival."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "calling"
@@ -633,7 +664,7 @@
    },
    "length": 14,
    "clue": {
-    "text": "Appropriate gift for a Pit Agent, cairn Islander?",
+    "text": "Appropriate gift for a Pitcairn Islander?",
     "enumeration": "3,5,6",
     "separators": [
      {
@@ -647,10 +678,32 @@
     ]
    },
    "solution": "THEKINGSBOUNTY",
-   "annotationWithheld": {
-    "why": "Clue as held reads 'Appropriate gift for a Pit Agent, cairn Islander?': the stray OCR word 'Agent,' splits 'Pitcairn' inside the cryptic definition and no print gives the clean text.",
-    "clue": "Appropriate gift for a Pit Agent, cairn Islander?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Appropriate gift for a Pitcairn Islander?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Appropriate gift for a Pitcairn Islander?",
+       "at": 0,
+       "note": "the islanders descend from the mutineers of a famous British naval ship, and a royal gift of money shares the ship's name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Pitcairn, in the Pacific, was settled by Fletcher Christian and his fellow mutineers. The royal gift was money the British monarch gave to mothers of triplets.",
+     "definitionFit": "It was a royal grant to mothers of triplets, and it contains the name of the mutineers' ship that brought Pitcairn its settlers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "gift"
+    }
    }
   },
   {
@@ -698,7 +751,6 @@
      "definitionFit": "Someone absent from their house, or declining visitors, is said to be out to callers."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Found"
@@ -740,7 +792,6 @@
      "definitionFit": "Read in two parts, the word is a speaker owning up to spreading malicious lies."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Self-confessed"
@@ -792,7 +843,6 @@
      "definitionFit": "Musical accidentals that raise or lower a note by a semitone, with naturals cancelling them."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "natural"
@@ -834,7 +884,6 @@
      "definitionFit": "Prattle is foolish or childish chatter."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -881,7 +930,6 @@
      "definitionFit": "Both a match and this device are used to strike a flame, so one can stand for the other."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "made"
     }
@@ -929,7 +977,6 @@
      "definitionFit": "Lemnos is an island in the Aegean Sea, a location."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "melons"
     }
@@ -948,9 +995,52 @@
     "enumeration": "7"
    },
    "solution": "ARCHAIC",
-   "annotationWithheld": {
-    "why": "Clue as held reads 'Short account about a broken seat': AC around CHAIR rearranged builds the letters, but no word defines old-fashioned, and 'seat' would need an indirect anagram.",
-    "clue": "Short account about a broken seat"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 14,
+       "note": "about can mean surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Short account",
+       "at": 0,
+       "gives": "AC",
+       "note": "AC is the abbreviation for account"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a broken",
+         "at": 20,
+         "note": "a broken thing is in pieces, so its letters fall into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "seat",
+         "at": 29,
+         "gives": "CHAIR",
+         "note": "a chair is a seat"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brief report describes a damaged piece of furniture.",
+     "walkthrough": "You must think of the word for 'seat' before mixing its letters, which modern setters avoid. No word defines the answer, which means very old-fashioned."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "account"
+    }
    }
   },
   {
@@ -983,7 +1073,6 @@
      "definitionFit": "Split in two the word says a hat is worn; whole it is a fattened cockerel."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Covered"
@@ -1025,7 +1114,6 @@
      "definitionFit": "A legatee is a person who receives a bequest under a testament."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "will"
@@ -1067,7 +1155,6 @@
      "definitionFit": "A diphthong is a vowel sound that glides from one quality to another within a syllable."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "hors-d'oeuvre"
     }
@@ -1115,7 +1202,6 @@
      "definitionFit": "A thorn in one's side is a persistent annoyance."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "North"
     }
@@ -1155,7 +1241,6 @@
      "definitionFit": "Someone who sounds church bells does it by pulling ropes, so must be familiar with them."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "ropes"
@@ -1197,7 +1282,6 @@
      "definitionFit": "Stirrers are rods or spoons used to mix liquids, dissolving what is added."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "solution"

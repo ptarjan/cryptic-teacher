@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -564,10 +565,59 @@
     "enumeration": "10"
    },
    "solution": "CHIMERICAL",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Introduce him to Eric in California', gives HIM + ERIC inside CAL but has no word defining CHIMERICAL; the definition is lost.",
-    "clue": "Introduce him to Eric in California",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Introduce",
+       "at": 0,
+       "note": "to introduce something is to bring it inside something else"
+      },
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in says that one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "California",
+       "at": 25,
+       "gives": "CAL",
+       "note": "CAL is an old abbreviation for the American state"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "to",
+         "at": 14,
+         "note": "being introduced to someone brings the two together, so the pieces stand side by side"
+        }
+       ],
+       "parts": [
+        {
+         "words": "him",
+         "at": 10
+        },
+        {
+         "words": "Eric",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two men are to be made acquainted on the American west coast.",
+     "walkthrough": "No word defines the answer; an old Times clue could consist of wordplay only."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Introduce"
+    }
    }
   },
   {
@@ -1185,7 +1235,7 @@
    },
    "length": 13,
    "clue": {
-    "text": "Her pater wrote and made as of it,",
+    "text": "Her pater wrote and made this of it",
     "enumeration": "7,6",
     "separators": [
      {
@@ -1195,10 +1245,32 @@
     ]
    },
    "solution": "WEATHERREPORT",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Her pater wrote and made as of it,', anagrams HER PATER WROTE but the ending is garbled OCR with no definition or indicator recoverable.",
-    "clue": "Her pater wrote and made as of it,",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "and made this of it",
+       "at": 16,
+       "note": "making something else out of what is there means building a new word from the same letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Her pater wrote",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman's father put pen to paper and this was the result.",
+     "walkthrough": "There is no definition: 'this' only points to the entry, so the wordplay is all you get."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "made"
+    }
    }
   }
  ]

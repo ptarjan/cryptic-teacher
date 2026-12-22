@@ -69,7 +69,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -627,14 +628,54 @@
    },
    "length": 4,
    "clue": {
-    "text": "One is confused about the Surrey area; epsom leatherhead suitable",
+    "text": "One is confused about the vote",
     "enumeration": "4"
    },
    "solution": "EXON",
-   "annotationWithheld": {
-    "why": "The clue as held reads 'One is confused about the Surrey area; epsom leatherhead suitable': 'Surrey area; epsom leatherhead suitable' has run in from a neighbouring advertisement, the clue's own ending is lost and no page image exists",
-    "clue": "One is confused about the Surrey area; epsom leatherhead suitable",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 16,
+       "note": "about can mean surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is confused",
+         "at": 4,
+         "note": "confusion means the letters have lost their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "One",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "the vote",
+       "at": 22,
+       "gives": "X",
+       "note": "a voter marks the ballot paper with a cross, written X"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody cannot make up their mind how to cast a ballot.",
+     "walkthrough": "The clue has no definition, as old Times clues sometimes did; the word is a title for an officer of the Yeomen of the Guard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {

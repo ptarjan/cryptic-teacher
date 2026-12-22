@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -581,9 +582,34 @@
     "enumeration": "5"
    },
    "solution": "NEPAL",
-   "annotationWithheld": {
-    "why": "Clue as held, 'A penal change.', is an anagram of PENAL with no definition: the defining words appear to be missing.",
-    "clue": "A penal change."
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "change",
+       "at": 8,
+       "note": "a change means the letters take up a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A penal",
+       "at": 0,
+       "gives": "PENAL",
+       "note": "only the adjective supplies letters; the article in front just makes the phrase read as English"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reform of the system of punishment.",
+     "walkthrough": "No word defines the answer, a country in the Himalayas; old Times clues could be wordplay only."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
    }
   },
   {
@@ -634,11 +660,31 @@
     "text": "\"The — of reason and the flow of soul \" (Pope)",
     "enumeration": "5"
    },
-   "solution": "BEAST",
-   "annotationWithheld": {
-    "why": "Clue as held is Pope's 'The — of reason and the flow of soul', whose missing word is FEAST, but the held answer is BEAST; the answer cannot be honestly matched to the quotation.",
-    "clue": "\"The — of reason and the flow of soul \" (Pope)",
-    "recheck": "the page scan is now shown"
+   "solution": "FEAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The — of reason and the flow of soul \" (Pope)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The — of reason and the flow of soul \" (Pope)",
+       "at": 1,
+       "note": "a quotation with one word left out: Alexander Pope is describing good talk among friends at his house as if it were a banquet"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line comes from Pope's Imitations of Horace, and is now a stock phrase for lively intellectual conversation.",
+     "definitionFit": "Pope's missing word treats clever conversation as a lavish meal shared by friends."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -832,9 +878,31 @@
     "enumeration": "12"
    },
    "solution": "TRANSLUCENCE",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Uncle canters (anag.)', is a bare anagram instruction with no definition, which the schema cannot annotate honestly.",
-    "clue": "Uncle canters (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 15,
+       "note": "the usual abbreviation for anagram, telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Uncle canters",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A bare anagram, common in the Times of the day: nothing defines the answer, which is a quality of letting light through."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "canters"
+    }
    }
   },
   {
@@ -1094,14 +1162,58 @@
    },
    "length": 4,
    "clue": {
-    "text": "A' mosquito, and leave nothing out",
+    "text": "A mosquito, and leave nothing out",
     "enumeration": "4"
    },
    "solution": "AMOS",
-   "annotationWithheld": {
-    "why": "Clue as held, 'A' mosquito, and leave nothing out', gives A MOS(quito) but has no clear definition or deletion indicator: words appear garbled.",
-    "clue": "A' mosquito, and leave nothing out",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 12,
+       "note": "and adds a second instruction about what has just been named"
+      },
+      {
+       "text": "out",
+       "at": 30,
+       "note": "out says that something is to be removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A mosquito",
+       "at": 0
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "leave",
+         "at": 16,
+         "gives": "QUIT",
+         "note": "to leave is to quit"
+        },
+        {
+         "words": "nothing",
+         "at": 22,
+         "gives": "O",
+         "note": "O looks like a zero, so it stands for nothing"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An insect is mentioned, and every detail must be given.",
+     "walkthrough": "'Leave nothing out' sounds like an order to be thorough, but 'leave nothing' is itself what goes out. No word defines the answer, a Hebrew prophet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leave"
+    }
    }
   },
   {
