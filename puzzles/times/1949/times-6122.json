@@ -67,7 +67,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -489,14 +490,65 @@
    },
    "length": 10,
    "clue": {
-    "text": "I get a saw and a nail, HOUSE, point first, afterwards",
+    "text": "I get a saw and a nail, point first, afterwards",
     "enumeration": "10"
    },
    "solution": "MAXIMILIAN",
-   "annotationWithheld": {
-    "why": "Clue held as \"I get a saw and a nail, HOUSE, point first, afterwards\": HOUSE looks like text from a neighbouring column (MAXIM + I + NAIL reversed needs no such word), and no scan shows the printed clue.",
-    "clue": "I get a saw and a nail, HOUSE, point first, afterwards",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "get",
+       "at": 2,
+       "note": "one piece acquires another, so the two are joined"
+      },
+      {
+       "text": "afterwards",
+       "at": 37,
+       "note": "afterwards means later on, so the next piece comes at the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a saw",
+       "at": 6,
+       "gives": "MAXIM",
+       "note": "a saw is an old saying, and so is a maxim"
+      },
+      {
+       "words": "I",
+       "at": 0
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "point first",
+         "at": 24,
+         "note": "the tail end leads the way, so the letters are taken from last to first"
+        }
+       ],
+       "parts": [
+        {
+         "words": "and a nail",
+         "at": 12,
+         "gives": "NAIL",
+         "note": "the clue's own word 'nail', to be used as it is spelt"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone collects tools for carpentry and holds the nail the right way round.",
+     "walkthrough": "The saw is a proverb rather than a tool. The clue has no separate definition, as Times clues of 1949 sometimes did."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "saw"
+    }
    }
   },
   {

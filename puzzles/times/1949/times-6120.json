@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -66,7 +67,6 @@
      "definitionFit": "The coin-throwing gambling game shares its name with the heaving motion of a vessel in a gale."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -81,7 +81,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Something the football selection 4 must 49 do in porterage",
+    "text": "Something the football selection committee must do in porterage",
     "enumeration": "4,1,4",
     "separators": [
      {
@@ -95,10 +95,28 @@
     ]
    },
    "solution": "PICKABACK",
-   "annotationWithheld": {
-    "why": "'Something the football selection 4 must 49 do in porterage': OCR garble ('4 must 49') and no scan to restore the wording",
-    "clue": "Something the football selection 4 must 49 do in porterage",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something the football selection committee must do",
+      "at": 0,
+      "meaning": "the selectors have to choose a defender for the side"
+     },
+     {
+      "text": "porterage",
+      "at": 54,
+      "meaning": "the carrying of loads, here a person carried on someone's shoulders"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Read the first part as three separate words, a verb, an article and a player's position.",
+     "definitionFit": "Selectors must choose a defender; as one word it is an old form of 'piggyback', a way of carrying someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "porterage"
+    }
    }
   },
   {
@@ -136,7 +154,6 @@
      "definitionFit": "A rocky hill or crag is the typical rough feature of Dartmoor and Bodmin Moor in south-west England."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -150,14 +167,58 @@
    },
    "length": 7,
    "clue": {
-    "text": "The healing, institution doesn't get it quite all owing to the frost",
+    "text": "The healing institution doesn't get it quite all owing to the frost",
     "enumeration": "7"
    },
    "solution": "HOSPICE",
-   "annotationWithheld": {
-    "why": "'The healing, institution doesn't get it quite all owing to the frost': HOSPI(TAL) + ICE gives an extra I, and the stray comma suggests OCR damage; no clean parse",
-    "clue": "The healing, institution doesn't get it quite all owing to the frost",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "owing to",
+       "at": 49,
+       "note": "one piece is put down to the next, so the two are joined"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "doesn't get it quite all",
+         "at": 24,
+         "note": "not getting quite all of something means part of it is missing, so letters are cut"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The healing institution",
+         "at": 0,
+         "gives": "HOSPITAL",
+         "note": "a hospital is where the sick are treated"
+        },
+        {
+         "gives": "ITAL"
+        }
+       ]
+      },
+      {
+       "words": "the frost",
+       "at": 58,
+       "gives": "ICE",
+       "note": "frost is a coating of ice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Freezing weather prevents a medical centre from receiving its full supplies.",
+     "walkthrough": "Half of the longer word is lost, more than 'not quite all' suggests. The clue has no separate definition, though its opening words hint at the kind of place."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -191,7 +252,6 @@
      "definitionFit": "To bewilder someone is to leave them at a loss, and plus fours are baggy knee breeches once worn for golf."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -210,9 +270,27 @@
     "enumeration": "11"
    },
    "solution": "TEGUMENTARY",
-   "annotationWithheld": {
-    "why": "'Try a tune, Meg (anag.)': the anagram works but the clue as held has no definition",
-    "clue": "Try a tune, Meg (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 17,
+       "note": "short for anagram, the plainest instruction to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Try a tune, Meg",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -264,7 +342,6 @@
      "definitionFit": "Spion Kop is a Boer War battle hill in South Africa, so the word pairs with Kop."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "camouflaged"
     }
@@ -314,7 +391,6 @@
      "definitionFit": "Dame Trot is a traditional nursery-rhyme and pantomime character, an old woman with a cat."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "gives"
     }
@@ -351,7 +427,6 @@
      "definitionFit": "Shell-thin porcelain is delicate, and bad eggs are rogues who would be sent to perdition."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -392,7 +467,6 @@
      "definitionFit": "Gramophone discs carry music and revolve while playing."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -434,7 +508,6 @@
      "definitionFit": "Persistent scolding was the fault that the scold's bridle was meant to silence."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -453,9 +526,37 @@
     "enumeration": "5"
    },
    "solution": "TEAMS",
-   "annotationWithheld": {
-    "why": "'Writing after tea': TEA + MS fits but the clue as held has no definition",
-    "clue": "Writing after tea"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 8,
+       "note": "one piece comes later than the other, so it is placed second"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tea",
+       "at": 14
+      },
+      {
+       "words": "Writing",
+       "at": 0,
+       "gives": "MS",
+       "note": "MS is the abbreviation for manuscript, a piece of writing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sits down with pen and paper once the cups are cleared away.",
+     "walkthrough": "The clue has no separate definition, as Times clues of 1949 sometimes did."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -499,7 +600,6 @@
      "definitionFit": "A hip flask holds liquor, and a jinn is a spirit, so both senses of spirit meet in the container."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -536,10 +636,39 @@
     "enumeration": "9"
    },
    "solution": "CLARINETS",
-   "annotationWithheld": {
-    "why": "'Mix a little naughtiness with wine': SIN + CLARET mixed gives the answer, but the clue as held has no definition",
-    "clue": "Mix a little naughtiness with wine",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Mix",
+       "at": 0,
+       "note": "to mix things is to stir them together, so the letters are blended into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a little naughtiness",
+       "at": 4,
+       "gives": "SIN",
+       "note": "a sin is a piece of bad behaviour"
+      },
+      {
+       "words": "wine",
+       "at": 30,
+       "gives": "CLARET",
+       "note": "claret is red wine from Bordeaux"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A party host is urged to add some mischief to the drinks.",
+     "walkthrough": "Neither ingredient is printed: find a short word for each before rearranging. The clue has no separate definition, as Times clues of 1949 sometimes did."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -551,7 +680,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Terpsichorean exercise greatly prolonged in the 7 B. U. days",
+    "text": "Terpsichorean exercise greatly prolonged in the old B.U. days",
     "enumeration": "4,4",
     "separators": [
      {
@@ -561,10 +690,33 @@
     ]
    },
    "solution": "CAKEWALK",
-   "annotationWithheld": {
-    "why": "'Terpsichorean exercise greatly prolonged in the 7 B. U. days': OCR garble ('7 B. U.') and no scan to restore the wording",
-    "clue": "Terpsichorean exercise greatly prolonged in the 7 B. U. days",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Terpsichorean exercise greatly prolonged in the old B.U. days",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Terpsichorean exercise greatly prolonged in the old B.U. days",
+       "at": 0,
+       "note": "Terpsichore was the Muse of dance; B.U.s were Bread Units, the British ration coupons of 1946 to 1948, when shoppers trudged far for anything baked"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dance went on for much longer in some past era.",
+     "walkthrough": "Split the dance's name in two and it describes a trip on foot to the baker's, a long one under bread rationing.",
+     "definitionFit": "It is a high-stepping dance of African-American origin, so it is exercise in the Muse Terpsichore's field."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "exercise"
+    }
    }
   },
   {
@@ -603,7 +755,6 @@
      "definitionFit": "Herrick's book of devout poems is called His Noble Numbers."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -635,14 +786,41 @@
    },
    "length": 5,
    "clue": {
-    "text": "This will be found in roper 882 Habakkuk, right at the end by end",
+    "text": "This will be found in Habakkuk, right at the end",
     "enumeration": "5"
    },
    "solution": "KUKRI",
-   "annotationWithheld": {
-    "why": "'This will be found in roper 882 Habakkuk, right at the end by end': OCR garble ('roper 882'); the answer runs across 'Habakkuk, right' but the rest cannot be restored",
-    "clue": "This will be found in roper 882 Habakkuk, right at the end by end",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "This will be found in",
+       "at": 0,
+       "note": "the answer is to be found within the words that come next, in their own order"
+      },
+      {
+       "text": "at the end",
+       "at": 38,
+       "note": "the place to begin looking is near the finish of the first long word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Habakkuk, right",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something can be read in the closing verses of an Old Testament book.",
+     "walkthrough": "Habakkuk is a short book of the Old Testament, but only its spelling matters. The clue has no separate definition, as Times clues of 1949 sometimes did."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -681,7 +859,6 @@
      "definitionFit": "A chief angel is heavenly, and Arkhangelsk is a freezing northern Russian seaport."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "port"
@@ -701,10 +878,33 @@
     "enumeration": "7"
    },
    "solution": "AILERON",
-   "annotationWithheld": {
-    "why": "'Flap, but not doodle': 'Flap' defines the answer, but 'but not doodle' gives no wordplay and looks garbled",
-    "clue": "Flap, but not doodle",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flap, but not doodle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Flap, but not doodle",
+       "at": 0,
+       "note": "'flapdoodle' means nonsense; without its second half only the flap is wanted, and this one is on an aircraft"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone may flutter about but must not scribble.",
+     "walkthrough": "'But not doodle' rules out 'flapdoodle', an old word for nonsense, and leaves the flap to be taken literally.",
+     "definitionFit": "It is the hinged surface on the trailing edge of a plane's wing, used to make it bank."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Flap"
+    }
    }
   },
   {
@@ -744,7 +944,6 @@
      "definitionFit": "Discarded things are thrown aside, and finishing stitches off the needle is a knitting term."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -785,7 +984,6 @@
      "definitionFit": "Apples blown down by the wind are free fruit, hence any unexpected gain."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -845,7 +1043,6 @@
      "definitionFit": "Netta is a girl's name, so the pronoun stands for a woman so called."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "turns"
     }
@@ -914,7 +1111,6 @@
      "definitionFit": "The pleated tartan skirt is the national dress of Scotland, the 'it' of the clue."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "fatal"
@@ -953,7 +1149,6 @@
      "definitionFit": "Disraeli wrote a novel of that name, and the biblical strongman kept his locks long."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -995,7 +1190,6 @@
      "definitionFit": "A total is all-inclusive, ruling above everyone is supremacy, and a work coat is sold by a clothier."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1042,7 +1236,6 @@
      "definitionFit": "In the Bible the priest Eli is the one Samuel thinks is calling him in the night."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1093,7 +1286,6 @@
      "definitionFit": "A pompous minor functionary is someone who makes much of holding a post."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }

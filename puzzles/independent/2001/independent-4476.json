@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -123,14 +124,73 @@
    },
    "length": 8,
    "clue": {
-    "text": "Sloppy, dispirited silence",
+    "text": "Sloppy, dispirited comrade, upset, breaking silence",
     "enumeration": "8"
    },
    "solution": "SLAPDASH",
-   "annotationWithheld": {
-    "why": "Clue held as 'Sloppy, dispirited silence' is cut short: the wordplay needs SH round a reversal of SAD + PAL, and no word for PAL is in the held clue.",
-    "clue": "Sloppy, dispirited silence",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sloppy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "breaking",
+       "at": 35,
+       "note": "to break something is to split it open, so another piece goes inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "silence",
+       "at": 44,
+       "gives": "SH",
+       "note": "sh is a call for silence"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 28,
+         "note": "upset means turned over, which in a down clue has the letters running upwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "dispirited",
+           "at": 8,
+           "gives": "SAD",
+           "note": "dispirited means sad"
+          },
+          {
+           "words": "comrade",
+           "at": 19,
+           "gives": "PAL",
+           "note": "a pal is a comrade or friend"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scruffy, gloomy friend, in distress, finally speaks up.",
+     "walkthrough": "'Upset' looks like one more description of the friend's mood, but it is an instruction.",
+     "definitionFit": "Both describe work done carelessly and in a hurry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -644,14 +704,73 @@
    },
    "length": 5,
    "clue": {
-    "text": "A large building mostly of the year",
+    "text": "A large building mostly occupied by king for part of the year",
     "enumeration": "5"
    },
    "solution": "APRIL",
-   "annotationWithheld": {
-    "why": "Clue held as 'A large building mostly of the year' is garbled: no reading of the held words builds APRIL and the definition seems cut (OCR).",
-    "clue": "A large building mostly of the year",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of the year",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "occupied by",
+         "at": 24,
+         "note": "a place that is occupied has someone inside it, so one piece holds another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "mostly",
+           "at": 17,
+           "note": "mostly means not completely, so the last letter is dropped"
+          }
+         ],
+         "parts": [
+          {
+           "words": "large building",
+           "at": 2,
+           "gives": "PILE",
+           "note": "a pile is a large, imposing building"
+          },
+          {
+           "gives": "E"
+          }
+         ]
+        },
+        {
+         "words": "king",
+         "at": 36,
+         "gives": "R",
+         "note": "R stands for Rex, the Latin for king"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch spends some months living in most of a palace.",
+     "definitionFit": "It is one of the twelve months, so it is a portion of the calendar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
    }
   },
   {
@@ -795,10 +914,67 @@
     "enumeration": "7"
    },
    "solution": "PRAIRIE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Brace covers edge of incisor? That's plain' gives no parse for PRAIRIE: the pieces round the I from 'edge of incisor' are not supplied by the held words (likely OCR damage).",
-    "clue": "Brace covers edge of incisor? That's plain",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plain",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "covers",
+         "at": 6,
+         "note": "to cover something is to surround it, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Brace",
+         "at": 0,
+         "gives": "PAIR",
+         "note": "a brace is a pair, as in a brace of pheasants"
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "edge of",
+           "at": 13,
+           "note": "the edge of a word is a letter at its extremity, here the final one"
+          }
+         ],
+         "parts": [
+          {
+           "words": "incisor",
+           "at": 21
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "That's",
+       "at": 30,
+       "gives": "IE",
+       "note": "i.e. is short for the Latin id est, meaning that is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dental appliance obviously overlaps the side of a front tooth.",
+     "walkthrough": "The surface is all dentistry, but the brace is two of something. 'That's plain' reads as 'that is obvious', yet its two words do different jobs.",
+     "definitionFit": "It is a wide, treeless stretch of grassland, especially in North America."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plain"
+    }
    }
   },
   {
@@ -810,14 +986,46 @@
    },
    "length": 13,
    "clue": {
-    "text": "Rough defender with misfortunes",
+    "text": "Rough defender with such a delight in others' misfortunes",
     "enumeration": "13"
    },
    "solution": "SCHADENFREUDE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Rough defender with misfortunes' is cut short: an anagram of DEFENDER leaves S, C, H, A, U unaccounted for, so words are missing.",
-    "clue": "Rough defender with misfortunes",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "delight in others' misfortunes",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Rough",
+       "at": 0,
+       "note": "rough means disordered or unfinished, so the letters are thrown out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "defender",
+       "at": 6
+      },
+      {
+       "words": "such a",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brutal footballer enjoys seeing opponents get hurt.",
+     "walkthrough": "'Such a' seems to belong to 'delight', but it supplies letters.",
+     "definitionFit": "English borrowed this German word, literally 'harm-joy', for pleasure at someone else's bad luck."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rough"
+    }
    }
   },
   {
@@ -1519,10 +1727,57 @@
     "enumeration": "9"
    },
    "solution": "SWORDPLAY",
-   "annotationWithheld": {
-    "why": "Clue held as 'Fencing, for example? Promise place will be enclosed by that' has no word for SPLAY round WORD: 'place' and 'that' cannot give it (likely OCR damage).",
-    "clue": "Fencing, for example? Promise place will be enclosed by that",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fencing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "will be enclosed by that",
+       "at": 36,
+       "note": "being enclosed means having something all round, and 'that' points back to the piece mentioned earlier"
+      }
+     ],
+     "parts": [
+      {
+       "words": "for example",
+       "at": 9,
+       "gives": "SAY",
+       "note": "say can mean for example, as in 'choose a colour, say red'"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Promise",
+         "at": 22,
+         "gives": "WORD",
+         "note": "to give your word is to make a promise"
+        },
+        {
+         "words": "place",
+         "at": 30,
+         "gives": "PL",
+         "note": "Pl is the abbreviation for Place in street names"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody guarantees that a property will have a barrier such as a fence round it.",
+     "walkthrough": "'For example' seems to mark fencing as just one kind of barrier, but it is a piece of the wordplay.",
+     "definitionFit": "This fencing is the sport or stage skill of fighting with blades, not the putting up of barriers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fencing"
+    }
    }
   }
  ]

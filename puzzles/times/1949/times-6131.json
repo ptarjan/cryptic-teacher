@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -374,9 +375,27 @@
     "enumeration": "13"
    },
    "solution": "TRIGONOMETERS",
-   "annotationWithheld": {
-    "why": "Green motorist (anag) (13): pure anagram of GREEN MOTORIST with no clue word defining TRIGONOMETERS",
-    "clue": "Green motorist (anag)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 16,
+       "note": "short for anagram, the plainest instruction to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Green motorist",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -591,9 +610,52 @@
     "enumeration": "8"
    },
    "solution": "OVERSTEP",
-   "annotationWithheld": {
-    "why": "Finished, and the pets return (8): OVER + STEP (pets reversed) with no clue word defining OVERSTEP",
-    "clue": "Finished, and the pets return"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 10,
+       "note": "and adds the next piece on to the one before"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Finished",
+       "at": 0,
+       "gives": "OVER",
+       "note": "something finished is over"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 23,
+         "note": "to return is to come back, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the pets",
+         "at": 14,
+         "gives": "PETS",
+         "note": "the clue's own word 'pets', to be used as it is spelt"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has ended and the household animals come home.",
+     "walkthrough": "The clue has no separate definition, as Times clues of 1949 sometimes did."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
    }
   },
   {
@@ -739,9 +801,32 @@
     "enumeration": "7"
    },
    "solution": "REALTOR",
-   "annotationWithheld": {
-    "why": "No imaginary hill (7): REAL + TOR with no clue word defining REALTOR",
-    "clue": "No imaginary hill"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "No imaginary",
+       "at": 0,
+       "gives": "REAL",
+       "note": "a thing that is not imaginary is real"
+      },
+      {
+       "words": "hill",
+       "at": 13,
+       "gives": "TOR",
+       "note": "a tor is a rocky hill, especially on Dartmoor in south-west England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hill is insisted to be truly there.",
+     "walkthrough": "The clue has no separate definition, as Times clues of 1949 sometimes did."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -799,10 +884,39 @@
     "enumeration": "7"
    },
    "solution": "OTRANTO",
-   "annotationWithheld": {
-    "why": "Ran into the man who gets sat on (7): RAN inside OTTO (from ottoman) with no clue word defining OTRANTO",
-    "clue": "Ran into the man who gets sat on",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 4,
+       "note": "one piece goes into another, so it is placed inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the man who gets sat on",
+       "at": 9,
+       "gives": "OTTO",
+       "note": "an ottoman is a low seat, so the 'man' who is sat on has the first name Otto"
+      },
+      {
+       "words": "Ran",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone collided with a fellow whom everybody bullies.",
+     "walkthrough": "'The man who gets sat on' splits 'ottoman', a cushioned seat, into a first name and 'man'. The clue has no separate definition, as Times clues of 1949 sometimes did."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "man"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -599,9 +600,9 @@
    },
    "solution": "ABOUNDS",
    "annotationWithheld": {
-    "why": "'Spring stops short of definition, though there seems plenty' (scan; the OCR feed adds '5-6 beds' from an advertisement): A BOUND gives spring, but no reading of 'stops short of definition' supplies the final S.",
+    "why": "Scan prints 'Spring stops short of definition, though there seems plenty (7)'. A BOUND can be 'Spring', but nothing in 'stops short of definition' soundly supplies the final S or accounts for 'of definition'.",
     "clue": "Spring stops short of definition, though there 5-6 beds seems plenty",
-    "recheck": "the page scan is now shown"
+    "answer": "ABOUNDS"
    }
   },
   {
@@ -902,9 +903,34 @@
     "enumeration": "9"
    },
    "solution": "INTENTION",
-   "annotationWithheld": {
-    "why": "'Mixture of two tins and one': TIN TIN and ONE rearrange to give the letters, but no word of the clue is left to define the answer.",
-    "clue": "Mixture of two tins and one"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Mixture of",
+       "at": 0,
+       "note": "a mixture is a jumble, so the letters that follow are blended into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "two tins and one",
+       "at": 11,
+       "gives": "TINTINONE",
+       "note": "write 'tin' twice and then the word 'one'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is blending the contents of three containers.",
+     "walkthrough": "'Two tins' is an instruction to write the word twice, not a number to be turned into a Roman numeral. The clue has no separate definition, as Times clues of 1949 sometimes did."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tins"
+    }
    }
   },
   {
@@ -1285,14 +1311,69 @@
    },
    "length": 7,
    "clue": {
-    "text": "Sane return to a short piccadilly required month",
+    "text": "Sane return to a short month",
     "enumeration": "7"
    },
    "solution": "NOVENAS",
-   "annotationWithheld": {
-    "why": "'Sane return to a short month' (scan; the OCR feed adds 'piccadilly required' from an advertisement): NOV plus SANE turned round gives the letters, but no word of the clue defines the answer.",
-    "clue": "Sane return to a short piccadilly required month",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 12,
+       "note": "one piece is brought up to another, so the two are joined"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "a short",
+         "at": 15,
+         "note": "short means abbreviated, so the end of the word is cut away as on a calendar"
+        }
+       ],
+       "parts": [
+        {
+         "words": "month",
+         "at": 23,
+         "gives": "NOVEMBER",
+         "note": "the puzzle appeared in November, so that is the month meant"
+        },
+        {
+         "gives": "EMBER"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 5,
+         "note": "to return is to go back, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sane",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone comes back in their right mind to a month with fewer days than most.",
+     "walkthrough": "'Short month' suggests February, but it is the name of the month that is shortened. The clue has no separate definition, as Times clues of 1949 sometimes did."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
    }
   },
   {
