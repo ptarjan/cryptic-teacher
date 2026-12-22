@@ -44,7 +44,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -476,14 +477,66 @@
    },
    "length": 9,
    "clue": {
-    "text": "Land where daughter bay",
+    "text": "Land where daughter rebuilt semi overlooking bay",
     "enumeration": "9"
    },
    "solution": "DISEMBARK",
-   "annotationWithheld": {
-    "why": "Held as 'Land where daughter bay'. D (daughter) and BARK (bay) with 'Land' as definition give DISEMBARK, but nothing gives ISEM: the clue appears to have lost words.",
-    "clue": "Land where daughter bay",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Land",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "overlooking",
+       "at": 33,
+       "note": "in a down clue, a piece that overlooks another stands above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "daughter",
+       "at": 11,
+       "gives": "D",
+       "note": "D is the genealogical abbreviation for daughter"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rebuilt",
+         "at": 20,
+         "note": "something rebuilt is put together again in a new form, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "semi",
+         "at": 28
+        }
+       ]
+      },
+      {
+       "words": "bay",
+       "at": 45,
+       "gives": "BARK",
+       "note": "to bay is to make the deep cry of a hound"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A family plot by the sea is where a daughter has reconstructed her house.",
+     "walkthrough": "'Land' looks like a noun, the plot of ground, but it is a verb. A 'semi' is a British semi-detached house, and 'bay' is a noise, not a stretch of coast.",
+     "definitionFit": "Passengers who leave a ship go ashore."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Land"
+    }
    }
   },
   {

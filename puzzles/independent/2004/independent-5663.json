@@ -51,7 +51,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -777,7 +778,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "Passenger terminal, a about start of decade",
+    "text": "Passenger terminal, a transport site developed about start of decade",
     "enumeration": "8,7",
     "separators": [
      {
@@ -787,10 +788,66 @@
     ]
    },
    "solution": "STANSTEDAIRPORT",
-   "annotationWithheld": {
-    "why": "Held as 'Passenger terminal, a about start of decade': words are missing after 'a'. STANSTED AIRPORT is an anagram of 'a transport site' around D, so 'transport site' and an anagram indicator were probably lost, but no scan shows the printed words.",
-    "clue": "Passenger terminal, a about start of decade",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Passenger terminal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 47,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "developed",
+         "at": 37,
+         "note": "something developed has been worked into a new form, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a transport site",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start of",
+         "at": 53,
+         "note": "the start of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "decade",
+         "at": 62
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A travel hub was built in roughly the first year of a ten-year period.",
+     "walkthrough": "'About' looks like 'approximately' beside a date, but it describes one piece surrounding another. The place itself is in Essex, north-east of London.",
+     "definitionFit": "Flights carrying travellers come and go from this place, one of those serving London."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {

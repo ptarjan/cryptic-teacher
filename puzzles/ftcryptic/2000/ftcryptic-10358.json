@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -370,14 +371,42 @@
    },
    "length": 6,
    "clue": {
-    "text": "Letters from exposed as lies",
+    "text": "Letters from Daniel exposed as lies",
     "enumeration": "6"
    },
    "solution": "NAILED",
-   "annotationWithheld": {
-    "why": "'Letters from exposed as lies' (6): the anagram fodder (presumably DENIAL) is missing from the OCR clue, so 'Letters from' acts on nothing",
-    "clue": "Letters from exposed as lies",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "exposed as lies",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Letters from",
+       "at": 0,
+       "note": "only the letters are taken from the word, not their order, so they can be set out afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Daniel",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Correspondence sent by a man called Daniel turns out to be untrue.",
+     "walkthrough": "'Letters' suggests the post, but it means the characters of the alphabet.",
+     "definitionFit": "To nail a lie is to prove publicly that it is false."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Letters"
+    }
    }
   },
   {
@@ -389,14 +418,69 @@
    },
    "length": 6,
    "clue": {
-    "text": "Powerful fighter",
+    "text": "Powerful fighter beginning to hit extremely tellingly",
     "enumeration": "6"
    },
    "solution": "MIGHTY",
-   "annotationWithheld": {
-    "why": "'Powerful fighter' (6): only 'Powerful' defines MIGHTY; no wordplay or second sense of 'fighter' gives the letters, so the clue appears cut short in the OCR",
-    "clue": "Powerful fighter",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Powerful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fighter",
+       "at": 9,
+       "gives": "MIG",
+       "note": "a MiG is a Russian fighter plane"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "beginning to",
+         "at": 17,
+         "note": "the beginning to a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hit",
+         "at": 30
+        }
+       ]
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "extremely",
+         "at": 34,
+         "note": "extremely points to the extremes of a word, its first and last letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tellingly",
+         "at": 44
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strong boxer starts to land very effective punches.",
+     "walkthrough": "'Powerful fighter' suggests a boxer, but the fighter is an aircraft.",
+     "definitionFit": "Both adjectives describe something of great strength."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fighter"
+    }
    }
   },
   {
@@ -787,15 +871,32 @@
    },
    "length": 3,
    "clue": {
-    "text": "Bill passed in",
+    "text": "Bill passed in Canberra?",
     "enumeration": "3",
     "countFrom": "grid"
    },
    "solution": "ACT",
-   "annotationWithheld": {
-    "why": "'Bill passed in' (3): 'Bill passed' defines ACT, but 'in' does nothing, so the clue appears cut short in the OCR",
-    "clue": "Bill passed in",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bill passed",
+      "at": 0,
+      "meaning": "a bill that parliament has approved becomes a law of this kind"
+     },
+     {
+      "text": "Canberra",
+      "at": 15,
+      "meaning": "the initials of the Australian Capital Territory, the district that holds this city"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one event, a law going through the Australian parliament. Cut it after 'passed': the second half is about where the city lies.",
+     "definitionFit": "Approved legislation has this name, and Canberra lies in the Australian Capital Territory, known by its initials."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bill"
+    }
    }
   },
   {
@@ -1153,7 +1254,29 @@
     "text": "Restricts use of office buildings",
     "enumeration": "6"
    },
-   "solution": "BLOCKS"
+   "solution": "BLOCKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Restricts use of",
+      "at": 0,
+      "meaning": "stops something being freely used, as a bank does with a stolen card"
+     },
+     {
+      "text": "office buildings",
+      "at": 17,
+      "meaning": "large structures divided into many separate workplaces"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as a single rule about who may work where. Cut it after 'of': the first half is a verb and the second a plural noun.",
+     "definitionFit": "To stop a card or phone being used is to do this to it, and big office premises are known by the same word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "use"
+    }
+   }
   },
   {
    "number": 24,
@@ -1275,17 +1398,42 @@
    },
    "length": 6,
    "clue": {
-    "text": "Some plans were to cessful",
-    "enumeration": "6",
-    "asPrinted": [
-     "cessful"
-    ]
+    "text": "Some plans were to be successful",
+    "enumeration": "6"
    },
    "solution": "ANSWER",
-   "annotationWithheld": {
-    "why": "'Some plans were to cessful' (6): 'plans were' hides ANSWER but 'to cessful' is a fragment, so the definition is lost in the OCR",
-    "clue": "Some plans were to cessful",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to be successful",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "only some of the letters are wanted, and they stand together in one unbroken run"
+      }
+     ],
+     "parts": [
+      {
+       "words": "plans were",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A few schemes were destined to work out.",
+     "walkthrough": "'Were to be successful' reads as a prediction, but the phrase splits after 'were'.",
+     "definitionFit": "A plan that serves its purpose succeeds, a use found in 'it will not do so'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Some"
+    }
    }
   },
   {

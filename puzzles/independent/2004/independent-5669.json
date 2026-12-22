@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1075,14 +1076,70 @@
    },
    "length": 9,
    "clue": {
-    "text": "Polite approach quite",
+    "text": "Polite approach quite wrong in middle of letter",
     "enumeration": "9"
    },
    "solution": "ETIQUETTE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Polite approach quite (9)' is cut short: 'quite' alone gives only five of the nine letters and no indicator; no scan, and a search did not find the full clue.",
-    "clue": "Polite approach quite",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Polite approach",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "one piece sits in the other, so the outer one is split around it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "middle of",
+         "at": 31,
+         "note": "the middle of a word is what is left without its first and last letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "letter",
+         "at": 41
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrong",
+         "at": 22,
+         "note": "wrong means not in the right order, so the letters need rearranging"
+        }
+       ],
+       "parts": [
+        {
+         "words": "quite",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A courteous opening strikes a false note halfway through some correspondence.",
+     "walkthrough": "'Quite wrong' reads as one phrase, 'completely mistaken', but only the second word is an instruction.",
+     "definitionFit": "The accepted code of good manners is a courteous way to go about things."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quite"
+    }
    }
   },
   {

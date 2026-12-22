@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -243,14 +244,78 @@
    },
    "length": 8,
    "clue": {
-    "text": "cowhand, not acceptable without subtle zap",
+    "text": "Soup made by Argentine cowhand, not acceptable without subtle zap",
     "enumeration": "8"
    },
    "solution": "GAZPACHO",
-   "annotationWithheld": {
-    "why": "Clue as held, 'cowhand, not acceptable without subtle zap', begins in lower case and has no definition: the opening word(s) defining the soup are missing, and 'subtle' has no job in GA(ZAP)CHO; no scan, and a search of the exact text found nothing.",
-    "clue": "cowhand, not acceptable without subtle zap",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soup",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 47,
+       "note": "without can mean outside, the opposite of within, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not",
+         "at": 32,
+         "note": "not tells you that something is absent, so it is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Argentine cowhand",
+         "at": 13,
+         "gives": "GAUCHO",
+         "note": "a gaucho is a cowboy of the South American plains"
+        },
+        {
+         "words": "acceptable",
+         "at": 36,
+         "gives": "U",
+         "note": "U means socially acceptable, from the British label for upper-class usage"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "subtle",
+         "at": 55,
+         "note": "subtle can mean crafty or devious, so the letters do not run straight"
+        }
+       ],
+       "parts": [
+        {
+         "words": "zap",
+         "at": 62
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A South American cowboy's broth needs a delicate kick to make it fit to eat.",
+     "walkthrough": "'Without' looks like 'lacking', but here it has its old sense of 'outside'.",
+     "definitionFit": "This is the cold tomato dish of Spanish cookery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
