@@ -83,7 +83,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1022,14 +1023,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "Old king admits motoring ton.5. organisation in boat",
+    "text": "Old king admits motoring organisation in boat",
     "enumeration": "7"
    },
    "solution": "CORACLE",
-   "annotationWithheld": {
-    "why": "Held as: Old king admits motoring ton.5. organisation in boat. The stray ton.5. is run in from another column, inside the phrase motoring organisation (RAC in COLE), and there is no scan crop.",
-    "clue": "Old king admits motoring ton.5. organisation in boat",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "boat",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "admits",
+       "at": 9,
+       "note": "to admit is to let in, so one part takes another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Old king",
+       "at": 0,
+       "gives": "COLE",
+       "note": "Old King Cole is the merry monarch of the nursery rhyme"
+      },
+      {
+       "words": "motoring organisation",
+       "at": 16,
+       "gives": "RAC",
+       "note": "the RAC is the Royal Automobile Club, a British motorists' association"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly monarch lets a drivers' club come aboard a vessel.",
+     "walkthrough": "'admits' suggests a confession, but the king is letting something in. The RAC is a British club offering breakdown help to drivers.",
+     "definitionFit": "It is a small round craft of wickerwork and hide, traditionally used on Welsh rivers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "admits"
+    }
    }
   },
   {
