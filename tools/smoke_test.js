@@ -29,9 +29,11 @@ function section(name, load, first) {
 }
 // A slow section that sweeps no puzzles (it reads the index, frozen fixtures, or
 // the first example it finds): one slice runs it, the slices taking turns.
+// Slice 0's own puzzles take the longest, so the first of these goes to slice 6, which has none.
 let alone = 0;
 function inOneSlice(name, load) {
-  if (alone++ % T.SLICE.n === T.SLICE.i) section(name, load);
+  const turn = alone++ || 6;
+  if (turn % T.SLICE.n === T.SLICE.i) section(name, load);
 }
 section("static_checks", () => require("./smoke/static_checks"));
 section("corpus", () => require("./smoke/corpus"), true);

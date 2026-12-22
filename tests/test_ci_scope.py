@@ -132,12 +132,50 @@ class Wiring(unittest.TestCase):
         self.assertEqual(shards, list(range(len(shards))))
         self.assertNotIn("max-parallel", test)
 
-    def test_verdict_job_needs_everything_and_is_red_unless_all_succeeded(self):
-        body = self.job("tests-passed")
-        needs = re.search(r"needs:\s*\[([^\]]*)\]", body).group(1)
-        for j in ("generated", "smoke", "pages", "test"):
-            self.assertIn(j, needs)
-        self.assertIn('.result == "success"', body)
+    def verdict(self, *answers):
+        """The verdict step run on GitHub's list of the run's jobs as `answers` give it, one a time it asks and the last
+        for good (None: GitHub does not answer): (exit status, times asked)."""
+        import json
+        import os
+        import subprocess
+        import tempfile
+        import yaml
+        step, = yaml.safe_load(self.text)["jobs"]["tests-passed"]["steps"]
+        with tempfile.TemporaryDirectory() as tmp:
+            at = Path(tmp)
+            for i, jobs in enumerate(answers):
+                (at / str(i)).write_text("" if jobs is None else json.dumps({"jobs": jobs}))
+            (at / "gh").write_text(
+                '#!/bin/bash\nn=$(cat "$AT/asked" 2>/dev/null || echo 0); echo $((n + 1)) > "$AT/asked"\n'
+                '[ "$n" -lt "$LAST" ] || n=$LAST\n[ -s "$AT/$n" ] || exit 1\n'
+                'while [ "$1" != --jq ]; do shift; done\njq -r "$2" "$AT/$n"\n')
+            (at / "sleep").write_text("#!/bin/bash\n")
+            for name in ("gh", "sleep"):
+                (at / name).chmod(0o755)
+            env = {"PATH": f"{at}:{os.environ['PATH']}", "AT": tmp, "LAST": str(len(answers) - 1),
+                   "JOBS": str(step["env"]["JOBS"]), "GITHUB_REPOSITORY": "o/r", "GITHUB_RUN_ID": "1"}
+            done = subprocess.run(["bash", "-e", "-c", step["run"]], env=env, capture_output=True, text=True, timeout=60)
+            return done.returncode, int((at / "asked").read_text())
+
+    def test_the_verdict_waits_for_every_job_and_is_red_unless_all_succeeded(self):
+        count = int(re.search(r"^\s+JOBS: (\d+)", self.text, re.M).group(1))
+
+        def jobs(last="success", status="completed", attempt=1):
+            return [{"name": f"job {i}", "status": "completed", "conclusion": "success", "run_attempt": 1}
+                    for i in range(count - 1)] + [{"name": "job z", "status": status, "conclusion": last, "run_attempt": attempt}]
+
+        me = [{"name": "tests-passed", "status": "in_progress", "conclusion": None, "run_attempt": 1}]
+        self.assertEqual(self.verdict(jobs() + me), (0, 1))
+        for bad in ("failure", "cancelled", "skipped", "timed_out"):
+            self.assertEqual(self.verdict(jobs(bad) + me), (1, 1), bad)
+        # Still running, not listed yet, or no answer: asked again, and the end decides.
+        for wait in (jobs(None, "in_progress"), jobs(None, "queued"), jobs()[:-1], None):
+            self.assertEqual(self.verdict(wait, jobs()), (0, 2))
+            self.assertEqual(self.verdict(wait, wait, jobs("failure")), (1, 3))
+        # A job run again counts by its newest attempt.
+        self.assertEqual(self.verdict(jobs("failure") + jobs(attempt=2)[-1:]), (0, 1))
+        self.assertEqual(self.verdict(jobs() + jobs("failure", attempt=2)[-1:]), (1, 1))
+        self.assertIn('.result == "success"', (ROOT / ".github/workflows/fast-tests.yml").read_text(encoding="utf-8"))
 
     def test_a_verdict_job_reports_on_every_run(self):
         # The red-CI alarm is cleared by the job that went red succeeding: one skipped on a green run
@@ -147,7 +185,6 @@ class Wiring(unittest.TestCase):
             text = (workflows / name).read_text(encoding="utf-8")
             body = text[text.index(f"\n  {job}:\n"):]
             self.assertEqual(re.search(r"^    if: (.*)$", body, re.M).group(1), "always()", name)
-            self.assertIn('.result == "success"', body)
             self.assertIn("exit 1", body)
 
     def test_two_pushes_in_a_row_run_side_by_side(self):

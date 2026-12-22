@@ -2,6 +2,11 @@
 # Node and a pip install. The checkout is NOT here: a local action is read from
 # the checkout, so the job checks out first (tests.yml and pages.yml check out
 # in their own ways). Callers put the mode test on the `uses:` step as an `if:`.
+#
+# The runner's image holds the versions GitHub's setup actions would pick, and picking them takes a glance at a
+# folder: the first step does that, sets what those actions set, and waits for the packages if the job started
+# their install beside its checkout. Anything it lacks is left whole to .github/actions/setup-full, which a job
+# that does not need it does not even download.
 name: Set up the toolchain
 description: Python 3.12, Node when asked for, and the pip packages a job names
 inputs:
@@ -17,42 +22,41 @@ inputs:
 runs:
   using: composite
   steps:
-    - uses: actions/setup-python@v6
-      if: inputs.python-version != ''
-      with:
-        python-version: ${{ inputs.python-version }}
-    - uses: actions/setup-node@v5
-      if: inputs.node-version != ''
-      with:
-        node-version: ${{ inputs.node-version }}
-    # A caller may have started the same install beside its checkout (tests.yml, Start installing the
-    # packages): then it is waited for and only checked here, without the network.
-    - id: early
-      if: inputs.pip != ''
+    - id: image
       shell: bash
       env:
+        PYTHON: ${{ inputs.python-version }}
+        NODE: ${{ inputs.node-version }}
         PACKAGES: ${{ inputs.pip }}
       run: |
-        log="$RUNNER_TEMP/early-pip.log"
-        [ -f "$log" ] || exit 0
-        for _ in $(seq 300); do [ ! -f "$log.done" ] || break; sleep 0.2; done
-        if pip install --no-index --disable-pip-version-check -q $PACKAGES; then
-          echo "done=true" >> "$GITHUB_OUTPUT"
-        else
-          echo "the early install did not finish; installing again"; cat "$log"
+        # The newest version of $1 that starts with $2, as the setup actions choose: its folder, marked whole.
+        held() {
+          local at
+          at=$(ls -d "${RUNNER_TOOL_CACHE:-/opt/hostedtoolcache}/$1/$2".*/*64 2>/dev/null | sort -V | tail -n 1)
+          [ -n "$at" ] && [ -e "$at.complete" ] && echo "$at"
+        }
+        leave() { echo "$1: left to setup-full"; exit 0; }
+        [[ "$PYTHON" =~ ^[0-9]+\.[0-9]+$ ]] || leave "Python '$PYTHON'"
+        py=$(held Python "$PYTHON") || leave "no Python $PYTHON on this image"
+        node=""
+        if [ -n "$NODE" ]; then node=$(held node "$NODE") || leave "no Node $NODE on this image"; fi
+        if [ -n "$PACKAGES" ]; then
+          log="$RUNNER_TEMP/early-pip.log"
+          [ -f "$log" ] || leave "no install of the packages was started"
+          for _ in $(seq 300); do [ ! -f "$log.done" ] || break; sleep 0.2; done
+          "$py/bin/python3" -m pip install --no-index --disable-pip-version-check -q $PACKAGES ||
+            { cat "$log"; leave "the early install did not finish"; }
         fi
-    # pip's download cache (wheels, ~100 MB for opencv and numpy): an install then reads
-    # local files. Keyed on the package list, so a changed list starts a new cache, and on the
-    # processor, whose wheels they are; pip still asks the index for the newest version, the
-    # cache only holds the downloads.
-    - if: inputs.pip != '' && steps.early.outputs.done != 'true'
-      uses: actions/cache@v5
+        { echo "pythonLocation=$py"
+          echo "PKG_CONFIG_PATH=$py/lib/pkgconfig"
+          for name in Python Python2 Python3; do echo "${name}_ROOT_DIR=$py"; done
+          echo "LD_LIBRARY_PATH=$py/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"; } >> "$GITHUB_ENV"
+        { [ -z "$node" ] || echo "$node/bin"; echo "$py"; echo "$py/bin"; } >> "$GITHUB_PATH"
+        echo "done=true" >> "$GITHUB_OUTPUT"
+        echo "Python $py${node:+, Node $node}"
+    - if: steps.image.outputs.done != 'true'
+      uses: ./.github/actions/setup-full
       with:
-        path: ~/.cache/pip
-        key: pip-${{ runner.os }}${{ runner.arch != 'X64' && format('-{0}', runner.arch) || '' }}-py${{ inputs.python-version }}-${{ inputs.pip }}
-    # Before the caller's network is cut (its jobs run under .github/offline.sh).
-    - if: inputs.pip != '' && steps.early.outputs.done != 'true'
-      shell: bash
-      env:
-        PACKAGES: ${{ inputs.pip }}
-      run: pip install $PACKAGES
+        python-version: ${{ inputs.python-version }}
+        node-version: ${{ inputs.node-version }}
+        pip: ${{ inputs.pip }}

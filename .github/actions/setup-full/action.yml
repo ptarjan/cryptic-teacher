@@ -1,0 +1,57 @@
+# What .github/actions/setup falls back to when the runner's image lacks a version it wants, or a job
+# started no install of its packages: GitHub's own setup actions, and pip with its download cache. Fetching
+# those actions and running them took each test job 3 to 5 s, so nothing else uses this.
+name: Set up the toolchain by GitHub's own actions
+description: Python, Node when asked for, and the pip packages a job names
+inputs:
+  python-version:
+    description: Python version
+    default: "3.12"
+  node-version:
+    description: Node version; empty installs no Node
+    default: ""
+  pip:
+    description: Space-separated packages to pip install; empty installs none
+    default: ""
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v6
+      if: inputs.python-version != ''
+      with:
+        python-version: ${{ inputs.python-version }}
+    - uses: actions/setup-node@v5
+      if: inputs.node-version != ''
+      with:
+        node-version: ${{ inputs.node-version }}
+    # A caller may have started the same install beside its checkout (tests.yml, Start installing the
+    # packages): then it is waited for and only checked here, without the network.
+    - id: early
+      if: inputs.pip != ''
+      shell: bash
+      env:
+        PACKAGES: ${{ inputs.pip }}
+      run: |
+        log="$RUNNER_TEMP/early-pip.log"
+        [ -f "$log" ] || exit 0
+        for _ in $(seq 300); do [ ! -f "$log.done" ] || break; sleep 0.2; done
+        if pip install --no-index --disable-pip-version-check -q $PACKAGES; then
+          echo "done=true" >> "$GITHUB_OUTPUT"
+        else
+          echo "the early install did not finish; installing again"; cat "$log"
+        fi
+    # pip's download cache (wheels, ~100 MB for opencv and numpy): an install then reads
+    # local files. Keyed on the package list, so a changed list starts a new cache, and on the
+    # processor, whose wheels they are; pip still asks the index for the newest version, the
+    # cache only holds the downloads.
+    - if: inputs.pip != '' && steps.early.outputs.done != 'true'
+      uses: actions/cache@v5
+      with:
+        path: ~/.cache/pip
+        key: pip-${{ runner.os }}${{ runner.arch != 'X64' && format('-{0}', runner.arch) || '' }}-py${{ inputs.python-version }}-${{ inputs.pip }}
+    # Before the caller's network is cut (its jobs run under .github/offline.sh).
+    - if: inputs.pip != '' && steps.early.outputs.done != 'true'
+      shell: bash
+      env:
+        PACKAGES: ${{ inputs.pip }}
+      run: pip install $PACKAGES

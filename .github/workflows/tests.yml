@@ -300,6 +300,11 @@ jobs:
           restore() { CB_KEY="$2-$SHA" CB_RESTORE_KEYS="$2-" CB_PATH="$3" CB_UNPACK="${4:-}" bash tools/cache_bg.sh bg restore "$1"; }
           restore rows row-cache $'.git/ct-rows.sqlite*\n~/.cache/cryptic-teacher/code_reach'
           CT_SHIMS_JS_ONLY=1 restore shims puzzle-shims .shim-cache.tar 1
+          # The passes of earlier pushes, a file for each of this job's two halves, and of the nightly: read together,
+          # and each writes its own alone, so none overwrites another's. (A step each was a second each.)
+          restore passes-0 smoke-push-0 '~/smoke-push-0.json'
+          restore passes-1 smoke-push-1 '~/smoke-push-1.json'
+          restore passes-night smoke-night '~/smoke-night.json'
           echo "ACTIONS_RUNTIME_TOKEN=" >> "$GITHUB_ENV"
       # The smoke test takes these before the backlog. Against the push's parent, or the
       # commit's own (a dispatch, a forced push). `shell: bash`: it needs the network.
@@ -344,26 +349,6 @@ jobs:
             .git/ct-rows.sqlite*
             ~/.cache/cryptic-teacher/code_reach
           key: row-cache-index-${{ github.sha }}
-      # The passes of earlier pushes, a file for each of this job's two halves, and of the nightly: read together,
-      # and each writes its own alone, so none overwrites another's.
-      - &push-passes
-        uses: actions/cache/restore@v5
-        with:
-          path: ~/smoke-push-0.json
-          key: smoke-push-0-${{ github.sha }}
-          restore-keys: smoke-push-0-
-      - &push-passes-1
-        uses: actions/cache/restore@v5
-        with:
-          path: ~/smoke-push-1.json
-          key: smoke-push-1-${{ github.sha }}
-          restore-keys: smoke-push-1-
-      - &night-passes
-        uses: actions/cache/restore@v5
-        with:
-          path: ~/smoke-night.json
-          key: smoke-night-${{ github.sha }}
-          restore-keys: smoke-night-
       # The checks that read the built pages are the `pages` job's (CT_SMOKE_PART,
       # tools/smoke/harness.js).
       # --deadline: the report and the cache save after it always run, so what the
@@ -372,6 +357,7 @@ jobs:
         env:
           CT_SMOKE_PART: app
         run: |
+          bash tools/cache_bg.sh wait restore passes-0 passes-1 passes-night
           fails=()
           before=$(git status --porcelain)   # the index build restamped index.html
           passes="$HOME/smoke-push-0.json,$HOME/smoke-push-1.json,$HOME/smoke-night.json"
@@ -421,12 +407,13 @@ jobs:
           { bash tools/bg_job.sh wait -q restore-heads || true
             if compgen -G "og/*.png" > /dev/null; then bash tools/bg_job.sh start restore-cards true
             else restore cards og-all og; fi; } < /dev/null > /dev/null 2>&1 &
+          # The smoke test's passes, for the plan of what it is about to sweep.
+          restore passes-0 smoke-push-0 '~/smoke-push-0.json'
+          restore passes-1 smoke-push-1 '~/smoke-push-1.json'
+          restore passes-night smoke-night '~/smoke-night.json'
           echo "ACTIONS_RUNTIME_TOKEN=" >> "$GITHUB_ENV"
       - *changed-puzzles
       - *smoke-setup
-      - *push-passes
-      - *push-passes-1
-      - *night-passes
       # The page build starts beside the index build: its puzzle list, the last build's pages and their store
       # need no index (30 s of what was 106 s in a row), and it waits for the index where it first reads it.
       # Bounded: a code change re-renders the puzzles the smoke test is about to
@@ -434,7 +421,7 @@ jobs:
       # wrote it and the nightly renders it (the og test skips those).
       - name: Build the corpus index and the pages
         run: |
-          bash tools/cache_bg.sh wait restore rows
+          bash tools/cache_bg.sh wait restore rows passes-0 passes-1 passes-night
           t="$RUNNER_TEMP"
           # What it prints last names the code the restored pages were made by (page_cache.by_other_code).
           CT_PAGE_ARCHIVE=.page-cache.tar CT_PAGE_LOAD_WAIT="bash tools/cache_bg.sh wait restore shims" \
@@ -603,13 +590,28 @@ jobs:
   tests-passed:
     name: tests-passed
     runs-on: ubuntu-latest   # not ubuntu-slim: that one queued a minute (22 Dec)
-    needs: [generated, smoke, pages, test]
+    # It counts every job of the run (JOBS), not only this one: a job that needs them all is created when the last
+    # has ended and then waits for a runner, 8 to 11 s of every verdict. So it takes the runner of the job that
+    # ends first and asks GitHub for the others' conclusions until all are in.
+    needs: [generated]
     if: always()
-    timeout-minutes: 5
+    permissions:
+      actions: read
+    timeout-minutes: 50   # past the longest any other job may take
     steps:
-      - name: Report what the other jobs concluded
+      - name: Wait for the other jobs and report what they concluded
         env:
-          NEEDS: ${{ toJSON(needs) }}
+          GH_TOKEN: ${{ github.token }}
+          JOBS: 13   # all but this one, a matrix's each (tests/test_ci_coverage.js counts them)
         run: |
-          echo "$NEEDS" | jq -r 'to_entries[] | "\(.key): \(.value.result)"'
-          echo "$NEEDS" | jq -e 'all(.[]; .result == "success")' > /dev/null || { echo "the suite is not green: open the red job above"; exit 1; }
+          # "<status> <conclusion> <name>" of each job, its newest attempt. GitHub not answering is asked again.
+          ask() {
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?filter=all&per_page=100" --jq \
+              '[.jobs[] | select(.name != "tests-passed")] | group_by(.name)[] | max_by(.run_attempt) | "\(.status) \(.conclusion) \(.name)"'
+          }
+          for ((n = 0; ; n++)); do
+            if list=$(ask) && [ "$(grep -c '^completed ' <<< "$list")" -ge "$JOBS" ]; then break; fi
+            sleep $((n < 60 ? 2 : 10))
+          done
+          echo "$list"
+          if grep -v '^completed success ' <<< "$list" > /dev/null; then echo "the suite is not green: open the red job above"; exit 1; fi

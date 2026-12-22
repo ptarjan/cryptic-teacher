@@ -133,15 +133,14 @@ expect("a new rule", decide([("M", "tools/validate_annotations.py")], src.replac
 expect("an added reached module", v.decide([("A", "tools/validate_annotations.py")]), "full")
 print("test_validate_scope: scope ok")
 
-# The pool prints what the serial run prints, on a few more puzzles than POOL_MIN, taken from all through the series
-# (500 of its oldest took 75 s of CPU).
+# The pool prints what the serial run prints, on 500 puzzles spread evenly over the series, oldest to newest.
+COMPARED = 500
 tmp = Path(tempfile.mkdtemp())
 try:
-    least = int(re.search(r"^POOL_MIN = (\d+)$", src, re.M)[1]) + 20
     files = sorted(glob.glob("puzzles/times/*/*.json"))
-    files = files[::max(1, len(files) // least)][:least]
-    if len(files) < least:
+    if min(len(files), COMPARED) < COMPARED or COMPARED <= int(re.search(r"^POOL_MIN = (\d+)$", src, re.M)[1]):
         sys.exit("test_validate_scope: too few puzzles to reach the pool")
+    files = [files[i * len(files) // COMPARED] for i in range(COMPARED)]
     listing = "\n".join(files) + "\n"
 
     def run(jobs):

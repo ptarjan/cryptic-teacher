@@ -120,8 +120,10 @@ const halves = ((smokeJob.match(/^\s*half: \[([^\]]*)\]/m) || [])[1] || "").spli
 assert(halves.length > 1 && halves.every((h, i) => h === String(i)), "the smoke job's halves are 0..n-1 in order: " + halves);
 assert(smokeJob.includes("--shard ${{ matrix.half }}/${{ strategy.job-total }} --procs 4 ") && smokeJob.includes("--slices 4 --of $((4 * ${{ strategy.job-total }}))"),
   "each half runs its share of the smoke test's slices, and its report knows there are others");
-halves.forEach((h) => assert(body.includes(`path: ~/smoke-push-${h}.json`) && smokeJob.includes(`$HOME/smoke-push-${h}.json`),
-  `the smoke job reads the passes its half ${h} saved`));
+halves.forEach((h) => [smokeJob, pagesJob].forEach((job) => assert(
+  job.includes(`restore passes-${h} smoke-push-${h} '~/smoke-push-${h}.json'`) && job.includes(`$HOME/smoke-push-${h}.json`) &&
+    new RegExp(`cache_bg\\.sh wait restore [^\\n]*\\bpasses-${h}\\b`).test(job),
+  `the smoke and pages jobs read the passes the smoke job's half ${h} saved, once they are there`)));
 assert(smokeJob.includes('--save "$HOME/smoke-push-${{ matrix.half }}.json"') && smokeJob.includes("key: smoke-push-${{ matrix.half }}-${{ github.sha }}"),
   "each half saves its own passes");
 assert(pagesJob.includes(`--procs ${4 * halves.length} --owed ${(smokeJob.match(/--owed (\d+)/) || [])[1]} `),
@@ -226,11 +228,20 @@ assert(jobs.length >= 2, "tests.yml still declares jobs: " + jobs.join(", "));
 assert(jobs.includes("tests-passed"),
   "tests.yml still has a `tests-passed` job, the one check name that means the " +
   "suite is green: " + jobs.join(", "));
-const needs = body.match(/^ {2}tests-passed:[\s\S]*?^\s*needs:\s*(\[[^\]]*\]|.*)$/m);
-assert(needs, "and it declares what it needs");
-const needed = needs ? needs[1].replace(/[[\]]/g, "").split(",").map((s) => s.trim()) : [];
-jobs.filter((j) => j !== "tests-passed").forEach((j) => assert(needed.includes(j),
-  `job '${j}' can fail without failing tests-passed — add it to that job's needs`));
+// It asks GitHub for the conclusion of every job of the run and waits until JOBS of them have one (tests/test_ci_scope.py
+// runs that script), so JOBS has to be all there are: one a job, or one for each entry of its matrix. One short, and
+// the last job could go red after the verdict.
+const jobBodies = jobsBlock.split(/^(?= {2}[A-Za-z0-9_-]+:$)/m).slice(1);
+assert(jobBodies.length === jobs.length, `each job's text is found: ${jobBodies.length} of ${jobs.length}`);
+const others = jobBodies.filter((b) => !b.startsWith("  tests-passed:")).reduce((n, b) => {
+  const matrix = b.match(/^\s*matrix:\s*\n\s*[a-z]+: \[([^\]]*)\]\s*$/m);
+  assert(matrix || !/^\s*matrix:/m.test(b), "a job's matrix is one literal list, so its jobs can be counted: " + b.slice(0, 40));
+  return n + (matrix ? matrix[1].split(",").length : 1);
+}, 0);
+const verdict = jobBodies.find((b) => b.startsWith("  tests-passed:")) || "";
+const counted = Number((verdict.match(/^\s*JOBS: (\d+)/m) || [])[1]);
+assert(counted === others,
+  `tests-passed waits for ${counted} jobs and the run has ${others} others: a job it does not count can fail without failing it`);
 assert(/^ {2}tests-passed:[\s\S]*?^\s*if:\s*always\(\)\s*$/m.test(body),
   "and it runs with `if: always()`, or a failed shard skips it, and a green run " +
   "that skips it leaves the red-CI alarm standing");
