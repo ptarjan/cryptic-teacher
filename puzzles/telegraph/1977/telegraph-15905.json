@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -675,10 +676,41 @@
     "enumeration": "5"
    },
    "solution": "SALES",
-   "annotationWithheld": {
-    "why": "Beer shipped for bargain-hunters? (5): ALE inside SS, but 'shipped' has to be both the SS (steamship) and the container indicator, one word doing two jobs",
-    "clue": "Beer shipped for bargain-hunters?",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for bargain-hunters",
+      "at": 13,
+      "note": "the clue says who the events are meant for, while the answer is the noun for the events"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "shipped",
+       "at": 5,
+       "gives": "SS",
+       "note": "shipped means in an SS"
+      },
+      {
+       "words": "Beer",
+       "at": 0,
+       "gives": "ALE",
+       "note": "ale is a kind of beer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cargo of drink has been sent overseas for people who like low prices.",
+     "walkthrough": "'Shipped' looks like 'sent off', but it is to be taken literally as 'aboard a steamship', and SS is the abbreviation for that vessel.",
+     "definitionFit": "Shops hold these events with reduced prices, and people looking for a bargain flock to them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shipped"
+    }
    }
   },
   {

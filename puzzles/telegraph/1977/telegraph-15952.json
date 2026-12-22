@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1079,10 +1080,40 @@
     "enumeration": "5"
    },
    "solution": "BOXED",
-   "annotationWithheld": {
-    "why": "'Had the gloves on with a retired beef producer?': the wordplay is an ox in bed, B(OX)ED, so 'retired' must be both BED and the container indicator; no other word signals the insertion.",
-    "clue": "Had the gloves on with a retired beef producer?",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Had the gloves on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "retired",
+       "at": 25,
+       "gives": "BED",
+       "note": "retired means in bed"
+      },
+      {
+       "words": "beef producer",
+       "at": 33,
+       "gives": "OX",
+       "note": "an ox is an animal reared for its meat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody wore gloves in the company of a cattle farmer who had given up work.",
+     "walkthrough": "'Retired' suggests a farmer with a pension, but here it is the older sense of having gone upstairs for the night.",
+     "definitionFit": "Fighters in the ring wear padded gloves, so someone with the gloves on was sparring."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "retired"
+    }
    }
   },
   {

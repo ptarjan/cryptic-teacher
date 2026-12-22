@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -872,10 +873,33 @@
     "enumeration": "7"
    },
    "solution": "EBONISE",
-   "annotationWithheld": {
-    "why": "No bees I blacken (7): NO BEES I rearranges to the answer, but no clue word signals the anagram, so the clue as held has no indicator",
-    "clue": "No bees I blacken",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "blacken",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "No bees I",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker denies ever making any bees darker.",
+     "walkthrough": "The odd word order, 'No bees I blacken', is there to keep the letters of the first three words together.",
+     "definitionFit": "To stain pale wood so that it looks like a dark tropical timber is to turn it black."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "bees"
+    }
    }
   },
   {
@@ -1154,9 +1178,43 @@
     "enumeration": "4"
    },
    "solution": "URAL",
-   "annotationWithheld": {
-    "why": "Murals are no longer written about (4): URAL sits inside MURALS, but no clue word defines the river or mountains, so the clue as held has no definition",
-    "clue": "Murals are no longer written about"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "are no longer",
+       "at": 7,
+       "note": "what is no longer there has gone, so some letters are taken away"
+      },
+      {
+       "text": "about",
+       "at": 29,
+       "note": "about means on either side, so the letters that go are the ones at the edges"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Murals",
+       "at": 0
+      },
+      {
+       "words": "written",
+       "at": 21,
+       "gives": "MS",
+       "note": "MS is the abbreviation for manuscript, something written by hand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Critics have stopped discussing wall paintings.",
+     "walkthrough": "No word defines the answer, the river that flows from Russia to the Caspian Sea: old Times clues sometimes gave the wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -709,10 +710,33 @@
     "enumeration": "9"
    },
    "solution": "IRRITANTS",
-   "annotationWithheld": {
-    "why": "'Train stir causing 5 down' (9): TRAIN STIR rearranges to the answer, but as held no word signals the rearrangement apart from 'stir', which is itself fodder, so it would do two jobs",
-    "clue": "Train stir causing 5 down",
-    "recheck": "Anagrams with no signal word are now accepted for this source and year: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "causing 5 down",
+      "at": 11,
+      "note": "the clue describes what these things do, where the answer is the plural noun for the things themselves"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Train stir",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A commotion on a train is provoking the feeling found at another entry.",
+     "walkthrough": "'stir' looks like an anagram signal, but its letters are needed. Solve 5 down first: it names the feeling these things provoke.",
+     "definitionFit": "These are things that annoy people, and so bring on the feeling entered at 5 down."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stir"
+    }
    }
   },
   {
@@ -841,10 +865,32 @@
     "enumeration": "5"
    },
    "solution": "OTHER",
-   "annotationWithheld": {
-    "why": "'To her it's different' (5): TO HER rearranges to the answer, but 'different' is the only word that can be both the definition and the rearrangement signal, so it would do two jobs",
-    "clue": "To her it's different",
-    "recheck": "Anagrams with no signal word are now accepted for this source and year: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "different",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "To her",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "From that woman's point of view, the thing is not the same.",
+     "walkthrough": "'different' looks like an anagram signal, but it is needed as the definition, so the shuffle goes unannounced.",
+     "definitionFit": "Something not the same as this one is distinct from it, as in 'the reverse side'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "different"
+    }
    }
   },
   {

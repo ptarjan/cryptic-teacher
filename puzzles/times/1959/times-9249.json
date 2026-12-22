@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -155,10 +156,32 @@
     "enumeration": "8"
    },
    "solution": "ABDICATE",
-   "annotationWithheld": {
-    "why": "I beat cad and make off: the letters of 'I beat cad' rearrange to the answer, but no clue word signals the anagram ('make off' is the definition)",
-    "clue": "I beat cad and make off",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make off",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "I beat cad",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker thrashes a scoundrel and then runs away.",
+     "walkthrough": "'make off' is a loose definition: it suggests a thief's getaway, but here the one departing gives up a throne.",
+     "definitionFit": "A monarch who does this quits the throne and departs, as Edward VIII did in 1936."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "off"
+    }
    }
   },
   {
@@ -762,9 +785,53 @@
     "enumeration": "8"
    },
    "solution": "MULLIONS",
-   "annotationWithheld": {
-    "why": "Beastly king in rising squalor: LION inside SLUM reversed gives the letters, but the clue as held has no definition of window uprights",
-    "clue": "Beastly king in rising squalor"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in puts one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 16,
+         "note": "in a down entry the letters run upwards when something rises, so they are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "squalor",
+         "at": 23,
+         "gives": "SLUM",
+         "note": "a slum is a place of squalor"
+        }
+       ]
+      },
+      {
+       "words": "Beastly king",
+       "at": 0,
+       "gives": "LION",
+       "note": "the lion is known as the king of the beasts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cruel monarch lives amid worsening filth.",
+     "walkthrough": "No word defines the answer, the upright bars that divide a window: old Times clues sometimes gave the wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Beastly"
+    }
    }
   },
   {
@@ -1269,10 +1336,32 @@
     "enumeration": "9"
    },
    "solution": "RESIDENCE",
-   "annotationWithheld": {
-    "why": "Dire scene for a long stay: the letters of 'Dire scene' rearrange to the answer, but no clue word signals the anagram",
-    "clue": "Dire scene for a long stay",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "long stay",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Dire scene",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An awful place turns out to be where someone must remain for ages.",
+     "walkthrough": "The clue reads as a complaint about a dreary place, but 'Dire scene' is only there for its letters.",
+     "definitionFit": "To live somewhere is to remain there for an extended time, as when a writer is 'in' this at a college."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "scene"
+    }
    }
   }
  ]

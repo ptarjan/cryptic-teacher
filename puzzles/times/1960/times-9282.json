@@ -50,7 +50,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -681,10 +682,33 @@
     "enumeration": "7"
    },
    "solution": "THUNDER",
-   "annotationWithheld": {
-    "why": "'Ned hurt in a storm': THUNDER is an anagram of NED HURT, but 'in a storm' is the only possible anagram indicator and also the only definition, so those words do two jobs.",
-    "clue": "Ned hurt in a storm",
-    "recheck": "Anagrams with no signal word are now accepted for this source and year: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in a storm",
+      "at": 9,
+      "note": "the clue says where the thing is met, while the answer is the noun for the thing itself"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Ned hurt",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Ned was injured during wild weather.",
+     "walkthrough": "'in a storm' could signal an anagram, but it is the only definition, so the shuffle goes unannounced.",
+     "definitionFit": "It is the loud rumbling heard when there is lightning about, so it is found in a storm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hurt"
+    }
    }
   },
   {
