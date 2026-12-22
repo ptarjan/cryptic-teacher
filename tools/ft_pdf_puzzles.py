@@ -32,6 +32,7 @@ resumes: index.json, then pdf/<number>.pdf, then puzzles/.
 import argparse
 import collections
 import datetime
+import functools
 import html
 import http.client
 import io
@@ -493,9 +494,11 @@ def fetch(limit=None, numbers=None, log=print, only=None):
 
 # ------------------------------------------------------------------ the PDF
 
-def ops_of(path_or_bytes):
+def ops_of(path_or_bytes, frags=None):
     """(text, [(operands, operator)]) of a one-page PDF, Form XObjects inlined
-    as ("Do", matrix, ops) so the grid reader sees their rectangles too."""
+    as ("Do", matrix, ops) so the grid reader sees their rectangles too. `frags`,
+    a list, is given each run of the text layer as (x, y, size, text), where it
+    is on the page."""
     import pypdf
     from pypdf.generic import ContentStream
     data = path_or_bytes if isinstance(path_or_bytes, bytes) else Path(path_or_bytes).read_bytes()
@@ -521,7 +524,15 @@ def ops_of(path_or_bytes):
         return out
     contents = page.get_contents()
     ops = flatten(contents, page.get("/Resources"), 0) if contents is not None else []
-    return glyph_ids_read(page.extract_text() or ""), ops
+
+    def seen(text, cm, tm, font, size):
+        x, y = tm[4] * cm[0] + tm[5] * cm[2] + cm[4], tm[4] * cm[1] + tm[5] * cm[3] + cm[5]
+        frags.append((x, y, size * abs(tm[3] * cm[3] or tm[0] * cm[0]), text))
+    raw = page.extract_text(visitor_text=None if frags is None else seen) or ""
+    text = glyph_ids_read(raw)
+    if frags and text != raw:
+        frags[:] = [(x, y, size, GLYPH_WORD.sub(_glyph_word, t)) for x, y, size, t in frags]
+    return text, ops
 
 
 #: The capitals T-Z a glyph-id read leaves as the digits and marks 7-9 : ; < =.
@@ -846,7 +857,8 @@ def join_lines(a, b):
 
 
 def parse_clues(text, lenient=False):
-    """{number, setter, preamble, clues: [{lights, clue, enumeration}]} off the PDF's text.
+    """{number, setter, clues: [{lights, clue, enumeration}], clue_lines} off the PDF's text;
+    "clue_lines" is the lines read as clues, which page_note() leaves out.
 
     A line opening with a number opens a clue only once the clue before it is
     finished (ends in its enumeration, or is a "See N"), and only with a
@@ -884,9 +896,9 @@ def parse_clues(text, lenient=False):
     if m is None and number is None and (u := next((UNNUMBERED.match(ln) for ln in lines if UNNUMBERED.match(ln)), None)):
         setter = u.group(1).strip()
     setter = setter.title() if setter and setter.isupper() else setter
-    clues, direction, last, current, note = [], None, 0, None, None
-    headed = False      # a clue section's heading has been read: the note is over
-    below, note_below = False, None     # the note printed under the clues, after "Jotter pad"
+    clues, direction, last, current = [], None, 0, None
+    taken = set()
+    headed = False      # a clue section's heading has been read
 
     def finished(c):
         return c is None or ENUM.search(unentered_dropped(c["clue"])) or pointer_target(c["clue"], counted=True)
@@ -906,17 +918,6 @@ def parse_clues(text, lenient=False):
             headed = True
             continue
         if direction is None:
-            # Above the first section, past the header and the grid's numbers
-            # (no lowercase letter), is the puzzle's note: its preamble.
-            # A prize puzzle whose clues carry no numbers has none of them
-            # "placed", and its clue lines and prize text come after the heading.
-            if not clues and not headed and re.search(r"[a-z]", ln) and not HEADER.search(ln):
-                note = join_lines(note, ln) if note else ln
-            elif clues and re.fullmatch(r"jotter pad", ln, re.I):
-                # A prize page prints its note below the clues, after the "Jotter pad" label (No 15,740).
-                below = True
-            elif below:
-                note_below = join_lines(note_below, ln) if note_below else ln
             continue
         h = CLUE_HEAD.match(ln)
         if h and h.group(2) is None and not re.search(r"[,/&]", h.group(1)):
@@ -929,9 +930,11 @@ def parse_clues(text, lenient=False):
             said = [bool(p.group(2)) for p in tftt.LINK_PART.finditer(h.group(1))]
             current = {"lights": lights, "clue": h.group(2) or "", "said": said}
             clues.append(current)
+            taken.update((ln, h.group(2) or ""))
             last = lights[0][0]
         elif current is not None and not finished(current):
             current["clue"] = join_lines(current["clue"], ln) if current["clue"] else ln
+            taken.add(ln)
         else:
             direction = None        # the footer
     unsaid_to_stub(clues)
@@ -941,7 +944,102 @@ def parse_clues(text, lenient=False):
         c["enumeration"] = re.sub(r"['’]s", "", e.group(1)).strip() if e else None
         if lenient and not e and not pointer_target(c["clue"], counted=True):
             c["missing_enum"] = True
-    return {"number": number, "setter": setter, "clues": clues, "preamble": note or note_below}
+    return {"number": number, "setter": setter, "clues": clues, "clue_lines": taken}
+
+
+# ------------------------------------------------------------------ the note
+# The puzzle's own note is found by where it is printed, not by where the text layer holds it:
+# above ACROSS, in a box beside the clues, or under the grid, and in the text layer anywhere,
+# after "Jotter pad" included (No 14,810).
+
+#: Smaller than this is no note: the grid's numbers are 5pt, and No 14,930 holds another puzzle's clues at 0.1pt.
+NOTE_MIN_SIZE = 6
+#: A line this much further down, in type sizes, or this far across, in points, is another block.
+NOTE_LEADING, NOTE_INDENT = 1.7, 40
+#: A longer block is a clue column whose numbers the text layer lacks (No 14,503), not a note.
+NOTE_LINES = 12
+#: The page's own matter, never the puzzle's note: the heading, the entry form, the prize
+#: rules, a solution's date, word of another day's puzzle, the publisher's advertisements
+#: and another paper's puzzle.
+PAGE_MATTER = re.compile(
+    r"(?i)\bjotter\s*pad\b|\bset by\b|(?-i:^\W*(?:[A-Z]+ )*CROSSWORD\b)|^\W*(?:\w+ )?crossword\W*$|^crossword (?:no\b|[\d,]+)|\bName\s*\.{3}|\bAddress\b|\.{8}"
+    r"|\bwinners?\b|\bprize (?:of|puzzle|crossword)\b|\bawarded\b|\benvelope\b|\bentries\b.*\busing\b|\bfirst (?:\w+ )?correct\b"
+    r"|\bSouthwark Bridge\b|^solutions? [\d,]+|\bsolutions? (?:by|on) \w+day\b|\bsolution to (?:\w+day|yesterday|the (?:\w+ )?crossword)"
+    r"|\bin Weekend FT\b|\bwww\.|@|\bpublished by\b|\bbookshop\b|\bsponsored\b|\bfinal crossword\b|\bfinal FT puzzle\b")
+#: A line that ends in a clue's enumeration, or opens a clue with a capital and ends in one: clue text.
+CLUE_END = re.compile(r"\(\d{1,2}(?:[,-]\d{1,2})*\)\s*$")
+NOTE_HEAD = re.compile(r"^\**\s*\d{1,2}(?:\s*(?:across|down))?(?:\s*[,/&]\s*\d{1,2}(?:\s*(?:across|down))?)*\s*\**\s*", re.I)
+
+
+def page_lines(frags):
+    """[(x, y, size, text)] the printed lines of ops_of's `frags`, in the text layer's order."""
+    out, open_ = [], False
+    for x, y, size, text in frags:
+        if size < NOTE_MIN_SIZE or not text:
+            continue
+        if open_ and abs(out[-1][1] - y) < size / 2:
+            out[-1][3] += text
+        elif text.strip():
+            out.append([x, y, size, text])
+        else:
+            continue
+        open_ = not text.endswith("\n")
+    return [(x, y, size, undoubled(" ".join(text.split()))) for x, y, size, text in out]
+
+
+def undoubled(line):
+    """`line` with every character printed twice read once: a bold made by
+    overprinting ("TThhee wwiinnnneerr") that the text layer holds as both."""
+    words = line.split()
+    if len(line) > 6 and all(len(w) % 2 == 0 and w[::2] == w[1::2] for w in words):
+        return " ".join(w[::2] for w in words)
+    return line
+
+
+def unfinished_clue_dropped(lines):
+    """Take from a block's `lines` the opening lines of a clue whose enumeration comes next:
+    from the last that opens with a number, else all since the last that ends a sentence."""
+    numbered = [i for i, x in enumerate(lines) if re.match(r"\d{1,2}\s", x)]
+    ended = [i + 1 for i, x in enumerate(lines) if x.endswith((".", "?", "!"))]
+    del lines[numbered[-1] if numbered else ended[-1] if ended else 0:]
+
+
+def page_note(frags, clue_lines=()):
+    """The note the page prints for its solver, verbatim, or None: each block of lines
+    that is neither clue list, heading nor the page's own matter (PAGE_MATTER)."""
+    def bare(line):
+        return " ".join(NOTE_HEAD.sub("", " ".join(line.split())).split())
+    said = {" ".join(c.split()) for c in clue_lines} | {bare(c) for c in clue_lines}
+    said.discard("")
+    blocks, block = [], None
+    for x, y, size, line in page_lines(frags):
+        # The tab-spaced layout's "1 0 Gong" is clue 10, as parse_clues reads it.
+        line = re.sub(r"^(\d) (\d)(?=\s)", r"\1\2", line)
+        follows = block and abs(x - block["x"]) <= NOTE_INDENT and abs(size - block["size"]) < 0.6 \
+            and 0 < block["y"] - y <= NOTE_LEADING * size
+        if follows and block["lines"] is None:
+            block["y"] = y
+            continue
+        if follows and CLUE_END.search(line):
+            unfinished_clue_dropped(block["lines"])
+        if (line in said or bare(line) in said or CLUE_END.search(line) or clue_text.exact_heading(line)
+                or re.fullmatch(r"(?i)(?:across|down)s?n?|jotter\s*pad", line)):
+            # What runs on under a section's heading is the clue list, numbered or not (No 14,503).
+            block = {"x": x, "y": y, "size": size, "lines": None} \
+                if re.fullmatch(r"(?i)(?:across|down)s?n?", line) else None
+            continue
+        if follows:
+            block["lines"].append(line)
+            block["y"] = y
+        else:
+            block = {"x": x, "y": y, "size": size, "lines": [line]}
+            blocks.append(block)
+    notes = []
+    for b in blocks:
+        text = functools.reduce(join_lines, b["lines"]) if 0 < len(b["lines"] or ()) <= NOTE_LINES else ""
+        if len(text.split()) >= 2 and re.search(r"\b[a-z]{2,}", text) and not PAGE_MATTER.search(text):
+            notes.append(text)
+    return " ".join(dict.fromkeys(notes)) or None
 
 
 TAIL_COUNTS = re.compile(r"\((?=[\d,\s()-]*\d[\d,\s()-]*\)\s*$)[\d,\s()-]*\)\s*$")
@@ -978,8 +1076,10 @@ def unsaid_to_stub(clues):
 
 def read_pdf(path_or_bytes):
     """parse_clues of the PDF, with "grid" read from its vector art (or None)."""
-    text, ops = ops_of(path_or_bytes)
+    frags = []
+    text, ops = ops_of(path_or_bytes, frags)
     out = parse_clues(text)
+    out["preamble"] = page_note(frags, out["clue_lines"])
     out["grid"] = read_grid(filled_rects(ops))
     out["text"] = text
     return out
@@ -1524,19 +1624,6 @@ def redate(write=True, log=print):
 
 # ------------------------------------------------------------------ preambles
 
-#: Clue text or a heading that the note's lines swept up, not a preamble: a tab,
-#: a clue's enumeration, a section heading, "Crossword ... Set by", a setter's
-#: farewell ("final crossword"), which gives the solver no rule or test.
-NOT_A_NOTE = re.compile(r"\t|\b(?i:final crossword)\b|\bACROSSs?\b|\bDOWN\b|\(\d+(?:[,-]\d+)*\)|(?i:^(?:\w+ )?crossword\b.*\bset by\b"
-                        r"|\bName\s*\.{3,}|^Solution [\d,]+\b|\bwinner.s name\b|\bprize of\b|\bsolutions? (?:by|on) \w+day\b|\bSouthwark Bridge\b)")
-
-
-def printed_note(note):
-    """The PDF's note when it is the puzzle's own preamble, verbatim, else None."""
-    note = (note or "").strip()
-    return None if not note or NOT_A_NOTE.search(note) else note
-
-
 def preamble_backlog():
     """{number: path}: every stored FT puzzle with no preamble. Those read off
     fifteensquared's write-up never carry the paper's note; those read from a
@@ -1551,7 +1638,7 @@ def preamble_backlog():
 def fill_preambles(write=True, numbers=None, log=print):
     """Give each backlog puzzle whose PDF is cached the note that PDF prints.
     (filled ids, {why not: count}). The note is read as the puzzle's own only
-    when the PDF is this puzzle's number and it is no clue text."""
+    when the PDF is this puzzle's number."""
     idx = json.loads(INDEX.read_text())["puzzles"] if INDEX.exists() else {}
     filled, skipped = [], collections.Counter()
     for n, path in sorted(preamble_backlog().items()):
@@ -1569,9 +1656,9 @@ def fill_preambles(write=True, numbers=None, log=print):
         if pdf["number"] != n and not (pdf["number"] is None and pdf["setter"]):
             skipped["PDF is another number"] += 1
             continue
-        note = printed_note(pdf.get("preamble"))
-        if note is None:
-            skipped["PDF prints no note" if not pdf.get("preamble") else "note is clue text"] += 1
+        note = pdf.get("preamble")
+        if not note:
+            skipped["PDF prints no note"] += 1
             continue
         puzzle = json.loads(path.read_text())
         url = idx.get(str(n), {}).get("url") or "the FT's PDF"

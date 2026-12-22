@@ -144,12 +144,6 @@ emit("APART", " ".join(",".join(f"{n}{d[0]}" for n, d in c["lights"]) for c in a
       "|", " ".join(str(c["enumeration"]) for c in apart["clues"]),
       "|", F.grid_matches(GRID, apart["clues"]))
 emit("APARTCLUE", apart["clues"][4]["clue"])
-# No. 13,833 prints its note under the grid's numbers, above ACROSS.
-noted = F.parse_clues("CROSSWORD\nNo. 13,833 Set by GAFF\n1 2 3\n4\n10 solutions are connected to 11\n"
-                      "across, which is unclued and 50\ntoday\nACROSS\n1 Fabric (5)\n4 See preamble (5)\n"
-                      "5 Gear (5)\nDOWN\n1 Fire (5)\n2 Child (5)\n3 Gets closer (5)\n")
-emit("NOTE", noted["preamble"], "|", p["preamble"])
-
 IDX = {"100": {"date": "2010-06-11"}, "103": {"date": "2010-06-15"}, "110": {"date": "2010-07-01"}}
 emit("NEIGHBOUR", F.neighbour_date(101, IDX), F.neighbour_date(102, IDX), F.neighbour_date(105, IDX))
 
@@ -217,8 +211,6 @@ check('ink tints, a block drawn as a path, a grid ruled with no frame square',
       line('INK'), '...../.#.#./...../.#.#./.....')
 check('header: number and setter, capitals title-cased',
       line('HEAD'), '13412 Crux 6')
-check('the note above ACROSS is the preamble; grid numbers and header are not',
-      line('NOTE'), '10 solutions are connected to 11 across, which is unclued and 50 today | None')
 check('a clue broken at a hyphen keeps it, no space',
       first('CLUE 1a'), '1a Fabric in a far-reaching finish (5) | 5')
 check("an unfinished clue's next line opening with a number is its next line",
@@ -383,42 +375,57 @@ check("listing links of three eras",
       [(14457, "2013-10-30", "media.ft.com"), (14930, "2015-05-14", "im.ft-static.com"),
        (15782, "2018-02-14", "prod-upp-image-read.ft.com")])
 
-# Only the puzzle's own note is a preamble, not clue text the note's lines swept up.
-check("printed note: kept", F.printed_note("Each across clue ignores a first element in the wordplay"),
-      "Each across clue ignores a first element in the wordplay")
-check("printed note: across in lower case is words", F.printed_note("Each of the across clues is a composite anagram."),
-      "Each of the across clues is a composite anagram.")
-check("printed note: clue text", F.printed_note("ACROSSs 1 Compelling attractiveness I found (8) 6 A bird"), None)
-check("printed note: enumeration", F.printed_note("1 Gunners get support weapon (6)"), None)
-check("printed note: heading", F.printed_note("Christmas Crossword  Set by Cinephile"), None)
-check("printed note: none", F.printed_note(None), None)
-check("printed note: solutions-page coupon", F.printed_note("Solution 14,919 Solution 14,908 Name.............."), None)
-check("printed note: prize text", F.printed_note("The winner’s name will be published in Weekend FT on January 4"), None)
-check("printed note: prize award", F.printed_note("A prize of a book will be awarded for the first correct solution"), None)
-check("printed note: farewell remark", F.printed_note("This is Viking’s final crossword"), None)
-check("printed note: rule about a final clue is kept", F.printed_note("The final answers are all hidden words"),
-      "The final answers are all hidden words")
-# Unnumbered clues after the heading (a prize puzzle) are not the note.
-unnumbered = F.parse_clues("MONDAY PRIZE CROSSWORD\nNo. 14,503 Set by DANTE\n1 2 3\nCarte rosée\nSolvers fill the blanks.\n"
-                           "ACROSS\nOne abandoned by actors\nA sin that’s understood\n")
-check("note ends at the first heading", unnumbered["preamble"], "Carte rosée Solvers fill the blanks.")
+def laid_out(*blocks):
+    """ops_of's runs of a page: each block (x, top, size, lines), its lines one below the other."""
+    return [(x, top - i * size, size, ln + "\n") for x, top, size, lines in blocks for i, ln in enumerate(lines)]
 
+
+# No. 14,810 (Gozo, Christmas) prints its note above ACROSS, and its text layer
+# holds it last, after "Jotter pad" and before the prize rules beside it.
+HEAD_14810 = (190, 741, 18, ["Christmas Crossword  Set by Gozo"])
+CLUES_14810 = (1, 674, 9.5, ["ACROSS", "1 Representative bemused celibate", "Frenchmen (10)"])
+FOOT_14810 = [(310, 413, 10, ["Name ......................", "Address ...................."]),
+              (400, 190, 9, ["Solution 14,809 Solution 14,798"]), (377, 48, 9, ["Jotter pad"]),
+              (1, 720, 11, ["The solutions to the thirty clues that lack thematic definition form three ",
+                            "fifths of a set verifiable in Brewer's Dictionary of Phrase and Fable."]),
+              (310, 361, 10, ["A selection of A&C Black ", "reference books will be ",
+                              "awarded to the senders of the ", "first three correct entries"])]
+NOTE_14810 = ("The solutions to the thirty clues that lack thematic definition form three "
+              "fifths of a set verifiable in Brewer's Dictionary of Phrase and Fable.")
+check("note: wherever the text layer holds it, without the prize rules",
+      F.page_note(laid_out(HEAD_14810, CLUES_14810, *FOOT_14810),
+                  ["Representative bemused celibate", "Frenchmen (10)"]), NOTE_14810)
+check("note: a page with none", F.page_note(laid_out(HEAD_14810, CLUES_14810, *FOOT_14810[:3])), None)
+# Hidden and grid-sized text is not printed matter, and the note above a heading ends there.
+check("note: in a box beside the clues", F.page_note(laid_out(
+    (48, 310, 14, ["No. 13,407 Set by CINEPHILE"]), (237, 327, 9, ["D has the same meaning wherev-", "er it appears"]),
+    (237, 299, 9, ["ACROSS", "1 Fabric", "A sin that's understood"]), (379, 92, 0.1, ["Hidden words of another page"]))),
+    "D has the same meaning wherever it appears")
+# A wrapped clue's first line is not a note, though the heading over it is lost.
+check("note: clue text", F.page_note(laid_out(
+    (230, 330, 9, ["T has the same meaning throughout", "31 Tat small house with a", "drawback (5)"]))),
+    "T has the same meaning throughout")
+check("note: spaced clue number", F.page_note(laid_out((230, 330, 9, ["1 0 Cruise, perhaps, though"])),
+                                              ["Cruise, perhaps, though"]), None)
+for _what, _line, _kept in [
+        ("two words", "Alternative anniversaries", True), ("an adjective", "A celebratory crossword", True),
+        ("the word prize", "Today sees the award of the 2012 Turner Prize", True),
+        ("a final rule", "The final answers are all hidden words", True),
+        ("heading", "Christmas crossword", False), ("page heading", "MONDAY PRIZE CROSSWORD", False),
+        ("coupon", "Solution 14,919 Solution 14,908 Name..............", False),
+        ("prize text", "The winner’s name will be published in Weekend FT on January 4", False),
+        ("another day's", "Crossword 15,513, April 1: 12 answers would fit", False),
+        ("farewell", "This is Viking’s final crossword", False)]:
+    check(f"note: {_what}", F.page_note(laid_out((10, 600, 9, [_line]))), _line if _kept else None)
+check("note: overprinted bold is read once",
+      F.page_note(laid_out((10, 600, 9, ["TThhee wwiinnnneerr’’ss nnaammee"]))), None)
 # No. 14,930's page also carries another puzzle's clues (yesterday's solution
 # page, "No. 14,845"): the reader stops at that second header, so 5 clues, not 10.
-twice = F.parse_clues("CROSSWORD\nNo. 14,930 Set by LOROSO\n JOTTER PAD\nThis newspaper is not\nmentioned in the clues\n"
+twice = F.parse_clues("CROSSWORD\nNo. 14,930 Set by LOROSO\n JOTTER PAD\n"
                       "ACROSS\n1 Fabric (5)\n4 Show (5)\n5 Gear (5)\nDOWN\n1 Fire (5)\n2 Child (5)\n"
                       "Solution 14,929\nCROSSWORD\nNo. 14,845 Set by NEO\n JOTTER PAD\n"
                       "ACROSS\n1 Viking one (5)\n6 Socialite (5)\nDOWN\n1 Maths (5)\n2 Love (5)\n")
-check("second puzzle on the page is not read", (twice["number"], len(twice["clues"]), twice["preamble"]),
-      (14930, 5, "This newspaper is not mentioned in the clues"))
-
-# No. 15,740 (Gozo) prints its note under the clues, after "Jotter pad".
-below = F.parse_clues("Crossword 15,740 Set by Gozo\n1 2 3\nACROSS\n1 Fabric (5)\n4 Show (5)\nDOWN\n1 Fire (5)\n"
-                      "Solution 15,739 Solution 15,728\nA selection of reference books will be awarded to the \n"
-                      "senders of the first three correct entries.\nChristmas Crossword  Set by Gozo\nJotter pad\n"
-                      "Twenty-seven clues lack thematic definition, 13 on one theme, 14 on \nanother. Most can be verified in Brewer.\n")
-check("note below the clues after Jotter pad", below["preamble"],
-      "Twenty-seven clues lack thematic definition, 13 on one theme, 14 on another. Most can be verified in Brewer.")
+check("second puzzle on the page is not read", (twice["number"], len(twice["clues"])), (14930, 5))
 
 # A Wayback body cut short mid-stream (IncompleteRead) is resumed with Range;
 # a server that ignores Range and resends from byte 0 must not leave the first
