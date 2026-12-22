@@ -74,7 +74,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -302,14 +303,55 @@
    },
    "length": 7,
    "clue": {
-    "text": "Stay for a day in beautiful but un France and take the boy about",
+    "text": "Stay for a day in France and take the boy about",
     "enumeration": "7"
    },
    "solution": "SOJOURN",
-   "annotationWithheld": {
-    "why": "Held clue has the stray OCR words \"beautiful but un\" from 1-down inside \"a day in France\"; no scan to confirm the printed text",
-    "clue": "Stay for a day in beautiful but un France and take the boy about",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stay",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "take",
+       "at": 29,
+       "note": "the outer word takes in the other, so it goes on both sides of it"
+      },
+      {
+       "text": "about",
+       "at": 42,
+       "note": "about can mean surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the boy",
+       "at": 34,
+       "gives": "SON",
+       "note": "a son is somebody's boy"
+      },
+      {
+       "words": "a day in France",
+       "at": 9,
+       "gives": "JOUR",
+       "note": "jour is the French word for day"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parent is told to spend a day across the Channel showing a lad the sights.",
+     "walkthrough": "'Stay for a day in France' reads as one instruction, but only the first word defines; the day is a French word.",
+     "definitionFit": "Both words mean to live somewhere for a time as a visitor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -370,14 +412,34 @@
    },
    "length": 7,
    "clue": {
-    "text": "In house (anag copy?.)",
+    "text": "In house (anag.)",
     "enumeration": "7"
    },
    "solution": "HEINOUS",
-   "annotationWithheld": {
-    "why": "Held clue reads \"In house (anag copy?.)\", with the stray OCR word \"copy?\" from 2-down; no scan to confirm the printed text",
-    "clue": "In house (anag copy?.)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 10,
+       "note": "short for anagram, the setter's plain instruction to rearrange the letters given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "In house",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a bare anagram with no definition; the answer means utterly wicked."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -799,14 +861,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "Men may come and men may go, should find your but this is said togo on for ever",
+    "text": "Men may come and men may go, but this is said to go on for ever",
     "enumeration": "8"
    },
    "solution": "FEMININE",
-   "annotationWithheld": {
-    "why": "Held clue has the stray OCR words \"should find your\" from 22-down; no scan to confirm the printed text",
-    "clue": "Men may come and men may go, should find your but this is said togo on for ever",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Men may come and men may go, but this is said to go on for ever",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Men may come and men may go, but this is said to go on for ever",
+       "at": 0,
+       "note": "the words adapt Tennyson's poem The Brook, but the thing said to be eternal is the other sex's quality, in a phrase from Goethe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tennyson's brook flows on while generations of people pass.",
+     "walkthrough": "The clue borrows from Tennyson's 'The Brook', so a stream comes to mind. The stress should fall on 'men': Goethe's Faust ends by praising the Eternal Feminine.",
+     "definitionFit": "Goethe's 'Eternal Feminine' is womanhood seen as everlasting, a neat contrast with men who come and go."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Men"
+    }
    }
   },
   {
@@ -954,14 +1039,43 @@
    },
    "length": 10,
    "clue": {
-    "text": "Emil in bath (practised anag.): but he has who like to take not discarded his things into clothing!",
+    "text": "Emil in bath (anag.): but he has not discarded his clothing!",
     "enumeration": "10"
    },
    "solution": "HABILIMENT",
-   "annotationWithheld": {
-    "why": "Held clue has stray OCR words from 29-across (\"practised\", \"who like to take\", \"things into\"); no scan to confirm the printed text",
-    "clue": "Emil in bath (practised anag.): but he has who like to take not discarded his things into clothing!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "but he has not discarded his clothing",
+      "at": 22,
+      "note": "the phrase points to the thing he still has on, a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 14,
+       "note": "short for anagram, the setter's plain instruction to rearrange the letters given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Emil in bath",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Emil has climbed into the bath fully dressed.",
+     "walkthrough": "The remark about Emil keeping his clothes on is a roundabout way to define the garments he is wearing.",
+     "definitionFit": "The formal old word means dress or attire, which is what Emil has kept on in the tub."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd"
+    }
    }
   },
   {
@@ -1141,14 +1255,37 @@
    },
    "length": 4,
    "clue": {
-    "text": "He seems to speak for himself in an front rank grows old-fashioned way refractory",
+    "text": "He seems to speak for himself in an old-fashioned way",
     "enumeration": "4"
    },
    "solution": "SETH",
-   "annotationWithheld": {
-    "why": "Held clue has stray OCR words from 20-down (\"front rank grows\", \"refractory\"); no scan to confirm the printed text",
-    "clue": "He seems to speak for himself in an front rank grows old-fashioned way refractory",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He seems to speak for himself in an old-fashioned way",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He seems to speak for himself in an old-fashioned way",
+       "at": 0,
+       "note": "the man's name sounds like an old form of 'says', the one found in the King James Bible"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man of antiquated speech answers on his own behalf.",
+     "walkthrough": "The pun is on 'saith', the old form of 'says', which is often pronounced just like this man's name.",
+     "definitionFit": "Adam's third son has a name that sounds like the biblical verb for 'says', so the name appears to be talking."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "speak"
+    }
    }
   },
   {
@@ -1160,14 +1297,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "West Country Carpenter",
+    "text": "West Country Scot?",
     "enumeration": "8"
    },
    "solution": "DEVONIAN",
-   "annotationWithheld": {
-    "why": "'West Country Carpenter' for DEVONIAN: 'West Country' defines it, but nothing explains 'Carpenter', which may be a stray OCR strip of the 13-across clue; no scan to settle it",
-    "clue": "West Country Carpenter",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "West Country",
+       "at": 0,
+       "gives": "DEVON",
+       "note": "Devon is a county in the West Country, the south-western part of England"
+      },
+      {
+       "words": "Scot",
+       "at": 13,
+       "gives": "IAN",
+       "note": "Ian is a typically Scottish first name, standing for any Scotsman"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A Scot from the south-west of England is a contradiction, hence the question mark. The clue gives only the two parts, not a definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Scot"
+    }
    }
   },
   {
