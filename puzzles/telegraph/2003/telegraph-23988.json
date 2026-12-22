@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1560,10 +1561,48 @@
     "enumeration": "6"
    },
    "solution": "BARRED",
-   "annotationWithheld": {
-    "why": "A bishop retired when obstructed (6): the only parse is A + RR inside BED, with 'retired' (in bed) giving BED and also signalling the container, one word doing two jobs",
-    "clue": "A bishop retired when obstructed",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "obstructed",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "retired",
+       "at": 9,
+       "gives": "BED",
+       "note": "retired means in a bed"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "bishop",
+         "at": 2,
+         "gives": "RR",
+         "note": "RR stands for Right Reverend, the style of a bishop"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A churchman gave up his post after others stood in his way.",
+     "walkthrough": "'Retired' looks like leaving a job, but here it is going to sleep for the night.",
+     "definitionFit": "A way that is blocked, as by a bolt across a door, is obstructed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retired"
+    }
    }
   }
  ]

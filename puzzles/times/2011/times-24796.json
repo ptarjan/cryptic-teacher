@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1601,10 +1602,57 @@
     ]
    },
    "solution": "ILLBRED",
-   "annotationWithheld": {
-    "why": "Uncouth Republican retired by Midwest state? (3-4): ILL + R inside BED needs 'retired' to give BED and to signal the insertion, one word doing two jobs",
-    "clue": "Uncouth Republican retired by Midwest state?",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Uncouth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 27,
+       "note": "by means next to, so one part is set beside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Midwest state",
+       "at": 30,
+       "gives": "ILL",
+       "note": "Ill. is a short form of Illinois, a state in the American Midwest"
+      },
+      {
+       "op": "container",
+       "parts": [
+        {
+         "words": "retired",
+         "at": 19,
+         "gives": "BED",
+         "note": "retired means in a bed"
+        },
+        {
+         "words": "Republican",
+         "at": 8,
+         "gives": "R",
+         "note": "R is the abbreviation for Republican in American politics"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A coarse American politician is forced out of office by voters in a state such as Ohio.",
+     "walkthrough": "'Retired by' suggests a politician voted out, but the retiring is only for the night, and 'by' is about position.",
+     "definitionFit": "Someone with bad manners, as if poorly brought up, is uncouth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retired"
+    }
    }
   },
   {

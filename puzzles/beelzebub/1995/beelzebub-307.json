@@ -52,7 +52,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -574,10 +575,57 @@
     "enumeration": "7"
    },
    "solution": "SARNEYS",
-   "annotationWithheld": {
-    "why": "When embarked, composer has yen for packed lunch: S(ARNE + Y)S, where the single word 'embarked' must both give SS (steamship) and signal that ARNE + Y goes inside it",
-    "clue": "When embarked, composer has yen for packed lunch",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "packed lunch",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "embarked",
+       "at": 5,
+       "gives": "SS",
+       "note": "embarked means in an SS, a steamship"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "has",
+         "at": 24,
+         "note": "has shows possession, so one piece carries the next along with it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "composer",
+         "at": 15,
+         "gives": "ARNE",
+         "note": "Thomas Arne was the English composer of 'Rule, Britannia!'"
+        },
+        {
+         "words": "yen",
+         "at": 28,
+         "gives": "Y",
+         "note": "Y is the abbreviation for yen, the Japanese currency"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Once on the ship, a musician longs for the sandwiches brought along.",
+     "walkthrough": "'Yen' looks like a longing, but it is Japanese money. The composer is Thomas Arne, who wrote 'Rule, Britannia!'",
+     "definitionFit": "It is a British slang word for sandwiches, the usual contents of a lunch box."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "yen"
+    }
    }
   },
   {
