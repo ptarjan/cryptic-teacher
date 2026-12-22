@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -89,9 +90,52 @@
     "enumeration": "9"
    },
    "solution": "ABILITIES",
-   "annotationWithheld": {
-    "why": "Clue held as 'An alibi broken by associations': ALIBI anagrammed plus TIES gives the answer, but no word defines it and 'An' gives no letters, so it is neither a definition nor wordplay",
-    "clue": "An alibi broken by associations"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 16,
+       "note": "one piece stands next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 9,
+         "note": "something broken is in pieces, so the letters are put together in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "An alibi",
+         "at": 0,
+         "gives": "ALIBI",
+         "note": "only the noun supplies letters; 'An' is just its article"
+        }
+       ]
+      },
+      {
+       "words": "associations",
+       "at": 19,
+       "gives": "TIES",
+       "note": "ties are bonds or associations between people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A suspect's story collapses because of the company they keep.",
+     "walkthrough": "No word defines the answer; the wordplay is the whole clue, a habit of Times setters of the day."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "broken"
+    }
    }
   },
   {
@@ -317,9 +361,40 @@
     "enumeration": "5"
    },
    "solution": "IMAMS",
-   "annotationWithheld": {
-    "why": "Clue held as 'A scholar in the Indian Medical Service': A + MA inside IMS gives the answer with no defining word, but the check reads the letter-giving 'A' as a link word and refuses the wordplay-only form",
-    "clue": "A scholar in the Indian Medical Service"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "one piece goes in the other, which is split to hold it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Indian Medical Service",
+       "at": 13,
+       "gives": "IMS",
+       "note": "IMS is the abbreviation for this body of army doctors in British India"
+      },
+      {
+       "words": "A scholar",
+       "at": 0,
+       "gives": "MA",
+       "note": "an MA is a Master of Arts, so a person with a degree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A learned person is working as a doctor in British India.",
+     "walkthrough": "No word defines the answer, though 'scholar' hints at it. The wordplay is the whole clue, a habit of Times setters of the day."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Service"
+    }
    }
   },
   {
@@ -701,14 +776,36 @@
    },
    "length": 9,
    "clue": {
-    "text": "Preparing to",
+    "text": "Preparing to act",
     "enumeration": "9"
    },
    "solution": "REHEARSAL",
-   "annotationWithheld": {
-    "why": "Clue held as 'Preparing to (9)' looks cut short in the OCR; the defining phrase after 'to' is missing",
-    "clue": "Preparing to",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Preparing to act",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Preparing to act",
+       "at": 0,
+       "note": "to act can mean to perform on a stage, and this is the practice that comes first"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Preparing to act' sounds like someone about to do something decisive; 'act' is what players do in a theatre.",
+     "definitionFit": "It is the practice a cast goes through before performing a play."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "act"
+    }
    }
   },
   {

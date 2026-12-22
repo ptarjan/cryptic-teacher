@@ -19,7 +19,8 @@
   "previousOrigin": "model"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -31,14 +32,43 @@
    },
    "length": 8,
    "clue": {
-    "text": "The news is that the projectile has sign or expression hit the mark",
+    "text": "The news is that the projectile has hit the mark",
     "enumeration": "8"
    },
    "solution": "BULLETIN",
-   "annotationWithheld": {
-    "why": "Held as 'The news is that the projectile has sign or expression hit the mark': 'sign or expression' has strayed in from 22 across, so the clue as printed is not what is held.",
-    "clue": "The news is that the projectile has sign or expression hit the mark",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The news",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the projectile",
+       "at": 17,
+       "gives": "BULLET",
+       "note": "a bullet is a projectile fired from a gun"
+      },
+      {
+       "words": "has hit the mark",
+       "at": 32,
+       "gives": "IN",
+       "note": "a shot that has hit the target is said to be in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A report comes back that a shot has struck its target.",
+     "walkthrough": "'The news is that' reads as an introduction to a report, but its first two words are the definition.",
+     "definitionFit": "It is a short broadcast or official statement of the latest events."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "news"
+    }
    }
   },
   {
@@ -50,14 +80,42 @@
    },
    "length": 6,
    "clue": {
-    "text": "This wine river was Royal Academia battle",
+    "text": "This wine river was a battle",
     "enumeration": "6"
    },
    "solution": "BRANDY",
-   "annotationWithheld": {
-    "why": "Held as 'This wine river was Royal Academia battle': 'Royal Academia' has strayed in from 7 down and the printed wording is lost.",
-    "clue": "This wine river was Royal Academia battle",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "This",
+       "at": 0,
+       "note": "stands for the answer, which needs the next word added to it to make the longer name"
+      }
+     ],
+     "parts": [
+      {
+       "words": "river was a battle",
+       "at": 10,
+       "gives": "BRANDYWINE",
+       "note": "a creek in Pennsylvania gave its name to the battle of 1777 in which Howe beat Washington"
+      },
+      {
+       "words": "wine",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A river associated with wine was once the scene of fighting.",
+     "walkthrough": "Read it as: this, plus 'wine', is a river that was also a battle. The American War of Independence supplies the name; no word defines the answer alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wine"
+    }
    }
   },
   {
@@ -920,14 +978,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "Concealed in a the projectile has sign or expression",
+    "text": "Concealed in a sign or expression",
     "enumeration": "6"
    },
    "solution": "IGNORE",
-   "annotationWithheld": {
-    "why": "Held as 'Concealed in a the projectile has sign or expression': 'the projectile has' has strayed in from 1 across, so the clue as printed is not what is held.",
-    "clue": "Concealed in a the projectile has sign or expression",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Concealed in",
+       "at": 0,
+       "note": "something concealed in a phrase lies inside its letters, running across the gaps between words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a sign or expression",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some meaning lies behind a gesture or a turn of phrase.",
+     "walkthrough": "No word defines the answer; the wordplay is the whole clue, a habit of Times setters of the day."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "expression"
+    }
    }
   },
   {
@@ -979,14 +1059,58 @@
    },
    "length": 6,
    "clue": {
-    "text": "It sounds as if the god had exchanged his hammer for is another implement his hammer for swell",
+    "text": "It sounds as if the god had exchanged his hammer for another implement",
     "enumeration": "6"
    },
    "solution": "THORAX",
-   "annotationWithheld": {
-    "why": "Held as 'It sounds as if the god had exchanged his hammer for is another implement his hammer for swell': lines are mixed and repeated, and the printed wording is lost.",
-    "clue": "It sounds as if the god had exchanged his hammer for is another implement his hammer for swell",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "had exchanged his hammer for",
+       "at": 24,
+       "note": "the god now holds something else, so the new tool stands beside him"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the god",
+       "at": 16,
+       "gives": "THOR",
+       "note": "Thor is the Norse god of thunder, famous for his hammer"
+      },
+      {
+       "op": "homophone",
+       "spelt": "AX",
+       "indicators": [
+        {
+         "text": "It sounds as if",
+         "at": 0,
+         "note": "the piece is taken as it is heard, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "another implement",
+         "at": 53,
+         "gives": "AXE",
+         "note": "an axe is a chopping tool"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A god seems to have swapped his usual tool for a different one.",
+     "walkthrough": "The hammer is the clue to which god is meant. No word defines the answer; the wordplay is the whole clue, a habit of Times setters of the day."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "sounds"
+    }
    }
   },
   {
@@ -1047,14 +1171,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "Queen of Canada limited to chess",
+    "text": "Queen of Canada",
     "enumeration": "6"
    },
    "solution": "REGINA",
-   "annotationWithheld": {
-    "why": "Held as 'Queen of Canada limited to chess': 'limited to chess' has strayed in from 18 across, so the clue as printed is not what is held.",
-    "clue": "Queen of Canada limited to chess",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Queen of Canada",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Queen of Canada",
+       "at": 0,
+       "note": "take the Latin word for a queen, and look for a Canadian city with that name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It looks like a royal title. The Latin for queen, seen on British coins and in court cases, is also the name of the capital of Saskatchewan.",
+     "definitionFit": "The Canadian city was named in Latin after Queen Victoria."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Queen"
+    }
    }
   },
   {
