@@ -59,7 +59,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -884,15 +885,15 @@
    },
    "length": 4,
    "clue": {
-    "text": "Hidden in clue to",
+    "text": "Hidden in clue to 29.",
     "enumeration": "4",
     "countFrom": "grid"
    },
    "solution": "NOES",
    "annotationWithheld": {
-    "why": "Held as 'Hidden in clue to', with the number of the other clue cut off; probably 29 (there's NO EScaping), but then no letters of the answer are in this clue and it has no definition.",
-    "clue": "Hidden in clue to",
-    "recheck": "the page scan is now shown"
+    "why": "The scan gives the clue in full as 'Hidden in clue to 29.': the letters are a hidden run in the text of 29 across ('there's no escaping from it', NO EScaping), not in this clue's own words. The hidden-word check reads only the clue's own words and refuses the parse, so it needs a way to quote another clue.",
+    "clue": "Hidden in clue to 29.",
+    "answer": "NOES"
    }
   },
   {
@@ -1079,15 +1080,35 @@
    },
    "length": 10,
    "clue": {
-    "text": "Laura's tint",
+    "text": "Laura's tint (anag.).",
     "enumeration": "10",
     "countFrom": "grid"
    },
    "solution": "NATURALIST",
-   "annotationWithheld": {
-    "why": "Held as 'Laura's tint', a bare anagram of the answer; the '(anag.)' label the paper prints (as on 24 down) is missing, so nothing signals the anagram.",
-    "clue": "Laura's tint",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "anag. is short for anagram, a plain instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Laura's tint",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Early Times puzzles sometimes gave only the letters and the label, with no definition at all."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
