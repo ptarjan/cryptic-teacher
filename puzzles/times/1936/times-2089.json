@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -247,14 +248,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "A palindrome com words",
+    "text": "A palindrome composer",
     "enumeration": "5"
    },
    "solution": "REGER",
-   "annotationWithheld": {
-    "why": "Held as 'A palindrome com words': the end of the clue (probably 'composer') is lost and 'words' is stray text from another column.",
-    "clue": "A palindrome com words",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "composer",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "A palindrome",
+       "at": 0,
+       "note": "a palindrome is a word that reads the same in both directions, which describes the whole entry"
+      }
+     ],
+     "parts": [
+      {
+       "words": "composer",
+       "at": 13,
+       "gives": "REGER",
+       "note": "these definition words give the whole answer, and the answer is itself the palindrome: it reads the same from either end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician writes pieces that sound the same forwards and backwards.",
+     "walkthrough": "'Palindrome' describes the composer's surname, not the music; he was the German Max, who died in 1916.",
+     "definitionFit": "Max, of that surname, was a German musician who wrote organ works and variations."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "palindrome"
+    }
    }
   },
   {
@@ -638,14 +669,49 @@
    },
    "length": 9,
    "clue": {
-    "text": "With a turn of the head virtue would produce conviction consumed",
+    "text": "With a turn of the head virtue would produce conviction",
     "enumeration": "9"
    },
    "solution": "RECTITUDE",
-   "annotationWithheld": {
-    "why": "Held as 'With a turn of the head virtue would produce conviction consumed': 'consumed' is stray text run in from 7-down; the sense is CERTITUDE with its first letters turned.",
-    "clue": "With a turn of the head virtue would produce conviction consumed",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "virtue",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "With a turn of the head",
+       "at": 0,
+       "note": "a turn of the head means the opening letters alone are read backwards, the rest staying put"
+      },
+      {
+       "text": "would produce",
+       "at": 31,
+       "note": "this says the turning leads from one word to the other, so it can be undone the same way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "conviction",
+       "at": 45,
+       "gives": "CERTITUDE",
+       "note": "conviction here is firm belief, the state of being sure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Glancing round is enough to make goodness lead to a guilty verdict.",
+     "walkthrough": "The clue runs from the answer to the other word; turning the first three letters works equally well in both directions. 'Conviction' is sureness, not a court verdict.",
+     "definitionFit": "Both words mean moral uprightness, the quality of a person who behaves correctly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "conviction"
+    }
    }
   },
   {
@@ -886,7 +952,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Unmasked by Mr. house Micawber (two words)",
+    "text": "Unmasked by Mr. Micawber (two words)",
     "enumeration": "5,4",
     "separators": [
      {
@@ -896,10 +962,32 @@
     ]
    },
    "solution": "URIAHHEEP",
-   "annotationWithheld": {
-    "why": "Held as 'Unmasked by Mr. house Micawber': 'house' is stray text run into the clue from another column.",
-    "clue": "Unmasked by Mr. house Micawber (two words)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unmasked by Mr. Micawber",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unmasked by Mr. Micawber",
+       "at": 0,
+       "note": "in Dickens's David Copperfield, Micawber exposes the fraud of the clerk who always calls himself humble"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mr. Micawber has pulled the disguise off somebody.",
+     "walkthrough": "The clue rests on David Copperfield: Micawber, employed as a clerk by the villain, gathers the evidence and denounces him.",
+     "definitionFit": "He is the hypocritical clerk in David Copperfield whose forgeries Micawber reveals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Unmasked"
+    }
    }
   },
   {
@@ -991,14 +1079,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "River of France nous body",
+    "text": "River of France",
     "enumeration": "5"
    },
    "solution": "LOIRE",
-   "annotationWithheld": {
-    "why": "Held as 'River of France nous body': 'nous body' is stray text run in from 21-down's 'luminous body'.",
-    "clue": "River of France nous body",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "River of France",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "River of France",
+       "at": 0,
+       "note": "a plain description: the longest of the French rivers, known for the castles along its valley"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A waterway flows through the French countryside.",
+     "walkthrough": "There is no trick here: it is a straight description, and the crossing letters choose between the French rivers.",
+     "definitionFit": "It is the longest French waterway, flowing past Orleans, Tours and Nantes to the Atlantic."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1050,14 +1159,37 @@
    },
    "length": 9,
    "clue": {
-    "text": "Make short work not discovered",
+    "text": "Make short work of",
     "enumeration": "9"
    },
    "solution": "EPITOMISE",
-   "annotationWithheld": {
-    "why": "Held as 'Make short work not discovered': 'not discovered' is stray text run in from 12-across, and the end of the clue may be lost.",
-    "clue": "Make short work not discovered",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make short work of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Make short work of",
+       "at": 0,
+       "note": "the everyday phrase means deal with quickly; taken literally, it is to turn a book into a brief one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finishes off a job in no time at all.",
+     "walkthrough": "'Work' is a piece of writing: the clue takes the idiom for quick disposal at its literal word.",
+     "definitionFit": "To summarise a book is to turn it into a brief version of itself."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "work"
+    }
    }
   },
   {
@@ -1069,14 +1201,36 @@
    },
    "length": 13,
    "clue": {
-    "text": "Disorderly pro anag",
+    "text": "Disorderly proceeding",
     "enumeration": "13"
    },
    "solution": "HELTERSKELTER",
-   "annotationWithheld": {
-    "why": "Held as 'Disorderly pro anag': 'pro anag' is stray text or a broken word, and the rest of the clue is lost.",
-    "clue": "Disorderly pro anag",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disorderly proceeding",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Disorderly proceeding",
+       "at": 0,
+       "note": "proceeding can be moving along, so this is a way of going that is hurried and confused"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An official meeting or court case gets out of hand.",
+     "walkthrough": "'Proceeding' suggests a law court, but it is simply going forward, here in a confused rush.",
+     "definitionFit": "People who run in confused haste, all over the place, are moving like this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "proceeding"
+    }
    }
   }
  ]

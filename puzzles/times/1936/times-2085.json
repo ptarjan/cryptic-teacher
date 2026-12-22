@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -489,14 +490,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "Italian University soup",
+    "text": "Italian University town",
     "enumeration": "5"
    },
    "solution": "PADUA",
-   "annotationWithheld": {
-    "why": "Italian University soup (5): 'Italian University' defines PADUA but 'soup' has no job; it looks like OCR spill from the 26-across clue and no reprint was found",
-    "clue": "Italian University soup",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Italian University town",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Italian University town",
+       "at": 0,
+       "note": "a plain description: a town near Venice whose university, founded in 1222, is among the oldest in the world"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Students fill the streets of an old town in Italy.",
+     "walkthrough": "There is no trick here: several Italian towns have old universities, and the crossing letters choose this one.",
+     "definitionFit": "Its university near Venice dates from 1222, and Galileo taught there."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1106,10 +1128,46 @@
     "enumeration": "4"
    },
    "solution": "ANNE",
-   "annotationWithheld": {
-    "why": "She receives Latin praise in Switzerland (4): no parse found that gives ANNE from these words; likely OCR damage and no reprint was found",
-    "clue": "She receives Latin praise in Switzerland",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "receives",
+       "at": 4,
+       "note": "she is given something extra to make the longer word, so that extra is taken off again to find her"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in Switzerland",
+       "at": 26,
+       "gives": "LAUSANNE",
+       "note": "a Swiss city on Lake Geneva"
+      },
+      {
+       "words": "Latin praise",
+       "at": 13,
+       "gives": "LAUS",
+       "note": "laus is the Latin noun for praise"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman is honoured in a classical language while visiting the Alps.",
+     "walkthrough": "The clue says what she becomes when the Latin word is given to her: a Swiss city. Remove the Latin and she is left.",
+     "definitionFit": "It is a woman's name, as borne by an English queen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "receives"
+    }
    }
   },
   {
@@ -1170,14 +1228,47 @@
    },
    "length": 5,
    "clue": {
-    "text": "Unwanted deposits headed for crime",
+    "text": "A clergyman beheaded for crime",
     "enumeration": "5"
    },
    "solution": "ARSON",
-   "annotationWithheld": {
-    "why": "Unwanted deposits headed for crime (5): 'Unwanted deposits' repeats the 12-across clue and no parse gives ARSON; likely OCR damage and no reprint was found",
-    "clue": "Unwanted deposits headed for crime",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "crime",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "beheaded",
+       "at": 12,
+       "note": "to behead is to cut off the head, so the first letter of a word is lost"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A clergyman",
+       "at": 0,
+       "gives": "PARSON",
+       "note": "a parson is a Church of England parish priest"
+      },
+      {
+       "gives": "P"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A priest is executed for breaking the law.",
+     "walkthrough": "The beheading happens to the word for the clergyman, not to the man.",
+     "definitionFit": "Setting fire to property deliberately is a serious offence in law."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "beheaded"
+    }
    }
   },
   {
