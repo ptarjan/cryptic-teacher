@@ -50,7 +50,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -114,10 +115,56 @@
     "enumeration": "7"
    },
    "solution": "SCHEMES",
-   "annotationWithheld": {
-    "why": "Clue held as 'You will find me among the chess pieces': ME and CHESS can be rearranged ('pieces') to give the letters, but no word is left to define the answer, so the clue looks cut short, and no print found gives the original.",
-    "clue": "You will find me among the chess pieces",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "You will find",
+       "at": 0,
+       "note": "this tells the solver that one thing is to be discovered within another"
+      },
+      {
+       "text": "among",
+       "at": 17,
+       "note": "among means in the midst of, so one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "pieces",
+         "at": 33,
+         "note": "something in pieces is broken up, so its letters are put into a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the chess",
+         "at": 23,
+         "gives": "CHESS",
+         "note": "the name of the game is used as it is printed, without its 'the'"
+        }
+       ]
+      },
+      {
+       "words": "me",
+       "at": 14,
+       "note": "the word is used just as it is printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A keen player can always be found by the board with the kings and pawns.",
+     "walkthrough": "'Chess pieces' looks like one item, the men on the board, but 'pieces' does a separate job. As in many early Times clues, no word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pieces"
+    }
    }
   },
   {
@@ -573,14 +620,36 @@
    },
    "length": 4,
    "clue": {
-    "text": "Part of last year veiled",
+    "text": "Part of last year",
     "enumeration": "4"
    },
    "solution": "STYE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Part of last year veiled': the run in 'laST YEar' gives the letters, but 'veiled' cannot define an eye inflammation, so the definition word looks misread or cut, and no print found gives the original.",
-    "clue": "Part of last year veiled",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Part of",
+       "at": 0,
+       "note": "part of says that only some of the letters that follow are wanted, taken as one run"
+      }
+     ],
+     "parts": [
+      {
+       "words": "last year",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A few weeks or months from the previous twelve.",
+     "walkthrough": "It sounds like a stretch of the calendar, but the part wanted is made of letters. The draft's 'veiled' belongs to another clue, and the printed page has no defining word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Part"
+    }
    }
   },
   {
@@ -634,14 +703,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "Cheats, when in a ton",
+    "text": "Cheats, when in a pet",
     "enumeration": "6"
    },
    "solution": "SHECAT",
-   "annotationWithheld": {
-    "why": "Clue held as 'Cheats, when in a ton': 'Cheats' is fodder for the letters but no indicator or definition can be read from 'when in a ton', which looks garbled in the OCR (perhaps 'not a tom'), and no print found gives the original.",
-    "clue": "Cheats, when in a ton",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "when in a pet",
+       "at": 8,
+       "note": "to be in a pet is to be in a bad temper, so the letters are upset and rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cheats",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bad-tempered player breaks the rules.",
+     "walkthrough": "'In a pet' is an old phrase for being in a sulk. The household animal also hinted at by 'pet' is a wink at the answer, not a separate definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pet"
+    }
    }
   },
   {
@@ -845,14 +937,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "5 across for words",
+    "text": "5 across for climbers",
     "enumeration": "6"
    },
    "solution": "ALPINE",
-   "annotationWithheld": {
-    "why": "Clue held as '5 across for words': cut short or garbled in the OCR; nothing in it defines or builds the answer, and no print found gives the original.",
-    "clue": "5 across for words",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "5 across for climbers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "5 across for climbers",
+       "at": 0,
+       "note": "solve 5 across first: its last word can be a society as well as a golfer's stick or a bid at bridge, and mountaineers have a famous society"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mountaineers are referred to another entry in the grid.",
+     "walkthrough": "5 across is a golfing and bridge phrase, but its second word can also be a society. The mountaineers' society in London, founded in 1857, supplies the word.",
+     "definitionFit": "The mountaineers' society is named after the high ranges of Switzerland and its neighbours."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "climbers"
+    }
    }
   },
   {
@@ -864,14 +978,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "The Potteries in would welcome a Italy",
+    "text": "The Potteries in Italy",
     "enumeration": "7"
    },
    "solution": "ETRURIA",
-   "annotationWithheld": {
-    "why": "Clue held as 'The Potteries in would welcome a Italy': the OCR has dropped in 'would welcome a' from another clue, beyond the three letters a misread may change, and no scan or reprint confirms the printed words.",
-    "clue": "The Potteries in would welcome a Italy",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Potteries in Italy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The Potteries in Italy",
+       "at": 0,
+       "note": "'the Potteries' is the china-making district round Stoke-on-Trent in England, and one place there shares its name with an ancient region of Italy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Italian factories turning out cups and plates.",
+     "walkthrough": "The Potteries are the towns round Stoke-on-Trent, England's china-making centre. Josiah Wedgwood named his works and village there after an ancient Italian region known for its vases.",
+     "definitionFit": "It is the ancient land of the Etruscans, whose name Wedgwood gave to his Staffordshire pottery works."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Potteries"
+    }
    }
   },
   {
@@ -883,14 +1019,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "It's a long, long way to this town like this",
+    "text": "It's a long, long way to this town",
     "enumeration": "6"
    },
    "solution": "NENAGH",
-   "annotationWithheld": {
-    "why": "Clue held as 'It's a long, long way to this town like this': the trailing 'like this' looks like an OCR intrusion with no job in the clue, and no scan or reprint confirms what was printed.",
-    "clue": "It's a long, long way to this town like this",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's a long, long way to this town",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's a long, long way to this town",
+       "at": 0,
+       "note": "the words echo a marching song of the First World War, whose chorus names an Irish county"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A weary traveller complains of the distance still to go.",
+     "walkthrough": "The song is 'It's a Long Way to Tipperary', which British soldiers sang in the First World War. The town wanted is in that Irish county.",
+     "definitionFit": "It is a town in County Tipperary, the place that the song says is a long way off."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "way"
+    }
    }
   },
   {
