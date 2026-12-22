@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -345,10 +346,51 @@
     "enumeration": "8"
    },
    "solution": "EXTENDED",
-   "annotationWithheld": {
-    "why": "Twice ten in a folded deed: X and TEN inside an anagram of DEED give the letters, but no clue word is left to define lengthened, so the clue as held is missing its definition",
-    "clue": "Twice ten in a folded deed",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in a",
+       "at": 10,
+       "note": "in a means one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "folded",
+         "at": 15,
+         "note": "folded means bent over on itself, so the letters change places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "deed",
+         "at": 22
+        }
+       ]
+      },
+      {
+       "words": "Twice ten",
+       "at": 0,
+       "gives": "XTEN",
+       "note": "ten given two ways: X, the Roman numeral, then the word itself"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Twenty of something are wrapped up in a legal document.",
+     "walkthrough": "No word defines the answer: the whole clue is wordplay. 'Twice ten' wants to be twenty, or XX, but it is ten written once as a numeral and once as a word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Twice"
+    }
    }
   },
   {
@@ -410,10 +452,43 @@
     "enumeration": "8"
    },
    "solution": "LAMPOONS",
-   "annotationWithheld": {
-    "why": "Light source soon out of order: LAMP + an anagram of SOON gives the letters, but no clue word is left to define satires, so the clue as held is missing its definition",
-    "clue": "Light source soon out of order",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Light source",
+       "at": 0,
+       "gives": "LAMP",
+       "note": "a lamp gives light"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out of order",
+         "at": 18,
+         "note": "out of order means not in the right sequence, so the letters need rearranging"
+        }
+       ],
+       "parts": [
+        {
+         "words": "soon",
+         "at": 13
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A light is about to stop working.",
+     "walkthrough": "No word defines the answer: the whole clue is wordplay, as Times clues of the 1950s sometimes were. 'Out of order' looks like 'broken', said of the light."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
    }
   },
   {
@@ -1116,10 +1191,40 @@
     "enumeration": "8"
    },
    "solution": "PROCURED",
-   "annotationWithheld": {
-    "why": "Put right in a jab: CURE inside PROD gives the letters, but no clue word is left to define obtained, so the clue as held is missing its definition",
-    "clue": "Put right in a jab",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in means one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a jab",
+       "at": 13,
+       "gives": "PROD",
+       "note": "a prod is a poke or jab"
+      },
+      {
+       "words": "Put right",
+       "at": 0,
+       "gives": "CURE",
+       "note": "to cure something is to put it right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is made well by an injection.",
+     "walkthrough": "No word defines the answer: the whole clue is wordplay, as Times clues of the 1950s sometimes were. A 'jab' is British slang for an injection, but here it is a poke."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "jab"
+    }
    }
   },
   {
