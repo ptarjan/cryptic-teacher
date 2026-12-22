@@ -74,11 +74,17 @@
     "answer": "ENEMY",
     "sure": 95,
     "flag": false
+   },
+   "5-down": {
+    "answer": "NILE",
+    "sure": 35,
+    "flag": true
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -413,14 +419,37 @@
    },
    "length": 4,
    "clue": {
-    "text": "O.1 across",
+    "text": "No.1 across",
     "enumeration": "4"
    },
    "solution": "NILE",
-   "annotationWithheld": {
-    "why": "Held as 'O.1 across': 'O' gives NIL and '1 across' (RIVER) defines NILE, but the word or letter giving the final E is missing after the 'O.'.",
-    "clue": "O.1 across",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No.1 across",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No.1 across",
+       "at": 0,
+       "note": "1 across is a word for flowing water, and the No.1 of that kind is the longest"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The solver is sent to another clue in the grid.",
+     "walkthrough": "It looks like a bare cross-reference. Take the answer at 1 across as a word, and ask which of them is number one in the world.",
+     "definitionFit": "It is traditionally reckoned the longest river in the world, so it ranks first among them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "across"
+    }
    }
   },
   {
@@ -642,14 +671,45 @@
    },
    "length": 4,
    "clue": {
-    "text": "One permitted, , say, from Latvia",
+    "text": "One permitted, say, from Latvia",
     "enumeration": "4"
    },
    "solution": "LETT",
-   "annotationWithheld": {
-    "why": "Held as 'One permitted, , say, from Latvia': a word is missing between the two commas, and what is left splits the definition 'One ... from Latvia' round the homophone of LET.",
-    "clue": "One permitted, , say, from Latvia",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from Latvia",
+      "at": 20,
+      "note": "describes the origin, where the answer names the person who has it"
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "LETT",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 15,
+       "note": "say asks for a word to be spoken, so it is taken by ear and not by spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One permitted",
+       "at": 0,
+       "gives": "LET",
+       "note": "someone who has been permitted has been let"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single person from a Baltic state is allowed in.",
+     "definitionFit": "It is a name for a member of the main people of that Baltic country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
    }
   },
   {
@@ -1210,10 +1270,47 @@
     "enumeration": "4"
    },
    "solution": "ALAN",
-   "annotationWithheld": {
-    "why": "Held as '… and he's found between them': the wordplay is in another clue (hidden in 'seA-LANes' at 21 down), so 'them' has no letters in this clue to hide the answer.",
-    "clue": "… and he's found between them",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he",
+      "at": 6,
+      "note": "stands for a man, and the answer is a man's name"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "found between",
+       "at": 11,
+       "note": "what is found between the two outer parts of something is what is left when those parts are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "them",
+       "at": 25,
+       "gives": "SEALANES",
+       "note": "stands for the last words of the clue before it, the sea-lanes"
+      },
+      {
+       "gives": "SE"
+      },
+      {
+       "gives": "ES"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man turns up somewhere amid a group.",
+     "walkthrough": "The dots carry on from 21 down, 'Wanderer of the sea-lanes...', so 'them' means those sea-lanes; ignore the hyphen.",
+     "definitionFit": "It is a man's first name, so 'he' can stand for its owner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "them"
+    }
    }
   },
   {

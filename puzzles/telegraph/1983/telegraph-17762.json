@@ -19,6 +19,14 @@
   "model": "opus",
   "date": "2026-12-07",
   "check": "28 entries, 60 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "24-across",
+    "was": "EURYALE",
+    "now": "EBRIATE",
+    "date": "2026-12-22"
+   }
+  ],
   "looked": {
    "1-across": {
     "answer": "MOROCCOBOUND",
@@ -63,7 +71,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1257,14 +1266,56 @@
    },
    "length": 7,
    "clue": {
-    "text": "…",
+    "text": "… becoming intoxicated with a sort of French cheese consumed",
     "enumeration": "7"
    },
-   "solution": "EURYALE",
-   "annotationWithheld": {
-    "why": "the clue as held is only '…': every word after the ellipsis carried over from 23 across is missing, so there is no definition or wordplay",
-    "clue": "…",
-    "recheck": "the page scan is now shown"
+   "solution": "EBRIATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "becoming intoxicated",
+      "at": 2,
+      "note": "the clue describes getting drunk, where the answer is a rare adjective for the drunken state"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a sort of",
+         "at": 28,
+         "note": "a sort of thing is a variety of it, so the letters appear in a varied order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "French cheese",
+         "at": 38,
+         "gives": "BRIE",
+         "note": "Brie is a soft cheese from northern France"
+        }
+       ]
+      },
+      {
+       "words": "consumed",
+       "at": 52,
+       "gives": "ATE",
+       "note": "ate means took in as food"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gets tipsy while finishing off a cheese from across the Channel.",
+     "walkthrough": "The answer is a rare word, better known from its relative 'inebriated'.",
+     "definitionFit": "This rare word means drunk, and shares its Latin root with 'inebriated'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sort"
+    }
    }
   },
   {
