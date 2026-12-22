@@ -15,8 +15,54 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-22",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 31 answers the paper printed",
+  "printed": {
+   "1-down": "CURED",
+   "2-down": "SCALER",
+   "3-down": "ASSEMBLE",
+   "4-down": "NOSTRUM",
+   "5-down": "PROTESTS",
+   "6-down": "SATURNINE",
+   "7-across": "SUCCESSOR",
+   "8-across": "DREAM",
+   "9-down": "ODER",
+   "10-across": "BELLTENT",
+   "11-across": "DETOUR",
+   "12-across": "GRUB",
+   "13-across": "UPRISING",
+   "14-down": "PELT",
+   "15-down": "PRETENDER",
+   "16-across": "LAME",
+   "17-down": "ARCH",
+   "18-across": "PROSPER",
+   "19-down": "SHADOWED",
+   "20-across": "LEASING",
+   "21-down": "ESCAPADE",
+   "22-across": "CATS",
+   "23-down": "ATTIRED",
+   "24-across": "STRAIGHT",
+   "25-down": "GLEE",
+   "26-across": "CASE",
+   "27-down": "SHOWER",
+   "29-across": "UNDONE",
+   "30-across": "IMPROVER",
+   "31-across": "REVEL",
+   "32-across": "HEADRESTS"
+  },
+  "looked": {
+   "28-down": {
+    "answer": "HEATS",
+    "sure": 93,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +76,31 @@
     "text": "Well salted?",
     "enumeration": "5"
    },
-   "solution": "CURED"
+   "solution": "CURED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Well",
+      "at": 0,
+      "meaning": "well again, after an illness has been treated"
+     },
+     {
+      "text": "salted?",
+      "at": 5,
+      "meaning": "preserved with salt, as bacon or ham is"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone asks whether the food has had plenty of seasoning.",
+     "walkthrough": "'Well' looks like an adverb meaning thoroughly; it is an adjective about health.",
+     "definitionFit": "A patient restored to health is well again, and bacon is preserved by salting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Well"
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +114,39 @@
     "text": "One who climbs and clears a new way",
     "enumeration": "6"
    },
-   "solution": "SCALER"
+   "solution": "SCALER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who climbs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "a new way",
+       "at": 26,
+       "note": "a new way means a different arrangement, so the letters are put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "clears",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mountaineer opens up a fresh route.",
+     "definitionFit": "To climb a mountain or wall is to scale it, so this is a climber."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clears"
+    }
+   }
   },
   {
    "number": 3,
@@ -58,7 +160,70 @@
     "text": "Gather it is a mess-up in a Mediterranean island rising",
     "enumeration": "8"
    },
-   "solution": "ASSEMBLE"
+   "solution": "ASSEMBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gather",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 49,
+         "note": "rising means going upwards, so in a down entry the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Mediterranean island",
+         "at": 28,
+         "gives": "ELBA",
+         "note": "Elba is the island off Tuscany where Napoleon was first exiled"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 20,
+         "note": "up means towards the top, so in a down entry the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mess",
+         "at": 15
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has heard that trouble is brewing in a revolt on an island.",
+     "walkthrough": "'Mess-up' reads as one noun, but the hyphen joins two jobs. 'Gather' seems to mean 'understand' and really means something else.",
+     "definitionFit": "When people gather, they come together in one place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Gather"
+    }
+   }
   },
   {
    "number": 4,
@@ -72,7 +237,36 @@
     "text": "Specific instruction to avoid a twang",
     "enumeration": "7"
    },
-   "solution": "NOSTRUM"
+   "solution": "NOSTRUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Specific",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "NO STRUM",
+     "parts": [
+      {
+       "words": "instruction to avoid a twang",
+       "at": 9,
+       "note": "a twang is the sound of plucked strings, so a guitarist is being told not to play that way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A teacher gives a precise order not to speak through the nose.",
+     "walkthrough": "'Specific' looks like an adjective, but as an old noun it means a remedy for a particular disease.",
+     "definitionFit": "A specific is a medicine for a particular ailment, and this is a patent or quack remedy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Specific"
+    }
+   }
   },
   {
    "number": 5,
@@ -86,7 +280,43 @@
     "text": "In favour of examinations? it would hardly seem so",
     "enumeration": "8"
    },
-   "solution": "PROTESTS"
+   "solution": "PROTESTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it would hardly seem so",
+      "at": 27,
+      "note": "a remark that such behaviour hardly suggests being in favour of anything"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "In favour of",
+       "at": 0,
+       "gives": "PRO",
+       "note": "pro means for, as in pros and cons"
+      },
+      {
+       "words": "examinations",
+       "at": 13,
+       "gives": "TESTS",
+       "note": "examinations at school are tests"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone doubts that anybody approves of exams.",
+     "walkthrough": "The pieces say 'in favour', yet the whole word is what people against something do; the last words of the clue point to that contradiction.",
+     "definitionFit": "Objections or demonstrations hardly suggest that anyone is in favour."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "favour"
+    }
+   }
   },
   {
    "number": 6,
@@ -100,7 +330,51 @@
     "text": "Gloomy South American revolution in the East",
     "enumeration": "9"
    },
-   "solution": "SATURNINE"
+   "solution": "SATURNINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gloomy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "South American",
+       "at": 7,
+       "gives": "SA"
+      },
+      {
+       "words": "revolution",
+       "at": 22,
+       "gives": "TURN",
+       "note": "one revolution of a wheel is one turn"
+      },
+      {
+       "words": "in",
+       "at": 33,
+       "gives": "IN"
+      },
+      {
+       "words": "East",
+       "at": 40,
+       "gives": "E",
+       "note": "E is the abbreviation for East, a compass point"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bleak uprising by Latin Americans is taking place in Asia.",
+     "walkthrough": "The 'revolution' is not a revolt but a rotation. The word 'in' gives its own two letters.",
+     "definitionFit": "It describes a grave, melancholy temperament, once blamed on the influence of a planet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "revolution"
+    }
+   }
   },
   {
    "number": 7,
@@ -111,10 +385,44 @@
    },
    "length": 9,
    "clue": {
-    "text": "He follows the alternative victory",
+    "text": "He follows the alternative to victory",
     "enumeration": "9"
    },
-   "solution": "SUCCESSOR"
+   "solution": "SUCCESSOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He follows",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "victory",
+       "at": 30,
+       "gives": "SUCCESS",
+       "note": "a victory is a win, a triumph"
+      },
+      {
+       "words": "alternative",
+       "at": 15,
+       "gives": "OR",
+       "note": "the word or introduces an alternative"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man goes after some other outcome than winning.",
+     "walkthrough": "'Follows' seems to be a verb with 'the alternative' as its object; stop after it and the first two words stand alone.",
+     "definitionFit": "Someone who comes next in a post or on a throne takes over from the previous holder."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "follows"
+    }
+   }
   },
   {
    "number": 8,
@@ -128,7 +436,34 @@
     "text": "Night vision",
     "enumeration": "5"
    },
-   "solution": "DREAM"
+   "solution": "DREAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Night vision",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Night vision",
+       "at": 0,
+       "note": "not the ability to see in the dark, but something seen while asleep"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase suggests good eyesight after sunset or a soldier's goggles; here the eyes are shut.",
+     "definitionFit": "Images that pass through a sleeper's mind are a kind of vision that comes at night."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "vision"
+    }
+   }
   },
   {
    "number": 9,
@@ -142,7 +477,43 @@
     "text": "Circle the German banker",
     "enumeration": "4"
    },
-   "solution": "ODER"
+   "solution": "ODER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "banker",
+      "at": 18,
+      "note": "a river has banks, so setters call it a banker"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Circle",
+       "at": 0,
+       "gives": "O",
+       "note": "the letter O has the shape of a circle"
+      },
+      {
+       "words": "the German",
+       "at": 7,
+       "gives": "DER",
+       "note": "der is a German word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People gather round a financier from Germany.",
+     "walkthrough": "'Banker' has nothing to do with money: a river has banks. This one forms part of the border between Germany and Poland.",
+     "definitionFit": "It is a river of central Europe, and a river is a thing with banks."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "banker"
+    }
+   }
   },
   {
    "number": 10,
@@ -162,7 +533,34 @@
      }
     ]
    },
-   "solution": "BELLTENT"
+   "solution": "BELLTENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Naturally enough it would be pitched",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Naturally enough it would be pitched",
+       "at": 0,
+       "note": "a camper pitches one half of this, and the other half has a musical pitch, so the whole is pitched twice over"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Pitched' does two jobs: a camper pitches canvas by putting it up, and a chime has a musical pitch.",
+     "definitionFit": "It is a cone-shaped canvas shelter held up by a central pole, and campers pitch canvas."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pitched"
+    }
+   }
   },
   {
    "number": 11,
@@ -176,7 +574,42 @@
     "text": "It involves being routed another way",
     "enumeration": "6"
    },
-   "solution": "DETOUR"
+   "solution": "DETOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It involves being routed another way",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "another way",
+       "at": 25,
+       "note": "done another way means arranged differently, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "routed",
+       "at": 18
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Traffic is being sent along a different road.",
+     "walkthrough": "The whole clue is both the description and the recipe: a driver is sent by a different road, and so are the letters.",
+     "definitionFit": "A diversion sends the traveller round by a different road from the usual one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "routed"
+    }
+   }
   },
   {
    "number": 12,
@@ -190,7 +623,30 @@
     "text": "Gentle dig",
     "enumeration": "4"
    },
-   "solution": "GRUB"
+   "solution": "GRUB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gentle",
+      "at": 0,
+      "meaning": "a gentle is an angler's name for a maggot used as bait"
+     },
+     {
+      "text": "dig",
+      "at": 7,
+      "meaning": "to turn over the soil, as when clearing roots"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone gets a mild poke in the ribs.",
+     "walkthrough": "'Gentle' looks like an adjective, but it is a noun: anglers call a maggot used as bait a gentle.",
+     "definitionFit": "A maggot is an insect larva, and rooting about in the soil is digging."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Gentle"
+    }
+   }
   },
   {
    "number": 13,
@@ -204,7 +660,49 @@
     "text": "Disturbance created by getting out of bed after being out of bed!",
     "enumeration": "8"
    },
-   "solution": "UPRISING"
+   "solution": "UPRISING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disturbance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 42,
+       "note": "after puts the piece named before it later in the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "being out of bed",
+       "at": 48,
+       "gives": "UP",
+       "note": "someone who is out of bed is up"
+      },
+      {
+       "words": "getting out of bed",
+       "at": 23,
+       "gives": "RISING",
+       "note": "to get out of bed is to rise"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody who has already left bed causes a commotion by leaving it again.",
+     "walkthrough": "The picture is impossible: nobody can get out of bed when already out of it.",
+     "definitionFit": "A popular revolt is a serious public disturbance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Disturbance"
+    }
+   }
   },
   {
    "number": 14,
@@ -218,7 +716,31 @@
     "text": "Hide — from 27 down?",
     "enumeration": "4"
    },
-   "solution": "PELT"
+   "solution": "PELT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hide",
+      "at": 0,
+      "meaning": "the skin of an animal"
+     },
+     {
+      "text": "from 27 down?",
+      "at": 7,
+      "meaning": "what rain does when it comes down hard; 27 down gives the source of the downpour"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is told to conceal themselves from another person.",
+     "walkthrough": "'Hide' looks like a command to get out of sight; it is an animal's skin. Solve 27 down first for the other half.",
+     "definitionFit": "An animal's skin is its hide, and heavy rain beats down in the verb's sense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Hide"
+    }
+   }
   },
   {
    "number": 15,
@@ -232,7 +754,41 @@
     "text": "The claimant who makes an earlier offer",
     "enumeration": "9"
    },
-   "solution": "PRETENDER"
+   "solution": "PRETENDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The claimant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "earlier",
+       "at": 26,
+       "gives": "PRE",
+       "note": "pre- is a prefix meaning before"
+      },
+      {
+       "words": "offer",
+       "at": 34,
+       "gives": "TENDER",
+       "note": "a tender is a formal offer to do work at a stated price"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person seeking compensation puts in a bid before the others.",
+     "walkthrough": "The clue suggests a legal or insurance claim, but the claim is to a throne, like that of Bonnie Prince Charlie in Britain.",
+     "definitionFit": "Someone who lays claim to a throne is known by this title."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "claimant"
+    }
+   }
   },
   {
    "number": 16,
@@ -246,7 +802,31 @@
     "text": "Fabric that one may regard as being limp?",
     "enumeration": "4"
    },
-   "solution": "LAME"
+   "solution": "LAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fabric",
+      "at": 0,
+      "meaning": "a cloth woven with gold or silver thread, spelt with an accent in this sense"
+     },
+     {
+      "text": "that one may regard as being limp?",
+      "at": 7,
+      "meaning": "limp here points to a person or animal who walks with a limp"
+     }
+    ],
+    "explanation": {
+     "surface": "A piece of cloth seems to hang rather floppily.",
+     "walkthrough": "'Limp' suggests floppy cloth, but it points to walking with a limp. The cloth is pronounced 'lah-may'.",
+     "definitionFit": "One sense is a glittering cloth with metallic thread; the other describes someone who limps."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "limp"
+    }
+   }
   },
   {
    "number": 17,
@@ -260,7 +840,41 @@
     "text": "That part of the parchment one may go through",
     "enumeration": "4"
    },
-   "solution": "ARCH"
+   "solution": "ARCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one may go through",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "part of",
+       "at": 5,
+       "note": "part of means only some of the letters that follow are wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the parchment",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reader is allowed to look over one section of an old document.",
+     "walkthrough": "'Go through' suggests reading a document carefully; it means walking underneath.",
+     "definitionFit": "It is a curved opening that a person can walk through."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "through"
+    }
+   }
   },
   {
    "number": 18,
@@ -274,7 +888,52 @@
     "text": "Do well with a shilling in respectable surroundings",
     "enumeration": "7"
    },
-   "solution": "PROSPER"
+   "solution": "PROSPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do well",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in says that one piece sits inside another"
+      },
+      {
+       "text": "surroundings",
+       "at": 39,
+       "note": "surroundings are what lies all round a thing, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "respectable",
+       "at": 27,
+       "gives": "PROPER",
+       "note": "respectable means decent, correct in behaviour"
+      },
+      {
+       "words": "shilling",
+       "at": 15,
+       "gives": "S",
+       "note": "S is the abbreviation for shilling, an old British coin worth twelve pence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with only a small coin gets on nicely in a decent neighbourhood.",
+     "definitionFit": "To do well in business or life is to thrive and flourish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "surroundings"
+    }
+   }
   },
   {
    "number": 19,
@@ -285,10 +944,34 @@
    },
    "length": 8,
    "clue": {
-    "text": "Followed-more or less in the dark",
+    "text": "Followed — more or less in the dark",
     "enumeration": "8"
    },
-   "solution": "SHADOWED"
+   "solution": "SHADOWED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Followed",
+      "at": 0,
+      "meaning": "tailed, as a detective does to a suspect"
+     },
+     {
+      "text": "more or less in the dark",
+      "at": 11,
+      "meaning": "partly screened from the light"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone understood what was said, but only partly.",
+     "walkthrough": "'Followed' beside 'in the dark' suggests understanding and ignorance; both are meant physically.",
+     "definitionFit": "A detective who tails a suspect follows closely, and a place screened from the light is fairly dark."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Followed"
+    }
+   }
   },
   {
    "number": 20,
@@ -302,7 +985,49 @@
     "text": "Letting an evil act enter into one understanding!",
     "enumeration": "7"
    },
-   "solution": "LEASING"
+   "solution": "LEASING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Letting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "enter into",
+       "at": 20,
+       "note": "to enter into something is to go inside it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one understanding",
+       "at": 31,
+       "gives": "LEG",
+       "note": "a limb is something standing under the body, so it is one 'under-standing'"
+      },
+      {
+       "words": "an evil act",
+       "at": 8,
+       "gives": "ASIN",
+       "note": "an evil act is a sin, taken here with its article: a sin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wickedness is allowed to become part of an agreement between people.",
+     "walkthrough": "'Understanding' is an old crossword pun: what stands under you is a limb. 'Letting' looks like allowing, but it is what a landlord does.",
+     "definitionFit": "A landlord who lets a property grants a tenant the use of it for rent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Letting"
+    }
+   }
   },
   {
    "number": 21,
@@ -316,7 +1041,60 @@
     "text": "The adventure of the District Attorney turning up to intercept the flight",
     "enumeration": "8"
    },
-   "solution": "ESCAPADE"
+   "solution": "ESCAPADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The adventure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to intercept",
+       "at": 50,
+       "note": "to intercept is to cut in on something on its way, so one piece breaks into another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the flight",
+       "at": 63,
+       "gives": "ESCAPE",
+       "note": "flight here means running away"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning up",
+         "at": 39,
+         "note": "turning up means facing the other way, so in a down entry the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "District Attorney",
+         "at": 21,
+         "gives": "DA",
+         "note": "DA is the abbreviation for District Attorney, an American public prosecutor"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An American prosecutor arrives at the airport just in time to stop a plane.",
+     "walkthrough": "The 'flight' suggests a plane, but it comes from fleeing, not flying.",
+     "definitionFit": "It is a wild or reckless exploit, a kind of adventure."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flight"
+    }
+   }
   },
   {
    "number": 22,
@@ -330,7 +1108,43 @@
     "text": "A great number of one-time army girls would certainly object to the appellation!",
     "enumeration": "4"
    },
-   "solution": "CATS"
+   "solution": "CATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A great number of one-time army girls would certainly object to the appellation!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A great number",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred, which is a great number"
+      },
+      {
+       "words": "one-time army girls",
+       "at": 18,
+       "gives": "ATS",
+       "note": "the ATS was the Auxiliary Territorial Service, the women's branch of the British Army in the Second World War"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Many women who once served in the army would be offended by a certain name.",
+     "walkthrough": "The whole clue describes the answer as well as building it: spiteful women are called by this name, so the servicewomen would resent it.",
+     "definitionFit": "It is an insulting name for spiteful women, which former servicewomen would resent."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "number"
+    }
+   }
   },
   {
    "number": 23,
@@ -344,7 +1158,32 @@
     "text": "And — with sudden brightness, like a man inspired, (Wordsworth)",
     "enumeration": "7"
    },
-   "solution": "ATTIRED"
+   "solution": "ATTIRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "And — with sudden brightness, like a man inspired",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "And — with sudden brightness, like a man inspired",
+       "at": 0,
+       "note": "a line of verse with one word left out where the dash stands; the missing word means dressed"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line comes from Wordsworth's 'Character of the Happy Warrior'. This is a test of memory, common in older crosswords, with no wordplay.",
+     "definitionFit": "It is the word missing at the dash: the poet's warrior is clothed in brightness."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -358,7 +1197,31 @@
     "text": "That part of the course that could suggest five to nine, for instance",
     "enumeration": "8"
    },
-   "solution": "STRAIGHT"
+   "solution": "STRAIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That part of the course",
+      "at": 0,
+      "meaning": "the stretch of a racecourse without bends, such as the run to the finish"
+     },
+     {
+      "text": "that could suggest five to nine, for instance",
+      "at": 24,
+      "meaning": "five, six, seven, eight and nine in sequence make a hand at poker"
+     }
+    ],
+    "explanation": {
+     "surface": "A section of a course seems to last from five o'clock until nine.",
+     "walkthrough": "'Five to nine' looks like a time of day or the hours of an evening class; it is a run of playing cards.",
+     "definitionFit": "Racecourses have a stretch without bends, and five cards in sequence make a poker hand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 25,
@@ -372,7 +1235,28 @@
     "text": "An old song of happiness",
     "enumeration": "4"
    },
-   "solution": "GLEE"
+   "solution": "GLEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An old song",
+      "at": 0,
+      "meaning": "an unaccompanied part-song popular in eighteenth-century England"
+     },
+     {
+      "text": "happiness",
+      "at": 15,
+      "meaning": "a feeling of great delight"
+     }
+    ],
+    "explanation": {
+     "surface": "A cheerful tune from long ago is remembered.",
+     "definitionFit": "One sense is a part-song for unaccompanied voices, the other is mirth or delight."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -387,7 +1271,34 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "CASE"
+   "solution": "CASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suit could go into suit this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suit could go into suit this",
+       "at": 0,
+       "note": "put the missing word where 'this' stands, after the second 'suit', and you have luggage that a suit of clothes is packed in"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'This' stands for the answer, so 'suit this' names a piece of luggage. A suit in court has the same name, a second hint.",
+     "definitionFit": "Added to 'suit', it makes the luggage in which clothes travel; it is also a word for a lawsuit."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Suit"
+    }
+   }
   },
   {
    "number": 27,
@@ -401,7 +1312,31 @@
     "text": "One who demonstrates a fall?",
     "enumeration": "6"
    },
-   "solution": "SNOWER"
+   "solution": "SHOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who demonstrates",
+      "at": 0,
+      "meaning": "a person who lets others see something, formed by adding -er to a verb"
+     },
+     {
+      "text": "a fall?",
+      "at": 21,
+      "meaning": "a brief fall of rain"
+     }
+    ],
+    "explanation": {
+     "surface": "A stunt instructor teaches people how to tumble.",
+     "walkthrough": "The answer is spelt the same in both senses but said differently. The printed solution has a wrong second letter, which no crossing answer checks.",
+     "definitionFit": "Someone who displays a thing demonstrates it, and a short burst of rain is a fall."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fall"
+    }
+   }
   },
   {
    "number": 28,
@@ -414,6 +1349,34 @@
    "clue": {
     "text": "Maybe they are just for warming up to the main event",
     "enumeration": "5"
+   },
+   "solution": "HEATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Maybe they are just for warming up to the main event",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Maybe they are just for warming up to the main event",
+       "at": 0,
+       "note": "preliminary races come before a final, and the same word is to do with making things warm"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Warming up' does two jobs: athletes loosen up before a race, and raising the temperature is what the word means as a verb.",
+     "definitionFit": "They are the early rounds of a competition that lead to the final, the main event."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "warming"
+    }
    }
   },
   {
@@ -425,10 +1388,34 @@
    },
    "length": 6,
    "clue": {
-    "text": "Ruined — because were allowed to go?",
+    "text": "Ruined — because the bonds were allowed to go?",
     "enumeration": "6"
    },
-   "solution": "UNDONE"
+   "solution": "UNDONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ruined",
+      "at": 0,
+      "meaning": "brought to disaster, as in a cry of despair"
+     },
+     {
+      "text": "because the bonds were allowed to go?",
+      "at": 9,
+      "meaning": "bonds here are ties or fastenings, and these have been unfastened"
+     }
+    ],
+    "explanation": {
+     "surface": "An investor has lost everything after selling some securities.",
+     "walkthrough": "'Bonds' next to 'ruined' suggests investments sold too soon; think of ropes and knots.",
+     "definitionFit": "A person brought to disaster is ruined, and ties that have been let go are unfastened."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bonds"
+    }
+   }
   },
   {
    "number": 30,
@@ -439,11 +1426,38 @@
    },
    "length": 8,
    "clue": {
-    "text": "The workman so bad a job",
+    "text": "The workman who doesn't make so bad a job of things?",
     "enumeration": "8",
     "countFrom": "grid"
    },
-   "solution": "IMPROVER"
+   "solution": "IMPROVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The workman who doesn't make so bad a job of things?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The workman who doesn't make so bad a job of things?",
+       "at": 0,
+       "note": "someone who leaves things better than they were, and also a name in the trades for a learner past the first stage"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In British trades this was the name for a worker on low pay who was still perfecting the skill, so the clue fits both the job title and the plain sense.",
+     "definitionFit": "Someone who makes things better does not do a bad job, and the word was also a trade term for a learner."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bad"
+    }
+   }
   },
   {
    "number": 31,
@@ -458,7 +1472,42 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "REVEL"
+   "solution": "REVEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "jollification",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Back",
+       "at": 0,
+       "note": "back means towards the rear, so the letters run in the opposite direction"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bar",
+       "at": 5,
+       "gives": "LEVER",
+       "note": "a bar can be used to prise things up, as a crowbar is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is merriment in the rear bar of a pub.",
+     "walkthrough": "The hyphen makes one pub room of two separate instructions; the bar is a tool, not a place to drink.",
+     "definitionFit": "Both words are names for noisy merrymaking."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bar"
+    }
+   }
   },
   {
    "number": 32,
@@ -471,7 +1520,41 @@
    "clue": {
     "text": "She stared casting around for top supporters"
    },
-   "solution": "HEADRESTS"
+   "solution": "HEADRESTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "top supporters",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "casting around",
+       "at": 11,
+       "note": "casting around means throwing about, so the letters land in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "She stared",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman looked about, hoping to find her most loyal fans.",
+     "walkthrough": "'Top supporters' sounds like leading fans; the 'top' is the top of the body.",
+     "definitionFit": "They are the padded parts of car seats that prop up the top of the body."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "supporters"
+    }
+   }
   }
  ]
 }
