@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -90,7 +91,7 @@
    },
    "length": 6,
    "clue": {
-    "text": "\"Your fat friend\" the, church, vaguely green in its publications?",
+    "text": "\"Your fat friend\" the church, vaguely green in its publications?",
     "enumeration": "6,6",
     "separators": [
      {
@@ -104,10 +105,67 @@
     "1-down",
     "2-down"
    ],
-   "annotationWithheld": {
-    "why": "Clue held as '\"Your fat friend\" the, church, vaguely green in its publications? (6,6)': the punctuation is garbled by OCR and no parse accounts for all of PRINCE REGENT's letters from the words as held.",
-    "clue": "\"Your fat friend\" the, church, vaguely green in its publications?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Your fat friend",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 44,
+       "note": "in means inside, so one part is enclosed by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "its publications",
+       "at": 47,
+       "gives": "PRINT",
+       "note": "print is published matter, the output of a press"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "the church",
+         "at": 18,
+         "gives": "CE",
+         "note": "CE is the abbreviation for the Church of England"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "vaguely",
+           "at": 30,
+           "note": "vaguely means in no precise way, so the letters lose their fixed order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "green",
+           "at": 38
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Church of England is praised by a stout pal for leaflets that are mildly environmental.",
+     "walkthrough": "'Who's your fat friend?' is what the dandy Beau Brummell is said to have asked about the future George IV, who had just snubbed him.",
+     "definitionFit": "Beau Brummell's famous insult was aimed at the stout royal who ruled for his father George III from 1811."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "green"
+    }
    }
   },
   {
@@ -203,9 +261,9 @@
    },
    "solution": "ANTHRACITE",
    "annotationWithheld": {
-    "why": "Clue held as 'Chatter in a need for fuel': CHATTER IN A is anagram fodder for ANTHRACITE but 'need' cannot signal an anagram; the indicator word is misread by OCR and no source gives it.",
+    "why": "The scan prints 'Chatter in a need for fuel (10)' exactly as held: CHATTER IN A is the anagram fodder and 'fuel' the definition, but 'need' cannot signal an anagram and no other word does.",
     "clue": "Chatter in a need for fuel",
-    "recheck": "the page scan is now shown"
+    "answer": "ANTHRACITE"
    }
   },
   {
@@ -1358,9 +1416,9 @@
    },
    "solution": "SILENT",
    "annotationWithheld": {
-    "why": "Clue held as 'Carson's work available in single prints' with no enumeration: it seems cut short, and no parse of the words held gives SILENT.",
+    "why": "The scan prints this as '26, 5 Carson's work available in single prints (6,6)': an anagram of SINGLE PRINTS for a twelve-letter answer across 26 and 5, but the puzzle file holds 26 as a six-letter light not linked to 5, so the wordplay cannot build it.",
     "clue": "Carson's work available in single prints",
-    "recheck": "the page scan is now shown"
+    "answer": "SILENT"
    }
   },
   {

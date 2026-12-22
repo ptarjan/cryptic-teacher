@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -53,9 +54,9 @@
    },
    "solution": "IDLE",
    "annotationWithheld": {
-    "why": "'Skeleton staff gathering pe dust? (4, 4) to un' is the 1-down clue repeated with stray column text ('pe', 'to un'), shown on two lights",
+    "why": "The scan prints '1 & 2 Skeleton staff gathering dust? (4,4)', one clue for BONE IDLE across 1 and 2 down, but the puzzle file holds the two lights unlinked with the clue on both, so this light alone has no clue of its own.",
     "clue": "Skeleton staff gathering pe dust? (4, 4) to un",
-    "recheck": "the page scan is now shown"
+    "answer": "IDLE"
    }
   },
   {
@@ -67,14 +68,45 @@
    },
    "length": 4,
    "clue": {
-    "text": "Sound choice in Ancient cr Britain",
+    "text": "Sound choice in Ancient Britain",
     "enumeration": "4"
    },
    "solution": "PICT",
-   "annotationWithheld": {
-    "why": "'Sound choice in Ancient cr Britain' holds the stray column letters 'cr', and the definition needs a person where the clue as held gives a place",
-    "clue": "Sound choice in Ancient cr Britain",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Ancient Britain",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PICT",
+     "indicators": [
+      {
+       "text": "Sound",
+       "at": 0,
+       "note": "sound tells you to go by what the ear hears, not by the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "choice",
+       "at": 6,
+       "gives": "PICKED",
+       "note": "picked, as an adjective, means choice or specially selected"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Early inhabitants of these islands made a sensible decision.",
+     "walkthrough": "The definition is loose: it gives where the person lived and leaves you to supply the person.",
+     "definitionFit": "The word names a member of an early people of northern Scotland, so someone to be found there in Roman times."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sound"
+    }
    }
   },
   {

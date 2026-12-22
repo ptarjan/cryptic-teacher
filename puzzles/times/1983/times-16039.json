@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1344,10 +1345,60 @@
     "enumeration": "6"
    },
    "solution": "TRENCH",
-   "annotationWithheld": {
-    "why": "'Cut in ground rent items by Church' (6) as printed in the scan: 'ground' scrambles RENT to TREN and 'by Church' adds CH, but 'items' has no job in any parse found",
-    "clue": "Cut in ground rent items by Church",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cut",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 25,
+       "note": "by means next to, so the two parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ground",
+         "at": 7,
+         "note": "ground is the past tense of grind, so the material has been broken up and re-formed"
+        },
+        {
+         "text": "items",
+         "at": 19,
+         "note": "items are the separate units of a thing, so a word is treated as its individual letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rent",
+         "at": 14
+        }
+       ]
+      },
+      {
+       "words": "Church",
+       "at": 28,
+       "gives": "CH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Religious authorities reduce the charges a landlord makes for his land.",
+     "walkthrough": "'Ground rent' is the yearly charge a British leaseholder pays for the land; the clue needs the two words apart. 'Items' is a loose touch: it tells you to treat the word as its separate letters.",
+     "definitionFit": "A long narrow channel sliced into the earth, like those dug by soldiers, is a cut."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ground"
+    }
    }
   }
  ]

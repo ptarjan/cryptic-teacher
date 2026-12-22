@@ -43,7 +43,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1278,14 +1279,62 @@
    },
    "length": 7,
    "clue": {
-    "text": "Reckless driver travelled, we hear, on a",
+    "text": "Reckless driver travelled, we hear, on a Harley-Davidson",
     "enumeration": "7"
    },
    "solution": "ROADHOG",
-   "annotationWithheld": {
-    "why": "Held clue 'Reckless driver travelled, we hear, on a' stops at 'on a': the word giving HOG (a pig or motorbike) is missing after ROAD (sounds like rode).",
-    "clue": "Reckless driver travelled, we hear, on a",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reckless driver",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 36,
+       "note": "on means attached to, so one part is joined to another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "ROAD",
+       "indicators": [
+        {
+         "text": "we hear",
+         "at": 27,
+         "note": "we hear means a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "travelled",
+         "at": 16,
+         "gives": "RODE",
+         "note": "rode means travelled on a horse, bicycle or motorbike"
+        }
+       ]
+      },
+      {
+       "words": "a Harley-Davidson",
+       "at": 39,
+       "gives": "HOG",
+       "note": "hog is a nickname for this large American motorcycle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dangerous motorist is said to have made a journey by powerful motorbike.",
+     "walkthrough": "The bike's nickname is so well established that Harley-Davidson's stock-market symbol is HOG.",
+     "definitionFit": "This is a motorist who drives selfishly and dangerously, taking up more than a fair share of the carriageway."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {

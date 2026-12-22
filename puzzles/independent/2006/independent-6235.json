@@ -98,7 +98,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1227,14 +1228,59 @@
    },
    "length": 5,
    "clue": {
-    "text": "Money, mostly euros, Trio C that moves between European banks",
+    "text": "Money, mostly euros, that moves between European banks",
     "enumeration": "5"
    },
    "solution": "RHINE",
-   "annotationWithheld": {
-    "why": "Held as: Money, mostly euros, Trio C that moves between European banks. The words Trio C look like page noise (RHIN(o) + E needs neither) but no scan is available to confirm what was printed",
-    "clue": "Money, mostly euros, Trio C that moves between European banks",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that moves between European banks",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 7,
+         "note": "mostly means not entirely, so the last letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Money",
+         "at": 0,
+         "gives": "RHINO",
+         "note": "rhino is old British slang for money"
+        },
+        {
+         "gives": "O"
+        }
+       ]
+      },
+      {
+       "words": "euros",
+       "at": 14,
+       "gives": "E",
+       "note": "E is used as an abbreviation for euros"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cash, chiefly in the single currency, is transferred from one financial institution to another on the Continent.",
+     "walkthrough": "'Banks' look like financial ones, but they are the sides of a river.",
+     "definitionFit": "It is a great river flowing through Switzerland, Germany and the Netherlands, with land on either side of it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "banks"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -278,14 +279,69 @@
    },
    "length": 7,
    "clue": {
-    "text": "Stare at a belle Wednesday's so cavorting round centre VALISE of New York",
+    "text": "Stare at a belle cavorting round centre of New York",
     "enumeration": "7"
    },
    "solution": "EYEBALL",
-   "annotationWithheld": {
-    "why": "Clue as held reads 'Stare at a belle Wednesday's so cavorting round centre VALISE of New York (7)': OCR has inserted stray words ('Wednesday's so', 'VALISE'); the intended clue is presumably 'Stare at a belle cavorting round centre of New York', but no scan or search confirms it",
-    "clue": "Stare at a belle Wednesday's so cavorting round centre VALISE of New York",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stare at",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 27,
+       "note": "round means surrounding, so one part goes about another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "cavorting",
+         "at": 17,
+         "note": "cavorting is prancing about, so the letters jump into new places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a belle",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "centre of",
+         "at": 33,
+         "note": "the centre of something is its midpoint, so only the middle letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "New York",
+         "at": 43
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tourist gawps at a beautiful woman dancing through Manhattan.",
+     "definitionFit": "Both mean to look hard and long, the noun for part of the eye being used as a verb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -437,14 +493,44 @@
    },
    "length": 14,
    "clue": {
-    "text": "You'll find conviviality 0 N IE in Robin's joint?",
+    "text": "You'll find conviviality in Robin's joint?",
     "enumeration": "14"
    },
    "solution": "GOODFELLOWSHIP",
-   "annotationWithheld": {
-    "why": "Clue as held reads 'You'll find conviviality 0 N IE in Robin's joint? (14)': OCR has inserted stray characters '0 N IE'; the intended clue is presumably 'You'll find conviviality in Robin's joint?', but no scan or search confirms it",
-    "clue": "You'll find conviviality 0 N IE in Robin's joint?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "conviviality",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Robin's",
+       "at": 28,
+       "gives": "GOODFELLOWS",
+       "note": "Robin is the mischievous Puck of English folklore, called by his surname here with the possessive s"
+      },
+      {
+       "words": "joint",
+       "at": 36,
+       "gives": "HIP",
+       "note": "the hip is the joint between the thigh and the pelvis"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a jolly atmosphere at the bar that Robin runs.",
+     "walkthrough": "Puck in A Midsummer Night's Dream is also known as Robin Goodfellow. 'Joint' suggests a bar, but it is part of the body.",
+     "definitionFit": "Friendly, cheerful company among people is what makes a convivial gathering."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "joint"
+    }
    }
   },
   {
