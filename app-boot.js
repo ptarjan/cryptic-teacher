@@ -287,7 +287,10 @@
       const now = Date.now();
       // The clock goes with it. "Clear the grid and all hint history" means a
       // fresh attempt, and an attempt that starts on a grid you have already
-      // solved once is not a time anything should be averaging.
+      // solved once is not a time anything should be averaging. A save still
+      // waiting goes too: written after this, it would start the new clock.
+      clearTimeout(saveTimer);
+      saveTimer = null;
       loadHints(null);
       store.set(stateKey(), Object.assign({ grid: gridPrint(P), letters: {}, letterAt: {} }, hintSave(),
                                           { timing: {}, clearedAt: now, updated: now }));

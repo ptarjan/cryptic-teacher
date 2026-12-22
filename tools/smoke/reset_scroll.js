@@ -29,9 +29,12 @@ const { ROOT, allPuzzles, assert, currentEntry, docListeners, document, entryId,
   const rest = others();
   const from = Date.now();
   registry["reset-puzzle"].onclick();
+  // A clue drawn with no hints open is saved as an empty list, which is no hint.
   const wiped = () => {
     const s = save();
-    return s.clearedAt >= from && ["letters", "letterAt", "hintsShown"].every((f) => !Object.keys(s[f] || {}).length);
+    return s.clearedAt >= from && !(s.timing || {}).startedAt
+      && ["letters", "letterAt"].every((f) => !Object.keys(s[f] || {}).length)
+      && Object.values(s.hintsShown || {}).every((rungs) => !rungs.length);
   };
   assert(wiped(), `${id}: resetting records when it happened, so the reset itself can reach the other device: ${storage[key]}`);
   flush();
