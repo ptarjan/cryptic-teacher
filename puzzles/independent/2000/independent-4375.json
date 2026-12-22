@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -377,14 +378,55 @@
    },
    "length": 5,
    "clue": {
-    "text": "Wednesday course of treatment",
+    "text": "Chemist using iodine in course of treatment",
     "enumeration": "5"
    },
    "solution": "CURIE",
-   "annotationWithheld": {
-    "why": "Held as 'Wednesday course of treatment' for CURIE. 'Wednesday' is the page's dateline (25 October 2000) run into the clue in place of lost words: 'course of treatment' is CURE, but the definition and the source of the I are missing.",
-    "clue": "Wednesday course of treatment",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chemist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "using",
+       "at": 8,
+       "note": "using means employing, so the next piece is brought into play"
+      },
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in says that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "course of treatment",
+       "at": 24,
+       "gives": "CURE",
+       "note": "a cure can be a course of medical treatment, such as one taken at a spa"
+      },
+      {
+       "words": "iodine",
+       "at": 14,
+       "gives": "I",
+       "note": "I is the chemical symbol for iodine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pharmacist gives a patient iodine as part of the therapy.",
+     "walkthrough": "'Chemist' suggests a British pharmacist, but it is a scientist who is wanted.",
+     "definitionFit": "Marie, who discovered radium and polonium, won the Nobel Prize in Chemistry in 1911."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Chemist"
+    }
    }
   },
   {

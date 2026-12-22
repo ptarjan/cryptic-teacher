@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1074,15 +1075,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "I'm presented with complicated snooker 19 2 22 25",
+    "text": "I'm presented with complicated snooker shot to put in",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "IMPLANT",
-   "annotationWithheld": {
-    "why": "Clue held as 'I'm presented with complicated snooker 19 2 22 25': I'M + PLANT (a snooker shot) is clear, but the definition is garbled into numbers by OCR and no print gives it",
-    "clue": "I'm presented with complicated snooker 19 2 22 25",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to put in",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "presented with",
+       "at": 4,
+       "note": "presented with means given, so the next piece is handed to the one before"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I'm",
+       "at": 0,
+       "gives": "IM"
+      },
+      {
+       "words": "complicated snooker shot",
+       "at": 19,
+       "gives": "PLANT",
+       "note": "a plant is a snooker shot in which one red ball is knocked against another to pot it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A snooker player is left with an awkward ball to pot.",
+     "walkthrough": "In snooker, a table game popular in Britain, 'to put in' would be to pot the ball. A plant sends the cue ball on to one red, which pots another.",
+     "definitionFit": "Surgeons do this when they set a device or tissue in the body."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shot"
+    }
    }
   },
   {

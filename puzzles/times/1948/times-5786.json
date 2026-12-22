@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -408,9 +409,58 @@
     "enumeration": "7"
    },
    "solution": "COSSACK",
-   "annotationWithheld": {
-    "why": "'Donkey swallowed up by a rooster': ASS reversed inside COCK builds the answer, but no clue word defines a Cossack",
-    "clue": "Donkey swallowed up by a rooster"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "swallowed",
+       "at": 7,
+       "note": "swallowed means taken into the gullet, so one piece ends up inside another"
+      },
+      {
+       "text": "by",
+       "at": 20,
+       "note": "by names the one that does the containing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a rooster",
+       "at": 23,
+       "gives": "COCK",
+       "note": "a rooster is a male farmyard bird"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 17,
+         "note": "in a down clue up means climbing the column, so the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Donkey",
+         "at": 0,
+         "gives": "ASS",
+         "note": "an ass is a donkey"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farmyard bird has gulped down a beast many times its own size.",
+     "walkthrough": "Nothing in the clue describes the answer, a horseman of southern Russia: every word is wordplay. 'Swallowed up' has to be split, since 'up' works on its own."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -952,10 +1002,32 @@
     "enumeration": "6"
    },
    "solution": "SNATCH",
-   "annotationWithheld": {
-    "why": "'Chants a fragment of song': CHANTS rearranged gives the answer, but no clue word signals the anagram",
-    "clue": "Chants a fragment of song",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a fragment of song",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Chants",
+       "at": 0,
+       "note": "no word signals the shuffle of these letters; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sings a small piece of a tune.",
+     "walkthrough": "'Chants' looks like the verb of the sentence, but it is only there for its letters.",
+     "definitionFit": "A short scrap of a tune, as in hearing a few bars through a window."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Chants"
+    }
    }
   },
   {
@@ -1168,9 +1240,38 @@
     "enumeration": "4"
    },
    "solution": "HERE",
-   "annotationWithheld": {
-    "why": "'He really has no accomplice': HE + REALLY less ALLY builds the answer, but no clue word defines it",
-    "clue": "He really has no accomplice"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "has no",
+       "at": 10,
+       "note": "has no means is without, so some letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "He really",
+       "at": 0
+      },
+      {
+       "words": "accomplice",
+       "at": 17,
+       "gives": "ALLY",
+       "note": "an ally is a partner who helps, as an accomplice does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A criminal insists that he worked entirely alone.",
+     "walkthrough": "No word in the clue describes the answer: the whole of it is wordplay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "has"
+    }
    }
   },
   {
@@ -1186,9 +1287,32 @@
     "enumeration": "9"
    },
    "solution": "IMPLEMENT",
-   "annotationWithheld": {
-    "why": "'Found in people of simple mentality': the answer is spelt in 'simple mentality', but no clue word defines a tool",
-    "clue": "Found in people of simple mentality"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Found in",
+       "at": 0,
+       "note": "found in says that something is to be discovered inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "people of simple mentality",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quality is to be met with among folk who are not very bright.",
+     "walkthrough": "No word in the clue describes the answer, a tool: the clue only says where its letters are."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Found"
+    }
    }
   },
   {
