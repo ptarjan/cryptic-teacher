@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -480,10 +481,30 @@
     "enumeration": "7"
    },
    "solution": "AMMONIA",
-   "annotationWithheld": {
-    "why": "Clue as held 'I am Mona (anag.)' gives the anagram AMMONIA but no definition; the defining word appears to be missing from the OCR feed",
-    "clue": "I am Mona (anag.)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 11,
+       "note": "the setter's abbreviation for anagram, a plain instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I am Mona",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no definition: it is only the letters to rearrange, with a label saying so."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1075,13 +1096,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "Stop might have lisped",
+    "text": "\"Stop ——,\" as the old overlord might have lisped",
     "enumeration": "5"
    },
    "solution": "FEOFF",
-   "annotationWithheld": {
-    "why": "Clue as held 'Stop might have lisped (5)' gives no definition of FEOFF and no wordplay I can make produce its letters",
-    "clue": "Stop might have lisped"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "as the old overlord might have lisped",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "as the old overlord might have lisped",
+       "at": 11,
+       "note": "'Stop thief' said with a lisp turns the last word into an estate held from a feudal lord, here in a rarer spelling"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lord of the manor with a speech defect shouts after someone.",
+     "walkthrough": "The cry is 'Stop thief'. A lisper of this kind turns 'th' into 'f', and the overlord hints at land held under the feudal system.",
+     "definitionFit": "Land held from a feudal superior is fitting for an overlord, and its name sounds like 'thief' lisped."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1057,14 +1058,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "Habitually it comes. first with egoists",
+    "text": "Habitually it comes first with egoists",
     "enumeration": "6"
    },
-   "solution": "BERSON",
-   "annotationWithheld": {
-    "why": "'Habitually it comes. first with egoists' points at FIRST PERSON, but no parse builds the printed answer BERSON (not a word); the clue or answer is garbled in the source",
-    "clue": "Habitually it comes. first with egoists",
-    "recheck": "the page scan is now shown"
+   "solution": "PERSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Habitually it comes first with egoists",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Habitually it comes first with egoists",
+       "at": 0,
+       "note": "egoists always say 'I', and grammar has a name for that form of the verb, with 'first' in front"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Comes first' looks like taking priority; it is the grammatical label for 'I', the egoist's favourite word.",
+     "definitionFit": "In grammar 'I' is the first one of three, and egoists are always using it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "first"
+    }
    }
   },
   {
@@ -1124,13 +1147,42 @@
    },
    "length": 6,
    "clue": {
-    "text": "She embraces Irishman",
+    "text": "She embraces an Irishman",
     "enumeration": "6"
    },
    "solution": "SPATHE",
-   "annotationWithheld": {
-    "why": "'She embraces Irishman' gives S(PAT)HE but no clue word defines a spathe, the sheathing bract of a flower; the clue as held has no definition",
-    "clue": "She embraces Irishman"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embraces",
+       "at": 4,
+       "note": "embracing something wraps round it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "She",
+       "at": 0
+      },
+      {
+       "words": "an Irishman",
+       "at": 13,
+       "gives": "PAT",
+       "note": "Pat, short for Patrick, is a stock name for an Irishman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman hugs a man from Dublin or thereabouts.",
+     "walkthrough": "The clue has no definition: the word is the large leaf-like sheath round some flowers, and the wordplay alone gives it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "embraces"
+    }
    }
   },
   {
@@ -1268,9 +1320,31 @@
     "enumeration": "6"
    },
    "solution": "HOEING",
-   "annotationWithheld": {
-    "why": "'It's to be seen in a shoe in good repair' hides HOEING in 'a sHOE IN Good', but no clue word defines hoeing (repair is not a fair substitute); the clue as held has no definition",
-    "clue": "It's to be seen in a shoe in good repair"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "It's to be seen in",
+       "at": 0,
+       "note": "being seen in something says the answer is there to be read among the letters that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a shoe in good repair",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something can be spotted in well-mended footwear.",
+     "walkthrough": "The clue has no definition: the word is a gardener's weeding job, and the wordplay alone gives it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1286,9 +1360,30 @@
     "enumeration": "8"
    },
    "solution": "PARTAKEN",
-   "annotationWithheld": {
-    "why": "'A pet nark (anag.)' rearranges to PARTAKEN but holds no definition at all; the clue is bare wordplay",
-    "clue": "A pet nark (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 12,
+       "note": "the setter's abbreviation for anagram, a plain instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A pet nark",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no definition: it is only the letters to rearrange, with a label saying so."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]

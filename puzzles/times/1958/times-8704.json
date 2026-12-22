@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1254,14 +1255,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "About 'the glove; please return",
+    "text": "About the glove; please return",
     "enumeration": "5"
    },
    "solution": "REMIT",
-   "annotationWithheld": {
-    "why": "About 'the glove; please return (5): RE + MITT gives six letters and no word cuts the T; the OCR text looks garbled",
-    "clue": "About 'the glove; please return",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "please return",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "About",
+       "at": 0,
+       "gives": "RE",
+       "note": "re means about, or concerning, as in business letters"
+      },
+      {
+       "words": "the glove",
+       "at": 6,
+       "gives": "MIT",
+       "note": "mit is an old spelling of mitt, a glove without separate fingers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who has mislaid a glove asks for it to be sent back.",
+     "walkthrough": "The glove is spelt here in an older form with a single T, so nothing has to be cut.",
+     "definitionFit": "To send something back, such as a payment or a case to a lower court, is to return it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "About"
+    }
    }
   },
   {
@@ -1367,10 +1397,32 @@
     "enumeration": "6"
    },
    "solution": "INARCH",
-   "annotationWithheld": {
-    "why": "It is always in a double chin Archie (6): the run hides in 'chin Archie' but no clue words define a graft, so the OCR text seems garbled",
-    "clue": "It is always in a double chin Archie",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "It is always in",
+       "at": 0,
+       "note": "being always in something says the answer sits inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a double chin Archie",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Archie is teased about the fold of flesh under his jaw.",
+     "walkthrough": "The clue has no definition: the word found is a gardener's term, to graft a shoot without cutting it from its parent plant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "double"
+    }
    }
   }
  ]

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -738,14 +739,63 @@
    },
    "length": 8,
    "clue": {
-    "text": "A pig curled up in order to, make a contract",
+    "text": "A pig curled up in order to make a contract",
     "enumeration": "8"
    },
    "solution": "OBLIGATE",
-   "annotationWithheld": {
-    "why": "Clue held as 'A pig curled up in order to, make a contract' (OCR); no reading of 'A pig curled up' gives OB or any part of OBLIGATE, so the clue appears garbled and no reprint was found.",
-    "clue": "A pig curled up in order to, make a contract",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make a contract",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "being in something means one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "order",
+       "at": 19,
+       "gives": "OBE",
+       "note": "the OBE is a British order of chivalry, the Order of the British Empire"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "curled up",
+         "at": 6,
+         "note": "curled up means twisted out of shape, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A pig",
+         "at": 0,
+         "gives": "AGILT",
+         "note": "a gilt is a young sow"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pig settles down into a ball so that it can sign a deal.",
+     "walkthrough": "'In order to' reads as one phrase; split it, and 'order' is a British honour.",
+     "definitionFit": "To bind someone legally or morally is what an agreement between two parties does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "order"
+    }
    }
   },
   {
