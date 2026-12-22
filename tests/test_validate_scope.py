@@ -21,6 +21,7 @@ REPO = Path(__file__).resolve().parent.parent
 os.chdir(REPO)
 import _path  # puts tools/ on sys.path
 import validate_scope as v
+import code_facts; code_facts.seed()  # what tools/ code reaches is read from the facts kept by each file's bytes, not parsed again here
 
 src = open("tools/validate_annotations.py", encoding="utf-8").read()
 
@@ -132,11 +133,14 @@ expect("a new rule", decide([("M", "tools/validate_annotations.py")], src.replac
 expect("an added reached module", v.decide([("A", "tools/validate_annotations.py")]), "full")
 print("test_validate_scope: scope ok")
 
-# The pool prints what the serial run prints: 500 puzzles is past POOL_MIN.
+# The pool prints what the serial run prints, on a few more puzzles than POOL_MIN, taken from all through the series
+# (500 of its oldest took 75 s of CPU).
 tmp = Path(tempfile.mkdtemp())
 try:
-    files = sorted(glob.glob("puzzles/times/*/*.json"))[:500]
-    if len(files) < 300:
+    least = int(re.search(r"^POOL_MIN = (\d+)$", src, re.M)[1]) + 20
+    files = sorted(glob.glob("puzzles/times/*/*.json"))
+    files = files[::max(1, len(files) // least)][:least]
+    if len(files) < least:
         sys.exit("test_validate_scope: too few puzzles to reach the pool")
     listing = "\n".join(files) + "\n"
 

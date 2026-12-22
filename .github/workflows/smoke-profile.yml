@@ -40,9 +40,14 @@ jobs:
       # The passes tests.yml would read, so the same puzzles are owed.
       - uses: actions/cache/restore@v5
         with:
-          path: ~/smoke-push.json
-          key: smoke-push-${{ github.sha }}
-          restore-keys: smoke-push-
+          path: ~/smoke-push-0.json
+          key: smoke-push-0-${{ github.sha }}
+          restore-keys: smoke-push-0-
+      - uses: actions/cache/restore@v5
+        with:
+          path: ~/smoke-push-1.json
+          key: smoke-push-1-${{ github.sha }}
+          restore-keys: smoke-push-1-
       - uses: actions/cache/restore@v5
         with:
           path: ~/smoke-night.json
@@ -51,9 +56,9 @@ jobs:
       - name: Build the pages
         run: |
           bash tools/cache_tar.sh unpack .page-cache.tar
-          node tools/smoke_run.js plan --cache "$HOME/smoke-push.json,$HOME/smoke-night.json" --procs 4 --owed 15 > "$RUNNER_TEMP/first-ids"
+          node tools/smoke_run.js plan --cache "$HOME/smoke-push-0.json,$HOME/smoke-push-1.json,$HOME/smoke-night.json" --procs 4 --owed 15 > "$RUNNER_TEMP/first-ids"
           python3 tools/build_seo_pages.py --reuse-first --render-limit 4000 --first-ids "$RUNNER_TEMP/first-ids"
       - name: Run the smoke test under a profile
         run: |
-          node tools/smoke_run.js run "$RUNNER_TEMP/smoke" --cache "$HOME/smoke-push.json,$HOME/smoke-night.json" --procs 4 --owed 15 --profile 1
+          node tools/smoke_run.js run "$RUNNER_TEMP/smoke" --cache "$HOME/smoke-push-0.json,$HOME/smoke-push-1.json,$HOME/smoke-night.json" --procs 4 --owed 15 --profile 1
           node tools/smoke_profile.js "$RUNNER_TEMP"/smoke/*.cpuprofile

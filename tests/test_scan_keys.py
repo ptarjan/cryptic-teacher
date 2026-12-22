@@ -14,6 +14,7 @@ TOOLS = Path(__file__).resolve().parent.parent / "tools"
 os.chdir(TOOLS)
 import _path  # puts tools/ on sys.path
 import file_archive_org_puzzles as f
+import code_facts; code_facts.seed()  # what tools/ code reaches is read from the facts kept by each file's bytes, not parsed again here
 
 fails = 0
 

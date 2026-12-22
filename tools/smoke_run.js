@@ -6,10 +6,11 @@
        standing pass for, and leaves its results in DIR. Exits 0: report judges.
        --first: the ids this push changed, taken before any other.
        --profile: each also prints and saves where its time went (tools/smoke_profile.js).
-     node tools/smoke_run.js report DIR --slices N --cache A,B --save OUT
+     node tools/smoke_run.js report DIR --slices N [--of M] --cache A,B --save OUT
        One line per failing assertion, with a count and example puzzles, then
        the new cache in OUT. Exits 1 when anything failed, a slice of the N
-       left no results, or the corpus lost a rare shape the smoke test needs. */
+       left no results, or the corpus lost a rare shape the smoke test needs.
+       --of: these N are part of a run of M, the rest on other runners. */
 "use strict";
 const fs = require("fs");
 const path = require("path");
@@ -18,6 +19,16 @@ const { codeKey, inSlice, owed, readCaches, readIds, shimHash, taken } = require
 
 const EXAMPLES = 5;
 
+/* [id, shim hash] of every puzzle in the index. */
+function everyPuzzle() {
+  const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "puzzles", "index.json"), "utf8"));
+  return (manifest.puzzles || []).concat(manifest.unlisted || []).filter((p) => p.file).map((p) => [p.id, shimHash(p.file)]);
+}
+
+/* The least recent pass over `puzzles`, 0 when one has none (what tools/smoke/corpus.js OLDEST is of a slice's own). */
+const oldestPass = (cache, puzzles) => puzzles.reduce((t, [id, hash]) =>
+  Math.min(t, cache.done[id] && cache.done[id][0] === hash ? cache.done[id][2] : 0), Infinity);
+
 /* The ids `run` with these options takes from the cache's owed list, slice by
    slice, as tools/smoke/corpus.js takes them (the same owed() and taken()):
    what tools/build_seo_pages.py --first-ids renders whatever its limit, so a new
@@ -25,8 +36,7 @@ const EXAMPLES = 5;
 function plan(opt) {
   const procs = +opt.procs || 4;
   const [shard, shards] = (opt.shard || "0/1").split("/").map(Number);
-  const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "puzzles", "index.json"), "utf8"));
-  const all = (manifest.puzzles || []).concat(manifest.unlisted || []).filter((p) => p.file).map((p) => [p.id, shimHash(p.file)]);
+  const all = everyPuzzle();
   const cache = readCaches((opt.cache || "").split(","));
   const code = codeKey(), first = readIds(opt.first);
   const ids = [];
@@ -102,6 +112,14 @@ function merge(cache, results, now) {
    corpus holds none. `oldest` is the least recent pass over all puzzles. */
 const lostShapes = (cache, oldest) => Object.keys(cache.shapes).filter((name) => cache.shapes[name] < oldest);
 
+/* The same from the slices of one runner of several. Theirs is the oldest pass of their own puzzles alone, never
+   older than that of all: a shape it does not call lost is not. One it does is asked of every puzzle, whose last
+   passes the caches of all the runners hold. */
+function lostToAll(cache, results, part, every) {
+  const lost = lostShapes(cache, Math.min(...results.map((r) => r.oldest)));
+  return part && lost.length ? lostShapes(cache, oldestPass(cache, every())) : lost;
+}
+
 function report(dir, opt) {
   const results = fs.readdirSync(dir).filter((f) => f.endsWith(".json"))
     .map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")));
@@ -112,8 +130,8 @@ function report(dir, opt) {
     `${n}x ${site}${ids.length ? `, ${ids.length} puzzle(s), e.g. ${ids.slice(0, EXAMPLES).join(", ")}` : ""}: `
     + msg.replace(/\s+/g, " ").slice(0, 240));
   if (missing > 0) lines.push(`${missing} of ${opt.slices} slices left no results (see their jobs)`);
-  // Only a full set of slices knows every puzzle's last pass.
-  else for (const name of lostShapes(cache, Math.min(...results.map((r) => r.oldest)))) lines.push(`the corpus no longer holds ${name}`);
+  // Only a full set of slices knows its puzzles' last passes.
+  else for (const name of lostToAll(cache, results, +opt.of > +opt.slices, everyPuzzle)) lines.push(`the corpus no longer holds ${name}`);
   const checked = new Set(results.flatMap((r) => r.passed.map(([id]) => id))).size;
   console.log(`smoke: ${checked} puzzle(s) pass, ${results.reduce((n, r) => n + r.left, 0)} still owed a check by later runs`);
   console.log(lines.length ? `FAILED: ${lines.length}\n${lines.map((l) => `  - ${l}`).join("\n")}` : "SMOKE TEST PASSED");
@@ -123,7 +141,7 @@ function report(dir, opt) {
   return lines.length ? 1 : 0;
 }
 
-module.exports = { grouped, merge, lostShapes, plan, report };
+module.exports = { grouped, merge, lostShapes, lostToAll, oldestPass, plan, report };
 
 if (require.main === module) {
   const [what, dir, ...rest] = process.argv.slice(2);
@@ -132,5 +150,5 @@ if (require.main === module) {
   if (what === "plan") { console.log(plan(opt).join("\n")); process.exit(0); }
   else if (what === "run" && dir) run(dir, opt);
   else if (what === "report" && dir && opt.save && opt.slices) process.exit(report(dir, opt));
-  else { console.error("usage: node tools/smoke_run.js run DIR --cache A,B [...] | report DIR --slices N --cache A,B --save OUT"); process.exit(2); }
+  else { console.error("usage: node tools/smoke_run.js run DIR --cache A,B [...] | report DIR --slices N [--of M] --cache A,B --save OUT"); process.exit(2); }
 }

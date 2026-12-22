@@ -16,6 +16,10 @@ import _path  # puts tools/ on sys.path
 import clues_only
 import failed_inputs
 import solve_feedback as sf
+import reconstruct_grid
+import _solved
+# The searches are the same every push: their answers are kept (tests/_solved.py says by what).
+reconstruct_grid.reconstruct = _solved.keeping(reconstruct_grid, "reconstruct")
 
 ROOT = Path(__file__).resolve().parent.parent
 tmp = Path(tempfile.mkdtemp())

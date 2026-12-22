@@ -16,6 +16,8 @@ import edition_queue as eq
 import file_archive_org_puzzles as fa
 import fix_reasons
 import plan_parallel
+import _held
+_held.keep(fa)
 
 STAMP = "2026-12-01T00:00:00+00:00"  # a module global, as a fix reason's cutoff is
 

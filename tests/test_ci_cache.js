@@ -8,7 +8,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const { codeFiles, owed, readCaches, taken } = require("../tools/ci_cache.js");
-const { grouped, lostShapes, merge } = require("../tools/smoke_run.js");
+const { grouped, lostShapes, lostToAll, merge, oldestPass } = require("../tools/smoke_run.js");
 
 let failures = 0;
 const check = (cond, msg) => { if (!cond) { failures++; console.error("FAIL:", msg); } };
@@ -33,6 +33,17 @@ check(order() === "ok,edited,late", "a failing puzzle is owed first until it pas
 merge(cache, [{ code: "code", passed: [], failed: [], shapes: { rare: false, common: true } }], 30);
 check(lostShapes(cache, 19).join() === "", "no shape is lost while a puzzle is still to be checked since it was seen");
 check(lostShapes(cache, 25).join() === "rare", "a shape nothing showed since every puzzle was checked is lost: " + lostShapes(cache, 25));
+
+// One runner of two knows its own half's oldest pass alone (25); the other half's (10) says whether the shape can still turn up.
+const halves = { done: { a: ["h", "code", 25], b: ["h", "code", 10] }, shapes: { rare: 20 } };
+const both2 = (hash = "h") => [["a", "h"], ["b", hash]];
+check(lostToAll(halves, [{ oldest: 25 }], true, both2).join() === "", "a shape seen since the other runner's oldest pass is not lost");
+halves.done.b[2] = 22;
+check(lostToAll(halves, [{ oldest: 25 }], true, both2).join() === "rare", "one not seen since every puzzle's last pass is, whichever runner checked it");
+check(lostToAll(halves, [{ oldest: 25 }], true, () => both2("edited")).join() === "" && oldestPass(halves, both2("edited")) === 0,
+  "a puzzle edited since its pass has none, so nothing is lost yet");
+check(lostToAll({ done: {}, shapes: { rare: 20 } }, [{ oldest: 25 }], false, () => { throw new Error("asked"); }).join() === "rare",
+  "a run on one runner asks its own slices alone");
 
 // Two files read as one: the latest word on each puzzle wins.
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ci-cache-"));

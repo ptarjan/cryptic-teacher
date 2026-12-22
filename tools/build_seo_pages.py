@@ -77,6 +77,7 @@ Usage:
   python3 tools/build_seo_pages.py --check    # exit 1 if anything is stale
 """
 
+import atexit
 import collections
 import functools
 import gc
@@ -3665,6 +3666,9 @@ def outputs(check=False, first=False, limit=None, first_ids=None):
         on_disk = [archive.hash.get(i) for i in ids] if archive else parallel.pmap(page_digest, ids, chunksize=256)
         took("the hashes of the stored pages", started)
     if os.environ.get(INDEX_WAIT):
+        # Of the code and the tracked files it names, none of which the index build writes (it restamps index.html).
+        fp = page_cache.fingerprint()
+        took("the page fingerprint", started)
         wait_for(INDEX_WAIT)
         took("the wait for the index", started)
     first_ids = set(Path(first_ids).read_text(encoding="utf-8").split()) if first_ids else frozenset()
@@ -3694,8 +3698,9 @@ def outputs(check=False, first=False, limit=None, first_ids=None):
         claimed.add(p)
 
     blocks, found, facts = {}, {}, []
-    fp = page_cache.fingerprint()
-    took("the page fingerprint", started)
+    if not os.environ.get(INDEX_WAIT):
+        fp = page_cache.fingerprint()
+        took("the page fingerprint", started)
     if not fp:
         stored = {}
     _PAGES = solved, neighbours, meta, check, fp, stored
@@ -3817,6 +3822,7 @@ def outputs(check=False, first=False, limit=None, first_ids=None):
     print("build_seo_pages: other pages by kind: " + ", ".join(
         f"{k} {v:.1f}s" for k, v in spent.most_common(8)), file=sys.stderr)
     took("the other pages", started)
+    _TO_THE_END.append(locals())
 
 
 #: Commands to wait on, for a build started before what it needs is there (tests.yml starts it beside the index
@@ -3830,6 +3836,10 @@ INDEX_WAIT = "CT_INDEX_WAIT"
 LOAD_WAIT = "CT_PAGE_LOAD_WAIT"
 #: Last build's pages as the archive they were cached in, not unpacked (page_archive.py), for a bounded build.
 PAGE_ARCHIVE = "CT_PAGE_ARCHIVE"
+
+
+#: What outputs() made, held until the process ends: giving back its ~5 GB object by object takes seconds, the exit none.
+_TO_THE_END = []
 
 
 def wait_for(env):
@@ -4055,4 +4065,8 @@ def main():
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    status = main()
+    atexit._run_exitfuncs()
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(status)   # not an exit that frees every object first (_TO_THE_END)

@@ -15,6 +15,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import _solved
 import file_archive_org_puzzles as fa
+import _held
+_held.keep(fa)
 
 # Fitting the lattices is 40 of this script's 52 seconds, the same pictures and answers every push.
 for _name in ("partial_lattice", "own_lattice"):

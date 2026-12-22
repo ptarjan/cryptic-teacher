@@ -62,13 +62,13 @@ jobs:
   # up. The verdict is `fast-passed`.
   fast:
     name: ${{ format('fast {0}', matrix.shard) }}
-    # An Arm runner takes about half the time an x64 one does (tests.yml says why), so two do what four
-    # did and leave two for the suite. No script of this tier drives a browser.
+    # An Arm runner takes about half the time an x64 one does (tests.yml says why), so three do what
+    # four did, and the verdict comes no later than the corpus tier's. No script of this tier drives a browser.
     runs-on: ubuntu-24.04-arm
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1]
+        shard: [0, 1, 2]
     timeout-minutes: 15
     defaults:
       run:
@@ -138,7 +138,7 @@ jobs:
   # says why).
   fast-passed:
     name: fast-passed
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim   # as tests-passed in tests.yml
     needs: [fast]
     if: always()
     timeout-minutes: 5

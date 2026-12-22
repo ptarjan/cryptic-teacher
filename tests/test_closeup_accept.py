@@ -7,6 +7,7 @@ import os
 import _path  # puts tools/ on sys.path
 
 import file_archive_org_puzzles as fa
+import code_facts; code_facts.seed()  # what tools/ code reaches is read from the facts kept by each file's bytes, not parsed again here
 
 assert _path.__file__
 here = os.path.dirname(os.path.abspath(__file__))

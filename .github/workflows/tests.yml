@@ -2,7 +2,7 @@
 # fast-tests.yml runs the ones that do not (tests/fast_tier.txt).
 #
 #   generated   the corpus-wide checks: schema, integrity, code lint, prompt text
-#   smoke       tools/smoke_test.js, but for its checks of the built pages, then a share of the scripts
+#   smoke       tools/smoke_test.js, but for its checks of the built pages, half of the puzzles on each of two runners
 #   pages       builds the site's pages, then those checks and tests/test_og_tags.js
 #   test        every other script, six at a time on each runner
 #   tests-passed  the one verdict, reported on every run: the red-CI alarm keys on it
@@ -258,8 +258,14 @@ jobs:
           key: og-heads-${{ steps.cards.outputs.cache-matched-key }}
 
   smoke:
-    name: smoke test
+    name: ${{ format('smoke test {0}', matrix.half) }}
     runs-on: ubuntu-24.04-arm
+    # Two runners, each with its own half of the puzzles (tools/smoke_run.js --shard): on one, the test took
+    # 47 s after an index build that both have to wait for, and ended after every shard but one.
+    strategy:
+      fail-fast: false
+      matrix:
+        half: [0, 1]
     timeout-minutes: 20   # a cold index (6 min) + the smoke deadline (7) + setup
     defaults:
       run:
@@ -338,14 +344,20 @@ jobs:
             .git/ct-rows.sqlite*
             ~/.cache/cryptic-teacher/code_reach
           key: row-cache-index-${{ github.sha }}
-      # The passes of earlier pushes and of the nightly: read together, and only this
-      # job's own kind is written, so neither overwrites the other's.
+      # The passes of earlier pushes, a file for each of this job's two halves, and of the nightly: read together,
+      # and each writes its own alone, so none overwrites another's.
       - &push-passes
         uses: actions/cache/restore@v5
         with:
-          path: ~/smoke-push.json
-          key: smoke-push-${{ github.sha }}
-          restore-keys: smoke-push-
+          path: ~/smoke-push-0.json
+          key: smoke-push-0-${{ github.sha }}
+          restore-keys: smoke-push-0-
+      - &push-passes-1
+        uses: actions/cache/restore@v5
+        with:
+          path: ~/smoke-push-1.json
+          key: smoke-push-1-${{ github.sha }}
+          restore-keys: smoke-push-1-
       - &night-passes
         uses: actions/cache/restore@v5
         with:
@@ -362,26 +374,20 @@ jobs:
         run: |
           fails=()
           before=$(git status --porcelain)   # the index build restamped index.html
-          node tools/smoke_run.js run "$RUNNER_TEMP/smoke" --cache "$HOME/smoke-push.json,$HOME/smoke-night.json" --procs 4 --owed 15 --first "$RUNNER_TEMP/changed-puzzles" --deadline 420
-          node tools/smoke_run.js report "$RUNNER_TEMP/smoke" --slices 4 \
-            --cache "$HOME/smoke-push.json,$HOME/smoke-night.json" --save "$HOME/smoke-push.json" || fails+=("tools/smoke_test.js")
+          passes="$HOME/smoke-push-0.json,$HOME/smoke-push-1.json,$HOME/smoke-night.json"
+          node tools/smoke_run.js run "$RUNNER_TEMP/smoke" --cache "$passes" --shard ${{ matrix.half }}/${{ strategy.job-total }} --procs 4 --owed 8 --first "$RUNNER_TEMP/changed-puzzles" --deadline 420
+          node tools/smoke_run.js report "$RUNNER_TEMP/smoke" --slices 4 --of $((4 * ${{ strategy.job-total }})) \
+            --cache "$passes" --save "$HOME/smoke-push-${{ matrix.half }}.json" || fails+=("tools/smoke_test.js")
           if [ "$(git status --porcelain)" != "$before" ]; then git status --short | head -20; fails+=("a test left the working tree dirty"); fi
           if [ "${#fails[@]}" -gt 0 ]; then
             echo "FAILED: ${#fails[@]}"; printf '  - %s\n' "${fails[@]}"; exit 1
           fi
-      # This job has the index and ends first: it takes some of the scripts that read one (tools/ci_shards.js,
-      # SMOKE_COST), so that a shard fewer builds it.
-      - name: Run this job's share of the test scripts
-        if: ${{ !cancelled() && steps.rows.outcome == 'success' }}
-        run: |
-          grep -v '^#' tests/needs_index.txt | node tools/ci_shards.js smoke 7 > "$RUNNER_TEMP/late"
-          python3 tools/run_scripts.py --jobs 6 --late "$RUNNER_TEMP/late" --build true < /dev/null
       - name: Save the smoke test's passes
         if: ${{ always() && github.ref == 'refs/heads/master' }}
         uses: actions/cache/save@v5
         with:
-          path: ~/smoke-push.json
-          key: smoke-push-${{ github.sha }}-${{ github.run_attempt }}
+          path: ~/smoke-push-${{ matrix.half }}.json
+          key: smoke-push-${{ matrix.half }}-${{ github.sha }}-${{ github.run_attempt }}
 
   pages:
     name: built pages and social cards
@@ -419,6 +425,7 @@ jobs:
       - *changed-puzzles
       - *smoke-setup
       - *push-passes
+      - *push-passes-1
       - *night-passes
       # The page build starts beside the index build: its puzzle list, the last build's pages and their store
       # need no index (30 s of what was 106 s in a row), and it waits for the index where it first reads it.
@@ -435,7 +442,7 @@ jobs:
           CT_INDEX_WAIT="until [ -e '$t/planned' ]; do sleep 0.1; done" \
             python3 tools/build_seo_pages.py --reuse-first --render-limit 4000 --first-ids "$t/first-ids" > "$t/pages.log" 2>&1 & pages=$!
           { until [ -e "$t/indexed" ]; do sleep 0.1; done
-            node tools/smoke_run.js plan --cache "$HOME/smoke-push.json,$HOME/smoke-night.json" --procs 4 --owed 15 --first "$t/changed-puzzles" > "$t/first-ids"
+            node tools/smoke_run.js plan --cache "$HOME/smoke-push-0.json,$HOME/smoke-push-1.json,$HOME/smoke-night.json" --procs 8 --owed 8 --first "$t/changed-puzzles" > "$t/first-ids"
             touch "$t/planned"; } > "$t/plan.log" 2>&1 & plan=$!
           # A half that fails stops the other, which would wait for it for ever.
           trap 'kill $pages $plan 2>/dev/null || true' EXIT
@@ -471,9 +478,9 @@ jobs:
       fail-fast: false   # a red shard must not hide a second one
       matrix:
         # GitHub runs 20 jobs at once, over all of the account's repos. A code push asks for these, this
-        # suite's other three, the fast tier's two and the deploy's two (four more
+        # suite's other four, the fast tier's three and the deploy's two (four more
         # when it checks every annotation). More shards here would only make some of them queue.
-        shard: [0, 1, 2, 3, 4, 5, 6]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8]
     timeout-minutes: 45
     defaults:
       run:
@@ -595,7 +602,7 @@ jobs:
   # (b31d65a5c28) left the alarm standing.
   tests-passed:
     name: tests-passed
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim   # one small core is enough, and it starts in 3 s, not 6 (lab, 22 Dec)
     needs: [generated, smoke, pages, test]
     if: always()
     timeout-minutes: 5

@@ -65,9 +65,15 @@ jobs:
       - &push-passes
         uses: actions/cache/restore@v5
         with:
-          path: ~/smoke-push.json
-          key: smoke-push-${{ github.sha }}
-          restore-keys: smoke-push-
+          path: ~/smoke-push-0.json
+          key: smoke-push-0-${{ github.sha }}
+          restore-keys: smoke-push-0-
+      - &push-passes-1
+        uses: actions/cache/restore@v5
+        with:
+          path: ~/smoke-push-1.json
+          key: smoke-push-1-${{ github.sha }}
+          restore-keys: smoke-push-1-
       - &night-passes
         uses: actions/cache/restore@v5
         with:
@@ -75,7 +81,7 @@ jobs:
           key: smoke-night-${{ github.sha }}
           restore-keys: smoke-night-
       - run: |
-          CT_FULL=1 node tools/smoke_run.js run "$RUNNER_TEMP/smoke" --cache "$HOME/smoke-push.json,$HOME/smoke-night.json" \
+          CT_FULL=1 node tools/smoke_run.js run "$RUNNER_TEMP/smoke" --cache "$HOME/smoke-push-0.json,$HOME/smoke-push-1.json,$HOME/smoke-night.json" \
             --procs 3 --owed 900 --shard ${{ matrix.shard }}/${{ strategy.job-total }}
       - uses: actions/upload-artifact@v6
         if: always()
@@ -102,6 +108,7 @@ jobs:
           python-version: ""
           node-version: "24"
       - *push-passes
+      - *push-passes-1
       - *night-passes
       - uses: actions/download-artifact@v7
         with:
@@ -110,7 +117,7 @@ jobs:
           merge-multiple: true
       - run: |
           mkdir -p results
-          node tools/smoke_run.js report results --slices 18 --cache "$HOME/smoke-push.json,$HOME/smoke-night.json" --save "$HOME/smoke-night.json"
+          node tools/smoke_run.js report results --slices 18 --cache "$HOME/smoke-push-0.json,$HOME/smoke-push-1.json,$HOME/smoke-night.json" --save "$HOME/smoke-night.json"
       - uses: actions/cache/save@v5
         if: always()
         with:

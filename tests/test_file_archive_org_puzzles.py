@@ -38,6 +38,10 @@ f.trove_solution_ocr.filed_words = lambda: frozenset()  # no repo answer vouches
 f.trove_solution_ocr.corpus_words = lambda: frozenset()
 f.trove_solution_ocr.filed_clues = lambda: {}
 f.issue_held = lambda *a, **k: False  # nor its filed Times puzzles for the made-up editions planned here on real dates (test_issue_held.py has the rule)
+import _held
+_held.keep(f)  # what the ~14k filed Times puzzles say of their dates is not parsed afresh each run
+import _solved   # the ink patches of the pages drawn below: the same every push (tests/_solved.py says what they are kept by)
+f.trove_grid.largest_component = _solved.keeping(f.trove_grid, "largest_component")
 import grid_ocr_cache as _goc
 _goc.FRAMED_CACHE = Path(os.environ["TMP"]) / "framed"  # crop framings kept by tests' crops stay in TMP
 import ocr_clues

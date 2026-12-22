@@ -110,7 +110,9 @@ ROWS_TABLE = ("CREATE TABLE IF NOT EXISTS rows(key TEXT PRIMARY KEY, val BLOB, d
 def _open():
     conn = sqlite3.connect(_store(), timeout=600)
     conn.execute("PRAGMA journal_mode=WAL")
-    conn.execute("PRAGMA synchronous=NORMAL")
+    # Under CI the machine is gone when the job is, and a sync there waited for the gigabytes the checkout and the
+    # caches had left unwritten (2.6 s for 259 rows). A process that dies loses nothing by it, only a machine that does.
+    conn.execute(f"PRAGMA synchronous={'OFF' if KEEP_NEWEST else 'NORMAL'}")
     conn.execute("PRAGMA journal_size_limit=268435456")  # a checkpointed -wal is cut back to 256MB
     conn.execute(ROWS_TABLE)
     return conn
