@@ -55,7 +55,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -509,22 +510,23 @@
      "op": "charade",
      "parts": [
       {
-       "words": "United Nations",
-       "at": 18,
-       "gives": "UN"
+       "words": "the United Nations",
+       "at": 14,
+       "gives": "UN",
+       "note": "UN is the usual abbreviation of the United Nations"
       },
       {
        "words": "owed",
        "at": 9,
        "gives": "DUE",
-       "note": "a sum that is due is owed"
+       "note": "a sum that is owed is due"
       }
      ]
     },
     "explanation": {
      "surface": "The world body is owed excessive sums by its members.",
-     "walkthrough": "The parts come in the opposite order to the clue: UN goes first.",
-     "definitionFit": "Both mean excessive: undue pressure is too much pressure."
+     "walkthrough": "The parts come in the opposite order to the clue.",
+     "definitionFit": "Both mean excessive: pressure or haste of this kind goes beyond what is proper."
     },
     "features": {
      "aptDefinition": false,
@@ -551,10 +553,58 @@
     ]
    },
    "solution": "PAYFREEZE",
-   "annotationWithheld": {
-    "why": "Clue held as \"At liberty at last in ti on when there's no more money available\": the OCR is garbled at 'in ti on', and only FREE (at liberty) can be read; the words giving PAY and ZE are missing.",
-    "clue": "At liberty at last in ti on when there's no more money available",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "when there's no more money available",
+      "at": 31,
+      "note": "the clue describes the situation, and the answer is the name for it"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in puts one part of the wordplay inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "taxation",
+       "at": 22,
+       "gives": "PAYE",
+       "note": "PAYE is Pay As You Earn, the British system of taking income tax from wages"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "At liberty",
+         "at": 0,
+         "gives": "FREE",
+         "note": "someone at liberty is free"
+        },
+        {
+         "words": "at last",
+         "at": 11,
+         "gives": "Z",
+         "note": "Z is the last letter of the alphabet"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finally escapes the taxman once the funds have run out.",
+     "walkthrough": "'At last' often means the final letter of a nearby word; here it is the final letter of the alphabet. PAYE, Pay As You Earn, is Britain's scheme for deducting income tax from wages.",
+     "definitionFit": "It is a period when employers or the government allow no rise in wages, so workers get no extra cash."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "liberty"
+    }
    }
   },
   {

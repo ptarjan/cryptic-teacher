@@ -77,7 +77,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -483,14 +484,76 @@
    },
    "length": 6,
    "clue": {
-    "text": "Henry splits it up with",
+    "text": "Henry splits it up with a Muse",
     "enumeration": "6"
    },
    "solution": "THALIA",
-   "annotationWithheld": {
-    "why": "'Henry splits it up with' is cut short: HAL in IT reversed, plus A, gives THALIA, but the end ('a' and the definition, perhaps 'Muse') is missing",
-    "clue": "Henry splits it up with",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Muse",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 19,
+       "note": "with means accompanied by, so another piece is added alongside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "splits",
+         "at": 6,
+         "note": "splitting something means coming between its parts, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "up",
+           "at": 16,
+           "note": "in a down answer, up means the letters are read from bottom to top"
+          }
+         ],
+         "parts": [
+          {
+           "words": "it",
+           "at": 13
+          }
+         ]
+        },
+        {
+         "words": "Henry",
+         "at": 0,
+         "gives": "HAL",
+         "note": "Hal is a familiar form of Henry, as with Shakespeare's Prince Hal"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Henry breaks off a relationship with a woman who inspires him.",
+     "walkthrough": "'Splits it up' reads as one phrase about a parting; its words do two separate jobs. The Muse is one of the nine Greek sister goddesses of the arts.",
+     "definitionFit": "In Greek myth she is the goddess who presides over comedy, one of nine sisters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "splits"
+    }
    }
   },
   {
