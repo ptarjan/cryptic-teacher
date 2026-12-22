@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -508,9 +509,9 @@
    },
    "solution": "DOZEN",
    "annotationWithheld": {
-    "why": "Clue held as just 'No.' (5): no wordplay or definition for DOZEN can be read from it; the clue appears cut short in the OCR.",
+    "why": "The scan prints 'No. 13 Baker Street? (5)', a sound cryptic definition (a baker's dozen is thirteen), but our text holds only 'No.' and the write gate refuses the full clue, taking its own '13 Baker' for another clue's number run in (SHAPE: 'holds a clue number and text'). Correct the clue text by hand, then hint it.",
     "clue": "No.",
-    "recheck": "the page scan is now shown"
+    "answer": "DOZEN"
    }
   },
   {
@@ -1119,9 +1120,37 @@
     "enumeration": "4"
    },
    "solution": "ONCE",
-   "annotationWithheld": {
-    "why": "No conceit without it (4): ONCE sits inside cONCEit, but neither 'No' nor 'without it' gives a sound hidden or deletion parse, and no definition for ONCE can be found.",
-    "clue": "No conceit without it"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "No",
+       "at": 0,
+       "note": "says that the longer word could not exist if these letters were lacking"
+      },
+      {
+       "text": "without it",
+       "at": 11,
+       "note": "tells you the answer is an essential part of the longer word, to be found inside its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "conceit",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Vanity always needs one particular ingredient.",
+     "walkthrough": "The clue sounds like a proverb about vanity, but it is literally about spelling. No word defines the answer: the whole clue is wordplay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "conceit"
+    }
    }
   },
   {
