@@ -38,7 +38,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -252,17 +253,54 @@
    },
    "length": 5,
    "clue": {
-    "text": "One in diplomancy",
+    "text": "One in diplomancy should be understood",
     "enumeration": "5",
     "asPrinted": [
      "diplomancy"
     ]
    },
    "solution": "TACIT",
-   "annotationWithheld": {
-    "why": "Held as 'One in diplomancy': I inside TACT gives TACIT, but no word defines it, so the clue looks cut short (its definition is missing).",
-    "clue": "One in diplomancy",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "should be understood",
+      "at": 18,
+      "note": "the adjective describes something that is understood, without needing to be stated"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 4,
+       "note": "in signals that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "diplomancy",
+       "at": 7,
+       "gives": "TACT",
+       "note": "diplomacy, printed here with a stray N, is tact"
+      },
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A member of the diplomatic world ought to make their meaning clear.",
+     "walkthrough": "'Understood' does not mean comprehended here: it means implied without being said. The page prints 'diplomancy' for 'diplomacy'.",
+     "definitionFit": "An agreement that nobody states aloud but everyone takes as read is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "understood"
+    }
    }
   },
   {
@@ -328,14 +366,55 @@
    },
    "length": 10,
    "clue": {
-    "text": "ing tight hair-style",
+    "text": "Rose, in a hot state, wearing tight hair-style",
     "enumeration": "10"
    },
    "solution": "FLORIBUNDA",
-   "annotationWithheld": {
-    "why": "Held as 'ing tight hair-style', cut short at the front: BUN goes inside FLORIDA, but the definition, the words for FLORIDA and most of the container indicator are missing.",
-    "clue": "ing tight hair-style",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rose",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in signals that one piece goes within another"
+      },
+      {
+       "text": "wearing",
+       "at": 22,
+       "note": "a wearer is wrapped round by what is worn, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a hot state",
+       "at": 9,
+       "gives": "FLORIDA",
+       "note": "Florida is a state of the USA known for its heat"
+      },
+      {
+       "words": "tight hair-style",
+       "at": 30,
+       "gives": "BUN",
+       "note": "a bun is hair wound into a tight coil at the back of the head"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman called Rose is flustered, with her hair scraped back.",
+     "walkthrough": "'Rose' looks like a woman's name and 'a hot state' like her temper; the state is an American one.",
+     "definitionFit": "This is a type of garden plant whose flowers grow in large clusters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "state"
+    }
    }
   },
   {

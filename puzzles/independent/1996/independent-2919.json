@@ -68,7 +68,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -148,14 +149,60 @@
    },
    "length": 7,
    "clue": {
-    "text": "doesn't stay on",
+    "text": "School head breaking rules doesn't stay on",
     "enumeration": "7"
    },
    "solution": "RESIGNS",
-   "annotationWithheld": {
-    "why": "Held as 'doesn't stay on' (7), starting in lower case: the opening words are missing, so half of the clue (probably a re-signs sense) cannot be annotated.",
-    "clue": "doesn't stay on",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "doesn't stay on",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "breaking",
+       "at": 12,
+       "note": "to break something is to split it open, so one piece cuts into another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rules",
+       "at": 21,
+       "gives": "REIGNS",
+       "note": "a monarch who rules reigns"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 7,
+         "note": "the head of a word is the letter at its front"
+        }
+       ],
+       "parts": [
+        {
+         "words": "School",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A head teacher who has flouted the regulations has to leave the job.",
+     "walkthrough": "'School head' looks like a head teacher and 'rules' like regulations; here 'rules' is a verb, what a monarch does.",
+     "definitionFit": "Someone who gives up a post leaves it rather than staying on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rules"
+    }
    }
   },
   {

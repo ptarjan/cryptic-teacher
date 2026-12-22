@@ -33,7 +33,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -507,14 +508,70 @@
    },
    "length": 6,
    "clue": {
-    "text": "Bachelor has to live in a er?",
+    "text": "Bachelor has to live in a ship of one known as Mother?",
     "enumeration": "6"
    },
    "solution": "ABBESS",
-   "annotationWithheld": {
-    "why": "Clue as held reads 'Bachelor has to live in a er?': the scan has lost letters before 'er' and the definition. Crossings A?B?S? suggest ABBESS (B + BE in A SS, 'a steamer'/'a liner'), but the definition and the word for SS are missing.",
-    "clue": "Bachelor has to live in a er?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one known as Mother",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "being in something means being enclosed by it, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 24
+        },
+        {
+         "words": "ship",
+         "at": 26,
+         "gives": "SS",
+         "note": "SS, short for steamship, stands for a ship"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Bachelor",
+         "at": 0,
+         "gives": "B",
+         "note": "B is the abbreviation for Bachelor in degrees such as BA"
+        },
+        {
+         "words": "to live",
+         "at": 13,
+         "gives": "BE",
+         "note": "to live is to be, in the sense of exist"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unmarried man must make his home on a vessel belonging to a person called Mother.",
+     "walkthrough": "'Mother' is a religious title here, not a parent or the name of a ship's owner.",
+     "definitionFit": "The head of a convent of nuns is addressed as Mother."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Mother"
+    }
    }
   },
   {
