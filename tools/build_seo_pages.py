@@ -3376,8 +3376,10 @@ def none_current(stored):
         nonlocal head
         if not rel.startswith("og/"):
             return _asset(rel) != url
+        if not head and not (ROOT / rel).exists():
+            return True     # the store is newer than the restored cards: page_key() misses for this page too
         if head is None:
-            cut = (ROOT / rel).exists() and (ROOT / rel).stat().st_size == card_heads.HEAD
+            cut = (ROOT / rel).stat().st_size == card_heads.HEAD
             head = _asset(rel).rpartition("?v=")[2] if cut else ""
         return url.rpartition("?v=")[2] != head if head else _asset(rel) != url
 

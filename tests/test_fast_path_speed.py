@@ -95,6 +95,10 @@ try:
                 assert b.none_current(cards), "every card's stamp moved"
                 assert len(set(read)) == asked_of, f"{size}-byte cards: read {read}"
                 assert not b.none_current({**cards, 3: ((("og/2.png", "og/2.png?v=2"),),)}), "one card is current"
+                # A puzzle filed after the cards were cached: its stored page names a card not on disk yet.
+                read.clear()
+                assert b.none_current({9: ((("og/9.png", "og/9.png?v=1"),),), **cards}), "a card not on disk counts as moved"
+                assert "og/9.png" not in read and len(set(read)) == asked_of, f"{size}-byte cards: read {read}"
         finally:
             b.ROOT = kept_root
 finally:
