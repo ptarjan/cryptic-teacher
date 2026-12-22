@@ -503,7 +503,9 @@ check("a run-together no word a letter off vouches is still parted (mirror)", "i
 check("a word's halves, once the next word is parted off, join as most readings print it",
       "imported originally by old",
       oc.agree("imported orig inallyby old", [mark("5 imported originally by old 6")] * 3)[0])
-check("halves most readings print apart stay apart (mirror)", "imported orig inally by old",
+check("halves most readings print apart stay apart (mirror)", "a red car pet by old",
+      oc.agree("a red car petby old", [mark("5 a red car pet by old 6")] * 2 + [mark("5 a red carpet by old 6")])[0])
+check("two halves that are no words join however many readings split them", "imported originally by old",
       oc.agree("imported orig inallyby old", [mark("5 imported orig inally by old 6")] * 2
                + [mark("5 imported originally by old 6")])[0])
 # times-1982-09-20, news-1974-11-01: a first letter read as a bracket the clue never closes.

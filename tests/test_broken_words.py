@@ -24,3 +24,8 @@ def test_blank_keeping_its_last_letter_stands_when_every_reading_sets_it():
     assert ocr_clues.suspect(text, printed=held) == []
     assert fa.held_strays(text, [text]) == []
     assert ocr_clues.suspect(text) == [("d,", "a stray letter")]
+
+
+if __name__ == "__main__":
+    import _calls
+    _calls.run(globals())

@@ -54,3 +54,8 @@ def test_unlinked_head():
                           {"number": 2, "clue": {"text": "And down Under it goes."}}]}
     texts = [e["clue"]["text"] for e in fa.unlinked_head(puzzle)["entries"]]
     assert texts == ["Only the blameless should.", "See 19", "And down Under it goes."]
+
+
+if __name__ == "__main__":
+    import _calls
+    _calls.run(globals())
