@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -946,14 +947,32 @@
    },
    "length": 7,
    "clue": {
-    "text": "Court proceedings make sense 7 21 soft soap",
+    "text": "Court proceedings make sense",
     "enumeration": "7"
    },
    "solution": "HEARING",
-   "annotationWithheld": {
-    "why": "Court proceedings make sense 7 21 soft soap (7): the clue as held carries stray matter ('7 21 soft soap') from 21-down; the double definition Court proceedings / sense is clear but the printed clue is garbled and no scan or reprint gives it.",
-    "clue": "Court proceedings make sense 7 21 soft soap",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Court proceedings",
+      "at": 0,
+      "meaning": "a session at which a judge listens to a case"
+     },
+     {
+      "text": "sense",
+      "at": 23,
+      "meaning": "one of the five senses, the one that uses the ears"
+     }
+    ],
+    "explanation": {
+     "surface": "What goes on at a trial turns out to be logical.",
+     "walkthrough": "'Make sense' reads as one phrase, being logical; cut it, and 'sense' alone is one of the five.",
+     "definitionFit": "A judge holds one to listen to a case, and it is also the faculty that the ears provide."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sense"
+    }
    }
   },
   {
