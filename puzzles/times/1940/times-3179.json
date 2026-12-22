@@ -15,8 +15,52 @@
   "gridOrigin": "reconstructed"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-22",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
+  "printed": {
+   "1-across": "SHIPSMANIFEST",
+   "2-down": "HERODOTUS",
+   "3-down": "POISE",
+   "4-down": "MAGENTA",
+   "5-down": "NERISSA",
+   "6-down": "FORMALIST",
+   "7-down": "SLANG",
+   "8-down": "STRABO",
+   "9-across": "HARBINGER",
+   "9-down": "HIRAM",
+   "10-across": "REACT",
+   "11-across": "RIDGE",
+   "12-across": "NOSTALGIA",
+   "13-across": "MATILDA",
+   "14-down": "LIGHTNING",
+   "15-across": "ARIOSTO",
+   "16-down": "SOLFERINO",
+   "17-across": "VISAGES",
+   "17-down": "VOLUME",
+   "18-down": "SHEBEEN",
+   "19-across": "CATALPA",
+   "19-down": "CARDIFF",
+   "20-down": "ANNAS",
+   "21-across": "LIGHTYEAR",
+   "23-across": "STERN",
+   "23-down": "SHEER",
+   "24-across": "MENAI",
+   "25-across": "EPIDEMICS",
+   "26-across": "MARGINOFERROR"
+  },
+  "looked": {
+   "22-down": {
+    "answer": "GUNGA",
+    "sure": 93,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -27,7 +71,7 @@
    },
    "length": 13,
    "clue": {
-    "text": "Document, — or what the erudite look-out man announced 'when he spotted the fleet (two words)",
+    "text": "Document, — or what the erudite look-out man announced when he spotted the fleet (two words)",
     "enumeration": "5,8",
     "separators": [
      {
@@ -36,7 +80,31 @@
      }
     ]
    },
-   "solution": "SHIPSMANIFEST"
+   "solution": "SHIPSMANIFEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Document",
+      "at": 0,
+      "meaning": "the paper listing a vessel's cargo for customs officers"
+     },
+     {
+      "text": "what the erudite look-out man announced when he spotted the fleet",
+      "at": 15,
+      "meaning": "a learned sailor's cry that vessels are plainly in view, using a bookish adjective for 'obvious'"
+     }
+    ],
+    "explanation": {
+     "surface": "A scholarly sailor on watch calls out that he has seen the fleet.",
+     "walkthrough": "An ordinary look-out would shout something shorter; this one is 'erudite', so he picks a Latinate adjective meaning clearly visible.",
+     "definitionFit": "One is a list of cargo carried at sea; the other is a pompous report that vessels are in sight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Document"
+    }
+   }
   },
   {
    "number": 2,
@@ -50,7 +118,40 @@
     "text": "He might show us the door",
     "enumeration": "9"
    },
-   "solution": "HERODOTUS"
+   "solution": "HERODOTUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might show",
+       "at": 3,
+       "note": "might show means the letters could be made to display something else, in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "us the door",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A surly host may be about to throw us out.",
+     "walkthrough": "The only definition is 'He': the man is the ancient Greek writer known as the Father of History.",
+     "definitionFit": "The pronoun points to a male person, here the Greek historian of the Persian Wars."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "show"
+    }
+   }
   },
   {
    "number": 3,
@@ -64,7 +165,35 @@
     "text": "Jack and Jill lost theirs",
     "enumeration": "5"
    },
-   "solution": "POISE"
+   "solution": "POISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jack and Jill lost theirs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Jack and Jill lost theirs",
+       "at": 0,
+       "note": "in the nursery rhyme the pair went up a hill, and he fell down and she came tumbling after, so think what goes when you topple"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The nursery-rhyme children have mislaid something belonging to them.",
+     "walkthrough": "The pail of water is the tempting thing to have lost, but the clue is about their tumble down the hill.",
+     "definitionFit": "Both children fell over, and to fall is to lose one's balance."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lost"
+    }
+   }
   },
   {
    "number": 4,
@@ -75,10 +204,33 @@
    },
    "length": 7,
    "clue": {
-    "enumeration": "7",
-    "missing": true
+    "text": "Battle of approximately the same colour as 16",
+    "enumeration": "7"
    },
-   "solution": "MAGENTA"
+   "solution": "MAGENTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Battle",
+      "at": 0,
+      "meaning": "a French and Sardinian victory over the Austrians in northern Italy in June 1859"
+     },
+     {
+      "text": "approximately the same colour as 16",
+      "at": 10,
+      "meaning": "a purplish-red dye, named in the same year as the fighting"
+     }
+    ],
+    "explanation": {
+     "surface": "A battle seems to have a colour, much like that of another clue.",
+     "walkthrough": "Two battles of the 1859 war in Italy gave their names to new aniline dyes of similar purplish-red shades.",
+     "definitionFit": "It is both an 1859 clash in Lombardy and a purplish-red shade named after it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "colour"
+    }
+   }
   },
   {
    "number": 5,
@@ -89,10 +241,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "Love me and leave me not ' was inscribed on herring",
+    "text": "Love me and leave me not ' was inscribed on her ring",
     "enumeration": "7"
    },
-   "solution": "NERISSA"
+   "solution": "NERISSA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Love me and leave me not ' was inscribed on her ring",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Love me and leave me not ' was inscribed on her ring",
+       "at": 0,
+       "note": "in The Merchant of Venice, a lady's maid gives her husband Gratiano a ring with this motto, and he gives it away"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman's ring carries a tender plea not to be deserted.",
+     "walkthrough": "It is a Shakespeare reference: Gratiano quotes the motto in Act 5 while excusing himself for parting with the ring.",
+     "definitionFit": "She is Portia's waiting-woman, who gave Gratiano the ring bearing those words."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -106,7 +284,28 @@
     "text": "Compile a catalogue",
     "enumeration": "9"
    },
-   "solution": "FORMALIST"
+   "solution": "FORMALIST",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "FORM A LIST",
+     "parts": [
+      {
+       "words": "Compile a catalogue",
+       "at": 0,
+       "note": "to compile is to put together, and a catalogue is an itemised record"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to draw up an inventory.",
+     "walkthrough": "No word here defines the answer, a stickler for rules and outward correctness; older Times clues sometimes gave wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -120,7 +319,45 @@
     "text": "Not quite so long in Scotland",
     "enumeration": "5"
    },
-   "solution": "SLANG"
+   "solution": "SLANG",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Not quite",
+         "at": 0,
+         "note": "not quite means falling short, so the end of the word is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "so",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "long in Scotland",
+       "at": 13,
+       "gives": "LANG",
+       "note": "lang is the Scots form of long, as in Auld Lang Syne"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is a little shorter north of the border.",
+     "walkthrough": "'Not quite so' reads as a comparison, but 'so' is a word to be cut short. Nothing in the clue defines the answer, informal vocabulary."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "so"
+    }
+   }
   },
   {
    "number": 8,
@@ -134,7 +371,59 @@
     "text": "The old fellow begins by turning the hospital upside down",
     "enumeration": "6"
    },
-   "solution": "STRABO"
+   "solution": "STRABO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fellow",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "begins by",
+       "at": 15,
+       "note": "begins by says that the result of the turning is what comes first"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning",
+         "at": 25,
+         "note": "turning means going round to face the other way, so the letters run in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the hospital",
+         "at": 33,
+         "gives": "BARTS",
+         "note": "Barts is the familiar name of St Bartholomew's Hospital in London"
+        }
+       ]
+      },
+      {
+       "words": "old",
+       "at": 4,
+       "gives": "O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly man starts by causing chaos on the wards.",
+     "walkthrough": "Barts is the everyday name of St Bartholomew's, a London hospital. 'Fellow' is a very loose definition: the man is a geographer of ancient Greece.",
+     "definitionFit": "He is a man, the Greek geographer who wrote around the time of Augustus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turning"
+    }
+   }
   },
   {
    "number": 9,
@@ -148,7 +437,52 @@
     "text": "Broken rib in wood",
     "enumeration": "9"
    },
-   "solution": "HARBINGER"
+   "solution": "HARBINGER",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in means one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wood",
+       "at": 14,
+       "gives": "HANGER",
+       "note": "a hanger is a wood on the side of a steep hill"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Broken",
+         "at": 0,
+         "note": "broken means no longer in its proper arrangement, so the letters are disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rib",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has cracked a bone while out among the trees.",
+     "walkthrough": "A hanger is an English word for a wood on a steep slope. Nothing in the clue defines the answer, a forerunner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wood"
+    }
+   }
   },
   {
    "number": 9,
@@ -162,7 +496,33 @@
     "text": "Maxim",
     "enumeration": "5"
    },
-   "solution": "HIRAM"
+   "solution": "HIRAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Maxim",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Maxim",
+       "at": 0,
+       "note": "read it as a surname: the American-born inventor of an early machine-gun, whose first name is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Maxim' looks like a word for a saying; it is Sir H. S. Maxim, who invented the Maxim machine-gun in the 1880s.",
+     "definitionFit": "It is the forename of the inventor who gave his surname to the Maxim gun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Maxim"
+    }
+   }
   },
   {
    "number": 10,
@@ -176,7 +536,35 @@
     "text": "Can one, if one avoids all stimulants ?",
     "enumeration": "5"
    },
-   "solution": "REACT"
+   "solution": "REACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Can one, if one avoids all stimulants ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Can one, if one avoids all stimulants ?",
+       "at": 0,
+       "note": "a stimulus is something that provokes a response, so ask what a person with no stimulus would be unable to do"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether life is possible without tea, coffee or alcohol.",
+     "walkthrough": "'Stimulants' suggests drink and drugs; take it as anything that provokes a response.",
+     "definitionFit": "A stimulus calls forth a response, so without any stimulant one could hardly respond."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stimulants"
+    }
+   }
   },
   {
    "number": 11,
@@ -190,7 +578,28 @@
     "text": "Pett or Vimy",
     "enumeration": "5"
    },
-   "solution": "RIDGE"
+   "solution": "RIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pett",
+      "at": 0,
+      "meaning": "William Pett is the start of the name of an English novelist of London life, who died in 1930; supply his surname"
+     },
+     {
+      "text": "Vimy",
+      "at": 8,
+      "meaning": "a height in northern France captured by Canadian troops in April 1917; supply the word that follows it"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Each name needs the same word after it: one makes a popular English author of the early 1900s, the other a First World War battlefield.",
+     "definitionFit": "The word completes both names, that of the novelist William Pett and that of the 1917 battlefield."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -204,7 +613,34 @@
     "text": "A gaol isn't in process of reconstruction",
     "enumeration": "9"
    },
-   "solution": "NOSTALGIA"
+   "solution": "NOSTALGIA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in process of reconstruction",
+       "at": 13,
+       "note": "reconstruction means building again from the same materials, so the letters are put together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A gaol isn't",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody denies that a prison is being rebuilt.",
+     "walkthrough": "Nothing in the clue defines the answer, a longing for the past; older Times clues sometimes gave wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reconstruction"
+    }
+   }
   },
   {
    "number": 13,
@@ -215,10 +651,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "She told lies and was' very nearly the death of her aunt, according to Mr. Belloc",
+    "text": "She told lies and was very nearly the death of her aunt, according to Mr. Belloc",
     "enumeration": "7"
    },
-   "solution": "MATILDA"
+   "solution": "MATILDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She told lies and was very nearly the death of her aunt, according to Mr. Belloc",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She told lies and was very nearly the death of her aunt, according to Mr. Belloc",
+       "at": 0,
+       "note": "Hilaire Belloc's Cautionary Tales for Children includes a girl whose dreadful lies are punished when her house burns down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mr Belloc gossips about a dishonest girl who almost killed a relative.",
+     "walkthrough": "In the poem, her aunt's effort to believe her 'very nearly killed her'. The girl later calls 'Fire!' in earnest and nobody comes.",
+     "definitionFit": "She is the lying girl in Hilaire Belloc's Cautionary Tales, who was burned to death."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -232,7 +694,33 @@
     "text": "Too unadvis'd, too sudden, Too like the (Shakespeare)",
     "enumeration": "9"
    },
-   "solution": "LIGHTNING"
+   "solution": "LIGHTNING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Too unadvis'd, too sudden, Too like the",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Too unadvis'd, too sudden, Too like the",
+       "at": 0,
+       "note": "Juliet says this to Romeo on the balcony, comparing their hasty vows to a flash in the sky that is gone before one can name it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone frets that a thing is happening rashly and far too fast.",
+     "walkthrough": "The clue is a Shakespeare line with its last word left blank, from Romeo and Juliet, Act 2 Scene 2.",
+     "definitionFit": "It completes Juliet's comparison: a flash in a storm is gone as suddenly as it comes."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -246,7 +734,33 @@
     "text": "His first name was Ludovico",
     "enumeration": "7"
    },
-   "solution": "ARIOSTO"
+   "solution": "ARIOSTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His first name was Ludovico",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His first name was Ludovico",
+       "at": 0,
+       "note": "an Italian poet of the Renaissance, author of the epic Orlando Furioso, bore this first name; give his surname"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone recalls what a man called Ludovico was known as.",
+     "walkthrough": "This is general knowledge: he lived from 1474 to 1533 and wrote at the court of Ferrara.",
+     "definitionFit": "It is the surname of Ludovico, the Italian poet who wrote Orlando Furioso."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -274,7 +788,34 @@
     "text": "Some men's, said Gratiano, \" do cream and mantle\"",
     "enumeration": "7"
    },
-   "solution": "VISAGES"
+   "solution": "VISAGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some men's, said Gratiano, \" do cream and mantle\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Some men's, said Gratiano, \" do cream and mantle\"",
+       "at": 0,
+       "note": "in The Merchant of Venice, Gratiano says there are men whose faces grow a film like a standing pond; supply his word for faces"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gratiano makes an odd remark about what certain men possess.",
+     "walkthrough": "In Act 1 Scene 1, 'cream' and 'mantle' are verbs meaning to become covered with scum, as still water does.",
+     "definitionFit": "Gratiano is speaking of faces, set in a solemn look to seem wise."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cream"
+    }
+   }
   },
   {
    "number": 17,
@@ -288,7 +829,30 @@
     "text": "Contents of a book",
     "enumeration": "6"
    },
-   "solution": "VOLUME"
+   "solution": "VOLUME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Contents",
+      "at": 0,
+      "meaning": "how much a vessel holds, its cubic capacity"
+     },
+     {
+      "text": "a book",
+      "at": 12,
+      "meaning": "one bound item on a library shelf, or one of a set"
+     }
+    ],
+    "explanation": {
+     "surface": "It seems to ask what lies between the covers.",
+     "walkthrough": "The phrase looks like a list of chapters; cut it at 'of' and there are two separate meanings.",
+     "definitionFit": "Cubic content is the space something holds, and a single bound work is known by the same word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Contents"
+    }
+   }
   },
   {
    "number": 18,
@@ -302,7 +866,35 @@
     "text": "Not a licensed house, though a barmaid forms part of the establishment",
     "enumeration": "7"
    },
-   "solution": "SHEBEEN"
+   "solution": "SHEBEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a licensed house, though a barmaid forms part of the establishment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a licensed house, though a barmaid forms part of the establishment",
+       "at": 0,
+       "note": "a place selling drink illegally, whose name also has in its middle Hebe, who poured the nectar for the Greek gods"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A house has no licence, yet employs a woman to serve behind the bar.",
+     "walkthrough": "Hebe was cupbearer to the Greek gods, so 'barmaid' is a cheeky name for her. She is only the middle of the word; the outer letters are not clued.",
+     "definitionFit": "It is an unlicensed drinking den, a word from Ireland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "barmaid"
+    }
+   }
   },
   {
    "number": 19,
@@ -316,7 +908,35 @@
     "text": "Feline and mountainous tree",
     "enumeration": "7"
    },
-   "solution": "CATALPA"
+   "solution": "CATALPA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feline and mountainous tree",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Feline and mountainous tree",
+       "at": 0,
+       "note": "a tree whose name opens with a household pet and goes on to a high Swiss peak"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tree appears to be both catlike and as big as a mountain.",
+     "walkthrough": "The adjectives describe the tree's name, not the tree: a pet and a peak stand side by side in it. The final A is not clued.",
+     "definitionFit": "It is an ornamental tree with heart-shaped leaves, also known as the Indian bean."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "mountainous"
+    }
+   }
   },
   {
    "number": 19,
@@ -330,7 +950,12 @@
     "text": "Scene of a recent Danish landing",
     "enumeration": "7"
    },
-   "solution": "CARDIFF"
+   "solution": "CARDIFF",
+   "annotationWithheld": {
+    "why": "Scene of a recent Danish landing: the clue turns on a news event of spring 1940 (the puzzle appeared on 1 May 1940), and that event has not been identified, so a hint could not say truthfully why the clue points to this city.",
+    "clue": "Scene of a recent Danish landing",
+    "answer": "CARDIFF"
+   }
   },
   {
    "number": 20,
@@ -344,7 +969,30 @@
     "text": "Priestly coppers",
     "enumeration": "5"
    },
-   "solution": "ANNAS"
+   "solution": "ANNAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Priestly",
+      "at": 0,
+      "meaning": "a high priest in the New Testament, father-in-law of Caiaphas, before whom Jesus was first brought"
+     },
+     {
+      "text": "coppers",
+      "at": 9,
+      "meaning": "small coins of British India, sixteen to the rupee"
+     }
+    ],
+    "explanation": {
+     "surface": "The police officers seem to have a clerical air.",
+     "walkthrough": "'Coppers' suggests policemen, but they are small change. 'Priestly' is loose: it points to a priest by name rather than describing him.",
+     "definitionFit": "One is the high priest in St John's Gospel; the others were low-value Indian coins."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coppers"
+    }
+   }
   },
   {
    "number": 21,
@@ -364,7 +1012,41 @@
      }
     ]
    },
-   "solution": "LIGHTYEAR"
+   "solution": "LIGHTYEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's very remote",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Here's a chance to make",
+       "at": 0,
+       "note": "a chance to make something says the letters can be turned into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hitler gay",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is an opportunity, though a slim one, of cheering up the Führer.",
+     "walkthrough": "'Remote' seems to describe the chance of cheering Hitler up in 1940; it is about distance in space. 'Gay' has its older sense of merry.",
+     "definitionFit": "It is an astronomical distance, about six million million miles, so anything that far off is remote indeed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "remote"
+    }
+   }
   },
   {
    "number": 22,
@@ -377,6 +1059,33 @@
    "clue": {
     "text": "Din",
     "enumeration": "5"
+   },
+   "solution": "GUNGA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Din",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Din",
+       "at": 0,
+       "note": "read it as a surname: Kipling's Indian water-carrier, who is a better man than the soldier telling the story; supply his other name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Din' looks like a word for a loud noise; it is the regimental water-carrier of Kipling's poem in Barrack-Room Ballads.",
+     "definitionFit": "It is the first name of the water-carrier Din in Kipling's poem."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Din"
+    }
    }
   },
   {
@@ -391,7 +1100,33 @@
     "text": "Another literary G.B.S.",
     "enumeration": "5"
    },
-   "solution": "STERN"
+   "solution": "STERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Another literary G.B.S.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Another literary G.B.S.",
+       "at": 0,
+       "note": "George Bernard Shaw was known by these initials; a novelist who signed herself G. B. had a surname with the same initial"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bernard Shaw appears to have a double in the world of letters.",
+     "walkthrough": "The usual G.B.S. is George Bernard Shaw. The other is Gladys Bronwyn, the English author of The Matriarch.",
+     "definitionFit": "The novelist who wrote The Matriarch shared the initials G.B.S. with Shaw."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -405,7 +1140,28 @@
     "text": "Pure and simple",
     "enumeration": "5"
    },
-   "solution": "SHEER"
+   "solution": "SHEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pure",
+      "at": 0,
+      "meaning": "utter or unmixed, as in pure nonsense"
+     },
+     {
+      "text": "simple",
+      "at": 9,
+      "meaning": "nothing more than, as in the simple truth or simple folly"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The stock phrase 'pure and simple' is cut in two, and each adjective has much the same sense.",
+     "definitionFit": "Both adjectives stress that something is utter and unmixed, as with luck or folly."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -419,7 +1175,36 @@
     "text": "Where humanity appears at its best",
     "enumeration": "5"
    },
-   "solution": "MENAI"
+   "solution": "MENAI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where",
+      "at": 0,
+      "note": "the word asks for a place, here the strait between Anglesey and the Welsh mainland"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "MEN AI",
+     "parts": [
+      {
+       "words": "humanity appears at its best",
+       "at": 6,
+       "note": "humanity is the human race, and the best is first-class, A1, with the figure one written as a capital I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somewhere, people show their finest qualities.",
+     "walkthrough": "A1, meaning first-rate, comes from the top rating for ships in Lloyd's Register. 'Where' is all the definition there is: a strait in north Wales.",
+     "definitionFit": "It is a place, the strait that separates Anglesey from mainland Wales."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Where"
+    }
+   }
   },
   {
    "number": 25,
@@ -433,7 +1218,35 @@
     "text": "Unwelcome visitations",
     "enumeration": "9"
    },
-   "solution": "EPIDEMICS"
+   "solution": "EPIDEMICS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unwelcome visitations",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unwelcome visitations",
+       "at": 0,
+       "note": "a visitation can be an affliction, such as plague, that descends on a whole community"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tiresome guests keep turning up at the door.",
+     "walkthrough": "'Visitations' suggests callers who outstay their welcome; it has its older sense of an outbreak of disease.",
+     "definitionFit": "Widespread outbreaks of disease were once called visitations, and nobody wants one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "visitations"
+    }
+   }
   },
   {
    "number": 26,
@@ -444,7 +1257,7 @@
    },
    "length": 13,
    "clue": {
-    "text": "It's seldom safe to leave'this out of one's calculations (three words)",
+    "text": "It's seldom safe to leave this out of one's calculations (three words)",
     "enumeration": "6,2,5",
     "separators": [
      {
@@ -457,7 +1270,32 @@
      }
     ]
    },
-   "solution": "MARGINOFERROR"
+   "solution": "MARGINOFERROR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's seldom safe to leave this out of one's calculations",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's seldom safe to leave this out of one's calculations",
+       "at": 0,
+       "note": "a careful reckoner allows for being slightly wrong, so think of the name for that allowance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cautious person warns against forgetting something when doing sums.",
+     "definitionFit": "It is the allowance made for mistakes, which a prudent person builds into any estimate."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
