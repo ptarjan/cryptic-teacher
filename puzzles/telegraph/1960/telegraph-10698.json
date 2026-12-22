@@ -15,8 +15,50 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-22",
+  "check": "28 entries, 60 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
+  "printed": {
+   "1-across": "SUBSCRIPTION",
+   "1-down": "SPANNER",
+   "2-down": "BEEHIVE",
+   "3-down": "CASSEROLE",
+   "4-down": "INSET",
+   "5-down": "TAMBOUR",
+   "6-down": "OCTOPOD",
+   "7-down": "THECONTINENT",
+   "8-across": "HEATERS",
+   "9-across": "SEMITES",
+   "10-down": "STRONGMINDED",
+   "11-across": "CONFINE",
+   "12-across": "TROOPER",
+   "13-across": "NERVE",
+   "14-across": "OXFORDDON",
+   "15-down": "FITTEDOUT",
+   "16-across": "INTERSECT",
+   "18-down": "RISSOLE",
+   "19-across": "BLOOM",
+   "19-down": "BRAVADO",
+   "20-down": "ORIGINS",
+   "21-across": "EXPOSED",
+   "22-down": "DWELT",
+   "23-across": "ELATION",
+   "24-across": "TWOSOME",
+   "25-across": "OPALINE",
+   "26-across": "ATTESTATIONS"
+  },
+  "looked": {
+   "17-down": {
+    "answer": "TOPBOOT",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +72,31 @@
     "text": "Underwriting a membership fee?",
     "enumeration": "12"
    },
-   "solution": "SUBSCRIPTION"
+   "solution": "SUBSCRIPTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Underwriting",
+      "at": 0,
+      "meaning": "taken literally, writing placed under something, such as a signature at the foot of a document"
+     },
+     {
+      "text": "a membership fee",
+      "at": 13,
+      "meaning": "the regular payment that keeps someone in a club or society"
+     }
+    ],
+    "explanation": {
+     "surface": "A financier guarantees the cost of joining a club.",
+     "walkthrough": "'Underwriting' sounds like insurance or finance; take it literally, from the Latin for 'under' and 'writing'.",
+     "definitionFit": "Signing beneath a text is the word's literal Latin sense, and club dues are its everyday one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Underwriting"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +110,31 @@
     "text": "Maybe a bridge, undoubtedly a turner",
     "enumeration": "7"
    },
-   "solution": "SPANNER"
+   "solution": "SPANNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Maybe a bridge",
+      "at": 0,
+      "meaning": "a bridge reaches across a river from bank to bank"
+     },
+     {
+      "text": "undoubtedly a turner",
+      "at": 16,
+      "meaning": "a hand tool that turns nuts and bolts"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone wonders about a bridge but is sure about a lathe worker.",
+     "walkthrough": "'Maybe' marks the invented sense, something that spans, and 'undoubtedly' the real one, the British name for a wrench.",
+     "definitionFit": "A bridge reaches across a gap, and the British name for a wrench is a tool that turns nuts."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "turner"
+    }
+   }
   },
   {
    "number": 2,
@@ -64,7 +154,34 @@
      }
     ]
    },
-   "solution": "BEEHIVE"
+   "solution": "BEEHIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swarms may fly from it when it is robbed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Swarms may fly from it when it is robbed",
+       "at": 0,
+       "note": "the swarms are insects and the robbery is the taking of their honey"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Crowds flee from a place such as a bank during a raid.",
+     "walkthrough": "'Robbed' suggests a bank and a panicking crowd; the loot here is honey.",
+     "definitionFit": "Insects pour out of their home when someone takes the honey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "robbed"
+    }
+   }
   },
   {
    "number": 3,
@@ -78,7 +195,56 @@
     "text": "Loser is confused in case it is to be eaten",
     "enumeration": "9"
    },
-   "solution": "CASSEROLE"
+   "solution": "CASSEROLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it is to be eaten",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in tells you that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "case",
+       "at": 21
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is confused",
+         "at": 6,
+         "note": "something confused is muddled, so the letters are put into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Loser",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beaten player is unsure whether he has to eat something.",
+     "walkthrough": "'In case' reads as one phrase meaning 'lest'; split it, and 'case' is simply a word to put letters into.",
+     "definitionFit": "A stew cooked slowly in the oven is something for the dinner table."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "case"
+    }
+   }
   },
   {
    "number": 4,
@@ -92,7 +258,42 @@
     "text": "Not bound (from the bookmaker's standpoint) to be one of the clique?",
     "enumeration": "5"
    },
-   "solution": "INSET"
+   "solution": "INSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not bound (from the bookmaker's standpoint)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to be one of",
+       "at": 44,
+       "gives": "IN",
+       "note": "someone who is one of a group is in it"
+      },
+      {
+       "words": "the clique",
+       "at": 57,
+       "gives": "SET",
+       "note": "a set is an exclusive social group"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A betting man thinks somebody is not certain to belong to the group.",
+     "walkthrough": "'Bookmaker' suggests betting, but here it is someone who makes books, and 'bound' is about binding pages.",
+     "definitionFit": "An extra leaf slipped between the pages of a book is loose, not stitched with the others."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bookmaker's"
+    }
+   }
   },
   {
    "number": 5,
@@ -106,7 +307,56 @@
     "text": "A doctor breaks the journey to get a drum",
     "enumeration": "7"
    },
-   "solution": "TAMBOUR"
+   "solution": "TAMBOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a drum",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "breaks",
+       "at": 9,
+       "note": "to break something is to split it open, so one piece interrupts another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the journey",
+       "at": 16,
+       "gives": "TOUR",
+       "note": "a tour is a journey round several places"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "doctor",
+         "at": 2,
+         "gives": "MB",
+         "note": "MB is Bachelor of Medicine, a British doctor's degree"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A physician stops off on his travels to buy a musical instrument.",
+     "definitionFit": "It is the French word for the percussion instrument, and the tambourine is its small relative."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "breaks"
+    }
+   }
   },
   {
    "number": 6,
@@ -120,7 +370,35 @@
     "text": "An eight-footer who has half a month's start",
     "enumeration": "7"
    },
-   "solution": "OCTOPOD"
+   "solution": "OCTOPOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An eight-footer who has half a month's start",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An eight-footer who has half a month's start",
+       "at": 0,
+       "note": "the footer has eight feet and is not eight feet tall; the word also begins as the name of the tenth month does, for about half that name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A giant sets off a fortnight ahead of everyone else.",
+     "walkthrough": "'Half a month's start' is a nudge about the first four letters, which also open 'October'. The clue has no wordplay for the last three, so the definition must supply them.",
+     "definitionFit": "A sea creature with eight arms, counted as feet, belongs to this animal group."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "eight-footer"
+    }
+   }
   },
   {
    "number": 7,
@@ -140,7 +418,35 @@
      }
     ]
    },
-   "solution": "THECONTINENT"
+   "solution": "THECONTINENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Definitely Europe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Definitely Europe",
+       "at": 0,
+       "note": "'Definitely' points to the definite article, which turns a general word for a land mass into the British name for mainland Europe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is quite sure that the place is Europe.",
+     "walkthrough": "'Definitely' looks like 'certainly', but it hints at the definite article. The British use this phrase for mainland Europe as distinct from Britain.",
+     "definitionFit": "Britons call the European mainland by this name, always with its definite article."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Definitely"
+    }
+   }
   },
   {
    "number": 8,
@@ -154,7 +460,35 @@
     "text": "They are often turned on in railway carriages, mostly diners",
     "enumeration": "7"
    },
-   "solution": "HEATERS"
+   "solution": "HEATERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are often turned on in railway carriages",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "H EATERS",
+     "parts": [
+      {
+       "words": "mostly diners",
+       "at": 47,
+       "note": "diners are people having a meal, and that word makes up most of the answer, all but its opening letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Passengers in the dining car are the ones who get excited on a train.",
+     "walkthrough": "'Mostly' says that the word for diners fills most of the answer; the clue leaves the opening H for the definition to supply.",
+     "definitionFit": "Passengers switch these appliances on to warm a cold train compartment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turned"
+    }
+   }
   },
   {
    "number": 9,
@@ -168,7 +502,40 @@
     "text": "Trouble it seems for some who are no strangers to it",
     "enumeration": "7"
    },
-   "solution": "SEMITES"
+   "solution": "SEMITES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some who are no strangers to it",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Trouble",
+       "at": 0,
+       "note": "to trouble something is to disturb it, so the letters are upset into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it seems",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain people seem to be used to having a hard time.",
+     "walkthrough": "The 'it' of the definition points back to 'Trouble', so that word colours the definition as well as signalling the wordplay.",
+     "definitionFit": "Jewish people, among others in this group, have known much persecution in their history."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Trouble"
+    }
+   }
   },
   {
    "number": 10,
@@ -188,7 +555,35 @@
      }
     ]
    },
-   "solution": "STRONGMINDED"
+   "solution": "STRONGMINDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Will can't be weak if he is!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Will can't be weak if he is!",
+       "at": 0,
+       "note": "Will looks like a man's name, but it is also willpower, which is firm in a determined person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man named William could not possibly be feeble.",
+     "walkthrough": "The capital W at the start of the clue disguises an ordinary noun: this is willpower, not William.",
+     "definitionFit": "A determined person has firm willpower, so that person's resolve is never feeble."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Will"
+    }
+   }
   },
   {
    "number": 11,
@@ -202,7 +597,41 @@
     "text": "Study the penalty and limit",
     "enumeration": "7"
    },
-   "solution": "CONFINE"
+   "solution": "CONFINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "limit",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Study",
+       "at": 0,
+       "gives": "CON",
+       "note": "to con is an old word meaning to study or learn by heart"
+      },
+      {
+       "words": "the penalty",
+       "at": 6,
+       "gives": "FINE",
+       "note": "a fine is a sum paid as a penalty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to look closely at a punishment and its maximum.",
+     "walkthrough": "'Penalty and limit' reads like one legal phrase; the last word stands apart, as a verb.",
+     "definitionFit": "To keep something within bounds is to restrict it, which both verbs express."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "limit"
+    }
+   }
   },
   {
    "number": 12,
@@ -216,7 +645,58 @@
     "text": "The soldier to report back about nothing",
     "enumeration": "7"
    },
-   "solution": "TROOPER"
+   "solution": "TROOPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The soldier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 27,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 22,
+         "note": "back tells you to read letters in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "report",
+         "at": 15
+        }
+       ]
+      },
+      {
+       "words": "nothing",
+       "at": 33,
+       "gives": "O",
+       "note": "O looks like a zero, or nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A serviceman must return and say that there is no news.",
+     "walkthrough": "'Report back about nothing' is a natural phrase, but 'back' and 'about' are two separate instructions.",
+     "definitionFit": "A cavalryman or a private in an armoured regiment holds this rank."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 13,
@@ -230,7 +710,35 @@
     "text": "Those who lose it nevertheless feel danger",
     "enumeration": "5"
    },
-   "solution": "NERVE"
+   "solution": "NERVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Those who lose it nevertheless feel danger",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Those who lose it nevertheless feel danger",
+       "at": 0,
+       "note": "a paradox: the thing lost is courage, yet the same word names a fibre that carries feeling, so losing it ought to stop you feeling anything"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People who have mislaid something still sense that they are at risk.",
+     "walkthrough": "The clue plays the bodily sense, a fibre that lets you feel, against the idiom for having your courage fail.",
+     "definitionFit": "Someone whose courage fails is very much aware of peril, though the lost thing sounds like the means of sensation."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "feel"
+    }
+   }
   },
   {
    "number": 14,
@@ -250,7 +758,57 @@
      }
     ]
    },
-   "solution": "OXFORDDON"
+   "solution": "OXFORDDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He may instruct one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 42,
+       "note": "in tells you that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a university shortly",
+       "at": 45,
+       "gives": "OXON",
+       "note": "Oxon is the short form of Oxford, used after its degrees, from the Latin Oxonia"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "for",
+         "at": 20
+        },
+        {
+         "words": "a divinity degree",
+         "at": 24,
+         "gives": "DD",
+         "note": "DD is the abbreviation for Doctor of Divinity"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tutor will soon be preparing a student for a theology qualification.",
+     "walkthrough": "'Shortly' looks like 'soon', but it asks for the university's abbreviated name. 'For' goes in as it stands.",
+     "definitionFit": "A tutor at that ancient English university teaches students, often one at a time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shortly"
+    }
+   }
   },
   {
    "number": 15,
@@ -270,7 +828,31 @@
      }
     ]
    },
-   "solution": "FITTEDOUT"
+   "solution": "FITTEDOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Furnished",
+      "at": 0,
+      "meaning": "supplied with everything needed, as a ship or an expedition is"
+     },
+     {
+      "text": "but apparently didn't correspond to the interior",
+      "at": 11,
+      "meaning": "taken word by word, something that matched the exterior and not the interior"
+     }
+    ],
+    "explanation": {
+     "surface": "The furniture in a home did not suit the rooms.",
+     "walkthrough": "'Apparently' warns that the second half takes the phrase literally: it corresponded, but on the wrong side.",
+     "definitionFit": "An equipped ship has been supplied with its gear, and literally the words suggest matching the exterior only."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "correspond"
+    }
+   }
   },
   {
    "number": 16,
@@ -284,7 +866,40 @@
     "text": "Divide to bury a religious denomination",
     "enumeration": "9"
    },
-   "solution": "INTERSECT"
+   "solution": "INTERSECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Divide",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "bury",
+       "at": 10,
+       "gives": "INTER",
+       "note": "to inter is to place a body in the ground"
+      },
+      {
+       "words": "a religious denomination",
+       "at": 15,
+       "gives": "SECT",
+       "note": "a sect is a religious group or branch"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People split up in order to hold a church's funeral.",
+     "definitionFit": "A line that cuts across an area splits it into parts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bury"
+    }
+   }
   },
   {
    "number": 17,
@@ -303,6 +918,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "TOPBOOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The highest product of the cobbler's art?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The highest product of the cobbler's art?",
+       "at": 0,
+       "note": "'highest' is about how far up the leg the footwear reaches, as well as about quality"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shoemaker's finest masterpiece is being praised.",
+     "walkthrough": "'Highest' sounds like praise for craftsmanship, but it is a matter of height on the leg.",
+     "definitionFit": "This tall item of riding footwear reaches nearly to the knee, and its name suggests the uppermost position."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "highest"
+    }
    }
   },
   {
@@ -317,7 +961,42 @@
     "text": "Another loser is confused, and this too is to be eaten",
     "enumeration": "7"
    },
-   "solution": "RISSOLE"
+   "solution": "RISSOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this too is to be eaten",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "confused",
+       "at": 17,
+       "note": "something confused is muddled, so the letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Another loser is",
+       "at": 0,
+       "gives": "LOSERIS",
+       "note": "the letters are those of 'loser is'; 'another' only says that this same trick has been used before in the puzzle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A second beaten player is puzzled, and something else must be eaten.",
+     "walkthrough": "'Another' and 'too' look back to a clue elsewhere in the puzzle that muddles the same first word.",
+     "definitionFit": "A fried cake of minced meat, a British chip-shop favourite, is a dish for eating."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "loser"
+    }
+   }
   },
   {
    "number": 19,
@@ -331,7 +1010,30 @@
     "text": "The whole flower to be seen on the outer part of the fruit",
     "enumeration": "5"
    },
-   "solution": "BLOOM"
+   "solution": "BLOOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The whole flower",
+      "at": 0,
+      "meaning": "the blossom of a plant, petals and all"
+     },
+     {
+      "text": "to be seen on the outer part of the fruit",
+      "at": 17,
+      "meaning": "the powdery coating on the skin of a fresh grape or plum"
+     }
+    ],
+    "explanation": {
+     "surface": "A complete blossom is visible on the skin of a piece of fruit.",
+     "walkthrough": "It reads as one botanical picture, but the second half is about the pale dusty film on a grape or plum.",
+     "definitionFit": "It names a blossom, and also the delicate powdery film on grapes and plums."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flower"
+    }
+   }
   },
   {
    "number": 19,
@@ -345,7 +1047,48 @@
     "text": "Display that, without a penny, could be well done!",
     "enumeration": "7"
    },
-   "solution": "BRAVADO"
+   "solution": "BRAVADO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Display",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "that, without",
+       "at": 8,
+       "note": "without can mean outside, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "could be well done",
+       "at": 31,
+       "gives": "BRAVO",
+       "note": "bravo is a shout meaning 'well done'"
+      },
+      {
+       "words": "a penny",
+       "at": 22,
+       "gives": "AD",
+       "note": "a is used as it stands, and D is the old British abbreviation for a penny, from the Latin denarius"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A show put on with no money might still be a success.",
+     "walkthrough": "It also reads the other way: remove 'a penny' from the answer and a cry of 'well done' is left. Before 1971 a British penny was written 'd'.",
+     "definitionFit": "A swaggering show of boldness is put on for others to see."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 20,
@@ -359,7 +1102,40 @@
     "text": "Signior is disposed to discover his? Then he'd better consult a genealogist",
     "enumeration": "7"
    },
-   "solution": "ORIGINS"
+   "solution": "ORIGINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to discover his? Then he'd better consult a genealogist",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is disposed",
+       "at": 8,
+       "note": "disposed can mean arranged or set out, so the letters are given a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Signior",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Italian gentleman wants to trace something and is sent to a family historian.",
+     "walkthrough": "'Is disposed to' looks like 'is inclined to'; here 'disposed' has its older sense of 'arranged'.",
+     "definitionFit": "A family historian traces a person's ancestry, showing where that person came from."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disposed"
+    }
+   }
   },
   {
    "number": 21,
@@ -373,7 +1149,29 @@
     "text": "Discovered and brought to light",
     "enumeration": "7"
    },
-   "solution": "EXPOSED"
+   "solution": "EXPOSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Discovered",
+      "at": 0,
+      "meaning": "found out, as a culprit or a fraud may be"
+     },
+     {
+      "text": "brought to light",
+      "at": 15,
+      "meaning": "revealed or made public, as a scandal may be"
+     }
+    ],
+    "explanation": {
+     "surface": "Something hidden has been found and shown to everyone.",
+     "walkthrough": "Two near-synonyms sit side by side, and each defines the answer alone.",
+     "definitionFit": "A fraud that is found out, or revealed to the public, has been unmasked."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -387,7 +1185,33 @@
     "text": "\" She — among the untrodden ways\" (Wordsworth)",
     "enumeration": "5"
    },
-   "solution": "DWELT"
+   "solution": "DWELT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She — among the untrodden ways\" (Wordsworth)",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She — among the untrodden ways\" (Wordsworth)",
+       "at": 2,
+       "note": "a quotation with one word missing: the dash stands for a verb meaning 'lived'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wordsworth describes a woman living in a remote place.",
+     "walkthrough": "This is a quotation to complete, with no wordplay: it is the first line of one of Wordsworth's 'Lucy' poems.",
+     "definitionFit": "The missing verb says that Lucy lived in a lonely place beside the springs of Dove."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -401,7 +1225,69 @@
     "text": "A joyous feeling, and without its return there would still be nought in elan",
     "enumeration": "7"
    },
-   "solution": "ELATION"
+   "solution": "ELATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A joyous feeling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 69,
+       "note": "in tells you that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "elan",
+       "at": 72
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "return",
+           "at": 34,
+           "note": "a return is a journey back, so letters are read in the opposite direction"
+          }
+         ],
+         "parts": [
+          {
+           "words": "without its",
+           "at": 22,
+           "gives": "IT",
+           "note": "'its' is the word 'it' with a possessive ending, and only 'it' is used; 'without' says that taking this piece away leaves the rest of the wordplay standing"
+          }
+         ]
+        },
+        {
+         "words": "there would still be nought",
+         "at": 41,
+         "gives": "O",
+         "note": "nought is zero, written as O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "If happiness did not come back, there would be nothing left in high spirits.",
+     "walkthrough": "The setter also means it in reverse: take the turned 'it' away and what remains is O in 'elan'.",
+     "definitionFit": "Great happiness or high spirits is what the word describes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
+   }
   },
   {
    "number": 24,
@@ -415,7 +1301,48 @@
     "text": "A pair of Warrant Officers in the book",
     "enumeration": "7"
    },
-   "solution": "TWOSOME"
+   "solution": "TWOSOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A pair",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "note": "in tells you that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the book",
+       "at": 30,
+       "gives": "TOME",
+       "note": "a tome is a book, especially a large one"
+      },
+      {
+       "words": "Warrant Officers",
+       "at": 10,
+       "gives": "WOS",
+       "note": "WO is the abbreviation for Warrant Officer, so more than one are WOs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two senior soldiers appear in a volume.",
+     "walkthrough": "'A pair of Warrant Officers' reads as one phrase, but the first two words define the answer and only the rank goes into the wordplay.",
+     "definitionFit": "Two people together, such as a couple, are described by this word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pair"
+    }
+   }
   },
   {
    "number": 25,
@@ -429,7 +1356,54 @@
     "text": "Ring father with what the operator will give you like a real gem",
     "enumeration": "7"
    },
-   "solution": "OPALINE"
+   "solution": "OPALINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like a real gem",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 12,
+       "note": "with joins one piece to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ring",
+       "at": 0,
+       "gives": "O",
+       "note": "the letter O is shaped like a ring"
+      },
+      {
+       "words": "father",
+       "at": 5,
+       "gives": "PA",
+       "note": "pa is an informal word for father"
+      },
+      {
+       "words": "what the operator will give you",
+       "at": 17,
+       "gives": "LINE",
+       "note": "a telephone operator connects you by giving you a line"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Telephone Dad, and the operator will be an absolute treasure.",
+     "walkthrough": "'Ring father' sounds like a phone call, helped along by the operator, but 'Ring' is only a shape.",
+     "definitionFit": "The adjective describes the milky, shifting colours of a particular precious stone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ring"
+    }
+   }
   },
   {
    "number": 26,
@@ -443,7 +1417,34 @@
     "text": "They may provide evidences at trial for a start",
     "enumeration": "12"
    },
-   "solution": "ATTESTATIONS"
+   "solution": "ATTESTATIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They may provide evidences at trial for a start",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They may provide evidences at trial for a start",
+       "at": 0,
+       "note": "sworn statements are offered in court as proof; 'at trial for a start' also hints that the word opens with 'at' and a synonym of 'trial'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Witnesses are the first to give proof when a case opens in court.",
+     "walkthrough": "'For a start' is a nudge about the opening letters: 'at', then TEST for 'trial'. The clue gives no wordplay for the remaining letters, so the definition must supply them.",
+     "definitionFit": "Formal declarations that something is true can serve as proof in a court case."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "start"
+    }
+   }
   }
  ]
 }
