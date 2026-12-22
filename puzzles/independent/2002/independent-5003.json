@@ -29,7 +29,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -370,14 +371,93 @@
    },
    "length": 7,
    "clue": {
-    "text": "New article full of scope",
+    "text": "New article full of scope mostly about island nation",
     "enumeration": "7"
    },
    "solution": "NAMIBIA",
-   "annotationWithheld": {
-    "why": "Clue as held: 'New article full of scope'. The crossings N-M-B-A give NAMIBIA, but no word of the clue as held defines it and no wordplay builds it, so the clue looks garbled or cut short in the scan.",
-    "clue": "New article full of scope",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "nation",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "full of",
+       "at": 12,
+       "note": "something full of a thing has that thing inside it, so one part holds the rest"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "New",
+         "at": 0,
+         "gives": "N"
+        },
+        {
+         "words": "article",
+         "at": 4,
+         "gives": "A",
+         "note": "a is the indefinite article"
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 33,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "mostly",
+           "at": 26,
+           "note": "mostly means not entirely, so the final letter of a word is dropped"
+          }
+         ],
+         "parts": [
+          {
+           "words": "scope",
+           "at": 20,
+           "gives": "AMBIT",
+           "note": "ambit means the range or extent of something"
+          },
+          {
+           "gives": "T"
+          }
+         ]
+        },
+        {
+         "words": "island",
+         "at": 39,
+         "gives": "I",
+         "note": "I is the abbreviation for island on maps"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fresh piece of journalism covers a country surrounded by sea.",
+     "walkthrough": "'Island nation' runs together on the surface, but the country is not an island at all, so the two words must be split.",
+     "definitionFit": "This is a country in south-west Africa, independent since 1990."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
    }
   },
   {
@@ -891,14 +971,55 @@
    },
    "length": 5,
    "clue": {
-    "text": "Say demand for payment need is a gentle reminder",
+    "text": "Say demand for payment should be rejected — all you need is a gentle reminder",
     "enumeration": "5"
    },
    "solution": "NUDGE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Say demand for payment need is a gentle reminder'. NUDGE is EG (say) + DUN (demand for payment) reversed, but the reversal indicator is lost: 'need' is an OCR misreading of a word that cannot be recovered within three letters.",
-    "clue": "Say demand for payment need is a gentle reminder",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a gentle reminder",
+      "at": 60
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "should be rejected",
+       "at": 23,
+       "note": "to reject is to throw back, so what has been built is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Say",
+         "at": 0,
+         "gives": "EG",
+         "note": "say can mean for example, which is abbreviated to eg"
+        },
+        {
+         "words": "demand for payment",
+         "at": 4,
+         "gives": "DUN",
+         "note": "a dun is a demand for money that is owed"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody wants a bill turned down, as a polite prompt would do.",
+     "walkthrough": "'Say' looks like an order to speak up, but it introduces an example.",
+     "definitionFit": "A light push with the elbow, real or figurative, prompts someone to remember something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Say"
+    }
    }
   },
   {

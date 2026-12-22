@@ -56,7 +56,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1448,14 +1449,50 @@
    },
    "length": 4,
    "clue": {
-    "text": "It would fit one kind of boy tea to",
+    "text": "It would fit one kind of boy to a T",
     "enumeration": "4"
    },
    "solution": "EDDY",
-   "annotationWithheld": {
-    "why": "Held as 'It would fit one kind of boy tea to': the end is garbled by OCR. The idea is EDDY fitting a Teddy boy 'to a T', but the printed wording is lost.",
-    "clue": "It would fit one kind of boy tea to",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "It would fit",
+       "at": 0,
+       "note": "the entry is what has to be joined on to finish a longer word, so the entry is that word less a piece"
+      },
+      {
+       "text": "to",
+       "at": 29,
+       "note": "to marks what the entry is attached to, the piece that has to come off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one kind of boy",
+       "at": 13,
+       "gives": "TEDDY",
+       "note": "a Teddy boy was a British youth of the 1950s who wore Edwardian-style clothes"
+      },
+      {
+       "words": "a T",
+       "at": 32,
+       "gives": "T",
+       "note": "this is simply the letter T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some garment would suit a certain sort of lad perfectly.",
+     "walkthrough": "'To a T' normally means perfectly, but here the T is a real letter that the entry must be fitted to. Teddy boys were a British youth fashion of the 1950s. No word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "T"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -121,14 +122,37 @@
    },
    "length": 3,
    "clue": {
-    "text": "Quotation from The Winter's Tale \"",
+    "text": "Quotation from \"The Winter's Tale\"",
     "enumeration": "3"
    },
    "solution": "WIN",
-   "annotationWithheld": {
-    "why": "Clue held as 'Quotation from The Winter's Tale \"' with a stray quote mark: the quotation itself, which would define WIN, is missing from the OCR and no other print was found.",
-    "clue": "Quotation from The Winter's Tale \"",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Quotation from",
+       "at": 0,
+       "note": "a quotation is an extract, so a run of letters is lifted from the title"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The Winter's Tale",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A line is borrowed from a Shakespeare play.",
+     "walkthrough": "It sends you hunting for a line of Shakespeare, but the extract comes from the title itself. As in some older Times clues, no word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Quotation"
+    }
    }
   },
   {
@@ -757,9 +781,30 @@
     "enumeration": "9"
    },
    "solution": "LAUGHABLE",
-   "annotationWithheld": {
-    "why": "Clue held as 'A huge ball (anag.)': the anagram of A HUGE BALL gives the letters but no clue word defines LAUGHABLE.",
-    "clue": "A huge ball (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "this is the printed short form of anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A huge ball",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Older Times puzzles sometimes simply label an anagram like this and give no definition. The answer means ridiculous."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -775,10 +820,47 @@
     "enumeration": "5"
    },
    "solution": "TOSTI",
-   "annotationWithheld": {
-    "why": "Clue held as 'To St. Ives first': TO + ST + I (first of Ives) gives the letters but no word defines TOSTI (the composer), so the definition is missing.",
-    "clue": "To St. Ives first",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "To",
+       "at": 0
+      },
+      {
+       "words": "St.",
+       "at": 3,
+       "gives": "ST",
+       "note": "St is the usual short form of Saint"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first",
+         "at": 12,
+         "note": "first asks for the opening letter of the word beside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ives",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller plans to visit a Cornish seaside town before anywhere else.",
+     "walkthrough": "St Ives is a seaside town in Cornwall. As in some older Times clues, no word defines the answer, who was Paolo Tosti, the Italian composer of drawing-room songs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
    }
   },
   {
@@ -988,14 +1070,34 @@
    },
    "length": 5,
    "clue": {
-    "text": "\"An ampler 8 diviner air ' (Wordsworth)",
+    "text": "\"An ampler — a diviner air\" (Wordsworth)",
     "enumeration": "5"
    },
    "solution": "ETHER",
-   "annotationWithheld": {
-    "why": "Clue held as '\"An ampler 8 diviner air ' (Wordsworth)': the OCR has garbled the blank and the 'a' of Wordsworth's line 'An ampler ether, a diviner air' into '8', and no scan or reprint gives the printed form.",
-    "clue": "\"An ampler 8 diviner air ' (Wordsworth)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"An ampler — a diviner air\" (Wordsworth)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"An ampler — a diviner air\" (Wordsworth)",
+       "at": 0,
+       "note": "a line from Wordsworth's poem Laodamia with one word left out, a poetic word for the upper sky"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a quotation to complete, from 'Laodamia', where the poet describes the brighter world of the blessed dead.",
+     "definitionFit": "Wordsworth's line in 'Laodamia' has this word for the clear upper sky where the dash stands."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -374,9 +375,38 @@
     "enumeration": "5"
    },
    "solution": "MERIT",
-   "annotationWithheld": {
-    "why": "Clue 'It follows the sea in France' gives MER + IT but no word defines MERIT; the definition seems missing from the clue as held.",
-    "clue": "It follows the sea in France"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follows",
+       "at": 3,
+       "note": "to follow is to come after, so one piece is placed behind the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the sea in France",
+       "at": 11,
+       "gives": "MER",
+       "note": "mer is the French word for sea"
+      },
+      {
+       "words": "It",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A road or a river keeps to the French coast.",
+     "walkthrough": "The French word comes first, although the clue mentions it last. As in some older Times clues, no word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "follows"
+    }
    }
   },
   {
@@ -968,10 +998,32 @@
     "enumeration": "5"
    },
    "solution": "REEDY",
-   "annotationWithheld": {
-    "why": "Clue 'It's in the plan agreed yesterday' hides REEDY in 'agreed yesterday' but no word defines REEDY; the definition seems lost or garbled ('plan' perhaps a misread) in the clue as held.",
-    "clue": "It's in the plan agreed yesterday",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "It's in",
+       "at": 0,
+       "note": "it's in says the entry lies inside the words that follow, as a run of their letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the plan agreed yesterday",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A point is covered by a scheme that was settled the day before.",
+     "walkthrough": "The clue tells you only where to look; as in some older Times clues, no word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -1219,8 +1271,9 @@
    },
    "solution": "ESCARPED",
    "annotationWithheld": {
-    "why": "Clue 'Scatter seed round a fish ? It almost got away' builds ES(CARP)ED from SEED and CARP, but no word defines ESCARPED (steeply sloped); 'It almost got away' only plays on ESCAPED.",
-    "clue": "Scatter seed round a fish ? It almost got away"
+    "why": "Held as 'Scatter seed round a fish ? It almost got away', and the scan prints the same: an anagram of SEED round CARP gives the letters, but the words 'It almost got away' have no job in the parse; they only play on ESCAPED.",
+    "clue": "Scatter seed round a fish ? It almost got away",
+    "answer": "ESCARPED"
    }
   },
   {
@@ -1367,9 +1420,40 @@
     "enumeration": "5"
    },
    "solution": "EVOKE",
-   "annotationWithheld": {
-    "why": "Clue 'All right in dusky surroundings' gives OK inside EVE but no word defines EVOKE; the definition seems missing from the clue as held.",
-    "clue": "All right in dusky surroundings"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dusky surroundings",
+       "at": 13,
+       "gives": "EVE",
+       "note": "eve is a poetic word for evening, when dusk is all around"
+      },
+      {
+       "words": "All right",
+       "at": 0,
+       "gives": "OK",
+       "note": "OK is the informal way of agreeing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody feels quite comfortable in dim light.",
+     "walkthrough": "As in some older Times clues, no word defines the answer, which means to call up, as a smell calls up a memory."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "surroundings"
+    }
    }
   },
   {

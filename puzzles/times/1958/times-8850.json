@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1178,9 +1179,58 @@
     "enumeration": "5"
    },
    "solution": "AXIOM",
-   "annotationWithheld": {
-    "why": "'Ten to ten in the morning' (5), AXIOM: X (ten) + IO (ten) inside AM (the morning) gives the letters, but the clue holds no defining word and wordplayOnly is refused for this series",
-    "clue": "Ten to ten in the morning"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the morning",
+       "at": 14,
+       "gives": "AM",
+       "note": "a.m. marks the hours before noon"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "to",
+         "at": 4,
+         "note": "to sets one piece up against the next, side by side"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ten",
+         "at": 0,
+         "gives": "X",
+         "note": "X is the Roman numeral for ten"
+        },
+        {
+         "words": "ten",
+         "at": 7,
+         "gives": "IO",
+         "note": "the figures 1 and 0 look like the letters I and O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is 9.50, before noon.",
+     "walkthrough": "It looks like a time on the clock, but each ten is written in its own way: one Roman, one in figures. As in some older Times clues, no word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "to"
+    }
    }
   },
   {
@@ -1230,14 +1280,39 @@
    },
    "length": 6,
    "clue": {
-    "text": "A recruit for the Mavericks ? 0 no !",
+    "text": "A recruit for the Mavericks? O no!",
     "enumeration": "6"
    },
    "solution": "KIMONO",
-   "annotationWithheld": {
-    "why": "'A recruit for the Mavericks ? 0 no !' (6), KIMONO: no parse found; 'Mavericks' and the OCR '0 no' give no clear wordplay or definition",
-    "clue": "A recruit for the Mavericks ? 0 no !",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A recruit for the Mavericks",
+       "at": 0,
+       "gives": "KIM",
+       "note": "Kipling's boy hero Kim is claimed by the Mavericks, the Irish regiment his father had served in"
+      },
+      {
+       "words": "O",
+       "at": 29
+      },
+      {
+       "words": "no",
+       "at": 31
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is horrified at the idea of joining a band of rebels.",
+     "walkthrough": "The Mavericks are the Irish regiment in Kipling's novel, not a gang of rebels. As in some older Times clues, no word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mavericks"
+    }
    }
   },
   {

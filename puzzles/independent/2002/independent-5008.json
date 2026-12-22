@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -443,14 +444,49 @@
    },
    "length": 5,
    "clue": {
-    "text": "That's terrible",
+    "text": "Legal to dismiss learner? That's terrible",
     "enumeration": "5"
    },
    "solution": "AWFUL",
-   "annotationWithheld": {
-    "why": "Clue held as 'That's terrible (5)': the opening appears cut off in the scan, leaving a definition with no wordplay; no other print found.",
-    "clue": "That's terrible",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "terrible",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "to dismiss",
+       "at": 6,
+       "note": "to dismiss is to send away, so something is taken out of a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Legal",
+       "at": 0,
+       "gives": "LAWFUL",
+       "note": "legal means permitted by the rules of the land"
+      },
+      {
+       "words": "learner",
+       "at": 17,
+       "gives": "L",
+       "note": "L is the plate a learner driver displays"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is shocked that the rules would let a boss sack a trainee.",
+     "definitionFit": "Both words describe something shockingly bad, as in a terrible or dreadful mess."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dismiss"
+    }
    }
   },
   {
@@ -504,7 +540,7 @@
    },
    "length": 14,
    "clue": {
-    "text": "occasion of loud reports",
+    "text": "Key gunfight was possibly occasion of loud reports",
     "enumeration": "3,6,5",
     "separators": [
      {
@@ -518,10 +554,39 @@
     ]
    },
    "solution": "GUYFAWKESNIGHT",
-   "annotationWithheld": {
-    "why": "Clue held as 'occasion of loud reports (3,6,5)', starting in lower case: its opening word or words are missing in the scan; no other print found.",
-    "clue": "occasion of loud reports",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "occasion of loud reports",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 17,
+       "note": "possibly suggests one arrangement among several, so the letters can be put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Key gunfight was",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An important shoot-out may have made a great deal of noise.",
+     "walkthrough": "The reports are bangs, not news stories: Britain marks the failed Gunpowder Plot of 1605 with fireworks every 5 November, the very day this puzzle appeared.",
+     "definitionFit": "Britain's fifth of November is celebrated with fireworks and bangers, so the evening is full of explosions."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "reports"
+    }
    }
   },
   {
@@ -813,15 +878,44 @@
    },
    "length": 9,
    "clue": {
-    "text": "Silly fielding position",
+    "text": "Silly fielding position featured in paperback",
     "enumeration": "9",
     "countFrom": "grid"
    },
    "solution": "SOFTCOVER",
-   "annotationWithheld": {
-    "why": "Clue held as 'Silly fielding position (9)': SOFT (silly) + COVER (cricket position) uses every word, so the definition, perhaps of a paperback, is cut off; no other print found.",
-    "clue": "Silly fielding position",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "featured in paperback",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Silly",
+       "at": 0,
+       "gives": "SOFT",
+       "note": "silly and soft both describe someone foolish, as in soft in the head"
+      },
+      {
+       "words": "fielding position",
+       "at": 6,
+       "gives": "COVER",
+       "note": "cover is a place on the off side of a cricket field"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricketer stands dangerously close to the batsman in a cheap novel.",
+     "walkthrough": "'Silly' really is part of some cricket fielding names, such as silly mid-off, for places very near the batsman; here it stands apart from the position.",
+     "definitionFit": "A paperback is bound in flexible card, unlike a hardback, so that is the kind of binding it has."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Silly"
+    }
    }
   },
   {
@@ -1025,14 +1119,31 @@
    },
    "length": 7,
    "clue": {
-    "text": "horse",
+    "text": "Steal means of controlling horse",
     "enumeration": "7"
    },
    "solution": "SNAFFLE",
-   "annotationWithheld": {
-    "why": "Clue held as 'horse (7)': all but its last word is missing in the scan, and 'horse' alone does not define SNAFFLE; no other print found.",
-    "clue": "horse",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Steal",
+      "at": 0,
+      "meaning": "an informal word meaning to pinch or take something"
+     },
+     {
+      "text": "means of controlling horse",
+      "at": 6,
+      "meaning": "a simple bit on a bridle, used with the reins to guide the animal"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as advice to a thief to take the reins; cut it after the first word and each part means the same thing.",
+     "definitionFit": "To pinch something in informal British speech, and a jointed bit that goes in a horse's mouth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Steal"
+    }
    }
   },
   {
@@ -1269,14 +1380,50 @@
    },
    "length": 5,
    "clue": {
-    "text": "King, strong, well built chaps",
+    "text": "Old invaders surrounding King, strong, well-built chaps",
     "enumeration": "5"
    },
    "solution": "HUNKS",
-   "annotationWithheld": {
-    "why": "Clue held as 'King, strong, well built chaps (5)': K (king) and S (strong) are there but nothing gives HUN, so the opening word seems cut off; no other print found.",
-    "clue": "King, strong, well built chaps",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "strong, well-built chaps",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "surrounding",
+       "at": 13,
+       "note": "surrounding means being on every side, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Old invaders",
+       "at": 0,
+       "gives": "HUNS",
+       "note": "the Huns were nomads who swept into Europe in the fourth and fifth centuries"
+      },
+      {
+       "words": "King",
+       "at": 25,
+       "gives": "K",
+       "note": "K is the abbreviation for king in chess and cards"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Burly raiders of long ago close in on a monarch.",
+     "walkthrough": "'Strong, well-built' seems to describe the king or his enemies, but the comma after 'King' is where the definition starts.",
+     "definitionFit": "Muscular, good-looking men are called this in informal speech, as in beefcake."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "strong"
+    }
    }
   },
   {
