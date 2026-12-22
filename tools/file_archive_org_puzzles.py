@@ -29280,6 +29280,7 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         level = None  # evidence only: a page whose words do not fit it files as before
     if level:
         verdict["crossLevel"] = level  # CROSS_LEVEL: the whole lines level with a clue's lines in another column (crossed_replaced)
+    verdict["readKey"] = key  # READ_KEY: the page's cached readings, where words_kept looks for the words a reread dropped
     if blank:
         verdict["blank"] = blank
         try:
@@ -46760,6 +46761,7 @@ def decide(verdict, puzzle, series, puzzles, held, commit, path=filer_path, befo
     JOINED_HELD.set(bool(verdict.get("joinedRows")))
     UNDER_WIDE.set(bool(verdict.get("underWide")))
     CROSS_LEVEL.set(verdict.get("crossLevel"))
+    READ_KEY.set(verdict.get("readKey"))
     verdict["id"] = puzzle["id"]
     if commit is None:
         def commit(where, puzzle, verdict):
@@ -47524,6 +47526,13 @@ def keep_held_clues(puzzle, old):
                 e["annotation"] = h["annotation"]
             kept.append(lid)
             continue
+        if words_kept(held, now, e.get("number"), old.get("number")):
+            # WORDS_KEPT: the reread is the held clue shorter, and both cached readers print the words it lacks in the clue's own lines.
+            e["clue"] = held
+            if h.get("annotation"):
+                e["annotation"] = h["annotation"]
+            kept.append(lid)
+            continue
         # A count that trades word breaks the answer bears out for other breaks
         # ("2,3,2,3,2" to "5,7"), a count no reader printed (countFrom "grid": the
         # light's length) over a held count with breaks ("4,2,3,6" to "15")
@@ -47578,6 +47587,7 @@ def guard_held(puzzle, path, verdict, tool=TOOL):
     JOINED_HELD.set(bool(verdict.get("joinedRows")))
     UNDER_WIDE.set(bool(verdict.get("underWide")))
     CROSS_LEVEL.set(verdict.get("crossLevel"))
+    READ_KEY.set(verdict.get("readKey"))
     kept = keep_held_clues(puzzle, held_file)
     keep_held_annotations(puzzle, held_file)
     if kept:
@@ -48180,6 +48190,100 @@ def regressions(was, now, printed=()):
 
 #: Below this likeness (clue_text.likeness) a reading of a held clue is another clue's words.
 REWRITE_LIKENESS = 0.5
+
+
+#: WORDS_KEPT: set by decide() / guard_held() to the reading's verdict["readKey"] ("{edition dir name}_{number}", the page's cached
+#: readings, readers_of), or None where the reading has none (the guard then keeps nothing).
+READ_KEY = contextvars.ContextVar("READ_KEY", default=None)
+
+
+def words_dropped(was, now):
+    """WORDS_KEPT: [the words (CLUE_TOKEN, lower-cased) of the held clue text `was` that the shorter reread `now` lacks]; [] where `now`
+    is not the shorter. A word the reread spells a letter off (a word of 4 letters or more: "Frencb" read as "French") or sets
+    in other spaces ("hydro gen" as "hydrogen") is a word it has, not one it dropped."""
+    old = [m.group().lower() for m in CLUE_TOKEN.finditer(was or "")]
+    new = [m.group().lower() for m in CLUE_TOKEN.finditer(now or "")]
+    if not new or len(new) >= len(old):
+        return []
+    out = []
+    for op, i1, i2, j1, j2 in SequenceMatcher(None, old, new, autojunk=False).get_opcodes():
+        if op not in ("delete", "replace"):
+            continue
+        rest = old[i1:i2]
+        for v in new[j1:j2]:  # a word the reread has: the held word a letter off, or the held words run together or apart
+            for at in range(len(rest)):
+                size = next((r for r in range(1, len(rest) - at + 1) if (rest[at] == v or len(rest[at]) > 3 and len(v) > 3 if r == 1 else True)
+                             and ocr_clues.within_one("".join(rest[at:at + r]), v)), 0)
+                if size:
+                    del rest[at:at + size]
+                    break
+        out += rest
+    return out
+
+
+def _printed_take(word, pool):
+    """Whether `pool` (a list of squeezed words, changed in place) has `word` (CLUE_TOKEN, lower-cased) or, for a word of 4 letters or
+    more, a spelling a letter off or the word run into its neighbour's front or end ("articleleft"): that one is taken out of it (the
+    neighbour's letters stay)."""
+    squeezed = _squeeze(word)
+    for k, w in enumerate(pool):
+        if w == squeezed or len(squeezed) > 3 and len(w) > 3 and ocr_clues.within_one(w, squeezed):
+            del pool[k]
+            return True
+        if len(squeezed) > 3 and len(w) > len(squeezed) and (w.startswith(squeezed) or w.endswith(squeezed)):
+            pool[k] = w[len(squeezed):] if w.startswith(squeezed) else w[:-len(squeezed)]
+            return True
+    return False
+
+
+def words_printed(was, now, spans):
+    """WORDS_KEPT: whether every reader of `spans` ([[squeezed words of the clue's own lines] a reader, or None where it holds no such
+    lines], clue_spans') prints, in those lines, the words the shorter reread `now` dropped from the held `was` (words_dropped): two
+    readers at least, each holding every dropped word in its span beside the words `now` keeps. Where a reader lacks the span, or
+    prints no such word, the reread stands: it may be the clean one that left another clue's words out."""
+    lost = words_dropped(was, now)
+    if not lost or len(spans) < 2 or any(s is None for s in spans):
+        return False
+    for span in spans:
+        pool = list(span)
+        for m in CLUE_TOKEN.finditer(now or ""):
+            _printed_take(m.group().lower(), pool)
+        if not all(_printed_take(w, pool) for w in lost):
+            return False
+    return True
+
+
+def clue_spans(readers, number, head):
+    """[[squeezed words of the clue's own lines] a reader of `readers` (readers_of's, the first two: RapidOCR's), or None where it has no
+    chain of lines for the clue `number` (first letters `head`)]: the lines _relay_chain follows from the clue's number to its count, the
+    longest variant of each line."""
+    out = []
+    for windows in readers[:2]:
+        chain = _relay_chain(windows, number, head)
+        if chain is None:
+            out.append(None)
+            continue
+        words = []
+        for variants in chain:
+            line = max(([_squeeze(t) for t in (_line_words(v[4])[3] or re.sub(r"^\W*\d{1,2}\W*", "", v[4]).split())] for v in variants),
+                       key=lambda ws: len([w for w in ws if w]))
+            words += [w for w in line if w]
+        out.append(words)
+    return out
+
+
+def words_kept(held, now, number, puzzle_number=None, key=None):
+    """WORDS_KEPT: whether the reread clue `now` ({"text", ...}) is not to replace the held clue `held` of light `number`: it is the
+    shorter and the page's cached readers (`key`, else READ_KEY) both print the words it dropped inside that clue's own lines
+    (words_printed, clue_spans). Most rereads that drop words are right (a neighbour clue's words, a speck); only a clue the print
+    shows whole, in both readers, is kept: ftcryptic-8057 9-down "Open the door on a French Watergate" read "Open the door of
+    Watergate"."""
+    key = key or READ_KEY.get()
+    if not key or number is None or str(key).rpartition("_")[2] != str(puzzle_number) or not words_dropped(held.get("text"), now.get("text")):
+        return False
+    readers = readers_of(key)
+    return len(readers) >= 2 and words_printed(held.get("text"), now.get("text"),
+                                                clue_spans(readers, number, _squeeze(held["text"])[:8]))
 
 
 def rewritten(was, now):
@@ -49533,6 +49637,7 @@ def corrected_clues(puzzle, old, skip=()):
         runon = lid in glued or lid in swapped and not count_slipped(was, now[lid], e.get("solution"))
         if lid in skip or lid not in now or (e.get("annotation") and not runon) or (old.get("id"), lid) in rows \
                 or one_gained(was.get("text"), now[lid]["text"]) \
+                or words_kept(was, now[lid], e.get("number"), old.get("number")) \
                 or not (runon or lid in spliced or corrects(was.get("text"), now[lid]["text"], now[lid].get("asPrinted") or ())
                         or fuller_reading(was.get("text"), now[lid]["text"], {k: t for k, t in texts.items() if k.rstrip("~") != lid},
                                           now[lid].get("asPrinted") or ()) and not count_slipped(was, now[lid], e.get("solution"))
