@@ -6,6 +6,8 @@
 # spread across cores prints exactly what the serial one does.
 #
 #     python3 tests/test_validate_scope.py
+# Two slices (tests/_slices.py), each comparing every other puzzle of the sample; the first also has all the rest.
+import _slices; _slices.start(__file__, globals(), slices=2)
 import ast
 import difflib
 import glob
@@ -25,6 +27,7 @@ import code_facts; code_facts.seed()  # what tools/ code reaches is read from th
 
 src = open("tools/validate_annotations.py", encoding="utf-8").read()
 
+# ci-part: 0
 
 def decide(changes, new_src=None):
     return v.decide(changes, lambda p: new_src if new_src is not None else src)
@@ -132,15 +135,17 @@ expect("a new rule", decide([("M", "tools/validate_annotations.py")], src.replac
        "full", "POOL_MIN")
 expect("an added reached module", v.decide([("A", "tools/validate_annotations.py")]), "full")
 print("test_validate_scope: scope ok")
+# ci-part-end
 
 # The pool prints what the serial run prints, on 500 puzzles spread evenly over the series, oldest to newest.
 COMPARED = 500
+SLICE, SLICES = (int(x) for x in os.environ["CI_SLICE"].split("/"))
 tmp = Path(tempfile.mkdtemp())
 try:
     files = sorted(glob.glob("puzzles/times/*/*.json"))
-    if min(len(files), COMPARED) < COMPARED or COMPARED <= int(re.search(r"^POOL_MIN = (\d+)$", src, re.M)[1]):
+    if min(len(files), COMPARED) < COMPARED or COMPARED // SLICES <= int(re.search(r"^POOL_MIN = (\d+)$", src, re.M)[1]):
         sys.exit("test_validate_scope: too few puzzles to reach the pool")
-    files = [files[i * len(files) // COMPARED] for i in range(COMPARED)]
+    files = [files[i * len(files) // COMPARED] for i in range(SLICE, COMPARED, SLICES)]
     listing = "\n".join(files) + "\n"
 
     def run(jobs):
