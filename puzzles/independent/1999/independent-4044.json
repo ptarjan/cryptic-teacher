@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -139,14 +140,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "Rest move elsewhere, having",
+    "text": "Rest move elsewhere, having money",
     "enumeration": "7"
    },
    "solution": "RESPITE",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Rest move elsewhere, having (7)', is cut short after 'having': the wordplay for RESPITE is missing and no search found the full clue.",
-    "clue": "Rest move elsewhere, having",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "having",
+       "at": 21,
+       "note": "to have something is to hold it, so one part contains another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "move elsewhere",
+       "at": 5,
+       "gives": "RESITE",
+       "note": "to resite something is to move it to another place"
+      },
+      {
+       "words": "money",
+       "at": 28,
+       "gives": "P",
+       "note": "p is the abbreviation for penny or pence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The others relocate once they have the funds.",
+     "walkthrough": "'Rest' looks like 'the others', the people who are moving away; here it is a pause.",
+     "definitionFit": "A rest is a welcome break from something tiring or unpleasant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rest"
+    }
    }
   },
   {

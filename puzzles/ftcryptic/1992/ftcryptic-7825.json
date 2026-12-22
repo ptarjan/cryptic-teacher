@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -511,9 +512,9 @@
    },
    "solution": "NINETY",
    "annotationWithheld": {
-    "why": "'A number fell in Tyne, and in excellent taste too': 'A number' defines and 'fell' is an anagram of IN TYNE, but 'and in excellent taste too' has no job in any parse found; the clue is probably misread.",
+    "why": "The page scan confirms 'A number fell in Tyne, and in excellent taste too (6)': 'A number' and an anagram of IN TYNE give NINETY, but 'and in excellent taste too' has no job in any parse found.",
     "clue": "A number fell in Tyne, and in excellent taste too",
-    "recheck": "the page scan is now shown"
+    "answer": "NINETY"
    }
   },
   {
@@ -1408,9 +1409,9 @@
    },
    "solution": "OBEDIENCE",
    "annotationWithheld": {
-    "why": "'Mixed benedicite, nothing for It but obedience': the anagram of BENEDICITE with O for IT works, but the clue as held ends in the answer itself, with no count, so its real definition is missing.",
+    "why": "The page scan reads 'Mixed benidicite, nothing for it but obedience (8)': the clue as printed gives the answer itself, OBEDIENCE, as its definition, so there is nothing left to define or solve.",
     "clue": "Mixed benedicite, nothing for It but obedience",
-    "recheck": "the page scan is now shown"
+    "answer": "OBEDIENCE"
    }
   },
   {
@@ -1459,14 +1460,44 @@
    },
    "length": 3,
    "clue": {
-    "text": "From behind,- this cap is rather drift",
+    "text": "From behind, this cap is rather dull",
     "enumeration": "3"
    },
    "solution": "TAM",
-   "annotationWithheld": {
-    "why": "'From behind, this cap is rather drift': 'drift' is garbled; the wordplay needs a word for MAT (probably 'dull'), read from behind, but that changes more letters than a misread allows and no scan is held.",
-    "clue": "From behind,- this cap is rather drift",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this cap",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "From behind",
+       "at": 0,
+       "note": "starting from behind means beginning at the back end, so the word is read in the opposite direction"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rather dull",
+       "at": 25,
+       "gives": "MAT",
+       "note": "mat, also spelt matt, means having a dull surface without shine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Seen from the back, a piece of headgear looks drab.",
+     "walkthrough": "'From behind' seems to say where the viewer is standing; it says which end to read from.",
+     "definitionFit": "It is short for the round woollen Scottish bonnet named after a Burns hero, Tam o' Shanter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "behind"
+    }
    }
   },
   {

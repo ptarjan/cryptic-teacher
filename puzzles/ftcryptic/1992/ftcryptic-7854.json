@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -348,10 +349,58 @@
     "enumeration": "6"
    },
    "solution": "IMPORT",
-   "annotationWithheld": {
-    "why": "'Meaning to reach motorway, turning left' gives only M + PORT; the I of IMPORT has no clue word, so a word (likely 'I'm' or 'one') seems lost in the OCR feed",
-    "clue": "Meaning to reach motorway, turning left",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Meaning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to reach",
+       "at": 8,
+       "note": "to reach something is to arrive at it, so one part runs up to the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning",
+         "at": 27,
+         "note": "turning means going round to face the other way, so the piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "motorway",
+         "at": 17,
+         "gives": "MI",
+         "note": "the M1 is a British motorway, its figure 1 written as the letter I"
+        }
+       ]
+      },
+      {
+       "words": "left",
+       "at": 35,
+       "gives": "PORT",
+       "note": "port is the left side of a ship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver intends to get to the motorway by taking a left turn.",
+     "walkthrough": "'Turning left' sounds like one driving instruction, but 'turning' acts on the road and 'left' is a separate piece.",
+     "definitionFit": "The significance or sense of a statement is its meaning, as in 'the full ... of her words'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Meaning"
+    }
    }
   },
   {
@@ -714,9 +763,9 @@
    },
    "solution": "SQUEEZING",
    "annotationWithheld": {
-    "why": "'Members seize gun without question, applying pressure': SQUEEZING is an anagram of SEIZE GUN with Q inside, but 'Members' gives no anagram signal and 'without' would put Q outside, so a word seems misread",
+    "why": "The page scan confirms 'Members seize gun without question, applying pressure (9)': SEIZE GUN mixed round Q gives SQUEEZING, but no word signals the anagram, since 'Members' cannot fairly do so.",
     "clue": "Members seize gun without question, applying pressure",
-    "recheck": "the page scan is now shown"
+    "answer": "SQUEEZING"
    }
   },
   {
