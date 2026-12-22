@@ -19,6 +19,14 @@
   "model": "opus",
   "date": "2026-12-08",
   "check": "32 entries, 56 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "27-down",
+    "was": "WAFT",
+    "now": "WANT",
+    "date": "2026-12-22"
+   }
+  ],
   "looked": {
    "8-down": {
     "answer": "MOBILELIBRARY",
@@ -38,7 +46,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -199,14 +208,65 @@
    },
    "length": 7,
    "clue": {
-    "text": "Parisian aunt not quite ing officer's function",
+    "text": "Parisian aunt not quite grasping officer's function",
     "enumeration": "7"
    },
    "solution": "TANGENT",
-   "annotationWithheld": {
-    "why": "Held as 'Parisian aunt not quite ing officer's function': the start of the word ending '-ing' (the container indicator putting GEN inside TANT) is missing from the OCR, so the clue cannot be quoted.",
-    "clue": "Parisian aunt not quite ing officer's function",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "function",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "grasping",
+       "at": 24,
+       "note": "to grasp something is to hold it, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not quite",
+         "at": 14,
+         "note": "not quite means falling a little short, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Parisian aunt",
+         "at": 0,
+         "gives": "TANTE",
+         "note": "tante is the French for aunt"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "officer",
+       "at": 33,
+       "gives": "GEN",
+       "note": "Gen is the short form of General, an army officer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A relative in Paris only half understands what a military man does.",
+     "walkthrough": "'Function' looks like the officer's duty, but it is a mathematical one.",
+     "definitionFit": "In trigonometry it is one of the standard functions, along with sine and cosine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "function"
+    }
    }
   },
   {
@@ -1417,14 +1477,56 @@
    },
    "length": 4,
    "clue": {
-    "text": "Oz to another",
+    "text": "Need to get from one part of Oz to another",
     "enumeration": "4"
    },
-   "solution": "WAFT",
-   "annotationWithheld": {
-    "why": "Held as 'Oz to another': the clue has plainly lost words in the OCR, no wordplay or definition can be read from what is left, and the answer WAFT is only a crossing fit.",
-    "clue": "Oz to another",
-    "recheck": "the page scan is now shown"
+   "solution": "WANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Need",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to get from",
+       "at": 5,
+       "note": "getting from one place means that it is the starting point, so it is written first"
+      },
+      {
+       "text": "to",
+       "at": 32,
+       "pick": 2,
+       "note": "'to' marks where a journey ends, so what it points at comes second"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one part of Oz",
+       "at": 17,
+       "gives": "WA",
+       "note": "Oz is slang for Australia, and WA is Western Australia"
+      },
+      {
+       "words": "another",
+       "at": 35,
+       "gives": "NT",
+       "note": "NT is the Northern Territory, a second part of Australia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dorothy must travel across the magic land.",
+     "walkthrough": "Oz suggests the Wizard's country, but it is slang for Australia, and the two parts are neighbours on its map.",
+     "definitionFit": "To need something is to lack it or require it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Oz"
+    }
    }
   },
   {

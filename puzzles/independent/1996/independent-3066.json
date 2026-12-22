@@ -68,7 +68,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -722,7 +723,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "A cocktail and a soft drink unfinished",
+    "text": "A cocktail and a soft drink accepted by Greek poet left unfinished",
     "enumeration": "4,6",
     "separators": [
      {
@@ -732,10 +733,70 @@
     ]
    },
    "solution": "PINACOLADA",
-   "annotationWithheld": {
-    "why": "'A cocktail and a soft drink unfinished': the cocktail defines the answer and COLA is a soft drink inside it, but no reading of 'and a soft drink unfinished' gives PINA or the final DA.",
-    "clue": "A cocktail and a soft drink unfinished",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A cocktail",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accepted by",
+       "at": 28,
+       "note": "to accept something is to take it in, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "left unfinished",
+         "at": 51,
+         "note": "something left unfinished lacks its end, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Greek poet",
+         "at": 40,
+         "gives": "PINDAR",
+         "note": "Pindar was a lyric poet of ancient Greece, famous for his odes"
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 15
+        },
+        {
+         "words": "soft drink",
+         "at": 17,
+         "gives": "COLA",
+         "note": "cola is a fizzy soft drink"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet from Greece takes two drinks and does not finish them.",
+     "walkthrough": "'Left unfinished' seems to describe the drinks, but it is the poet who loses his ending.",
+     "definitionFit": "It is a mixed drink of rum, pineapple and coconut."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unfinished"
+    }
    }
   },
   {

@@ -19,6 +19,20 @@
   "model": "opus",
   "date": "2026-12-07",
   "check": "32 entries, 56 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "22-down",
+    "was": "KURSAAL",
+    "now": "KNOWALL",
+    "date": "2026-12-22"
+   },
+   {
+    "entry": "25-across",
+    "was": "CADRE",
+    "now": "BATON",
+    "date": "2026-12-22"
+   }
+  ],
   "looked": {
    "7-down": {
     "answer": "ALCOHOL",
@@ -48,7 +62,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -669,9 +684,9 @@
    },
    "solution": "MIMICRY",
    "annotationWithheld": {
-    "why": "Held clue 'Imitation notes-three 'of them' is garbled OCR: MI, MI and C would be three notes, but nothing printed gives the RY of MIMICRY.",
+    "why": "The scan reads 'Imitation notes - three of them': MI, MI and C would be the three notes of MIMICRY, which the crossings support, but nothing printed gives its RY.",
     "clue": "Imitation notes-three 'of them",
-    "recheck": "the page scan is now shown"
+    "answer": "MIMICRY"
    }
   },
   {
@@ -1245,14 +1260,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "23 words ultimately",
+    "text": "Wise guy gets a rise, situated outside Washington",
     "enumeration": "7"
    },
-   "solution": "KURSAAL",
-   "annotationWithheld": {
-    "why": "Held clue '23 words ultimately' is an OCR splice of the number and tail of 23 down; the real clue is lost, and KURSAAL rests on crossings alone.",
-    "clue": "23 words ultimately",
-    "recheck": "the page scan is now shown"
+   "solution": "KNOWALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wise guy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "situated outside",
+       "at": 22,
+       "note": "being situated outside something means surrounding it, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a rise",
+       "at": 14,
+       "gives": "KNOLL",
+       "note": "a knoll is a small hill, a rise in the ground"
+      },
+      {
+       "words": "Washington",
+       "at": 39,
+       "gives": "WA",
+       "note": "WA is the postal abbreviation for Washington state"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clever man is given more pay for a job away from the American capital.",
+     "walkthrough": "'Gets a rise' suggests a pay increase, but the rise is in the ground, and Washington is the state, not the city.",
+     "definitionFit": "Both are scornful names for a person who claims to have all the answers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rise"
+    }
    }
   },
   {
@@ -1382,11 +1433,34 @@
     "text": "The staff stay in",
     "enumeration": "5"
    },
-   "solution": "CADRE",
-   "annotationWithheld": {
-    "why": "Held clue 'The staff stay in' gives no wordplay for CADRE, itself a guess from the crossings; a word appears misread or missing.",
-    "clue": "The staff stay in",
-    "recheck": "the page scan is now shown"
+   "solution": "BATON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The staff",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BAT ON",
+     "parts": [
+      {
+       "words": "stay in",
+       "at": 10,
+       "note": "in cricket a player who is 'in' has a turn at the crease, and to stay in is to continue that turn"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The employees do not go out.",
+     "walkthrough": "'Staff' looks like employees, but it is a stick. 'In' is the cricket sense: a player who stays in has not been dismissed.",
+     "definitionFit": "A staff is a stick, such as the one a conductor or a relay runner carries."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "staff"
+    }
    }
   },
   {

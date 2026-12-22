@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -77,14 +78,46 @@
    },
    "length": 7,
    "clue": {
-    "text": "Revise it: there's untried an omission, so get in",
+    "text": "Revise it: there's an omission, so call again",
     "enumeration": "7"
    },
    "solution": "REVISIT",
-   "annotationWithheld": {
-    "why": "Revise it: there's untried an omission, so get in: OCR has run in words ('untried ... so get in') from 7-down; no definition of the answer survives",
-    "clue": "Revise it: there's untried an omission, so get in",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "call again",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "there's an omission",
+       "at": 11,
+       "note": "an omission is something left out, so one letter has to be dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Revise it",
+       "at": 0,
+       "note": "taken as the letters themselves, run together"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An editor hands back a draft with a gap in it and promises to ring later.",
+     "walkthrough": "'Revise it' reads as an order to an editor, but it is the raw material: run its two words together and leave one letter out.",
+     "definitionFit": "To call again on someone is to pay them another visit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "call"
+    }
    }
   },
   {
@@ -892,14 +925,42 @@
    },
    "length": 4,
    "clue": {
-    "text": "Amenta loses her car-badge",
+    "text": "Aminta loses her car-badge",
     "enumeration": "4"
    },
    "solution": "MINT",
-   "annotationWithheld": {
-    "why": "Amenta loses her car-badge: apparently garbled; no reading of 'Amenta' minus a car badge gives the answer",
-    "clue": "Amenta loses her car-badge",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "loses",
+       "at": 7,
+       "note": "to lose something is to be without it, so letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Aminta",
+       "at": 0
+      },
+      {
+       "words": "her car-badge",
+       "at": 13,
+       "gives": "AA",
+       "note": "the AA is the Automobile Association, a British motoring club whose members fixed its badge to their cars"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A motorist called Aminta has had the club badge stolen off her car.",
+     "walkthrough": "Nothing defines the answer here, as happened in Times puzzles of the 1930s. The two letters of the badge are not side by side in the name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "badge"
+    }
    }
   },
   {
@@ -915,9 +976,33 @@
     "enumeration": "4"
    },
    "solution": "FLEA",
-   "annotationWithheld": {
-    "why": "Even he has a niche, you feel: no definition or wordplay giving the answer can be found in the clue as held",
-    "clue": "Even he has a niche, you feel"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Even he has a niche, you feel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Even he has a niche, you feel",
+       "at": 0,
+       "note": "run 'a niche' together and it sounds like 'an itch', which is just what you feel when this tiny biter has been at you"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You sense that even this humble fellow has found his place in the world.",
+     "walkthrough": "The pun is on 'a niche' and 'an itch'. The old rhyme says that the little biters have smaller ones upon their backs to bite them, so 'even he' can itch.",
+     "definitionFit": "The tiny jumping insect makes its host itch, and is said to be bitten by smaller ones in turn."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "niche"
+    }
    }
   },
   {
