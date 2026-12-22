@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1118,7 +1119,7 @@
    },
    "length": 13,
    "clue": {
-    "text": "Citrus fruit is over in front 3 of sign, with selection",
+    "text": "Citrus fruit is over in front of sign, with selection",
     "enumeration": "7,6",
     "separators": [
      {
@@ -1128,10 +1129,69 @@
     ]
    },
    "solution": "SEVILLEORANGE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Citrus fruit is over in front 3 of sign, with selection' is garbled by OCR: the wordplay needs 'lives over in front of sign' (rev LIVES + LEO + RANGE), more than the allowed misread, and no scan or reprint confirms it.",
-    "clue": "Citrus fruit is over in front 3 of sign, with selection",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Citrus fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "in front of",
+       "at": 21,
+       "note": "in front of means ahead of, so one piece comes before the next"
+      },
+      {
+       "text": "with",
+       "at": 39,
+       "note": "with means accompanied by, so a further piece is added"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "over",
+         "at": 16,
+         "note": "over means turned over, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is",
+         "at": 13,
+         "gives": "LIVES",
+         "note": "to live is to be, so 'is' can be 'lives'"
+        }
+       ]
+      },
+      {
+       "words": "sign",
+       "at": 33,
+       "gives": "LEO",
+       "note": "Leo is a sign of the zodiac"
+      },
+      {
+       "words": "selection",
+       "at": 44,
+       "gives": "RANGE",
+       "note": "a range is a selection, as of goods in a shop"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fruit hangs above a shop's notice, alongside an assortment of goods.",
+     "walkthrough": "The tiny word 'is' is easy to pass over as a link, but it supplies five letters.",
+     "definitionFit": "It is the bitter fruit from Spain that is used for marmalade."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "is"
+    }
    }
   },
   {

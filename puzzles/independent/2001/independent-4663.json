@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -626,14 +627,72 @@
    },
    "length": 8,
    "clue": {
-    "text": "Westbound Democrat, North American, host",
+    "text": "Westbound Democrat, North American, entertained by amusing host",
     "enumeration": "8"
    },
    "solution": "LANDLORD",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Westbound Democrat, North American, host'. D + NA turned round gives AND and 'host' defines the answer, but nothing gives the L or the LORD: words appear to be lost, with no scan and no reprint found.",
-    "clue": "Westbound Democrat, North American, host",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "host",
+      "at": 59
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Westbound",
+       "at": 0,
+       "note": "on a map west is to the left, so an across entry heading that way is read right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "entertained by",
+         "at": 36,
+         "note": "to entertain guests is to have them in, so one piece sits within the other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "amusing",
+         "at": 51,
+         "gives": "DROLL",
+         "note": "droll means amusing in a dry, odd way"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "Democrat",
+           "at": 10,
+           "gives": "D",
+           "note": "D is the abbreviation for Democrat in American politics"
+          },
+          {
+           "words": "North American",
+           "at": 20,
+           "gives": "NA"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A US politician heading for California enjoys the company of a witty party-giver.",
+     "walkthrough": "'Amusing host' reads as one person; split it, and only 'host' is the definition. The direction applies to everything between it and the definition.",
+     "definitionFit": "The host of a pub or inn is the person who keeps it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Westbound"
+    }
    }
   },
   {

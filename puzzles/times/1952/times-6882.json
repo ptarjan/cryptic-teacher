@@ -59,7 +59,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -224,10 +225,39 @@
     "enumeration": "7"
    },
    "solution": "SINUATE",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Trespass you devoured', is all wordplay (SIN + U + ATE) with no word left to define SINUATE; a word or the definition appears missing from the OCR.",
-    "clue": "Trespass you devoured",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Trespass",
+       "at": 0,
+       "gives": "SIN",
+       "note": "a trespass is a wrong done, as in the Lord's Prayer, so a sin"
+      },
+      {
+       "words": "you",
+       "at": 9,
+       "gives": "U",
+       "note": "the letter U is said just like 'you'"
+      },
+      {
+       "words": "devoured",
+       "at": 13,
+       "gives": "ATE",
+       "note": "devoured means ate up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is accused of gobbling up an act of trespass.",
+     "walkthrough": "The clue has no definition, only the parts in order. 'Trespass' has its biblical sense, not that of walking on private land."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Trespass"
+    }
    }
   },
   {
@@ -905,9 +935,64 @@
     "enumeration": "9"
    },
    "solution": "PRESENTEE",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Serpent coiled with ease it seems', is all wordplay (SERPENT anagrammed with E's, 'with ease' sounding like 'with Es') with no word left to define PRESENTEE.",
-    "clue": "Serpent coiled with ease it seems"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 15,
+       "note": "with means accompanied by, so a further piece is added"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "coiled",
+         "at": 8,
+         "note": "something coiled is wound and twisted, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Serpent",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "homophone",
+       "spelt": "EE",
+       "indicators": [
+        {
+         "text": "it seems",
+         "at": 25,
+         "note": "it only seems so, because the word is to be taken as it sounds"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ease",
+         "at": 20,
+         "gives": "EASE",
+         "note": "the word sounds like the plural of the fifth letter, so it stands for a pair of them"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A snake appears to have curled itself up without effort.",
+     "walkthrough": "The clue has no definition. 'Serpent' looks like a word to be replaced by the name of a snake, but its own letters are wanted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ease"
+    }
    }
   },
   {
@@ -1074,9 +1159,32 @@
     "enumeration": "5"
    },
    "solution": "OUTER",
-   "annotationWithheld": {
-    "why": "Clue as held, 'A change of route', is all wordplay (anagram of ROUTE) with no word left to define OUTER.",
-    "clue": "A change of route"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "A change of",
+       "at": 0,
+       "note": "a change means things are altered, so the letters take a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "route",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller decides to go another way.",
+     "walkthrough": "Nothing in the clue defines the answer: Times puzzles of this period sometimes gave the wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
    }
   },
   {
