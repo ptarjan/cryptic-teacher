@@ -83,7 +83,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1081,14 +1082,73 @@
    },
    "length": 7,
    "clue": {
-    "text": "I' head over heels, beer-befuddled over girl",
+    "text": "Bill's head over heels, beer-befuddled over girl",
     "enumeration": "7"
    },
    "solution": "REBECCA",
-   "annotationWithheld": {
-    "why": "Clue as held: \"I' head over heels, beer-befuddled over girl\". The opening word is garbled to \"I'\": BEER anagrammed gives REBE and 'girl' defines REBECCA, but the word reversed to give CCA is missing.",
-    "clue": "I' head over heels, beer-befuddled over girl",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "girl",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 39,
+       "note": "in a down entry, over tells you that one piece sits on top of the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "befuddled",
+         "at": 29,
+         "note": "befuddled means muddled or confused, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "beer",
+         "at": 24,
+         "note": "the drink's own four letters are the material"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "head over heels",
+         "at": 7,
+         "note": "head over heels means upside down, so the piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Bill's",
+         "at": 0,
+         "gives": "ACC",
+         "note": "a bill is an account, abbreviated acc"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tipsy man called Bill has fallen madly in love with a girl.",
+     "walkthrough": "Bill looks like the lovesick man, but he is an account; 'head over heels' is then literal in a down entry.",
+     "definitionFit": "It is a woman's given name, as in the du Maurier novel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bill's"
+    }
    }
   },
   {
