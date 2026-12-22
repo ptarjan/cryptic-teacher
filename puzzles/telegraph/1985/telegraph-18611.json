@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -180,10 +181,56 @@
     "enumeration": "5"
    },
    "solution": "MINUS",
-   "annotationWithheld": {
-    "why": "Motorway at sun-up is below zero: M + reversed SUN gives M?NUS, but no word supplies the I ('at' cannot); likely an OCR slip the scan is not available to confirm",
-    "clue": "Motorway at sun-up is below zero",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "below zero",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 9,
+       "note": "at means next to, so the two pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Motorway",
+       "at": 0,
+       "gives": "MI",
+       "note": "the M1 is the motorway from London to Leeds, and its figure 1 looks like a capital I"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 16,
+         "note": "up in a down answer means written from bottom to top, so backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sun",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The road is freezing cold at dawn.",
+     "walkthrough": "'Sun-up' means dawn on the surface; split it at the hyphen to use it.",
+     "definitionFit": "A temperature or number under nought is written with this sign or word in front."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sun-up"
+    }
    }
   },
   {
@@ -195,14 +242,49 @@
    },
    "length": 7,
    "clue": {
-    "text": "Newcastle -left behind in the Milk Cup?",
+    "text": "Newcastle 0—left behind in the Milk Cup?",
     "enumeration": "7"
    },
    "solution": "LACTOSE",
-   "annotationWithheld": {
-    "why": "Newcastle -left behind in the Milk Cup?: no parse found that accounts for 'left behind' and the letters of LACTOSE (anagram of castle needs an O from nowhere); likely garbled in OCR",
-    "clue": "Newcastle -left behind in the Milk Cup?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "left behind in the Milk Cup",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "New",
+       "at": 0,
+       "note": "new can mean made afresh, so the letters are to be put into a fresh order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "castle",
+       "at": 3
+      },
+      {
+       "words": "0",
+       "at": 10,
+       "gives": "O",
+       "note": "nought is written as the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Newcastle's footballers fail to score and are knocked out of a competition.",
+     "walkthrough": "The Milk Cup was the 1980s name of English football's League Cup. Take it as an ordinary cup that has held milk, and break up 'Newcastle'.",
+     "definitionFit": "It is the sugar found in milk, so traces of it would remain in a cup that had held some."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Cup"
+    }
    }
   },
   {
@@ -935,10 +1017,56 @@
     "enumeration": "7"
    },
    "solution": "BRINDLE",
-   "annotationWithheld": {
-    "why": "Tabby-cat has hard lines at home, led astray: IN (at home) + anagram of LED gives -INDLE, but 'hard lines' does not give BR (no H in the answer); likely an OCR slip",
-    "clue": "Tabby-cat has hard lines at home, led astray",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tabby-cat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "hard lines",
+       "at": 14,
+       "gives": "BR",
+       "note": "railway lines are hard, being made of steel, and BR stands for British Rail, the national railway of the time"
+      },
+      {
+       "words": "at home",
+       "at": 25,
+       "gives": "IN",
+       "note": "someone at home is in"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "astray",
+         "at": 38,
+         "note": "astray means off the right path, so the letters wander out of their places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "led",
+         "at": 34
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pet cat has had bad luck at home and been tempted to wander.",
+     "walkthrough": "'Hard lines' is a British way of saying 'bad luck', but here it means the steel tracks of British Rail.",
+     "definitionFit": "It names a streaked, tawny coat, and so an animal that has one, as a tabby does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "lines"
+    }
    }
   },
   {

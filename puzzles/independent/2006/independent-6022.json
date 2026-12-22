@@ -39,11 +39,17 @@
     "answer": "BATHBUN",
     "sure": 95,
     "flag": false
+   },
+   "5-down": {
+    "answer": "ALLOVERTHESHOP",
+    "sure": 98,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -381,7 +387,7 @@
    },
    "length": 14,
    "clue": {
-    "text": "Entire store Thursday's solu management in U R R O A disarray",
+    "text": "Entire store management in disarray",
     "enumeration": "3,4,3,4",
     "separators": [
      {
@@ -396,16 +402,32 @@
       "at": 10,
       "mark": ","
      }
-    ],
-    "asPrinted": [
-     "solu"
     ]
    },
    "solution": "ALLOVERTHESHOP",
-   "annotationWithheld": {
-    "why": "Held as \"Entire store Thursday's solu management in U R R O A disarray\": OCR ran the solution box's heading and grid letters into the clue, probably 'Entire store management in disarray'; no scan to confirm.",
-    "clue": "Entire store Thursday's solu management in U R R O A disarray",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Entire store management",
+      "at": 0,
+      "meaning": "being in charge of every department means having authority above the whole of the store"
+     },
+     {
+      "text": "in disarray",
+      "at": 24,
+      "meaning": "an informal British way of saying that things are in a complete mess"
+     }
+    ],
+    "explanation": {
+     "surface": "A shop's whole management team has fallen into chaos.",
+     "walkthrough": "The first half has to be taken literally, as authority covering every part of a store; the second half is the everyday idiom.",
+     "definitionFit": "Taken literally it describes control of a whole store; as a British idiom it means scattered everywhere in a mess."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "store"
+    }
    }
   },
   {
@@ -417,14 +439,50 @@
    },
    "length": 5,
    "clue": {
-    "text": "Youngster succeeded A IP S on TV show",
+    "text": "Youngster succeeded on TV show",
     "enumeration": "5"
    },
    "solution": "SPROG",
-   "annotationWithheld": {
-    "why": "Held as \"Youngster succeeded A IP S on TV show\": OCR ran solution-grid letters 'A IP S' into the clue, probably 'Youngster succeeded on TV show' (S + PROG); no scan to confirm.",
-    "clue": "Youngster succeeded A IP S on TV show",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Youngster",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 20,
+       "note": "in a down answer, one piece on another sits directly above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "succeeded",
+       "at": 10,
+       "gives": "S",
+       "note": "s is the abbreviation for succeeded, used in lists of monarchs"
+      },
+      {
+       "words": "TV show",
+       "at": 23,
+       "gives": "PROG",
+       "note": "prog is a short form of programme"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A child does well after appearing on television.",
+     "walkthrough": "'Succeeded' reads as 'did well', but in dates and family trees it means 'came next' and is shortened to one letter.",
+     "definitionFit": "It is British slang for a small child, originally a forces' word for a new recruit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "succeeded"
+    }
    }
   },
   {
@@ -879,14 +937,47 @@
    },
    "length": 9,
    "clue": {
-    "text": "Point made by principal R A — G of public school, MI ND E M initially absent",
+    "text": "Point made by principal of public school, initially absent",
     "enumeration": "9"
    },
    "solution": "ARROWHEAD",
-   "annotationWithheld": {
-    "why": "Held as \"Point made by principal R A — G of public school, MI ND E M initially absent\": OCR ran solution-grid letters into the clue, probably 'Point made by principal of public school, initially absent'; no scan to confirm.",
-    "clue": "Point made by principal R A — G of public school, MI ND E M initially absent",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Point",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "initially absent",
+       "at": 42,
+       "note": "initially absent says that the opening letter is not there, so it has to be dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "principal of public school",
+       "at": 14,
+       "gives": "HARROWHEAD",
+       "note": "Harrow is a famous English public school (a private, fee-paying one), and its principal is the head"
+      },
+      {
+       "gives": "H"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A school's head, away at the start of term, makes a remark.",
+     "walkthrough": "In Britain a 'public school' is an old fee-paying one, such as Eton or Harrow.",
+     "definitionFit": "It is the sharp tip of a weapon shot from a bow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Point"
+    }
    }
   },
   {

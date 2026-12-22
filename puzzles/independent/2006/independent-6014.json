@@ -36,11 +36,17 @@
     "answer": "DUELLINGPISTOLS",
     "sure": 99,
     "flag": false
+   },
+   "6-down": {
+    "answer": "INTHECHAIR",
+    "sure": 96,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -323,7 +329,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "The professor is buying NOMANISA drinks!",
+    "text": "The professor is buying drinks!",
     "enumeration": "2,3,5",
     "separators": [
      {
@@ -337,10 +343,29 @@
     ]
    },
    "solution": "INTHECHAIR",
-   "annotationWithheld": {
-    "why": "Held as 'The professor is buying NOMANISA drinks!': the stray word NOMANISA has run in from elsewhere on the scanned page, and no crop is available to read the printed clue.",
-    "clue": "The professor is buying NOMANISA drinks!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The professor is",
+      "at": 0,
+      "meaning": "a professor holds a university post named after a piece of furniture"
+     },
+     {
+      "text": "buying drinks",
+      "at": 17,
+      "meaning": "British pub slang for being the person whose turn it is to pay for the round"
+     }
+    ],
+    "explanation": {
+     "surface": "A generous academic is treating everyone at the bar.",
+     "walkthrough": "It reads as one event at the bar; cut it in two and each half gives the same phrase. The drinking sense is British pub slang.",
+     "definitionFit": "A university post for a professor is a seat of learning, and in a pub the phrase describes whoever is paying for the round."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "professor"
+    }
    }
   },
   {

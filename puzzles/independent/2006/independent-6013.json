@@ -57,7 +57,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -884,23 +885,66 @@
    },
    "length": 9,
    "clue": {
-    "text": "Queen's to set out without king, as Monday's soluti EMIGRATE required",
+    "text": "Queen's to set out without king, as required",
     "enumeration": "2,7",
     "separators": [
      {
       "at": 2,
       "mark": ","
      }
-    ],
-    "asPrinted": [
-     "soluti"
     ]
    },
    "solution": "ONREQUEST",
-   "annotationWithheld": {
-    "why": "held clue \"Queen's to set out without king, as Monday's soluti EMIGRATE required\" has solution-grid text run into it; the print is presumably \"..., as required\", but no scan confirms it",
-    "clue": "Queen's to set out without king, as Monday's soluti EMIGRATE required",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "as required",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 19,
+       "note": "without can mean outside, the opposite of within, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "set out",
+         "at": 11,
+         "note": "set out can mean arranged, so the letters are to be laid out in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Queen's to",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "king",
+       "at": 27,
+       "gives": "R",
+       "note": "R is the abbreviation for the Latin rex, king"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Queen must leave on a journey, and her husband is not going with her.",
+     "walkthrough": "'Without king' sounds like an instruction to take something away; it uses the old sense of 'without', the opposite of 'within'.",
+     "definitionFit": "Something supplied whenever it is asked for is available in this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -1288,14 +1332,50 @@
    },
    "length": 5,
    "clue": {
-    "text": "Cupid's final shot on ORAL course, leading to ring",
+    "text": "Cupid's final shot on course, leading to ring",
     "enumeration": "5"
    },
    "solution": "PUTTO",
-   "annotationWithheld": {
-    "why": "held clue \"Cupid's final shot on ORAL course, leading to ring\" has the stray word ORAL from the solution grid run into it, and no scan confirms the print without it",
-    "clue": "Cupid's final shot on ORAL course, leading to ring",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cupid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "leading to",
+       "at": 30,
+       "note": "leading to means coming before, so one piece is placed ahead of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "final shot on course",
+       "at": 8,
+       "gives": "PUTT",
+       "note": "the last stroke on a golf hole is normally a gentle one that rolls the ball into the cup"
+      },
+      {
+       "words": "ring",
+       "at": 41,
+       "gives": "O",
+       "note": "the letter O is ring-shaped"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The god of love fires one last arrow, and it ends in an engagement.",
+     "walkthrough": "Cupid's 'shot' suggests an arrow and 'ring' a wedding, but the course is a golf course.",
+     "definitionFit": "It is the word in art for the chubby naked boy, often winged, seen in Renaissance pictures."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shot"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -964,14 +965,42 @@
    },
    "length": 3,
    "clue": {
-    "text": "The woman starting dancing-school",
+    "text": "The woman starting a dancing-school",
     "enumeration": "3"
    },
    "solution": "ADA",
-   "annotationWithheld": {
-    "why": "Clue as held 'The woman starting dancing-school (3)' gives no parse for ADA: 'starting dancing' gives D, but nothing yields the two As; likely OCR garble.",
-    "clue": "The woman starting dancing-school",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The woman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "starting",
+       "at": 10,
+       "note": "starting points to the opening letters of what follows, read straight on across the gap"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a dancing-school",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A female teacher is opening an establishment for would-be dancers.",
+     "walkthrough": "'Starting' reads as 'setting up' a business, but it tells you to take only the beginning of the phrase after it.",
+     "definitionFit": "It is a woman's name, as in Ada Lovelace, the computing pioneer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "starting"
+    }
    }
   },
   {
