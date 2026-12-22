@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -258,10 +259,57 @@
     ]
    },
    "solution": "NAILVARNISH",
-   "annotationWithheld": {
-    "why": "Clue held as 'This lacquer's not right? Then fix to shift': NAIL (fix) + VARNISH (lacquer) needs R added to VANISH (shift), which 'not right' contradicts; no parse found, likely an OCR misreading.",
-    "clue": "This lacquer's not right? Then fix to shift",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This lacquer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fix",
+       "at": 31,
+       "gives": "NAIL",
+       "note": "to fix something in place can be to fasten it with a metal spike"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "Then",
+         "at": 26,
+         "note": "then introduces what is left once a letter has gone, so solving means putting that letter back inside"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to shift",
+         "at": 35,
+         "gives": "VANISH",
+         "note": "to shift can be to clear off out of sight"
+        },
+        {
+         "words": "not right",
+         "at": 15,
+         "gives": "R",
+         "note": "R is the abbreviation for right, and not says it is the letter the other words lack"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A coat of lacquer has gone wrong and needs repairing before it will budge.",
+     "walkthrough": "The clue works backwards: take the abbreviation for 'right' out of the lacquer and you are left with words for 'fix' and 'to shift'.",
+     "definitionFit": "It is the glossy coating painted on fingertips and toes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {

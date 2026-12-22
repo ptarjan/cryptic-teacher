@@ -50,10 +50,18 @@
    "27-across": "DEPARTING",
    "29-across": "OARS",
    "30-across": "FRESHWATER"
+  },
+  "looked": {
+   "28-across": {
+    "answer": "BIPED",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1390,14 +1398,33 @@
    },
    "length": 5,
    "clue": {
-    "text": "Twenty-four inch man, for example ample?",
+    "text": "Twenty-four inch man, for example?",
     "enumeration": "5"
    },
    "solution": "BIPED",
-   "annotationWithheld": {
-    "why": "The clue as held is 'Twenty-four inch man, for example ample?' The word 'ample' is stray, probably a repeat of the end of 'example' from a line break. The rest gives two feet (BI + PED) and a man as an example, but there is no scan to confirm the printed wording.",
-    "clue": "Twenty-four inch man, for example ample?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Twenty-four inch",
+      "at": 0,
+      "meaning": "twenty-four inches make two feet, and here the feet are the kind you stand on"
+     },
+     {
+      "text": "man, for example",
+      "at": 17,
+      "meaning": "a human being is one example of a creature that walks upright"
+     }
+    ],
+    "explanation": {
+     "surface": "A tiny man only twenty-four inches tall is offered as an example.",
+     "walkthrough": "Twelve inches make a foot in imperial measure, so the length is a pun on having two feet.",
+     "definitionFit": "Two feet are what such a creature has, and a human is an example."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "inch"
+    }
    }
   },
   {

@@ -19,6 +19,14 @@
   "model": "opus",
   "date": "2026-12-08",
   "check": "28 entries, 60 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "5-down",
+    "was": "OMELETTE",
+    "now": "OPERETTA",
+    "date": "2026-12-22"
+   }
+  ],
   "looked": {
    "1-across": {
     "answer": "YELLOWSTONEPARK",
@@ -94,11 +102,22 @@
     "answer": "DIALECT",
     "sure": 98,
     "flag": false
+   },
+   "3-down": {
+    "answer": "OPENMARKET",
+    "sure": 96,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "MAURETANIA",
+    "sure": 93,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -141,7 +160,6 @@
      "definitionFit": "It is the celebrated national reserve in Wyoming, set aside in 1872 for its geysers and wildlife."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "preserve"
     }
@@ -156,7 +174,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "A plant seen twice unweighed by Wordsworth (two words)",
+    "text": "A plant seen twice by Wordsworth (two words)",
     "enumeration": "6,9",
     "separators": [
      {
@@ -166,10 +184,40 @@
     ]
    },
    "solution": "YARROWREVISITED",
-   "annotationWithheld": {
-    "why": "Held as 'A plant seen twice unweighed by Wordsworth': YARROW + REVISITED fits 'A plant seen twice ... by Wordsworth', but 'unweighed' makes no sense and looks misread or strayed from 6-down.",
-    "clue": "A plant seen twice unweighed by Wordsworth (two words)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "by Wordsworth",
+      "at": 19,
+      "note": "the clue means a work by Wordsworth, so the answer is a title"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A plant",
+       "at": 0,
+       "gives": "YARROW",
+       "note": "yarrow is a common wild plant with feathery leaves, also called milfoil"
+      },
+      {
+       "words": "seen twice",
+       "at": 8,
+       "gives": "REVISITED",
+       "note": "something seen twice has been gone back to for another look"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The poet Wordsworth notices the same flower on two occasions.",
+     "walkthrough": "In the poem the first word is a Scottish river, not the plant.",
+     "definitionFit": "Wordsworth published this poem in 1835, after his earlier ones about the same Scottish river."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plant"
+    }
    }
   },
   {
@@ -206,7 +254,6 @@
      "definitionFit": "A judge who passes a mild sentence is being merciful."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -220,7 +267,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Here, at the same time, a good deal monarchy may be closed (two four words)",
+    "text": "Here, at the same time, a good deal may be closed (two words)",
     "enumeration": "4,6",
     "separators": [
      {
@@ -230,10 +277,32 @@
     ]
    },
    "solution": "OPENMARKET",
-   "annotationWithheld": {
-    "why": "Held as 'Here, at the same time, a good deal monarchy may be closed (two four words)': 'monarchy' and 'four' have strayed in from 8-down, so the clue as held is garbled.",
-    "clue": "Here, at the same time, a good deal monarchy may be closed (two four words)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Here, at the same time, a good deal may be closed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Here, at the same time, a good deal may be closed",
+       "at": 0,
+       "note": "a deal is closed when business is agreed, and the place where that happens is described by the opposite of closed"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'A good deal' looks like 'much', but it is a bargain; the joke is that it is closed in a place that is not shut.",
+     "definitionFit": "Goods are freely traded there, so bargains are concluded in it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "deal"
+    }
    }
   },
   {
@@ -273,7 +342,6 @@
      "walkthrough": "No part of the clue defines the word, which means rejects with scorn."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Prick"
     }
@@ -288,14 +356,42 @@
    },
    "length": 8,
    "clue": {
-    "text": "It makes the toe ends",
+    "text": "It makes the toe taper",
     "enumeration": "8"
    },
-   "solution": "OMELETTE",
-   "annotationWithheld": {
-    "why": "Held as 'It makes the toe ends': garbled. OMELETTE fits the crossings and is an anagram of 'let me toe', but those words are not in the clue as held.",
-    "clue": "It makes the toe ends",
-    "recheck": "the page scan is now shown"
+   "solution": "OPERETTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "makes the",
+       "at": 3,
+       "note": "makes the means the letters that come next are the material to be built into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "toe taper",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some shoe or treatment narrows a person's foot at the tip.",
+     "walkthrough": "The definition is no more than 'It': the clue simply says what the rearranged letters turn into.",
+     "definitionFit": "The pronoun stands for whatever the letters make, here a light musical stage work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "taper"
+    }
    }
   },
   {
@@ -332,7 +428,6 @@
      "definitionFit": "Scales with no extra load on one side are level and balanced."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -371,7 +466,6 @@
      "definitionFit": "The grammatical term covers 'the', which can be seen inside the word 'There'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "There"
     }
@@ -425,7 +519,6 @@
      "definitionFit": "In the children's game the winner rules only a small mound until somebody pushes them off."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "limited"
@@ -445,10 +538,32 @@
     "enumeration": "7"
    },
    "solution": "RONDEAU",
-   "annotationWithheld": {
-    "why": "Held as 'A nude or a poem': RONDEAU is an anagram of 'A nude or', but no anagram indicator is printed; the stray 'anag' held at the end of 23-across probably belongs here.",
-    "clue": "A nude or a poem",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a poem",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "A nude or",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist's subject is offered as a choice: an unclothed figure or some verse.",
+     "walkthrough": "The page prints no anagram signal, as was common in Times puzzles of the 1930s.",
+     "definitionFit": "It is a French verse form with only two rhymes and a repeated opening phrase."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nude"
+    }
    }
   },
   {
@@ -482,7 +597,6 @@
      "definitionFit": "The Liverpool district is known for its toffee, the sweet that carries its name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "sweet"
     }
@@ -524,7 +638,6 @@
      "walkthrough": "The clue gives only the letters and the label; the word it makes is the shelf or ornamental panel above a fireplace."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -563,7 +676,6 @@
      "definitionFit": "It is noise bouncing back off a wall or cliff to the listener."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "sound"
@@ -610,7 +722,6 @@
      "definitionFit": "The spectrum runs from red to this colour of light, the last of the seven."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "ends"
@@ -648,7 +759,6 @@
      "definitionFit": "To draw back is to withdraw, and the same letters could mean fitting fresh rubber to a used car's wheels."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Drawback"
@@ -689,7 +799,6 @@
      "definitionFit": "Harsh, grating noises are described this way, and the first six letters spell STRIDE, which is a pace."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "apace"
@@ -730,7 +839,6 @@
      "definitionFit": "Cinemas once had organs, and a belief is an 'ism', so the pun treats a living thing as an organist's faith."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "creed"
@@ -771,7 +879,6 @@
      "definitionFit": "It is one of the small bones that make up the backbone."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "spiny"
@@ -821,7 +928,6 @@
      "definitionFit": "It is a mechanical contraption for catching vermin."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "make"
@@ -837,14 +943,44 @@
    },
    "length": 6,
    "clue": {
-    "text": "An English diocese preserve two in Paris",
+    "text": "An English diocese in Paris",
     "enumeration": "6"
    },
    "solution": "ELYSEE",
-   "annotationWithheld": {
-    "why": "Held as 'An English diocese preserve two in Paris': 'preserve two' has strayed in from 1-across's column ('preserve (two words)'), and the clue's own words are partly lost, so ELY + SEE cannot be matched to them.",
-    "clue": "An English diocese preserve two in Paris",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Paris",
+      "at": 19,
+      "note": "the clue means something found in Paris, so the answer is a place there"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An English",
+       "at": 0,
+       "gives": "ELY",
+       "note": "Ely is an English cathedral city, in Cambridgeshire"
+      },
+      {
+       "words": "diocese",
+       "at": 11,
+       "gives": "SEE",
+       "note": "a see is the area under a bishop"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Church of England bishop seems to have charge of the French capital.",
+     "walkthrough": "Ely is a small cathedral city in eastern England.",
+     "definitionFit": "The French president's palace in the capital bears this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "diocese"
+    }
    }
   },
   {
@@ -856,7 +992,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Health resort for a sore musicians (two sore man)",
+    "text": "Health resort for a sore man (two words)",
     "enumeration": "3,4",
     "separators": [
      {
@@ -866,10 +1002,32 @@
     ]
    },
    "solution": "SANREMO",
-   "annotationWithheld": {
-    "why": "Held as 'Health resort for a sore musicians (two sore man)': two clues' lines are mixed (16-down's 'musicians'), though SAN REMO is an anagram of 'sore man'.",
-    "clue": "Health resort for a sore musicians (two sore man)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Health resort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "sore man",
+       "at": 20,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man with aches is recommended a place to recover.",
+     "walkthrough": "The page prints no anagram signal, as was common in Times puzzles of the 1930s.",
+     "definitionFit": "It is a seaside town on the Italian Riviera, long visited for its mild climate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sore"
+    }
    }
   },
   {
@@ -906,7 +1064,6 @@
      "definitionFit": "Alexander, an 18th-century Scottish scholar, compiled the famous concordance, which lists where each word of scripture occurs."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "references"
     }
@@ -946,7 +1103,6 @@
      "definitionFit": "A building in the sky has no plot of ground to stand on."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "castle"
@@ -962,14 +1118,34 @@
    },
    "length": 10,
    "clue": {
-    "text": "She is the largest English-built ship anag",
+    "text": "She is the largest English-built ship",
     "enumeration": "10"
    },
    "solution": "MAURETANIA",
-   "annotationWithheld": {
-    "why": "Held as 'She is the largest English-built ship anag': the stray 'anag' belongs to another clue, and no anagram of these words gives MAURETANIA.",
-    "clue": "She is the largest English-built ship anag",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She is the largest English-built ship",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She is the largest English-built ship",
+       "at": 0,
+       "note": "ships are called she, and this asks for the liner that held the record when the puzzle appeared in 1939"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is general knowledge from March 1939: the Cunard liner, launched at Birkenhead in 1938, was then the largest ship built in England.",
+     "definitionFit": "The Cunard liner launched at Birkenhead in 1938 held that record at the time."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1009,7 +1185,6 @@
      "walkthrough": "No part of the clue defines the word, which means someone who tells untruths."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Line"
     }
@@ -1057,7 +1232,6 @@
      "definitionFit": "The pronoun stands for a man, here Giuseppe, the Italian violinist who composed the 'Devil's Trill' sonata."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "makes"
     }
@@ -1097,7 +1271,6 @@
      "definitionFit": "William Barnes wrote his verse in the local speech of Dorset, a county in south-west England."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Barnes"
     }
@@ -1151,7 +1324,6 @@
      "definitionFit": "It is a large retail business selling many kinds of goods under one roof."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "rent"
     }

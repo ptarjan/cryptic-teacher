@@ -54,7 +54,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -233,14 +234,32 @@
    },
    "length": 9,
    "clue": {
-    "text": "The itinerant company, but dentist should",
+    "text": "The itinerant dentist should",
     "enumeration": "9"
    },
    "solution": "PACKDRILL",
-   "annotationWithheld": {
-    "why": "Held as 'The itinerant company, but dentist should': the clue is garbled or missing words, so what gives PACK and what gives DRILL cannot be read.",
-    "clue": "The itinerant company, but dentist should",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "PACK DRILL",
+     "parts": [
+      {
+       "words": "The itinerant dentist should",
+       "at": 0,
+       "note": "a dentist who travels for work ought to put a certain tool in the luggage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice is given to a dentist who travels from place to place.",
+     "walkthrough": "Nothing in the clue defines the answer, which is a military punishment of marching in full kit; the clue only plays on its two parts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dentist"
+    }
    }
   },
   {
@@ -495,14 +514,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "The truce is broken cording to shake",
+    "text": "The truce is broken",
     "enumeration": "5"
    },
-   "solution": "RECIT",
-   "annotationWithheld": {
-    "why": "Held as 'The truce is broken cording to shake': the end has bled in from 21-across ('according to Shakespeare'), and TRUCE does not give the letters of RECIT; the printed wording is not known.",
-    "clue": "The truce is broken cording to shake",
-    "recheck": "the page scan is now shown"
+   "solution": "RECUT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is broken",
+       "at": 10,
+       "note": "something broken is in pieces, so the letters are put together in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "truce",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fighting has started again after a ceasefire.",
+     "walkthrough": "Nothing in the clue defines the answer; it is wordplay alone, as Times clues of the time sometimes were."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "broken"
+    }
    }
   },
   {
@@ -734,14 +775,44 @@
    },
    "length": 9,
    "clue": {
-    "text": "They might easily anions be one's trial",
+    "text": "They might easily be one's trial",
     "enumeration": "9"
    },
    "solution": "RELATIONS",
-   "annotationWithheld": {
-    "why": "Held as 'They might easily anions be one's trial': the stray word 'anions' interrupts the clue; ONE'S TRIAL is the anagram fodder but the printed wording is not known.",
-    "clue": "They might easily anions be one's trial",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They might easily be one's trial",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might easily be",
+       "at": 5,
+       "note": "might easily be says the letters could without trouble turn into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one's trial",
+       "at": 21
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Some people could well be a burden that one has to bear.",
+     "walkthrough": "The whole clue is also the definition: the people in one's family can try one's patience.",
+     "definitionFit": "Family members are proverbially the people who test one's patience."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "trial"
+    }
    }
   },
   {
@@ -1274,14 +1345,34 @@
    },
    "length": 9,
    "clue": {
-    "text": "Like",
+    "text": "Like 28",
     "enumeration": "9"
    },
    "solution": "PENNILESS",
-   "annotationWithheld": {
-    "why": "Held as 'Like': the clue is cut short after its first word and the rest is missing.",
-    "clue": "Like",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like 28",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like 28",
+       "at": 0,
+       "note": "28 points to the answer at 28 across, a word that is also slang for having no money"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The number is a cross-reference: 28 across is short for a slang phrase that ends in 'broke'.",
+     "definitionFit": "Someone stony broke has no money at all."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {

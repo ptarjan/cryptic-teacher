@@ -63,7 +63,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -689,14 +690,49 @@
    },
    "length": 5,
    "clue": {
-    "text": "It takes a singular author to bring author tears to one's eyes to bring",
+    "text": "It takes a singular author to bring tears to one's eyes",
     "enumeration": "5"
    },
    "solution": "ONION",
-   "annotationWithheld": {
-    "why": "Held with 'author' and 'to bring' read twice; probably 'It takes a singular author to bring tears to one's eyes' (Oliver ONIONS less S). No scan to confirm.",
-    "clue": "It takes a singular author to bring author tears to one's eyes to bring",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It takes a singular author to bring tears to one's eyes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "singular",
+       "at": 11,
+       "note": "singular means not plural, so a final S comes off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "author",
+       "at": 20,
+       "gives": "ONIONS",
+       "note": "Oliver Onions was an English novelist and writer of ghost stories"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Only an exceptional writer can move a reader to weep.",
+     "walkthrough": "'Singular' looks like 'remarkable' but is meant grammatically. The author is Oliver Onions, whose surname looks like a plural.",
+     "definitionFit": "Chopping this vegetable makes the cook weep."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "singular"
+    }
    }
   },
   {
@@ -969,10 +1005,32 @@
     "enumeration": "5"
    },
    "solution": "ESTOP",
-   "annotationWithheld": {
-    "why": "Held as 'To hinder poets': ESTOP is an anagram of POETS, but no indicator is held; a printed '(anag.)' was probably lost. No scan to confirm.",
-    "clue": "To hinder poets",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To hinder",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "poets",
+       "at": 10,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants to get in the way of writers of verse.",
+     "walkthrough": "The page prints no anagram signal at all, as was common in Times puzzles of the 1930s: only the fodder and the definition.",
+     "definitionFit": "In law it means to bar or preclude someone from asserting something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "poets"
+    }
    }
   },
   {
