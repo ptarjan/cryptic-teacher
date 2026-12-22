@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -57,7 +58,6 @@
      "definitionFit": "Humans and birds walk on two legs, so a group of three has six feet in all."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "six-footers"
@@ -100,7 +100,6 @@
      "definitionFit": "The gap in the quotation is filled by the small round knob on the Panjandrum's cap, a fastener-like ornament."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -118,9 +117,53 @@
     "enumeration": "9"
    },
    "solution": "POSITIONS",
-   "annotationWithheld": {
-    "why": "Clue 'It is in to pry upside down' has no definition: the wordplay (IT IS inside SNOOP, all turned over) gives the letters but no word defines the answer, early Times style.",
-    "clue": "It is in to pry upside down"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "upside down",
+       "at": 16,
+       "note": "in a down light, something upside down reads from the bottom to the top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 6,
+         "note": "in says that one part sits inside another, so look for something to be enclosed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to pry",
+         "at": 9,
+         "gives": "SNOOP",
+         "note": "to snoop is to pry into other people's business"
+        },
+        {
+         "words": "It is",
+         "at": 0,
+         "gives": "ITIS",
+         "note": "the two words supply their own letters"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone nosy is peering into things while standing on their head.",
+     "walkthrough": "The turning over applies to everything, after the enclosing has been done. No word defines the answer, which means places or postures."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -160,7 +203,6 @@
      "definitionFit": "Death is everyone's ending, the first sense split into its two words; and a road with no way through is a blind alley that leads nowhere."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -215,7 +257,6 @@
      "definitionFit": "The Crimean peninsula was the theatre of the Crimean War, fought there by Britain, France and Russia."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "heart"
     }
@@ -257,7 +298,6 @@
      "definitionFit": "The poem's missing opening word names territories or lands the Roman never knew, ruled by Boadicea's descendants."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -311,7 +351,6 @@
      "walkthrough": "This old clue has no definition. 'Here we can see' only says that the entry displays what follows, and 'about' puts the doctor's letters around the word for employment."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "about"
     }
@@ -330,9 +369,38 @@
     "enumeration": "6"
    },
    "solution": "ASSAYS",
-   "annotationWithheld": {
-    "why": "Clue 'Say, there's a donkey around !' builds SAY inside ASS, but no other word defines the answer; 'Say' would have to be both fodder and definition.",
-    "clue": "Say, there's a donkey around !"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 22,
+       "note": "around means surrounding, so one part goes outside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "there's a donkey",
+       "at": 5,
+       "gives": "ASS",
+       "note": "an ass is a donkey"
+      },
+      {
+       "words": "Say",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone remarks that a donkey is loose in the neighbourhood.",
+     "walkthrough": "'Say' looks like a remark opening the sentence, or a sign of a sound-alike; it simply supplies its letters. No word defines the answer, which means tests of metal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Say"
+    }
    }
   },
   {
@@ -381,7 +449,6 @@
      "definitionFit": "A pack animal such as a donkey or mule carries heavy loads, exactly what the verb 'bear' means."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "bear"
@@ -445,7 +512,6 @@
      "definitionFit": "Being well in front of rivals means holding a big lead in a race."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -486,7 +552,6 @@
      "definitionFit": "Puccini's opera is a stage entertainment."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "turncoats"
@@ -506,9 +571,30 @@
     "enumeration": "9"
    },
    "solution": "EULOGISTS",
-   "annotationWithheld": {
-    "why": "Clue 'So it's glue (anag.)' has no definition: the anagram gives the letters, but nothing in the clue defines the answer, early Times style.",
-    "clue": "So it's glue (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "the setter's printed label for an anagram, telling you outright to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "So it's glue",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Nothing in the clue defines the answer, people who give speeches of praise; Times clues of this period sometimes gave the letters and a label alone."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -547,7 +633,6 @@
      "definitionFit": "Exits and vents are ways out, which is what anyone escaping wants."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -588,7 +673,6 @@
      "definitionFit": "Midday is twelve o'clock in the middle of the day."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -639,7 +723,6 @@
      "definitionFit": "Sage sayings and proverbs are what a famously wise king would speak."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -657,9 +740,56 @@
     "enumeration": "9"
    },
    "solution": "OBEDIENCE",
-   "annotationWithheld": {
-    "why": "Clue 'Exist and expire once going round' gives BE and DIE inside ONCE, but no word defines the answer, early Times style.",
-    "clue": "Exist and expire once going round"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "going round",
+       "at": 22,
+       "note": "to go round something is to surround it, so one part encloses the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "once",
+       "at": 17
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "and",
+         "at": 6,
+         "note": "and joins two parts, setting one directly after the other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Exist",
+         "at": 0,
+         "gives": "BE",
+         "note": "to be is to exist"
+        },
+        {
+         "words": "expire",
+         "at": 10,
+         "gives": "DIE",
+         "note": "to die is to expire"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A creature lives and dies in the course of a single circuit.",
+     "walkthrough": "'Once' reads as 'one time', but it supplies its own letters. No word defines the answer, which means doing as one is told."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "once"
+    }
    }
   },
   {
@@ -704,7 +834,6 @@
      "definitionFit": "Factory conveyors move products in a steady procession, as holiday travellers seem to move."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -722,9 +851,42 @@
     "enumeration": "7"
    },
    "solution": "EXPLOIT",
-   "annotationWithheld": {
-    "why": "Clue 'No longer a pilot, having got muddled' gives EX plus an anagram of PILOT, but no word defines the answer, early Times style.",
-    "clue": "No longer a pilot, having got muddled"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "No longer a",
+       "at": 0,
+       "gives": "EX",
+       "note": "ex- before a job or role means someone who used to hold it"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "having got muddled",
+         "at": 19,
+         "note": "muddled things are out of order, so the letters are to be rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pilot",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A confused airman has lost his job.",
+     "walkthrough": "No word defines the answer, which can be a daring deed or a verb meaning to take advantage of; Times clues of this period sometimes gave wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -758,7 +920,6 @@
      "definitionFit": "The word describes something momentary, and something done at once, like coffee ready without delay."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -782,9 +943,35 @@
     ]
    },
    "solution": "STEPUP",
-   "annotationWithheld": {
-    "why": "Clue '\" Pets\" if we accept the solution's definition' is a reverse clue with no definition of the answer; every word describes how the answer makes 'Pets'.",
-    "clue": "\" Pets\" if we accept the solution's definition"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reverse",
+     "reading": "STEP + UP",
+     "indicators": [
+      {
+       "text": "if we accept the solution's definition",
+       "at": 8,
+       "note": "this tells you to take the solution as an instruction, whose result is the word in quotation marks"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pets",
+       "at": 2,
+       "note": "turned over in a down light, this word becomes a word for a stair"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Household animals will do, provided everyone agrees on the meaning.",
+     "walkthrough": "The clue works backwards: the solution is itself a piece of wordplay, and the quoted word is what that wordplay makes. No word defines the solution in the ordinary way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Pets"
+    }
    }
   },
   {
@@ -830,7 +1017,6 @@
      "definitionFit": "Egeria is a female figure of Roman myth, so 'she' stands for her."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "made"
     }
@@ -872,7 +1058,6 @@
      "definitionFit": "A fur hunter sets snares to catch animals."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "cricketer"
@@ -915,7 +1100,6 @@
      "definitionFit": "The song's heroine is the girl whose whereabouts are asked."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -967,7 +1151,6 @@
      "definitionFit": "To haste is an old verb for hurry, so speeding along is hurrying."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Speed"
     }
@@ -1009,7 +1192,6 @@
      "definitionFit": "In Greek legend this princess of Athens was transformed into a songbird."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1050,7 +1232,6 @@
      "definitionFit": "In the Book of Samuel he was captain of the host under King Saul."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1064,14 +1245,34 @@
    },
    "length": 6,
    "clue": {
-    "text": "Sweet invocation of a child : most — and",
+    "text": "\"Sweet invocation of a child : most —— and pathetical !\" (L.L.L.)",
     "enumeration": "6"
    },
    "solution": "PRETTY",
-   "annotationWithheld": {
-    "why": "Clue 'Sweet invocation of a child : most — and' as held looks garbled: the dash marks a missing word and the second and third parts give no clear sense for the answer.",
-    "clue": "Sweet invocation of a child : most — and",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sweet invocation of a child : most —— and pathetical",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sweet invocation of a child : most —— and pathetical",
+       "at": 1,
+       "note": "the dash marks the missing word of a line from Shakespeare's 'Love's Labour's Lost', spoken by Armado in praise of his page Moth"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'L.L.L.' is 'Love's Labour's Lost'. The clue is a straight quotation with one word left out.",
+     "definitionFit": "Armado uses the word to call his page's speech charming."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1087,9 +1288,31 @@
     "enumeration": "6"
    },
    "solution": "STRESA",
-   "annotationWithheld": {
-    "why": "Clue 'Tangled asters' is an anagram of ASTERS with no definition of the answer, early Times style.",
-    "clue": "Tangled asters"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Tangled",
+       "at": 0,
+       "note": "tangled things are twisted out of order, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "asters",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Garden flowers have grown into a knotted mass.",
+     "walkthrough": "No word defines the answer, a resort on Lake Maggiore in Italy; Times clues of this period sometimes gave wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]
