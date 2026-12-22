@@ -11617,12 +11617,20 @@ FT_LATTICE_READ = "ftLatticeRead"
 LATTICE_RULE = 36
 LATTICE_JOIN = (5, 11, 21, 31)
 LATTICE_SHARE = (0.08, 0.4)
+#: LATTICE_APART: the dilations (LATTICE_JOIN's smaller) cited_box tries on a page where neither lattice_blocks nor closed_lattice_blocks
+#: finds a block: a grid printed hard against another (a Gale Telegraph's Quick grid under the cryptic's, its frame a few pixels below) is
+#: joined to it by the least of LATTICE_JOIN into one patch that is no square (1940-57 Telegraph pages ended "no puzzle" though their
+#: number was pinned). The Quick's grid then stands alone as a block too, so only a block read as a CRYPTIC_GRID is taken (apart_blocks):
+#: where the cryptic's own is not found, the Quick's 13x13 is never titled in its place.
+LATTICE_APART = (1, 3)
+CRYPTIC_GRID = (15, 15)
 
 
-def lattice_blocks(img):
+def lattice_blocks(img, joins=None):
     """[box] of each block of ruled lines on page `img` that is a crossword's lattice: a square (squared) a share LATTICE_SHARE of the
     page's width, boxed at its rules' own ink. Each dilation of LATTICE_JOIN (at SCAN_WIDTH, the page's scale) joins the rules' broken
-    pieces; a block found at a smaller dilation stands once (a later one overlapping it is its looser box). Top-left first."""
+    pieces; a block found at a smaller dilation stands once (a later one overlapping it is its looser box). Top-left first. `joins` names
+    other dilations (LATTICE_APART)."""
     import numpy as np
     cv2 = ocr_clues.capped_cv2()
     s = img.width / SCAN_WIDTH
@@ -11632,7 +11640,7 @@ def lattice_blocks(img):
     rules = cv2.morphologyEx(ink, cv2.MORPH_OPEN, np.ones((1, rule), np.uint8)) \
         | cv2.morphologyEx(ink, cv2.MORPH_OPEN, np.ones((rule, 1), np.uint8))
     out, tried = [], set()
-    for join in LATTICE_JOIN:
+    for join in joins or LATTICE_JOIN:
         k = int(round(join * s)) | 1
         n, lab, stats, _ = cv2.connectedComponentsWithStats(cv2.dilate(rules, np.ones((k, k), np.uint8)), connectivity=8)
         for i, (x, y, w, h, _) in enumerate(stats.tolist()):
@@ -11650,6 +11658,20 @@ def lattice_blocks(img):
             if squared(box[2] - box[0], box[3] - box[1]) and box_lattice(img, box):
                 out.append(box)
     return sorted(out, key=lambda b: (b[1], b[0]))
+
+
+def apart_blocks(img):
+    """[box] of the blocks lattice_blocks finds at LATTICE_APART whose crop trove_grid reads as a CRYPTIC_GRID."""
+    import io
+    out = []
+    for box in lattice_blocks(img, LATTICE_APART):
+        buf = io.BytesIO()
+        img.crop(box).convert("L").save(buf, "PNG")
+        buf.seek(0)
+        grid, _ = trove_grid.read_grid(buf)
+        if grid and (len(grid), len(grid[0])) == CRYPTIC_GRID:
+            out.append(box)
+    return out
 
 
 def closed_lattice_blocks(img):
@@ -12203,6 +12225,11 @@ def cited_window_heading(d, leaf, number):
     return None
 
 
+#: The stamp of a scan cited_titled made once cited_box also took a grid joined to another's (apart_blocks); a scan without it that titled
+#: none is scanned again when its number is settled (cited_apart_stale).
+CITED_APART = "citedApart"
+
+
 def cited_box(d, leaf, number, paper, early=False):
     """(box, how) the title box of the page `d` leaf `leaf` whose puzzle is cited `number`, or (None, None) with no lattice block on it. In
     turn: a heading whose figures read as the number (the cached whole-page reads', else the bands round each ruled lattice block,
@@ -12220,7 +12247,7 @@ def cited_box(d, leaf, number, paper, early=False):
     # OTHER_SERIES_TITLE: a block another series' title heads is that puzzle's (the FT Saturday's Polymath, 17x17 general
     # knowledge, beside the cryptic): never the cited number's, whatever ACROSS heading stands beside it.
     # CLOSED_BLOCKS: where the ruled lines show no lattice block, the grid ink with its broken frame closed (only such a page is given it).
-    blocks = lattice_blocks(img) or closed_lattice_blocks(img)
+    blocks = lattice_blocks(img) or closed_lattice_blocks(img) or apart_blocks(img)
     heads = other_headed(blocks, other_series_titles(reads), lambda g: title_bands(img, g, True, paper.title_heights))
     blocks = [g for g in blocks if tuple(g) not in heads]
     if not blocks:
@@ -12279,8 +12306,8 @@ def cited_titled(d, found, early=False):
         leaves = sorted({p["leaf"] for p in json.loads((d / "pages.json").read_text()).get("crossword_pages", ())
                          if (d / f"leaf_{p['leaf']:04d}.jpg").exists()})
     except (OSError, ValueError, KeyError, TypeError):
-        return {**found, CITED_READ: True, BRACKET_READ: True, CITED_SERIES: True, CLOSED_BLOCKS: True, CITED_WINDOWS: True, CITED_CUT: True}  # looked over: no second rescan (cited_stale, bracket_stale, closed_blocks_stale)
-    stamped = {**found, CITED_READ: True, BRACKET_READ: True, CITED_SERIES: True, CLOSED_BLOCKS: True, CITED_WINDOWS: True, CITED_CUT: True}
+        return {**found, CITED_READ: True, BRACKET_READ: True, CITED_SERIES: True, CLOSED_BLOCKS: True, CITED_WINDOWS: True, CITED_CUT: True, CITED_APART: True}  # looked over: no second rescan (cited_stale, bracket_stale, closed_blocks_stale)
+    stamped = {**found, CITED_READ: True, BRACKET_READ: True, CITED_SERIES: True, CLOSED_BLOCKS: True, CITED_WINDOWS: True, CITED_CUT: True, CITED_APART: True}
     number, how = cited_settled(d, day, paper)
     if number is None:
         return found if early else stamped
@@ -12484,6 +12511,25 @@ def cited_windows_stale(row):
     scan = (row or {}).get("scan") or {}
     rel = (row or {}).get("edition") or ""
     if not scan or not scan.get(CITED_READ) or scan.get(CITED_WINDOWS) or scan.get("failed") or row.get("verdicts") \
+            or scan.get("puzzles") or not rel.startswith("Gale"):
+        return False
+    paper = paper_of(rel)
+    if not cited_paper(paper) or row.get("scanKey") not in current_keys(paper):
+        return False
+    d = CACHE / rel
+    try:
+        return cited_settled(d, datetime.date.fromisoformat(d.name), paper)[0] is not None
+    except (OSError, ValueError):
+        return False
+
+
+def cited_apart_stale(row):
+    """Whether Gale ledger `row` holds a scan under a current key that cited_titled looked over (CITED_READ) and titled none (not failed, no
+    verdict, no puzzle) before it took a grid joined to another's (no CITED_APART), whose number the neighbouring issues settle
+    (cited_settled): scanned again once."""
+    scan = (row or {}).get("scan") or {}
+    rel = (row or {}).get("edition") or ""
+    if not scan or not scan.get(CITED_READ) or scan.get(CITED_APART) or scan.get("failed") or row.get("verdicts") \
             or scan.get("puzzles") or not rel.startswith("Gale"):
         return False
     paper = paper_of(rel)
