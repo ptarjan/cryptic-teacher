@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -226,17 +227,59 @@
    },
    "length": 8,
    "clue": {
-    "text": "Young nobleman's name adoptcism and ed by cranky old girl",
-    "enumeration": "8",
-    "asPrinted": [
-     "adoptcism"
-    ]
+    "text": "Young nobleman's name adopted by cranky old girl",
+    "enumeration": "8"
    },
    "solution": "LORDLING",
-   "annotationWithheld": {
-    "why": "Held as \"Young nobleman's name adoptcism and ed by cranky old girl\": the stray letters 'cism and' ran in from another column in the middle of 'adopted', and dropping them exceeds the repair limit (parse: N in an anagram of OLD GIRL).",
-    "clue": "Young nobleman's name adoptcism and ed by cranky old girl",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Young nobleman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "adopted by",
+       "at": 22,
+       "note": "to be adopted is to be taken into a family, so one piece is taken inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "cranky",
+         "at": 33,
+         "note": "cranky can mean crooked or out of order, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "old girl",
+         "at": 40
+        }
+       ]
+      },
+      {
+       "words": "name",
+       "at": 17,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bad-tempered old woman takes over what a youthful aristocrat is called.",
+     "walkthrough": "'Nobleman's name' reads as a possessive, but the 's stands for 'is' and separates the definition from the wordplay.",
+     "definitionFit": "The ending is a diminutive, as in duckling, so this is a small or youthful peer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cranky"
+    }
    }
   },
   {
