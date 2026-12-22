@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -358,9 +359,30 @@
     "enumeration": "9"
    },
    "solution": "PROVENDER",
-   "annotationWithheld": {
-    "why": "Never drop (anag.) (9): the clue as held is only fodder and an anagram instruction, with no definition word and no preamble to supply one",
-    "clue": "Never drop (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "anag. is short for anagram, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Never drop",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue gives only the letters and the label 'anag.'; no word in it means dry food for farm animals."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -414,14 +436,36 @@
    },
    "length": 9,
    "clue": {
-    "text": "Ted in Whose mother tongue? com",
+    "text": "Whose mother tongue?",
     "enumeration": "9"
    },
    "solution": "ESPERANTO",
-   "annotationWithheld": {
-    "why": "Ted in Whose mother tongue? com (9): the clue is garbled in the OCR; only 'Whose mother tongue?' survives and no scan or reprint gives the rest",
-    "clue": "Ted in Whose mother tongue? com",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whose mother tongue?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Whose mother tongue?",
+       "at": 0,
+       "note": "the question expects the reply 'nobody's', because this language was invented and not handed down by a nation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks which person grew up speaking a language.",
+     "walkthrough": "The question is the hint: the language was made up in the 1880s by L. L. Zamenhof for people of all nations to learn.",
+     "definitionFit": "It is an artificial international language, designed as everybody's second language, so hardly anyone has it as their first."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Whose"
+    }
    }
   },
   {
