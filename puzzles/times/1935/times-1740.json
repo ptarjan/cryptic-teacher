@@ -19,6 +19,14 @@
   "model": "opus",
   "date": "2026-12-08",
   "check": "28 entries, 56 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "21-down",
+    "was": "LETHE",
+    "now": "LITRE",
+    "date": "2026-12-22"
+   }
+  ],
   "looked": {
    "1-across": {
     "answer": "PELICANS",
@@ -94,11 +102,32 @@
     "answer": "KISSES",
     "sure": 84,
     "flag": false
+   },
+   "4-across": {
+    "answer": "HANGED",
+    "sure": 66,
+    "flag": true
+   },
+   "9-across": {
+    "answer": "NOSTALGIA",
+    "sure": 96,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "ESTHONIAN",
+    "sure": 95,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "SPURGEON",
+    "sure": 96,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -274,14 +303,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "Odd that people be people out of well and this",
+    "text": "Odd that people be well and this",
     "enumeration": "6"
    },
    "solution": "HANGED",
-   "annotationWithheld": {
-    "why": "Held as 'Odd that people be people out of well and this': the OCR has lost words, so neither a definition nor wordplay can be read; HANGED only fits the crossings.",
-    "clue": "Odd that people be people out of well and this",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Odd that people be well and this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Odd that people be well and this",
+       "at": 0,
+       "note": "put 'well' in front of the word wanted and it describes a thorough job by the executioner, after which nobody is well at all"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finds it strange that people in good health should also be in some other state.",
+     "walkthrough": "'Well' suggests good health, but it is also the adverb that can go with this verb: a criminal could be said to be well dealt with on the gallows.",
+     "definitionFit": "People executed on the gallows have had this done to them, and it may be done well, though they are not well afterwards."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "well"
+    }
    }
   },
   {
@@ -469,14 +521,37 @@
    },
    "length": 9,
    "clue": {
-    "text": "Browning's com",
+    "text": "Browning's complaint",
     "enumeration": "9"
    },
    "solution": "NOSTALGIA",
-   "annotationWithheld": {
-    "why": "Held as 'Browning's com': the clue is cut short (perhaps 'Browning's complaint'), and the missing words are not in any copy to hand.",
-    "clue": "Browning's com",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Browning's complaint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Browning's complaint",
+       "at": 0,
+       "note": "the poet Robert Browning, living in Italy, wrote 'Oh, to be in England now that April's there'; his complaint is an ailment of the heart"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The poet Browning is ill, or is grumbling about something.",
+     "walkthrough": "'Complaint' suggests an illness or a grumble. The reference is to Robert Browning's 'Home-Thoughts, from Abroad', the longing of an Englishman overseas.",
+     "definitionFit": "Homesickness is what the poet suffers from in 'Home-Thoughts, from Abroad'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "complaint"
+    }
    }
   },
   {
@@ -619,8 +694,9 @@
    },
    "solution": "OINTMENTS",
    "annotationWithheld": {
-    "why": "Held as 'Tennis with Tom may be most in net': TENNIS + TOM and MOST IN NET are both anagrams of OINTMENTS sharing 'may be', with no definition, a pair the wordplayOnly form cannot record.",
-    "clue": "Tennis with Tom may be most in net"
+    "why": "Held (and printed) as 'Tennis with Tom may be most in net': the one indicator 'may be' serves two separate anagrams, TENNIS + TOM and MOST IN NET, and the wordplayOnly form records a single wordplay, so either 'Tennis with Tom' or 'most in net' is left with no job.",
+    "clue": "Tennis with Tom may be most in net",
+    "answer": "OINTMENTS"
    }
   },
   {
@@ -931,14 +1007,56 @@
    },
    "length": 5,
    "clue": {
-    "text": "A mythological king but goes up about it",
+    "text": "A mythological king goes up about it",
     "enumeration": "5"
    },
-   "solution": "LETHE",
-   "annotationWithheld": {
-    "why": "Held as 'A mythological king but goes up about it': no mythological king fits the crossings L-T-E and the clue looks misread; LETHE is only a crossing fit.",
-    "clue": "A mythological king but goes up about it",
-    "recheck": "the page scan is now shown"
+   "solution": "LITRE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 28,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "goes up",
+         "at": 20,
+         "note": "in a down entry, what goes up is read from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A mythological king",
+         "at": 0,
+         "gives": "ERL",
+         "note": "the Erl-King is the malevolent spirit of German legend, in Goethe's ballad set by Schubert"
+        }
+       ]
+      },
+      {
+       "words": "it",
+       "at": 34,
+       "gives": "IT",
+       "note": "the word is used just as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A legendary ruler climbs up around something.",
+     "walkthrough": "No word defines the answer, a metric measure of liquid. The king is half of a hyphenated name, the one who rides after father and child in Goethe's ballad."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -1073,14 +1191,37 @@
    },
    "length": 9,
    "clue": {
-    "text": "Finicky European pencils?",
+    "text": "Finnicky European?",
     "enumeration": "9"
    },
    "solution": "ESTHONIAN",
-   "annotationWithheld": {
-    "why": "Held as 'Finicky European pencils?': 'pencils?' appears to have strayed in from the clue to 14 across, and the remaining pun on Finnic peoples cannot be confirmed without the true text.",
-    "clue": "Finicky European pencils?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Finnicky European",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Finnicky European",
+       "at": 0,
+       "note": "'Finnicky' normally means fussy, but here it is stretched to mean rather like a Finn, in language and in place"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A European is terribly fussy about details.",
+     "walkthrough": "'Finnicky' is a pun on 'Finn'. The people wanted live across the gulf from Finland and speak a closely related language; the spelling with H is the older one.",
+     "definitionFit": "This Baltic people's tongue belongs to the Finnic group, so one of them is a Finn-like native of Europe."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Finnicky"
+    }
    }
   },
   {
@@ -1130,14 +1271,36 @@
    },
    "length": 8,
    "clue": {
-    "text": "A celebrated dis words",
+    "text": "A celebrated dissenting divine",
     "enumeration": "8"
    },
    "solution": "SPURGEON",
-   "annotationWithheld": {
-    "why": "Held as 'A celebrated dis words': the clue is cut in the middle (perhaps 'dispenser of words'), and the missing letters are not in any copy to hand.",
-    "clue": "A celebrated dis words",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A celebrated dissenting divine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A celebrated dissenting divine",
+       "at": 0,
+       "note": "a divine is a clergyman, and a dissenting one belongs to a Protestant body outside the Church of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone famous and heavenly refuses to agree with everybody else.",
+     "walkthrough": "'Divine' is a noun here, a clergyman, and 'dissenting' means outside the Church of England. It asks for a famous Victorian Baptist preacher.",
+     "definitionFit": "Charles Haddon of that surname was a Victorian Baptist who drew huge crowds to the Metropolitan Tabernacle in London."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "divine"
+    }
    }
   }
  ]

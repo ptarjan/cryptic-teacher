@@ -59,7 +59,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -858,14 +859,61 @@
    },
    "length": 7,
    "clue": {
-    "text": "Here you sees the steeple",
+    "text": "Here you see us upside down above the steeple",
     "enumeration": "7"
    },
    "solution": "SUSPIRE",
-   "annotationWithheld": {
-    "why": "Here you sees the steeple (7): S + U + SPIRE give SUSPIRE (sigh), but no clue word defines sighing; 'Here' looks like an OCR garble of the definition and no reprint was found.",
-    "clue": "Here you sees the steeple",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Here you see",
+       "at": 0,
+       "note": "here you see presents the pieces in the grid, one after the other"
+      },
+      {
+       "text": "above",
+       "at": 28,
+       "note": "in a down entry, a piece that is above another is written before it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upside down",
+         "at": 16,
+         "note": "in a down entry, what is upside down is read from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "us",
+         "at": 13,
+         "note": "the word is used just as it stands"
+        }
+       ]
+      },
+      {
+       "words": "the steeple",
+       "at": 34,
+       "gives": "SPIRE",
+       "note": "a steeple is a church tower's tall pointed top"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Daredevils hang the wrong way up over the top of a church.",
+     "walkthrough": "No word defines the answer, an old poetic verb meaning to sigh. The scene is the entry itself, written downwards in the grid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "us"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -723,14 +724,69 @@
    },
    "length": 6,
    "clue": {
-    "text": "After two small accounts, finish up with a gummy shrub",
+    "text": "After two small accounts, I finish up with a gummy shrub",
     "enumeration": "6"
    },
    "solution": "ACACIA",
-   "annotationWithheld": {
-    "why": "Held as 'After two small accounts, finish up with a gummy shrub': two small accounts give ACAC and 'a' gives the final A, but no clue word gives the I; probably an OCR drop of 'I' before 'finish', which neither the scan nor a search confirms.",
-    "clue": "After two small accounts, finish up with a gummy shrub",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gummy shrub",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "after shows that the next piece comes later than the ones just built"
+      },
+      {
+       "text": "finish up with",
+       "at": 28,
+       "note": "to finish up with something is to have it at the very end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "two",
+         "at": 6,
+         "note": "two says that the piece it goes with is needed a second time"
+        }
+       ],
+       "parts": [
+        {
+         "words": "small accounts",
+         "at": 10,
+         "gives": "AC",
+         "note": "small signals a shortened form: ac. is the abbreviation for account"
+        }
+       ]
+      },
+      {
+       "words": "I",
+       "at": 26
+      },
+      {
+       "words": "a",
+       "at": 43
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone settles a couple of modest bills and is left holding a sticky bush.",
+     "walkthrough": "The bills suggest that 'finish up' means being left with a purchase; read it as saying what stands last. The same goes for 'After', which gives the order of the pieces.",
+     "definitionFit": "Several species of this plant ooze gum arabic, so it is a bush that yields gum."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "accounts"
+    }
    }
   },
   {

@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1214,14 +1215,42 @@
    },
    "length": 7,
    "clue": {
-    "text": "Work unit in industry, human or 7,000 otherwise",
+    "text": "Work unit in industry, human or otherwise",
     "enumeration": "7"
    },
    "solution": "MANHOUR",
-   "annotationWithheld": {
-    "why": "Held as 'Work unit in industry, human or 7,000 otherwise': the figure '7,000' is stray text run into the clue (the clue is an anagram of 'human or', indicated by 'otherwise'), and there is no scan to confirm it.",
-    "clue": "Work unit in industry, human or 7,000 otherwise",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Work unit in industry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "otherwise",
+       "at": 32,
+       "note": "otherwise means in another way, so the letters are to be arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "human or",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A team in a factory might be made up of people, or of something else.",
+     "walkthrough": "'Human or otherwise' reads as one phrase, but its last word is the instruction and only the first two are letters to work on.",
+     "definitionFit": "Industry measures labour by what one person does in sixty minutes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "otherwise"
+    }
    }
   },
   {
