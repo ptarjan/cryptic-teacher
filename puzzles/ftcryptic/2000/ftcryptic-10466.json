@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1394,10 +1395,75 @@
     "25-across",
     "26-across"
    ],
-   "annotationWithheld": {
-    "why": "Clue as held: 'Where joiner goes after spreading lies about Daisy?' (6,6). AND (joiner) is visible in the second word, but no parse of 'spreading lies about Daisy' gives the rest of the letters, so the clue looks garbled in the OCR.",
-    "clue": "Where joiner goes after spreading lies about Daisy?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "goes after",
+       "at": 13,
+       "note": "goes after tells you that this last part follows the rest"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 39,
+         "note": "about can mean surrounding, so one part goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "spreading",
+           "at": 24,
+           "note": "spreading means scattering about, so the letters are thrown into a new order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "lies",
+           "at": 34
+          }
+         ]
+        },
+        {
+         "words": "Daisy",
+         "at": 45,
+         "gives": "ASTER",
+         "note": "an aster is a flower of the daisy family"
+        }
+       ]
+      },
+      {
+       "words": "joiner",
+       "at": 6,
+       "gives": "AND",
+       "note": "and is a conjunction, a word that joins others"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A carpenter has been telling false tales about a woman called Daisy and must leave town.",
+     "walkthrough": "'Joiner' is a word that joins, not a woodworker, and 'Daisy' is the flower. The only definition is 'Where': the answer is a place.",
+     "definitionFit": "It is a location, the remote Pacific spot famous for its giant stone heads."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "joiner"
+    }
    }
   },
   {

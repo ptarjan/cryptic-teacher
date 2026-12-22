@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -133,15 +134,63 @@
    },
    "length": 5,
    "clue": {
-    "text": "Polo, perhaps? Ring",
+    "text": "Polo, perhaps? Ring for horse at end of month",
     "enumeration": "5",
     "countFrom": "grid"
    },
    "solution": "MARCO",
-   "annotationWithheld": {
-    "why": "Clue held as 'Polo, perhaps? Ring (5)': 'Polo, perhaps?' defines MARCO, but 'Ring' alone gives only O; the clue looks cut short (no word for MARC) and the text could not be confirmed.",
-    "clue": "Polo, perhaps? Ring",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Polo, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "for",
+       "at": 20,
+       "note": "for means in place of, so one letter is exchanged for another"
+      },
+      {
+       "text": "at end of",
+       "at": 30,
+       "note": "at end of tells you where the exchange happens: the last position"
+      }
+     ],
+     "parts": [
+      {
+       "words": "month",
+       "at": 40,
+       "gives": "MARCH",
+       "note": "March is the third month of the year"
+      },
+      {
+       "words": "horse",
+       "at": 24,
+       "gives": "H",
+       "note": "H is an abbreviation for horse, also slang for heroin"
+      },
+      {
+       "words": "Ring",
+       "at": 15,
+       "gives": "O",
+       "note": "a ring is a circle, the shape of the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A phone call is needed to hire a pony for a match late in the month.",
+     "walkthrough": "'Polo' with a horse nearby suggests the sport; it is the surname of the Venetian traveller.",
+     "definitionFit": "The Venetian who travelled to China had this first name and the surname Polo."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Polo"
+    }
    }
   },
   {

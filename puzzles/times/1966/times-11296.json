@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -601,14 +602,59 @@
    },
    "length": 9,
    "clue": {
-    "text": "Loss of foreign corporal, ten' irregulars …",
+    "text": "Loss of foreign corporal, ten irregulars …",
     "enumeration": "9"
    },
    "solution": "DETRIMENT",
-   "annotationWithheld": {
-    "why": "Loss of foreign corporal, ten' irregulars: no parse found for DETRIMENT; 'foreign corporal' gives no letters I can identify and the OCR quote suggests the clue is garbled",
-    "clue": "Loss of foreign corporal, ten' irregulars …",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Loss",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "of foreign",
+       "at": 5,
+       "gives": "DE",
+       "note": "de is a foreign word for 'of', as in French or Spanish"
+      },
+      {
+       "words": "corporal",
+       "at": 16,
+       "gives": "TRIM",
+       "note": "Corporal Trim is Uncle Toby's servant in Laurence Sterne's novel Tristram Shandy"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "irregulars",
+         "at": 30,
+         "note": "irregulars are out of regular order, and so are these letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ten",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An overseas army has lost a corporal and ten guerrilla fighters.",
+     "walkthrough": "The soldiers are a disguise: 'of foreign' asks for 'of' in another language, and the corporal is a character in an eighteenth-century English novel.",
+     "definitionFit": "To suffer harm or damage is to suffer a loss."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "corporal"
+    }
    }
   },
   {

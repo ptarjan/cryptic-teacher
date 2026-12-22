@@ -78,7 +78,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -131,14 +132,58 @@
    },
    "length": 7,
    "clue": {
-    "text": "Spot endless employments",
+    "text": "Spot endless employments for husbands and wives.",
     "enumeration": "7"
    },
    "solution": "SPOUSES",
-   "annotationWithheld": {
-    "why": "Held as 'Spot endless employments', apparently cut short: SPO(t) + USES gives the whole answer, but the words defining SPOUSES are missing.",
-    "clue": "Spot endless employments",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "husbands and wives",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endless",
+         "at": 5,
+         "note": "endless means lacking its end, so the last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Spot",
+         "at": 0,
+         "gives": "SPOT",
+         "note": "the word itself is used here, letter for letter"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      },
+      {
+       "words": "employments",
+       "at": 13,
+       "gives": "USES",
+       "note": "employments of a thing are the ways it is put to work, its uses"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A search is on for unlimited jobs for married couples.",
+     "walkthrough": "'Spot' is not telling you to notice anything, and 'employments' are not jobs but ways of using something.",
+     "definitionFit": "Married partners of either sex are known by this word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "employments"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1116,10 +1117,58 @@
     "enumeration": "5"
    },
    "solution": "ANITA",
-   "annotationWithheld": {
-    "why": "Clue held as 'An Italiot who does not take up hard work (5)': the answer runs through 'An Italiot' but no word signals the hidden word and nothing in the rest defines the name; the clue appears garbled.",
-    "clue": "An Italiot who does not take up hard work",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An Italiot who does not take up hard work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "does not take",
+       "at": 15,
+       "note": "not taking something means leaving it out, so these letters are removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "An Italiot",
+       "at": 0,
+       "note": "the two words are used letter for letter; an Italiot was a Greek settler in ancient southern Italy"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 29,
+         "note": "up in a down entry means the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hard work",
+         "at": 32,
+         "gives": "TOIL",
+         "note": "toil is hard work"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A lazy settler of ancient southern Italy refuses to exert himself.",
+     "walkthrough": "The whole clue doubles as a loose definition: a name fit for someone from Italy.",
+     "definitionFit": "This is a woman's first name heard in Italy, so it could belong to the idle person described."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "take"
+    }
    }
   },
   {

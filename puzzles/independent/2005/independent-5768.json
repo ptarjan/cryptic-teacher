@@ -69,7 +69,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -394,14 +395,73 @@
    },
    "length": 8,
    "clue": {
-    "text": "Girl's upset without boy",
+    "text": "Girl's upset without boy — love is very great",
     "enumeration": "8"
    },
    "solution": "ENORMOUS",
-   "annotationWithheld": {
-    "why": "Held clue is 'Girl's upset without boy' (newspaper OCR): ENORMOUS fits every crossing, perhaps SUE turned round NORM, but there is no word defining it and nothing for the second O; the clue looks cut short.",
-    "clue": "Girl's upset without boy",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very great",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 13,
+       "note": "without in its old sense means outside, so one part stands around the rest"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 7,
+         "note": "upset means turned over, which in a down entry reads as running upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Girl",
+         "at": 0,
+         "gives": "SUE",
+         "note": "Sue is a girl's name"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "boy",
+         "at": 21,
+         "gives": "NORM",
+         "note": "Norm is a boy's name, short for Norman"
+        },
+        {
+         "words": "love",
+         "at": 27,
+         "gives": "O",
+         "note": "love is a score of nothing in tennis, written as O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl is miserable with no boyfriend, because love matters so much.",
+     "walkthrough": "'Without' looks like 'lacking', but here it is the opposite of 'within'.",
+     "definitionFit": "Something very great in size is huge or immense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {

@@ -58,7 +58,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1019,14 +1020,55 @@
    },
    "length": 7,
    "clue": {
-    "text": "Fought for a French lady ings.",
+    "text": "Fought for a French lady in counterfeit surroundings.",
     "enumeration": "7"
    },
    "solution": "DUELLED",
-   "annotationWithheld": {
-    "why": "Held as 'Fought for a French lady ings.': the ending 'ings' is garbled OCR. DUELLED = Fought with ELLE for a French lady, but nothing legible gives DU and D, and there is no scan.",
-    "clue": "Fought for a French lady ings.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fought",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "in shows that one piece is set within another"
+      },
+      {
+       "text": "surroundings",
+       "at": 40,
+       "note": "surroundings are what lies all round something, so this confirms which part is outside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "counterfeit",
+       "at": 28,
+       "gives": "DUD",
+       "note": "a dud is a fake, such as a worthless coin or cheque"
+      },
+      {
+       "words": "a French lady",
+       "at": 11,
+       "gives": "ELLE",
+       "note": "elle is the French word for she"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Men battled over a Frenchwoman in a place full of fakes.",
+     "walkthrough": "The scene suggests rivals and a lady, and the answer keeps it up; 'a French lady' is only the French word for 'she'.",
+     "definitionFit": "Two people who met in single combat with swords or pistols fought by arrangement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "counterfeit"
+    }
    }
   },
   {

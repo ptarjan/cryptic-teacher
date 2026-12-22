@@ -53,7 +53,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -936,14 +937,42 @@
    },
    "length": 9,
    "clue": {
-    "text": "N 15 A dollar I'm converting SMUG IN for American native",
+    "text": "A dollar I'm converting for American native",
     "enumeration": "9"
    },
    "solution": "ARMADILLO",
-   "annotationWithheld": {
-    "why": "Clue held as 'N 15 A dollar I'm converting SMUG IN for American native': 'N 15' and 'SMUG IN' looks like OCR text from a neighbouring column; no scan is available to confirm the clue as printed.",
-    "clue": "N 15 A dollar I'm converting SMUG IN for American native",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "American native",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "converting",
+       "at": 13,
+       "note": "converting means changing into another form, so the letters are made into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A dollar I'm",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is exchanging a dollar on behalf of a person born in America.",
+     "walkthrough": "'American native' suggests a person, but it is an animal native to the Americas.",
+     "definitionFit": "This armoured, burrowing mammal lives in the wild in the Americas."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "native"
+    }
    }
   },
   {
@@ -1037,14 +1066,62 @@
    },
    "length": 7,
    "clue": {
-    "text": "Old church's in decline CRED T in ecclesiastical district",
+    "text": "Old church's in decline in ecclesiastical district",
     "enumeration": "7"
    },
    "solution": "DIOCESE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Old church's in decline CRED T in ecclesiastical district': 'CRED T' looks like OCR text from a neighbouring column; no scan is available to confirm the clue as printed.",
-    "clue": "Old church's in decline CRED T in ecclesiastical district",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ecclesiastical district",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "pick": 1,
+       "note": "in shows that one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "decline",
+       "at": 16,
+       "gives": "DIE",
+       "note": "to die is to fade away or decline"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Old",
+         "at": 0,
+         "gives": "O",
+         "note": "O is the abbreviation for old, as in OT for Old Testament"
+        },
+        {
+         "words": "church's",
+         "at": 4,
+         "gives": "CES",
+         "note": "CE is the Church of England, and the 's adds its own letter"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fewer people are attending an ancient church in its local area.",
+     "walkthrough": "CE stands for Church of England; the possessive 's' is needed in the letters as well.",
+     "definitionFit": "It is the area under a bishop's care, so a division of the church."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "decline"
+    }
    }
   },
   {
