@@ -39,8 +39,12 @@ same("repeated word the reader prints once: refused", None, fa.garbled_accept(re
 # a stray mark or a lone letter is never vouched, though the reader prints it
 same("a stray mark is not vouched", None, fa.garbled_accept("5 the*reet, and more words (4)", "5-down", 4, [], "5 the*reet, and more words (4)",
                                                              ["5 the*reet, and more words (4)"], []))
-same("a lone letter is not vouched", None, fa.garbled_accept("5 A m p h i b i a n known in law (4)", "5-down", 4, [], "5 A m p h i b i a n known in law (4)",
-                                                              ["5 A m p h i b i a n known in law (4)"], []))
+same("a letter-spaced word the reader has too is closed up (LONE_JOINED)", ("Amphibian known in law", "4"),
+     fa.garbled_accept("5 A m p h i b i a n known in law (4)", "5-down", 4, [], "5 A m p h i b i a n known in law (4)",
+                       ["5 A m p h i b i a n known in law (4)"], []))
+same("lone letters that spell no word are not vouched", None,
+     fa.garbled_accept("5 A m p h x b i a n known in law (4)", "5-down", 4, [], "5 A m p h x b i a n known in law (4)",
+                       ["5 A m p h x b i a n known in law (4)"], []))
 same("a count that does not fill the light still refuses", None, fa.garbled_accept(reply, "1-down", 7, [], THEIRS, OCR, []))
 
 # the reread cut to the clue's own lines

@@ -18092,28 +18092,44 @@ def garbled_box(box, size):
     return tuple(int(v) for v in out)
 
 
-def garbled_own(text, lid, cells):
+#: a line that is a count or its end alone ("(7)", "3, 5 or 2, 6)"), not one opening on a clue's number (CUT_COUNTLESS)
+COUNT_LINE = re.compile(r"\W{0,3}\d{1,2}(?:\s*(?:[,\-]|or)\s*\d{1,2})*\s*\)")
+
+
+def garbled_own(text, lid, cells, readers=()):
     """`text`, a reread of a clue's band, cut to the clue's own lines when the band held more: from the line that opens on the light's
     number to the first line closing on a count that fills `cells` (a neighbour's line over it or under it, the band's overreach).
     CLOSEUP_OWN: a reply that already opens on the number is cut too when its clue closes before the reply ends (the clue below
     stood under it: "15 Nroht the skate (9). / 3 In fiction they went abroad / (9)"), and a line that opens on another clue's number
     ends the span before its count is looked at (13's lost count, then "14 Easy to understand (5)" with the same count, ran
-    two clues together). A reply with no such span is returned as it was."""
+    two clues together). A reply with no such span is returned as it was.
+    CUT_COUNTLESS: a count line ("(7)", "3, 5 or 2, 6)") is no line opening on light 7 or 3; and where the clue's own lines, under a
+    neighbour's tail, close on no count at all, they are still cut above the line opening on a later clue's number. Lines that only run to the reply's end may be a column's foot, the clue going on in the next column ("15 With
+    her this"), which two readers end alike too: those are cut only when a reader of `readers` (their texts of the clue) ends on the
+    same words and a count that fills the light. garbled_accept then asks of the cut what it asks of any countless reply."""
     text = str(text or "")
     number = lid.split("-")[0]
     lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
     if not lines:
         return text
     for i, ln in enumerate(lines):
-        if not re.match(rf"\W{{0,3}}0?{number}\b", ln):
+        if not re.match(rf"\W{{0,3}}0?{number}\b", ln) or COUNT_LINE.match(ln):
             continue
+        end, counted = None, False
         for j in range(i, len(lines)):
             if j > i and re.match(r"\W{0,3}\d{1,2}\b\s*[A-Za-z]", lines[j]):
+                if int(re.match(r"\W{0,3}(\d+)", lines[j]).group(1)) > int(number):
+                    end = j
                 break
             closing = re.search(r"\(\s*(\d{1,2}(?:\s*[,\-]\s*\d{1,2})*)\s*\)\W{0,2}$", lines[j])
             if closing and clue_text.count_total(closing.group(1)) == cells:
                 return " ".join(lines[i:j + 1])
-        break
+            counted = counted or bool(closing)
+        if not i or counted:
+            return text  # CUT_COUNTLESS cuts a clue that printed no count: one with a count that does not fill stays as it was
+        cut = " ".join(lines[i:end])
+        sure = [r for r in readers if re.search(r"\(\s*\d{1,2}(?:\s*[,\-]\s*\d{1,2})*\s*\)\W{0,2}$", str(r))]
+        return cut if end or garbled_ends_alike(cut, sure, cells) else text
     return text
 
 
@@ -18218,7 +18234,7 @@ def garbled_accept(text, lid, cells, printed, theirs, readers=(), vouched=None, 
         return None
 
     text, theirs, readers = unlabelled(text), unlabelled(theirs), [unlabelled(r) for r in readers]
-    text = re.sub(r"\s+", " ", str(garbled_own(text, lid, cells) or "")).strip()
+    text = re.sub(r"\s+", " ", str(garbled_own(text, lid, cells, readers) or "")).strip()
     if not re.match(rf"\W{{0,3}}0?{lid.split('-')[0]}\b", text):
         return no("reply does not open on the number")
     count = re.search(r"\(\s*(\d{1,2}(?:\s*[,\-]\s*\d{1,2})*)\s*\)\W{0,2}$", text)
@@ -18231,6 +18247,11 @@ def garbled_accept(text, lid, cells, printed, theirs, readers=(), vouched=None, 
         enum = ocr_clues.GridCount(cells)  # GARBLED_COUNTLESS: the light's own length, as a count the print lost is taken
     else:
         return no("no count, and two readers' lines do not end as it does")
+    # LONE_JOINED: a letter-spaced word ("h u m", "M e d iterranean") is closed up when the lexicon has it and an OCR reader's
+    # whole clue then has the reread's letters, spacing aside (reader_equals): the two readings differ only in where the spaces go
+    joined = ocr_clues.spaced_joined(ocr_clues.lone_joined(body))
+    if joined.split() != body.split() and reader_equals(joined, readers):
+        body = joined
     if len(re.findall(r"[A-Za-z]{2,}", body)) < 2 or (re.search(CLUE_NUMBER_WORD, body) and not numbers_held(body, readers)):
         return no("fewer than two words, or a number before a word no reader holds")  # a number before a word is a neighbour's clue run in, unless an OCR reader holds it so too (a reference: "with 13 expression")
     why, taken = garbled_vouched(body, readers, enum, cells, printed)
@@ -18467,6 +18488,11 @@ def garbled_lines(img, cols, laid, blank, lengths, printed, ask=False, notes=Non
         except (OSError, RuntimeError, ValueError, subprocess.SubprocessError):
             read = None
             note(lid, "band found, close-up failed to run")
+        # a reread that only repeats another light's clue (MISFIT_DUPLICATE) is no second clue: filling it would put one clue on
+        # two lights, one of them wrong ("the same clue as 6-down", where 6-down holds this light's own words)
+        if read and misfit_duplicate({"text": read[0]}, [{"text": v[0]} for k, v in laid.items() if k != lid and v[0]]):
+            read = None
+            note(lid, "reply refused: it repeats another light's clue")
         if read:
             laid[lid] = (read[0], read[1], enum_group[2])
             if vouched:
@@ -18555,9 +18581,22 @@ def kept_replies(edition, lid):
     return out
 
 
-def label_takes(edition, lid, why, windows):
-    """Whether the gate now takes a kept reply to light `lid` (blank for `why`) with a count's label in it or in a reader's lines
-    (LABELLED_COUNT), judged against the lines of each of the page's kept `windows` (LOST_TEXT's records: a reader's text is its
+def labelled(reply, readers, lid):
+    """Whether a count's label stands in `reply` or a reader's lines (LABELLED_COUNT)."""
+    return any(LABELLED_COUNT.search(t) for t in (reply, *readers))
+
+
+def cut_or_spaced(reply, readers, lid):
+    """Whether `reply` to light `lid` is one CUT_COUNTLESS or LONE_JOINED reads anew: it does not open on the light's number (or opens
+    on a count line), or holds a stretch of lone letters that lone_joined closes up."""
+    flat = " ".join(str(reply).split())
+    return bool(not re.match(rf"\W{{0,3}}0?{lid.split('-')[0]}\b", flat) or COUNT_LINE.match(flat)
+                or ocr_clues.lone_joined(flat) != flat)
+
+
+def label_takes(edition, lid, why, windows, applies=labelled):
+    """Whether the gate now takes a kept reply to light `lid` (blank for `why`) that rule `applies` (reply, readers, lid) reads
+    anew, judged against the lines of each of the page's kept `windows` (LOST_TEXT's records: a reader's text is its
     column's lines in reading order, so garbled_readers reads them as one column)."""
     replies = kept_replies(edition, lid)
     if not replies:
@@ -18568,14 +18607,14 @@ def label_takes(edition, lid, why, windows):
                 for r, t in (window.get("texts") or {}).items() if r != "vlm" and t}
         readers = garbled_readers(cols, lid) if cells and cols else []
         for reply in replies if readers else ():
-            if any(LABELLED_COUNT.search(t) for t in (reply, *readers)) and garbled_accept(
+            if applies(reply, readers, lid) and garbled_accept(
                     reply, lid, cells, (), readers[0], readers, None, not garbled_blank(why)):
                 return True
     return False
 
 
-def label_due(row):
-    """LABELLED_COUNT's due: an unfiled verdict of `row` whose every blank light (as many as are asked at most) had its close-up's
+def label_due(row, applies=labelled):
+    """LABELLED_COUNT's due (and, with applies=cut_or_spaced, CUT_COUNTLESS's and LONE_JOINED's): an unfiled verdict of `row` whose every blank light (as many as are asked at most) had its close-up's
     reply refused and has a kept reply the gate now takes (label_takes). Band close-ups only: a strip's second reader is its own
     Tesseract read, which is not kept."""
     edition = str((row or {}).get("edition") or "")
@@ -18589,11 +18628,31 @@ def label_due(row):
             key = v.get("readKey") or f"{Path(edition).name}_{number}"
             with gzip.open(CROPS / LOST_TEXT_DIR / f"{key}.json.gz", "rt") as f:
                 windows = list(json.load(f).values())
-            if all(label_takes(edition, lid, blank[lid], windows) for lid in blank):
+            if all(label_takes(edition, lid, blank[lid], windows, applies) for lid in blank):
                 return True
         except (OSError, ValueError, EOFError, KeyError, TypeError, AttributeError, IndexError):
             continue
     return False
+
+
+def spaced_due(row):
+    """LONE_JOINED's due for a page that kept no reader texts: an unfiled verdict of `row` whose every blank light (as many as are
+    asked at most) has a kept close-up reply with a letter-spaced word that the gate takes on the reply's own tests (its own count,
+    itself as the reader); the reread then judges it against the readers' lines."""
+    edition = str((row or {}).get("edition") or "")
+
+    def takes(lid):
+        for reply in kept_replies(edition, lid):
+            flat = unlabelled(" ".join(reply.split()))
+            if ocr_clues.lone_joined(flat) != flat and any(
+                    garbled_accept(reply, lid, clue_text.count_total(count), (), reply, [reply])
+                    for count in re.findall(r"\(\s*(\d{1,2}(?:\s*[,\-]\s*\d{1,2})*)\s*\)", flat)):
+                return True
+        return False
+
+    return any(v.get("number") is not None and not v.get("refused") and v.get("unfiled") and isinstance(v.get("blank"), dict)
+               and 0 < len(v["blank"]) <= LOST_LINE_MOST and all(takes(lid) for lid in v["blank"])
+               for v in (row or {}).get("verdicts") or ())
 
 
 #: CUT_CLOSEUP (read-time, any paper whose page has its columns' lines; no scan, solution or key reads it). A filed clue that one cached

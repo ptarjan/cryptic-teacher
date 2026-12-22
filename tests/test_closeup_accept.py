@@ -24,7 +24,7 @@ def same(label, want, got):
 # garbled_own: a reply opening on the number is cut at its own count
 same("own: the clue below a reply on the number is cut", "15 Nroht the skate (9).", fa.garbled_own("15 Nroht the skate (9).\n3 In fiction they went abroad\n(9)", "15-across", 9))
 same("own: a lost count then the next clue's count of the same size is not the clue's",
-     "crowded (4)\n13 Would this bird take\n, Odysseus to get back?\n14 Easy to understand (5)",
+     "13 Would this bird take , Odysseus to get back?",  # CUT_COUNTLESS: cut above clue 14, never joined to it
      fa.garbled_own("crowded (4)\n13 Would this bird take\n, Odysseus to get back?\n14 Easy to understand (5)", "13-down", 5))
 same("own: that reply then refuses, no two clues laid as one", None,
      fa.garbled_accept("crowded (4)\n13 Would this bird take\n, Odysseus to get back?\n14 Easy to understand (5)", "13-down", 5, [], "13 Would this bird take Odysseus to get back?",

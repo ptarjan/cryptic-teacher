@@ -4343,6 +4343,45 @@ def spaced_spelt(pieces, fewer=0):
     return word
 
 
+def lone_joined(text):
+    """`text` with each stretch of SPACED_LETTERS lone letters or more closed up where they spell a word the lexicon or the corpus
+    knows ("h u m", "t w o"), with the unspaced rest of the word after them when that rest is no word of its own ("M e d iterranean").
+    spaced_joined asks SPACED_WORD letters in a dictionary word, so the caller of this must hold a second reading of the same
+    letters (file_archive_org_puzzles.garbled_accept: LONE_JOINED). A stretch opening on "a" or "I" whose other letters spell a
+    word ("a s e a") is two ways and stands, as do spaced capitals (a grid's letters), a stretch whose following fragment is neither
+    a word nor the rest of one, and one a pair before it spells a word with ("de p a r t e d": spaced_joined's)."""
+    raw = (text or "").split()
+    out, k = [], 0
+    while k < len(raw):
+        j = k
+        while j < len(raw) and (m := SPACED_PIECE.fullmatch(raw[j])) and len(m.group(2)) == 1 and spaced_shape(raw[k:j + 1]):
+            j += 1
+        if j - k >= SPACED_LETTERS:
+            # the rest of the word: the next token, unmarked where the two meet, when it is no word of its own
+            meets = j < len(raw) and raw[j][:1].isalpha() and raw[j - 1][-1:].isalpha()
+            rest = raw[j].rstrip(EDGE) if meets else ""
+            end = j + 1 if rest.isalpha() and rest.islower() and not is_word(rest) else j
+            word = "".join(raw[k:end])
+            before = out[-1] if out and len(out[-1]) <= 2 and out[-1].isalpha() else ""
+            if lone_spelt(word) and not (raw[k].strip(EDGE).lower() in ("a", "i") and lone_spelt("".join(raw[k + 1:end]))) \
+                    and not (before and lone_spelt(before + word)):
+                out.append(word)
+                k = end
+                continue
+        out.extend(raw[k:j + 1 if j == k else j])
+        k = max(j, k + 1)
+    return " ".join(out)
+
+
+def lone_spelt(word):
+    """Whether the closed-up `word` (its marks on) is a word in lower case or with a capital first that the lexicon has, or a
+    capitalised one the corpus knows (a name)."""
+    letters = re.sub(r"['\u2019]s$", "", word.strip(EDGE))
+    if len(letters) < 2 or not letters.isalpha() or not (letters.islower() or letters[0].isupper() and letters[1:].islower()):
+        return False
+    return is_word(letters.lower()) or letters[0].isupper() and known(letters.lower())
+
+
 #: How a proper adjective ends: "Tennysonian", "Shakespearean", "Spenserian", "Miltonic",
 #: "Kafkaesque", "Thatcherite" (name_derived).
 NAME_ENDINGS = ("ian", "ean", "an", "ic", "esque", "ite")
