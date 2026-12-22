@@ -2,12 +2,13 @@
 # fast-tests.yml runs the ones that do not (tests/fast_tier.txt).
 #
 #   generated   the corpus-wide checks: schema, integrity, code lint, prompt text
-#   smoke       tools/smoke_test.js, but for its checks of the built pages, half of the puzzles on each of two runners
+#   smoke       tools/smoke_test.js, but for its checks of the built pages, a third of the puzzles on each of three runners
 #   pages       builds the site's pages, then those checks and tests/test_og_tags.js
 #   test        every other script, six at a time on each runner
 #   tests-passed  the one verdict, reported on every run: the red-CI alarm keys on it
 #
-# No job needs another's output: the shards and pages take the smoke job's index when it comes in time, and build their
+# No job needs another's output: tests-passed builds the index the others read (tools/light_index.py), a smoke job does
+# when it cannot, and the shards and pages take the one that comes in time, and build their
 # own when it does not (tools/handed_index.py). Unchanged work is cached, not skipped: the
 # smoke test checks the puzzles with no standing pass (tools/ci_cache.js), the
 # integrity check reads a row cache, and the page build re-renders what moved.
@@ -61,6 +62,13 @@ concurrency:
     || endsWith(github.run_number, '5') || endsWith(github.run_number, '7') || endsWith(github.run_number, '9'))
     && 'odd' || 'even') }}
   cancel-in-progress: false
+
+# Six to eight scripts share four cores. Left to themselves numpy and OpenCV start a thread a core in each, which spin
+# on work too small to share (as tools/edition_queue.py found of its units, which run so too).
+env:
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+  OPENCV_FOR_THREADS_NUM: "1"
 
 jobs:
   generated:
@@ -122,6 +130,23 @@ jobs:
           done
           # What starts the restores, ahead of the rest.
           git checkout -q refs/remotes/origin/master -- .github tools/cache_bg.sh tools/bg_job.sh tools/cache_tar.sh tools/ci_shards.js
+      # Each puzzle file's schema verdict by its content (row_cache): a push checks what it changed. The integrity
+      # check's two stores: the cross-puzzle facts, which check.yml reads too, and each puzzle's own findings. The
+      # index's rows, and the index `tests-passed` builds without the puzzle files, which is held to one built here.
+      - uses: ./.github/actions/cache-env
+      - name: Start the cache restores
+        shell: bash
+        env:
+          SHA: ${{ github.sha }}
+          LIGHT: &light index-light-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          restore() { CB_KEY="$2-$SHA" CB_RESTORE_KEYS="$2-" CB_PATH="$3" bash tools/cache_bg.sh bg restore "$1"; }
+          restore schema schema-rows '~/.cache/cryptic-teacher/schema-rows.sqlite*'
+          restore facts integrity-facts '~/.cache/cryptic-teacher/integrity-rows-*.sqlite*'
+          restore judged judged-rows '~/.cache/cryptic-teacher/judged-rows.sqlite*'
+          restore rows row-cache $'.git/ct-rows.sqlite*\n~/.cache/cryptic-teacher/code_reach'
+          CB_POLL=60 CB_KEY="$LIGHT" CB_PATH='~/light-index.tar' bash tools/cache_bg.sh bg restore light
+          echo "ACTIONS_RUNTIME_TOKEN=" >> "$GITHUB_ENV"
       - &checkout
         name: Check out
         shell: bash
@@ -144,27 +169,6 @@ jobs:
       - uses: ./.github/actions/setup
         with:
           pip: ruff
-      # Each puzzle file's schema verdict by its content (row_cache): a push checks what it changed.
-      - name: Restore the schema verdicts
-        uses: actions/cache/restore@v5
-        with:
-          path: ~/.cache/cryptic-teacher/schema-rows.sqlite*
-          key: schema-rows-${{ github.sha }}
-          restore-keys: schema-rows-
-      # The integrity check's two stores: the cross-puzzle facts, which check.yml reads too, and each
-      # puzzle's own findings.
-      - name: Restore the cross-puzzle facts
-        uses: actions/cache/restore@v5
-        with:
-          path: ~/.cache/cryptic-teacher/integrity-rows-*.sqlite*
-          key: integrity-facts-${{ github.sha }}
-          restore-keys: integrity-facts-
-      - name: Restore each puzzle's findings
-        uses: actions/cache/restore@v5
-        with:
-          path: ~/.cache/cryptic-teacher/judged-rows.sqlite*
-          key: judged-rows-${{ github.sha }}
-          restore-keys: judged-rows-
       # The integrity check had a runner of its own, 39 s of which half was the checkout and setup; the
       # others here take 10 s (run 50931916767).
       - name: Check the committed layout table, prompt reference, puzzle schema and puzzle integrity
@@ -173,6 +177,7 @@ jobs:
           CT_ROWS_STORE: ~/.cache/cryptic-teacher/schema-rows.sqlite
           CT_ROW_TIMES: "1"
         run: |
+          bash tools/cache_bg.sh wait restore schema facts judged
           # Side by side: none reads another's output. One log each, printed at the end.
           declare -A pid
           check() {
@@ -190,8 +195,10 @@ jobs:
           # all of them (217 s of 229).
           check integrity env CT_ROWS_STORE="$HOME/.cache/cryptic-teacher/judged-rows.sqlite" \
             python3 tools/puzzle_integrity.py --quiet
+          # The index every other job takes was made without the puzzle files: it is the one these files make.
+          check index env -u CT_ROWS_STORE bash -c 'bash tools/cache_bg.sh wait restore rows light && python3 tools/light_index.py check ~/light-index.tar'
           fails=(); times=()
-          for name in schema code prompt integrity; do
+          for name in schema code prompt integrity index; do
             rc=0; wait "${pid[$name]}" || rc=$?
             secs=$(cat "$RUNNER_TEMP/$name.sec" 2>/dev/null || echo "?")
             times+=("$name ${secs}s")
@@ -271,12 +278,12 @@ jobs:
   smoke:
     name: ${{ format('smoke test {0}', matrix.half) }}
     runs-on: ubuntu-24.04-arm
-    # Two runners, each with its own half of the puzzles (tools/smoke_run.js --shard): on one, the test took
-    # 47 s after an index build that both have to wait for, and ended after every shard but one.
+    # Three runners, each with its own share of the puzzles (tools/smoke_run.js --shard), and the job that ends last
+    # but for the shards: half of a slice is the sweep of its own puzzles' links, which a third runner shortens.
     strategy:
       fail-fast: false
       matrix:
-        half: [0, 1]
+        half: [0, 1, 2]
     timeout-minutes: 20   # a cold index (6 min) + the smoke deadline (7) + setup
     defaults:
       run:
@@ -306,17 +313,21 @@ jobs:
         shell: bash
         env:
           SHA: ${{ github.sha }}
+          LIGHT: *light
           HANDED: &handed index-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
         run: |
           restore() { CB_KEY="$2-$SHA" CB_RESTORE_KEYS="$2-" CB_PATH="$3" CB_UNPACK="${4:-}" bash tools/cache_bg.sh bg restore "$1"; }
           restore rows row-cache $'.git/ct-rows.sqlite*\n~/.cache/cryptic-teacher/code_reach'
           CB_UNPACK_AFTER="$RUNNER_TEMP/checked-out" CT_SHIMS_JS_ONLY=1 restore shims puzzle-shims .shim-cache.tar 1
-          # The passes of earlier pushes, a file for each of this job's two halves, and of the nightly: read together,
+          # The index, built by `tests-passed` while this job checks out; the rest is for a push it cannot do.
+          CB_POLL=45 CB_KEY="$LIGHT" CB_PATH='~/light-index.tar' bash tools/cache_bg.sh bg restore light
+          # The passes of earlier pushes, a file for each of this job's runners, and of the nightly: read together,
           # and each writes its own alone, so none overwrites another's. (A step each was a second each.)
           restore passes-0 smoke-push-0 '~/smoke-push-0.json'
           restore passes-1 smoke-push-1 '~/smoke-push-1.json'
+          restore passes-2 smoke-push-2 '~/smoke-push-2.json'
           restore passes-night smoke-night '~/smoke-night.json'
-          # Both halves need the index at once and build it; the shards that read it take the one saved first (the
+          # When it is not there each builds one; the shards that read it take the one saved first (the
           # other's save finds the key taken). It is named by this commit, run and attempt, so no other run's is taken
           # for it. Begun here, while there are credentials: it waits for the build to make the file.
           CB_KEY="$HANDED" CB_PATH='~/handed-index.tar' bash tools/bg_job.sh start hand-index \
@@ -349,6 +360,7 @@ jobs:
           bash tools/cache_bg.sh wait restore rows
           export CT_SHIMS_WAIT="bash tools/cache_bg.sh wait restore shims"
           # index.html as the page build leaves it, written beside the index.
+          CT_INDEX_LIGHT="$HOME/light-index.tar" CT_INDEX_HOME=1 \
           CT_INDEX_BESIDE=build_seo_pages.write_home CT_INDEX_HAND="$HOME/handed-index.tar" bash tools/ci_corpus_index.sh 2>&1 | tee "$RUNNER_TEMP/index.log"
       # A push that moves the code the index's rows are keyed by leaves every job that builds the index to
       # make all ~111,000 (7 minutes), and the next push's too, until a deploy saves them, which waits for
@@ -375,11 +387,11 @@ jobs:
         env:
           CT_SMOKE_PART: app
         run: |
-          bash tools/cache_bg.sh wait restore passes-0 passes-1 passes-night
+          bash tools/cache_bg.sh wait restore passes-0 passes-1 passes-2 passes-night
           fails=()
           before=$(git status --porcelain)   # the index build restamped index.html
-          passes="$HOME/smoke-push-0.json,$HOME/smoke-push-1.json,$HOME/smoke-night.json"
-          node tools/smoke_run.js run "$RUNNER_TEMP/smoke" --cache "$passes" --shard ${{ matrix.half }}/${{ strategy.job-total }} --procs 4 --owed 8 --first "$RUNNER_TEMP/changed-puzzles" --deadline 420
+          passes="$HOME/smoke-push-0.json,$HOME/smoke-push-1.json,$HOME/smoke-push-2.json,$HOME/smoke-night.json"
+          node tools/smoke_run.js run "$RUNNER_TEMP/smoke" --cache "$passes" --shard ${{ matrix.half }}/${{ strategy.job-total }} --procs 4 --owed 6 --first "$RUNNER_TEMP/changed-puzzles" --deadline 420
           node tools/smoke_run.js report "$RUNNER_TEMP/smoke" --slices 4 --of $((4 * ${{ strategy.job-total }})) \
             --cache "$passes" --save "$HOME/smoke-push-${{ matrix.half }}.json" || fails+=("tools/smoke_test.js")
           bash tools/bg_job.sh wait pack-index || fails+=("the index could not be packed for the other jobs")
@@ -412,13 +424,15 @@ jobs:
         shell: bash
         env:
           SHA: ${{ github.sha }}
+          LIGHT: *light
           HANDED: *handed
         run: |
           restore() { CB_KEY="$2-$SHA" CB_RESTORE_KEYS="$2-" CB_PATH="$3" CB_UNPACK="${4:-}" bash tools/cache_bg.sh bg restore "$1"; }
           restore rows row-cache $'.git/ct-rows.sqlite*\n~/.cache/cryptic-teacher/code_reach'
           CB_UNPACK_AFTER="$RUNNER_TEMP/checked-out" CT_SHIMS_JS_ONLY=1 restore shims puzzle-shims .shim-cache.tar 1
           # The index comes from the smoke job that has it first, as the shards take it (below).
-          CB_POLL=45 CB_KEY="$HANDED" CB_PATH='~/handed-index.tar' bash tools/cache_bg.sh bg restore handed
+          CB_POLL=75 CB_KEY="$HANDED" CB_PATH='~/handed-index.tar' bash tools/cache_bg.sh bg restore handed
+          CB_POLL=45 CB_KEY="$LIGHT" CB_PATH='~/light-index.tar' bash tools/cache_bg.sh bg restore light
           # A page's key says whether its social card is on disk, and test_og_tags reads the card's
           # size: the first bytes of each, which the deploy keeps (tools/card_heads.py). The
           # 2.2 GB of cards beside the index filled the memory, and the files it was reading fell out
@@ -431,6 +445,7 @@ jobs:
           # The smoke test's passes, for the plan of what it is about to sweep.
           restore passes-0 smoke-push-0 '~/smoke-push-0.json'
           restore passes-1 smoke-push-1 '~/smoke-push-1.json'
+          restore passes-2 smoke-push-2 '~/smoke-push-2.json'
           restore passes-night smoke-night '~/smoke-night.json'
           echo "ACTIONS_RUNTIME_TOKEN=" >> "$GITHUB_ENV"
       - *checkout
@@ -446,7 +461,7 @@ jobs:
       # there: it boots the app and reads the index beside the build, and waits for the pages where it opens the first.
       - name: Build the corpus index and the pages, and check them
         run: |
-          bash tools/cache_bg.sh wait restore rows passes-0 passes-1 passes-night
+          bash tools/cache_bg.sh wait restore rows passes-0 passes-1 passes-2 passes-night
           t="$RUNNER_TEMP"
           # What it prints last names the code the restored pages were made by (page_cache.by_other_code).
           CT_PAGE_ARCHIVE=.page-cache.tar CT_PAGE_LOAD_WAIT="bash tools/cache_bg.sh wait restore shims" \
@@ -454,7 +469,7 @@ jobs:
           CT_INDEX_WAIT="until [ -e '$t/planned' ]; do sleep 0.1; done" CT_HOME_READY="$t/home" \
             python3 tools/build_seo_pages.py --reuse-first --render-limit 4000 --first-ids "$t/first-ids" > "$t/pages.log" 2>&1 & pages=$!
           { until [ -e "$t/indexed" ]; do sleep 0.1; done
-            node tools/smoke_run.js plan --cache "$HOME/smoke-push-0.json,$HOME/smoke-push-1.json,$HOME/smoke-night.json" --procs 8 --owed 8 --first "$t/changed-puzzles" > "$t/first-ids"
+            node tools/smoke_run.js plan --cache "$HOME/smoke-push-0.json,$HOME/smoke-push-1.json,$HOME/smoke-push-2.json,$HOME/smoke-night.json" --procs 12 --owed 6 --first "$t/changed-puzzles" > "$t/first-ids"
             touch "$t/planned"; } > "$t/plan.log" 2>&1 & plan=$!
           export CT_PAGE_ARCHIVE=.page-cache.tar   # a page the build left packed is read from there
           { until [ -e "$t/home" ]; do sleep 0.1; done
@@ -463,7 +478,7 @@ jobs:
             CT_SMOKE_PART=pages node tools/smoke_test.js; } > "$t/checks.log" 2>&1 & checks=$!
           # A part that fails stops the others, which would wait for it for ever.
           trap 'kill $pages $plan $checks 2>/dev/null || true' EXIT
-          CT_INDEX_TAKE="$HOME/handed-index.tar" CT_INDEX_READY="$t/indexed" CT_SHIMS_WAIT="bash tools/cache_bg.sh wait restore shims" bash tools/ci_corpus_index.sh
+          CT_INDEX_LIGHT="$HOME/light-index.tar" CT_INDEX_TAKE="$HOME/handed-index.tar" CT_INDEX_READY="$t/indexed" CT_SHIMS_WAIT="bash tools/cache_bg.sh wait restore shims" bash tools/ci_corpus_index.sh
           wait "$plan" || { cat "$t/plan.log"; echo "::error::the smoke test's plan failed"; exit 1; }
           rc=0; wait "$pages" || rc=$?
           cat "$t/pages.log"
@@ -514,6 +529,7 @@ jobs:
         env:
           SHA: ${{ github.sha }}
           SHARD: ${{ matrix.shard }}
+          LIGHT: *light
           HANDED: *handed
           CB_PATH: |-   # of the facts; each other restore names its own
             ~/.cache/cryptic-teacher/code_reach/files
@@ -526,7 +542,8 @@ jobs:
           # waits for a runner, or makes every row again) each builds its own (tools/ci_corpus_index.sh).
           if [ "$SHARD" -lt "$(node -p 'require("./tools/ci_shards.js").LATE_SHARDS')" ]; then
             CB_UNPACK_AFTER="$RUNNER_TEMP/checked-out" CT_SHIMS_JS_ONLY=1 restore shims puzzle-shims .shim-cache.tar 1
-            CB_POLL=45 CB_KEY="$HANDED" CB_PATH='~/handed-index.tar' bash tools/cache_bg.sh bg restore handed
+            CB_POLL=75 CB_KEY="$HANDED" CB_PATH='~/handed-index.tar' bash tools/cache_bg.sh bg restore handed
+            CB_POLL=45 CB_KEY="$LIGHT" CB_PATH='~/light-index.tar' bash tools/cache_bg.sh bg restore light
           fi
           restore clue clue-index '~/.cache/cryptic-teacher/clue-keys-*.sqlite*'
           restore answers answer-lists $'.git/ct-corpus-answers.*\n.git/ct-filed-answers.*'
@@ -574,7 +591,7 @@ jobs:
           index=()
           if [ -s "$RUNNER_TEMP/late" ]; then
             index=(--late "$RUNNER_TEMP/late"
-              --build "env CT_INDEX_TAKE='$HOME/handed-index.tar' 'CT_SHIMS_WAIT=bash tools/cache_bg.sh wait restore shims' bash tools/ci_corpus_index.sh")
+              --build "env CT_INDEX_LIGHT='$HOME/light-index.tar' CT_INDEX_TAKE='$HOME/handed-index.tar' 'CT_SHIMS_WAIT=bash tools/cache_bg.sh wait restore shims' bash tools/ci_corpus_index.sh")
           else
             export CT_INDEX_BUILDING=1   # tools/reindex.js: one that wants it fails and says so, and never builds its own
           fi
@@ -620,21 +637,119 @@ jobs:
   # (b31d65a5c28) left the alarm standing.
   tests-passed:
     name: tests-passed
-    runs-on: ubuntu-latest   # not ubuntu-slim: that one queued a minute (22 Dec)
-    # It counts every job of the run (JOBS), not only this one: a job that needs them all is created when the last
-    # has ended and then waits for a runner, 8 to 11 s of every verdict. So it takes the runner of the job that
-    # ends first and asks GitHub for the others' conclusions until all are in.
-    needs: [generated]
+    runs-on: ubuntu-24.04-arm   # not ubuntu-slim: that one queued a minute (22 Dec)
+    # First it builds the index the other jobs wait for, without the puzzle files (tools/light_index.py): it is there
+    # when their full checkouts are. Any of that failing is a warning, not a red run: they build their own.
+    # Then the verdict. It counts every job of the run (JOBS), not only this one: a job that needs them all is created
+    # when the last has ended and then waits for a runner, 8 to 11 s of every verdict. So it has its runner from the
+    # start and asks GitHub for the others' conclusions until all are in.
     if: always()
     permissions:
       actions: read
+      contents: read
     timeout-minutes: 50   # past the longest any other job may take
+    defaults:
+      run:
+        shell: bash .github/offline.sh {0}
     steps:
+      - *early-pip
+      # What git holds of an earlier push, but for the contents of puzzles/: 50 MB, there in a second, where
+      # asking GitHub for all of it took 9. These two steps are fast-tests.yml's, which saves the store.
+      - name: Restore the light git store
+        id: light
+        continue-on-error: true
+        uses: actions/cache/restore@v5
+        with:
+          path: |
+            .git/objects
+            .git/shallow
+            .git/refs/ct
+          key: git-lite-${{ github.sha }}
+          restore-keys: git-lite-
+      - name: Check out all but the puzzles
+        id: tree
+        continue-on-error: true
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # Every run adds what it fetched to the hour's store, and nothing is dropped.
+          if [ -d .git/objects ] && [ "$(du -sm .git/objects | cut -f1)" -gt 200 ]; then rm -rf .git; fi
+          # With a store, all that the push added since comes, the puzzles it changed too. Without one, or with
+          # one that lacks something, git asks the remote for what it finds missing (a partial clone).
+          want=--no-filter; [ -e .git/shallow ] || want=--filter=blob:none
+          git init -q .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          git config remote.origin.promisor true
+          GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "${TOKEN:-}" | base64 -w0)"
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.extraheader GIT_CONFIG_VALUE_0
+          # As tests.yml's Fetch the commit: a connection that never opens is cut and made again.
+          limit=30
+          until timeout "$limit" git -c protocol.version=2 fetch -q $want --no-tags --no-recurse-submodules --depth=1 origin \
+            "+$GITHUB_SHA:refs/remotes/origin/master"; do
+            if [ "$limit" -ge 240 ]; then echo "::error::GitHub could not be fetched from in four tries"; exit 1; fi
+            limit=$((limit * 2)); echo "fetch failed; trying again for up to ${limit}s"
+            rm -f .git/shallow.lock; sleep 3
+          done
+          git update-ref refs/ct/base refs/remotes/origin/master
+          git sparse-checkout set --no-cone '/*' '!/puzzles/'
+          git -c checkout.workers=0 checkout -q --force -B master refs/remotes/origin/master
+          echo "git store: $(du -sm .git/objects | cut -f1)MB; $(git ls-files | wc -l) files in the commit"
+          echo "hour=$(date -u +%Y%m%d%H)" >> "$GITHUB_OUTPUT"
+      - uses: ./.github/actions/cache-env
+        continue-on-error: true
+      - name: Start the cache restores and the puzzles' fetcher
+        continue-on-error: true
+        shell: bash
+        env:
+          SHA: ${{ github.sha }}
+          LIGHT: *light
+          TOKEN: ${{ github.token }}
+        run: |
+          restore() { CB_KEY="$2-$SHA" CB_RESTORE_KEYS="$2-" CB_PATH="$3" bash tools/cache_bg.sh bg restore "$1"; }
+          restore rows row-cache $'.git/ct-rows.sqlite*\n~/.cache/cryptic-teacher/code_reach'
+          restore sidecars sidecar-hashes '~/.cache/cryptic-teacher/sidecar-hashes.json'
+          CB_KEY="$LIGHT" CB_PATH='~/light-index.tar' bash tools/bg_job.sh start light-index \
+            bash -c 'until [ -e ~/light-index.tar ]; do sleep 0.1; done; bash tools/cache_bg.sh run save light'
+          mkdir -p "$RUNNER_TEMP/ask"
+          bash tools/bg_job.sh start light-puzzles timeout 1200 bash tools/light_puzzles.sh "$RUNNER_TEMP/ask"
+          echo "ACTIONS_RUNTIME_TOKEN=" >> "$GITHUB_ENV"
+      - uses: ./.github/actions/setup
+        continue-on-error: true
+        with:
+          node-version: "24"
+          pip: *packages
+      - name: Build the index the other jobs take
+        id: light-index
+        continue-on-error: true
+        timeout-minutes: 5
+        run: |
+          trap 'touch "$RUNNER_TEMP/ask/stop"' EXIT
+          bash tools/cache_bg.sh wait restore rows sidecars
+          touch "$RUNNER_TEMP/restored"
+          python3 tools/build_abbreviations.py
+          # `true`: there are no shims to wait for, and the ratings are made beside the rows.
+          CT_ROW_TIMES=1 CT_VIEW_SPOOL=1 CT_SHIMS_WAIT=true CT_INDEX_BESIDE=build_seo_pages.write_home \
+            CT_PUZZLE_ASK="$RUNNER_TEMP/ask" python3 tools/light_index.py build ~/light-index.tar || rc=$?
+          cat "$RUNNER_TEMP/light-puzzles.log"
+          [ -z "$(find ~/.cache/cryptic-teacher/sidecar-hashes.json -newer "$RUNNER_TEMP/restored")" ] ||
+            echo "sidecars=$(date -u +%Y%m%d%H)" >> "$GITHUB_OUTPUT"
+          exit "${rc:-0}"
+      - name: Save the sidecars' hashes
+        if: ${{ always() && steps.light-index.outputs.sidecars != '' && github.ref == 'refs/heads/master' }}
+        continue-on-error: true
+        uses: actions/cache/save@v5
+        with:
+          path: ~/.cache/cryptic-teacher/sidecar-hashes.json
+          key: sidecar-hashes-${{ steps.light-index.outputs.sidecars }}
       - name: Wait for the other jobs and report what they concluded
+        if: always()
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           ME: tests-passed
-          JOBS: 11   # all but this one, a matrix's each (tests/test_ci_coverage.js counts them)
+          JOBS: 12   # all but this one, a matrix's each (tests/test_ci_coverage.js counts them)
         run: |
           # "<status> <conclusion> <name>" of each job, its newest attempt. GitHub not answering is asked again.
           ask() {

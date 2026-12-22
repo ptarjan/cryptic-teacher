@@ -9,6 +9,8 @@
 # caller does next, which waits for it with `bg_job.sh wait pack-index` and fails if it did.
 # CT_INDEX_TAKE=TAR: take the one a job of this run has built, which `cache_bg.sh bg restore handed` brings; one that
 # does not come in time, or does not fit this checkout, is built here as ever.
+# CT_INDEX_LIGHT=TAR: before either, the one this run's `tests-passed` job builds without the puzzle files
+# (tools/light_index.py), which `cache_bg.sh bg restore light` brings some 30 s after the push.
 # STORE_STATS non-empty: print what the restored row store holds (reads all of it).
 set -euo pipefail
 export CT_ROW_TIMES=1
@@ -17,15 +19,20 @@ export CT_SHIMS_JS_ONLY=1   # no test reads the deploy's .js.gz copies
 : "${RUNNER_TEMP:=${TMPDIR:-/tmp}}"
 STORE_STATS=${STORE_STATS:-}
 
+take() {  # take NAME TAR: put the index in place that `cache_bg.sh bg restore NAME` brings as TAR, or say no
+  bash tools/cache_bg.sh wait restore "$1"
+  [ -f "$2" ] || return 1
+  bash -c "${CT_SHIMS_WAIT:?the shims come from the deploy, not with the index}" || exit 1
+  python3 tools/handed_index.py take "$2" || return 1
+  [ -z "${CT_INDEX_READY:-}" ] || touch "$CT_INDEX_READY"   # as the reindex does (fetch_puzzle.INDEX_READY)
+}
+if [ -n "${CT_INDEX_LIGHT:-}" ] && take light "$CT_INDEX_LIGHT"; then
+  # Nothing to hand on: what waits for the packing is told it is done.
+  if [ -n "${CT_INDEX_HAND:-}" ]; then bash tools/bg_job.sh start pack-index true; fi
+  exit 0
+fi
 if [ -n "${CT_INDEX_TAKE:-}" ]; then
-  bash tools/cache_bg.sh wait restore handed
-  if [ -f "$CT_INDEX_TAKE" ]; then
-    bash -c "${CT_SHIMS_WAIT:?the shims come from the deploy, not with the index}"
-    if python3 tools/handed_index.py take "$CT_INDEX_TAKE"; then
-      [ -z "${CT_INDEX_READY:-}" ] || touch "$CT_INDEX_READY"   # as the reindex does (fetch_puzzle.INDEX_READY)
-      exit 0
-    fi
-  fi
+  if take handed "$CT_INDEX_TAKE"; then exit 0; fi
   echo "::warning title=Index built here::the run's own did not come, or did not fit; this job makes it again"
 fi
 

@@ -139,6 +139,48 @@ def handing(tmp):
     refused("one of its files is not in it", short, tmp / "part.tar", "puzzles/idx/part/1.json for one")
 
 
+def light(tmp):
+    """The index of a job that had no shims (tools/light_index.py): it has their hashes, and each taker holds its own to them."""
+    one = tmp / "one"
+    put(one / "puzzles/a/2020/a-1.json", "{}")
+    put(one / "index.html", "as committed")
+    put(one / ".gitignore", "*.js\nindex.json\nidx\nshims.md5.json\n")
+    git(one, "init", "-q")
+    git(one, "add", "-A")
+    git(one, "commit", "-qm", "one")
+    at = {name: tmp / name for name in ("same", "home", "moved", "short", "none")}
+    for root in at.values():
+        shutil.copytree(one, root)
+        built(root)   # the deploy's shims with their record; a-2's is not the new one yet
+        put(root / "puzzles/a-2.js", "old a-2", OLD)
+        shutil.rmtree(root / "puzzles/idx")
+    put(one / "puzzles/index.json", "the index")
+    put(one / "puzzles/idx/head-live.json", "head")
+    put(one / "abbreviations.js", "glossary")
+    put(one / "index.html", "with its links")
+    put(one / "puzzles/a-2.js", "newer a-2")   # the one row it made
+    md5 = lambda text: hashlib.md5(text.encode()).hexdigest()[:8]
+    hashes = {"a-1.js": md5("old a-1"), "a-2.js": md5("newer a-2"), "a-3.js": md5("old a-3")}
+    tar = tmp / "light.tar"
+    H.pack_light(tar, hashes, one)
+    check("light: taken", taken(tar, at["same"]) == "")
+    got = tree(at["same"])
+    check("light: the index, the shim it made and none of no puzzle", (got["puzzles/index.json"], got["puzzles/a-2.js"], "puzzles/gone-9.js" in got)
+          == (b"the index", b"newer a-2", False), sorted(got))
+    check("light: the tracked home page is left alone", got["index.html"] == b"as committed")
+    os.environ[H.HOME] = "1"
+    check("light: and comes for the job that opens it", taken(tar, at["home"]) == "" and tree(at["home"])["index.html"] == b"with its links")
+    del os.environ[H.HOME]
+    # The record vouches for a shim, but for another hash than the index has: it is written here, or the index refused.
+    H.pack_light(tar, {**hashes, "a-1.js": md5("fresh a-1")}, one)
+    check("light: a shim of another hash is written here", taken(tar, at["moved"], lambda names: {n: f"fresh {n[:-3]}" for n in names}) == ""
+          and tree(at["moved"])["puzzles/a-1.js"] == b"fresh a-1")
+    before = tree(at["short"])
+    check("light: or, when it does not come out so, all of it refused", "a-1.js for one" in taken(tar, at["short"]) and tree(at["short"]) == before)
+    H.pack_none(tar, "too much is new", one)
+    check("light: word that there is none is a refusal", taken(tar, at["none"]) == "too much is new")
+
+
 def waiting(tmp):
     """cache_bg.sh against a stand-in that has the cache from the third time it is asked."""
     entry = tmp / "action/dist/restore-only/index.js"
@@ -186,6 +228,12 @@ def choosing(tmp):
     own = ["build_abbreviations", "fetch_puzzle prune_shims.prune_named"]
     check("one that did not come is built here", ran(CT_INDEX_TAKE=away) == (0, [wait, *own]), ran(CT_INDEX_TAKE=away))
     check("so is one that does not fit", ran(CT_INDEX_TAKE=here, UNFIT="1") == (0, [wait, "shims", "handed take", *own]))
+    early = "cache_bg.sh wait restore light"
+    check("the one built without the puzzle files is taken before any other", ran(CT_INDEX_LIGHT=here, CT_INDEX_TAKE=here) == (0, [early, "shims", "handed take"]))
+    check("without it, the one another job built", ran(CT_INDEX_LIGHT=away, CT_INDEX_TAKE=here) == (0, [early, wait, "shims", "handed take"]))
+    check("without either, its own", ran(CT_INDEX_LIGHT=away, CT_INDEX_TAKE=away) == (0, [early, wait, *own]))
+    check("a job that took it has nothing to pack", ran(CT_INDEX_LIGHT=here, CT_INDEX_HAND=away)
+          == (0, [early, "shims", "handed take", "bg_job.sh start pack-index true"]))
     check("the job that hands it on packs it after the build, beside what follows",
           ran(CT_INDEX_HAND=here) == (0, [*own, f"bg_job.sh start pack-index python3 tools/handed_index.py pack-pruned {here}"]))
     # Both stubs print what the variable holds; the reindex is the one that is told of the shims too.
@@ -193,7 +241,7 @@ def choosing(tmp):
 
 
 with tempfile.TemporaryDirectory() as scratch:
-    for part in (handing, waiting, choosing):
+    for part in (handing, light, waiting, choosing):
         at = Path(scratch) / part.__name__
         at.mkdir()
         part(at)

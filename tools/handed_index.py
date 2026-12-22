@@ -15,6 +15,10 @@ tools/shim_record.py's record vouches for it by size and time, and `take` holds 
 to that record. One whose size or time is another's is judged by its bytes: the same hash is the same shim, saved by
 another deploy. One that is missing, or older than its puzzle, is written here as the build would, and has to
 come out with the build's hash. Any that does not refuses the whole index (as more than REMAKE_MAX of them do, unread).
+
+tools/light_index.py packs one built where there are no shims (pack_light): its TAR has each shim's hash and no record,
+so `take` holds this checkout's shims, by its own record of them, to those hashes. It has index.html as well, as
+build_seo_pages.write_home leaves it, for a taker that sets CT_INDEX_HOME.
 """
 import hashlib
 import json
@@ -32,7 +36,10 @@ import shim_record
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = "handed-index.json"
 #: What `--reindex` and the glossary build write beside the shims, from the repo's root.
-WHOLE = ("abbreviations.js", "puzzles/index.json", f"puzzles/{shim_record.RECORD}")
+BUILT = ("abbreviations.js", "puzzles/index.json")
+WHOLE = (*BUILT, f"puzzles/{shim_record.RECORD}")
+#: Set by the job whose tests open the home page (smoke): the rest leave the tracked file alone.
+HOME = "CT_INDEX_HOME"
 
 
 #: More shims than this to hash or write means a restore that brought next to nothing: a build of its own is as quick.
@@ -78,9 +85,12 @@ def written(names):
 
 def mended(folder, record, here, other, make):
     """({name: text or None}, [names]) of the shims `other`, which the record does not vouch for here: the text to write
-    for one that has to be made (`make`), None for one that is the build's but for its time; and those that are neither."""
+    for one that has to be made (`make`), None for one that is the build's but for its time; and those that are neither.
+    `record` is the build's: [hash, size, time] by name, or the hash alone."""
     def same(name, data):
         known = record.get(name)
+        if isinstance(known, str):
+            return hashlib.md5(data).hexdigest()[:8] == known
         return isinstance(known, list) and len(data) == known[1] and hashlib.md5(data).hexdigest()[:8] == known[0]
 
     if len(other) > REMAKE_MAX:
@@ -100,13 +110,32 @@ def pack(tar, root=ROOT, pruned=False):
     loose = sorted(n for n, sig in shims.items() if not vouched(record, n, sig))
     files = [*WHOLE, *(f"puzzles/{n}" for n in loose),
              *sorted(p.relative_to(root).as_posix() for p in (folder / "idx").rglob("*") if p.is_file())]
+    _write(tar, root, files, {"shims": sorted(shims)})
+    print(f"handed index: packed {len(files)} file(s), {len(loose)} of them shims, {tar.stat().st_size / 1e6:.1f} MB")
+
+
+def _write(tar, root, files, told):
     with tempfile.TemporaryDirectory(dir=tar.parent) as tmp:
-        (Path(tmp) / MANIFEST).write_text(json.dumps({"commit": head(root), "files": files, "shims": sorted(shims)}))
+        (Path(tmp) / MANIFEST).write_text(json.dumps({"commit": head(root), "files": files, **told}))
         part = Path(tmp) / "part"
         subprocess.run(["tar", "--zstd", "-cf", part, "-C", tmp, MANIFEST, "-C", root, "--null", "-T", "-"],
                        input="\0".join(files), text=True, check=True)
         os.replace(part, tar)   # whole or not at all: the save waits for the name
-    print(f"handed index: packed {len(files)} file(s), {len(loose)} of them shims, {tar.stat().st_size / 1e6:.1f} MB")
+
+
+def pack_light(tar, hashes, root=ROOT):
+    """What tools/light_index.py built: `hashes` is {shim name: md5[:8]} of every row; the shims on disk are those it made."""
+    folder = root / "puzzles"
+    made = sorted(shims_on_disk(folder).keys() & hashes.keys())
+    files = [*BUILT, "index.html", *(f"puzzles/{n}" for n in made),
+             *sorted(p.relative_to(root).as_posix() for p in (folder / "idx").rglob("*") if p.is_file())]
+    _write(tar, root, files, {"hashes": hashes})
+    print(f"handed index: packed {len(files)} file(s), {len(made)} of them shims, {tar.stat().st_size / 1e6:.1f} MB")
+
+
+def pack_none(tar, why, root=ROOT):
+    """Word that there is no index to wait for."""
+    _write(tar, root, [], {"none": why})
 
 
 def take(tar, root=ROOT, make=written):
@@ -118,16 +147,22 @@ def take(tar, root=ROOT, make=written):
             raise Unfit(f"unreadable: {done.stderr.strip()[-300:]}")
         try:
             told = json.loads((new / MANIFEST).read_text())
-            record = json.loads((new / "puzzles" / shim_record.RECORD).read_text(encoding="utf-8"))
+            if "none" in told:
+                raise Unfit(told["none"])
+            hashes = told.get("hashes")
+            record = json.loads(((folder if hashes else new / "puzzles") / shim_record.RECORD).read_text(encoding="utf-8"))
         except (OSError, ValueError) as err:
             raise Unfit(f"incomplete: {err}")
         if told["commit"] != head(root):
             raise Unfit(f"built at {told['commit']}, and this is {head(root)}")
-        if absent := [f for f in {*WHOLE, *told["files"]} if not (new / f).is_file()]:
+        if absent := [f for f in {*(BUILT if hashes else WHOLE), *told["files"]} if not (new / f).is_file()]:
             raise Unfit(f"{len(absent)} of its files are not in it, {min(absent)} for one")
-        came, here, want = shims_on_disk(new / "puzzles"), shims_on_disk(folder), set(told["shims"])
-        other = [n for n in want - came.keys() if n not in here or not vouched(record, n, here[n])]
-        mend, other = mended(folder, record, here, sorted(other), make)
+        if not os.environ.get(HOME):
+            told["files"] = [f for f in told["files"] if f != "index.html"]
+        came, here, want = shims_on_disk(new / "puzzles"), shims_on_disk(folder), set(hashes or told["shims"])
+        other = [n for n in want - came.keys() if n not in here or not vouched(record, n, here[n])
+                 or (hashes and record[n][0] != hashes[n])]
+        mend, other = mended(folder, hashes or record, here, sorted(other), make)
         if other:
             raise Unfit(f"{len(other)} shim(s) here are not the ones it was built with, {min(other)} for one")
         # From here on it is put in place. A build that has to start over after this writes all of it again.
@@ -137,7 +172,8 @@ def take(tar, root=ROOT, make=written):
         for name, text in mend.items():   # and at the recorded time, for the readers of the record
             if text is not None:
                 (folder / name).write_text(text, encoding="utf-8")
-            os.utime(folder / name, (record[name][2],) * 2)
+            if not hashes:
+                os.utime(folder / name, (record[name][2],) * 2)
         for f in told["files"]:
             (root / f).parent.mkdir(parents=True, exist_ok=True)
             shutil.move(new / f, root / f)

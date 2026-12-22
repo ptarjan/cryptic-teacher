@@ -119,6 +119,10 @@ steps = {s.get("name"): s for s in jobs["fast"]["steps"]}
 keep, save, tree = steps["Restore the light git store"], steps["Save the light git store"], steps["Check out all but the puzzles"]
 if keep["with"]["path"] != save["with"]["path"]:
     sys.exit("test_ci_checkout: the light git store is restored and saved with different paths, so it is never found")
+mine = yaml.safe_load(open(".github/workflows/tests.yml"))["jobs"]["tests-passed"]["steps"]
+for step in (keep, tree):   # tests.yml builds its early index on the same checkout
+    if [{k: v for k, v in s.items() if k != "continue-on-error"} for s in mine if s.get("name") == step["name"]] != [step]:
+        sys.exit(f"test_ci_checkout: tests.yml's {step['name']!r} is not fast-tests.yml's")
 open(f"{sys.argv[1]}/light.sh", "w").write(tree["run"])
 open(f"{sys.argv[1]}/light-paths", "w").write(keep["with"]["path"])
 EOF

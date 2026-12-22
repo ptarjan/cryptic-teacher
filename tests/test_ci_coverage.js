@@ -139,6 +139,22 @@ assert(/CB_KEY="\$HANDED" CB_PATH='~\/handed-index\.tar' bash tools\/bg_job\.sh 
   "the smoke job saves the index where the shards look for it, and they give up waiting in the end");
 assert(smokeJob.includes('CT_INDEX_HAND="$HOME/handed-index.tar" bash tools/ci_corpus_index.sh') && smokeJob.includes("bash tools/bg_job.sh wait pack-index || fails+=("),
   "an index the smoke job cannot pack fails that job");
+// Before that one, the index the verdict job builds without the puzzle files (tools/light_index.py): under one name too, and
+// each push holds it to a build from the files, in the `generated` job.
+const generatedJob = body.slice(body.search(/^ {2}generated:$/m), body.search(/^ {2}smoke:$/m));
+const verdictJob = body.slice(body.search(/^ {2}tests-passed:$/m));
+assert(generatedJob.includes("LIGHT: &light index-light-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}\n") &&
+  [smokeJob, pagesJob, testShards, verdictJob].every((job) => job.includes("LIGHT: *light\n")),
+  "the early index is named by the commit, the run and the attempt");
+assert(/CB_KEY="\$LIGHT" CB_PATH='~\/light-index\.tar' bash tools\/bg_job\.sh start light-index/.test(verdictJob) &&
+  verdictJob.includes("python3 tools/light_index.py build ~/light-index.tar"), "the verdict job builds and saves it");
+[generatedJob, smokeJob, pagesJob, testShards].forEach((job) => assert(
+  /CB_POLL=\d+ CB_KEY="\$LIGHT" CB_PATH='~\/light-index\.tar' bash tools\/cache_bg\.sh bg restore light\n/.test(job),
+  "each job that takes the early index looks for it under that name, and gives up in the end"));
+assert([smokeJob, pagesJob, testShards].every((job) => /CT_INDEX_LIGHT=['"]\$HOME\/light-index\.tar['"]/.test(job)) && smokeJob.includes("CT_INDEX_HOME=1"),
+  "the jobs that read the index take the early one first");
+assert(/^\s*check index env -u CT_ROWS_STORE bash -c 'bash tools\/cache_bg\.sh wait restore rows light && python3 tools\/light_index\.py check ~\/light-index\.tar'$/m.test(generatedJob) &&
+  /for name in schema code prompt integrity index; do/.test(generatedJob), "every push holds the early index to one built from the puzzle files");
 // The smoke job builds no pages and leaves out the checks that read them (onPages,
 // tools/smoke/harness.js); the pages job runs those. One without the other drops checks in silence.
 assert(/CT_SMOKE_PART: app\n/.test(smokeJob) && !/CT_SMOKE_PART=/.test(smokeJob),

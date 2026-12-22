@@ -50,6 +50,13 @@ concurrency:
     && 'odd' || 'even') }}
   cancel-in-progress: false
 
+# Six to eight scripts share four cores. Left to themselves numpy and OpenCV start a thread a core in each, which spin
+# on work too small to share (as tools/edition_queue.py found of its units, which run so too).
+env:
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+  OPENCV_FOR_THREADS_NUM: "1"
+
 jobs:
   # The fast tier: scripts that run on fixtures alone (tests/fast_tier.txt),
   # in a checkout that has no puzzles/ at all and none of the corpus setup the

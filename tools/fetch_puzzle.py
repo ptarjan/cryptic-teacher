@@ -3759,9 +3759,7 @@ def index_deps_now():
     answers, shim_md5 = _ANSWER_ROWS["by"], shim_record.reader()
     rels = puzzle_paths.relatives((), puzzle_paths.PUZZLE_DIR.parent)
     lead = puzzle_paths.PUZZLE_DIR.name + "/"
-    there = set()
-    for folder in {os.path.dirname(f) for f in puzzle_files()}:
-        there.update(e.path for e in os.scandir(folder) if e.name.endswith(blog_store.SUFFIX))
+    there = _sidecars_there()
 
     def deps(path, row):
         rel, name = rels.get(path), os.fspath(path)
@@ -3775,6 +3773,13 @@ def index_deps_now():
         return (side, pid in ninas, shim_md5(f"{stem}.js"), answers.get(pid, []), listed,
                 sorted(solver_pick.picks(pid)), row_cache.verdict_code() if listed else None)
     return deps
+
+
+def _sidecars_there():
+    """The path of every sidecar on disk, as text (tools/light_index.py lists them off git)."""
+    import blog_store
+    return {e.path for folder in {os.path.dirname(f) for f in puzzle_files()}
+            for e in os.scandir(folder) if e.name.endswith(blog_store.SUFFIX)}
 
 
 def answer_rows(pid):
