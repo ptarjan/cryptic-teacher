@@ -59,7 +59,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1178,14 +1179,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "Endless",
+    "text": "Endless 5",
     "enumeration": "5"
    },
    "solution": "TITLE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Endless' alone, which does not define TITLE and has nothing to cut: it probably refers to 5 down (ENTITLED without its ends) and the number has been lost from the print.",
-    "clue": "Endless",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Endless",
+       "at": 0,
+       "note": "endless means without its ends, so letters are taken off both the front and the back"
+      }
+     ],
+     "parts": [
+      {
+       "words": "5",
+       "at": 8,
+       "gives": "ENTITLED",
+       "note": "the answer to 5 down, a word for having a right to something"
+      },
+      {
+       "gives": "EN"
+      },
+      {
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A number five that goes on for ever.",
+     "walkthrough": "'5' is not a number but the answer to 5 down, which loses two letters at the front and one at the back. No separate definition is printed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Endless"
+    }
    }
   },
   {

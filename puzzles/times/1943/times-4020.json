@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -636,11 +637,39 @@
     "text": "The position is pointless",
     "enumeration": "5"
    },
-   "solution": "COVED",
-   "annotationWithheld": {
-    "why": "'The position is pointless' as held gives COVED only by a loose sense (curved, not pointed); no parse accounts for 'The position', so the clue as held may be garbled",
-    "clue": "The position is pointless",
-    "recheck": "the page scan is now shown"
+   "solution": "COVER",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "is pointless",
+       "at": 13,
+       "note": "having no point is taken literally, so those five letters are dropped from the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The position",
+       "at": 0,
+       "gives": "COVERPOINT",
+       "note": "a fielding position in cricket, on the off side and square of the batsman"
+      },
+      {
+       "gives": "POINT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A complaint that a job or a stance serves no purpose.",
+     "walkthrough": "In cricket, a fielder on the off side can stand at a place whose full name ends in 'point'. 'Pointless' is meant literally, and no separate definition is printed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pointless"
+    }
    }
   },
   {

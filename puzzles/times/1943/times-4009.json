@@ -59,7 +59,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -685,11 +686,51 @@
     "text": "After receiving a heavy blow, one is naturally disfigured",
     "enumeration": "8"
    },
-   "solution": "LUNCHEON",
-   "annotationWithheld": {
-    "why": "'After receiving a heavy blow, one is naturally disfigured' gives no visible parse for LUNCHEON: no anagram fodder, container or definition fits as held, and the OCR text may be garbled",
-    "clue": "After receiving a heavy blow, one is naturally disfigured",
-    "recheck": "the page scan is now shown"
+   "solution": "PUNCHEON",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After receiving",
+       "at": 0,
+       "note": "what is received comes first, so the other piece follows it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a heavy blow",
+       "at": 16,
+       "gives": "PUNCH",
+       "note": "a hard hit with the fist is a punch"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is naturally disfigured",
+         "at": 34,
+         "note": "to be disfigured is to be knocked out of shape, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's face is spoilt by a hard knock.",
+     "walkthrough": "No separate definition is printed: the clue gives only the building instructions for the word, which means a large cask."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
    }
   },
   {
@@ -1180,9 +1221,41 @@
     "enumeration": "5"
    },
    "solution": "TITHE",
-   "annotationWithheld": {
-    "why": "'You are even now reading an article about it' gives THE around IT, but no clue word is left as a definition of TITHE; it seems to depend on a topical newspaper article not in the clue",
-    "clue": "You are even now reading an article about it"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 36,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "You are even now reading an article",
+       "at": 0,
+       "gives": "THE",
+       "note": "the article is the grammatical one, the definite article"
+      },
+      {
+       "words": "it",
+       "at": 42,
+       "gives": "IT",
+       "note": "the word is used exactly as it is printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper reader is told that the piece in front of them covers the subject.",
+     "walkthrough": "'Article' looks like a newspaper piece, but it is the grammatical kind. No separate definition is printed; the word means a tenth part paid to the Church."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "article"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -73,9 +74,34 @@
     "enumeration": "5"
    },
    "solution": "INERT",
-   "annotationWithheld": {
-    "why": "'With a little variation it gives 3 a start': INERT is a rearrangement of INTER, the first five letters of 3-down INTERVAL, but no clue word defines INERT and 'a start' cannot be written as a five-letter pick.",
-    "clue": "With a little variation it gives 3 a start"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "With a little variation",
+       "at": 0,
+       "note": "variation means change, so the letters are put in a slightly different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it gives 3 a start",
+       "at": 24,
+       "gives": "INTER",
+       "note": "the answer to 3 down starts with these five letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small change gets three people going.",
+     "walkthrough": "'3' is not a number but the answer to 3 down. No separate definition is printed; the word means unable to move or act."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "3"
+    }
    }
   },
   {
@@ -768,14 +794,55 @@
    },
    "length": 5,
    "clue": {
-    "text": "Art and the politician go 472 different ways",
+    "text": "Art and the politician go different ways",
     "enumeration": "5"
    },
    "solution": "TRAMP",
-   "annotationWithheld": {
-    "why": "'Art and the politician go 472 different ways': ART + MP rearranged, but '472' is an OCR garble of a word the scan does not recover, so the indicator and definition cannot be fixed.",
-    "clue": "Art and the politician go 472 different ways",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 4,
+       "note": "and joins one piece to the next, side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "go different ways",
+         "at": 23,
+         "note": "letters that go different ways are scattered from their usual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Art",
+         "at": 0,
+         "note": "the word is used exactly as it is printed"
+        }
+       ]
+      },
+      {
+       "words": "the politician",
+       "at": 8,
+       "gives": "MP",
+       "note": "MP is the abbreviation for Member of Parliament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter's calling and a statesman part company.",
+     "walkthrough": "No separate definition is printed, though a homeless wanderer does go different ways."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Art"
+    }
    }
   },
   {

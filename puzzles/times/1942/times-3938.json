@@ -19,6 +19,14 @@
   "model": "opus",
   "date": "2026-12-08",
   "check": "28 entries, 52 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "20-down",
+    "was": "TARSUS",
+    "now": "PAUSES",
+    "date": "2026-12-22"
+   }
+  ],
   "looked": {
    "1-across": {
     "answer": "LASTCARD",
@@ -109,11 +117,22 @@
     "answer": "PUGNOSED",
     "sure": 94,
     "flag": false
+   },
+   "4-down": {
+    "answer": "RAINDOCTOR",
+    "sure": 95,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "PAUSES",
+    "sure": 97,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -283,7 +302,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "In dry weather he might assumed to be out of tice",
+    "text": "In dry weather he might be assumed to be out of practice",
     "enumeration": "4,6",
     "separators": [
      {
@@ -293,10 +312,33 @@
     ]
    },
    "solution": "RAINDOCTOR",
-   "annotationWithheld": {
-    "why": "Clue held as 'In dry weather he might assumed to be out of tice': words and letters are missing (probably 'might be assumed to be out of practice'), more than an OCR repair allows.",
-    "clue": "In dry weather he might assumed to be out of tice",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In dry weather he might be assumed to be out of practice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In dry weather he might be assumed to be out of practice",
+       "at": 0,
+       "note": "practice suggests a physician's business, and this man's business is to bring wet weather by magic"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man loses his skill during a drought.",
+     "walkthrough": "'Out of practice' suggests a lost skill, but 'practice' is also what a medical man has. This one treats droughts.",
+     "definitionFit": "He is the tribal magician who claims to bring showers, so a drought suggests that he has stopped work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "practice"
+    }
    }
   },
   {
@@ -439,14 +481,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "It's dates for which have this, is it",
+    "text": "It's dates for which you have this, is it?",
     "enumeration": "8"
    },
    "solution": "DISTASTE",
-   "annotationWithheld": {
-    "why": "Clue held as 'It's dates for which have this, is it': the letters of 'It's dates' give the answer, but words are missing from the rest, so there is no anagram indicator or sound definition to quote.",
-    "clue": "It's dates for which have this, is it",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for which you have this, is it",
+      "at": 11,
+      "note": "the thing in question is a feeling of dislike, here one about eating a sweet fruit"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "It's dates",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked whether it is dates that they cannot bear.",
+     "walkthrough": "The dates are the fruit. The clue names something that a person may dislike, and the same words supply the letters.",
+     "definitionFit": "It is a feeling of aversion, such as some people have for a sticky fruit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dates"
+    }
    }
   },
   {
@@ -917,14 +982,34 @@
    },
    "length": 6,
    "clue": {
-    "text": "7",
+    "text": "𝄐 𝄐 𝄐",
     "enumeration": "6"
    },
-   "solution": "TARSUS",
-   "annotationWithheld": {
-    "why": "Clue held as the bare figure '7': probably cut short, or a reference whose sense is lost; TARSUS is only a guess from the crossings (its seven bones).",
-    "clue": "7",
-    "recheck": "the page scan is now shown"
+   "solution": "PAUSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "𝄐 𝄐 𝄐",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "𝄐 𝄐 𝄐",
+       "at": 0,
+       "note": "three copies of the musical sign, a dot under a curve, that tells a player to hold a note or rest"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no words, only a musical sign printed three times. Musicians call it a fermata; the answer is its English name in the plural.",
+     "definitionFit": "Each sign tells the musician to hold on for longer than the written length."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
