@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -635,15 +636,65 @@
    },
    "length": 12,
    "clue": {
-    "text": "A ship with trouble coming attack",
+    "text": "A ship with trouble coming in without power but impossible to attack",
     "enumeration": "12"
    },
    "solution": "UNASSAILABLE",
-   "annotationWithheld": {
-    "why": "The clue as held, 'A ship with trouble coming attack', has lost words: A + SS + AIL gives ASSAIL, but nothing printed gives the UN...ABLE around it, and 'attack' alone cannot define UNASSAILABLE.",
-    "clue": "A ship with trouble coming attack",
-    "answer": "UNASSAILABLE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "impossible to attack",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "coming in",
+       "at": 20,
+       "note": "coming in means entering, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "without power",
+       "at": 30,
+       "gives": "UNABLE",
+       "note": "someone without the power to do a thing is unable to do it"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "ship",
+         "at": 2,
+         "gives": "SS",
+         "note": "SS is the abbreviation for steamship"
+        },
+        {
+         "words": "trouble",
+         "at": 12,
+         "gives": "AIL",
+         "note": "to ail is to trouble, as in 'what ails you?'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crippled vessel drifts into harbour with dead engines, yet nobody can assault it.",
+     "walkthrough": "'Without power' suggests dead engines, but it describes a person who cannot do something.",
+     "definitionFit": "A fortress that cannot be stormed is safe from any assault."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "power"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -77,14 +78,65 @@
    },
    "length": 5,
    "clue": {
-    "text": "This flower comes",
+    "text": "This flower comes up in nothing also coming up",
     "enumeration": "5"
    },
    "solution": "LUPIN",
-   "annotationWithheld": {
-    "why": "Clue as held, 'This flower comes', is cut short: the wordplay or definition after 'comes' (likely an allusion to the wolf, Latin lupus) is missing and no print found gives it.",
-    "clue": "This flower comes",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "comes",
+       "at": 12,
+       "note": "comes goes with the later 'in': one thing arrives within another"
+      },
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in shows that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "also coming up",
+         "at": 32,
+         "note": "coming up means rising, so in a down light the letters are read from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nothing",
+         "at": 24,
+         "gives": "NIL",
+         "note": "nil is a word for nothing"
+        }
+       ]
+      },
+      {
+       "words": "up",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bloom pushes through bare ground where nothing else is growing yet.",
+     "walkthrough": "The first 'up' is used as it stands, while 'coming up' is an instruction; 'also' links the two.",
+     "definitionFit": "It is a garden plant with tall spikes of coloured blooms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -317,14 +369,36 @@
    },
    "length": 12,
    "clue": {
-    "text": "Do they say, with claims Macbeth, \"Throw scent tennyson physic to the dogs\"?",
+    "text": "Do they say, with Macbeth, \"Throw physic to the dogs\"?",
     "enumeration": "12"
    },
    "solution": "FAITHHEALERS",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Do they say, with claims Macbeth, \"Throw scent tennyson physic to the dogs\"?', carries stray OCR words ('claims', 'scent tennyson') from other clues; more than three letters would need removing and no scan is held.",
-    "clue": "Do they say, with claims Macbeth, \"Throw scent tennyson physic to the dogs\"?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do they say, with Macbeth, \"Throw physic to the dogs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Do they say, with Macbeth, \"Throw physic to the dogs",
+       "at": 0,
+       "note": "physic is an old word for medicine, so the clue asks who would throw medicine away and cure without it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In Shakespeare's play Macbeth rejects the doctor's drugs with these words. 'Physic' is medicine, so look for people who treat the sick by prayer and belief.",
+     "definitionFit": "They claim to cure the sick by prayer and belief, so they might well throw medicine away."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "physic"
+    }
    }
   },
   {
@@ -776,14 +850,44 @@
    },
    "length": 4,
    "clue": {
-    "text": "It looks a first-class the piece of writing",
+    "text": "It looks a first-class piece of writing",
     "enumeration": "4"
    },
    "solution": "AIMS",
-   "annotationWithheld": {
-    "why": "Clue as held, 'It looks a first-class the piece of writing', is garbled: 'the' is a stray or misread word and the definition cannot be identified with confidence for A1 + MS.",
-    "clue": "It looks a first-class the piece of writing",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "It looks",
+       "at": 0,
+       "note": "it looks tells the solver to go by appearance, setting the pieces next to each other as they appear on the page"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a first-class",
+       "at": 9,
+       "gives": "AI",
+       "note": "A1 means first-class, and its figure 1 is entered as the letter I"
+      },
+      {
+       "words": "piece of writing",
+       "at": 23,
+       "gives": "MS",
+       "note": "MS is the abbreviation for manuscript"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A critic admires an excellent essay.",
+     "walkthrough": "The clue has no definition: it says only what the answer looks like when written down, with the figure 1 passing for a capital I."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "looks"
+    }
    }
   },
   {

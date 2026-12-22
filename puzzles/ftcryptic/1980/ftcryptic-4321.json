@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -630,10 +631,53 @@
     "enumeration": "4"
    },
    "solution": "THEO",
-   "annotationWithheld": {
-    "why": "Clue held as 'A short chap but here-not thin on top (4)': 'A short chap' defines the short name, but no reading of 'but here-not thin on top' gives the letters; the OCR text looks garbled and no scan is available",
-    "clue": "A short chap but here-not thin on top",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A short chap but here-not thin on top",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "short",
+       "at": 2,
+       "note": "short means cut down, so the name is not given at its full length"
+      },
+      {
+       "text": "but here-not",
+       "at": 13,
+       "note": "not says that something is absent, so a stretch of letters has to go"
+      }
+     ],
+     "parts": [
+      {
+       "words": "chap",
+       "at": 8,
+       "gives": "THEOBALD",
+       "note": "Theobald is a man's name"
+      },
+      {
+       "words": "thin on top",
+       "at": 26,
+       "gives": "BALD",
+       "note": "someone thin on top has lost hair, so is bald"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A small man is teased about his hair, which is still thick.",
+     "walkthrough": "The longer name ends in a word for hairless, so its short form is 'not thin on top'. The whole clue describes the shortened name.",
+     "definitionFit": "It is a pet form of a longer man's name, so it names a chap in short."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "short"
+    }
    }
   },
   {
