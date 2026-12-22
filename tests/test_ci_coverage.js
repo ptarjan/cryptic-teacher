@@ -235,17 +235,17 @@ if (shardIds.length >= 2) {
     `the shards hold ${placed.length} scripts and slices and the globs matched ${want.length}`);
   Object.entries(SLICED).forEach(([f, n]) => {
     const own = fs.readFileSync(path.join(ROOT, f), "utf8")
-      .match(f.endsWith(".js") ? /require\("\.\/_slices\.js"\)\.parts\((\d+)\)/ : f.endsWith(".sh") ? /^parts (\d+)\b/m : /_slices\.start\(__file__, globals\(\)(?:, slices=(\d+))?\)/);
+      .match(f.endsWith(".js") ? /require\("\.\/_slices\.js"\)\.parts\((\d+)\)/ : f.endsWith(".sh") ? /^parts (\d+)\b/m : /_slices\.start\(__file__, globals\(\)(?:, slices=(\d+))?(?:, deal="\w+")?\)/);
     assert((files.includes(f) || fastSeen.has(f)) && own && Number(own[1] || 3) === n,
       `tools/ci_shards.js deals ${f} in ${n} slices, and the script cuts itself in ${own && (own[1] || 3)}`);
   });
-  // What drives a real Chrome is on shard 0, the one shard on a runner that has it.
+  // What drives a real Chrome is on shard 0, the one shard that fetches it (tools/arm_chrome.sh).
   const drives = files.filter((f) => /mobile_browser(?:\.js)?"/.test(fs.readFileSync(path.join(ROOT, f), "utf8")));
   assert(drives.length > 0 && drives.join() === [...CHROME].sort().join(),
     `tools/ci_shards.js, CHROME lists ${[...CHROME].join(", ")}; tools/mobile_browser.js is used by ${drives.join(", ")}`);
   drives.forEach((f) => assert(lateSplit[0].includes(f), `${f} needs Chrome and is not on shard 0`));
-  assert(/runs-on: \$\{\{ matrix\.shard == 0 && 'ubuntu-latest' \|\| 'ubuntu-24\.04-arm' \}\}/.test(testJob),
-    "tests.yml runs shard 0 on an x64 runner, which has Chrome");
+  assert(/if \[ "\$SHARD" = 0 \]; then\n[^\n]*arm_chrome\.sh get'/.test(testJob) && /export CHROMIUM=/.test(testJob),
+    "tests.yml has shard 0 fetch Chrome and names it to the scripts");
   // Only the first LATE_SHARDS shards unpack the shims and build the index, so what reads it is on those.
   lateSplit.forEach((s, i) => assert(i < LATE_SHARDS || !s.length,
     `shard ${i} is dealt ${s.join(", ")}, which read the index, and builds none`));

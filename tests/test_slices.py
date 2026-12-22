@@ -28,19 +28,19 @@ def check(name, want, got):
     fails += not ok
 
 
-def cut(source, n):
-    """What is wrong with `source` cut in n: a fenced statement that does not run in exactly one slice,
-    an unfenced one that does not run in all, or one that a fence cuts through."""
+def cut(source, n, deal=None):
+    """What is wrong with `source` cut in n: a fenced statement, or a bare call of `deal`, that does not run in
+    exactly one slice, any other that does not run in all, or one that a fence cuts through."""
     fences = _slices.fences(source.splitlines(True))
     whole = _slices.ast.parse(source).body
-    runs = collections.Counter((s.lineno, s.col_offset) for i in range(n) for s in _slices.kept(source, i, n))
+    runs = collections.Counter((s.lineno, s.col_offset) for i in range(n) for s in _slices.kept(source, i, n, deal=deal))
     wrong = []
     for s in whole:
         first = min([s.lineno] + [d.lineno for d in getattr(s, "decorator_list", [])])
         inside = [a <= first and s.end_lineno <= b for _, a, b in fences]
         if any(first < edge < s.end_lineno for _, a, b in fences for edge in (a, b)):
             wrong.append(f"line {s.lineno}: a fence cuts through it")
-        elif runs[s.lineno, s.col_offset] != (1 if any(inside) else n):
+        elif runs[s.lineno, s.col_offset] != (1 if any(inside) or (deal and _slices.ast.unparse(s).startswith(deal + "(")) else n):
             wrong.append(f"line {s.lineno}: runs in {runs[s.lineno, s.col_offset]} of {n} slices")
     return wrong
 
@@ -50,15 +50,20 @@ check("a fenced case runs in one slice, whatever the number of slices", [[], [],
 check("slice 1 of 3 runs part 1 and what is not fenced", [1, 3, 4, 9], [s.lineno for s in _slices.kept(sample, 1, 3)])
 check("a fence through a statement is caught", ["line 1: a fence cuts through it"], cut("if a:\n    b\n# ci-part: 1\n    c\n# ci-part-end\n", 2)[:1])
 
-START = re.compile(r"^import _slices; _slices\.start\(__file__, globals\(\)(?:, slices=(\d+))?\)", re.M)
+bare = "a = check(0)\ncheck(1)\nb = 2\ncheck(2)\nif a:\n    check(3)\ncheck(4)\n# ci-part: 1\ncheck(5)\n# ci-part-end\n"
+check("bare calls are dealt in runs, once each; one that binds, is nested or is fenced is not among them",
+      [[1, 2, 3, 4, 5], [1, 3, 5, 7, 9], []],
+      [*([s.lineno for s in _slices.kept(bare, i, 2, deal="check")] for i in (0, 1)), cut(bare, 2, "check")])
+
+START = re.compile(r'^import _slices; _slices\.start\(__file__, globals\(\)(?:, slices=(\d+))?(?:, deal="(\w+)")?\)', re.M)
 sliced = [(p, START.search(p.read_text(encoding="utf-8"))) for p in sorted(TESTS.glob("test_*.py"))]
-sliced = [(p, int(m.group(1) or _slices.SLICES)) for p, m in sliced if m]
-check("the queue's test is one of the scripts cut", True, "test_edition_queue.py" in [p.name for p, _ in sliced])
-for p, n in sliced:
+sliced = [(p, int(m.group(1) or _slices.SLICES), m.group(2)) for p, m in sliced if m]
+check("the queue's test is one of the scripts cut", True, "test_edition_queue.py" in [p.name for p, _, _ in sliced])
+for p, n, deal in sliced:
     source = p.read_text(encoding="utf-8")
-    check(f"{p.name} in {n}: every fenced case in one slice, the rest in all", [], cut(source, n))
+    check(f"{p.name} in {n}: every fenced case in one slice, the rest in all", [], cut(source, n, deal))
     used = {part % n for part, _, _ in _slices.fences(source.splitlines(True))}
-    if used:
+    if used and not deal:   # every slice has its run of the dealt calls
         check(f"{p.name}: no slice of the {n} holds nothing of its own", set(range(n)), used)
 
 # The JavaScript half: the turns the real helper hands out, for each script that asks it for them.

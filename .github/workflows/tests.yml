@@ -17,8 +17,8 @@
 # Pushes of puzzle data alone (the burn) do not start this: check.yml checks them,
 # and dispatches this when its verdict is `full`.
 #
-# All run on Arm runners but the shard that drives a real Chrome, which that image lacks (`test`, below,
-# says why; lab runs 50926144220 and 50927842126, 21 Dec, ran every check of the other jobs there).
+# All run on Arm runners (`test`, below, says why). Their image has no Chrome: the shard that drives one brings its own
+# (tools/arm_chrome.sh).
 #
 # A test is wired in by being named tests/test_*.{sh,js,py} or tools/*_test.{sh,js}
 # (tests/test_ci_coverage.js). None needs a credential or the network: every `run:`
@@ -131,7 +131,7 @@ jobs:
             rm -f .git/shallow.lock; sleep 3
           done
           # What starts the restores, ahead of the rest.
-          git checkout -q refs/remotes/origin/master -- .github tools/cache_bg.sh tools/bg_job.sh tools/cache_tar.sh tools/ci_shards.js
+          git checkout -q refs/remotes/origin/master -- .github tools/cache_bg.sh tools/bg_job.sh tools/cache_tar.sh tools/ci_shards.js tools/arm_chrome.sh
       # Each puzzle file's schema verdict by its content (row_cache): a push checks what it changed. The integrity
       # check's two stores: the cross-puzzle facts, which check.yml reads too, and each puzzle's own findings. The
       # index's rows, and the index `tests-passed` builds without the puzzle files, which is held to one built here.
@@ -509,10 +509,9 @@ jobs:
     name: ${{ format('tests {0}', matrix.shard) }}
     # Arm runners (free for a public repo, as many cores): a core there is a whole one, not half of an
     # x64 core's two threads. Every script of the `test` job took 1,590 seconds in all, not
-    # 3,500, and the checkout 6 s, not 15 (lab run 50922488435, 21 Dec). They have no Chrome.
-    # Shard 0 has the scripts that drive a real Chrome (tools/ci_shards.js, CHROME), which the Arm
-    # image does not have; the rest run on Arm.
-    runs-on: ${{ matrix.shard == 0 && 'ubuntu-latest' || 'ubuntu-24.04-arm' }}
+    # 3,500, and the checkout 6 s, not 15 (lab run 50922488435, 21 Dec). Shard 0 has the scripts that
+    # drive a real Chrome (tools/ci_shards.js, CHROME), which the image does not have: it fetches one.
+    runs-on: ubuntu-24.04-arm
     strategy:
       fail-fast: false   # a red shard must not hide a second one
       matrix:
@@ -529,12 +528,6 @@ jobs:
     steps:
       - *late-writes
       - *early-pip
-      # A fresh runner has read none of its image's Chrome, and two scripts started it so: 16 to 22 s each of paging
-      # it in, where one read from end to end takes 5 (tools/mobile_browser.js, readAhead).
-      - name: Have the browser in memory
-        if: ${{ matrix.shard == 0 }}
-        shell: bash
-        run: nohup bash -c 'cat /opt/google/chrome/* > /dev/null 2>&1 || true' > /dev/null 2>&1 < /dev/null &
       - *restore-git
       - *fetch
       # The deploy's stores, restored beside the setup as the smoke job does it: the index's two, the
@@ -565,6 +558,10 @@ jobs:
             CB_POLL=75 CB_KEY="$HANDED" CB_PATH='~/handed-index.tar' bash tools/cache_bg.sh bg restore handed
             CB_POLL=45 CB_KEY="$LIGHT" CB_PATH='~/light-index.tar' bash tools/cache_bg.sh bg restore light
           fi
+          if [ "$SHARD" = 0 ]; then
+            bash tools/bg_job.sh start restore-chrome bash -c 'CB_KEY=$(bash tools/arm_chrome.sh key) CB_PATH=/dev/shm/arm-chrome bash tools/cache_bg.sh run restore chrome; bash tools/arm_chrome.sh get'
+            echo "chrome=$(bash tools/arm_chrome.sh key)" >> "$GITHUB_ENV"
+          fi
           restore clue clue-index '~/.cache/cryptic-teacher/clue-keys-*.sqlite*'
           restore answers answer-lists $'.git/ct-corpus-answers.*\n.git/ct-filed-answers.*'
           restore formulas formula-passes '~/.cache/cryptic-teacher/formula-passes.json'
@@ -591,6 +588,7 @@ jobs:
         run: |
           # The shims are the index build's to wait for; the scripts beside it read the others.
           bash tools/cache_bg.sh wait restore rows clue answers formulas facts
+          if [ "$SHARD" = 0 ]; then bash tools/bg_job.sh wait restore-chrome; export CHROMIUM=/dev/shm/arm-chrome/chrome; fi
           touch "$RUNNER_TEMP/restored"
           export CT_FORMULA_PASSES="$HOME/.cache/cryptic-teacher/formula-passes.json" CT_SOLVED="$HOME/.cache/cryptic-teacher/solved"
           # What tests/fast_tier.txt lists runs in fast-tests.yml, and the two readers of
@@ -627,6 +625,7 @@ jobs:
           { echo "hour=$(date -u +%Y%m%d%H)"
             echo "answers=$(newer .git/ct-corpus-answers.pickle .git/ct-filed-answers.pickle)"
             echo "formulas=$(newer ~/.cache/cryptic-teacher/formula-passes.json)"
+            echo "chrome=$([ -e /dev/shm/arm-chrome/downloaded ] && echo true || echo false)"
             echo "facts=$(newer ~/.cache/cryptic-teacher/code_reach/files ~/.cache/cryptic-teacher/solved -type f)"; } >> "$GITHUB_OUTPUT"
       - name: Save the answers the puzzle files hold
         if: ${{ always() && steps.made.outputs.answers == 'true' }}
@@ -642,6 +641,12 @@ jobs:
         with:
           path: ~/.cache/cryptic-teacher/formula-passes.json
           key: formula-passes-${{ steps.made.outputs.hour }}
+      - name: Save the Chrome this shard downloaded
+        if: ${{ always() && steps.made.outputs.chrome == 'true' }}
+        uses: actions/cache/save@v5
+        with:
+          path: /dev/shm/arm-chrome
+          key: ${{ env.chrome }}
       - name: Save what the scripts asked of the code, and the grids they solved
         if: ${{ always() && steps.made.outputs.facts == 'true' }}
         uses: actions/cache/save@v5

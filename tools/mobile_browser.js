@@ -29,20 +29,6 @@ function findChromium() {
   return null;
 }
 
-// Chromium's folder read from end to end, so that it starts out of memory. On a fresh CI runner none of it has been
-// read yet, and the browser pages its 300 MB program in a few kB at a time: 16 to 22 s to the first page on an idle
-// machine, and over a minute on one with a slow disk (run 51170431661, red twice over). Read in a row it takes
-// 5 s, and the page is there 0.3 to 1 s after (lab runs 51173536701, 51173899934). Already in memory: 0.1 s.
-function readAhead(bin) {
-  const dir = path.dirname(fs.realpathSync(bin));
-  const buf = Buffer.allocUnsafe(1 << 22);
-  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (!e.isFile()) continue;
-    const fd = fs.openSync(path.join(dir, e.name), "r");
-    try { while (fs.readSync(fd, buf, 0, buf.length, null) > 0); } finally { fs.closeSync(fd); }
-  }
-}
-
 async function withPhone(body) {
   const bin = findChromium();
   // CI has both; skipped there (Node 20 has no WebSocket), these tests passed for weeks having run nothing.
@@ -80,8 +66,10 @@ async function withPhone(body) {
   });
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   const site = "http://127.0.0.1:" + server.address().port;
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ct-phone-"));
-  if (process.env.GITHUB_ACTIONS) readAhead(bin);
+  // On CI its profile is in memory: Chromium syncs it to the disk as it goes, which on a runner that is still
+  // writing the checkout's 110,000 files waits for them.
+  const dir = fs.mkdtempSync(path.join(process.env.GITHUB_ACTIONS && fs.existsSync("/dev/shm") ? "/dev/shm" : os.tmpdir(), "ct-phone-"));
+  const began = Date.now();
   const says = path.join(dir, "stderr"), err = fs.openSync(says, "w");
   const port = 9300 + Math.floor(Math.random() * 500);
   const ch = spawn(bin, ["--headless=new", "--no-sandbox", "--disable-gpu", "--remote-debugging-port=" + port,
@@ -97,6 +85,7 @@ async function withPhone(body) {
     }
     if (!tgt) throw new Error("Chromium never opened a page: " + (ch.exitCode === null && ch.signalCode === null ? "it is still running"
       : `it exited ${ch.exitCode === null ? ch.signalCode : ch.exitCode}`) + "; it said: " + (fs.readFileSync(says, "utf8").trim().slice(-1500) || "nothing"));
+    console.log(`(Chromium's first page after ${((Date.now() - began) / 1000).toFixed(1)}s)`);
     const ws = new WebSocket(tgt.webSocketDebuggerUrl);
     await new Promise((r) => { ws.onopen = r; });
     let id = 0; const pend = new Map();

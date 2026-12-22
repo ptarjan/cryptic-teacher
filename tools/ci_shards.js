@@ -15,7 +15,7 @@
 // Runner seconds of the slow scripts. Written by tools/ci_costs.py from a run's
 // log, never by hand. Re-measure when a shard drifts from its siblings. These are an Arm runner's
 // with six or eight scripts at a time (the means of runs 51172664653, 51174357285 and their fast tiers, and of lab
-// 51175335520); shard 0's x64 seconds are SLOW times as many, and are divided by that here.
+// 51175335520).
 const COST = {
   "tests/test_puzzle_invariants.py 0/3": 18,
   "tests/test_puzzle_invariants.py 1/3": 18,
@@ -220,7 +220,8 @@ const DEFAULT_COST = 0.7;   // the mean of the 411 scripts with no row on run 50
 // The scripts whose slices (tests/_slices.py, .js, .sh) are dealt out one by one, as
 // "<script> <i>/<n>": side by side on one runner the queue's five were 160 s of a shard, each
 // waiting for the others' cores. Any other sliced script starts its own slices.
-const SLICED = { "tests/test_edition_queue.py": 8, "tests/test_file_trove_puzzles.sh": 3, "tests/test_prereset_pool.sh": 3, "tests/test_paper_mode.js": 3,
+const SLICED = { "tests/test_edition_queue.py": 8, "tests/test_file_archive_org_puzzles.py": 2, "tests/test_file_trove_puzzles.sh": 3,
+  "tests/test_prereset_pool.sh": 3, "tests/test_paper_mode.js": 3,
   "tests/test_shim_format.py": 3, "tests/test_shim_annotated_stamp.py": 2,
   "tests/test_validate_scope.py": 3, "tests/test_puzzle_invariants.py": 3 };
 const deal = (files) => files.flatMap((f) => (SLICED[f]
@@ -228,13 +229,12 @@ const deal = (files) => files.flatMap((f) => (SLICED[f]
 
 const cost = (f) => COST[f] || (COST[f.split(" ")[0]] || 0) / 2 || DEFAULT_COST;
 
-// `load`: what each shard already carries; `slow`: how many times longer it takes than the others.
-function shards(files, count, load = [], slow = []) {
-  const bins = Array.from({ length: count }, (_, i) => ({ i, cost: load[i] || 0, slow: slow[i] || 1, files: [] }));
+// `load`: what each shard already carries.
+function shards(files, count, load = []) {
+  const bins = Array.from({ length: count }, (_, i) => ({ i, cost: load[i] || 0, files: [] }));
   for (const f of [...files].sort((a, b) => cost(b) - cost(a) || (a < b ? -1 : 1))) {
-    const after = (b) => b.cost + cost(f) * b.slow;
-    const bin = bins.reduce((least, b) => (after(b) < after(least) ? b : least));
-    bin.cost = after(bin);
+    const bin = bins.reduce((least, b) => (b.cost < least.cost ? b : least));
+    bin.cost += cost(f);
     bin.files.push(f);
   }
   return bins.map((b) => b.files);
@@ -250,30 +250,24 @@ function lateSet() {
 // unpacking the shims takes a runner's disk and a core for 10 to 25 s, beside the scripts, for a fifth of their work.
 const LATE_SHARDS = 4;
 // Script seconds it costs a shard to unpack the shims and take the index (tools/handed_index.py), 5.8 of them to each
-// second of a shard; for shard 0 also what its x64 runner is later to start, about 14 s. While the index is on its way
-// the shard has early scripts to run, so the wait itself is no cost.
-// The rest of it is that the scripts that read the index end last (on shard 0 the two that drive Chrome, 30 s each).
-const INDEX_COST = [120, 40];
+// second of a shard. While the index is on its way the shard has early scripts to run, so the wait itself is no cost.
+const INDEX_COST = 40;
 
-// The scripts that drive a real Chrome (tools/mobile_browser.js). The Arm runners have none, so these
-// go to shard 0, the one tests.yml keeps on an x64 runner; its scripts take SLOW times as long, four at a time on either.
+// The scripts that drive a real Chrome (tools/mobile_browser.js). The runners have none, so these go to shard 0, the
+// one that fetches it (tools/arm_chrome.sh). They read the index, and are the longest that do: they start first there.
 const CHROME = new Set(["tests/test_offline_library.js", "tests/test_phone_scroll.js"]);
-const SLOW = [1.6];
-const SLOW_INDEX = Array.from({ length: LATE_SHARDS }, (_, i) => INDEX_COST[i ? 1 : 0]);
 
 // The two parts of tests.yml's shards. The late one is dealt first, since those scripts wait for the
 // index and end last; the early ones then level the shards.
 function parts(files, count) {
   const set = lateSet();
-  const sum = (list, i) => list.reduce((all, f) => all + cost(f), 0) * (SLOW[i] || 1);
+  const sum = (list) => list.reduce((all, f) => all + cost(f), 0);
   const chrome = deal(files.filter((f) => CHROME.has(f)));
-  const builders = Math.min(LATE_SHARDS, count);
-  const late = shards(deal(files.filter((f) => set.has(f) && !CHROME.has(f))), builders,
-    SLOW_INDEX.slice(0, builders).map((x, i) => x + (i ? 0 : sum(chrome, 0))), SLOW);
+  const late = shards(deal(files.filter((f) => set.has(f) && !CHROME.has(f))), Math.min(LATE_SHARDS, count), [sum(chrome)]);
   late[0].unshift(...chrome);
   while (late.length < count) late.push([]);
-  const load = late.map((s, i) => (s.length ? SLOW_INDEX[i] : 0) + sum(s, i));
-  return { late, early: shards(deal(files.filter((f) => !set.has(f) && !CHROME.has(f))), count, load, SLOW) };
+  const load = late.map((s) => (s.length ? INDEX_COST : 0) + sum(s));
+  return { late, early: shards(deal(files.filter((f) => !set.has(f) && !CHROME.has(f))), count, load) };
 }
 
 module.exports = { deal, shards, parts, lateSet, SLICED, LATE_SHARDS, CHROME };

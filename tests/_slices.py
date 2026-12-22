@@ -15,6 +15,11 @@ exits with the worst status. A copy with CI_SLICE=i/n runs the whole script exce
 parts whose number is not i (mod n): part 1 runs only in slice 1, part 2 only in slice 2, and
 slice 0 runs every unfenced statement alone. Unfenced code runs in every slice, so a fenced
 part must bind nothing, and leave no state, that later unfenced code reads.
+
+A script whose top level is a long run of bare `check(...)` calls can have those dealt too:
+`_slices.start(__file__, globals(), slices=2, deal="check")`. Such a call binds nothing, so each one that no
+fence holds runs in one slice only: the first run of them, by length of file, in slice 0, the next in slice 1.
+Everything else unfenced still runs in every slice. Such a call may leave nothing that a later one reads.
 """
 import ast
 import os
@@ -43,14 +48,20 @@ def fences(lines):
     return out
 
 
-def kept(source, i, n, path="<script>"):
+def kept(source, i, n, path="<script>", deal=None):
     """The top-level statements of `source` that slice i of n runs: every unfenced one, and the
-    fenced ones whose part falls to it."""
-    skip = [(a, b) for part, a, b in fences(source.splitlines(True)) if part % n != i]
-    return [s for s in ast.parse(source, path).body if not any(a <= s.lineno <= b for a, b in skip)]
+    fenced ones whose part falls to it; of the bare calls of `deal` that no fence holds, its own run of them."""
+    held = fences(source.splitlines(True))
+    skip = [(a, b) for part, a, b in held if part % n != i]
+    body = ast.parse(source, path).body
+    dealt = [s for s in body if deal and isinstance(s, ast.Expr) and isinstance(s.value, ast.Call)
+             and isinstance(s.value.func, ast.Name) and s.value.func.id == deal
+             and not any(a <= s.lineno <= b for _, a, b in held)]
+    others = {s.lineno for k, s in enumerate(dealt) if k * n // len(dealt) != i}
+    return [s for s in body if s.lineno not in others and not any(a <= s.lineno <= b for a, b in skip)]
 
 
-def start(path, namespace, slices=SLICES):
+def start(path, namespace, slices=SLICES, deal=None):
     if namespace.get("_CI_SLICED"):
         return  # the script's own copy of the call, run again inside the slice
     spec = os.environ.get("CI_SLICE", "")
@@ -84,7 +95,7 @@ def start(path, namespace, slices=SLICES):
         sys.exit(worst)
     i, n = (int(x) for x in spec.split("/"))
     source = open(path, encoding="utf-8").read()
-    tree = ast.Module(kept(source, i, n, path), [])
+    tree = ast.Module(kept(source, i, n, path, deal), [])
     namespace["_CI_SLICED"] = True
     exec(compile(tree, path, "exec"), namespace)
     sys.exit(0)

@@ -7,6 +7,7 @@
 #
 # Pure functions on made-up words and puzzles, nothing written outside a
 # temp dir; one solution grid fixture is read by RapidOCR where installed.
+import _slices; _slices.start(__file__, globals(), slices=2, deal="check")  # each half of the bare check(...) calls runs in one slice
 import atexit
 import contextlib
 import io
@@ -382,6 +383,7 @@ for _bad in ("", '{"box": [0, 0, 5'):
     f.band_words(_band_img, (5, 6, 20, 30), "ch", _bad_path)
     check("a readable cache is not read again", 1, len(_reads))
 f.read_words = _real_read_words
+# ci-part: 1
 old_key = next(iter(f.CORPUS_KEYS))
 f.CORPUS_KEYS[old_key] = {**f.CORPUS_KEYS[old_key], "times": f.scan_key()}  # the Times code as it stands
 rk = Path(os.environ["TMP"]) / "rekey.jsonl"
@@ -397,6 +399,7 @@ f.CORPUS_KEYS[old_key] = {**f.CORPUS_KEYS[old_key], "times": "moved"}
 check("(mirror) once that paper's key moves, a scan under the corpus-wide key is stale",
       False, f.scan_current({"edition": "NewsUK1990UKEnglish/x", "scanKey": old_key, "filesHash": "h", "scan": {}}, "h"))
 f.CORPUS_KEYS[old_key] = {**f.CORPUS_KEYS[old_key], "times": f.scan_key()}
+# ci-part-end
 # The queue asks scan_current of every queued scan each pass: _paper_name,
 # current_keys and the edition's paper are cached, answering as the
 # uncached walk does, and a name re-bound is looked up again.
@@ -10895,7 +10898,7 @@ check("strip_stale: a marked reading is not", False, f.strip_stale({"stripped": 
 check("strip_stale: an unmarked short reading is", True, f.strip_stale({"stats": {"lights": 30, "accepted": 29, "blocks": 0.99}}))
 print(out)
 lines = out.splitlines()
-if "FAILS 0" not in lines or any(ln.startswith("FAILS ") and ln[6:7] in "123456789" for ln in lines):
+if fails or "FAILS 0" not in lines or any(ln.startswith("FAILS ") and ln[6:7] in "123456789" for ln in lines):
     print("test_file_archive_org_puzzles: failed")
     sys.exit(1)
 print("test_file_archive_org_puzzles: all passed")
