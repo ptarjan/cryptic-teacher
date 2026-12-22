@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -100,14 +101,36 @@
    },
    "length": 9,
    "clue": {
-    "text": "Range for small",
+    "text": "Range for small bores",
     "enumeration": "9"
    },
    "solution": "MINIATURE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Range for small' (9): 'small' defines MINIATURE but 'Range for' gives none of its letters; the OCR has lost or garbled the wordplay.",
-    "clue": "Range for small",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Range for small bores",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Range for small bores",
+       "at": 0,
+       "note": "a bore is the inside of a gun barrel, and this names the kind of shooting range where small ones are fired"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The bores are not tedious people but rifles of small calibre, fired on a short range.",
+     "definitionFit": "Small-bore rifles are fired on a scaled-down range, which goes by this name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bores"
+    }
    }
   },
   {
@@ -270,14 +293,56 @@
    },
    "length": 4,
    "clue": {
-    "text": "Wireless maybe; bores nothing less",
+    "text": "Wireless maybe; nothing less",
     "enumeration": "4"
    },
    "solution": "RAID",
-   "annotationWithheld": {
-    "why": "Clue held as 'Wireless maybe; bores nothing less' (4): RADIO less O gives RADI, not RAID, and no word defines RAID ('bores' does not); the OCR text is garbled.",
-    "clue": "Wireless maybe; bores nothing less",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "maybe",
+       "at": 9,
+       "note": "maybe suggests another possible arrangement, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "less",
+         "at": 24,
+         "note": "less means minus, so something is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Wireless",
+         "at": 0,
+         "gives": "RADIO",
+         "note": "a radio used to be called a wireless"
+        },
+        {
+         "words": "nothing",
+         "at": 16,
+         "gives": "O",
+         "note": "O looks like a zero"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A radio set, perhaps, and certainly no smaller thing will do.",
+     "walkthrough": "No word defines the answer; old puzzles sometimes left the wordplay to stand alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "less"
+    }
    }
   },
   {
@@ -329,14 +394,42 @@
    },
    "length": 9,
    "clue": {
-    "text": "He might be a woful surroundings porter, the rogue",
+    "text": "He might be a porter, the rogue",
     "enumeration": "9"
    },
    "solution": "REPROBATE",
-   "annotationWithheld": {
-    "why": "Clue held as 'He might be a woful surroundings porter, the rogue' (9): the letters of PORTER BE A give REPROBATE, but 'woful surroundings' is OCR copied from 3-down and the anagram indicator is lost.",
-    "clue": "He might be a woful surroundings porter, the rogue",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the rogue",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "He might",
+       "at": 0,
+       "note": "might points to a possibility, so the letters could be arranged another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "be a porter",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scoundrel could well be employed carrying luggage.",
+     "walkthrough": "'Be' looks like part of the verb 'might be', but its letters are needed too.",
+     "definitionFit": "A scoundrel, a person without principles, is an unprincipled villain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "porter"
+    }
    }
   },
   {
@@ -925,14 +1018,47 @@
    },
    "length": 5,
    "clue": {
-    "text": "Game end of a title in salad",
+    "text": "Game end of a title",
     "enumeration": "5"
    },
    "solution": "CHESS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Game end of a title in salad' (5): CRESS with H for R gives CHESS, but 'end of a title' gives neither H nor HE; the OCR text appears garbled.",
-    "clue": "Game end of a title in salad",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "end of",
+       "at": 5,
+       "note": "only the closing part is kept, so the opening letters go"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a title",
+       "at": 12,
+       "gives": "DUCHESS",
+       "note": "a duchess holds a title of nobility"
+      },
+      {
+       "gives": "DU"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sporting contest marks the last of a championship title.",
+     "walkthrough": "The title belongs to the nobility, not to a champion.",
+     "definitionFit": "It is played with kings, queens and pawns on a board of 64 squares."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "title"
+    }
    }
   },
   {

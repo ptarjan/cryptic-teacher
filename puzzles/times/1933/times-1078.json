@@ -19,7 +19,8 @@
   "previousOrigin": "model"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1446,14 +1447,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "The French scholar O'Grady",
+    "text": "The French scholar goes round at once",
     "enumeration": "7"
    },
    "solution": "ELEVATE",
-   "annotationWithheld": {
-    "why": "Held as 'The French scholar O'Grady': 'O'Grady' belongs to 13 across, and the rest of this clue, including its definition, is missing.",
-    "clue": "The French scholar O'Grady",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "goes round",
+       "at": 19,
+       "note": "going round something means surrounding it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The French scholar",
+       "at": 0,
+       "gives": "ELEVE",
+       "note": "élève is the French word for a pupil"
+      },
+      {
+       "words": "at once",
+       "at": 30,
+       "gives": "AT",
+       "note": "the little word at, used one time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A learned person from France sets off on a tour immediately.",
+     "walkthrough": "'At once' looks like 'immediately', but it is 'at' taken one time. No word defines the answer, which means to raise."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "once"
+    }
    }
   },
   {
