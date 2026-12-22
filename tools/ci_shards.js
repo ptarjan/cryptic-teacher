@@ -15,15 +15,14 @@
 // Runner seconds of the slow scripts. Written by tools/ci_costs.py from a run's
 // log, never by hand. Re-measure when a shard drifts from its siblings. These are an Arm runner's
 // with four scripts at a time (the quicker of runs 51075784163 and 51077352701, so that no script is taken at what
-// it cost with no kept answers); shard 0's x64 seconds are SLOW times as many, and are divided by that here.
+// it cost with no kept answers; test_scan_keys.py and what it was cut from by their share); shard 0's x64 seconds are SLOW times as many, and are divided by that here.
 const COST = {
-  "tests/test_file_archive_org_puzzles.py": 66,
   "tests/test_edition_queue.py 2/8": 59,
   "tests/test_failed_inputs.sh": 54,
   "tests/test_prereset_pool.sh 1/3": 54,
+  "tests/test_file_archive_org_puzzles.py": 52,
   "tests/test_edition_queue.py 6/8": 51,
   "tests/test_json_merge.sh": 48,
-  "tests/test_reframed_grid.py": 46,
   "tests/test_edition_queue.py 3/8": 43,
   "tests/test_edition_queue.py 4/8": 41,
   "tests/test_edition_queue.py 0/8": 40,
@@ -50,6 +49,7 @@ const COST = {
   "tests/test_blog_facts.sh": 18,
   "tests/test_page_cache.py": 18,
   "tests/test_unit_queue.sh": 18,
+  "tests/test_reframed_grid.py": 16,
   "tests/test_shim_annotated_stamp.py": 16,
   "tests/test_ocr_remote.py": 15,
   "tests/test_coverage.py": 14,
@@ -57,6 +57,7 @@ const COST = {
   "tests/test_free_elimination_blocks.js": 14,
   "tests/test_gale_inbox.py": 14,
   "tests/test_phone_scroll.js": 14,
+  "tests/test_scan_keys.py": 14,
   "tests/test_source_answer_wrong.py": 14,
   "tests/test_file_gale_listener.py": 13,
   "tests/test_file_trove_puzzles.sh 1/3": 13,
