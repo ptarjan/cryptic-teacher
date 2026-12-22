@@ -559,7 +559,8 @@ Generated from tools/wordplay.py, the parser `wp` must satisfy; do not read it t
                           with a note, no `wp` ("Dash!" / "The trout has
                           dislodged the bait"); or a charade, if each piece has
                           its own words ([Stone]HARD + [Age]TIMES). The whole
-                          wordplay; the definition stays a `def`. Only where the
+                          wordplay; the definition stays a `def`, never the same
+                          words as these, &lit included (refused). Only where the
                           words are no charade, anagram or other op that builds
                           the answer
     rebus([words], "reading")
