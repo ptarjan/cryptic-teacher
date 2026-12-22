@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -623,15 +624,77 @@
    },
    "length": 9,
    "clue": {
-    "text": "French count on European board",
+    "text": "Money (Italian) carried by French count on European board",
     "enumeration": "9"
    },
    "solution": "COMMITTEE",
-   "annotationWithheld": {
-    "why": "The clue as held reads 'French count on European board'. COMTE (French count) and E (European) with 'board' as definition leave MIT, German for 'with', which no clue word supplies; words such as 'with German' seem to be missing, and there is no scan or reprint to confirm them.",
-    "clue": "French count on European board",
-    "answer": "COMMITTEE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "board",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 40,
+       "note": "on signals that one part is set next to another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "carried by",
+         "at": 16,
+         "note": "what is carried is held within its carrier, so one part goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "French count",
+         "at": 27,
+         "gives": "COMTE",
+         "note": "comte is the French title equal to a count"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "Money",
+           "at": 0,
+           "gives": "M",
+           "note": "M is an abbreviation for money, as in the economists' M1 and M2"
+          },
+          {
+           "words": "Italian",
+           "at": 7,
+           "gives": "IT"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "European",
+       "at": 43,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A French nobleman takes Italian cash with him on a continental board.",
+     "walkthrough": "The brackets round 'Italian' suggest an Italian word for money, but each word is simply abbreviated.",
+     "definitionFit": "A board, as in a board of governors, is a group appointed to run or decide things."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "count"
+    }
    }
   },
   {

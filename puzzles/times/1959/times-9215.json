@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -513,14 +514,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "\"In less bay.\" 'Yes sleep-indeed!",
+    "text": "\"In —— 's sleepless bay.\" Yes, indeed!",
     "enumeration": "6"
    },
    "solution": "BISCAY",
-   "annotationWithheld": {
-    "why": "Clue as held, '\"In less bay.\" 'Yes sleep-indeed!', is OCR-garbled: no definition or wordplay for BISCAY can be read from it and no scan is held.",
-    "clue": "\"In less bay.\" 'Yes sleep-indeed!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"In —— 's sleepless bay.\" Yes, indeed!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"In —— 's sleepless bay.\" Yes, indeed!",
+       "at": 0,
+       "note": "a line of Byron with a name left out; the name belongs to a stormy bay, as the last two words confirm"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone heartily agrees with a poet about a bay where nobody can sleep.",
+     "walkthrough": "The line is from Byron's 'Childe Harold's Pilgrimage', Canto I: 'And winds are rude in ...'. The gap takes the bay's name.",
+     "definitionFit": "The missing name is that of the notoriously rough bay off western France and northern Spain."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -857,10 +879,40 @@
     "enumeration": "6"
    },
    "solution": "SCAMPS",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Little knowledge on currents', gives SC (science) + AMPS but no word that defines SCAMPS; the definition looks lost in OCR and no scan is held.",
-    "clue": "Little knowledge on currents",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 17,
+       "note": "on places one piece next to another, the first resting on the second in a down answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Little knowledge",
+       "at": 0,
+       "gives": "SC",
+       "note": "little asks for a short form, and sc. is short for science, which means knowledge"
+      },
+      {
+       "words": "currents",
+       "at": 20,
+       "gives": "AMPS",
+       "note": "amps are the units in which electric currents are measured"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone knows hardly anything about the movement of the sea.",
+     "walkthrough": "'Currents' suggests the sea, but they are electrical. The clue has no separate definition: Times puzzles of this age sometimes gave wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "currents"
+    }
    }
   },
   {

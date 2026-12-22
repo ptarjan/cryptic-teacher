@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -80,9 +81,39 @@
     "enumeration": "6"
    },
    "solution": "MATINS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Mother gets canned goods' gives MA + TINS but no word defines the morning service; the definition appears to be missing from the print",
-    "clue": "Mother gets canned goods"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 7,
+       "note": "getting something means having it added, so the next piece follows on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mother",
+       "at": 0,
+       "gives": "MA",
+       "note": "ma is an informal word for mother"
+      },
+      {
+       "words": "canned goods",
+       "at": 12,
+       "gives": "TINS",
+       "note": "tins are the metal containers that preserved food is sold in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mum stocks up on preserved food.",
+     "walkthrough": "The clue has no separate definition: Times puzzles of this age sometimes gave wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -726,9 +757,30 @@
     "enumeration": "9"
    },
    "solution": "UNIVALENT",
-   "annotationWithheld": {
-    "why": "Clue held as 'Anvil tune (anag.)' gives the letters by anagram but no word defines the answer; the definition appears to be missing from the print",
-    "clue": "Anvil tune (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "(anag.)",
+       "at": 11,
+       "note": "this is the standard abbreviation telling you outright to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Anvil tune",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no separate definition: Times puzzles of this age sometimes gave a bare anagram. The word is a chemist's term for having a combining power of one."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1009,10 +1061,32 @@
     "enumeration": "5"
    },
    "solution": "APPLE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Linden fruit but not lime': no reading found that makes linden or lime point to the answer; possibly OCR or a reference not recovered",
-    "clue": "Linden fruit but not lime",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Linden fruit but not lime",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Linden fruit but not lime",
+       "at": 0,
+       "note": "linden is another name for the lime tree, but here it points to the song 'Linden Lea' and the fruit tree in its refrain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A linden tree is said to bear some fruit other than its own.",
+     "walkthrough": "A linden is a lime tree, so lime is the tempting answer. The song 'Linden Lea', by William Barnes and set by Vaughan Williams, has another fruit tree leaning low.",
+     "definitionFit": "In the refrain of 'Linden Lea' this fruit's tree 'do lean down low'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Linden"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -167,15 +168,33 @@
    },
    "length": 6,
    "clue": {
-    "text": "Done, with considerable French Riviera presumably",
+    "text": "Done with considerable care on the French Riviera presumably",
     "enumeration": "6"
    },
    "solution": "NICELY",
-   "annotationWithheld": {
-    "why": "Held as 'Done, with considerable French Riviera presumably': NICE is the French Riviera resort, but a noun is missing after 'considerable', so the definition is cut short and nothing accounts for LY; there is no scan and a search found no other print",
-    "clue": "Done, with considerable French Riviera presumably",
-    "answer": "NICELY",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Done with considerable care",
+      "at": 0,
+      "meaning": "carried out with precision and delicacy"
+     },
+     {
+      "text": "on the French Riviera presumably",
+      "at": 28,
+      "meaning": "a playful adverb: in the manner of the best-known resort on that coast"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone has taken great trouble over a job in the south of France.",
+     "walkthrough": "The Riviera resort is Nice; treat its name as an adjective and add the usual adverb ending.",
+     "definitionFit": "Something done with precision is done this way, and the resort of Nice supplies a punning adverb for the Riviera style."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Riviera"
+    }
    }
   },
   {

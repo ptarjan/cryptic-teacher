@@ -48,7 +48,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -146,9 +147,9 @@
    },
    "solution": "EGERIA",
    "annotationWithheld": {
-    "why": "'I agree to obtaining a female adviser' is cut short: EGERIA is an anagram of 'I agree', but the clue as held has no anagram indicator, only 'to obtaining'",
+    "why": "The scan matches the held text, 'I agree to obtaining a female adviser': EGERIA is an anagram of 'I agree', but no word in the clue signals an anagram.",
     "clue": "I agree to obtaining a female adviser",
-    "recheck": "the page scan is now shown"
+    "answer": "EGERIA"
    }
   },
   {
@@ -364,14 +365,57 @@
    },
    "length": 8,
    "clue": {
-    "text": "Does he give away the ale in the Well, the opposite, actually.",
+    "text": "Does he give away the ale in the salver? Well, the opposite, actually",
     "enumeration": "8"
    },
    "solution": "BETRAYER",
-   "annotationWithheld": {
-    "why": "'Does he give away the ale in the Well, the opposite, actually.' is cut short: the word after 'in the' giving TRAY (probably 'tray?') is missing, and BEER goes round it",
-    "clue": "Does he give away the ale in the Well, the opposite, actually.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does he give away",
+      "at": 0,
+      "note": "the question points to a person who gives others away"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in signals that one part sits inside another"
+      },
+      {
+       "text": "Well, the opposite, actually",
+       "at": 41,
+       "note": "the opposite tells you to swap the roles just stated, so the container becomes the contents"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the ale",
+       "at": 18,
+       "gives": "BEER",
+       "note": "ale is a kind of beer"
+      },
+      {
+       "words": "the salver",
+       "at": 29,
+       "gives": "TRAY",
+       "note": "a salver is a tray, often silver, for serving drinks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is asked whether he hands out free ale on a tray.",
+     "walkthrough": "'Give away' suggests free drinks, but it means to inform on someone. The clue then admits its own order is the wrong way round.",
+     "definitionFit": "To give someone away is to be disloyal and reveal them to an enemy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "give"
+    }
    }
   },
   {
@@ -534,7 +578,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "Disposing of the family silver",
+    "text": "Disposing of the family silver in a race",
     "enumeration": "7-5",
     "separators": [
      {
@@ -544,10 +588,39 @@
     ]
    },
    "solution": "SELLINGPLATE",
-   "annotationWithheld": {
-    "why": "'Disposing of the family silver' has only wordplay (SELLING + PLATE): the words defining the horse race are missing, so the clue looks cut short",
-    "clue": "Disposing of the family silver",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a race",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Disposing of",
+       "at": 0,
+       "gives": "SELLING",
+       "note": "to dispose of goods can mean to trade them for money"
+      },
+      {
+       "words": "the family silver",
+       "at": 13,
+       "gives": "PLATE",
+       "note": "plate is a collective word for household silverware"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gets rid of the heirlooms in a hurried contest.",
+     "walkthrough": "'Selling the family silver' was a stock phrase for parting with treasured assets.",
+     "definitionFit": "In this kind of horse race the winner must be offered for sale at a fixed price."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "race"
+    }
    }
   },
   {
@@ -559,14 +632,56 @@
    },
    "length": 5,
    "clue": {
-    "text": "Learner taking to first-class Janded north of the Border!",
+    "text": "Learner taking to first-class road — he's landed north of the Border!",
     "enumeration": "5"
    },
    "solution": "LAIRD",
-   "annotationWithheld": {
-    "why": "'Learner taking to first-class Janded north of the Border!' is cut short: L + AI needs a word for RD (probably 'road'), and the definition 'landed ...' has lost its noun",
-    "clue": "Learner taking to first-class Janded north of the Border!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he's landed north of the Border",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taking to",
+       "at": 8,
+       "note": "taking to something means going on to it, so the next pieces follow on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Learner",
+       "at": 0,
+       "gives": "L",
+       "note": "L is the learner driver's plate"
+      },
+      {
+       "words": "first-class",
+       "at": 18,
+       "gives": "AI",
+       "note": "A1 means first-class, with the figure one read as the letter I"
+      },
+      {
+       "words": "road",
+       "at": 30,
+       "gives": "RD"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A new driver tries a motorway and ends up in Scotland.",
+     "walkthrough": "'Landed' looks like the end of a journey, but it means owning land. The Border is the one between England and Scotland.",
+     "definitionFit": "This is the Scots term for a man who owns an estate, so he is landed in Scotland."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "landed"
+    }
    }
   },
   {
@@ -578,7 +693,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Gives a false impression of a can't sleep as a result",
+    "text": "Gives a false impression of a festival, and can't sleep as a result",
     "enumeration": "4,5",
     "separators": [
      {
@@ -588,10 +703,43 @@
     ]
    },
    "solution": "LIESAWAKE",
-   "annotationWithheld": {
-    "why": "'Gives a false impression of a can't sleep as a result' is cut short: after 'of a' a word giving WAKE is missing (LIES + A + WAKE)",
-    "clue": "Gives a false impression of a can't sleep as a result",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "can't sleep as a result",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Gives a false impression of",
+       "at": 0,
+       "gives": "LIES",
+       "note": "someone who gives a false impression tells untruths"
+      },
+      {
+       "words": "a",
+       "at": 28
+      },
+      {
+       "words": "festival",
+       "at": 30,
+       "gives": "WAKE",
+       "note": "a wake was an annual parish festival, and in northern England a yearly holiday"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone misdescribes a festival and is kept up at night by guilt.",
+     "walkthrough": "'Wake' as a festival is an old English sense: a parish's yearly holiday, kept longest in the northern mill towns.",
+     "definitionFit": "A person troubled in bed at night, with eyes open, is in this state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "festival"
+    }
    }
   },
   {
@@ -930,14 +1078,42 @@
    },
    "length": 6,
    "clue": {
-    "text": "Augments a source of water On board",
+    "text": "Augments a source of water on board",
     "enumeration": "6"
    },
    "solution": "SWELLS",
-   "annotationWithheld": {
-    "why": "'Augments a source of water On board' is cut short: WELL goes inside SS, but with 'On board' as the container there is no word left for SS (probably 'ship')",
-    "clue": "Augments a source of water On board",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Augments",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "on board",
+       "at": 27,
+       "gives": "SS",
+       "note": "on board means in a ship, and SS is the abbreviation for steamship, so the other piece goes inside it"
+      },
+      {
+       "words": "a source of water",
+       "at": 9,
+       "gives": "WELL",
+       "note": "a well is a shaft dug to reach underground water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone adds to the drinking supply on a ship.",
+     "definitionFit": "To augment something is to make it grow larger, as rain does to a river."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "board"
+    }
    }
   },
   {

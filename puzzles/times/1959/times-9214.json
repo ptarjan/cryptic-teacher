@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -281,9 +282,39 @@
     "enumeration": "6"
    },
    "solution": "VASSAL",
-   "annotationWithheld": {
-    "why": "Valentine astride a donkey (6): VAL around ASS gives the answer, but every word is used in the wordplay and no definition remains",
-    "clue": "Valentine astride a donkey"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "astride",
+       "at": 10,
+       "note": "astride means with a leg on either side, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Valentine",
+       "at": 0,
+       "gives": "VAL",
+       "note": "Val is the short form of the name Valentine"
+      },
+      {
+       "words": "a donkey",
+       "at": 18,
+       "gives": "ASS",
+       "note": "an ass is another name for a donkey"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Valentine is riding a donkey.",
+     "walkthrough": "The clue has no separate definition: Times puzzles of this age sometimes gave wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -586,14 +617,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "There, are two points about the archdeacon",
+    "text": "There are two points about the archdeacon",
     "enumeration": "5"
    },
    "solution": "EVENS",
-   "annotationWithheld": {
-    "why": "There, are two points about the archdeacon (5): E and S around VEN give the letters, but no clue word defines the answer; 'There' looks garbled in the OCR feed",
-    "clue": "There, are two points about the archdeacon",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 21,
+       "note": "about can mean surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "There are two points",
+       "at": 0,
+       "gives": "ES",
+       "note": "E and S are two points of the compass, east and south"
+      },
+      {
+       "words": "the archdeacon",
+       "at": 27,
+       "gives": "VEN",
+       "note": "Ven. is short for Venerable, the title of an archdeacon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two remarks are to be made concerning a senior clergyman.",
+     "walkthrough": "'Points' are compass points. The clue has no separate definition: Times puzzles of this age sometimes gave wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "points"
+    }
    }
   },
   {
@@ -1033,9 +1094,9 @@
    },
    "solution": "ZEALOT",
    "annotationWithheld": {
-    "why": "This enthusiast finished off a lot (6): no parse found for 'finished off' giving ZE before A LOT; the clue may be garbled in the OCR feed",
+    "why": "The scan matches the held text, 'This enthusiast finished off a lot': the answer ends in the letters of 'a lot', but no clue word supplies the opening ZE, so the wordplay is incomplete.",
     "clue": "This enthusiast finished off a lot",
-    "recheck": "the page scan is now shown"
+    "answer": "ZEALOT"
    }
   },
   {
