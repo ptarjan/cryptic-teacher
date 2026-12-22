@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -960,14 +961,61 @@
    },
    "length": 8,
    "clue": {
-    "text": "Most likely to see lab's in investigation",
+    "text": "Most likely to see lab's potential in investigation",
     "enumeration": "8"
    },
    "solution": "PROBABLE",
-   "annotationWithheld": {
-    "why": "Clue held as \"Most likely to see lab's in investigation\": 'Most likely' cannot define PROBABLE, and no indicator turns 'lab' into the ABL inside PROBE; likely OCR garble with no scan or reprint.",
-    "clue": "Most likely to see lab's in investigation",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Most likely",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 35,
+       "note": "in places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "investigation",
+       "at": 38,
+       "gives": "PROBE",
+       "note": "an investigation is an inquiry, a probe"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "potential",
+         "at": 25,
+         "note": "potential describes what something could become, so the letters may take another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lab's",
+         "at": 19,
+         "gives": "LAB",
+         "note": "only the word before the possessive ending supplies letters"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A detective's inquiry is where a forensic laboratory shows its worth.",
+     "definitionFit": "What is expected to happen can be described either way, as in 'the most likely outcome'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "potential"
+    }
    }
   },
   {
@@ -1442,7 +1490,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "Figure 'might one say?",
+    "text": "Figure 'O' might one say?",
     "enumeration": "6,2,7",
     "separators": [
      {
@@ -1456,10 +1504,33 @@
     ]
    },
    "solution": "BARBEROFSEVILLE",
-   "annotationWithheld": {
-    "why": "Clue held as \"Figure 'might one say?\": garbled in the OCR (probably 'Figaro, one might say?'), and no scan or reprint gives the printed words.",
-    "clue": "Figure 'might one say?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Figure 'O' might one say?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Figure 'O' might one say?",
+       "at": 0,
+       "note": "say the first two words together and you hear the name of an opera character, whose trade and home city are wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether a round shape could be called an O.",
+     "walkthrough": "Spoken, 'Figure O' is close to 'Figaro', the hero of Rossini's opera, who cuts hair in a Spanish city.",
+     "definitionFit": "Figaro, whose name the clue makes you speak, is the hero of this Rossini opera."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Figure"
+    }
    }
   },
   {
