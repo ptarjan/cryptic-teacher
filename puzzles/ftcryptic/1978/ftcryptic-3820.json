@@ -48,7 +48,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -129,9 +130,9 @@
    },
    "solution": "ABANDON",
    "annotationWithheld": {
-    "why": "Clue as held: 'Leave a prohibition on collector'. A + BAN + DON gives the answer, but 'collector' does not mean DON; it looks like an OCR misread of another word and there is no scan to read it from.",
+    "why": "Held as 'Leave a prohibition on collector': 'a prohibition' gives A + BAN and 'Leave' defines the answer, but 'collector' does not mean DON. It looks like a misread word and no page image exists to read it from.",
     "clue": "Leave a prohibition on collector",
-    "recheck": "the page scan is now shown"
+    "answer": "ABANDON"
    }
   },
   {
@@ -431,18 +432,42 @@
     "definitions": [
      {
       "text": "Tart",
-      "at": 0,
-      "meaning": "a sweet item of fruit-filled pastry"
-     },
-     {
-      "text": "reminder of volume of trade in fruit",
-      "at": 5,
-      "meaning": "the words for it could also describe how much business a fruit seller does"
+      "at": 0
      }
     ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "reminder of",
+       "at": 5,
+       "note": "a reminder of something brings it to mind, so the name is to be made from what follows"
+      },
+      {
+       "text": "in",
+       "at": 33,
+       "note": "in ties the business to the goods it deals with, and the goods are named first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fruit",
+       "at": 36,
+       "gives": "APPLE",
+       "note": "an apple is a common fruit"
+      },
+      {
+       "words": "volume of trade",
+       "at": 17,
+       "gives": "TURNOVER",
+       "note": "turnover is the amount of business a firm does"
+      }
+     ]
+    },
     "explanation": {
-     "walkthrough": "'Tart' looks like an adjective for a sharp reminder, but it is a pastry. Turnover is the volume of trade, here in apples.",
-     "definitionFit": "An apple turnover is a folded fruit pastry, and a greengrocer's turnover in apples would be the volume of apples sold."
+     "surface": "A sharp note jogs the memory about how much business the greengrocers do.",
+     "walkthrough": "'Tart' looks like an adjective describing a sharp reminder, but it is a pastry. A firm's turnover is its volume of trade.",
+     "definitionFit": "Both are sweet pastries with a fruit filling, this one folded over instead of open."
     },
     "features": {
      "aptDefinition": false,

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -790,11 +791,45 @@
     "text": "Flogged: Yes and fled outside!",
     "enumeration": "6"
    },
-   "solution": "PLAYED",
-   "annotationWithheld": {
-    "why": "Clue held as 'Flogged: Yes and fled outside!': the wordplay wants AY inside PLED ('fled' an OCR misread), but 'Flogged' does not define PLAYED and no print or search gives the original definition word",
-    "clue": "Flogged: Yes and fled outside!",
-    "recheck": "the page scan is now shown"
+   "solution": "FLAYED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flogged",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 22,
+       "note": "outside says that one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fled",
+       "at": 17
+      },
+      {
+       "words": "Yes",
+       "at": 9,
+       "gives": "AY",
+       "note": "ay is an old or dialect way of saying yes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is beaten, agrees to everything and runs off into the open air.",
+     "walkthrough": "The filed solution has a wrong first letter, one that no crossing word checks. The wordplay gives a verb that fits 'Flogged' exactly.",
+     "definitionFit": "Both verbs mean whipped severely, enough to strip the skin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outside"
+    }
    }
   },
   {

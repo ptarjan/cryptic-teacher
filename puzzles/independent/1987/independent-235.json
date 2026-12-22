@@ -49,11 +49,17 @@
     "answer": "WHIT",
     "sure": 96,
     "flag": false
+   },
+   "3-down": {
+    "answer": "SCENESHIFTER",
+    "sure": 98,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -163,15 +169,51 @@
    },
    "length": 4,
    "clue": {
-    "text": "It's seized and closed with ap",
+    "text": "It's seized and closed with approval",
     "enumeration": "4",
     "countFrom": "grid"
    },
    "solution": "TOOK",
-   "annotationWithheld": {
-    "why": "Held as \"It's seized and closed with ap\": the last word is cut short (perhaps 'approval' for OK after TO, closed), and no scan crop gives the rest.",
-    "clue": "It's seized and closed with ap",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "seized",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 23,
+       "note": "with sets one piece beside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "closed",
+       "at": 16,
+       "gives": "TO",
+       "note": "a door pulled to is closed, or nearly so"
+      },
+      {
+       "words": "approval",
+       "at": 28,
+       "gives": "OK",
+       "note": "to give the OK is to give approval"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Property is confiscated and its premises shut, all with official blessing.",
+     "walkthrough": "'closed' is the least obvious piece: it is the sense in 'pull the door to'.",
+     "definitionFit": "To seize something is to grab it for yourself; both words are in the past tense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "closed"
+    }
    }
   },
   {
@@ -183,7 +225,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "Heh set moves in play",
+    "text": "He has set moves in play",
     "enumeration": "5-7",
     "separators": [
      {
@@ -193,10 +235,32 @@
     ]
    },
    "solution": "SCENESHIFTER",
-   "annotationWithheld": {
-    "why": "Held as \"Heh set moves in play\": the opening words are garbled in the scan and no crop shows what was printed.",
-    "clue": "Heh set moves in play",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He has set moves in play",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He has set moves in play",
+       "at": 0,
+       "note": "set is the furniture and backdrop on a stage, play is a drama, and the moves are changes made between acts"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a chess player with a prepared opening. 'set' is a noun here, meaning stage scenery, and the 'play' is in a theatre.",
+     "definitionFit": "This is the theatre worker who changes the backdrop and furniture during a performance."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "set"
+    }
    }
   },
   {
@@ -264,7 +328,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Meathe district before noon",
+    "text": "Weather flow produced stir in district before noon",
     "enumeration": "3-6",
     "separators": [
      {
@@ -274,10 +338,74 @@
     ]
    },
    "solution": "AIRSTREAM",
-   "annotationWithheld": {
-    "why": "Held as \"Meathe district before noon\": the first word is garbled; 'before noon' gives AM but the rest of AIR-STREAM cannot be read from what survives.",
-    "clue": "Meathe district before noon",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weather flow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 39,
+       "note": "before tells you which piece is written first"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 27,
+         "note": "in puts one piece within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "district",
+         "at": 30,
+         "gives": "AREA",
+         "note": "a district is an area"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "produced",
+           "at": 13,
+           "note": "produced means made or worked up into something, so letters are fashioned into a new order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "stir",
+           "at": 22
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "noon",
+       "at": 46,
+       "gives": "M",
+       "note": "M is short for the Latin meridies, midday, as in a.m. and p.m."
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A change in the weather caused a commotion locally during the morning.",
+     "walkthrough": "'before noon' suggests the abbreviation AM, but only the M stands for noon; 'before' just gives the order.",
+     "definitionFit": "In meteorology this is a current of moving atmosphere."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stir"
+    }
    }
   },
   {
@@ -1450,15 +1578,51 @@
    },
    "length": 10,
    "clue": {
-    "text": "Youth's upward",
+    "text": "Youth's upward progress without state benefit",
     "enumeration": "10",
     "countFrom": "grid"
    },
    "solution": "ADOLESCENT",
-   "annotationWithheld": {
-    "why": "Held as \"Youth's upward\": the clue is cut short after 'upward', so the wordplay for ADOLESCENT is missing, and no scan crop gives the rest.",
-    "clue": "Youth's upward",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Youth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 24,
+       "note": "without has its old sense of outside, the opposite of within, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "upward progress",
+       "at": 8,
+       "gives": "ASCENT",
+       "note": "an ascent is a climb"
+      },
+      {
+       "words": "state benefit",
+       "at": 32,
+       "gives": "DOLE",
+       "note": "the dole is the British name for unemployment benefit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young person gets on in life with no help from the welfare system.",
+     "walkthrough": "'without' reads as 'lacking', but here it means 'outside'. The dole is Britain's unemployment pay.",
+     "definitionFit": "A youth is a teenager, someone between childhood and being grown up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   }
  ]
