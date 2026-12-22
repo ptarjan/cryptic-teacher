@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -520,10 +521,32 @@
     "enumeration": "6"
    },
    "solution": "COHERE",
-   "annotationWithheld": {
-    "why": "Clue as held: \"Cheer-O and hold together\". COHERE is an anagram of CHEER-O but no word signals an anagram: \"hold together\" is the definition and would have to be the indicator too.",
-    "clue": "Cheer-O and hold together",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hold together",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Cheer-O",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Friends say a jaunty goodbye and stick with each other.",
+     "walkthrough": "'Cheer-O' is an old spelling of 'cheerio', British for goodbye, used here only for its letters.",
+     "definitionFit": "Parts that stick to one another as a single whole do this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cheer-O"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -128,9 +129,53 @@
     "enumeration": "9"
    },
    "solution": "ANTENATAL",
-   "annotationWithheld": {
-    "why": "Clue as held 'Volcano capsized on part of Africa': ETNA reversed + NATAL gives the letters, but no clue word defines ANTENATAL (before birth)",
-    "clue": "Volcano capsized on part of Africa"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 17,
+       "note": "in a down clue, on means one piece rests on top of the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "capsized",
+         "at": 8,
+         "note": "a capsized boat is upside down, so in a down clue the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Volcano",
+         "at": 0,
+         "gives": "ETNA",
+         "note": "Etna is the active volcano in Sicily"
+        }
+       ]
+      },
+      {
+       "words": "part of Africa",
+       "at": 20,
+       "gives": "NATAL",
+       "note": "Natal was a province of South Africa"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An erupting mountain has overturned onto African territory.",
+     "walkthrough": "No word defines the answer, a common habit in Times clues of the period; the wordplay is the whole clue."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "capsized"
+    }
    }
   },
   {
@@ -621,9 +666,32 @@
     "enumeration": "3"
    },
    "solution": "JOT",
-   "annotationWithheld": {
-    "why": "Clue as held 'It's in most popular banjo tunes': banJO Tunes hides JOT, but no clue word defines it (a tiny amount)",
-    "clue": "It's in most popular banjo tunes"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "It's in",
+       "at": 0,
+       "note": "to say that it is in something is to say the letters lie inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "most popular banjo tunes",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some feature turns up in nearly all the favourite pieces for banjo.",
+     "walkthrough": "'It's in' is to be taken literally. No word defines the answer, a common habit in Times clues of the period."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -729,9 +797,30 @@
     "enumeration": "9"
    },
    "solution": "GLACIALLY",
-   "annotationWithheld": {
-    "why": "Clue as held 'Gallic lay (anag.)': the anagram of GALLIC LAY gives the letters, but no clue word defines GLACIALLY",
-    "clue": "Gallic lay (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "this is the standard short form of anagram, telling you outright to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gallic lay",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue gives only letters and an instruction; no word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -747,9 +836,41 @@
     "enumeration": "9"
    },
    "solution": "STRAWYARD",
-   "annotationWithheld": {
-    "why": "Clue as held 'My hat ! A cornstalk with three feet!': STRAW + YARD gives the letters, but no clue word defines STRAWYARD (a yard strewn with straw for cattle)",
-    "clue": "My hat ! A cornstalk with three feet!"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 21,
+       "note": "with sets one piece alongside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "My hat ! A cornstalk",
+       "at": 0,
+       "gives": "STRAW",
+       "note": "straw is the dried stalk of corn, and a straw is also a summer hat"
+      },
+      {
+       "words": "three feet",
+       "at": 26,
+       "gives": "YARD",
+       "note": "three feet make one yard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is amazed to see a plant that has grown three feet to walk on.",
+     "walkthrough": "'My hat!' is an old British cry of surprise, and the 'feet' are measurements. No word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "feet"
+    }
    }
   },
   {
@@ -813,10 +934,32 @@
     "enumeration": "7"
    },
    "solution": "GLOTTAL",
-   "annotationWithheld": {
-    "why": "Clue as held 'Got tall and throaty': GOT TALL rearranged gives the letters, but no clue word signals an anagram",
-    "clue": "Got tall and throaty",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "throaty",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Got tall",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A growing boy shoots up and his voice turns hoarse.",
+     "walkthrough": "It sounds like a teenager growing up, but 'Got tall' supplies only letters.",
+     "definitionFit": "It describes a sound made with the opening between the vocal cords."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tall"
+    }
    }
   },
   {
@@ -1287,9 +1430,52 @@
     "enumeration": "7"
    },
    "solution": "PALUDAL",
-   "annotationWithheld": {
-    "why": "Clue as held 'A friend with double mixture': PAL + DUAL rearranged gives the letters, but no clue word defines PALUDAL (marshy)",
-    "clue": "A friend with double mixture"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 9,
+       "note": "with sets one piece alongside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A friend",
+       "at": 0,
+       "gives": "PAL",
+       "note": "a pal is an informal word for a friend"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixture",
+         "at": 21,
+         "note": "a mixture is made by stirring things up, so the letters are stirred too"
+        }
+       ],
+       "parts": [
+        {
+         "words": "double",
+         "at": 14,
+         "gives": "DUAL",
+         "note": "dual means double, as in dual controls"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A companion has a large dose of medicine or a strong drink.",
+     "walkthrough": "No word defines the answer, which means marshy; the wordplay is the whole clue."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mixture"
+    }
    }
   }
  ]
