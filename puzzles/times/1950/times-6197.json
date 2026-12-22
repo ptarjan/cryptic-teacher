@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -259,10 +260,47 @@
     "enumeration": "7"
    },
    "solution": "OARSMAN",
-   "annotationWithheld": {
-    "why": "OCR text 'The scholar addresses the race, embraces classic art and may be found in 19' is garbled: ARS (classic art) and MAN (race) are visible but no consistent parse uses every word",
-    "clue": "The scholar addresses the race, embraces classic art and may be found in 19",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "may be found in 19",
+      "at": 57,
+      "note": "19 stands for the answer at that number, which is a kind of boat"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embraces",
+       "at": 32,
+       "note": "to embrace is to put arms round, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The scholar addresses the race",
+       "at": 0,
+       "gives": "OMAN",
+       "note": "a scholar speaking to the human race in the old style would begin 'O man'"
+      },
+      {
+       "words": "classic art",
+       "at": 41,
+       "gives": "ARS",
+       "note": "ars is the Latin for art, as in 'ars longa, vita brevis'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A learned person lectures humanity and loves the art of antiquity.",
+     "walkthrough": "The race is mankind, not a contest, and 'addresses' means speaking to it directly in the vocative.",
+     "definitionFit": "The answer at 19 is a small boat, so a rower is someone you may meet aboard it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "race"
+    }
    }
   },
   {
@@ -372,14 +410,48 @@
    },
    "length": 10,
    "clue": {
-    "text": "Have an 'appetite for a penny and where",
+    "text": "Have an appetite for a penny and where",
     "enumeration": "10"
    },
    "solution": "HUNGERFORD",
-   "annotationWithheld": {
-    "why": "OCR text 'Have an 'appetite for a penny and where' is garbled: HUNGER FOR D is visible but the definition (a town) is lost",
-    "clue": "Have an 'appetite for a penny and where",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "where",
+      "at": 33,
+      "note": "'where' asks for a place, and the answer is the name of one"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Have an appetite",
+       "at": 0,
+       "gives": "HUNGER",
+       "note": "to hunger is to have an appetite"
+      },
+      {
+       "words": "for",
+       "at": 17
+      },
+      {
+       "words": "a penny",
+       "at": 21,
+       "gives": "D",
+       "note": "D is the old British abbreviation for a penny, from the Latin denarius"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is hungry enough to want even a penny, and wonders where to find one.",
+     "walkthrough": "'Where' is all the definition there is: the answer is a town in Berkshire, west of London. The penny is the pre-decimal one.",
+     "definitionFit": "It is a market town in Berkshire, so it tells you a location."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "appetite"
+    }
    }
   },
   {
@@ -747,9 +819,40 @@
     "enumeration": "8"
    },
    "solution": "CANTONAL",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Weight in water', gives only TON inside CANAL: no definition is printed",
-    "clue": "Weight in water"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "one piece is dropped inside the other, which opens to take it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "water",
+       "at": 10,
+       "gives": "CANAL",
+       "note": "a canal is a man-made stretch of water"
+      },
+      {
+       "words": "Weight",
+       "at": 0,
+       "gives": "TON",
+       "note": "a ton is a unit of weight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something heavy is lying under the surface, or being weighed there.",
+     "walkthrough": "The water is a particular waterway rather than the liquid. The clue is wordplay only, with no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "water"
+    }
    }
   },
   {
@@ -908,9 +1011,49 @@
     "enumeration": "4"
    },
    "solution": "OSSA",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Return of beheaded 12', is wordplay only (LASSO less L, reversed): no definition is printed",
-    "clue": "Return of beheaded 12"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Return of",
+       "at": 0,
+       "note": "a return is a journey back, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "beheaded",
+         "at": 10,
+         "note": "to behead is to cut off the head, so the first letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "12",
+         "at": 19,
+         "gives": "LASSO",
+         "note": "12 stands for the answer at that number, a rope with a noose"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An executed person comes back, like a headless ghost.",
+     "walkthrough": "The number stands for another answer in the grid, so that clue has to be solved first. No word defines this answer, a mountain in Greece."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "beheaded"
+    }
    }
   },
   {

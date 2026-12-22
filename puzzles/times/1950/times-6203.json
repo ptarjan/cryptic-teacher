@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -140,9 +141,32 @@
     "enumeration": "8"
    },
    "solution": "ORIENTED",
-   "annotationWithheld": {
-    "why": "\"This really makes one tired\": the answer is an anagram of ONE TIRED. The printed clue has no defining word, and wordplay-only clues are refused for this era of the series.",
-    "clue": "This really makes one tired"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "This really makes",
+       "at": 0,
+       "note": "to make something of the letters is to build a new word out of them, so they are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one tired",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some activity is thoroughly exhausting for whoever does it.",
+     "walkthrough": "The whole clue is wordplay: Times setters of 1950 sometimes gave no definition at all."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tired"
+    }
    }
   },
   {
@@ -158,9 +182,41 @@
     "enumeration": "8"
    },
    "solution": "DENATURE",
-   "annotationWithheld": {
-    "why": "\"A letter in the teeth\": A inside DENTURE. The printed clue has no defining word, and wordplay-only clues are refused for this era of the series.",
-    "clue": "A letter in the teeth"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "one piece sits within the other, which is cut open to take it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the teeth",
+       "at": 12,
+       "gives": "DENTURE",
+       "note": "a set of false teeth is a denture"
+      },
+      {
+       "words": "A letter",
+       "at": 0,
+       "gives": "A",
+       "note": "the letter meant is simply A, the first of the alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is gripping the post between their jaws.",
+     "walkthrough": "The letter is not something from the postman but the character printed at the start of the clue. No word defines the answer, a habit of the period."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "letter"
+    }
    }
   },
   {
@@ -312,9 +368,40 @@
     "enumeration": "7"
    },
    "solution": "THIEVES",
-   "annotationWithheld": {
-    "why": "\"This is all about a woman\": THIS around EVE. The printed clue has no defining word, and wordplay-only clues are refused for this era of the series.",
-    "clue": "This is all about a woman"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is all about",
+       "at": 5,
+       "note": "being all about something means surrounding it, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "This",
+       "at": 0,
+       "gives": "THIS",
+       "note": "the word is used exactly as it is printed"
+      },
+      {
+       "words": "a woman",
+       "at": 18,
+       "gives": "EVE",
+       "note": "Eve is the first woman in the Bible"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A story or a quarrel turns out to concern some lady.",
+     "walkthrough": "'All about' sounds like 'concerning', but it is meant physically. The clue has no definition, as Times setters of 1950 allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -330,9 +417,39 @@
     "enumeration": "7"
    },
    "solution": "APPEASE",
-   "annotationWithheld": {
-    "why": "\"Vegetable, in a church recess\": PEA inside APSE. The printed clue has no defining word, and wordplay-only clues are refused for this era of the series.",
-    "clue": "Vegetable, in a church recess"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "one piece is placed inside the other, which splits to hold it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a church recess",
+       "at": 14,
+       "gives": "APSE",
+       "note": "an apse is the rounded recess at the end of a church"
+      },
+      {
+       "words": "Vegetable",
+       "at": 0,
+       "gives": "PEA",
+       "note": "a pea is a common green vegetable"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some produce has been left in an alcove of a church, perhaps for harvest festival.",
+     "walkthrough": "Nothing here defines the answer: the clue is a pure recipe, which Times setters of the period permitted."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -357,14 +474,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "Quixote's steed before being removed all being removed",
+    "text": "Quixote's steed before being removed",
     "enumeration": "5"
    },
    "solution": "ROSIN",
-   "annotationWithheld": {
-    "why": "Held as \"Quixote's steed before being removed all being removed\": stray OCR words after the first \"removed\"; no scan or reprint found to confirm the printed text",
-    "clue": "Quixote's steed before being removed all being removed",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "being removed",
+       "at": 23,
+       "note": "something taken away leaves the rest behind, so a run of letters is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Quixote's steed",
+       "at": 0,
+       "gives": "ROSINANTE",
+       "note": "Rosinante is Don Quixote's bony old horse in the novel by Cervantes"
+      },
+      {
+       "words": "before",
+       "at": 16,
+       "gives": "ANTE",
+       "note": "ante is the Latin for before, as in antenatal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We are asked about Don Quixote's horse at a time prior to its being taken away.",
+     "walkthrough": "'Before' reads as a time word joined to 'being removed', but it is itself the thing to take away. No word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "before"
+    }
    }
   },
   {
@@ -376,7 +523,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "The answer, of course, is not hard to see tiled not hard to see",
+    "text": "The answer, of course, is not hard to see",
     "enumeration": "4,2,3,3",
     "separators": [
      {
@@ -394,10 +541,33 @@
     ]
    },
    "solution": "EASYONTHEEYE",
-   "annotationWithheld": {
-    "why": "Held as \"The answer, of course, is not hard to see tiled not hard to see\": stray OCR words after the first \"see\"; no scan or reprint found to confirm the printed text",
-    "clue": "The answer, of course, is not hard to see tiled not hard to see",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The answer, of course, is not hard to see",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The answer, of course, is not hard to see",
+       "at": 0,
+       "note": "'not hard to see' can mean simple to spot, or restful and pleasant for someone looking"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The setter teases that this solution ought to be obvious.",
+     "walkthrough": "The boast that the solution is obvious is the disguise: 'not hard to see' has to be taken as praise for something good-looking.",
+     "definitionFit": "The phrase describes a good-looking person or thing; taken word by word, it says that viewing gives no difficulty."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hard"
+    }
    }
   },
   {
@@ -571,9 +741,28 @@
     "enumeration": "9"
    },
    "solution": "STRIPLING",
-   "annotationWithheld": {
-    "why": "\"Don't dress the fish; do the reverse\": STRIP (the reverse of dress) + LING. The printed clue has no defining word, and wordplay-only clues are refused for this era of the series.",
-    "clue": "Don't dress the fish; do the reverse"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "STRIP LING",
+     "parts": [
+      {
+       "words": "Don't dress the fish; do the reverse",
+       "at": 0,
+       "note": "the opposite of dressing is taking clothes off, and the fish is a long, slender relative of the cod"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook is being told to leave the fish without its sauce or trimmings.",
+     "walkthrough": "'Dress' suggests preparing fish for the table, but the instruction is about clothes. The clue gives no definition of the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dress"
+    }
    }
   },
   {
@@ -684,9 +873,45 @@
     "enumeration": "8"
    },
    "solution": "TRAVERSE",
-   "annotationWithheld": {
-    "why": "\"In which art returns to poetry\": ART reversed + VERSE. The printed clue has no defining word, and wordplay-only clues are refused for this era of the series.",
-    "clue": "In which art returns to poetry"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returns",
+         "at": 13,
+         "note": "to return is to come back, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "In which art",
+         "at": 0,
+         "gives": "ART",
+         "note": "the word 'art' is used exactly as it is printed"
+        }
+       ]
+      },
+      {
+       "words": "to poetry",
+       "at": 21,
+       "gives": "VERSE",
+       "note": "verse is another word for poetry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A creative movement goes back to writing poems.",
+     "walkthrough": "'Returns to' reads as one phrase, but only 'returns' turns anything round. The clue has no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "returns"
+    }
    }
   },
   {
@@ -1047,14 +1272,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "Bacon said he found 33 \"rest the least of all ——\"",
+    "text": "Bacon said he found 33 \"the least of all ——\"",
     "enumeration": "5"
    },
    "solution": "EVILS",
-   "annotationWithheld": {
-    "why": "Held as \"Bacon said he found 33 rest the least of all\": \"rest\" is not in the quotation (I find it the least of all evils) and looks like stray OCR text; no scan or reprint found to confirm the printed text",
-    "clue": "Bacon said he found 33 \"rest the least of all ——\"",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bacon said he found 33 \"the least of all ——\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bacon said he found 33 \"the least of all ——\"",
+       "at": 0,
+       "note": "a quotation from Francis Bacon, the essayist, with its last word left out; 33 stands for the answer at that number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Francis Bacon is quoted ranking something as the smallest of its kind.",
+     "walkthrough": "This is a quotation to complete, common in Times puzzles of the period. The dash is the missing word, and 33 is another answer in the grid.",
+     "definitionFit": "The missing word in the saying is a plural for misfortunes or bad things, of which Bacon ranks one the slightest."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1139,14 +1385,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "His was an unfinished om bath mystery",
+    "text": "His was an unfinished mystery",
     "enumeration": "5"
    },
    "solution": "DROOD",
-   "annotationWithheld": {
-    "why": "Held as \"His was an unfinished om bath mystery\": \"om bath\" is stray OCR text; no scan or reprint found to confirm the printed text",
-    "clue": "His was an unfinished om bath mystery",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His was an unfinished mystery",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His was an unfinished mystery",
+       "at": 0,
+       "note": "the mystery is a novel, left incomplete when its author died in 1870"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some man's puzzling case was never solved.",
+     "walkthrough": "The mystery is not an unsolved crime but a book: Charles Dickens died with it half written.",
+     "definitionFit": "Edwin is the title character of the last novel by Dickens, a mystery story left incomplete."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mystery"
+    }
    }
   },
   {

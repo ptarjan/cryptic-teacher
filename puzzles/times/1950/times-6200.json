@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -119,14 +120,55 @@
    },
    "length": 7,
    "clue": {
-    "text": "The artist is about to do 14 wrong",
+    "text": "The artist is about to do wrong",
     "enumeration": "7"
    },
    "solution": "RAISINS",
-   "annotationWithheld": {
-    "why": "Clue held as 'The artist is about to do 14 wrong': RA + I(SIN)S is clear, but the only remaining words point to 14 (MUST), which does not define RAISINS; the definition appears lost in OCR",
-    "clue": "The artist is about to do 14 wrong",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The artist",
+       "at": 0,
+       "gives": "RA",
+       "note": "RA is a Royal Academician, a member of the Royal Academy of Arts"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 14,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is",
+         "at": 11,
+         "gives": "IS",
+         "note": "the word is used exactly as it is printed"
+        },
+        {
+         "words": "to do wrong",
+         "at": 20,
+         "gives": "SIN",
+         "note": "to sin is to do wrong"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter is on the point of committing some misdeed.",
+     "walkthrough": "'About to' reads as 'on the point of', but the two words must be separated. No word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -1308,7 +1350,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "Circumstances that may easily become untied, the all the same",
+    "text": "Circumstances that may easily become untied, all the same",
     "enumeration": "6,6",
     "separators": [
      {
@@ -1318,10 +1360,48 @@
     ]
    },
    "solution": "UNITEDSTATES",
-   "annotationWithheld": {
-    "why": "Clue held as 'Circumstances that may easily become untied, the all the same': STATES and an anagram of 'untied' are clear, but 'the all the same' is garbled OCR and gives no definition",
-    "clue": "Circumstances that may easily become untied, the all the same",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "that may easily become",
+         "at": 14,
+         "note": "if letters may become something else, they can be rearranged into it"
+        },
+        {
+         "text": "all the same",
+         "at": 45,
+         "note": "all the letters stay the same ones, and only their order alters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "untied",
+         "at": 37
+        }
+       ]
+      },
+      {
+       "words": "Circumstances",
+       "at": 0,
+       "gives": "STATES",
+       "note": "circumstances are conditions, the ways that things stand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some situation could well come apart, in spite of everything.",
+     "walkthrough": "'All the same' sounds like 'nevertheless', but it says that no letter is changed. The clue has no separate definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "same"
+    }
    }
   }
  ]

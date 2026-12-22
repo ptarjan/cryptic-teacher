@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -277,9 +278,45 @@
     "enumeration": "6"
    },
    "solution": "DECKLE",
-   "annotationWithheld": {
-    "why": "\"A large deer turns up next month, or last rather\": DEC + reversed ELK gives the letters, but no clue word defines a paper's rough edge; the definition appears lost",
-    "clue": "A large deer turns up next month, or last rather"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "next month, or last rather",
+       "at": 22,
+       "gives": "DEC",
+       "note": "the puzzle appeared in January, so last month was December, shortened to Dec"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns up",
+         "at": 13,
+         "note": "in a down entry, turning up means the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A large deer",
+         "at": 0,
+         "gives": "ELK",
+         "note": "an elk is the largest kind of deer"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A big animal is expected to appear in a few weeks, unless it has already been.",
+     "walkthrough": "The setter corrects the date from next month to the one before. No word defines the answer, the rough edge of handmade paper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
    }
   },
   {
@@ -335,9 +372,32 @@
     "enumeration": "12"
    },
    "solution": "OBMUTESCENCE",
-   "annotationWithheld": {
-    "why": "\"Bent cues come refashioned\": the anagram of BENT CUES COME gives the letters, but no clue word defines falling silent; the definition appears lost",
-    "clue": "Bent cues come refashioned"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "refashioned",
+       "at": 15,
+       "note": "to refashion something is to make it over in a new form, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bent cues come",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Warped billiard cues are returned after being straightened out.",
+     "walkthrough": "'Bent' looks like a signal to rearrange, but it is part of the material. The clue has no definition; the answer means falling silent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bent"
+    }
    }
   },
   {
@@ -393,9 +453,34 @@
     "enumeration": "5"
    },
    "solution": "CIVIC",
-   "annotationWithheld": {
-    "why": "\"A hundred to four each way\": C and IV read both ways gives the letters, but nothing defines municipal; the definition appears lost",
-    "clue": "A hundred to four each way"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "each way",
+       "at": 18,
+       "note": "each way means going in both directions, so the letters read the same forwards and backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A hundred to four",
+       "at": 0,
+       "gives": "CIVIC",
+       "note": "in Roman numerals a hundred is C and four is IV, taken out from the C and back to it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bookmaker offers odds of twenty-five to one, for a win or a place.",
+     "walkthrough": "An 'each way' bet in Britain backs a horse both to win and to be placed. The odds are really Roman numerals, and no word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
    }
   },
   {
@@ -446,14 +531,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "It gets down for a turn shopping over",
+    "text": "It gets down for a turn-over",
     "enumeration": "6"
    },
    "solution": "UPSIDE",
-   "annotationWithheld": {
-    "why": "\"It gets down for a turn shopping over\": the clue as held seems garbled; 'shopping over' has no job in any parse",
-    "clue": "It gets down for a turn shopping over",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It gets down for a turn-over",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It gets down for a turn-over",
+       "at": 0,
+       "note": "the word takes 'down' after it to describe something that has been turned over"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something climbs down to have a roll or to eat a pastry.",
+     "walkthrough": "'Gets down' is not a descent: the answer is given the word 'down' to complete a phrase that means inverted.",
+     "definitionFit": "Followed by 'down', the word makes the everyday phrase for something inverted, or turned over."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "down"
+    }
    }
   },
   {
@@ -758,14 +866,37 @@
    },
    "length": 10,
    "clue": {
-    "text": "Enough for a game of the town fives, and keep quiet at reach of comprising the ends",
+    "text": "Enough for a game of fives, and keep quiet at the ends",
     "enumeration": "10"
    },
    "solution": "QUINTUPLET",
-   "annotationWithheld": {
-    "why": "\"Enough for a game of the town fives, and keep quiet at reach of comprising the ends\": garbled in the feed; no parse gives the answer",
-    "clue": "Enough for a game of the town fives, and keep quiet at reach of comprising the ends",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Enough for a game of fives, and keep quiet at the ends",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Enough for a game of fives, and keep quiet at the ends",
+       "at": 0,
+       "note": "a set of five would do for a game with that name, and the word 'quiet' is split between the start and the finish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There are sufficient players for a ball game, and spectators at either end must be silent.",
+     "walkthrough": "Fives is a British ball game played with the hand, but here its name is taken as a number. The letters of 'quiet' stand at the two ends.",
+     "definitionFit": "It means a group of five, a suitable number for something called fives."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fives"
+    }
    }
   },
   {
@@ -859,9 +990,50 @@
     "enumeration": "6"
    },
    "solution": "ACETIC",
-   "annotationWithheld": {
-    "why": "\"The card takes a half ticket\": ACE + TIC gives the letters, but nothing defines sour or vinegary; the definition appears lost",
-    "clue": "The card takes a half ticket"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 9,
+       "note": "one piece takes the next one on after it, so they are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The card",
+       "at": 0,
+       "gives": "ACE",
+       "note": "an ace is a playing card"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "a half",
+         "at": 15,
+         "note": "only half of the word is wanted, and it is the opening half"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ticket",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An eccentric character buys a child's fare.",
+     "walkthrough": "A 'card' is an old word for an amusing person and a 'half' a child's fare, but both are literal here. The clue has no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "card"
+    }
    }
   },
   {
@@ -995,9 +1167,30 @@
     "enumeration": "9"
    },
    "solution": "EXTENSIVE",
-   "annotationWithheld": {
-    "why": "\"Eve is next (anag.)\": the anagram gives the letters, but no clue word defines wide-ranging; the definition appears lost",
-    "clue": "Eve is next (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "this is the usual abbreviation for anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Eve is next",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Times puzzles of the period often printed bare letters with the label 'anag.' and no definition."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
