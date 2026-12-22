@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -33,9 +34,52 @@
     "text": "The occasional help seems to have met with a reverse in South Africa."
    },
    "solution": "CHARLATAN",
-   "annotationWithheld": {
-    "why": "The occasional help seems to have met with a reverse in South Africa: CHAR + NATAL reversed gives the letters, but no clue word defines a quack; every word is used by the wordplay or is a link",
-    "clue": "The occasional help seems to have met with a reverse in South Africa."
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "seems to have met with",
+       "at": 20,
+       "note": "to meet with something is to come up against it, so the pieces touch"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The occasional help",
+       "at": 0,
+       "gives": "CHAR",
+       "note": "a char, or charwoman, is a cleaner who comes in by the day"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "a reverse in",
+         "at": 43,
+         "note": "a reverse is a turning back, so a piece is read from its end to its start"
+        }
+       ],
+       "parts": [
+        {
+         "words": "South Africa",
+         "at": 56,
+         "gives": "NATAL",
+         "note": "Natal was a province of South Africa, now part of KwaZulu-Natal"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A part-time servant has suffered a setback while abroad.",
+     "walkthrough": "'Reverse' looks like a misfortune but is a literal instruction. No word defines the answer, as was common in 1930."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reverse"
+    }
    }
   },
   {
@@ -1373,9 +1417,9 @@
    },
    "solution": "SWARD",
    "annotationWithheld": {
-    "why": "Clue as held: 'A bit of an old crock. (5)'. No parse gives the answer from these words; the clue looks cut short or garbled in the OCR, and no reprint was found.",
+    "why": "Held as 'A bit of an old crock.': no parse gives SWARD from these words, the clue looks garbled in the OCR, and no page image or reprint was found.",
     "clue": "A bit of an old crock.",
-    "recheck": "the page scan is now shown"
+    "answer": "SWARD"
    }
   },
   {

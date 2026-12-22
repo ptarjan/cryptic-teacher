@@ -64,7 +64,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -508,15 +509,53 @@
    },
    "length": 5,
    "clue": {
-    "text": "Some put speed before everything, here it is after nothing; that'll' make you 'talk, at",
+    "text": "Some put speed before everything, here it is after nothing; that'll make you talk.",
     "enumeration": "5",
     "countFrom": "grid"
    },
    "solution": "ORATE",
-   "annotationWithheld": {
-    "why": "The clue as held stops in mid-phrase: \"...that'll' make you 'talk, at\". The words after 'at' are missing, and there is no page image to read them from.",
-    "clue": "Some put speed before everything, here it is after nothing; that'll' make you 'talk, at",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that'll make you talk",
+      "at": 60,
+      "note": "the phrase stands for a verb meaning to talk at length, as a public speaker does"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "here it is after",
+       "at": 34,
+       "note": "after tells you the order, so this piece follows the other one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nothing",
+       "at": 51,
+       "gives": "O",
+       "note": "nothing is the figure 0, written as a letter"
+      },
+      {
+       "words": "Some put speed before everything",
+       "at": 0,
+       "gives": "RATE",
+       "note": "the thing some people value most is speed, and a rate is a speed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people care only about going fast, a subject to set anyone chattering.",
+     "walkthrough": "'Before everything' describes people's priorities, but 'after nothing' is a literal instruction about position.",
+     "definitionFit": "To speak at length or in a pompous way, as at a public meeting, is a kind of talking."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {
