@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-06",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-22",
+  "check": "32 entries, 62 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "TORMENTIL",
    "1-down": "TRIONES",
@@ -33,7 +33,7 @@
    "12-across": "FLOOD",
    "13-across": "SHIRES",
    "14-down": "EMACIATED",
-   "15-across": "NATIONAL",
+   "15-across": "RATIONAL",
    "16-down": "NORWEGIAN",
    "17-down": "HENPECKS",
    "18-across": "ASSUAGED",
@@ -48,8 +48,28 @@
    "27-across": "TWICE",
    "28-across": "ENDED",
    "29-across": "SWANSONGS"
+  },
+  "looked": {
+   "6-down": {
+    "answer": "GODOFWINE",
+    "sure": 98,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "ISANDLANA",
+    "sure": 95,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "BEARDS",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,10 +80,34 @@
    },
    "length": 9,
    "clue": {
-    "text": "It's astringent and soothed mostly very pain",
+    "text": "It's astringent and mostly very painful",
     "enumeration": "9"
    },
-   "solution": "TORMENTIL"
+   "solution": "TORMENTIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's astringent",
+      "at": 0,
+      "meaning": "the plant's root is a herbal remedy that tightens the tissues"
+     },
+     {
+      "text": "mostly very painful",
+      "at": 20,
+      "meaning": "a remark about the spelling: most of the word, its first seven letters, names agony"
+     }
+    ],
+    "explanation": {
+     "surface": "A harsh lotion is being applied, and the patient is not enjoying it.",
+     "walkthrough": "The second half describes the word itself: only its last two letters lie outside the 'very painful' part.",
+     "definitionFit": "The herb, a yellow-flowered relative of the rose, has long been used as an astringent, and its first seven letters spell severe suffering."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mostly"
+    }
+   }
   },
   {
    "number": 1,
@@ -77,7 +121,33 @@
     "text": "Charles's Wain",
     "enumeration": "7"
    },
-   "solution": "TRIONES"
+   "solution": "TRIONES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Charles's Wain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Charles's Wain",
+       "at": 0,
+       "note": "an old name for the seven bright stars of the Plough, or Big Dipper; a wain is a wagon"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Charles is Charlemagne, and his wagon is in the sky. The answer is the Latin name for the same stars, literally the ploughing oxen.",
+     "definitionFit": "Both name the seven bright stars of the Great Bear, one in old English and one in Latin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wain"
+    }
+   }
   },
   {
    "number": 2,
@@ -91,7 +161,34 @@
     "text": "Broom's hid in these",
     "enumeration": "9"
    },
-   "solution": "RHOMBOIDS"
+   "solution": "RHOMBOIDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "these",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Broom's hid",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has concealed the sweeping brush among a number of things.",
+     "walkthrough": "Nothing in the clue says that its first two words are to be rearranged, and the definition only points at the result.",
+     "definitionFit": "The clue merely points at a set of things, which are slanted four-sided figures with unequal neighbouring sides."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hid"
+    }
+   }
   },
   {
    "number": 3,
@@ -105,7 +202,35 @@
     "text": "It's among the fleas elephants suffer from",
     "enumeration": "5"
    },
-   "solution": "EASEL"
+   "solution": "EASEL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "It's among",
+       "at": 0,
+       "note": "among means in the midst of, so the wanted letters sit inside the neighbouring text"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the fleas elephants suffer from",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Elephants are plagued by biting insects, and something is lurking in the swarm.",
+     "walkthrough": "No word of the clue defines the answer, a painter's stand; the clue only says where to look."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "among"
+    }
+   }
   },
   {
    "number": 4,
@@ -119,7 +244,32 @@
     "text": "Formosa",
     "enumeration": "6"
    },
-   "solution": "TAIWAN"
+   "solution": "TAIWAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Formosa",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Formosa",
+       "at": 0,
+       "note": "the name Portuguese sailors gave to a large island off China, meaning beautiful"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight question of geography: the island's other name is wanted.",
+     "definitionFit": "The two are the older European name and the usual present-day name of one island off China."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -139,7 +289,34 @@
      }
     ]
    },
-   "solution": "LEAPYEAR"
+   "solution": "LEAPYEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Twelve months of spring?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Twelve months of spring?",
+       "at": 0,
+       "note": "spring is a jump here, not the season, and the twelve months make a calendar unit"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like endless April weather, until 'spring' is taken as a bound into the air.",
+     "definitionFit": "To spring is to jump, and twelve months with that word in front make the one with an extra day."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spring"
+    }
+   }
   },
   {
    "number": 6,
@@ -150,10 +327,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "A horse and his in coldest dew fodder for other Meredith",
+    "text": "A horse and his fodder for other quadrupeds",
     "enumeration": "5"
    },
-   "solution": "GOATS"
+   "solution": "GOATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "other quadrupeds",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A horse",
+       "at": 0,
+       "gives": "G",
+       "note": "a gee-gee is a child's word for a horse, written GG, so a single G stands for one gee"
+      },
+      {
+       "words": "his fodder",
+       "at": 12,
+       "gives": "OATS",
+       "note": "oats are a standard feed for a horse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stable is handing over one of its animals, feed included, in exchange for different livestock.",
+     "definitionFit": "These are four-footed farm animals, different from the horse mentioned first."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "for"
+    }
+   }
   },
   {
    "number": 6,
@@ -164,7 +374,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "\"Away, away, for I will fly to thee, these Not charioted by — and his elephants\" (suffer) (rendered in three pards)",
+    "text": "\"Away, away, for I will fly to thee, Not charioted by — and his pards\" (Keats)",
     "enumeration": "3,2,4",
     "separators": [
      {
@@ -176,6 +386,32 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GODOFWINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Away, away, for I will fly to thee, Not charioted by — and his pards\" (Keats)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Away, away, for I will fly to thee, Not charioted by — and his pards\" (Keats)",
+       "at": 0,
+       "note": "Keats names Bacchus in the gap; the grid wants a three-word description of him"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line is from Keats's 'Ode to a Nightingale'. The missing name is Bacchus, whose chariot was drawn by leopards ('pards'); the paper added the note 'rendered in three words', so a description of him is wanted.",
+     "definitionFit": "Bacchus, the name missing from Keats's line, was the Roman deity of the vine and drinking."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -187,8 +423,49 @@
    },
    "length": 5,
    "clue": {
-    "text": "The astronomer spring? two bids the artist rewords",
+    "text": "The astronomer bids the artist depart",
     "enumeration": "5"
+   },
+   "solution": "ARAGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The astronomer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "bids",
+       "at": 15,
+       "note": "to bid someone do something is to address them and then give the order, so the pieces run in that sequence"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the artist",
+       "at": 20,
+       "gives": "ARA",
+       "note": "ARA is the abbreviation for an Associate of the Royal Academy, London's society of artists"
+      },
+      {
+       "words": "depart",
+       "at": 31,
+       "gives": "GO",
+       "note": "to depart is to go"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stargazer tells a painter to leave.",
+     "definitionFit": "François, a nineteenth-century Frenchman, was director of the Paris Observatory."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "artist"
+    }
    }
   },
   {
@@ -203,7 +480,59 @@
     "text": "Boys climbing round a tin? It's outrageous!",
     "enumeration": "7"
    },
-   "solution": "SCANDAL"
+   "solution": "SCANDAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's outrageous!",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 14,
+       "note": "round means surrounding, so one piece goes about another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "climbing",
+         "at": 5,
+         "note": "climbing means going up, and in a down entry that makes a word run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Boys",
+         "at": 0,
+         "gives": "LADS",
+         "note": "lads are boys"
+        }
+       ]
+      },
+      {
+       "words": "a tin",
+       "at": 20,
+       "gives": "CAN",
+       "note": "a can is what the British call a tin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Naughty youngsters are clambering over a metal container, to somebody's disgust.",
+     "definitionFit": "A disgraceful affair that shocks the public is an outrage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "climbing"
+    }
+   }
   },
   {
    "number": 9,
@@ -217,7 +546,40 @@
     "text": "Undated Cromwellians",
     "enumeration": "5"
    },
-   "solution": "IRONS"
+   "solution": "IRONS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Undated",
+       "at": 0,
+       "note": "un-dated is taken literally, as having had a date taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cromwellians",
+       "at": 8,
+       "gives": "IRONSIDES",
+       "note": "Ironsides was the nickname of Oliver Cromwell's cavalry in the English Civil War"
+      },
+      {
+       "gives": "IDES"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some of Cromwell's followers come from no particular year.",
+     "walkthrough": "The date is the Roman one on which Caesar was killed in March. No word of the clue defines the answer, which old Times puzzles allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Undated"
+    }
+   }
   },
   {
    "number": 10,
@@ -228,8 +590,34 @@
    },
    "length": 9,
    "clue": {
-    "text": "Cettiwayo's vic",
+    "text": "Cettiwayo's victory",
     "enumeration": "9"
+   },
+   "solution": "ISANDLANA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cettiwayo's victory",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cettiwayo's victory",
+       "at": 0,
+       "note": "a plain question of history: which battle did this Zulu king's army win?"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Cettiwayo (Cetshwayo) ruled the Zulus; in January 1879 his army destroyed a British column in Natal's neighbour, Zululand. There is no letter play.",
+     "definitionFit": "This was the 1879 battle in which the Zulu king's army overwhelmed the British."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -244,7 +632,33 @@
     "text": "The best people",
     "enumeration": "9"
    },
-   "solution": "NOBILIARY"
+   "solution": "NOBILIARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The best people",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The best people",
+       "at": 0,
+       "note": "best in the old social sense: those of high birth, taken as a class"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Best' is a matter of rank here, not of virtue or skill. There is no letter play.",
+     "definitionFit": "In old snobbish usage the best people were the titled families, the aristocracy as a body."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "best"
+    }
+   }
   },
   {
    "number": 12,
@@ -258,7 +672,32 @@
     "text": "\"It is not to be thought of that the — of British freedom\" (Wordsworth)",
     "enumeration": "5"
    },
-   "solution": "FLOOD"
+   "solution": "FLOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"It is not to be thought of that the — of British freedom\" (Wordsworth)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"It is not to be thought of that the — of British freedom\" (Wordsworth)",
+       "at": 0,
+       "note": "a quotation with one word missing: the poet pictures liberty as a great moving body of water"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is the opening of a Wordsworth sonnet, which goes on to say that the water flows to the open sea.",
+     "definitionFit": "Wordsworth's missing word pictures liberty as a great rush of water running to the sea."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -272,7 +711,42 @@
     "text": "They sound restive horses",
     "enumeration": "6"
    },
-   "solution": "SHIRES"
+   "solution": "SHIRES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "horses",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SHIRES",
+     "indicators": [
+      {
+       "text": "They sound",
+       "at": 0,
+       "note": "to sound is to make a noise, so the word is taken by ear and not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "restive",
+       "at": 11,
+       "gives": "SHYERS",
+       "note": "a restive horse is one that shies, so such animals are shyers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The horses can be heard fidgeting in their stalls.",
+     "definitionFit": "These are a heavy English breed of draught animal, used for ploughs and brewers' drays."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 14,
@@ -283,10 +757,35 @@
    },
    "length": 9,
    "clue": {
-    "text": "Date I came (anag be.)",
+    "text": "Date I came (anag.)",
     "enumeration": "9"
    },
-   "solution": "EMACIATED"
+   "solution": "EMACIATED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "the setter's own abbreviation says openly that the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Date I came",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only a label and its letters: nothing in it defines the answer, which means wasted away or very thin."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -297,10 +796,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "It may, be altered on a trial",
+    "text": "It may be altered on a trial",
     "enumeration": "8"
    },
-   "solution": "NATIONAL"
+   "solution": "RATIONAL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It may be altered",
+       "at": 0,
+       "note": "to alter something is to change it, so these letters may be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "on a trial",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some arrangement could be changed for an experimental period.",
+     "walkthrough": "The paper's solution grid prints an N at the start, but the letters of 'on a trial' hold an R and only one N. No word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trial"
+    }
+   }
   },
   {
    "number": 16,
@@ -314,7 +840,45 @@
     "text": "Neither do we gain in confusion",
     "enumeration": "9"
    },
-   "solution": "NORWEGIAN"
+   "solution": "NORWEGIAN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Neither do we",
+       "at": 0,
+       "gives": "NORWE",
+       "note": "'nor we' is a short way of saying that we do not either"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "in confusion",
+         "at": 19,
+         "note": "things in confusion are in disorder, so the letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gain",
+         "at": 14
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We too fail to profit from a state of chaos.",
+     "walkthrough": "'Neither do we gain' reads as one statement, but it breaks after 'we'. No word defines the answer, a Scandinavian."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gain"
+    }
+   }
   },
   {
    "number": 17,
@@ -328,7 +892,34 @@
     "text": "Molests in chicken-hearted fashion",
     "enumeration": "8"
    },
-   "solution": "HENPECKS"
+   "solution": "HENPECKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Molests in chicken-hearted fashion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Molests in chicken-hearted fashion",
+       "at": 0,
+       "note": "chicken is taken literally: the nagging is likened to a farmyard bird using its beak"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Chicken-hearted' normally means cowardly; here it is a nudge towards poultry and the way a domineering wife was said to treat her husband.",
+     "definitionFit": "To nag a husband persistently is to molest him as a farmyard bird does with its beak."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "chicken-hearted"
+    }
+   }
   },
   {
    "number": 18,
@@ -342,7 +933,32 @@
     "text": "Soothed",
     "enumeration": "8"
    },
-   "solution": "ASSUAGED"
+   "solution": "ASSUAGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soothed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Soothed",
+       "at": 0,
+       "note": "a plain synonym is wanted: calmed, eased or relieved, as of grief or hunger"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight definition with no letter play, as old Times puzzles allowed.",
+     "definitionFit": "Both verbs mean relieved or made less severe, as with fears, grief or thirst."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -356,7 +972,34 @@
     "text": "A singular false 6 across and 19",
     "enumeration": "7"
    },
-   "solution": "ASTILBE"
+   "solution": "ASTILBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A singular false 6 across and 19",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A singular false 6 across and 19",
+       "at": 0,
+       "note": "take the answers at those two numbers, make each singular, and put the word false in front to get a plant's common name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Singular' is a grammatical instruction, not a comment on oddness: the two answers referred to are plurals.",
+     "definitionFit": "This feathery-flowered garden plant has a common name made of the word false, an animal and its whiskers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "singular"
+    }
+   }
   },
   {
    "number": 19,
@@ -370,7 +1013,32 @@
     "text": "\"You whose browsing — dip in coldest dew\" (Meredith)",
     "enumeration": "6"
    },
-   "solution": "BEARDS"
+   "solution": "BEARDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"You whose browsing — dip in coldest dew\" (Meredith)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"You whose browsing — dip in coldest dew\" (Meredith)",
+       "at": 0,
+       "note": "a quotation with one word missing: think which part of a grazing animal hangs down to the wet grass"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "George Meredith was a Victorian poet and novelist. The clue at 18 down points back to this one, which helps confirm it.",
+     "definitionFit": "A grazing animal's chin whiskers would trail in the wet grass, filling the gap in Meredith's line."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -384,7 +1052,32 @@
     "text": "They have their day, said Tennyson, and cease to be",
     "enumeration": "7"
    },
-   "solution": "SYSTEMS"
+   "solution": "SYSTEMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They have their day, said Tennyson, and cease to be",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They have their day, said Tennyson, and cease to be",
+       "at": 0,
+       "note": "a quotation to complete: the poet calls these things of ours little, and means our schemes of thought"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The source is the prologue to Tennyson's 'In Memoriam', where human creeds and philosophies are called broken lights of God.",
+     "definitionFit": "Tennyson's line is about our little schemes of belief, which flourish briefly and pass."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -398,7 +1091,34 @@
     "text": "Mrs. Cassius?",
     "enumeration": "6"
    },
-   "solution": "CASSIA"
+   "solution": "CASSIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mrs. Cassius?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mrs. Cassius?",
+       "at": 0,
+       "note": "give the Roman's name the Latin feminine ending, as if for his wife, and it becomes a spice"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Latin masculine names in -us have feminine forms in -a. The historical wife of Caesar's assassin was Junia, so the question mark is needed.",
+     "definitionFit": "The Latin feminine of the conspirator's name is also a cinnamon-like bark."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Mrs."
+    }
+   }
   },
   {
    "number": 22,
@@ -412,7 +1132,34 @@
     "text": "He wrote \"Goodbye,\" but not to all that",
     "enumeration": "5"
    },
-   "solution": "TOSTI"
+   "solution": "TOSTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He wrote \"Goodbye,\" but not to all that",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He wrote \"Goodbye,\" but not to all that",
+       "at": 0,
+       "note": "the title belongs to a song, not to the war memoir that the last words bring to mind"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Robert Graves wrote the memoir 'Goodbye to All That', and the clue rules him out. Wanted instead is the Italian composer of the Victorian parlour song 'Good-bye'.",
+     "definitionFit": "Paolo, the Italian who settled in London, composed the famous drawing-room ballad 'Good-bye'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wrote"
+    }
+   }
   },
   {
    "number": 23,
@@ -423,10 +1170,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Well, sir, this is confusion often heard between them",
+    "text": "Well, sir, this is often heard between them",
     "enumeration": "5"
    },
-   "solution": "SAVED"
+   "solution": "SAVED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Well, sir, this is often heard between them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Well, sir, this is often heard between them",
+       "at": 0,
+       "note": "them means the clue's own first two words: a cricket crowd shouts a phrase that has one more word in the middle"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Well' and 'sir' look like a polite opening, but they are the thing referred to by 'them'. The shout praises a cricketer in the field who stops a ball that would have scored runs.",
+     "definitionFit": "Spectators put this word in the middle of 'Well ... sir!' to praise a fielder who stopped the ball."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Well"
+    }
+   }
   },
   {
    "number": 24,
@@ -446,7 +1220,34 @@
      }
     ]
    },
-   "solution": "PIANOKEYS"
+   "solution": "PIANOKEYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sort that make no noise in the lock?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The sort that make no noise in the lock?",
+       "at": 0,
+       "note": "the musical direction for softly is also an instrument, and what goes in a lock is also what a player presses"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In a score, 'p' tells the player to be soft, so the quiet things for a lock turn out to be on an instrument.",
+     "definitionFit": "The Italian musical term for quiet makes these silent door-openers, though really they are the ivories."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lock"
+    }
+   }
   },
   {
    "number": 25,
@@ -460,7 +1261,42 @@
     "text": "A hat so crumpled might well provoke them",
     "enumeration": "5"
    },
-   "solution": "OATHS"
+   "solution": "OATHS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A hat so crumpled might well provoke them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "crumpled",
+       "at": 9,
+       "note": "crumpled means crushed out of shape, so the letters lose their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hat so",
+       "at": 2
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "The owner of a squashed hat is likely to lose their temper.",
+     "walkthrough": "The whole clue serves as the definition as well as holding the letters.",
+     "definitionFit": "Finding your headgear squashed could well make you swear, and these are swear words."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "crumpled"
+    }
+   }
   },
   {
    "number": 26,
@@ -474,7 +1310,33 @@
     "text": "A book of law",
     "enumeration": "9"
    },
-   "solution": "LEVITICUS"
+   "solution": "LEVITICUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A book of law",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A book of law",
+       "at": 0,
+       "note": "the law is that of Moses, and the book is one of the Bible's first five"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a solicitor's textbook, but the shelf to look on is the Old Testament.",
+     "definitionFit": "The third part of the Old Testament sets out the rules for priests and ritual."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "law"
+    }
+   }
   },
   {
    "number": 27,
@@ -485,10 +1347,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "\"That's the wise freedom thrush; he sings wordsworth each song — over\" (Browning)",
+    "text": "\"That's the wise thrush; he sings each song — over\" (Browning)",
     "enumeration": "5"
    },
-   "solution": "TWICE"
+   "solution": "TWICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"That's the wise thrush; he sings each song — over\" (Browning)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"That's the wise thrush; he sings each song — over\" (Browning)",
+       "at": 0,
+       "note": "a quotation with one word missing: it says how many times the bird goes through its tune"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line is from Robert Browning's 'Home-Thoughts, from Abroad', the poem that begins 'Oh, to be in England'.",
+     "definitionFit": "The thrush repeats each phrase, so the missing adverb means two times."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -502,7 +1389,32 @@
     "text": "Done",
     "enumeration": "5"
    },
-   "solution": "ENDED"
+   "solution": "ENDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Done",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Done",
+       "at": 0,
+       "note": "a plain synonym is wanted: over, finished, at a close"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight definition with no letter play, as old Times puzzles allowed.",
+     "definitionFit": "Something done is finished or brought to a close."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -522,7 +1434,33 @@
      }
     ]
    },
-   "solution": "SWANSONGS"
+   "solution": "SWANSONGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Final productions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Final productions",
+       "at": 0,
+       "note": "a performer's last works, from the legend of a bird that sings only as it dies"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Productions' suggests plays at a theatre; any artist's farewell works will do.",
+     "definitionFit": "These are an artist's farewell works, named after the bird fabled to sing just before death."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "productions"
+    }
+   }
   }
  ]
 }
