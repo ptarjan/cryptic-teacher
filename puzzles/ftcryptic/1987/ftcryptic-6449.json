@@ -29,11 +29,17 @@
     "answer": "STREAKS",
     "sure": 97,
     "flag": false
+   },
+   "1-across": {
+    "answer": "FRENCHMISTRESS",
+    "sure": 99,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -45,7 +51,7 @@
    },
    "length": 14,
    "clue": {
-    "text": "Could be Pierre's lover she's listener is keen",
+    "text": "Could be Pierre's lover she's teaching!",
     "enumeration": "6,8",
     "separators": [
      {
@@ -55,10 +61,29 @@
     ]
    },
    "solution": "FRENCHMISTRESS",
-   "annotationWithheld": {
-    "why": "Held as 'Could be Pierre's lover she's listener is keen': the words 'listener is keen' are bled in from 7-down, so the end of this clue is missing.",
-    "clue": "Could be Pierre's lover she's listener is keen",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Could be Pierre's lover",
+      "at": 0,
+      "meaning": "Pierre's name suggests his nationality, and his lover could be a woman of the same nation"
+     },
+     {
+      "text": "she's teaching!",
+      "at": 24,
+      "meaning": "a woman on a school staff who takes a language class"
+     }
+    ],
+    "explanation": {
+     "surface": "Pierre may be having an affair with a woman who works at a school.",
+     "walkthrough": "The clue reads as one story about Pierre's girlfriend. The same two words name either his lover or a schoolteacher, depending on whether the first is a nationality or a subject.",
+     "definitionFit": "One reading is a woman from Paris having an affair; the other is a woman who takes language lessons at school."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lover"
+    }
    }
   },
   {
@@ -70,14 +95,42 @@
    },
    "length": 9,
    "clue": {
-    "text": "River rose to form artificial across the columns lake",
+    "text": "River rose to form artificial lake",
     "enumeration": "9"
    },
    "solution": "RESERVOIR",
-   "annotationWithheld": {
-    "why": "Held as 'River rose to form artificial across the columns lake': the page furniture 'across the columns' splits the definition 'artificial lake'.",
-    "clue": "River rose to form artificial across the columns lake",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "artificial lake",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to form",
+       "at": 11,
+       "note": "to form something is to shape it from raw material, so the letters are shaped into a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "River rose",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A river's level went up until it created a man-made stretch of water.",
+     "walkthrough": "'Rose' reads as the verb for rising water, and in a down clue it could suggest a reversal, but it is only letters here.",
+     "definitionFit": "It is a body of water made by people, usually behind a dam, to store a supply."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rose"
+    }
    }
   },
   {
@@ -89,14 +142,69 @@
    },
    "length": 5,
    "clue": {
-    "text": "Return money he left here across the columns for fertiliser",
+    "text": "Return money he left here for fertiliser",
     "enumeration": "5"
    },
    "solution": "NITRE",
-   "annotationWithheld": {
-    "why": "Held as 'Return money he left here across the columns for fertiliser': the page furniture 'across the columns' is printed inside the clue and cannot be parsed as part of it.",
-    "clue": "Return money he left here across the columns for fertiliser",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fertiliser",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Return",
+         "at": 0,
+         "note": "return means go back, so the letters are written backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "money",
+         "at": 7,
+         "gives": "TIN",
+         "note": "tin is old British slang for money"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "left",
+         "at": 16,
+         "note": "left means went away, so some letters depart"
+        }
+       ],
+       "parts": [
+        {
+         "words": "here",
+         "at": 21
+        },
+        {
+         "words": "he",
+         "at": 13
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to give back cash that a man put aside for the garden.",
+     "walkthrough": "'He left here' is a literal instruction: take 'he' out of 'here'.",
+     "definitionFit": "It is saltpetre, potassium nitrate, which is spread on soil to feed crops."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -559,14 +667,71 @@
    },
    "length": 7,
    "clue": {
-    "text": "Tackle composer in Holyhead entered, drunk",
+    "text": "Tackle composer in Holyhead vessel",
     "enumeration": "7"
    },
    "solution": "HARNESS",
-   "annotationWithheld": {
-    "why": "Held as 'Tackle composer in Holyhead entered, drunk': 'entered, drunk' is bled in from 15-down, so the words giving the final SS of HARNESS are missing.",
-    "clue": "Tackle composer in Holyhead entered, drunk",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tackle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in means inside, so one piece sits within the others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "head",
+           "at": 23,
+           "note": "split as 'holy head', it is the head, or first letter, of 'holy'"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Holy",
+           "at": 19
+          }
+         ]
+        },
+        {
+         "words": "vessel",
+         "at": 28,
+         "gives": "SS",
+         "note": "SS is the abbreviation for steamship"
+        }
+       ]
+      },
+      {
+       "words": "composer",
+       "at": 7,
+       "gives": "ARNE",
+       "note": "Thomas Arne was the English composer of 'Rule, Britannia!'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to confront a musician aboard a ship at a Welsh port.",
+     "walkthrough": "Holyhead is a ferry port in Wales, but the clue wants it split in two. 'Tackle' looks like a verb and is a noun.",
+     "definitionFit": "Both are words for the straps and fittings that a horse wears."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tackle"
+    }
    }
   },
   {
@@ -578,14 +743,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "Guaranteed dependable in candlestick",
+    "text": "Guaranteed dependable in goal",
     "enumeration": "7"
    },
    "solution": "ENSURED",
-   "annotationWithheld": {
-    "why": "Held as 'Guaranteed dependable in candlestick': 'candlestick' is bled in from 17-down, so the word giving END around SURE is missing.",
-    "clue": "Guaranteed dependable in candlestick",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Guaranteed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "goal",
+       "at": 25,
+       "gives": "END",
+       "note": "a goal is an aim, the purpose one works towards"
+      },
+      {
+       "words": "dependable",
+       "at": 11,
+       "gives": "SURE",
+       "note": "something dependable is certain and can be trusted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reliable goalkeeper has a certain place in the team.",
+     "walkthrough": "'In goal' suggests a football keeper, but the goal here is an aim.",
+     "definitionFit": "Both are past forms meaning made certain, as in success that was secured."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "goal"
+    }
    }
   },
   {
@@ -597,14 +798,55 @@
    },
    "length": 5,
    "clue": {
-    "text": "Flock back with inferior low",
+    "text": "Flock back with inferior model",
     "enumeration": "5"
    },
    "solution": "TROOP",
-   "annotationWithheld": {
-    "why": "Held as 'Flock back with inferior low': POOR reversed gives ROOP, but the word giving the T of TROOP is missing or misprinted as 'low'.",
-    "clue": "Flock back with inferior low",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flock",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back with",
+       "at": 6,
+       "note": "back means in the opposite direction, so the letters are read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "inferior",
+         "at": 16,
+         "gives": "POOR",
+         "note": "poor quality is inferior quality"
+        },
+        {
+         "words": "model",
+         "at": 25,
+         "gives": "T",
+         "note": "the Model T was Ford's famous early car"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Crowds of customers return to the shop with a second-rate version.",
+     "walkthrough": "The whole run is turned at once, so the model comes out first. It is Henry Ford's famous car.",
+     "definitionFit": "As verbs, both mean to move together in a crowd."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "model"
+    }
    }
   },
   {
@@ -1150,7 +1392,7 @@
    },
    "length": 5,
    "clue": {
-    "text": "Appraise youth centre resign going round it",
+    "text": "Appraise youth centre well, going round it",
     "enumeration": "3,2",
     "separators": [
      {
@@ -1160,10 +1402,56 @@
     ]
    },
    "solution": "SUMUP",
-   "annotationWithheld": {
-    "why": "Held as 'Appraise youth centre resign going round it': 'resign' is bled in from 19-across, so the word giving SUMP around U is missing.",
-    "clue": "Appraise youth centre resign going round it",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Appraise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "going round it",
+       "at": 28,
+       "note": "going round something means surrounding it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "well",
+       "at": 22,
+       "gives": "SUMP",
+       "note": "a sump is a pit or well in which liquid collects"
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "centre",
+         "at": 15,
+         "note": "the centre of a word is its middle letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "youth",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Give a careful inspection to a club for teenagers while touring the building.",
+     "walkthrough": "'Well' looks like an adverb with 'appraise', but it is a pit that collects liquid.",
+     "definitionFit": "To do this to a person is to size them up and form a quick judgement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "well"
+    }
    }
   },
   {
@@ -1493,14 +1781,60 @@
    },
    "length": 14,
    "clue": {
-    "text": "Peru sent organisation to across the columns imprison mean overseer",
+    "text": "Peru sent organisation to imprison mean overseer",
     "enumeration": "14"
    },
    "solution": "SUPERINTENDENT",
-   "annotationWithheld": {
-    "why": "Held as 'Peru sent organisation to across the columns imprison mean overseer': the page furniture 'across the columns' is printed inside the clue and cannot be parsed as part of it.",
-    "clue": "Peru sent organisation to across the columns imprison mean overseer",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "overseer",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to imprison",
+       "at": 23,
+       "note": "to imprison is to shut in, so one piece is shut inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "organisation",
+         "at": 10,
+         "note": "organisation is the act of putting things in order, so the letters are arranged afresh"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Peru sent",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "mean",
+       "at": 35,
+       "gives": "INTEND",
+       "note": "to mean to do something is to plan it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A South American country dispatched a body to lock up a cruel boss.",
+     "walkthrough": "'Mean' looks like an adjective for a cruel overseer, but it is the verb, as in 'I mean to go'.",
+     "definitionFit": "Both are people in charge who watch over the work of others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mean"
+    }
    }
   }
  ]

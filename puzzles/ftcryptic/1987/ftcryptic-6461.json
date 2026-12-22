@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1049,14 +1050,32 @@
    },
    "length": 7,
    "clue": {
-    "text": "Even-tempered under doc- 143 tor?",
+    "text": "Even-tempered under doctor?",
     "enumeration": "7"
    },
    "solution": "PATIENT",
-   "annotationWithheld": {
-    "why": "Clue 'Even-tempered under doc- 143 tor? (7)' holds a stray '143' run into it by the page; no crop to read it off",
-    "clue": "Even-tempered under doc- 143 tor?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Even-tempered",
+      "at": 0,
+      "meaning": "calm and slow to be annoyed"
+     },
+     {
+      "text": "under doctor?",
+      "at": 14,
+      "meaning": "being under the doctor is a British way of saying that one is receiving medical treatment"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone stays calm while being treated by a medic.",
+     "walkthrough": "The clue reads as one description of a person; cut it after the first word and each half stands alone, one an adjective and the other a noun.",
+     "definitionFit": "One sense is the adjective for a person who waits calmly; the other is the noun for somebody receiving medical care."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "under"
+    }
    }
   },
   {
@@ -1073,9 +1092,9 @@
    },
    "solution": "CHAPEL",
    "annotationWithheld": {
-    "why": "Clue 'Print workers having . (6)' is cut short: the text after 'having' is lost and nothing gives the rest",
+    "why": "Held as 'Print workers having .': the words after 'having' are lost, there is no page image, and a search for the clue found no copy",
     "clue": "Print workers having .",
-    "recheck": "the page scan is now shown"
+    "answer": "CHAPEL"
    }
   },
   {
@@ -1225,14 +1244,42 @@
    },
    "length": 5,
    "clue": {
-    "text": "Epitaph on cathedral town 87",
+    "text": "Epitaph on cathedral town",
     "enumeration": "5"
    },
    "solution": "RIPON",
-   "annotationWithheld": {
-    "why": "Clue 'Epitaph on cathedral town 87 (5)' holds a stray '87' run into it by the page; no crop to read it off",
-    "clue": "Epitaph on cathedral town 87",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cathedral town",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Epitaph",
+       "at": 0,
+       "gives": "RIP",
+       "note": "RIP, for 'rest in peace', is often carved on a gravestone"
+      },
+      {
+       "words": "on",
+       "at": 8,
+       "gives": "ON"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Words on a memorial are about a place with a great church.",
+     "walkthrough": "'Epitaph on' reads as words written about the town, but 'on' simply supplies its own letters.",
+     "definitionFit": "It is a small place in North Yorkshire, England, known for its ancient minster."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
    }
   },
   {
