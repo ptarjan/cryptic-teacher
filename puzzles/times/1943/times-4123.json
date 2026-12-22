@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -700,14 +701,45 @@
    },
    "length": 5,
    "clue": {
-    "text": "Looks like two versions of 17 ten in the morning",
+    "text": "Looks like two versions of ten in the morning",
     "enumeration": "5"
    },
    "solution": "AXIOM",
-   "annotationWithheld": {
-    "why": "Looks like two versions of 17 ten in the morning: the wordplay seems to be ten (X) and '10' looking like IO inside AM, but '17 ten' cannot be reconciled with that reading as held and no scan is available",
-    "clue": "Looks like two versions of 17 ten in the morning",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "in puts one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the morning",
+       "at": 34,
+       "gives": "AM",
+       "note": "a.m. marks the hours before noon"
+      },
+      {
+       "words": "Looks like two versions of ten",
+       "at": 0,
+       "gives": "XIO",
+       "note": "ten is X in Roman numerals, and the figure 10 looks like the letters I and O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people give differing accounts of what happened at ten o'clock one morning.",
+     "walkthrough": "'Looks like' matters: the second ten is read by its shape, a figure one and a nought passing for letters. No word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "versions"
+    }
    }
   },
   {

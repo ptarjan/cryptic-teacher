@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1215,10 +1216,40 @@
     "enumeration": "4"
    },
    "solution": "AGED",
-   "annotationWithheld": {
-    "why": "'Arranged without any man' (4) as held gives AGED, but no reading of 'without any man' removes RRAN from ARRANGED, and no clue word defines the answer; the clue may be misprinted",
-    "clue": "Arranged without any man",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without any",
+       "at": 9,
+       "note": "without any means lacking, so these letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Arranged",
+       "at": 0,
+       "gives": "MANAGED",
+       "note": "someone who managed a thing arranged for it to happen"
+      },
+      {
+       "words": "man",
+       "at": 21,
+       "gives": "MAN",
+       "note": "the word itself is what goes missing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something was organised with no men taking part.",
+     "walkthrough": "'Arranged' looks like an anagram signal, or the word to be cut down; it has to be replaced by a synonym first. No word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Arranged"
+    }
    }
   }
  ]

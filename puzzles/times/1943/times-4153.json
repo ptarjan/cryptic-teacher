@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -777,14 +778,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Tenant seems to have been… got for the market",
+    "text": "A tenant seems to have been got for the market",
     "enumeration": "7"
    },
    "solution": "MARTLET",
-   "annotationWithheld": {
-    "why": "Clue held as 'Tenant seems to have been… got for the market', with an OCR ellipsis where a word seems lost; the parse (MART + LET) cannot be tied to the words as held.",
-    "clue": "Tenant seems to have been… got for the market",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the market",
+       "at": 36,
+       "gives": "MART",
+       "note": "a mart is a place of trade"
+      },
+      {
+       "words": "A tenant seems to have been got for",
+       "at": 0,
+       "gives": "LET",
+       "note": "a property that has found its tenant has been leased out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has at last been found to rent the market premises.",
+     "walkthrough": "No word defines the answer, a bird shown in heraldry without feet: the clue gives only the two pieces, and the second one's words come first."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tenant"
+    }
    }
   },
   {

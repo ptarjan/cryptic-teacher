@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1037,10 +1038,46 @@
     "enumeration": "4"
    },
    "solution": "HERB",
-   "annotationWithheld": {
-    "why": "'A plant inset in drink': no parse found; 'inset in drink' builds no letters of the answer and the clue may be garbled",
-    "clue": "A plant inset in drink",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "inset in",
+       "at": 8,
+       "note": "something inset is set within a larger thing, so the outer letters of that thing are set aside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drink",
+       "at": 17,
+       "gives": "SHERBET",
+       "note": "sherbet is a cooling fruit drink of the Middle East, and a fizzy one in Britain"
+      },
+      {
+       "gives": "S"
+      },
+      {
+       "gives": "ET"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sprig of greenery has been put into someone's glass.",
+     "walkthrough": "The drink is not printed: you have to think of one whose name holds the plant.",
+     "definitionFit": "Mint, sage and thyme are examples: plants used for flavour or medicine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "inset"
+    }
    }
   },
   {
@@ -1056,10 +1093,43 @@
     "enumeration": "4"
    },
    "solution": "FROM",
-   "annotationWithheld": {
-    "why": "'A bit of French cheese,- quite new': the start of FROMAGE gives the letters, but 'quite new' does not define the answer, so the clue looks garbled",
-    "clue": "A bit of French cheese,- quite new",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "A bit of",
+       "at": 0,
+       "note": "a bit of something is only a part, so the word is not used whole"
+      },
+      {
+       "text": "quite new",
+       "at": 25,
+       "note": "a thing that is quite new has no years behind it, so the letters for years lived are missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "French cheese",
+       "at": 9,
+       "gives": "FROMAGE",
+       "note": "fromage is the French word for cheese"
+      },
+      {
+       "gives": "AGE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of soft cheese from France has only just been made.",
+     "walkthrough": "'French cheese' is not a variety such as Brie but the French word itself. No word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "new"
+    }
    }
   },
   {
