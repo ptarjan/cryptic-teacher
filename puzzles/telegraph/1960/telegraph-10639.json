@@ -15,8 +15,51 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-22",
+  "check": "30 entries, 61 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
+  "printed": {
+   "1-across": "PEREMPTORY",
+   "1-down": "POMP",
+   "2-down": "ROCK",
+   "4-down": "TATTENHAMCORNER",
+   "5-down": "ROLLED",
+   "6-across": "TRAP",
+   "7-down": "ROCKBOTTOM",
+   "8-down": "POSSESSION",
+   "9-across": "MOCKBATTLE",
+   "10-across": "ACES",
+   "11-down": "ABORIGINAL",
+   "12-down": "CROSSROADS",
+   "13-down": "TAXICAB",
+   "14-down": "DARLING",
+   "15-across": "BURLAP",
+   "16-across": "DABBLE",
+   "17-across": "RUSSIANATHLETES",
+   "18-across": "GERMAN",
+   "19-down": "NEWTON",
+   "20-across": "INTOTO",
+   "20-down": "INCHES",
+   "21-across": "BEGOING",
+   "22-across": "NOAH",
+   "23-down": "ANTI",
+   "24-down": "BERG",
+   "25-across": "STONEHENGE",
+   "26-across": "LASH",
+   "27-across": "ENGROSSING"
+  },
+  "looked": {
+   "3-down": {
+    "answer": "MOBCAP",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +73,12 @@
     "text": "Preventing debate, a member and a party supplying the closure",
     "enumeration": "10"
    },
-   "solution": "PEREMPTORY"
+   "solution": "PEREMPTORY",
+   "annotationWithheld": {
+    "why": "'Preventing debate, a member and a party supplying the closure': the close is MP + TORY, but no word of the clue, which the scan shows complete, supplies the opening letters PERE, so the wordplay is only partial",
+    "clue": "Preventing debate, a member and a party supplying the closure",
+    "answer": "PEREMPTORY"
+   }
   },
   {
    "number": 1,
@@ -44,7 +92,48 @@
     "text": "Great show, this, with many to make a report about",
     "enumeration": "4"
    },
-   "solution": "POMP"
+   "solution": "POMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Great show",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 45,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a report",
+       "at": 36,
+       "gives": "POP",
+       "note": "a pop is a short explosive noise, and a report is the sound of a gun"
+      },
+      {
+       "words": "many",
+       "at": 23,
+       "gives": "M",
+       "note": "M is the Roman numeral for 1,000, used in crosswords for a large number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Plenty of people will write a review of a splendid production.",
+     "walkthrough": "The 'report' is a bang, not a piece of journalism.",
+     "definitionFit": "Splendid ceremonial display, as at a coronation, is a great show."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "report"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +147,44 @@
     "text": "Only the first part of 7 down to soothe the baby!",
     "enumeration": "4"
    },
-   "solution": "ROCK"
+   "solution": "ROCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to soothe the baby",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Only the first part of",
+       "at": 0,
+       "note": "taking just the opening part of something leaves the rest of it unused"
+      }
+     ],
+     "parts": [
+      {
+       "words": "7 down",
+       "at": 23,
+       "gives": "ROCKBOTTOM",
+       "note": "the whole entry at 7 down is needed here"
+      },
+      {
+       "gives": "BOTTOM"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Just the opening of another entry will calm an infant.",
+     "walkthrough": "Solve 7 down first: its enumeration, (4-6), shows where its first part ends.",
+     "definitionFit": "Swaying a cradle gently from side to side calms an infant."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -77,6 +203,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "MOBCAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suitable cover for rioters?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suitable cover for rioters?",
+       "at": 0,
+       "note": "the cover is something for the head, and its first half is a word for a disorderly crowd"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People making trouble in the street look for somewhere to shelter.",
+     "walkthrough": "'Cover' suggests shelter from the police, but it is headgear: a large frilled indoor bonnet worn by women in the 18th century.",
+     "definitionFit": "This old-fashioned bonnet has a name that makes it sound like the headgear of a riotous crowd."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cover"
+    }
    }
   },
   {
@@ -97,7 +252,35 @@
      }
     ]
    },
-   "solution": "TATTENHAMCORNER"
+   "solution": "TATTENHAMCORNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A turning point prominent in the history of a great race",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A turning point prominent in the history of a great race",
+       "at": 0,
+       "note": "the race is run by horses, and the turning point is a bend in the course"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A decisive moment changed the fortunes of a great people.",
+     "walkthrough": "'Race' looks like a people and 'turning point' like a crisis; both are literal, on the racecourse at Epsom in Surrey.",
+     "definitionFit": "This is the famous sharp bend before the finishing straight in the Derby, run at Epsom."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "race"
+    }
+   }
   },
   {
    "number": 5,
@@ -111,7 +294,65 @@
     "text": "Made even maybe, by putting one small measure up in a larger one",
     "enumeration": "6"
    },
-   "solution": "ROLLED"
+   "solution": "ROLLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Made even",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "putting",
+       "at": 20,
+       "note": "putting a thing somewhere is the first half of the instruction to insert it"
+      },
+      {
+       "text": "in",
+       "at": 49,
+       "note": "one piece being in another means it is placed inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a larger one",
+       "at": 52,
+       "gives": "ROD",
+       "note": "a rod is an old measure of length, five and a half yards"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 46,
+         "note": "in a down entry, up means the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one small measure",
+         "at": 28,
+         "gives": "ELL",
+         "note": "an ell is an old cloth measure, 45 inches in England"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two things are levelled up by fitting a small ruler into a bigger one.",
+     "walkthrough": "Both measures are obsolete units of length. 'Maybe' warns that flattening is only one way to make a thing even.",
+     "definitionFit": "A lawn or a cricket pitch is levelled by passing a heavy cylinder over it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "even"
+    }
+   }
   },
   {
    "number": 6,
@@ -125,7 +366,31 @@
     "text": "A vehicle difficult to get out of?",
     "enumeration": "4"
    },
-   "solution": "TRAP"
+   "solution": "TRAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A vehicle",
+      "at": 0,
+      "meaning": "a light two-wheeled carriage pulled by a horse"
+     },
+     {
+      "text": "difficult to get out of?",
+      "at": 10,
+      "meaning": "describes a snare, which is built to stop whatever enters from leaving"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone struggles to climb out of an awkward car.",
+     "walkthrough": "It reads as one complaint about a cramped car; split it after 'vehicle' and each half points to the same word.",
+     "definitionFit": "One sense is a light horse-drawn carriage; the other is a snare that holds whatever steps into it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "vehicle"
+    }
+   }
   },
   {
    "number": 7,
@@ -145,7 +410,35 @@
      }
     ]
    },
-   "solution": "ROCKBOTTOM"
+   "solution": "ROCKBOTTOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's a hard thing to get down to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's a hard thing to get down to",
+       "at": 0,
+       "note": "'hard' means solid like stone, and 'get down to' means sink as low as possible"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some job is difficult to make a start on.",
+     "walkthrough": "'Get down to' sounds like starting work and 'hard' like difficult; both are meant physically.",
+     "definitionFit": "The lowest possible level is, taken literally, a floor of solid stone."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hard"
+    }
+   }
   },
   {
    "number": 8,
@@ -159,7 +452,35 @@
     "text": "Almost the whole of the law?",
     "enumeration": "10"
    },
-   "solution": "POSSESSION"
+   "solution": "POSSESSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Almost the whole of the law?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Almost the whole of the law?",
+       "at": 0,
+       "note": "a proverb says that holding a thing counts for nine points of the law, out of a full ten"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has studied nearly every statute there is.",
+     "walkthrough": "It turns on a proverb about ownership: holding the thing is 'nine points of the law', or nine tenths of it.",
+     "definitionFit": "Having a thing in your hands is proverbially nine tenths of the law, which is nearly all of it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "whole"
+    }
+   }
   },
   {
    "number": 9,
@@ -179,7 +500,34 @@
      }
     ]
    },
-   "solution": "MOCKRATTLE"
+   "solution": "MOCKBATTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of those sham encounters decided during manoeuvres",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of those sham encounters decided during manoeuvres",
+       "at": 0,
+       "note": "manoeuvres are army training exercises, where the two sides only pretend to fight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fake meeting is settled while people jockey for position.",
+     "walkthrough": "'Manoeuvres' suggests scheming, but these are military exercises, and the encounter is a fight staged for practice.",
+     "definitionFit": "Troops on exercise stage a pretend fight, with umpires to say who has won."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "manoeuvres"
+    }
+   }
   },
   {
    "number": 10,
@@ -193,7 +541,35 @@
     "text": "A fine four-in-hand team?",
     "enumeration": "4"
    },
-   "solution": "ACES"
+   "solution": "ACES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A fine four-in-hand team?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A fine four-in-hand team?",
+       "at": 0,
+       "note": "the hand is one of playing cards, and the four are the best cards of their kind to hold in it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Four splendid horses draw a coach with one driver.",
+     "walkthrough": "A four-in-hand is a carriage whose four horses are driven by one person. Here the hand is a card player's.",
+     "definitionFit": "Holding all four of the top cards in a pack gives a poker player a very strong hand."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "four-in-hand"
+    }
+   }
   },
   {
    "number": 11,
@@ -207,7 +583,41 @@
     "text": "Indigenous mariner and primitive",
     "enumeration": "10"
    },
-   "solution": "ABORIGINAL"
+   "solution": "ABORIGINAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indigenous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "mariner",
+       "at": 11,
+       "gives": "AB",
+       "note": "AB stands for able-bodied seaman, a rank of sailor"
+      },
+      {
+       "words": "primitive",
+       "at": 23,
+       "gives": "ORIGINAL",
+       "note": "primitive can mean belonging to the earliest stage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A native sailor lives a simple life.",
+     "walkthrough": "'Indigenous' looks like an adjective describing the mariner, but it stands alone as the definition.",
+     "definitionFit": "Both adjectives describe the people, plants or animals found in a land from the earliest times."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "primitive"
+    }
+   }
   },
   {
    "number": 12,
@@ -227,7 +637,35 @@
      }
     ]
    },
-   "solution": "CROSSROADS"
+   "solution": "CROSSROADS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At this juncture, one must make a decision of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "At this juncture, one must make a decision of course",
+       "at": 0,
+       "note": "'juncture' is a place where things join, and 'course' is the direction a traveller takes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At this critical moment, naturally, somebody has to decide.",
+     "walkthrough": "'Of course' looks like 'naturally', but the decision is one of course: which direction to take.",
+     "definitionFit": "Where two roads meet, a traveller has to choose which way to go."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 13,
@@ -240,6 +678,43 @@
    "clue": {
     "text": "Changed the order of official formalities and came to the point",
     "enumeration": "7"
+   },
+   "solution": "TAPERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "came to the point",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "cycling",
+     "indicators": [
+      {
+       "text": "Changed the order of",
+       "at": 0,
+       "note": "altering the order here means the front part goes to the back, with nothing else disturbed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "official formalities",
+       "at": 21,
+       "gives": "REDTAPE",
+       "note": "red tape is excessive bureaucratic procedure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone rearranged the bureaucratic procedure and at last spoke plainly.",
+     "walkthrough": "'Came to the point' sounds like getting down to business; it is meant literally, of a shape.",
+     "definitionFit": "Something that narrows steadily until it ends in a tip has literally come to a point."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "point"
+    }
    }
   },
   {
@@ -260,7 +735,35 @@
      }
     ]
    },
-   "solution": "TAXICAB"
+   "solution": "TAXICAB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may haul down its flag at the very beginning of the engagement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It may haul down its flag at the very beginning of the engagement",
+       "at": 0,
+       "note": "the engagement is a hiring, and the flag is the small marker on a fare meter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A warship surrenders as soon as the battle starts.",
+     "walkthrough": "Lowering the flag at sea means surrender. On old fare meters the driver pulled down a small 'For Hire' flag when a passenger got in.",
+     "definitionFit": "Its driver lowers the flag on the meter as soon as a passenger hires it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "engagement"
+    }
+   }
   },
   {
    "number": 14,
@@ -274,7 +777,48 @@
     "text": "A favourite of a number amid the bold",
     "enumeration": "7"
    },
-   "solution": "DARLING"
+   "solution": "DARLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A favourite",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "amid",
+       "at": 24,
+       "note": "amid means in the middle of, so one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the bold",
+       "at": 29,
+       "gives": "DARING",
+       "note": "daring means bold and adventurous"
+      },
+      {
+       "words": "a number",
+       "at": 15,
+       "gives": "L",
+       "note": "L is the Roman numeral for 50"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several brave people are especially fond of one person.",
+     "walkthrough": "'A number' suggests several people, but it is a single Roman numeral.",
+     "definitionFit": "A person who is specially loved or preferred, as in 'the critics' pet'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
+   }
   },
   {
    "number": 15,
@@ -288,7 +832,54 @@
     "text": "Turn this material for a friend to polish",
     "enumeration": "6"
    },
-   "solution": "BURLAP"
+   "solution": "BURLAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turn this material for a friend to polish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Turn",
+       "at": 0,
+       "note": "to turn something can be to send it back the other way, so it is read from its far end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a friend",
+         "at": 23,
+         "gives": "PAL",
+         "note": "a pal is an informal word for a friend"
+        },
+        {
+         "words": "to polish",
+         "at": 32,
+         "gives": "RUB",
+         "note": "to rub something is to polish it with a cloth"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone is asked to turn over a cloth so a friend can polish it.",
+     "walkthrough": "Only 'this material' describes the answer; the other words build it. The material is the coarse cloth used for sacks.",
+     "definitionFit": "The material meant is a coarse cloth woven from jute or hemp, used for sacking."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Turn"
+    }
+   }
   },
   {
    "number": 16,
@@ -302,7 +893,58 @@
     "text": "Trifle with one variety of lead about another sort",
     "enumeration": "6"
    },
-   "solution": "DABBLE"
+   "solution": "DABBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trifle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 32,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "one variety of",
+         "at": 12,
+         "note": "a variety of something is a different form of it, so the letters take a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lead",
+         "at": 27
+        }
+       ]
+      },
+      {
+       "words": "another sort",
+       "at": 38,
+       "gives": "BB",
+       "note": "BB is a grade of soft, very black pencil lead"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone toys with one kind of heavy metal compared with a second kind.",
+     "walkthrough": "'Lead' does two turns: first it is just a word to work on, then 'another sort' of it is the kind in pencils, graded H for hard and B for black.",
+     "definitionFit": "Both verbs mean to take something up in a casual, unserious way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lead"
+    }
+   }
   },
   {
    "number": 17,
@@ -322,7 +964,35 @@
      }
     ]
    },
-   "solution": "RUSSIANATHLETES"
+   "solution": "RUSSIANATHLETES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Being always State-sponsored, do they run to red tape?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Being always State-sponsored, do they run to red tape?",
+       "at": 0,
+       "note": "the tape is the one across a finishing line, and red is the political colour of the state paying for the runners"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Government-funded bodies are suspected of producing endless bureaucracy.",
+     "walkthrough": "'Red tape' looks like bureaucracy. Take it apart: 'tape' is what a runner breaks at the finish, and 'red' is Communist. The clue dates from 1960, in the Soviet era.",
+     "definitionFit": "Soviet runners were backed by the state, so the tape they ran towards could be called red."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tape"
+    }
+   }
   },
   {
    "number": 18,
@@ -336,7 +1006,48 @@
     "text": "A foreigner who could give us some service information about the former Sandhurst",
     "enumeration": "6"
    },
-   "solution": "GERMAN"
+   "solution": "GERMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A foreigner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 55,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "some service information",
+       "at": 30,
+       "gives": "GEN",
+       "note": "gen is British forces' slang for information"
+      },
+      {
+       "words": "the former Sandhurst",
+       "at": 61,
+       "gives": "RMA",
+       "note": "RMA stands for Royal Military Academy, the officer training college at Sandhurst"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spy from abroad might supply military details of an old army college.",
+     "walkthrough": "'About' looks like 'concerning', as if the foreigner were passing on secrets. Sandhurst is where British Army officers are trained.",
+     "definitionFit": "To the paper's British readers, a person from Berlin or Munich comes from abroad."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 19,
@@ -350,7 +1061,43 @@
     "text": "He brought fresh weight to bear on the advancement of science",
     "enumeration": "6"
    },
-   "solution": "NEWTON"
+   "solution": "NEWTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He brought fresh weight to bear on the advancement of science",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fresh",
+       "at": 11,
+       "gives": "NEW",
+       "note": "new and fresh both describe something just made or begun"
+      },
+      {
+       "words": "weight",
+       "at": 17,
+       "gives": "TON",
+       "note": "a ton is a unit of weight"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A man added powerful support to the progress of knowledge.",
+     "walkthrough": "The whole clue describes the scientist who explained gravity, and so gave weight itself a new meaning; two of its words also spell the name.",
+     "definitionFit": "Sir Isaac worked out the law of gravity, the force that gives things their weight."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "weight"
+    }
+   }
   },
   {
    "number": 20,
@@ -370,7 +1117,51 @@
      }
     ]
    },
-   "solution": "INTOTO"
+   "solution": "INTOTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "entirely",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Not out",
+       "at": 0,
+       "gives": "IN",
+       "note": "in is the opposite of out, as of a cricketer still batting"
+      },
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "be doubled",
+         "at": 11,
+         "note": "doubling something gives it two times over, so it is written twice"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something that is still in is to be made completely twice as large.",
+     "walkthrough": "'To' looks like part of the grammar of 'to be doubled', but it is the very word that gets doubled.",
+     "definitionFit": "The Latin phrase, used in English, means completely or as a whole."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "to"
+    }
+   }
   },
   {
    "number": 20,
@@ -384,7 +1175,55 @@
     "text": "Chinese tailed off for short distances",
     "enumeration": "6"
    },
-   "solution": "INCHES"
+   "solution": "INCHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "short distances",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "off",
+       "at": 15,
+       "note": "something off has gone wrong or bad, so the letters are out of their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "tailed",
+         "at": 8,
+         "note": "an animal that has been tailed has lost its tail, so the final letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Chinese",
+         "at": 0
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A runner from China faded over the sprints.",
+     "walkthrough": "'Tailed off' looks like one phrase meaning 'dwindled'; its two words are separate instructions.",
+     "definitionFit": "Each of these is only a twelfth of a foot, a very small length."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tailed"
+    }
+   }
   },
   {
    "number": 21,
@@ -404,7 +1243,34 @@
      }
     ]
    },
-   "solution": "BEGOING"
+   "solution": "BEGOING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just before the action one must this to do something",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Just before the action one must this to do something",
+       "at": 0,
+       "note": "'this' stands where the missing words belong: they say that a person is about to act"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Moments before the event, a person has to do a certain thing.",
+     "walkthrough": "The sentence looks ungrammatical because 'this' is a blank to be filled with the answer.",
+     "definitionFit": "Anyone who intends to do a thing is, the moment before, on the point of doing it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "this"
+    }
+   }
   },
   {
    "number": 22,
@@ -418,7 +1284,35 @@
     "text": "On making landfall he let the mates go ashore",
     "enumeration": "4"
    },
-   "solution": "NOAH"
+   "solution": "NOAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "On making landfall he let the mates go ashore",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "On making landfall he let the mates go ashore",
+       "at": 0,
+       "note": "the mates are breeding pairs of animals, not ship's officers or friends"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A captain gives the ship's officers shore leave on reaching port.",
+     "walkthrough": "'Mates' looks like ship's officers, but these came aboard two by two.",
+     "definitionFit": "In Genesis he captained the ark, and released the paired animals once the flood went down."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mates"
+    }
+   }
   },
   {
    "number": 23,
@@ -429,10 +1323,54 @@
    },
    "length": 4,
    "clue": {
-    "text": "Article it has been turned against!",
+    "text": "Article it has been turned against",
     "enumeration": "4"
    },
-   "solution": "ANTI"
+   "solution": "ANTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "against",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Article",
+       "at": 0,
+       "gives": "AN",
+       "note": "an is the indefinite article used before a vowel"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "has been turned",
+         "at": 11,
+         "note": "a thing that has been turned faces the other way, so it is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper piece has been twisted so that it attacks its subject.",
+     "walkthrough": "'Turned against' looks like one phrase, and 'article' like a piece of journalism; the clue divides after 'turned'.",
+     "definitionFit": "Both words say that a person is opposed to something, as a prefix or on its own."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Article"
+    }
+   }
   },
   {
    "number": 24,
@@ -443,10 +1381,38 @@
    },
    "length": 4,
    "clue": {
-    "text": "A cool one that manages' to keep the head above water",
+    "text": "A cool one that manages to keep the head above water",
     "enumeration": "4"
    },
-   "solution": "BERG"
+   "solution": "BERG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A cool one that manages to keep the head above water",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A cool one that manages to keep the head above water",
+       "at": 0,
+       "note": "'cool' is meant as a temperature, and only the top of the thing shows above the sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A calm person copes despite financial trouble.",
+     "walkthrough": "'Cool' looks like 'calm', and keeping your head above water like staying solvent; both are literal here, out at sea.",
+     "definitionFit": "A floating mass of ice shows only its top, with most of its bulk under the sea."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cool"
+    }
+   }
   },
   {
    "number": 25,
@@ -460,7 +1426,35 @@
     "text": "Antique rings in a plain setting",
     "enumeration": "10"
    },
-   "solution": "STONEHENGE"
+   "solution": "STONEHENGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Antique rings in a plain setting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Antique rings in a plain setting",
+       "at": 0,
+       "note": "the rings are circles of standing stones, and the plain is Salisbury Plain in southern England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Old jewellery has been mounted without decoration.",
+     "walkthrough": "It sounds like a jeweller's catalogue, but the rings are far too big to wear and 'plain' is a noun: open, flat country.",
+     "definitionFit": "This prehistoric monument is a set of ancient stone circles on Salisbury Plain, in Wiltshire."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "plain"
+    }
+   }
   },
   {
    "number": 26,
@@ -474,7 +1468,35 @@
     "text": "It may strike a pupil as being a near thing!",
     "enumeration": "4"
    },
-   "solution": "LASH"
+   "solution": "LASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may strike a pupil as being a near thing!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It may strike a pupil as being a near thing!",
+       "at": 0,
+       "note": "a pupil is both a schoolchild, who might once have been whipped, and the centre of the eye, which has hairs close by"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A schoolchild realises that something was a narrow escape.",
+     "walkthrough": "'Strike' seems to mean 'occur to'. A whip strikes a pupil at school, and a hair of the eyelid is very near a pupil of the other sort.",
+     "definitionFit": "A whip could hit a schoolchild, and an eyelid's hair sits close to the pupil of the eye."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pupil"
+    }
+   }
   },
   {
    "number": 27,
@@ -488,7 +1510,70 @@
     "text": "Holding the attention with a large number in England in short",
     "enumeration": "10"
    },
-   "solution": "ENGROSSING"
+   "solution": "ENGROSSING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Holding the attention",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 42,
+       "note": "one piece being in another means it is placed inside it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "short",
+         "at": 56,
+         "note": "a word made short has been cut down, here to its usual abbreviation"
+        }
+       ],
+       "parts": [
+        {
+         "words": "England",
+         "at": 45
+        },
+        {
+         "gives": "LAND"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a large number",
+         "at": 27,
+         "gives": "GROSS",
+         "note": "a gross is twelve dozen, or 144"
+        },
+        {
+         "words": "in",
+         "at": 53
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Briefly, a speaker keeps a big English crowd listening.",
+     "walkthrough": "'In short' looks like one phrase meaning 'briefly', but its two words do separate jobs.",
+     "definitionFit": "A book or film that is absorbing keeps hold of a person's whole attention."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
+   }
   }
  ]
 }
