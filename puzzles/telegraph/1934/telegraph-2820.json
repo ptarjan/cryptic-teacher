@@ -129,11 +129,22 @@
     "answer": "TRANSIT",
     "sure": 98,
     "flag": false
+   },
+   "14-down": {
+    "answer": "CURRY",
+    "sure": 85,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "CRESSET",
+    "sure": 96,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -599,9 +610,9 @@
    },
    "solution": "TOPE",
    "annotationWithheld": {
-    "why": "The clue as held, 'Fishy for of hard', is cut short and garbled: the words after 'hard' (perhaps 'drinking') are missing, so the second half of the clue cannot be quoted.",
+    "why": "The scan prints the clue as 'Fishy form of hard' and nothing more: the word after 'hard' (perhaps 'drinking') was left out by the newspaper itself, so the half of the clue about drinking to excess cannot be quoted.",
     "clue": "Fishy for of hard",
-    "recheck": "the page scan is now shown"
+    "answer": "TOPE"
    }
   },
   {
@@ -733,15 +744,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "A warm dish 17 happy",
+    "text": "A warm dish",
     "enumeration": "5",
     "countFrom": "grid"
    },
    "solution": "CURRY",
-   "annotationWithheld": {
-    "why": "The clue as held, 'A warm dish 17 happy', is garbled: '17 happy' looks like text from the clue for 17 down run into this one, and there is no scan to show where this clue ends.",
-    "clue": "A warm dish 17 happy",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A warm dish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A warm dish",
+       "at": 0,
+       "note": "warm is about spice as much as temperature: think of the food of India"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Warm' suggests something fresh from the oven, but here it is the heat of the spices.",
+     "definitionFit": "It is a spicy Indian dish, hot on the tongue even when it has cooled."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "warm"
+    }
    }
   },
   {
@@ -881,15 +914,52 @@
    },
    "length": 7,
    "clue": {
-    "text": "Not so much in",
+    "text": "Not so much in bed, and therefore happy",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "BLESSED",
-   "annotationWithheld": {
-    "why": "The clue as held, 'Not so much in', is cut short: 'Not so much' gives LESS, but the word it goes into (BED) and the definition (perhaps the 'happy' printed with 14 down) are missing.",
-    "clue": "Not so much in",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "therefore happy",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bed",
+       "at": 15,
+       "gives": "BED",
+       "note": "the piece of furniture, taken as it stands"
+      },
+      {
+       "words": "Not so much",
+       "at": 0,
+       "gives": "LESS",
+       "note": "less means a smaller amount, not so much"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone spends fewer hours under the covers and is all the more cheerful for it.",
+     "walkthrough": "The sense is the religious one, as in the Beatitudes of the Bible, where the fortunate are declared happy.",
+     "definitionFit": "In the Beatitudes this word describes the fortunate, and some translations put 'happy' in its place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -1033,15 +1103,38 @@
    },
    "length": 7,
    "clue": {
-    "text": "A vegetable head",
+    "text": "A torch with vegetable head",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "CRESSET",
-   "annotationWithheld": {
-    "why": "The clue as held, 'A vegetable head', is cut short: CRESS is the vegetable at the head of the answer, but the rest of the clue, with the definition (a metal basket for a light), is missing.",
-    "clue": "A vegetable head",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A torch with vegetable head",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A torch with vegetable head",
+       "at": 0,
+       "note": "the head is the front part of the torch's name, which spells a peppery salad plant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It describes a peculiar light with a cabbage or turnip stuck on top.",
+     "walkthrough": "'Head' means the opening letters of the word, CRESS; the last two letters are not clued.",
+     "definitionFit": "It is a metal basket holding burning oil or pitch, mounted on a pole to give light."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "head"
+    }
    }
   },
   {
