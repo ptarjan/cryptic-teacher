@@ -29366,6 +29366,15 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         laid = {lid: (("", None, None) if lid in again else v) for lid, v in laid.items()}
         blank = {**blank, **{lid: f"glued: {why}" for lid, why in again.items()}}
         alike = {lid: got for lid, got in alike.items() if lid not in again}
+    if blank and not paper.four and not backsolve:
+        # AGREED_BLOCK: the VLM and an OCR reading print a blank light's numbered lines alike.
+        laid, blank, took = agreed_laid(texts, laid, blank, lengths, lambda trial: flawed_lights(build(
+            n, day, grid, how, trial, edition_of(d, found), leaf, series=filing_series(paper), name=paper.name.format(n),
+            url=page_url(d, found, leaf), printed=alike)))
+        if took:
+            verdict["agreedBlock"] = sorted(took)
+            if "_laid" in verdict:
+                verdict["_laid"].update({lid: laid[lid] for lid in took})  # LEND_POOL: lent to the page's other windows
     closeup = {}  # CLOSEUP_WHY: why a garbled blank was not filled, merged into lostWhy below
     if blank and img is not None and not paper.four:
         # GARBLED_LINE: the only blanks are clues one flagged word blocks, read again from each clue's own line band.
@@ -29676,6 +29685,168 @@ def vlm_laid(texts, laid, blank, lengths):
         laid[lid] = (words, enum, None)
         del blank[lid]
     return laid, blank
+
+
+#: AGREED_BLOCK (every counted paper, read-time only: no scan, solution or key reads it). A light left blank, for whatever reason, is
+#: laid from the lines printed under its number when the VLM's column reading and an OCR reading of the same window print them
+#: alike, letter for letter, and they close on a count that fills the light. The list parse and the vote are not asked: they are
+#: what lost these clues (a heading printed mid-column, a number carried by both directions, a list the grid refused over another
+#: light, two clues opening on the same words voted into each other). Two OCR readings alone are not enough: they share the
+#: column's crop and line finding, so a line both lost reads alike in both (12-22, filed Telegraph clues: any two engines unlike
+#: the filed clue on 304 of 3,800 lights, many a dropped line). With the VLM one of the two: 924 of 994 lights alike; most of the
+#: other 70 are the filed clue's own slip, a handful are a line or word the VLM and the reader both lost.
+BLOCK_GLUED_NUMBER = re.compile(r"(?m)^([^\w\n]{0,2}\d{1,2})(?=[A-Z\"'(])")
+
+
+def numbered_blocks(text, number, way, both):
+    """[(words, count)] of each line of the reading `text` in `way`'s ("across" or "down") list that opens on `number` and whose lines, up to
+    the next line that opens on a number, close on a count (vlm_clues, one numbered stretch at a time: a clue that lost its
+    count does not swallow the next one). The list is the part before the DOWN heading for across, after it for down. A
+    reading with no DOWN heading is taken whole, unless `both` directions have a light of this number and length, when it
+    cannot say whose clue it holds."""
+    text = BLOCK_GLUED_NUMBER.sub(r"\1 ", unicodedata.normalize("NFKC", text or ""))
+    lines = text.splitlines()
+    heads = [(i, int(m.group(1))) for i, line in enumerate(lines) if (m := VLM_HEAD.match(line))]
+    if not any(n == number for _, n in heads):
+        return []  # most readings of a blank light: no heading is looked for
+    at = next((i for i, line in enumerate(lines) if heading_of(line.strip()) == "DOWN"), None)
+    if at is None and both:
+        return []
+    low, high = (0, len(lines)) if at is None else (0, at) if way == "across" else (at + 1, len(lines))
+    ends = [i for i, _ in heads[1:]] + [len(lines)]
+    return [(words, count) for (i, n), j in zip(heads, ends) if n == number and low <= i < high
+            for _, words, count in vlm_clues("\n".join(lines[i:min(j, high)]))[:1]]
+
+
+def agreed_blocks(texts, blank, lengths):
+    """{light: (text, enumeration, None)} for the lights of `blank` whose numbered lines the VLM and an OCR reading of
+    `texts` ({reading: column text}) print alike (AGREED_BLOCK). The wording is the one most readings print, the VLM's on a
+    tie, of those fit to file; two different agreed wordings for one light lay neither."""
+    out = {}
+    if not (texts.get("vlm") or "").strip():
+        return out
+    for lid in blank:
+        number, way = lid.split("-")
+        cells = lengths.get(lid)
+        if not cells or not number.isdigit():
+            continue
+        other = f"{number}-{'down' if way == 'across' else 'across'}"
+        said = {}  # letters -> [(reading, words, count)]
+        for reading in sorted(texts, key=lambda r: r != "vlm"):  # the VLM's first: nothing it lacks can be agreed
+            for words, count in numbered_blocks(texts[reading], int(number), way, lengths.get(other) == cells):
+                if ftp.count(count) == cells:
+                    words = ocr_clues.trimmed(ocr_clues.clean(ocr_clues.spaced_joined(words)), lid)  # joined first: clean drops a lone "i"
+                    said.setdefault(re.sub(r"[^a-z0-9]", "", words.lower()), []).append((reading, words, count))
+            if reading == "vlm" and not said:
+                break
+        agreed = [v for k, v in said.items() if k and any(r == "vlm" for r, _, _ in v) and any(r != "vlm" for r, _, _ in v)]
+        if len(agreed) != 1:
+            continue
+        fit = []
+        for reading, words, count in agreed[0]:
+            enum = ocr_clues.shape(count)
+            if re.match(r"[^A-Za-z]*[A-Z]", words) and not ocr_clues.merged(words) and not ocr_clues.unfit(words, enum, cells):
+                fit.append((sum(w == words for _, w, _ in agreed[0]), reading == "vlm", words, enum))
+        if fit:
+            _, _, words, enum = max(fit, key=lambda f: f[:2])
+            out[lid] = (clue_repair.mend_text(words, enum), enum, None)
+    return out
+
+
+def agreed_laid(texts, laid, blank, lengths, flawed):
+    """(laid, blank, {lights}) with agreed_blocks' clues laid on the blank lights that head no linked group. One that is
+    another light's clue, holds another's run of words (interleaved_clues) or that `flawed` (laid -> {light: why}, the write
+    gate's blanks) refuses stays blank under its old reason."""
+    got = {lid: v for lid, v in agreed_blocks(texts, blank, lengths).items() if not (laid.get(lid) or ("", None, None))[2]}
+    if not got:
+        return laid, blank, set()
+    trial = {**laid, **got}
+    held = {lid: t for lid, (t, _, _) in trial.items() if t and (lid in got or lid not in blank)}
+    letters = {lid: re.sub(r"[^a-z0-9]", "", t.lower()) for lid, t in held.items()}
+    bad = {lid for lid in got if any(o != lid and v == letters[lid] for o, v in letters.items())}
+    bad |= set(interleaved_clues(held)) | set(flawed(trial))
+    take = set(got) - bad
+    return {**laid, **{lid: got[lid] for lid in take}}, {k: v for k, v in blank.items() if k not in take}, take
+
+
+def agreed_clued(puzzle, laid, lights):
+    """A copy of `puzzle` with each of `lights` laid its clue of `laid` ({light: (text, enumeration, group)})."""
+    return {**puzzle, "entries": [
+        {**e, "clue": {**{k: v for k, v in e["clue"].items() if k not in ("asPrinted", "missing")},
+                       "text": laid[entry_id(e)][0], "enumeration": laid[entry_id(e)][1]}}
+        if entry_id(e) in lights and (laid.get(entry_id(e)) or ("",))[0] else e for e in puzzle["entries"]]}
+
+
+def agreed_fills(puzzle, windows, blank, key):
+    """Whether the stored unfiled copy `puzzle` files whole with the clues agreed_laid lays on its `blank` lights from the texts of
+    one of `windows` (lost_text records) of the page `key`: every light laid, then the copy put to a dry-run write, any refusal of
+    which holds it (so agreed_laid needs no `flawed` of its own here: a clue the gate would blank refuses the write), and put to
+    the test decide() files by (filing_whole, after the read's cut mend, with the clues the page's readers still show cut; not
+    all of whole_now, whose other mend of blank and cut clues doubled the planner's time here)."""
+    lengths = {entry_id(e): e["length"] for e in puzzle["entries"]}
+    laid = {entry_id(e): (e["clue"].get("text") or "", e["clue"].get("enumeration"),
+                          e["group"] if len(e.get("group") or ()) > 1 else None) for e in puzzle["entries"]}
+    for window in windows:
+        texts = window.get("texts") or {}
+        # one light at a time first: most pages stop at their first light, and the gates are asked only of a page every light of which agrees
+        if not all(agreed_blocks(texts, {lid: ""}, lengths) for lid in blank):
+            continue
+        got, left, _ = agreed_laid(texts, laid, blank, lengths, lambda trial: {})
+        if left:
+            continue
+        trial = agreed_clued(puzzle, got, blank)
+        if not write_passes(trial):
+            continue
+        trial = cut_mended_puzzle(trial, key)
+        if filing_whole(trial, {"cutClues": cuts_of(key, trial)}):
+            return True
+    return False
+
+
+def write_passes(puzzle):
+    """Whether a dry-run write of a copy of `puzzle` raises nothing."""
+    import tempfile
+    from fetch_puzzle import write_puzzle_file
+    try:
+        with tempfile.TemporaryDirectory() as scratch:
+            write_puzzle_file(Path(scratch) / f"{puzzle['id']}.json", copy.deepcopy(puzzle), generator=TOOL, dry_run=True)
+    except Exception:
+        return False
+    return True
+
+
+#: {(kept texts path, unfiled copy path): (their stats, the answer)}: agreed_block_due's memo, the planner asking a row's reason
+#: more than once; judged again when either file moves.
+_AGREED_DUE = {}
+
+
+def agreed_block_due(row):
+    """AGREED_BLOCK's due: a verdict of `row` left a written page unfiled on blank lights, and the reading texts kept of that page
+    (LOST_TEXT) fill its unfiled copy whole by the read's own rule (agreed_fills). Local disk only: one small file for a row with
+    a blank light, the copy and the gates only for the few whose texts hold a VLM reading."""
+    rel = str((row or {}).get("edition") or "")
+    for v in (row or {}).get("verdicts") or ():
+        blank, pid, number = v.get("blank"), v.get("id"), v.get("number")
+        if not isinstance(blank, dict) or not blank or not pid or number is None or v.get("complete") or v.get("refused") \
+                or v.get("skip"):
+            continue
+        key = v.get("readKey") or f"{Path(rel).name}_{number}"
+        kept, held = CROPS / LOST_TEXT_DIR / f"{key}.json.gz", CROPS / "unfiled" / f"{pid}.json"
+        stamp = (_stat_stamp(kept), _stat_stamp(held))
+        if None in stamp:
+            continue
+        hit = _AGREED_DUE.get((kept, held))
+        if hit is None or hit[0] != stamp:
+            try:
+                with gzip.open(kept, "rt") as f:
+                    windows = [w for w in json.load(f).values() if (w.get("texts") or {}).get("vlm")]
+                fills = bool(windows) and agreed_fills(json.loads(held.read_text()), windows, blank, key)
+            except (OSError, ValueError, EOFError, KeyError, TypeError, AttributeError, IndexError):
+                fills = False
+            hit = _AGREED_DUE[kept, held] = (stamp, fills)
+        if hit[1]:
+            return True
+    return False
 
 
 #: A line of a VLM column reply that stops a clue's wrapped lines: a list heading, the solution notice or
