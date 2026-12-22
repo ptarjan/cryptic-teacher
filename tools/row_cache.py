@@ -93,14 +93,20 @@ def _store():
     return Path(out.stdout.strip()) / "ct-rows.sqlite"
 
 
+#: {map: the hash of its code} of the maps this process has asked of a store of CI's own.
+_noted = {}
+
+
 def _note_code(code):
-    """Beside a store named by STORE_ENV, `<store>.key`: the prefix every row of this map is stored under. The
+    """Beside a store named by STORE_ENV, `<store>.key`: the code every row of this process's maps is made by. The
     workflow puts it in the name it saves the store as. Named by one source file's hash and the hour, a store
     whose rows a change elsewhere had voided found its name taken, was not saved, and the next pushes of that
     hour each made all ~111k rows again: 265 s, five runs of 2026-12-22."""
     if STORE is None and os.environ.get(STORE_ENV):
         path = _store()
-        path.with_name(path.name + ".key").write_text(hashlib.sha1(code.encode()).hexdigest())
+        # A map's rows reach other maps' (a VIEWED map's, the view digests): the name holds each, in map order.
+        _noted[code.split(":", 1)[0]] = hashlib.sha1(code.encode()).hexdigest()
+        path.with_name(path.name + ".key").write_text("-".join(_noted[m] for m in sorted(_noted)))
 
 
 ROWS_TABLE = ("CREATE TABLE IF NOT EXISTS rows(key TEXT PRIMARY KEY, val BLOB, deps BLOB, used INTEGER)"
@@ -323,9 +329,10 @@ STYLE = {("view_digest", "digest_row")}
 #: definitions) is left out of their key, and each row carries the digest of its puzzle's view in
 #: its deps (view_digest.py), so an edit to a hint rule remakes the rows of the puzzles whose view
 #: it changed. A map joins only if view_puzzle's output is all it takes from that code: the others
-#: reached by name (annotation.display_answer, ...) stay in the key.
+#: reached by name (annotation.display_answer, ...) stay in the key. puzzle_integrity._file_row is
+#: one: its checks run on the view, and only wordplay.parts_of of the evaluator in its key.
 VIEWED = {("fetch_puzzle", "index_row"), ("difficulty", "difficulty_row"), ("difficulty", "check_row"),
-          ("og_list", "card_row")}
+          ("og_list", "card_row"), ("puzzle_integrity", "_file_row")}
 VIEW_OPAQUE = ("annotation.view_puzzle",)
 
 

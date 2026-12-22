@@ -100,7 +100,10 @@ for module, fn in sorted(row_cache.VIEWED - {("row_cache", "parse")}):
     opaque = row_cache.opaque_for(module, roots)
     check(f"{module}.{fn}: view_puzzle is opaque", "annotation.view_puzzle" in opaque, True)
     reach = code_reach.reach(module, roots, opaque=opaque)
-    check(f"{module}.{fn}: no wordplay definition in the key", sorted(n for m, n in reach if m == "wordplay"), [])
+    # The integrity checks walk an annotation's tree themselves, with the one helper that reads an op's parts.
+    direct = ["parts_of"] if module == "puzzle_integrity" else []
+    check(f"{module}.{fn}: no wordplay definition but those it calls itself in the key",
+          sorted(n for m, n in reach if m == "wordplay"), direct)
     check(f"{module}.{fn}: annotation.view is not in the key", ("annotation", "view") in reach, False)
 
 # The digest of a real puzzle is the same in processes of different hash seeds (sets, dicts of sets).
