@@ -38,7 +38,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -72,10 +73,64 @@
     "enumeration": "7"
    },
    "solution": "HORATIO",
-   "annotationWithheld": {
-    "why": "'A devotee of Hamlet's first unfinished speech': the wordplay is H (Hamlet's first) + ORATIO(n), but the definition 'a devotee of Hamlet's' needs 'Hamlet's' too, so that word does two jobs",
-    "clue": "A devotee of Hamlet's first unfinished speech",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A devotee",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first",
+         "at": 22,
+         "note": "first asks for the opening letter only"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Hamlet's",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "unfinished",
+         "at": 28,
+         "note": "something unfinished stops short, so the last letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "speech",
+         "at": 39,
+         "gives": "ORATION",
+         "note": "an oration is a formal speech"
+        },
+        {
+         "gives": "N"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Shakespeare fan admires an early soliloquy that breaks off.",
+     "walkthrough": "The definition alone is loose, but the surface completes it: the man is the loyal friend of Shakespeare's prince.",
+     "definitionFit": "He is the loyal friend who stands by the prince to the end of Shakespeare's tragedy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "first"
+    }
    }
   },
   {

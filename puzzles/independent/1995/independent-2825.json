@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -35,10 +36,50 @@
     "enumeration": "7"
    },
    "solution": "BABYSIT",
-   "annotationWithheld": {
-    "why": "Clue as held 'Don't mind adult responsibility, it's exciting' gives no parse for BABYSIT: 'Don't mind' contradicts the sense and no wordplay builds BABY; OCR damage likely",
-    "clue": "Don't mind adult responsibility, it's exciting",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Don't mind adult",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "responsibility",
+       "at": 17,
+       "gives": "BABY",
+       "note": "your baby is, informally, the task or project you are in charge of"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "exciting",
+         "at": 38,
+         "note": "exciting means stirring up, so the letters are agitated into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it's",
+         "at": 33
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is happy to take on grown-up duties because they are thrilling.",
+     "walkthrough": "'Don't mind' looks like 'have no objection to'. Here 'mind' is 'look after', and the person looked after is not an adult.",
+     "definitionFit": "Someone doing this job is minding a child, not a grown-up."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mind"
+    }
    }
   },
   {
@@ -120,14 +161,87 @@
    },
    "length": 7,
    "clue": {
-    "text": "Brilliant performance of up indian cut before game's up",
+    "text": "Brilliant performance of Indian cut before a game's up",
     "enumeration": "7"
    },
    "solution": "BRAVURA",
-   "annotationWithheld": {
-    "why": "Clue as held 'Brilliant performance of up indian cut before game's up' does not parse to BRAVURA: BRAV(E) and RU reversed account for BRAVUR but no word gives the final A, and 'of up' looks like OCR damage",
-    "clue": "Brilliant performance of up indian cut before game's up",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brilliant performance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 36,
+       "note": "before says that one part of the answer precedes the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "cut",
+         "at": 32,
+         "note": "cut means shortened, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Indian",
+         "at": 25,
+         "gives": "BRAVE",
+         "note": "a brave is a Native American warrior, called an Indian in older usage"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 52,
+         "note": "up in a down clue means written upwards, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "a",
+           "at": 43,
+           "gives": "A"
+          },
+          {
+           "words": "game",
+           "at": 45,
+           "gives": "RU",
+           "note": "RU is Rugby Union"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Indian cricketer plays a superb cut shot just as the match ends.",
+     "walkthrough": "'Indian cut' suggests a batsman's stroke at cricket, and 'game's up' that all is lost; the game is a different sport.",
+     "definitionFit": "It is a display of great skill and daring, especially by a musician."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
    }
   },
   {
@@ -649,14 +763,41 @@
    },
    "length": 5,
    "clue": {
-    "text": "the qualifications",
+    "text": "Showing no difference in the qualifications",
     "enumeration": "5"
    },
    "solution": "EQUAL",
-   "annotationWithheld": {
-    "why": "Clue as held 'the qualifications' is cut short: EQUAL sits in thE QUALifications but the definition and hidden-word indicator are missing, and no print of the full clue was found",
-    "clue": "the qualifications",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Showing no difference",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in says the answer lies within the letters of the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the qualifications",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two candidates turn out to have identical certificates.",
+     "definitionFit": "Two things that are the same in amount or value have nothing to tell them apart."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {

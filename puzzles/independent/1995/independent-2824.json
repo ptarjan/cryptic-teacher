@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -838,14 +839,61 @@
    },
    "length": 9,
    "clue": {
-    "text": "maybe, around N. Carolina?",
+    "text": "What's shown by idle one, maybe, around N. Carolina?",
     "enumeration": "9"
    },
    "solution": "INDOLENCE",
-   "annotationWithheld": {
-    "why": "Clue as held 'maybe, around N. Carolina?' is cut short: the definition and the piece giving INDOLE (or similar) are missing; no reprint found.",
-    "clue": "maybe, around N. Carolina?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What's shown by idle one, maybe, around N. Carolina?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 33,
+       "note": "around means surrounding, so one piece goes outside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "maybe",
+         "at": 26,
+         "note": "maybe suggests another possibility, here another order for the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "idle one",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "words": "N. Carolina",
+       "at": 40,
+       "gives": "NC",
+       "note": "NC is the postal abbreviation for the US state of North Carolina"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A lazy person is loafing about in an American state.",
+     "walkthrough": "The whole clue serves as both definition and wordplay: 'idle one' gives the letters and also names the sort of person who displays this quality.",
+     "definitionFit": "Laziness is the quality that somebody idle displays."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "maybe"
+    }
    }
   },
   {

@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -658,17 +659,59 @@
    },
    "length": 8,
    "clue": {
-    "text": "Occupied with archaeoto be terribly hard up",
-    "enumeration": "8",
-    "asPrinted": [
-     "archaeoto"
-    ]
+    "text": "Occupied with archaeological work, ten turn out to be terribly hard up",
+    "enumeration": "8"
    },
    "solution": "INDIGENT",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Occupied with archaeoto be terribly hard up' is OCR-garbled ('archaeoto'); IN DIG (occupied with archaeology) is likely but the words giving ENT are lost, and no scan or reprint found.",
-    "clue": "Occupied with archaeoto be terribly hard up",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "terribly hard up",
+      "at": 54
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Occupied with",
+       "at": 0,
+       "gives": "IN",
+       "note": "to be occupied with something is to be in it, as in 'in business'"
+      },
+      {
+       "words": "archaeological work",
+       "at": 14,
+       "gives": "DIG",
+       "note": "a dig is an archaeological excavation"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "turn out",
+         "at": 39,
+         "note": "to turn out is to end up a certain way, so these letters end up in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ten",
+         "at": 35
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ten people busy on an excavation find themselves without any money.",
+     "walkthrough": "'Ten turn out' reads as ten people showing up, but the number is only three letters to be rearranged.",
+     "definitionFit": "Someone extremely poor, lacking even the necessities, is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
