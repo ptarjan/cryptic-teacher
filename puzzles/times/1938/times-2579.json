@@ -55,10 +55,19 @@
    "33-across": "DRAWINGROOM",
    "34-across": "SCOT",
    "35-across": "HAIRDRESSER"
-  }
+  },
+  "corrected": [
+   {
+    "entry": "32-down",
+    "was": "SOLE",
+    "now": "HONE",
+    "date": "2026-12-22"
+   }
+  ]
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -101,7 +110,6 @@
      "definitionFit": "Reliable guidance is good counsel, and from a radio station any guidance would reach you as noise."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Broadcasting"
@@ -117,14 +125,47 @@
    },
    "length": 4,
    "clue": {
-    "text": "Noah was for employed in the days",
+    "text": "No money for unemployed in the Dolomites",
     "enumeration": "4"
    },
    "solution": "OMIT",
-   "annotationWithheld": {
-    "why": "Held as 'Noah was for employed in the days', a copy of 7-down's text; the real clue (perhaps a hidden word in 'dolomites') is missing.",
-    "clue": "Noah was for employed in the days",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "No",
+       "at": 0,
+       "note": "no says that something is absent, so its letters are to be taken away"
+      },
+      {
+       "text": "in the",
+       "at": 24,
+       "note": "in the says where the letters to be taken away are found"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dolomites",
+       "at": 31
+      },
+      {
+       "words": "money for unemployed",
+       "at": 3,
+       "gives": "DOLES",
+       "note": "the dole is British slang for unemployment benefit, so doles are such payments"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Jobless people get no state benefit in the Italian mountains.",
+     "walkthrough": "The Dolomites are mountains in north-east Italy. The letters to be lost are split between the start and finish of the name. No word defines the answer, as older Times clues allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "money"
+    }
    }
   },
   {
@@ -161,7 +202,6 @@
      "definitionFit": "The line in Love's Labour's Lost has the shepherd breathing on his fingertips in winter to warm them."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "blows"
     }
@@ -197,7 +237,6 @@
      "definitionFit": "Two lines meeting form a corner, and someone with rod and hook does this on a riverbank."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "corner"
     }
@@ -212,14 +251,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "A sort of \"dressy\" them",
+    "text": "A sort of \"dressy\" fellow",
     "enumeration": "5"
    },
    "solution": "VALET",
-   "annotationWithheld": {
-    "why": "Held as 'A sort of \"dressy\" them': the last word is a stray from another clue and the real ending is missing, with no scan to supply it.",
-    "clue": "A sort of \"dressy\" them",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sort of \"dressy\" fellow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A sort of \"dressy\" fellow",
+       "at": 0,
+       "note": "dressy usually means smartly turned out, but this man's job is dressing somebody else"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is rather fond of smart clothes.",
+     "walkthrough": "The quotation marks warn that 'dressy' is being bent: he is concerned with dress because he lays out and looks after another man's clothes.",
+     "definitionFit": "He is a gentleman's personal servant, who looks after his master's wardrobe."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dressy"
+    }
    }
   },
   {
@@ -256,7 +318,6 @@
      "definitionFit": "A secret store for treasure or weapons is a place where things are concealed, as 10 across says."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "10"
     }
@@ -271,7 +332,7 @@
    },
    "length": 11,
    "clue": {
-    "text": "Noah was for 40 employed in the days (three words dolomites)",
+    "text": "Noah was for 40 days",
     "enumeration": "5,1,5",
     "separators": [
      {
@@ -285,10 +346,32 @@
     ]
    },
    "solution": "UNDERACLOUD",
-   "annotationWithheld": {
-    "why": "Held as 'Noah was for 40 employed in the days (three words dolomites)': two clues' words are jumbled together and no scan separates them.",
-    "clue": "Noah was for 40 employed in the days (three words dolomites)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Noah was for 40 days",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Noah was for 40 days",
+       "at": 0,
+       "note": "in Genesis it rained on the Ark for forty days, so the sky above was never clear; the phrase also means in disgrace"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Noah spent forty days in some state or other.",
+     "walkthrough": "The phrase normally means out of favour or in disgrace. Here it is taken literally, as the weather overhead during the Flood.",
+     "definitionFit": "Forty days of rain kept a dark sky over the Ark; figuratively, the phrase means in disgrace."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -325,7 +408,6 @@
      "definitionFit": "Emptying too many glasses of alcohol brings on intoxication."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "glasses"
@@ -368,7 +450,6 @@
      "walkthrough": "The clue has no definition: 'Reversion in' turns RANK round. The result is an old word for a knot in wood."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "rank"
     }
@@ -414,7 +495,6 @@
      "definitionFit": "A hiding is a sound beating, so the spot where a side was thrashed could be called this, as well as a secret refuge."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "defeat"
@@ -463,7 +543,6 @@
      "definitionFit": "In Spanish America this is a farm worker, often one bound to a master by debt."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "open"
     }
@@ -503,7 +582,6 @@
      "definitionFit": "This eye defect blurs vision because the cornea is unevenly curved, and spectacles put it right."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "them"
     }
@@ -542,7 +620,6 @@
      ]
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -581,7 +658,6 @@
      "definitionFit": "These club-shaped tools crush things in a mortar, so you fetch them when you want to pound something."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "pound"
@@ -622,7 +698,6 @@
      "definitionFit": "They are hawkers who go from door to door, despite sounding like people who pedal."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "cycle"
@@ -663,7 +738,6 @@
      "definitionFit": "The Vatican's most celebrated place of worship, painted by Michelangelo, bears this name from Pope Sixtus."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -677,14 +751,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Consort of a beastly session",
+    "text": "Consort of a beastly monarch",
     "enumeration": "7"
    },
    "solution": "LIONESS",
-   "annotationWithheld": {
-    "why": "Held as 'Consort of a beastly session': 'session' looks like the tail of 29-down's 'possession', so this clue's own last word is missing.",
-    "clue": "Consort of a beastly session",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Consort of a beastly monarch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Consort of a beastly monarch",
+       "at": 0,
+       "note": "beastly suggests a nasty ruler, but here it means that the ruler is an animal, the king of beasts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A queen is married to a cruel and unpleasant king.",
+     "walkthrough": "'Beastly' sounds like a complaint about the king's behaviour; take it literally, as 'being a beast'.",
+     "definitionFit": "She is the mate of the animal called the king of beasts."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "beastly"
+    }
    }
   },
   {
@@ -720,7 +817,6 @@
      ]
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -773,7 +869,6 @@
      "definitionFit": "It is a British unit of fourteen pounds, so a certain amount on the scales."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "weight"
     }
@@ -826,7 +921,6 @@
      "definitionFit": "Crossing threads on a loom builds designs into cloth, and the noun names the method used."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "about"
     }
@@ -841,14 +935,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Instruction to one of a retiring dis",
+    "text": "Instruction to one of a retiring disposition?",
     "enumeration": "7"
    },
    "solution": "DISROBE",
-   "annotationWithheld": {
-    "why": "Held as 'Instruction to one of a retiring dis': the line is cut mid-word (probably 'disposition', its tail stuck on 35-across) and no scan gives the rest.",
-    "clue": "Instruction to one of a retiring dis",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Instruction to one of a retiring disposition?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Instruction to one of a retiring disposition?",
+       "at": 0,
+       "note": "retiring suggests shyness, but it can also mean going to bed, and this is what you do first"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shy person is given an order.",
+     "walkthrough": "'Retiring' suggests someone bashful, but a person disposed to retire may simply be off to bed, and is told to get ready for it.",
+     "definitionFit": "It is an order to take off your clothes, as you would before going to bed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "retiring"
+    }
    }
   },
   {
@@ -885,7 +1002,6 @@
      "definitionFit": "Both verbs mean to drive or push someone forward into doing something."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -899,14 +1015,48 @@
    },
    "length": 5,
    "clue": {
-    "text": "He's left the Hellenes for a girl words",
+    "text": "He's left the Hellenes for a girl",
     "enumeration": "5"
    },
    "solution": "ELLEN",
-   "annotationWithheld": {
-    "why": "Held as 'He's left the Hellenes for a girl words': the stray 'words' belongs to another clue's '(two words)' and no scan confirms the true ending.",
-    "clue": "He's left the Hellenes for a girl words",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a girl",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "left the",
+       "at": 5,
+       "note": "to have left a place is to have gone from it, so some letters depart from the word that follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hellenes",
+       "at": 14
+      },
+      {
+       "words": "He's",
+       "at": 0,
+       "gives": "HES",
+       "note": "the apostrophe is dropped, giving three plain letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man has abandoned the Greeks because he has fallen for a young woman.",
+     "walkthrough": "The Hellenes are the Greeks. The letters that leave are not together: the first goes from the front and the others from the back.",
+     "definitionFit": "It is a woman's first name, a form of Helen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -943,7 +1093,6 @@
      "definitionFit": "An old-fashioned noun for nourishment, related to the canal through which meals pass."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -982,7 +1131,6 @@
      "definitionFit": "A person who hoards money would turn wretched, by name, with 'able' tacked on the end."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "able"
@@ -998,14 +1146,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Use it for needles open",
+    "text": "Use it for needles",
     "enumeration": "5"
    },
    "solution": "ETUIS",
-   "annotationWithheld": {
-    "why": "Held as 'Use it for needles open': USE IT is the anagram fodder, but 'open' looks like a stray from another clue and the indicator is missing.",
-    "clue": "Use it for needles open",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for needles",
+      "at": 7,
+      "note": "the phrase stands for things that are meant for needles, so the answer is a plural noun"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Use it",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to keep a thing for sewing.",
+     "walkthrough": "'Use it' reads as advice, but its letters are the raw material, and the clue prints no signal that they need rearranging.",
+     "definitionFit": "They are small ornamental cases that hold sewing things and other little articles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Use"
+    }
    }
   },
   {
@@ -1042,7 +1213,6 @@
      "definitionFit": "He is a relative by marriage, and splitting his name after five letters gives a phrase for walking forward."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "relative"
@@ -1084,7 +1254,6 @@
      "surface": "Something is being kept secret within a contest for athletes in better condition."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "race"
     }
@@ -1124,7 +1293,6 @@
      "definitionFit": "The energy delivered by an engine, measured in horses, is what drives a vehicle along."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1138,14 +1306,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "The man in pos",
+    "text": "The man in possession",
     "enumeration": "5"
    },
    "solution": "OWNER",
-   "annotationWithheld": {
-    "why": "Held as 'The man in pos': the line is cut mid-word (probably 'possession', its tail stuck on 16-down) and no scan gives the rest.",
-    "clue": "The man in pos",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The man in possession",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The man in possession",
+       "at": 0,
+       "note": "a man in possession was a bailiff's agent put into a debtor's house, but the words also fit anyone who has a thing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bailiff's man has moved into a debtor's house.",
+     "walkthrough": "In the 1930s 'the man in possession' was the usual name for the bailiff's agent who sat in a debtor's home to guard the goods. Read the words plainly instead.",
+     "definitionFit": "Whoever possesses a thing is its proprietor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "possession"
+    }
    }
   },
   {
@@ -1190,7 +1381,6 @@
      "definitionFit": "It is Latin for the whole, familiar from the phrase beginning with 'in'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "complete"
     }
@@ -1244,7 +1434,6 @@
      "definitionFit": "Vases like these keep the remains of the cremated, and one gives cricket's Ashes their name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Ashes"
@@ -1260,14 +1449,31 @@
    },
    "length": 4,
    "clue": {
-    "text": "1",
+    "text": "H1!",
     "enumeration": "4"
    },
-   "solution": "SOLE",
-   "annotationWithheld": {
-    "why": "Held as just '1': the clue is cut short or misread, and nothing in it decides between SOLE, LONE, TONE and other words fitting the crossings.",
-    "clue": "1",
-    "recheck": "the page scan is now shown"
+   "solution": "HONE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "rebus",
+     "reading": "H 1",
+     "parts": [
+      {
+       "words": "H1!",
+       "at": 0,
+       "note": "a letter and a figure stand side by side; say the figure as a word"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue looks like the greeting 'Hi!', but the second character is a figure, not a letter. No word defines the answer, which means to sharpen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "H1"
+    }
    }
   },
   {
@@ -1310,7 +1516,6 @@
      "definitionFit": "Pulling a sword from its scabbard is one verb, and the space needed is a noun also meaning a chamber: together, a parlour."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Space"
@@ -1351,7 +1556,6 @@
      "definitionFit": "A man from Edinburgh, say, becomes a lucky charm once 'ma' is placed before him."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "charming"
@@ -1367,14 +1571,37 @@
    },
    "length": 11,
    "clue": {
-    "text": "She rules the waves position?",
+    "text": "She rules the waves",
     "enumeration": "11"
    },
    "solution": "HAIRDRESSER",
-   "annotationWithheld": {
-    "why": "Held as 'She rules the waves position?': the stray 'position?' looks like the tail of 20-across's 'disposition', and no scan confirms this clue's true ending.",
-    "clue": "She rules the waves position?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She rules the waves",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She rules the waves",
+       "at": 0,
+       "note": "the song has Britannia ruling the sea, but waves are also found in a customer's locks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Britannia is mistress of the seas.",
+     "walkthrough": "The song 'Rule, Britannia!' makes her the obvious candidate, but these waves are the permanent kind, set in a salon.",
+     "definitionFit": "She is in charge of the curls and perms in a salon."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "waves"
+    }
    }
   }
  ]
