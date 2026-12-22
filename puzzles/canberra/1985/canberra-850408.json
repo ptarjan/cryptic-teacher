@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -529,10 +530,50 @@
     "enumeration": "5"
    },
    "solution": "INNER",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Some children nicely reared in a certain circle', contains no run of INNER and no other parse of 'Some children nicely reared' gives it; probably an OCR misread that no search recovers.",
-    "clue": "Some children nicely reared in a certain circle",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a certain circle",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "reared",
+       "at": 21,
+       "note": "reared can mean raised or stood up on end, so the run is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "Some",
+         "at": 0,
+         "note": "some means only a part is wanted, so a run is taken from inside the words"
+        }
+       ],
+       "parts": [
+        {
+         "words": "children nicely",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Well-brought-up children belong to a select social set.",
+     "walkthrough": "The circle is not a set of friends but a ring on a target, the one next to the bull's-eye.",
+     "definitionFit": "On an archery or shooting target, this is the name of the ring next to the bull's-eye."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "circle"
+    }
    }
   },
   {

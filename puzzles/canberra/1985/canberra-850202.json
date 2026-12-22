@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -235,10 +236,38 @@
     "enumeration": "8"
    },
    "solution": "NEGATIVE",
-   "annotationWithheld": {
-    "why": "'No members to avenge it?': NEGATIVE is an anagram of 'avenge it', but no clue word signals the anagram ('members to' does not), so the OCR text is likely corrupt",
-    "clue": "No members to avenge it?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "members to",
+       "at": 3,
+       "note": "members are the parts that make up a whole, so the letters are treated as loose parts to be put together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "avenge it",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A family or club has nobody left to take revenge.",
+     "walkthrough": "'No' looks as if it belongs with 'members', but it stands alone. 'Members to' is a loose signal, treating the letters as parts to reassemble.",
+     "definitionFit": "Saying 'no' is giving an answer of refusal or denial, as in 'reply in the ...'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "No"
+    }
    }
   },
   {
