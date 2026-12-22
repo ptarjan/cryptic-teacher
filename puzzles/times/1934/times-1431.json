@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -422,14 +423,36 @@
    },
    "length": 11,
    "clue": {
-    "text": "A case of mixed grind?",
+    "text": "A case of mixed dates",
     "enumeration": "11"
    },
    "solution": "ANACHRONISM",
-   "annotationWithheld": {
-    "why": "Clue held as 'A case of mixed grind?': the OCR has run part of 20-across ('grind') into it, so the word that gave the mixing of times is lost and no parse reaches ANACHRONISM",
-    "clue": "A case of mixed grind?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A case of mixed dates",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A case of mixed dates",
+       "at": 0,
+       "note": "it sounds like a box of assorted fruit, but the dates are on a calendar and have been muddled"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'case' and 'dates' suggest a grocer's box of fruit. Read them as an instance and as points in time.",
+     "definitionFit": "Something placed in the wrong period, such as a clock striking in Julius Caesar, confuses one era with another."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dates"
+    }
    }
   },
   {
@@ -1379,14 +1402,59 @@
    },
    "length": 11,
    "clue": {
-    "text": "Wasteful outside overhead two tramp who has lost a words",
+    "text": "Wasteful outside tramp who has lost a letter",
     "enumeration": "11"
    },
    "solution": "EXTRAVAGANT",
-   "annotationWithheld": {
-    "why": "Clue held as 'Wasteful outside overhead two tramp who has lost a words (11)': the '(two words)' count has been spliced into the clue and the letter the tramp loses is cut off, so EXTRA + VAG(R)ANT cannot be read from the held words",
-    "clue": "Wasteful outside overhead two tramp who has lost a words",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wasteful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "outside",
+       "at": 9,
+       "gives": "EXTRA",
+       "note": "outside, as a prefix, means beyond or not within"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "who has lost a letter",
+         "at": 23,
+         "note": "losing a letter means one character drops out, and the solver must work out which"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tramp",
+         "at": 17,
+         "gives": "VAGRANT",
+         "note": "a tramp is a homeless wanderer"
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spendthrift lingers out of doors with a homeless man whose post has gone missing.",
+     "walkthrough": "The 'letter' is one of the alphabet and not a piece of post. The clue does not say which one goes.",
+     "definitionFit": "Someone wasteful spends far more than is sensible."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "letter"
+    }
    }
   },
   {
