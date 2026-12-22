@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -523,9 +524,9 @@
    },
    "solution": "TRICE",
    "annotationWithheld": {
-    "why": "Clue held as 'He leaves the rice': the wordplay (THE RICE without HE) gives the letters but no word defines the answer, so the clue looks cut short",
+    "why": "The scan prints 'He leaves the rice (5)', exactly as held: 'the rice' without 'he' gives the letters, but no clue word defines the answer as an instant.",
     "clue": "He leaves the rice",
-    "recheck": "the page scan is now shown"
+    "answer": "TRICE"
    }
   },
   {
@@ -954,10 +955,47 @@
     "enumeration": "4"
    },
    "solution": "ROTS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Goes to the bad, and with a car may be dished': 'Goes to the bad' defines the answer, but no reading of 'with a car may be dished' fits (ROTS with A would make ROAST); a word looks misread",
-    "clue": "Goes to the bad, and with a car may be dished",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goes to the bad",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 21,
+       "note": "the clue says what you would have once this extra piece is added, so take that piece away from the longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "may be dished",
+       "at": 32,
+       "gives": "CARROTS",
+       "note": "carrots are a vegetable that may be served up in a dish"
+      },
+      {
+       "words": "a car",
+       "at": 26,
+       "gives": "CAR",
+       "note": "the vehicle is taken letter for letter, with 'a' only introducing it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone falls into bad ways and may come to grief over a motor car.",
+     "walkthrough": "'Dished' suggests ruined, its slang sense, but here it means served at table. The clue tells you what the answer becomes when the vehicle is put in front of it.",
+     "definitionFit": "Food that goes to the bad decays, which is what this verb says."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dished"
+    }
    }
   },
   {
