@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -616,15 +617,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "The police are at the canal; they mean to drag it 0j at eleven o'clock 0",
+    "text": "The police are at the canal; they mean to drag it at eleven o'clock (hidden).",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "AGITATE",
-   "annotationWithheld": {
-    "why": "Held as 'The police are at the canal; they mean to drag it 0j at eleven o'clock 0': AGITATE is hidden in 'drag it at eleven' but OCR junk ('0j', '0') garbles it and no hidden-word indicator or clear definition can be shown",
-    "clue": "The police are at the canal; they mean to drag it 0j at eleven o'clock 0",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "hidden",
+       "at": 69,
+       "note": "hidden says a word is concealed in the run of letters, across the gaps between words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The police are at the canal; they mean to drag it at eleven o'clock",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Officers are about to search a waterway for something sinister.",
+     "walkthrough": "Nothing in the clue defines the word; the label in brackets is the only instruction. Look near the end of the sentence."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -887,15 +909,34 @@
    },
    "length": 9,
    "clue": {
-    "text": "Engineer's term, 21 bad for game to",
+    "text": "Engineer's term, bad for game to be.",
     "enumeration": "9",
     "countFrom": "grid"
    },
    "solution": "UNDERHUNG",
-   "annotationWithheld": {
-    "why": "Held as 'Engineer's term, 21 bad for game to (9)': a stray '21' and a missing word ('to be') garble the second definition beyond an OCR repair",
-    "clue": "Engineer's term, 21 bad for game to",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Engineer's term",
+      "at": 0,
+      "meaning": "in machinery, a part supported from beneath, or a spring slung below its axle"
+     },
+     {
+      "text": "bad for game to be",
+      "at": 17,
+      "meaning": "pheasant or venison left dangling for too short a time in the larder is tough and lacks flavour"
+     }
+    ],
+    "explanation": {
+     "surface": "An engineer has a word for something that spoils a match.",
+     "walkthrough": "'Game' looks like a sport; it is pheasant, venison and the like, which cooks leave suspended for days before eating.",
+     "definitionFit": "Engineers use it of parts slung below their support; meat such as pheasant is poor if not suspended long enough."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "game"
+    }
    }
   },
   {
@@ -1430,10 +1471,40 @@
     "countFrom": "grid"
    },
    "solution": "NOUNS",
-   "annotationWithheld": {
-    "why": "'Here you see in the plural, about a cipher,' ends on a comma with words missing: O (a cipher) inside NUNS, but nothing held gives NUNS or a definition",
-    "clue": "Here you see in the plural, about a cipher,",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 28,
+       "note": "about can mean surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Here you see in the plural",
+       "at": 0,
+       "gives": "NUNS",
+       "note": "the person seen here is the one described in the next clue, 32 across, whose answer is put in the plural"
+      },
+      {
+       "words": "a cipher",
+       "at": 34,
+       "gives": "O",
+       "note": "a cipher is a nought, written O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several things are on view, all to do with a mysterious code.",
+     "walkthrough": "The clue ends on a comma because its sentence runs on into 32 across, which says who is meant. No word defines the result, a part of speech."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cipher"
+    }
    }
   },
   {
