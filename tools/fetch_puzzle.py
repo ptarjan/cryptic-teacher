@@ -3736,12 +3736,16 @@ def index_row_deps(path, row):
     code key (row_cache.VERDICTS), so a rule edit re-makes these rows and no others.
 
     And the puzzle's rows of SOURCE_ANSWER_WRONG (provenance.key_corrected reads them), a
-    folder of shards too."""
+    folder of shards too.
+
+    And the clues of it that solvers picked (solver_pick.picks): a table with new puzzles in it every day,
+    so it is not in the rows' key either (row_cache.VERDICTS)."""
     import row_cache
     import shape_queue
     listed = shape_queue.listed_ids(row["id"])
     return (sidecar_blob(path), row["id"] in puzzle_tags.blogged_ninas(), shim_record.md5(shim_path(path)),
-            answer_rows(row["id"]), listed, row_cache.verdict_code() if listed else None)
+            answer_rows(row["id"]), listed, sorted(solver_pick.picks(row["id"])),
+            row_cache.verdict_code() if listed else None)
 
 
 def index_deps_now():
@@ -3769,7 +3773,7 @@ def index_deps_now():
             side = _SIDECAR_BLOBS.get(rel[:-len(".json")] + blog_store.SUFFIX) or sidecar_blob(path)
         listed = tuple(sorted((listed_by.get(pid) or {}).items()))
         return (side, pid in ninas, shim_md5(f"{stem}.js"), answers.get(pid, []), listed,
-                row_cache.verdict_code() if listed else None)
+                sorted(solver_pick.picks(pid)), row_cache.verdict_code() if listed else None)
     return deps
 
 
@@ -4218,7 +4222,7 @@ def _rows_code():
     # digest instead): a deployed index made by other view code has other views in its rows.
     return (row_cache.code_for("fetch_puzzle", "index_row", {"index_row_deps"}) + "+" + row_cache.verdict_code()
             + "+" + row_cache.code_for("view_digest", "digest_row")
-            + "+" + hashlib.sha1(style_profile.DATA.read_bytes()).hexdigest()[:16])
+            + "".join("+" + hashlib.sha1(f.read_bytes()).hexdigest()[:16] for f in (style_profile.DATA, solver_pick.DATA)))
 
 
 def _git(*args):

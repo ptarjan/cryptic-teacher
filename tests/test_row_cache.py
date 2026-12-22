@@ -387,6 +387,23 @@ try:
 finally:
     shape_queue.listed_ids = real_listed
 
+# The solvers' picks get new puzzles every day: a row carries its own puzzle's in its deps, and the table is no part
+# of the key (all ~111k index rows were made again after each daily ratings commit).
+import solver_pick
+check("the picks are not in the index row's key", [p.name for p in row_cache.keyed_inputs(*IDX)[0] if p == solver_pick.DATA], [])
+check("(they were, but for the deps)", ("solver_pick", "DATA") in code_reach.reach(
+    "fetch_puzzle", idx_roots, opaque=[d for d in opaque if d != "solver_pick.load"]), True)
+real_flat = solver_pick._FLAT.get("flat")
+try:
+    pid, other = few[0].stem, few[1].stem
+    was = [fetch_puzzle.index_row_deps(p, {"id": p.stem}) for p in few[:2]]
+    solver_pick._FLAT["flat"] = {**solver_pick.flatten(solver_pick.load()), pid: {"99-across"}}
+    now = [fetch_puzzle.index_row_deps(p, {"id": p.stem}) for p in few[:2]]
+    check("a new pick re-makes its own puzzle's row and no other", [a != b for a, b in zip(was, now)], [True, False])
+finally:
+    solver_pick._FLAT.clear()
+    solver_pick._FLAT.update({"flat": real_flat} if real_flat is not None else {})
+
 # difficulty.checked(), the rows tools/difficulty_check.py and
 # tools/snitch_report.py read, rates a file as score() and raw() rate it,
 # cold and warm, and carries the fields those reports read off the file.

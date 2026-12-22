@@ -313,7 +313,10 @@ DERIVED = {"build_abbreviations.table": lambda: __import__("build_abbreviations"
 #: verdict_code() to the deps of exactly those rows, so a rule edit re-makes their rows and
 #: leaves every other row as it was (a puzzle with no listed clue has no verdict to change).
 #: row_cache.verdict_code is the machinery that finds that key, not what a row is made of.
-VERDICTS = {("fetch_puzzle", "index_row"): ("shape_queue.verdict", "row_cache.verdict_code")}
+#: solver_pick.load reads the picks, which the daily ratings add puzzles to: index_row_deps carries what the
+#: table says of the row's own puzzle. Keyed on its bytes, all ~111k rows were made again after each daily
+#: commit (120 to 220 s in every job that builds the index, 2026-12-22).
+VERDICTS = {("fetch_puzzle", "index_row"): ("shape_queue.verdict", "row_cache.verdict_code", "solver_pick.load")}
 
 
 #: Maps whose rows carry style_profile.series_hash(id) in their deps, so style_profile.bands
