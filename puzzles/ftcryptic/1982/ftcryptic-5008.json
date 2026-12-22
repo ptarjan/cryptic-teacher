@@ -54,7 +54,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -291,14 +292,32 @@
    },
    "length": 8,
    "clue": {
-    "text": "Assess too 'highly the speed",
+    "text": "Assess too highly the speed at which cricket is played",
     "enumeration": "8"
    },
    "solution": "OVERRATE",
-   "annotationWithheld": {
-    "why": "Held as \"Assess too 'highly the speed\": 'Assess too highly' defines OVERRATE and 'the speed' gives only RATE, so nothing gives OVER unless 'too highly' does two jobs; the stray quote mark suggests the OCR lost words.",
-    "clue": "Assess too 'highly the speed",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Assess too highly",
+      "at": 0,
+      "meaning": "to put a higher value on something than it deserves"
+     },
+     {
+      "text": "the speed at which cricket is played",
+      "at": 18,
+      "meaning": "in cricket, how many sets of six balls a side bowls in an hour"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half is a cricket term: an over is a set of six balls, and the number bowled per hour measures the pace of play.",
+     "definitionFit": "One sense is to judge something better than it is; the other, as two words, is a cricket side's hourly bowling pace."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "speed"
+    }
    }
   },
   {

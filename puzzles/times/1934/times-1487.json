@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -209,14 +210,31 @@
    },
    "length": 7,
    "clue": {
-    "text": "The citizen is liable mony",
+    "text": "The citizen is liable",
     "enumeration": "7"
    },
    "solution": "SUBJECT",
-   "annotationWithheld": {
-    "why": "Clue held as 'The citizen is liable mony (7)': 'mony' is OCR bleed from another clue and cannot be repaired within three letters; the double definition is otherwise The citizen / liable.",
-    "clue": "The citizen is liable mony",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The citizen",
+      "at": 0,
+      "meaning": "a person who lives under a monarch and owes allegiance"
+     },
+     {
+      "text": "liable",
+      "at": 15,
+      "meaning": "likely to be affected by something, as in liable to delays"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as a legal finding against a citizen; the two halves are separate meanings.",
+     "definitionFit": "A Briton is a citizen under the Crown; a train liable to delay is one exposed to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "liable"
+    }
    }
   },
   {
@@ -228,14 +246,36 @@
    },
    "length": 9,
    "clue": {
-    "text": "Home of silverside? ment",
+    "text": "Home of silverside?",
     "enumeration": "9"
    },
    "solution": "ARGENTINE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Home of silverside? ment (9)': 'ment' is a fragment from 17-down's 'ointment' and the clue cannot be read as printed.",
-    "clue": "Home of silverside? ment",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Home of silverside?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Home of silverside?",
+       "at": 0,
+       "note": "silverside is a cut of beef, so its home is a great cattle country, and one whose name comes from the Latin for silver"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Silverside is a British name for a cut of beef from the leg. The country was a leading supplier of beef to Britain, and older usage puts 'the' before its name.",
+     "definitionFit": "The South American republic famous for its beef herds takes its name from the Latin word for silver."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "silverside"
+    }
    }
   },
   {
@@ -565,10 +605,32 @@
     "enumeration": "9"
    },
    "solution": "CELANDINE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Seal and dine (9)': a sounds-like with no definition and no homophone indicator; the full clue appears lost in OCR.",
-    "clue": "Seal and dine",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Seal and",
+       "at": 0,
+       "gives": "CELAN",
+       "note": "said quickly together, these two words make the opening sounds of a wild flower's name"
+      },
+      {
+       "words": "dine",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An instruction to close the envelope and then go in to dinner.",
+     "walkthrough": "The clue has no definition: said quickly, the three words name a yellow spring flower of the buttercup family."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Seal"
+    }
    }
   },
   {
@@ -882,14 +944,38 @@
    },
    "length": 9,
    "clue": {
-    "text": "Contract — for teeth? it",
+    "text": "Contract — for teeth?",
     "enumeration": "9"
    },
    "solution": "INDENTURE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Contract — for teeth? it (9)': the trailing 'it' is OCR debris and the wordplay cannot be read as printed.",
-    "clue": "Contract — for teeth? it",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Contract",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN DENTURE",
+     "parts": [
+      {
+       "words": "for teeth",
+       "at": 11,
+       "note": "false teeth are set in a plate, so this says where such teeth are found"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dentist and patient sign an agreement about some teeth.",
+     "walkthrough": "The question mark warns of a pun: re-divide the legal word and it tells you where false teeth sit.",
+     "definitionFit": "This is a formal sealed agreement, especially the one binding an apprentice to a master."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "teeth"
+    }
    }
   },
   {
@@ -1005,14 +1091,31 @@
    },
    "length": 5,
    "clue": {
-    "text": "Old earthenware London",
+    "text": "Old earthenware horse",
     "enumeration": "5"
    },
    "solution": "CROCK",
-   "annotationWithheld": {
-    "why": "Clue held as 'Old earthenware London (5)': 'London' does no job in the double definition and appears to be OCR bleed.",
-    "clue": "Old earthenware London",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old earthenware",
+      "at": 0,
+      "meaning": "a rather dated word for a pot or jar made of baked clay"
+     },
+     {
+      "text": "horse",
+      "at": 16,
+      "meaning": "a slang name for a broken-down nag"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It looks like one object, an antique pottery horse; the pot and the animal are separate meanings.",
+     "definitionFit": "One is a clay pot, the other a worn-out nag; the same word is used of an old car."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "horse"
+    }
    }
   },
   {
