@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -828,10 +829,40 @@
     "enumeration": "9"
    },
    "solution": "ELEMENTAL",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Tame Ellen ?A ghost might do it'; TAME ELLEN is an anagram of the answer, but no clue word signals the anagram (only the question mark), so the parse has no indicator.",
-    "clue": "Tame Ellen ?A ghost might do it",
-    "recheck": "Anagrams with no signal word are now accepted for this source and year: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A ghost",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might do it",
+       "at": 20,
+       "note": "these words say the letters could produce the required word if set in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tame Ellen",
+       "at": 0,
+       "note": "these are the letters to rearrange"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders how to subdue Ellen, and suggests that a spook could manage it.",
+     "walkthrough": "The second sentence seems to answer the first, with a spook scaring Ellen into behaving. Split it: only its opening two words define the answer.",
+     "definitionFit": "In occult lore this is a spirit, one belonging to earth, air, fire or water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Tame"
+    }
    }
   },
   {
