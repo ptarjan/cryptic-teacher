@@ -68,7 +68,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1354,14 +1355,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "A girl about nineteen seen",
+    "text": "A girl about nineteen seen on a Brazilian dance floor?",
     "enumeration": "6"
    },
    "solution": "MAXIXE",
-   "annotationWithheld": {
-    "why": "'A girl about nineteen seen': MAE about XIX gives MAXIXE, which every crossing confirms, but the clue as held has no word defining a Brazilian dance; it looks cut short after 'seen' or 'seen' is a misread definition.",
-    "clue": "A girl about nineteen seen",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "seen on a Brazilian dance floor",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 7,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A girl",
+       "at": 0,
+       "gives": "MAE",
+       "note": "Mae is a girl's name, as in Mae West"
+      },
+      {
+       "words": "nineteen",
+       "at": 13,
+       "gives": "XIX",
+       "note": "XIX is nineteen in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A teenager is spotted dancing in Rio.",
+     "walkthrough": "'About nineteen' looks like an estimate of the girl's age; it is an instruction, and the number is a Roman one.",
+     "definitionFit": "It is a Brazilian dance for couples, something like a tango or two-step."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
