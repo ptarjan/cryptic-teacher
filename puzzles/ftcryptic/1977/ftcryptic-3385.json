@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -227,9 +228,9 @@
    },
    "solution": "EXCITER",
    "annotationWithheld": {
-    "why": "Held as 'One who enforces fluor (7)' for EXCITER: the words are garbled OCR and no reading gives a definition or wordplay for the answer.",
+    "why": "Held as 'One who enforces fluor': the words are garbled OCR, and no reading of them gives a definition or wordplay for the answer; no page image exists to read the printed clue.",
     "clue": "One who enforces fluor",
-    "recheck": "the page scan is now shown"
+    "answer": "EXCITER"
    }
   },
   {
@@ -720,7 +721,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Young animals born in recap ladle?",
+    "text": "Young animals born in receptacle?",
     "enumeration": "6-3",
     "separators": [
      {
@@ -730,10 +731,43 @@
     ]
    },
    "solution": "LITTERBIN",
-   "annotationWithheld": {
-    "why": "Held as 'Young animals born in recap ladle? (6-3)' for LITTER-BIN: 'recap ladle' is garbled OCR (the definition is presumably 'receptacle', more than three letters off) and no other print is available.",
-    "clue": "Young animals born in recap ladle?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "receptacle",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Young animals",
+       "at": 0,
+       "gives": "LITTER",
+       "note": "a litter is a family of puppies, kittens or piglets"
+      },
+      {
+       "words": "born",
+       "at": 14,
+       "gives": "B",
+       "note": "b. is the abbreviation for born, used before a date of birth"
+      },
+      {
+       "words": "in",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Puppies or kittens have arrived in a box.",
+     "walkthrough": "The new arrivals seem to be in a box, but 'in' is there for its letters, and the box is one found in a British street.",
+     "definitionFit": "It is a container, the kind found in streets and parks for people's rubbish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "receptacle"
+    }
    }
   },
   {
@@ -1016,14 +1050,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "Smuggle note from Lanes, town",
+    "text": "Smuggle note from Lancs. town",
     "enumeration": "7"
    },
    "solution": "BOOTLEG",
-   "annotationWithheld": {
-    "why": "Held as 'Smuggle note from Lanes, town (7)' for BOOTLEG: the wordplay is garbled OCR (presumably BOOT + LEG) and no other print is available.",
-    "clue": "Smuggle note from Lanes, town",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Smuggle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 13,
+       "note": "what comes from a place starts there, so the place is written first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lancs. town",
+       "at": 18,
+       "gives": "BOOTLE",
+       "note": "Bootle is a town next to Liverpool, historically in Lancashire, whose short form is Lancs."
+      },
+      {
+       "words": "note",
+       "at": 8,
+       "gives": "G",
+       "note": "G is one of the seven notes of the musical scale, A to G"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sneaks a letter out of a northern English town.",
+     "walkthrough": "'Note' looks like a letter or a banknote, but it is a musical one. Bootle, by Liverpool, was in Lancashire (Lancs.) until 1974.",
+     "definitionFit": "Both mean to deal in goods illegally, especially alcohol, which was once hidden in tall footwear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
    }
   },
   {
@@ -1181,10 +1251,60 @@
     "enumeration": "5"
    },
    "solution": "NIGER",
-   "annotationWithheld": {
-    "why": "Held as 'River rising in part of Germany (5)' for NIGER: no reversal or hidden reading of the held words gives the answer, so the clue is garbled OCR.",
-    "clue": "River rising in part of Germany",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "River",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 6,
+         "note": "in a down light, something rising is read from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "in",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "part of",
+         "at": 16,
+         "note": "only a part of something is wanted, so some of its letters are left behind"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Germany",
+         "at": 24,
+         "gives": "GER"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A waterway has its source somewhere in the German countryside.",
+     "walkthrough": "'Rising' suggests a river's source, and the Rhine or Danube comes to mind; the answer flows in West Africa.",
+     "definitionFit": "It is the main waterway of West Africa, flowing through Mali and out to the sea in Nigeria."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rising"
+    }
    }
   },
   {

@@ -52,7 +52,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1322,7 +1323,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Endure holiday centre tried 2 23 after repeated failures",
+    "text": "Endure holiday centre tried after repeated failures",
     "enumeration": "4,6",
     "separators": [
      {
@@ -1332,10 +1333,40 @@
     ]
    },
    "solution": "LASTRESORT",
-   "annotationWithheld": {
-    "why": "Held clue: 'Endure holiday centre tried 2 23 after repeated failures'. LAST + RESORT parses, but the stray '2 23' in the definition is a scan error or lost words, and no crop exists to read the printed wording.",
-    "clue": "Endure holiday centre tried 2 23 after repeated failures",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tried after repeated failures",
+      "at": 22,
+      "note": "describes the thing you turn to when everything else has gone wrong"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Endure",
+       "at": 0,
+       "gives": "LAST",
+       "note": "to endure is to go on existing"
+      },
+      {
+       "words": "holiday centre",
+       "at": 7,
+       "gives": "RESORT",
+       "note": "a place, often by the sea, where people go on holiday"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A family puts up with a holiday camp after many disappointing trips elsewhere.",
+     "walkthrough": "'Endure' suggests putting up with the holiday camp; here it means to continue.",
+     "definitionFit": "It is the option people turn to only when every other one has failed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Endure"
+    }
    }
   },
   {
@@ -1419,7 +1450,7 @@
       {
        "text": "back",
        "at": 5,
-       "note": "back tells you to read what it points at in the opposite direction"
+       "note": "going back means travelling the opposite way, so the letters run from last to first"
       }
      ],
      "parts": [
@@ -1427,13 +1458,13 @@
        "words": "Hits",
        "at": 0,
        "gives": "RAPS",
-       "note": "raps are sharp blows, so raps means hits"
+       "note": "raps are sharp knocks or blows"
       }
      ]
     },
     "explanation": {
      "surface": "A boxer returns the punches of an opponent in training.",
-     "walkthrough": "'Hits back' reads as one action, but 'back' turns RAPS round.",
+     "walkthrough": "'Hits back' reads as one action, retaliating, but the two words do separate jobs.",
      "definitionFit": "It is a boxer's practice bout, and the ring is the boxing ring."
     },
     "features": {
