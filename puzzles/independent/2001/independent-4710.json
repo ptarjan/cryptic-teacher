@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -823,15 +824,70 @@
    },
    "length": 10,
    "clue": {
-    "text": "As doctor in charge,",
+    "text": "As doctor in charge, record first of symptoms appearing in muscle",
     "enumeration": "10",
     "countFrom": "grid"
    },
    "solution": "QUADRICEPS",
-   "annotationWithheld": {
-    "why": "The clue is held as 'As doctor in charge,' and stops at the comma: QUA + DR + IC are there, but the words for EPS and the definition (a muscle) are missing, with no scan and no copy found by search.",
-    "clue": "As doctor in charge,",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "muscle",
+      "at": 59
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "As",
+       "at": 0,
+       "gives": "QUA",
+       "note": "qua is a word from Latin meaning 'in the capacity of'"
+      },
+      {
+       "words": "doctor",
+       "at": 3,
+       "gives": "DR"
+      },
+      {
+       "words": "in charge",
+       "at": 10,
+       "gives": "IC"
+      },
+      {
+       "words": "record",
+       "at": 21,
+       "gives": "EP",
+       "note": "an EP is an extended-play record"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first of",
+         "at": 28,
+         "note": "first of asks for only the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "symptoms",
+         "at": 37
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The physician responsible must note the earliest sign of trouble in a patient's muscle.",
+     "walkthrough": "The whole clue reads as one medical instruction, with 'record' as a verb; it is a noun here, a disc.",
+     "definitionFit": "This large group at the front of the thigh straightens the knee."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    }
    }
   },
   {
