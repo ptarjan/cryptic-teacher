@@ -15,8 +15,49 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-22",
+  "check": "20 entries, 36 crossings, 0 conflicts, agrees with the 16 answers the paper printed",
+  "printed": {
+   "1-down": "LOVELACE",
+   "3-down": "REFRIGERATORS",
+   "4-down": "PERMANENTWAYS",
+   "5-down": "BUNKER",
+   "6-down": "HOOD",
+   "7-across": "BOLT",
+   "8-across": "EXECUTOR",
+   "9-across": "TENNER",
+   "10-across": "MIKADO",
+   "11-across": "MAJORGENERALS",
+   "13-across": "PEPPERANDSALT",
+   "14-down": "POINTS",
+   "15-down": "SMELTS",
+   "16-across": "SQUIRT",
+   "18-across": "WEEVIL",
+   "20-across": "TOUT"
+  },
+  "looked": {
+   "12-down": {
+    "answer": "LILLIPUT",
+    "sure": 98,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "QUID",
+    "sure": 99,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "BITTERLY",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +71,42 @@
     "text": "Poet with an apparent liking for finery.",
     "enumeration": "8"
    },
-   "solution": "LOVELACE"
+   "solution": "LOVELACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "an apparent liking for",
+       "at": 10,
+       "gives": "LOVE",
+       "note": "to have a liking for something is to feel love for it"
+      },
+      {
+       "words": "finery",
+       "at": 33,
+       "gives": "LACE",
+       "note": "lace is a delicate trimming worn on fine clothes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet seems to be fond of dressing up in elegant clothes.",
+     "walkthrough": "'Apparent' is a fair warning: the liking shows only in how the surname looks when it is cut in two, and says nothing of the man's taste.",
+     "definitionFit": "Richard Lovelace was a 17th-century Cavalier writer of verse, known for 'To Althea, from Prison'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "liking"
+    }
+   }
   },
   {
    "number": 2,
@@ -43,6 +119,41 @@
    "clue": {
     "text": "This old drink gives one a sharp pain — nothing else.",
     "enumeration": "6"
+   },
+   "solution": "STINGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This old drink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a sharp pain",
+       "at": 25,
+       "gives": "STING",
+       "note": "a sting is a sudden smarting pain, as from a wasp"
+      },
+      {
+       "words": "nothing else",
+       "at": 40,
+       "gives": "O",
+       "note": "nothing is zero, written as the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old-fashioned drink hurts whoever swallows it and does nothing more.",
+     "walkthrough": "'Nothing else' sounds like a dismissive afterthought, but it is a piece of the wordplay: the 'nothing' is a nought added at the end.",
+     "definitionFit": "It is an old word for strong ale, once common in English taverns."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {
@@ -54,10 +165,45 @@
    },
    "length": 13,
    "clue": {
-    "text": "If terror rages in confusion they may, prevent things getting bad.\"",
+    "text": "If terror rages in confusion they may prevent things getting bad.",
     "enumeration": "13"
    },
-   "solution": "REFRIGERATORS"
+   "solution": "REFRIGERATORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "they may prevent things getting bad",
+      "at": 29,
+      "note": "the definition is a clause, with 'they' standing for the plural noun"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in confusion",
+       "at": 16,
+       "note": "things in confusion are out of their proper order, so these letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "If terror rages",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "When panic breaks out, certain people may stop the situation from getting worse.",
+     "walkthrough": "'Getting bad' suggests a riot turning ugly; here it means food going off.",
+     "definitionFit": "Kitchen appliances keep food cold, so it does not go off."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bad"
+    }
+   }
   },
   {
    "number": 4,
@@ -77,7 +223,43 @@
      }
     ]
    },
-   "solution": "PERMANENTWAYS"
+   "solution": "PERMANENTWAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for providing sleepers with a good bed",
+      "at": 14,
+      "note": "sleepers are the beams under railway rails (ties in America), and the bed is the ballast they lie on"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Lasting",
+       "at": 0,
+       "gives": "PERMANENT",
+       "note": "something lasting is permanent"
+      },
+      {
+       "words": "means",
+       "at": 8,
+       "gives": "WAYS",
+       "note": "means are ways of doing something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A durable method of making sure that people sleep comfortably.",
+     "walkthrough": "The sleepers are not people but the timbers under railway lines, called ties in America, and their bed is the layer of stones beneath.",
+     "definitionFit": "A railway's finished track, with its rails, timbers and ballast, is known by this engineering term."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sleepers"
+    }
+   }
   },
   {
    "number": 5,
@@ -91,7 +273,35 @@
     "text": "May suggest a hard job to golfer or stoker.",
     "enumeration": "6"
    },
-   "solution": "BUNKER"
+   "solution": "BUNKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "May suggest a hard job to golfer or stoker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "May suggest a hard job to golfer or stoker",
+       "at": 0,
+       "note": "one word names both a sandy hazard on a golf course and a ship's coal store, and each means toil for the person named"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two very different people, a golfer and a stoker, both face heavy work.",
+     "walkthrough": "Look for a single thing that each of them would dread: one has to play a ball out of it, the other has to shovel coal out of it.",
+     "definitionFit": "A golfer must escape from the sand trap, and a ship's stoker must empty the coal store."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "job"
+    }
+   }
   },
   {
    "number": 6,
@@ -105,7 +315,30 @@
     "text": "Indication of scholastic achievement in a poet.",
     "enumeration": "4"
    },
-   "solution": "HOOD"
+   "solution": "HOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indication of scholastic achievement",
+      "at": 0,
+      "meaning": "part of academic dress, whose colours show the wearer's degree"
+     },
+     {
+      "text": "a poet",
+      "at": 40,
+      "meaning": "Thomas, the 19th-century English writer of 'The Song of the Shirt'"
+     }
+    ],
+    "explanation": {
+     "surface": "A poet shows signs of having done well in his studies.",
+     "walkthrough": "The achievement is worn rather than written: it hangs down the back of a graduate's gown.",
+     "definitionFit": "A graduate's gown carries this coloured cloth, and Thomas Hood wrote 'I remember, I remember'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Indication"
+    }
+   }
   },
   {
    "number": 7,
@@ -119,7 +352,31 @@
     "text": "Just the sort of missile to make one run away.",
     "enumeration": "4"
    },
-   "solution": "BOLT"
+   "solution": "BOLT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just the sort of missile",
+      "at": 0,
+      "meaning": "a short heavy arrow fired from a crossbow"
+     },
+     {
+      "text": "to make one run away",
+      "at": 25,
+      "meaning": "to startle an animal into flight, as a ferret does to a rabbit"
+     }
+    ],
+    "explanation": {
+     "surface": "A missile so frightening that people flee from it.",
+     "walkthrough": "The clue reads as one alarming weapon, but it splits after 'missile' into a noun and a verb.",
+     "definitionFit": "A crossbow fires this short arrow, and as a verb it can mean to drive an animal from its burrow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "missile"
+    }
+   }
   },
   {
    "number": 8,
@@ -130,10 +387,38 @@
    },
    "length": 8,
    "clue": {
-    "text": "He, carries out another's will.",
+    "text": "He carries out another's will.",
     "enumeration": "8"
    },
-   "solution": "EXECUTOR"
+   "solution": "EXECUTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He carries out another's will",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He carries out another's will",
+       "at": 0,
+       "note": "'will' looks like a person's wishes, but it is also the legal document left by someone who has died"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An obedient man does whatever somebody else wants.",
+     "walkthrough": "The will is a legal document, so the man is no servant: he settles a dead person's estate.",
+     "definitionFit": "This person is appointed to see that a dead person's testament is put into effect."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "will"
+    }
+   }
   },
   {
    "number": 9,
@@ -147,7 +432,34 @@
     "text": "10 17 colloquially.",
     "enumeration": "6"
    },
-   "solution": "TENNER"
+   "solution": "TENNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "10 17 colloquially",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "10 17 colloquially",
+       "at": 0,
+       "note": "10 is simply the number, while 17 points to the answer at 17 Down, a slang word for a pound"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two bare numbers seem to be everyday speech for something.",
+     "walkthrough": "The two numbers work differently: '10' is not a reference to 10 Across but a plain quantity, and only '17' sends you to another light.",
+     "definitionFit": "British slang has this name for a banknote worth ten pounds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "10"
+    }
+   }
   },
   {
    "number": 10,
@@ -161,7 +473,34 @@
     "text": "He had original ideas of appropriate punishment.",
     "enumeration": "6"
    },
-   "solution": "MIKADO"
+   "solution": "MIKADO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He had original ideas of appropriate punishment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He had original ideas of appropriate punishment",
+       "at": 0,
+       "note": "a comic opera ruler sings of his object all sublime, to let the punishment fit the crime"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A judge or schoolmaster invents new penalties for wrongdoers.",
+     "walkthrough": "The man is the title character of a Gilbert and Sullivan operetta of 1885, whose song lists comic penalties matched to each offence.",
+     "definitionFit": "Gilbert and Sullivan's Emperor of Japan wants to 'let the punishment fit the crime'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "original"
+    }
+   }
   },
   {
    "number": 11,
@@ -172,10 +511,38 @@
    },
    "length": 13,
    "clue": {
-    "text": "There was one of these in The Pirates of Penzance\" who regarded himself as a model.\"",
+    "text": "There was one of these in \"The Pirates of Penzance\" who regarded himself as a model.",
     "enumeration": "13"
    },
-   "solution": "MAJORGENERALS"
+   "solution": "MAJORGENERALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There was one of these in \"The Pirates of Penzance\" who regarded himself as a model",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There was one of these in \"The Pirates of Penzance\" who regarded himself as a model",
+       "at": 0,
+       "note": "the 'model' recalls a famous patter song, in which an officer calls himself the very model of a modern specimen of his rank"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vain character in a comic opera thinks he could pose for artists.",
+     "walkthrough": "'Model' means a perfect example, not a poser: Stanley boasts of being one in Gilbert and Sullivan's operetta. 'One of these' makes the answer plural.",
+     "definitionFit": "Stanley, in Gilbert and Sullivan's operetta, holds this senior army rank, and the clue asks for the plural."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "model"
+    }
+   }
   },
   {
    "number": 12,
@@ -188,6 +555,35 @@
    "clue": {
     "text": "Not the sort of country to produce a really big man.",
     "enumeration": "8"
+   },
+   "solution": "LILLIPUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the sort of country to produce a really big man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the sort of country to produce a really big man",
+       "at": 0,
+       "note": "'big' is meant in actual height, and the country is a fictional one from an 18th-century satire"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A country is mocked for never producing anyone important.",
+     "walkthrough": "'Big' looks like 'important', but it means tall: this is an island in Swift's 'Gulliver's Travels'.",
+     "definitionFit": "Swift's imaginary island has inhabitants only about six inches tall."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "big"
+    }
    }
   },
   {
@@ -212,7 +608,35 @@
      }
     ]
    },
-   "solution": "PEPPERANDSALT"
+   "solution": "PEPPERANDSALT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Material for more than one season so to speak",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Material for more than one season so to speak",
+       "at": 0,
+       "note": "'season' hints at flavouring food, and the cloth is named after two things that do it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cloth that can be worn both in summer and in winter.",
+     "walkthrough": "'Season' looks like a time of year; 'so to speak' admits the play on seasoning. The material is a cloth flecked with dark and light.",
+     "definitionFit": "The speckled cloth takes its name from the two commonest seasonings on the table."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "season"
+    }
+   }
   },
   {
    "number": 14,
@@ -223,10 +647,38 @@
    },
    "length": 6,
    "clue": {
-    "text": "Often changed at the rai way junction. .",
+    "text": "Often changed at the railway junction.",
     "enumeration": "6"
    },
-   "solution": "POINTS"
+   "solution": "POINTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Often changed at the railway junction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Often changed at the railway junction",
+       "at": 0,
+       "note": "it is not passengers changing trains, but the movable rails that send a train on to another line"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Passengers often switch trains at a busy station.",
+     "walkthrough": "Passengers change at a junction, but so does the track: British railways use this name for what Americans call switches.",
+     "definitionFit": "These movable rails are switched to send trains from one line to another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "changed"
+    }
+   }
   },
   {
    "number": 15,
@@ -240,7 +692,31 @@
     "text": "Extracts metal from fish",
     "enumeration": "6"
    },
-   "solution": "SMELTS"
+   "solution": "SMELTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extracts metal",
+      "at": 0,
+      "meaning": "heats ore in a furnace until the pure substance runs out"
+     },
+     {
+      "text": "fish",
+      "at": 20,
+      "meaning": "small silvery swimmers related to the salmon, here in the plural"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody manages to get metal out of a fish.",
+     "walkthrough": "'Fish' looks singular, but it can be plural too, and here it is.",
+     "definitionFit": "Heating ore to win its metal is one sense, and small silvery food fishes are the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "fish"
+    }
+   }
   },
   {
    "number": 16,
@@ -254,7 +730,30 @@
     "text": "Discharge, an insignificant self-assertive fellow",
     "enumeration": "6"
    },
-   "solution": "SQUIRT"
+   "solution": "SQUIRT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Discharge",
+      "at": 0,
+      "meaning": "to shoot out liquid in a thin jet"
+     },
+     {
+      "text": "an insignificant self-assertive fellow",
+      "at": 11,
+      "meaning": "a contemptuous word for a small or unimportant person who is cheeky"
+     }
+    ],
+    "explanation": {
+     "surface": "An order to sack a pushy little nobody.",
+     "walkthrough": "'Discharge' looks like dismissing an employee, but it is liquid that is being let out.",
+     "definitionFit": "Liquid shot out in a jet is one sense, and an impudent nobody is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Discharge"
+    }
+   }
   },
   {
    "number": 17,
@@ -267,6 +766,31 @@
    "clue": {
     "text": "A pound of tobacco.",
     "enumeration": "4"
+   },
+   "solution": "QUID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A pound",
+      "at": 0,
+      "meaning": "British slang for one pound in money"
+     },
+     {
+      "text": "tobacco",
+      "at": 11,
+      "meaning": "a lump of the leaf cut for chewing"
+     }
+    ],
+    "explanation": {
+     "surface": "A customer asks for a large quantity of tobacco by weight.",
+     "walkthrough": "The pound is money rather than weight, so the phrase has to be cut in two.",
+     "definitionFit": "British slang for one pound sterling is also the word for a piece of chewing tobacco."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pound"
+    }
    }
   },
   {
@@ -278,10 +802,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "The, little creature shows that we come to a bad end.",
+    "text": "The little creature shows that we come to a bad end.",
     "enumeration": "6"
    },
-   "solution": "WEEVIL"
+   "solution": "WEEVIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The little creature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "come to",
+       "at": 34,
+       "note": "to come to something is to arrive at it, so one piece runs up against the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "we",
+       "at": 31
+      },
+      {
+       "words": "a bad end",
+       "at": 42,
+       "gives": "EVIL",
+       "note": "'bad' means evil, and it stands at the end here"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small animal's fate teaches us that we are all doomed.",
+     "walkthrough": "'Come to a bad end' sounds like a moral about our fate, but it describes how the word itself finishes.",
+     "definitionFit": "This small beetle is a pest that eats stored grain and cotton."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "end"
+    }
+   }
   },
   {
    "number": 19,
@@ -294,6 +858,35 @@
    "clue": {
     "text": "How some people might regret prohibition of beer.",
     "enumeration": "8"
+   },
+   "solution": "BITTERLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How some people might regret prohibition of beer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How some people might regret prohibition of beer",
+       "at": 0,
+       "note": "the clue wants an adverb for deep regret, one that starts with the name of a kind of beer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drinkers would be sorry if beer were banned.",
+     "walkthrough": "Bitter is the traditional British pub ale, so the drinkers' resentment has the name of their lost drink inside it.",
+     "definitionFit": "To regret something this way is to do so with deep resentment, and the adverb contains a type of ale."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "How"
+    }
    }
   },
   {
@@ -305,10 +898,34 @@
    },
    "length": 4,
    "clue": {
-    "text": "Entirely. French \"solicitor.\"",
+    "text": "Entirely French \"solicitor.\"",
     "enumeration": "4"
    },
-   "solution": "TOUT"
+   "solution": "TOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Entirely French",
+      "at": 0,
+      "meaning": "the French word for 'entirely' or 'all'"
+     },
+     {
+      "text": "\"solicitor.\"",
+      "at": 16,
+      "meaning": "someone who solicits custom, pestering people to buy"
+     }
+    ],
+    "explanation": {
+     "surface": "A lawyer is French through and through.",
+     "walkthrough": "The quotation marks warn that this solicitor is no lawyer but a person who solicits business. 'Entirely French' asks for the French word, not a nationality.",
+     "definitionFit": "French for 'entirely' is also English for a person who pesters passers-by for custom."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "solicitor"
+    }
+   }
   }
  ]
 }
