@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -30,14 +31,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "Show embarrassment scene?",
+    "text": "Show embarrassment about one being rather obscene?",
     "enumeration": "6"
    },
    "solution": "BLUISH",
-   "annotationWithheld": {
-    "why": "Held as 'Show embarrassment scene? (6)': words are missing in the middle; BLUSH round I needs a container indicator and a word for I, and 'scene?' is probably the end of 'obscene?'.",
-    "clue": "Show embarrassment scene?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rather obscene",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 19,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Show embarrassment",
+       "at": 0,
+       "gives": "BLUSH",
+       "note": "to go red in the face is to show embarrassment"
+      },
+      {
+       "words": "one",
+       "at": 25,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone squirms at having been a little too rude.",
+     "walkthrough": "'About' reads as the cause of the embarrassment; take it as 'around' instead.",
+     "definitionFit": "Risqué jokes and films are called blue, so something slightly indecent has a tinge of that colour."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "about"
+    }
    }
   },
   {

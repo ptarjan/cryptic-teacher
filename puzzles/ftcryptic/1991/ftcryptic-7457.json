@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -90,10 +91,66 @@
     "enumeration": "7"
    },
    "solution": "COCAINE",
-   "annotationWithheld": {
-    "why": "Clue 'Company back home impounds killer drug' as held: CO for 'Company' and CAIN for 'killer' leave a final E that no reading of 'back home' supplies, so the parse is incomplete",
-    "clue": "Company back home impounds killer drug",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drug",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "impounds",
+       "at": 18,
+       "note": "to impound is to shut something in, so the outer letters enclose another piece"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Company",
+         "at": 0,
+         "gives": "CO"
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "back",
+           "at": 8,
+           "note": "the back of a word is its final letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "home",
+           "at": 13
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "killer",
+       "at": 27,
+       "gives": "CAIN",
+       "note": "Cain, who murdered his brother Abel in Genesis, is the crossword's stock killer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A firm returning to its own country seizes a lethal narcotic.",
+     "walkthrough": "'Back home' and 'killer drug' both read as phrases; split each one. The company and the back of 'home' together do the impounding.",
+     "definitionFit": "It is an illegal stimulant made from coca leaves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
