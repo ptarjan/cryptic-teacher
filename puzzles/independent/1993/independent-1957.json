@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1229,14 +1230,62 @@
    },
    "length": 5,
    "clue": {
-    "text": "Flower's rising with nothing 14,903 coming up round it",
+    "text": "Flower's rising with nothing coming up round it",
     "enumeration": "5"
    },
    "solution": "LUPIN",
-   "annotationWithheld": {
-    "why": "Clue as held: \"Flower's rising with nothing 14,903 coming up round it\". The stray figure '14,903' has been run into the clue from elsewhere on the page and no scan exists to read the true text; the wordplay would be UP (rising) in NIL reversed.",
-    "clue": "Flower's rising with nothing 14,903 coming up round it",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round it",
+       "at": 39,
+       "note": "one piece goes on either side of another, enclosing it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "coming up",
+         "at": 29,
+         "note": "in a down answer, coming up means the letters run from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nothing",
+         "at": 21,
+         "gives": "NIL",
+         "note": "nil is nothing, as in a football score"
+        }
+       ]
+      },
+      {
+       "words": "rising",
+       "at": 9,
+       "gives": "UP",
+       "note": "something rising is on its way to a higher place"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bloom is coming up in a bed where nothing else grows.",
+     "walkthrough": "'Rising' looks like the signal to turn something over, but it is a piece in its own right; 'coming up' does the turning.",
+     "definitionFit": "It is a garden plant with tall spikes of blossom."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rising"
+    }
    }
   },
   {
@@ -1314,14 +1363,42 @@
    },
    "length": 5,
    "clue": {
-    "text": "The direction taken by Russian",
+    "text": "The direction taken by Russian Orthodoxy",
     "enumeration": "5"
    },
    "solution": "NORTH",
-   "annotationWithheld": {
-    "why": "Clue as held: \"The direction taken by Russian\". 'direction' defines the answer, but 'taken by Russian' gives no wordplay for NORTH and no second sense; the clue looks misread or cut short, and neither a scan nor a search supplies the missing words.",
-    "clue": "The direction taken by Russian",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The direction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "taken by",
+       "at": 14,
+       "note": "what is taken by something is held inside it, so look within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Russian Orthodoxy",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Eastern church in Russia follows a particular course.",
+     "walkthrough": "The surface asks about church policy; the direction is simply one on a compass.",
+     "definitionFit": "It is one of the four main points of the compass."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "direction"
+    }
    }
   },
   {

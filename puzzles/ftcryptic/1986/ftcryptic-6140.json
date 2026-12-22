@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1153,10 +1154,63 @@
     "enumeration": "7"
    },
    "solution": "TIGRESS",
-   "annotationWithheld": {
-    "why": "Clue as held 'Private backer in lock manufacture-a cat!': GI reversed in TRESS gives the answer, but 'manufacture' has no job; likely OCR garble.",
-    "clue": "Private backer in lock manufacture-a cat!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a cat",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "one piece sits within another, which is split to hold it"
+      },
+      {
+       "text": "manufacture",
+       "at": 23,
+       "note": "to manufacture is to build, so the insertion happens as the outer piece is put together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lock",
+       "at": 18,
+       "gives": "TRESS",
+       "note": "a lock can be a length of hair"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backer",
+         "at": 8,
+         "note": "something that backs goes backwards, so the piece is read from its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Private",
+         "at": 0,
+         "gives": "GI",
+         "note": "a GI is an American private soldier"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A secret investor puts money into a firm that makes locks.",
+     "walkthrough": "The clue reads as business news; the 'private' is a soldier, and the 'lock' grows on a head.",
+     "definitionFit": "She is a big striped feline, the female of her species."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lock"
+    }
    }
   },
   {

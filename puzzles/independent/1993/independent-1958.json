@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -433,14 +434,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "Stick-up at Oxford, say? Get this pitch is detective!",
+    "text": "Stick-up at Oxford, say? Get this detective!",
     "enumeration": "7"
    },
    "solution": "GUMSHOE",
-   "annotationWithheld": {
-    "why": "Held as 'Stick-up at Oxford, say? Get this pitch is detective!': GUM (stick) + SHOE (Oxford, say), but 'Get this pitch is' is garbled OCR with no job in the parse, and no scan or search gives the printed words",
-    "clue": "Stick-up at Oxford, say? Get this pitch is detective!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "detective",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "up at",
+       "at": 6,
+       "note": "in a down answer, the piece that is up at another stands above it, so it comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stick",
+       "at": 0,
+       "gives": "GUM",
+       "note": "to stick something is to glue it"
+      },
+      {
+       "words": "Oxford, say",
+       "at": 12,
+       "gives": "SHOE",
+       "note": "an Oxford is a style of laced footwear, and 'say' marks it as an example"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There has been an armed robbery in the university city, so a sleuth must be called.",
+     "walkthrough": "'Stick-up' reads as a robbery and 'Oxford' as the city; break the first at its hyphen and take the second as something to wear.",
+     "definitionFit": "It is American slang for a private eye, who creeps about on quiet rubber soles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Oxford"
+    }
    }
   },
   {
