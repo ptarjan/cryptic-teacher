@@ -61,7 +61,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -189,10 +190,51 @@
     "enumeration": "9"
    },
    "solution": "NEWDIGATE",
-   "annotationWithheld": {
-    "why": "Parse is ID reversed ('had up') inside NEWGATE, the old London prison, with 'the prize' as definition; 'imprisoned' must be both the container indicator and the only source of NEWGATE.",
-    "clue": "I'd be had up and imprisoned to gain the prize",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the prize",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "imprisoned",
+       "at": 18,
+       "gives": "NEWGATE",
+       "note": "imprisoned means in Newgate, the old London prison"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "be had up",
+         "at": 4,
+         "note": "in a down answer, being had up means running upwards, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I'd",
+         "at": 0,
+         "gives": "ID",
+         "note": "the letters of I'd, without the apostrophe"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A competitor would face arrest and jail in order to win an award.",
+     "walkthrough": "'Had up' suggests a court appearance, but in a down clue it is a direction. The prize is one given at Oxford University for a poem by an undergraduate.",
+     "definitionFit": "This is the name of Oxford University's annual award for undergraduate verse, won by Oscar Wilde among others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
