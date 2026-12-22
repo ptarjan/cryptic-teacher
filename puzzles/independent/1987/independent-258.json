@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -620,10 +621,45 @@
     "enumeration": "5"
    },
    "solution": "IRENE",
-   "annotationWithheld": {
-    "why": "'Woman, in dire need, misses foresight, we hear' holds IRENE in 'dire need', but 'misses foresight, we hear' has no job in any parse found: the clue looks garbled in the OCR copy",
-    "clue": "Woman, in dire need, misses foresight, we hear",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Woman",
+      "at": 0,
+      "meaning": "the answer is a woman's first name"
+     },
+     {
+      "text": "misses foresight, we hear",
+      "at": 21,
+      "meaning": "said aloud, 'misses foresight' resembles 'Mrs Forsyte', a wife in John Galsworthy's novels The Forsyte Saga"
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in tells you to look within the letters of the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dire need",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A desperate woman failed to plan ahead, people say.",
+     "walkthrough": "'Misses foresight, we hear' is a second pointer to the woman: say it and you get 'Mrs Forsyte', the unhappy wife of Soames in Galsworthy's The Forsyte Saga.",
+     "definitionFit": "It is a female first name, and the one borne by Soames's wife in Galsworthy's The Forsyte Saga."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "foresight"
+    }
    }
   },
   {
@@ -946,14 +982,47 @@
    },
    "length": 7,
    "clue": {
-    "text": "Impetus 20",
+    "text": "Impetus has no start in a fold of 20",
     "enumeration": "7"
    },
    "solution": "OMENTUM",
-   "annotationWithheld": {
-    "why": "'Impetus 20' builds the answer only as MOMENTUM less an M, and no clue word signals that deletion: the clue looks cut short in the OCR copy",
-    "clue": "Impetus 20",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a fold of 20",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "has no start",
+       "at": 8,
+       "note": "having no start means a word loses its opening letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Impetus",
+       "at": 0,
+       "gives": "MOMENTUM",
+       "note": "impetus is the driving force that keeps a thing moving"
+      },
+      {
+       "gives": "M"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drive to get going never begins among a flock of twenty.",
+     "walkthrough": "The 20 is the answer to 20 down, not a number, and 'fold' is anatomical, not a sheep pen.",
+     "definitionFit": "It is an anatomical term for a layer of membrane that links the belly's main digestive organ to its neighbours."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fold"
+    }
    }
   },
   {
@@ -1055,14 +1124,56 @@
    },
    "length": 7,
    "clue": {
-    "text": "Den to ment",
+    "text": "Den to live in Polish environment",
     "enumeration": "7"
    },
    "solution": "SHEBEEN",
-   "annotationWithheld": {
-    "why": "'Den to ment' is garbled in the OCR copy: no word after 'Den' makes sense, so no parse can be given",
-    "clue": "Den to ment",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Den",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in tells you that one piece sits within another"
+      },
+      {
+       "text": "environment",
+       "at": 22,
+       "note": "an environment is what surrounds something, so this piece goes on the outside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Polish",
+       "at": 15,
+       "gives": "SHEEN",
+       "note": "polish can mean a shine or gloss on a surface"
+      },
+      {
+       "words": "live",
+       "at": 7,
+       "gives": "BE",
+       "note": "to live is to exist"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody needs a home among the people of Warsaw.",
+     "walkthrough": "'Polish' looks like the nationality; its capital disguises the word for a shine. The answer is an Irish word for an illicit drinking place.",
+     "definitionFit": "It is an unlicensed drinking place, a low haunt of the kind called a drinking den."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Polish"
+    }
    }
   },
   {

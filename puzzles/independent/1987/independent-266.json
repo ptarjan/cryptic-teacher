@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -229,14 +230,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "Politician in charge is",
+    "text": "Politician in charge is character",
     "enumeration": "7"
    },
    "solution": "CALIBRE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Politician in charge is (7)'. LIB inside CARE gives the letters, but the clue is cut short and no word defines the answer.",
-    "clue": "Politician in charge is",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "character",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in tells you that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "charge",
+       "at": 14,
+       "gives": "CARE",
+       "note": "charge can mean custody or keeping, as in a child in someone's charge"
+      },
+      {
+       "words": "Politician",
+       "at": 0,
+       "gives": "LIB",
+       "note": "Lib is short for a Liberal, a member of a British political party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician who has been put in command is quite a personality.",
+     "walkthrough": "'In charge' reads as one phrase about being the boss; split it, and 'charge' is a noun meaning custody.",
+     "definitionFit": "Both words describe a person's quality or moral worth, as in someone of high standing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "charge"
+    }
    }
   },
   {
