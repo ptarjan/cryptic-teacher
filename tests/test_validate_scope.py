@@ -6,8 +6,8 @@
 # spread across cores prints exactly what the serial one does.
 #
 #     python3 tests/test_validate_scope.py
-# Two slices (tests/_slices.py), each comparing half of the sample; the first also has all the rest.
-import _slices; _slices.start(__file__, globals(), slices=2)
+# Three slices (tests/_slices.py): two compare half of the sample each, the third has all the rest.
+import _slices; _slices.start(__file__, globals(), slices=3)
 import ast
 import difflib
 import glob
@@ -25,7 +25,7 @@ import code_facts; code_facts.seed()  # what tools/ code reaches is read from th
 
 src = open("tools/validate_annotations.py", encoding="utf-8").read()
 
-# ci-part: 0
+# ci-part: 2
 
 def decide(changes, new_src=None):
     return v.decide(changes, lambda p: new_src if new_src is not None else src)

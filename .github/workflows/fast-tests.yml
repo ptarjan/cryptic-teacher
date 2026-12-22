@@ -72,11 +72,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3]
+        shard: [0, 1, 2, 3, 4]
     timeout-minutes: 15
     env:
       SHARD: ${{ matrix.shard }}
-      SHARDS: &shards 5   # these and fast-passed
+      SHARDS: &shards 6   # these and fast-passed
     defaults: &offline
       run:
         shell: bash .github/offline.sh {0}
@@ -137,6 +137,19 @@ jobs:
           git -c checkout.workers=0 checkout -q --force -B master refs/remotes/origin/master
           echo "git store: $(du -sm .git/objects | cut -f1)MB; $(git ls-files | wc -l) files in the commit"
           echo "hour=$(date -u +%Y%m%d%H)" >> "$GITHUB_OUTPUT"
+      # Some 40 scripts open a few puzzles by name (tests/light_puzzles.txt). Those not in the store restored above are
+      # fetched, all at once: a second or two, until the hour's store has them.
+      - &light-puzzles
+        name: Have the puzzles the scripts name
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "${TOKEN:-}" | base64 -w0)"
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.extraheader GIT_CONFIG_VALUE_0
+          grep '^/' tests/light_puzzles.txt | git sparse-checkout add --stdin
+          echo "$(find puzzles -type f | wc -l) puzzle file(s) here"
       # What the scripts ask of each tools/ file, and the grids they solve: kept from the last run (tests.yml says how).
       - uses: ./.github/actions/cache-env
       - &light-restores
@@ -235,13 +248,14 @@ jobs:
       contents: read
     timeout-minutes: 20
     env:
-      SHARD: 4
+      SHARD: 5
       SHARDS: *shards
     defaults: *offline
     steps:
       - *early-pip
       - *light-git
       - *light-checkout
+      - *light-puzzles
       - uses: ./.github/actions/cache-env
       - *light-restores
       - *light-setup
@@ -251,8 +265,8 @@ jobs:
       - uses: actions/upload-artifact@v6
         if: ${{ inputs.tier_probe }}
         with:
-          name: tier-probe-4
-          path: ${{ runner.temp }}/passed-4
+          name: tier-probe-5
+          path: ${{ runner.temp }}/passed-5
           retention-days: 1
       # The script is tests-passed's in tests.yml (tests/test_ci_scope.py runs both). One of this job's own that failed
       # has made it red already.
@@ -262,7 +276,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           ME: fast-passed
-          JOBS: 4   # all but this one, a matrix's each (tests/test_ci_scope.py counts them)
+          JOBS: 5   # all but this one, a matrix's each (tests/test_ci_scope.py counts them)
         run: |
           # "<status> <conclusion> <name>" of each job, its newest attempt. GitHub not answering is asked again.
           ask() {

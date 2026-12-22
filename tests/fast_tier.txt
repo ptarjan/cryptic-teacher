@@ -5,6 +5,7 @@
 # tier_probe input, which runs every script without the corpus and lists the
 # ones that pass.
 tests/test_ab_arm.py
+tests/test_abbreviation_notes.py
 tests/test_abbreviations_cache.py
 tests/test_abbreviations_rank.py
 tests/test_acquire_book.py
@@ -14,24 +15,30 @@ tests/test_agreed_spelled.py
 tests/test_alert_claimed.sh
 tests/test_also_wordplay.py
 tests/test_alt_windows_any_paper.py
+tests/test_alteration.py
 tests/test_anagram_fodder.py
 tests/test_anagram_ring.py
 tests/test_andlit_azed.py
 tests/test_ann_layout.py
+tests/test_ann_normalize.py
 tests/test_annotate_audit.py
 tests/test_annotate_bag.py
+tests/test_annotate_disclosure.py
 tests/test_annotate_drafts.py
+tests/test_annotate_filed_rows.py
 tests/test_annotate_ledger.py
 tests/test_annotate_model_shape.py
 tests/test_annotate_note_skeleton.py
 tests/test_annotate_postmortem.sh
 tests/test_annotate_retry.sh
 tests/test_annotate_rows.py
+tests/test_annotation_loss.sh
 tests/test_answer_fill.py
 tests/test_answers_only_replay.py
 tests/test_apart_blocks.py
 tests/test_app_nav.js
 tests/test_apply_blog_answers.py
+tests/test_apply_refusal.py
 tests/test_apply_rule_repairs.py
 tests/test_archive_org_jumbo.py
 tests/test_archive_org_listener.py
@@ -50,11 +57,14 @@ tests/test_barred_grid.py
 tests/test_batch_subject.sh
 tests/test_bg_job.sh
 tests/test_blank_at_write.py
+tests/test_blank_clue_carry.py
 tests/test_block_note_possessive.py
 tests/test_blocks_against_blog.py
 tests/test_blocks_link_word.py
 tests/test_blocks_surplus.py
+tests/test_blog_clues_only.py
 tests/test_blog_deferral.py
+tests/test_blog_facts.sh
 tests/test_blog_facts_incremental.py
 tests/test_blog_facts_skip.py
 tests/test_blog_grade.py
@@ -109,7 +119,9 @@ tests/test_clue_cutoff_recheck.py
 tests/test_clue_cutoff_repeat.py
 tests/test_clue_dated.py
 tests/test_clue_direction.py
+tests/test_clue_index.py
 tests/test_clue_joints_share.py
+tests/test_clue_landing.js
 tests/test_clue_number_residue.py
 tests/test_clue_page_instructions.py
 tests/test_clue_peek.py
@@ -122,6 +134,7 @@ tests/test_clue_shapes.py
 tests/test_clue_text.py
 tests/test_clue_to_mend.py
 tests/test_clue_tokens.js
+tests/test_clues_only.py
 tests/test_code_facts.py
 tests/test_column_break.py
 tests/test_column_top.py
@@ -134,6 +147,7 @@ tests/test_corpus_queue.py
 tests/test_corpus_queue_yield.py
 tests/test_correct_both_clues.py
 tests/test_correction_slot.py
+tests/test_corroborate.py
 tests/test_count_label.py
 tests/test_countless_tail.py
 tests/test_coverage.py
@@ -150,6 +164,7 @@ tests/test_cut_unfiled.py
 tests/test_daily_due.py
 tests/test_daily_units.py
 tests/test_dashes.py
+tests/test_date_numbers.py
 tests/test_decode_backed.py
 tests/test_deferring_reason.py
 tests/test_defined_by_preamble.py
@@ -171,6 +186,7 @@ tests/test_dir_cache_renumbered.py
 tests/test_dir_cache_shared.py
 tests/test_dir_cache_unit_share.py
 tests/test_discard_alert.sh
+tests/test_discard_clue_rows.sh
 tests/test_discard_verdict.sh
 tests/test_dispatch_pages.py
 tests/test_doc_pointers.py
@@ -181,6 +197,8 @@ tests/test_downloads.py
 tests/test_drop_clues_only_twin.py
 tests/test_drop_derived_keys.py
 tests/test_drop_fit_label.py
+tests/test_drop_noop_printed_clue.py
+tests/test_drop_unread_reword.py
 tests/test_durable.sh
 tests/test_early_band_words.py
 tests/test_edge_cut.py
@@ -190,6 +208,7 @@ tests/test_edge_printed.py
 tests/test_edge_run_in.py
 tests/test_edition_queue.py
 tests/test_enjoyment.py
+tests/test_enumeration_separators.py
 tests/test_errata.py
 tests/test_failed_backoff.py
 tests/test_failed_inputs.sh
@@ -247,6 +266,7 @@ tests/test_ft_sol_djvu.py
 tests/test_ft_sol_run_on.py
 tests/test_ft_sol_title.py
 tests/test_full_enums.py
+tests/test_full_reindex_ban.py
 tests/test_furniture_tie.py
 tests/test_furniture_words.py
 tests/test_gale_citation.py
@@ -298,6 +318,7 @@ tests/test_heap_note.py
 tests/test_held_answers_vouched.py
 tests/test_held_clues_reread.py
 tests/test_held_completion.py
+tests/test_held_grid.py
 tests/test_held_pick.py
 tests/test_held_strays.py
 tests/test_held_whole.py
@@ -376,6 +397,7 @@ tests/test_legacy_table.py
 tests/test_lend_pool.py
 tests/test_lesson_checks.py
 tests/test_lettered_lattice.py
+tests/test_light_index.py
 tests/test_light_spec_shared_light.py
 tests/test_link_canberra_reprints.py
 tests/test_link_see_pointers.py
@@ -430,6 +452,7 @@ tests/test_message_leak.py
 tests/test_misdirected_word_spelling.py
 tests/test_misfit_alone.py
 tests/test_misfit_duplicate.py
+tests/test_model_answers.py
 tests/test_model_mends.py
 tests/test_module_version_transitive.py
 tests/test_month_note.py
@@ -453,6 +476,7 @@ tests/test_neighbour_words.py
 tests/test_nice_clue.js
 tests/test_nice_clue.py
 tests/test_nightly_worktree.sh
+tests/test_no_doubled_paper.py
 tests/test_no_noqa.sh
 tests/test_not_due_yield.py
 tests/test_notice_blank.py
@@ -463,6 +487,7 @@ tests/test_numbered_past.py
 tests/test_numberless_any.py
 tests/test_ocr_log.py
 tests/test_ocr_parallel.py
+tests/test_ocr_remote.py
 tests/test_ocr_retry.py
 tests/test_ocr_text_central.py
 tests/test_ocr_vote_checks.py
@@ -474,6 +499,7 @@ tests/test_order_blocker_gone.py
 tests/test_order_placed.py
 tests/test_ort_memo.py
 tests/test_own_lattice.py
+tests/test_own_rows.sh
 tests/test_own_rows_unchanged.py
 tests/test_page_archive.py
 tests/test_page_budget.py
@@ -490,6 +516,7 @@ tests/test_pct.sh
 tests/test_pdf_edition_broken.py
 tests/test_penguin_layout.py
 tests/test_phone_in_clue.py
+tests/test_picture_near.py
 tests/test_pieces_lead.js
 tests/test_placeholder_clues.py
 tests/test_plan_fast.py
@@ -525,14 +552,17 @@ tests/test_progress_file.js
 tests/test_prune_caches.py
 tests/test_public_docs.py
 tests/test_publish_fetched.sh
+tests/test_punctuation.py
 tests/test_push_batch.sh
 tests/test_push_puzzle_commit.sh
 tests/test_push_race.sh
 tests/test_push_silent_fail.sh
 tests/test_puzzle_format.py
+tests/test_puzzle_integrity.py
 tests/test_puzzle_load_offline.js
 tests/test_puzzle_source.py
 tests/test_puzzle_style.py
+tests/test_puzzle_tags.py
 tests/test_puzzle_worker.sh
 tests/test_quarter_bands.py
 tests/test_quick_row.py
@@ -548,15 +578,20 @@ tests/test_read_words_planes.py
 tests/test_reader_gate.js
 tests/test_reason_changes.py
 tests/test_reason_trials.py
+tests/test_reconstruct_budget.py
 tests/test_reconstruct_grid_cli.sh
+tests/test_reconstruct_near.py
+tests/test_redacted_clue.py
 tests/test_redacted_words.py
 tests/test_reference_numbers.py
+tests/test_refetch_curly_apostrophe.py
 tests/test_refetch_noticed.py
 tests/test_refetch_purge.py
 tests/test_reflag.py
 tests/test_refusal_mends.py
 tests/test_refusal_replay.py
 tests/test_refused_held.py
+tests/test_reindex_changed.py
 tests/test_relay.py
 tests/test_renamed_ids.sh
 tests/test_repair_cryptonite.py
@@ -590,6 +625,7 @@ tests/test_running_text_device.py
 tests/test_same_history.sh
 tests/test_same_print.py
 tests/test_scaled_under.py
+tests/test_scan_crop.py
 tests/test_scan_crop_batch.py
 tests/test_scan_crop_gale.py
 tests/test_scan_keys.py
@@ -601,6 +637,7 @@ tests/test_second_look_hook.sh
 tests/test_second_look_lane.sh
 tests/test_security_alert_watch.py
 tests/test_see_clue.py
+tests/test_see_clue_apply.py
 tests/test_see_clue_ladder.js
 tests/test_see_own_text.py
 tests/test_select_note_count.py
@@ -625,9 +662,11 @@ tests/test_shared_requests.py
 tests/test_shear_parallel.py
 tests/test_shim_record.py
 tests/test_shims_wait.py
+tests/test_short_misread_evidence.py
 tests/test_side_ladder.py
 tests/test_sidecar_blob.py
 tests/test_signed_ops.py
+tests/test_sitemaps.py
 tests/test_slices.py
 tests/test_slot_mix.py
 tests/test_small_print.py
@@ -638,6 +677,7 @@ tests/test_sol_over_number.py
 tests/test_solution_after_puzzle.py
 tests/test_solution_far_lag.py
 tests/test_solution_serving.py
+tests/test_solve_feedback.py
 tests/test_solve_misses.py
 tests/test_solve_prompt_cap.py
 tests/test_solve_queue_clues.sh
@@ -720,6 +760,7 @@ tests/test_trove_tall_thumbs.py
 tests/test_twin_claim.py
 tests/test_two_placed.py
 tests/test_two_placed_flagged.py
+tests/test_unclued_printed.py
 tests/test_under_crossing.py
 tests/test_under_overhang.py
 tests/test_unglue_cut.py
@@ -746,6 +787,7 @@ tests/test_walkthrough_follows.py
 tests/test_warm_first.py
 tests/test_wave_width_log.sh
 tests/test_weak_suspect.py
+tests/test_web_clue_proof.py
 tests/test_webpush.js
 tests/test_weekly_loose_title.py
 tests/test_whole_answer_alteration.py
