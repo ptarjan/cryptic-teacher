@@ -78,7 +78,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1172,14 +1173,47 @@
    },
    "length": 7,
    "clue": {
-    "text": "Breathless demand to deliver a in Hampshire",
+    "text": "Breathless demand to deliver in Hampshire",
     "enumeration": "7"
    },
    "solution": "ANDOVER",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Breathless demand to deliver a in Hampshire'. A word is missing after 'a' (a town or place in Hampshire), so the definition is cut; wordplay is HAND OVER less H.",
-    "clue": "Breathless demand to deliver a in Hampshire",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Hampshire",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Breathless",
+       "at": 0,
+       "note": "breath stands for the aspirate, the letter H, so being without it means that letter is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "demand to deliver",
+       "at": 11,
+       "gives": "HANDOVER",
+       "note": "a robber's demand that you deliver the goods is the order to hand over"
+      },
+      {
+       "gives": "H"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone panting insists that goods be brought to a southern English county.",
+     "walkthrough": "'Breathless' takes away the aspirate, the letter sounded with a puff of breath. Hampshire is a county in southern England.",
+     "definitionFit": "It is a market town that lies in the north-west of the county of Hampshire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Breathless"
+    }
    }
   },
   {
