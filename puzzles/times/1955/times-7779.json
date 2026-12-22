@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -87,10 +88,33 @@
     ]
    },
    "solution": "ALECONNER",
-   "annotationWithheld": {
-    "why": "One lancer to inspect the beer (3,6): ALE CONNER is an anagram of ONE LANCER, but no clue word signals the anagram, so its indicator is missing from the clue as held",
-    "clue": "One lancer to inspect the beer .",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to inspect the beer",
+      "at": 11,
+      "note": "the clue gives the job, while the answer is the official who does it"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "One lancer",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single cavalryman is sent to check the drinks.",
+     "walkthrough": "The setter does not say that letters are rearranged; the clue simply sets the soldier to the task.",
+     "definitionFit": "This was a local official appointed to test the quality and measure of ale."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lancer"
+    }
    }
   },
   {
@@ -757,10 +781,33 @@
     "enumeration": "9"
    },
    "solution": "GRIEVANCE",
-   "annotationWithheld": {
-    "why": "Cringe, Eva, here's something to nurse! (9): GRIEVANCE is an anagram of CRINGE EVA, but no clue word signals the anagram, so its indicator is missing from the clue as held",
-    "clue": "Cringe, Eva, here's something to nurse!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "here's something to nurse!",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Cringe, Eva",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Eva is told to cower because there is a patient to look after.",
+     "walkthrough": "'Nurse' suggests a hospital; here it is what you do to a grudge.",
+     "definitionFit": "People nurse a grudge or a sense of wrong, keeping it alive instead of letting it go."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "nurse"
+    }
    }
   },
   {
@@ -776,10 +823,50 @@
     "enumeration": "8"
    },
    "solution": "REVEALED",
-   "annotationWithheld": {
-    "why": "Take irregular leave, being in the red (8): RED around an anagram of LEAVE gives REVEALED, but no clue word defines it ('Take' does not mean revealed), so a definition word is likely misprinted",
-    "clue": "Take irregular leave, being in the red",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "being in",
+       "at": 22,
+       "note": "inside, so one piece is held by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the red",
+       "at": 31,
+       "gives": "RED",
+       "note": "the colour is used as it stands"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Take irregular",
+         "at": 0,
+         "note": "taken in an irregular way, the letters lose their normal order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "leave",
+         "at": 15
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone short of money goes absent without permission.",
+     "walkthrough": "'In the red' means overdrawn, but here the colour is just a word. Every word is wordplay, with nothing to define the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leave"
+    }
    }
   },
   {
@@ -795,9 +882,44 @@
     "enumeration": "6"
    },
    "solution": "REREAD",
-   "annotationWithheld": {
-    "why": "Sappers' double advertisement (6): RE twice plus AD gives REREAD, but no clue word is left to define it",
-    "clue": "Sappers' double advertisement"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "double",
+         "at": 9,
+         "note": "two of the same, so the piece is written twice"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sappers'",
+         "at": 0,
+         "gives": "RE",
+         "note": "sappers are the Royal Engineers, RE, of the British Army"
+        }
+       ]
+      },
+      {
+       "words": "advertisement",
+       "at": 16,
+       "gives": "AD"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Army engineers put out a recruiting poster twice the usual size.",
+     "walkthrough": "'Double' belongs to the soldiers, not to the advertisement. Every word is wordplay; nothing defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "double"
+    }
    }
   },
   {
@@ -854,9 +976,9 @@
    },
    "solution": "MARTHA",
    "annotationWithheld": {
-    "why": "She's enough to spoil the hat as is apparent (6): MAR for spoil is clear, but no reading of the rest gives THA with its indicator, so the clue may be garbled",
+    "why": "The scan prints exactly 'She's enough to spoil the hat as is apparent (6)': MAR is 'spoil' and THA would be HAT rearranged, but then 'spoil' is both the letters and the only anagram signal.",
     "clue": "She's enough to spoil the hat as is apparent",
-    "recheck": "the page scan is now shown"
+    "answer": "MARTHA"
    }
   },
   {
@@ -872,10 +994,32 @@
     "enumeration": "9"
    },
    "solution": "DISPARAGE",
-   "annotationWithheld": {
-    "why": "Belittle G. 1.'s parade (9): DISPARAGE is an anagram of GIS PARADE (the 1 an OCR slip for I), but every word besides Belittle is fodder, so no clue word signals the anagram",
-    "clue": "Belittle G. I.'s parade",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Belittle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "G. I.'s parade",
+       "at": 9,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to sneer at an American soldier's drill.",
+     "walkthrough": "The setter does not say that letters are rearranged; every word after the first is material for the shuffle.",
+     "definitionFit": "To belittle someone is to speak of them slightingly, as if of small worth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "parade"
+    }
    }
   },
   {
@@ -891,9 +1035,52 @@
     "enumeration": "5"
    },
    "solution": "SLASH",
-   "annotationWithheld": {
-    "why": "Faced with an aspirate the girl's confused (5): an anagram of LASS plus H gives SLASH, but no clue word is left to define it",
-    "clue": "Faced with an aspirate the girl's confused"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Faced with",
+       "at": 0,
+       "note": "standing opposite something, so the next piece is put up against this one"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confused",
+         "at": 34,
+         "note": "in a muddle, so the letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the girl's",
+         "at": 23,
+         "gives": "LASS",
+         "note": "a lass is a girl; the 's is short for 'is'"
+        }
+       ]
+      },
+      {
+       "words": "an aspirate",
+       "at": 11,
+       "gives": "H",
+       "note": "an aspirate is the breathed sound of the letter H"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman does not know how to pronounce a breathed sound.",
+     "walkthrough": "Every word is wordplay; nothing in this old Times clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Faced"
+    }
    }
   },
   {

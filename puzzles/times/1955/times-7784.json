@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -456,9 +457,39 @@
     "enumeration": "5"
    },
    "solution": "KABUL",
-   "annotationWithheld": {
-    "why": "'Walk a bull without a wall': WALKABULL less A WALL gives the letters, but no word in the clue defines the Afghan capital",
-    "clue": "Walk a bull without a wall"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 12,
+       "note": "lacking, so some letters are to be taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Walk a bull",
+       "at": 0
+      },
+      {
+       "words": "a wall",
+       "at": 20,
+       "gives": "WALL",
+       "note": "the letters of 'wall' are what goes, in order but not side by side; 'a' is only its article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone leads a farm animal about where there is nothing to fence it in.",
+     "walkthrough": "The letters to remove are scattered through the opening words. Every word is wordplay; nothing tells you that the answer is a capital city."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -926,9 +957,9 @@
    },
    "solution": "ROSTOV",
    "annotationWithheld": {
-    "why": "'Soot is swirling in this Soviet city': SOOT IS has no R or V, so no anagram gives the city; the clue appears garbled in the feed",
+    "why": "The scan prints exactly 'Soot is swirling in this Soviet city (6)': SOOT rearranged gives only the middle OSTO of ROSTOV, and no word of the clue supplies the outer R and V.",
     "clue": "Soot is swirling in this Soviet city",
-    "recheck": "the page scan is now shown"
+    "answer": "ROSTOV"
    }
   },
   {
@@ -1039,9 +1070,32 @@
     "enumeration": "5"
    },
    "solution": "BASER",
-   "annotationWithheld": {
-    "why": "'Broken sabre': SABRE rearranged gives the letters, but no word in the clue defines BASER",
-    "clue": "Broken sabre"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Broken",
+       "at": 0,
+       "note": "something broken is in pieces, so the letters are put together in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sabre",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cavalry sword has snapped.",
+     "walkthrough": "Both words are wordplay; nothing in this old Times clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Broken"
+    }
    }
   },
   {

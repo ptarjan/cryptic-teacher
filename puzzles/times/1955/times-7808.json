@@ -52,7 +52,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -222,14 +223,47 @@
    },
    "length": 7,
    "clue": {
-    "text": "Turned' pro?.A German perhaps",
+    "text": "Turned pro? A German perhaps",
     "enumeration": "7"
    },
    "solution": "ORPHANS",
-   "annotationWithheld": {
-    "why": "Clue as held 'Turned' pro?.A German perhaps': ORP (PRO turned) + HANS (a German) gives ORPHANS, but no word is left to define it; the clue looks cut or garbled",
-    "clue": "Turned' pro?.A German perhaps",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Turned",
+         "at": 0,
+         "note": "something turned faces the other way, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pro",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "words": "A German perhaps",
+       "at": 12,
+       "gives": "HANS",
+       "note": "Hans is a typical German man's name, and 'perhaps' marks it as one example"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether a German has stopped being an amateur.",
+     "walkthrough": "Every word of this old Times clue is wordplay; nothing in it defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Turned"
+    }
    }
   },
   {
@@ -246,9 +280,9 @@
    },
    "solution": "TERMINATE",
    "annotationWithheld": {
-    "why": "Clue as held 'Expression in eight That'll'1l 'stop it': TERM + IN + ATE (sounding like eight) needs a homophone indicator the garbled text does not give",
+    "why": "The scan prints 'Expression in eight? That'll stop it (9)': TERM (expression) + IN + ATE needs ATE heard as 'eight', and no word of the printed clue signals a homophone.",
     "clue": "Expression in eight That'll'1l 'stop it",
-    "recheck": "the page scan is now shown"
+    "answer": "TERMINATE"
    }
   },
   {
@@ -264,10 +298,40 @@
     "enumeration": "5"
    },
    "solution": "RANCH",
-   "annotationWithheld": {
-    "why": "Clue as held 'Doubled to order .': cut short, nothing in it builds or defines RANCH",
-    "clue": "Doubled to order .",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 8,
+       "note": "one thing is brought up to another, so the two pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Doubled",
+       "at": 0,
+       "gives": "RAN",
+       "note": "to double is to go at the double, so the past tense means moved at a run"
+      },
+      {
+       "words": "order",
+       "at": 11,
+       "gives": "CH",
+       "note": "CH stands for Companion of Honour, a British order"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has been made twice as big on request.",
+     "walkthrough": "'Doubled' tempts you to repeat some letters; it is the soldier's verb, to move at the double. Nothing in the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Doubled"
+    }
    }
   },
   {
@@ -374,14 +438,68 @@
    },
    "length": 5,
    "clue": {
-    "text": "9A little, longer and he: might come with us",
+    "text": "A little longer and he might come with us",
     "enumeration": "5"
    },
    "solution": "COMUS",
-   "annotationWithheld": {
-    "why": "Clue as held '9A little, longer and he: might come with us': garbled, with a stray cross-reference; no parse builds COMUS",
-    "clue": "9A little, longer and he: might come with us",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he",
+      "at": 20,
+      "note": "the enchanter of Milton's masque, son of Bacchus and Circe"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 34,
+       "note": "in the company of, so the next word stands alongside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "A little longer",
+         "at": 0,
+         "note": "the finished word would need one more letter to match the phrase, so here a letter is missing"
+        },
+        {
+         "text": "might",
+         "at": 23,
+         "note": "the full phrase is only what could be there, which marks it as conditional"
+        }
+       ],
+       "parts": [
+        {
+         "words": "come",
+         "at": 29
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "us",
+       "at": 39
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "If we wait a short while, a man may join our party.",
+     "walkthrough": "The extension is of the name itself: with one extra E it would read as an invitation to join the speakers. The clue tells you little about who 'he' is.",
+     "definitionFit": "'He' is a male figure, here the revelling sorcerer in Milton's masque of 1634."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "longer"
+    }
    }
   },
   {
@@ -462,9 +580,50 @@
     "enumeration": "9"
    },
    "solution": "UPANISHAD",
-   "annotationWithheld": {
-    "why": "Clue as held 'Piper is swindled after you': U + PAN + IS + HAD builds UPANISHAD, but every word is wordplay and nothing defines the Hindu scripture",
-    "clue": "Piper is swindled after you"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 18,
+       "note": "what is mentioned first in the clue comes later than what follows this word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "you",
+       "at": 24,
+       "gives": "U",
+       "note": "U is the texting and shorthand form of you"
+      },
+      {
+       "words": "Piper",
+       "at": 0,
+       "gives": "PAN",
+       "note": "Pan is the Greek god who plays the pipes"
+      },
+      {
+       "words": "is",
+       "at": 6
+      },
+      {
+       "words": "swindled",
+       "at": 9,
+       "gives": "HAD",
+       "note": "someone cheated has been 'had'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician gets cheated once you have been.",
+     "walkthrough": "Every word is wordplay; nothing in this old Times clue tells you that the answer is a sacred Hindu text."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Piper"
+    }
    }
   },
   {
@@ -778,14 +937,31 @@
    },
    "length": 7,
    "clue": {
-    "text": "A woman takes an aperitif to appetite",
+    "text": "A woman takes an aperitif to … appetite",
     "enumeration": "7"
    },
    "solution": "WHETHER",
-   "annotationWithheld": {
-    "why": "Clue as held 'A woman takes an aperitif to appetite': WHET + HER builds WHETHER, but nothing defines it; the clue looks garbled",
-    "clue": "A woman takes an aperitif to appetite",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "WHET HER",
+     "parts": [
+      {
+       "words": "A woman takes an aperitif to … appetite",
+       "at": 0,
+       "note": "the dots are a gap to fill: a drink before dinner sharpens hunger, and the hunger belongs to the woman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lady has a drink before dinner.",
+     "walkthrough": "The missing words of the sentence, run together, make the entry; nothing in the clue defines it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -998,9 +1174,40 @@
     "enumeration": "5"
    },
    "solution": "LUIGI",
-   "annotationWithheld": {
-    "why": "Clue as held 'Make him a Franco — American service man.': LUI (French for him) + GI builds LUIGI, but no word defines it",
-    "clue": "Make him a Franco — American service man."
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Make",
+       "at": 0,
+       "note": "to make something is to put it together, so the pieces are joined into one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "him a Franco",
+       "at": 5,
+       "gives": "LUI",
+       "note": "the French word for 'him' is lui"
+      },
+      {
+       "words": "American service man",
+       "at": 20,
+       "gives": "GI",
+       "note": "a GI is an American soldier"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is to be turned into a soldier with both French and American ties.",
+     "walkthrough": "'Franco' has to be cut away from 'American': it only says which language 'him' is in. Every word is wordplay, with nothing to define this Italian man's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Franco"
+    }
    }
   },
   {

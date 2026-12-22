@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -73,14 +74,83 @@
    },
    "length": 9,
    "clue": {
-    "text": "Gold's starting to emerge in Clydesdale, e.g.",
+    "text": "Gold's starting to emerge under painting in church in Clydesdale, e.g.",
     "enumeration": "9"
    },
    "solution": "CARTHORSE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Gold's starting to emerge in Clydesdale, e.g.' The wordplay looks like CAR + THOR'S + E ('god's starting to emerge'), but nothing in the held clue gives CAR, so words are missing or garbled.",
-    "clue": "Gold's starting to emerge in Clydesdale, e.g.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clydesdale, e.g.",
+      "at": 54
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "under",
+       "at": 26,
+       "note": "in a down entry what is under something comes later in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 41,
+         "note": "inside, so one piece is held by another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "church",
+         "at": 44,
+         "gives": "CH"
+        },
+        {
+         "words": "painting",
+         "at": 32,
+         "gives": "ART",
+         "note": "painting is a form of art"
+        }
+       ]
+      },
+      {
+       "words": "Gold's",
+       "at": 0,
+       "gives": "ORS",
+       "note": "or is the heraldic word for gold, and the 's adds its own letter"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "starting to",
+         "at": 7,
+         "note": "at the start, so only the opening letter is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "emerge",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gilding begins to show beneath a picture in a Scottish kirk.",
+     "walkthrough": "Clydesdale looks like the Scottish valley where the church stands; it is also a breed.",
+     "definitionFit": "The Clydesdale is a heavy breed used for hauling loads."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Clydesdale"
+    }
    }
   },
   {

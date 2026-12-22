@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -250,7 +251,7 @@
    },
    "length": 14,
    "clue": {
-    "text": "trip by ferry?",
+    "text": "Betraying details of round trip by ferry?",
     "enumeration": "6-8",
     "separators": [
      {
@@ -260,11 +261,29 @@
     ]
    },
    "solution": "DOUBLECROSSING",
-   "annotationWithheld": {
-    "why": "The clue as held is 'trip by ferry? (6-8)', starting in lower case: its opening words, which would hold the definition, are missing. There is no scan and a search for the text found no other print.",
-    "clue": "trip by ferry?",
-    "answer": "DOUBLECROSSING",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Betraying",
+      "at": 0,
+      "meaning": "cheating a partner by secretly working against them"
+     },
+     {
+      "text": "details of round trip by ferry?",
+      "at": 10,
+      "meaning": "a ferry's return journey takes it over the same water twice"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is giving away the particulars of a return journey by boat.",
+     "walkthrough": "'Betraying details' reads as one phrase, leaking information; cut it after the first word and the ferry trip is a second, playful definition.",
+     "definitionFit": "Cheating an accomplice is one sense; the other is literal, since a ferry's return journey goes over the water two times."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Betraying"
+    }
    }
   },
   {
@@ -496,15 +515,50 @@
    },
    "length": 9,
    "clue": {
-    "text": "French pupils",
+    "text": "Snack being consumed by French pupils",
     "enumeration": "9"
    },
    "solution": "ELEVENSES",
-   "annotationWithheld": {
-    "why": "The clue as held is 'French pupils (9)', which gives only ELEVES towards ELEVENSES: the definition and the clue for the remaining letters NSE are missing. There is no scan and a search for the text found no other print.",
-    "clue": "French pupils",
-    "answer": "ELEVENSES",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Snack",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "consumed by",
+       "at": 12,
+       "note": "something consumed is swallowed, so one piece ends up inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "French pupils",
+       "at": 24,
+       "gives": "ELEVES",
+       "note": "élèves is the French word for school pupils"
+      },
+      {
+       "words": "being",
+       "at": 6,
+       "gives": "ENS",
+       "note": "ens is a philosopher's term, from Latin, for an existing thing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Schoolchildren in France are eating a light bite.",
+     "walkthrough": "'Being consumed' looks like a plain passive verb, but 'being' is a noun here: the philosophical term for an entity.",
+     "definitionFit": "It is the British name for a mid-morning break with tea or coffee and a biscuit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "being"
+    }
    }
   },
   {
@@ -516,7 +570,7 @@
    },
    "length": 14,
    "clue": {
-    "text": "person evokes noisy reaction",
+    "text": "Body adornment on funny person evokes noisy reaction",
     "enumeration": "8,6",
     "separators": [
      {
@@ -526,11 +580,45 @@
     ]
    },
    "solution": "PIERCINGSCREAM",
-   "annotationWithheld": {
-    "why": "The clue as held is 'person evokes noisy reaction (8,6)', starting in lower case: the opening words that would give PIERCINGS and CREAM are missing. There is no scan and a search for the text found no other print.",
-    "clue": "person evokes noisy reaction",
-    "answer": "PIERCINGSCREAM",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "noisy reaction",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 15,
+       "note": "in a down entry one piece sits on top of the next, so this joins them in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Body adornment",
+       "at": 0,
+       "gives": "PIERCING",
+       "note": "a stud or ring through the skin is a decoration of this kind"
+      },
+      {
+       "words": "funny person",
+       "at": 18,
+       "gives": "SCREAM",
+       "note": "someone hilarious is informally called a scream"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A comical character's jewellery makes people respond loudly.",
+     "definitionFit": "A shrill, ear-splitting cry is a loud response to a fright."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "funny"
+    }
    }
   },
   {

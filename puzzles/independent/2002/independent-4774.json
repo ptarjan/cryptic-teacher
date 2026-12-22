@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1469,14 +1470,49 @@
    },
    "length": 7,
    "clue": {
-    "text": "User of book keeps one",
+    "text": "User of book keeps one in a more prepared state",
     "enumeration": "7"
    },
    "solution": "READIER",
-   "annotationWithheld": {
-    "why": "Clue held as 'User of book keeps one (7)': the wordplay READER around I gives the answer, but no word defines 'more ready'; the definition appears cut by OCR and no reprint or search gives it.",
-    "clue": "User of book keeps one",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in a more prepared state",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "keeps",
+       "at": 13,
+       "note": "to keep something is to hold it, so one piece is held inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "User of book",
+       "at": 0,
+       "gives": "READER",
+       "note": "a person who uses a book reads it"
+      },
+      {
+       "words": "one",
+       "at": 19,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A library borrower looks after a volume better than others do.",
+     "definitionFit": "Better prepared means closer to being all set to go."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "keeps"
+    }
    }
   },
   {
