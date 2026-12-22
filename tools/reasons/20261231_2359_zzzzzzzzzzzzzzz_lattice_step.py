@@ -10,7 +10,7 @@ Due: the listed pages, where the cached windows gave no edges before and give th
 from fix_reasons import Reason
 
 TEXT = "Gale Sunday Times page whose DOWN columns under the grid went unfound as their pitch drifted, each sought from the one before since"
-REREAD = "2026-12-23T00:00:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-22T16:00:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 PAGES = frozenset("GaleSundayTimes" + d[:4] + "UKEnglish/" + d for d in ("1931-07-19", "1931-07-26", "1937-10-10"))
 
 

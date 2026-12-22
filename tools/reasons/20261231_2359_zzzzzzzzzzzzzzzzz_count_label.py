@@ -8,7 +8,7 @@ reply that the gate itself now takes, against the lines of the page's kept texts
 from fix_reasons import Reason
 
 TEXT = "Page left blank on a clue its close-up read with the count's words label, taken as the count since"
-REREAD = "2026-12-31T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-22T16:00:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):

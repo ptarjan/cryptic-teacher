@@ -10,7 +10,7 @@ makes about 1 in 100 whole, too few for a wider reread. LOST_TEXT keeps its newe
 from fix_reasons import Reason
 
 TEXT = "Page left blank on a clue its VLM and OCR readings print alike under its number, filling it whole since"
-REREAD = "2026-12-31T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-22T16:00:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):

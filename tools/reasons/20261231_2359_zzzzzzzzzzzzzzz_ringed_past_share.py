@@ -15,7 +15,7 @@ probe)."""
 from fix_reasons import Reason
 
 TEXT = "Page refused after its title-quarters window with its ringed window never read, read since with the ringed window reached"
-REREAD = "2026-12-31T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-22T16:00:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):

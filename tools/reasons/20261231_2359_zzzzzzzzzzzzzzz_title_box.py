@@ -10,7 +10,7 @@ scanned again once (the citedApart stamp ends the rescan), and stays due until r
 from fix_reasons import Reason
 
 TEXT = "Gale page whose cryptic grid was joined to the grid printed under it and so never found, the two taken apart since"
-REREAD = "2026-12-31T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-22T16:00:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def rescan(row):

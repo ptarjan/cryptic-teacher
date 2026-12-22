@@ -10,7 +10,7 @@ having no line or band (fa.finder_blind). The note does not say whether that win
 from fix_reasons import Reason
 
 TEXT = "Page left blank on a clue the close-up never found under its heading in four-column print, its band looked for in reading order since"
-REREAD = "2026-12-31T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-22T16:00:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
