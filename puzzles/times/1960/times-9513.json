@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -303,11 +304,33 @@
     "enumeration": "8"
    },
    "solution": "ANTELOPE",
-   "annotationWithheld": {
-    "why": "The scan prints 'One plate of flesh (8)', exactly as held: 'One plate' has the right letters, but no clue word signals an anagram and 'flesh' does not define the animal.",
-    "clue": "One plate of flesh",
-    "answer": "ANTELOPE",
-    "recheck": "Anagrams with no signal word are now accepted for this source and year: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flesh",
+      "at": 13,
+      "note": "a loose, general word for meat, here the meat of one kind of game animal"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "One plate",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner is served a single helping of meat.",
+     "walkthrough": "The definition is very broad: it means meat, and you need the crossing letters to say which animal it comes from.",
+     "definitionFit": "The name of this deer-like animal also serves for its meat, eaten as game."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plate"
+    }
    }
   },
   {
@@ -842,10 +865,33 @@
     "enumeration": "8"
    },
    "solution": "STREPHON",
-   "annotationWithheld": {
-    "why": "Clue held as 'Shorn pet of Arcadia': SHORN PET is an anagram of the answer but no clue word signals the anagram, so the parse needs an indicator the clue does not hold.",
-    "clue": "Shorn pet of Arcadia",
-    "recheck": "Anagrams with no signal word are now accepted for this source and year: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of Arcadia",
+      "at": 10,
+      "note": "says where the character comes from: Arcadia is the ideal countryside of pastoral poetry"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Shorn pet",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tame lamb in an idyllic countryside has lost its fleece.",
+     "walkthrough": "The surface suits him, as he is a shepherd: Sidney's 'Arcadia' has one of this name, and so does Gilbert and Sullivan's 'Iolanthe'.",
+     "definitionFit": "He is a shepherd in pastoral literature, and an Arcadian shepherd in 'Iolanthe'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pet"
+    }
    }
   },
   {
