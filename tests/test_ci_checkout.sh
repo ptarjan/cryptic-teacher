@@ -110,4 +110,52 @@ mkdir -p "$tmp/noref/.git"
 cp -r "$tmp/cold/.git/objects" "$tmp/noref/.git/"
 run "$tmp/noref" "$b"
 
+# The fast tier's checkout (.github/workflows/fast-tests.yml): everything but puzzles/, from nothing and then on the store
+# its job saves, where it must fetch only what the push added; and a git that knows the puzzles' files are not there.
+python3 - "$tmp" <<'EOF'
+import sys, yaml
+jobs = yaml.safe_load(open(".github/workflows/fast-tests.yml"))["jobs"]
+steps = {s.get("name"): s for s in jobs["fast"]["steps"]}
+keep, save, tree = steps["Restore the light git store"], steps["Save the light git store"], steps["Check out all but the puzzles"]
+if keep["with"]["path"] != save["with"]["path"]:
+    sys.exit("test_ci_checkout: the light git store is restored and saved with different paths, so it is never found")
+open(f"{sys.argv[1]}/light.sh", "w").write(tree["run"])
+open(f"{sys.argv[1]}/light-paths", "w").write(keep["with"]["path"])
+EOF
+git -C "$tmp/origin" config uploadpack.allowFilter true
+git -C "$tmp/origin" config uploadpack.allowAnySHA1InWant true
+mkdir -p "$tmp/origin/puzzles/x/2000"
+for i in 1 2 3; do echo "puzzle $i" > "$tmp/origin/puzzles/x/2000/x-$i.json"; done
+g -C "$tmp/origin" add puzzles
+g -C "$tmp/origin" commit -qm "puzzles"
+c=$(git -C "$tmp/origin" rev-parse HEAD)
+echo again >> "$tmp/origin/f1"; echo "puzzle 1, mended" > "$tmp/origin/puzzles/x/2000/x-1.json"
+g -C "$tmp/origin" commit -qam "one of each"
+d=$(git -C "$tmp/origin" rev-parse HEAD)
+light() {  # light <dir> <sha>
+  (cd "$1" && GITHUB_SERVER_URL="file://$tmp" GITHUB_REPOSITORY=origin GITHUB_SHA="$2" TOKEN= GITHUB_OUTPUT="$tmp/light.out" \
+     bash -e "$tmp/light.sh" > "$tmp/light.log" 2>&1) || { cat "$tmp/light.log"; echo "test_ci_checkout: the light checkout failed in $1"; exit 1; }
+  [ "$(git -C "$1" rev-parse HEAD)" = "$2" ] || { echo "test_ci_checkout: $1 is not at $2"; exit 1; }
+  [ ! -e "$1/puzzles" ] || { echo "test_ci_checkout: the light checkout holds puzzles"; exit 1; }
+  [ -z "$(git -C "$1" status --porcelain)" ] || { echo "test_ci_checkout: the light checkout is dirty"; exit 1; }
+  [ "$(git -C "$1" ls-files puzzles | wc -l)" = 3 ] || { echo "test_ci_checkout: the light checkout's git does not know the puzzles"; exit 1; }
+}
+mkdir "$tmp/light1" "$tmp/light2"
+git -C "$tmp/origin" checkout -q "$c"
+light "$tmp/light1" "$c"
+git -C "$tmp/origin" checkout -q master
+while read -r p; do
+  [ -n "$p" ] && [ -e "$tmp/light1/$p" ] || continue
+  mkdir -p "$tmp/light2/$(dirname "$p")"
+  cp -r "$tmp/light1/$p" "$tmp/light2/$p"
+done < "$tmp/light-paths"
+before=$(objects "$tmp/light1")   # the restored store is a copy of it
+light "$tmp/light2" "$d"
+diff -rq --exclude=.git --exclude=puzzles "$tmp/origin" "$tmp/light2" > /dev/null || { echo "test_ci_checkout: the light tree differs from the commit"; exit 1; }
+added=$(( $(objects "$tmp/light2") - before ))
+# The commit, its four trees and the two changed blobs: 7. All of it is ~200.
+[ "$added" -le 9 ] || { echo "test_ci_checkout: the warm light fetch took $added objects, not just the change"; exit 1; }
+grep -q '^hour=[0-9]\{10\}$' "$tmp/light.out" || { echo "test_ci_checkout: the light checkout does not say the hour its store is saved under"; exit 1; }
+[ "$(git -C "$tmp/light2" show HEAD:puzzles/x/2000/x-1.json)" = "puzzle 1, mended" ] || { echo "test_ci_checkout: a changed puzzle did not come with the push"; exit 1; }
+
 echo "test_ci_checkout: all passed"

@@ -195,11 +195,26 @@ check "backlog: larger allowance wins, entries the other side added survive" \
 
 # What is committed: every json-keys file in its one-line-per-key layout, which
 # is what lets the merge and the filter be no-ops on it.
-for f in $(sed -n 's/^\([^#][^ ]*\) .*merge=json-keys.*filter=json-keys.*/\1/p' "$ROOT/.gitattributes"); do
-  for g in $(cd "$ROOT" && ls $f); do   # a shard folder's glob names many files
-    check "$g is one line per key" "$(canonical < "$ROOT/$g")" True
-  done
-done
+# One python reads them all: started afresh for each of the 1,233 files it took a minute.
+held=$(sed -n 's/^\([^#][^ ]*\) .*merge=json-keys.*filter=json-keys.*/\1/p' "$ROOT/.gitattributes" |
+  while read -r f; do (cd "$ROOT" && ls $f); done |   # a shard folder's glob names many files
+  python3 -c 'import json, sys
+from pathlib import Path
+sys.path.insert(0, "tools")
+from json_merge import dump_lines
+for name in sys.stdin.read().split():
+    try:
+        text = (Path(sys.argv[1]) / name).read_text(encoding="utf-8")
+        said = dump_lines(json.loads(text)) == text
+    except (OSError, ValueError) as e:
+        said = f"unreadable:_{e}".replace(" ", "_")
+    print(name, said)' "$ROOT")
+while read -r g said; do
+  check "$g is one line per key" "$said" True
+done <<< "$held"
+check "the files of every json-keys line were read" "$(wc -l <<< "$held" | tr -d ' ')" \
+  "$(sed -n 's/^\([^#][^ ]*\) .*merge=json-keys.*filter=json-keys.*/\1/p' "$ROOT/.gitattributes" |
+    while read -r f; do (cd "$ROOT" && ls $f); done | wc -l | tr -d ' ')"
 
 # A puzzle both nightly jobs annotated (everyman-4172): the update's
 # commit also carried new data, the burn's only its annotation. The rebase

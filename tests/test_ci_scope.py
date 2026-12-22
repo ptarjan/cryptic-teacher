@@ -132,15 +132,22 @@ class Wiring(unittest.TestCase):
         self.assertEqual(shards, list(range(len(shards))))
         self.assertNotIn("max-parallel", test)
 
-    def verdict(self, *answers):
+    #: Each verdict job, by its workflow: it asks for the run's other jobs in its last step.
+    VERDICTS = {"tests.yml": "tests-passed", "fast-tests.yml": "fast-passed"}
+
+    def verdict_step(self, name):
+        import yaml
+        text = (ROOT / ".github/workflows" / name).read_text(encoding="utf-8")
+        return yaml.safe_load(text)["jobs"][self.VERDICTS[name]]["steps"][-1]
+
+    def verdict(self, *answers, name="tests.yml"):
         """The verdict step run on GitHub's list of the run's jobs as `answers` give it, one a time it asks and the last
         for good (None: GitHub does not answer): (exit status, times asked)."""
         import json
         import os
         import subprocess
         import tempfile
-        import yaml
-        step, = yaml.safe_load(self.text)["jobs"]["tests-passed"]["steps"]
+        step = self.verdict_step(name)
         with tempfile.TemporaryDirectory() as tmp:
             at = Path(tmp)
             for i, jobs in enumerate(answers):
@@ -153,35 +160,60 @@ class Wiring(unittest.TestCase):
             for name in ("gh", "sleep"):
                 (at / name).chmod(0o755)
             env = {"PATH": f"{at}:{os.environ['PATH']}", "AT": tmp, "LAST": str(len(answers) - 1),
-                   "JOBS": str(step["env"]["JOBS"]), "GITHUB_REPOSITORY": "o/r", "GITHUB_RUN_ID": "1"}
+                   "JOBS": str(step["env"]["JOBS"]), "ME": step["env"]["ME"], "GITHUB_REPOSITORY": "o/r", "GITHUB_RUN_ID": "1"}
             done = subprocess.run(["bash", "-e", "-c", step["run"]], env=env, capture_output=True, text=True, timeout=60)
             return done.returncode, int((at / "asked").read_text())
 
     def test_the_verdict_waits_for_every_job_and_is_red_unless_all_succeeded(self):
-        count = int(re.search(r"^\s+JOBS: (\d+)", self.text, re.M).group(1))
+        for name, job in self.VERDICTS.items():
+            with self.subTest(name):
+                self.waits_for_all(name, job)
+
+    def waits_for_all(self, name, job):
+        env = self.verdict_step(name)["env"]
+        self.assertEqual(env["ME"], job)
+        count = env["JOBS"]
 
         def jobs(last="success", status="completed", attempt=1):
             return [{"name": f"job {i}", "status": "completed", "conclusion": "success", "run_attempt": 1}
                     for i in range(count - 1)] + [{"name": "job z", "status": status, "conclusion": last, "run_attempt": attempt}]
 
-        me = [{"name": "tests-passed", "status": "in_progress", "conclusion": None, "run_attempt": 1}]
-        self.assertEqual(self.verdict(jobs() + me), (0, 1))
+        def verdict(*answers):
+            return self.verdict(*answers, name=name)
+
+        me = [{"name": job, "status": "in_progress", "conclusion": None, "run_attempt": 1}]
+        self.assertEqual(verdict(jobs() + me), (0, 1))
         for bad in ("failure", "cancelled", "skipped", "timed_out"):
-            self.assertEqual(self.verdict(jobs(bad) + me), (1, 1), bad)
+            self.assertEqual(verdict(jobs(bad) + me), (1, 1), bad)
         # Still running, not listed yet, or no answer: asked again, and the end decides.
         for wait in (jobs(None, "in_progress"), jobs(None, "queued"), jobs()[:-1], None):
-            self.assertEqual(self.verdict(wait, jobs()), (0, 2))
-            self.assertEqual(self.verdict(wait, wait, jobs("failure")), (1, 3))
+            self.assertEqual(verdict(wait, jobs()), (0, 2))
+            self.assertEqual(verdict(wait, wait, jobs("failure")), (1, 3))
         # A job run again counts by its newest attempt.
-        self.assertEqual(self.verdict(jobs("failure") + jobs(attempt=2)[-1:]), (0, 1))
-        self.assertEqual(self.verdict(jobs() + jobs("failure", attempt=2)[-1:]), (1, 1))
-        self.assertIn('.result == "success"', (ROOT / ".github/workflows/fast-tests.yml").read_text(encoding="utf-8"))
+        self.assertEqual(verdict(jobs("failure") + jobs(attempt=2)[-1:]), (0, 1))
+        self.assertEqual(verdict(jobs() + jobs("failure", attempt=2)[-1:]), (1, 1))
+
+    def test_the_fast_verdict_job_is_the_last_shard_and_counts_the_others(self):
+        # It runs its own share of the scripts, so the shard it names must be the one the matrix leaves out.
+        import yaml
+        jobs = yaml.safe_load((ROOT / ".github/workflows/fast-tests.yml").read_text(encoding="utf-8"))["jobs"]
+        self.assertEqual(set(jobs), {"fast", "fast-passed"})
+        others = jobs["fast"]["strategy"]["matrix"]["shard"]
+        self.assertEqual(others, list(range(len(others))))
+        self.assertEqual(jobs["fast-passed"]["env"], {"SHARD": len(others), "SHARDS": len(others) + 1})
+        self.assertEqual(jobs["fast"]["env"]["SHARDS"], len(others) + 1)
+        self.assertEqual(self.verdict_step("fast-tests.yml")["env"]["JOBS"], len(others))
+        # What makes the tree and runs the scripts is the same in both, and nothing lets a red script by.
+        named = lambda job: {s.get("name"): s for s in jobs[job]["steps"]}
+        for step in ("Check out all but the puzzles", "Run this shard's scripts side by side"):
+            self.assertEqual(named("fast")[step], named("fast-passed")[step])
+            self.assertNotIn("continue-on-error", named("fast")[step])
 
     def test_a_verdict_job_reports_on_every_run(self):
         # The red-CI alarm is cleared by the job that went red succeeding: one skipped on a green run
         # leaves it standing, so the condition is always() and nothing narrower.
         workflows = ROOT / ".github/workflows"
-        for name, job in (("tests.yml", "tests-passed"), ("fast-tests.yml", "fast-passed")):
+        for name, job in self.VERDICTS.items():
             text = (workflows / name).read_text(encoding="utf-8")
             body = text[text.index(f"\n  {job}:\n"):]
             self.assertEqual(re.search(r"^    if: (.*)$", body, re.M).group(1), "always()", name)

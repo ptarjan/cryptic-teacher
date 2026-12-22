@@ -31,7 +31,8 @@ def check(name, ok, seen=""):
 
 
 def git(root, *args):
-    subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *args], cwd=root, check=True, capture_output=True)
+    # No upkeep behind the commit: it is detached, and the folder is copied while it still runs.
+    subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "maintenance.auto=false", *args], cwd=root, check=True, capture_output=True)
 
 
 def put(path, text, at=None):

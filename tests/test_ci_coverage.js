@@ -30,7 +30,7 @@
 "use strict";
 const fs = require("fs");
 const path = require("path");
-const { parts, lateSet, SLICED, LATE_SHARDS, CHROME } = require("../tools/ci_shards.js");
+const { deal, shards, parts, lateSet, SLICED, LATE_SHARDS, CHROME } = require("../tools/ci_shards.js");
 const ROOT = path.join(__dirname, "..");
 const WORKFLOWS = path.join(ROOT, ".github/workflows");
 
@@ -168,6 +168,12 @@ fastTier.forEach((f) => {
   assert(!fastSeen.has(f), `tests/fast_tier.txt lists ${f} twice`);
   fastSeen.add(f);
 });
+// The fast jobs are a matrix and the verdict job (tests/test_ci_scope.py holds the count to both): between them they
+// run every script of the list, each slice of a sliced one, once.
+const fastShards = Number((read("fast-tests.yml").match(/^\s*SHARDS: &shards (\d+)/m) || [])[1]);
+const fastWant = deal(fastTier), fastDealt = shards(fastWant, fastShards).flat();
+assert(fastShards > 1 && fastDealt.length === fastWant.length && new Set(fastDealt).size === fastWant.length &&
+  fastWant.every((f) => fastDealt.includes(f)), `the ${fastShards} fast shards run each script of tests/fast_tier.txt once`);
 
 /* --- the shards partition what the globs matched --- */
 // Asserting the splitter is only worth anything while the workflow is the thing
@@ -214,7 +220,7 @@ if (shardIds.length >= 2) {
   Object.entries(SLICED).forEach(([f, n]) => {
     const own = fs.readFileSync(path.join(ROOT, f), "utf8")
       .match(f.endsWith(".js") ? /require\("\.\/_slices\.js"\)\.parts\((\d+)\)/ : f.endsWith(".sh") ? /^parts (\d+)\b/m : /_slices\.start\(__file__, globals\(\)(?:, slices=(\d+))?\)/);
-    assert(files.includes(f) && own && Number(own[1] || 3) === n,
+    assert((files.includes(f) || fastSeen.has(f)) && own && Number(own[1] || 3) === n,
       `tools/ci_shards.js deals ${f} in ${n} slices, and the script cuts itself in ${own && (own[1] || 3)}`);
   });
   // What drives a real Chrome is on shard 0, the one shard on a runner that has it.

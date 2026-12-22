@@ -46,7 +46,6 @@ annotation fails validation) would lose a tracked record with the rest.
 """
 import yield_cpu  # a nice-19 burn's session yields too
 import argparse
-import ast
 import functools
 import hashlib
 import json
@@ -240,15 +239,11 @@ def _module_source(name):
         text = (TOOLS / f"{name}.py").read_bytes()
     except OSError:
         return None, ()
-    deps = set()
+    import code_facts   # each file's imports, kept by its bytes: parsing the 217 modules a check reaches was 2 s of every command
     try:
-        for node in ast.walk(ast.parse(text)):
-            if isinstance(node, ast.Import):
-                deps |= {a.name.split(".")[0] for a in node.names}
-            elif isinstance(node, ast.ImportFrom) and node.module and not node.level:
-                deps.add(node.module.split(".")[0])
+        deps = set(code_facts.facts(TOOLS / f"{name}.py").loads)
     except SyntaxError:
-        pass
+        deps = set()
     return text, tuple(sorted(d for d in deps - {name} if (TOOLS / f"{d}.py").exists()))
 
 
