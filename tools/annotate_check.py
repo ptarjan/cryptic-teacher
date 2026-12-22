@@ -2543,6 +2543,9 @@ def main(argv):
         for m in repairs.MODEL_MENDS:
             if mended_shapes.get(m.name):
                 print(f"{m.said} in {pending.name}: {', '.join(mended_shapes[m.name])}\n")
+        if mended_shapes.get(repairs.IN_NOTE):
+            print(f"notes saying a leaf's words mean being in its letters, given the words \"so it means in "
+                  f"...\" that a bare `ins()` needs, in {pending.name}: {', '.join(mended_shapes[repairs.IN_NOTE])}\n")
         bcd = mend_bare_cryptic_definition(path, pending)
         if bcd:
             print(f"clues whose one `def` is the whole clue and that had no `wp`, given the "

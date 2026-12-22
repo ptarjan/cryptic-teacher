@@ -18,7 +18,7 @@ from validate_shape_ops import (
     CHARADE_IN_CHARADE, NO_INDICATOR, NO_WORD_MARK, CDEF_REPEAT, STORED_ARITY, SPAN_OVERLAP, IN_DEFINITION, LEAF_FOLD,
     REPEATED_SELECTION, SINGLE_LEAF, BARE_IN_CHARADE, ANAGRAM_OF_CONTAINER, ARITY_INS, ARITY_OTHER,
     DEL_SINGLE, IND_IN_LEAF, SCRAMBLED_LEAF, charade_in_charade, unindicated_ops, unindicated_marked_ops, unindicated_op_names,
-    no_signal_hint,
+    no_signal_hint, unindicated_hint,
     cdef_repeats, bad_arity, span_overlaps, span_overlap_text, in_definition, leaf_folds,
     repeated_selections, single_leaf, bare_in_charade, anagram_of_container, arity_ins, arity_other,
     del_single, ind_in_leaf, scrambled_leaves,
@@ -263,7 +263,8 @@ def _route_warnings(tag, ann, clue=None, answer=None, unsignalled=False):
     if k := unindicated_ops(tree, ann):
         bare = sorted(set(unindicated_op_names(tree, ann)))
         out.append(f"{tag}: {k} {NO_INDICATOR}(s) ({', '.join(bare)}): name the indicator word on the op, "
-                   f"or the op is not in the clue" + (no_signal_hint(tree, clue) if unsignalled else ""))
+                   f"or the op is not in the clue" + unindicated_hint(tree, ann)
+                   + (no_signal_hint(tree, clue) if unsignalled else ""))
     if k := unindicated_marked_ops(tree, ann) - unindicated_ops(tree, ann):
         out.append(f"{tag}: {k} {NO_WORD_MARK}(s) ({', '.join(sorted(set(unindicated_op_names(tree, ann, True)) - set(unindicated_op_names(tree, ann))))}): "
                    f"name the indicator word on the op, or the op is not in the clue. A warning for now; "

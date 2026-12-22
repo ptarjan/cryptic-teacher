@@ -28,6 +28,7 @@ import clue_shapes as cs
 import shape_queue
 import shape_suspects as ss
 import validate_annotations as V
+import validate_shape_ops
 import wordplay as W
 from fix_shape_base import walk, leaf, unchecked, _splices
 from fix_shape_leaves import (
@@ -638,6 +639,22 @@ def drop_join_notes(a, old):
         del notes[key]
 
 
+def _in_notes(a, clue):
+    """validate_shape_ops.mend_in_phrase_notes on model-shape `a`: a note saying a bare container's leaf means "in" its letters in
+    other words than the rule reads. Changes a note only, never the `wp`."""
+    wp, notes = a.get("wp"), a.get("notes")
+    if not (isinstance(wp, str) and clue and isinstance(notes, dict)):
+        return False
+    try:
+        return validate_shape_ops.mend_in_phrase_notes(W.parse(wp, clue), notes)
+    except W.WordplayError:
+        return False
+
+
+#: mend_wp's name for _in_notes, which is no MODEL_MENDS entry as it rewrites a note and leaves the wp.
+IN_NOTE = "inPhraseNote"
+
+
 def mend_wp(a, clue, answer, only=None):
     """Rewrite model-shape annotation `a`'s `wp` in place with each MODEL_MENDS mend (or those named in
     `only`) in turn; the names of the mends that changed it."""
@@ -649,6 +666,9 @@ def mend_wp(a, clue, answer, only=None):
         if not (isinstance(wp, str) and clue and answer and all(g in wp for g in m.guard)):
             continue
         try:
+            tree = W.parse(wp, clue)
+            if validate_shape_ops.declared_unsignalled(tree, a.get("notes")):
+                continue
             new = m.transform(W.parse(wp, clue), clue, answer, a)
         except W.WordplayError:
             continue
@@ -657,4 +677,6 @@ def mend_wp(a, clue, answer, only=None):
         a["wp"] = new
         drop_join_notes(a, wp)
         done.append(m.name)
+    if isinstance(a, dict) and (only is None or IN_NOTE in only) and _in_notes(a, clue):
+        done.append(IN_NOTE)
     return done

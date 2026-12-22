@@ -450,26 +450,81 @@ _PLACE = r"(?:in|into|inside|within|aboard)\s+(?:(?:a|an|the|his|her|its|one's|y
 _TURNED = r"\W+(?:up|over|back|round|around|about|down|backwards)\b"
 
 
+def _bare_phrase_leaf(node):
+    """(clue words, letters) of the first part of a bare container or reversal, the leaf whose words may hold
+    the signal themselves, or None where there is no such leaf of two or more letters."""
+    if node.get("op") not in ("container", "reversal") or node.get("indicators"):
+        return None
+    leaf = (node.get("parts") or [None])[0]
+    if not isinstance(leaf, dict) or "op" in leaf or not leaf.get("words"):
+        return None
+    gives = wordplay.letters(leaf.get("gives"))
+    return (leaf["words"], gives) if len(gives) >= 2 else None
+
+
+#: A note saying the leaf's words mean being in something ("means in spectacles", "means put in a ship"),
+#: not merely that a piece goes in ("means put in, so ...") or that something is empty ("means with nothing in").
+_MEANS_IN = re.compile(r"\bmeans\s+(?:put\s+|placed\s+)?(?:in|into|inside|within|aboard)\s+(?!which\b|that\b|nothing\b)[\w']", re.I)
+
+
+def mend_in_phrase_notes(tree, notes):
+    """Where a bare container's first leaf has a note saying its words mean in something and naming the leaf's
+    letters elsewhere ("shipped means put in a ship, an SS"), add the form _phrase_signed reads ("so it means
+    in SS") to that note in `notes` (model shape, keyed by the leaf's words); whether any changed. `tree` is
+    the parsed `wp`. A note that never says "means in", or never names the letters, is left: nothing is added
+    that the note did not already say."""
+    changed = False
+    for node in _walk(tree):
+        found = node.get("op") == "container" and _bare_phrase_leaf(node)
+        note = notes.get(found[0]) if found else None
+        if not isinstance(note, str):
+            continue
+        gives = found[1].upper()
+        said = re.search(r"\b%s%s\b" % (_PLACE, r"\W*".join(gives)), note, re.I)
+        if not said and _MEANS_IN.search(note) and re.search(r"\b%s\b" % gives, note):
+            notes[found[0]] = f"{note.rstrip(' .;')}; so it means in {gives}"
+            changed = True
+    return changed
+
+
+def unindicated_hint(tree, ann=None):
+    """What a bare container's or reversal's noIndicator finding adds: the two ways to file it, naming the leaf."""
+    out = ""
+    for op, short, verb in (("container", "ins", "goes inside"), ("reversal", "rev", "turns")):
+        node = next((n for n in unindicated_op_nodes(tree, ann) if n.get("op") == op), None)
+        if node is None:
+            continue
+        out += (f"; {op}: if a clue word says what {verb}, write `{short}<that word>(...)`, splitting a compound "
+                f"that holds it (\"herein\": `[here]` and `<in>`)")
+        found = _bare_phrase_leaf(node)
+        if found:
+            words, gives = found[0], found[1].upper()
+            means = f"in {gives}" if op == "container" else f"{gives} back"
+            example = "canned = in a tin" if op == "container" else "collapse = keel over"
+            out += (f"; only if {json.dumps(words, ensure_ascii=False)} itself means {means} ({example}), keep "
+                    f"`{short}()` and write its note {{{json.dumps(words, ensure_ascii=False)}: "
+                    f"{json.dumps(f'{words} means {means}', ensure_ascii=False)}}}")
+    return out and out + "; if neither is so, reparse or withhold the clue"
+
+
 def _phrase_signed(tree):
     """ids of bare containers and reversals whose signal is inside what a leaf's clue words mean: "canned" is
     in a TIN, "owing money" is in DEBT, "a glamour girl" is a PIN-up, "collapse" is KEEL over. No clue word is
     left to name as the indicator, so the leaf's own note has to spell the whole phrase ("canned means in a tin")."""
     out = set()
     for node in _walk(tree):
-        if node.get("op") not in ("container", "reversal") or node.get("indicators"):
+        found = _bare_phrase_leaf(node)
+        if not found:
             continue
-        leaf = (node.get("parts") or [None])[0]
-        if not isinstance(leaf, dict) or "op" in leaf or not leaf.get("words"):
-            continue
-        gives = wordplay.letters(leaf.get("gives"))
-        word = r"\W*".join(gives)
+        leaf = node["parts"][0]
+        word = r"\W*".join(found[1])
         rx = r"\b%s%s\b" % (_PLACE, word) if node["op"] == "container" else r"\b%s%s" % (word, _TURNED)
-        if len(gives) >= 2 and re.search(rx, str(leaf.get("note") or ""), re.I):
+        if re.search(rx, str(leaf.get("note") or ""), re.I):
             out.add(id(node))
     return out
 
 
-_NO_SIGNAL = re.compile(r"\b(?:no word (?:in the clue |of the clue )?signals|nothing (?:in the clue )?signals|unsignalled)\b", re.I)
+_NO_SIGNAL = re.compile(r"\b(?:no word (?:in the clue |of the clue )?(?:signals|to signal)|nothing (?:in the clue )?signals|unsignalled)\b", re.I)
 
 
 #: The note that declares an anagram unsignalled, as the grammar (tools/wordplay.py) words it.
@@ -496,6 +551,13 @@ def printed_fodder(tree):
             p = {k: v for k, v in p.items() if k != "gives"} | {"words": words}
         out.append(p)
     return out or None
+
+
+def declared_unsignalled(tree, notes):
+    """Whether model-shape `notes` declare the parsed `tree`, a bare anagram, unsignalled: a rewrite that cuts
+    its fodder leaves an anagram of part of the answer, which the declaration no longer covers."""
+    return (tree.get("op") == "anagram" and not tree.get("indicators") and isinstance(notes, dict)
+            and any(_NO_SIGNAL.search(str(n or "")) for n in notes.values()))
 
 
 def settle_unsignalled(tree):
