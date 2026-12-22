@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -31,7 +32,7 @@
    },
    "length": 13,
    "clue": {
-    "text": "Computer easily cut off?",
+    "text": "Computer easily cut off? No way of identifying lead",
     "enumeration": "8,5",
     "separators": [
      {
@@ -41,11 +42,58 @@
     ]
    },
    "solution": "PRECIOUSMETAL",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Computer easily cut off?' The wordplay is an anagram ('off') of 'Computer' plus 'easily' cut by its last letter, which uses every word, and no word defines the answer; the definition seems to have been lost from the printed clue.",
-    "clue": "Computer easily cut off?",
-    "answer": "PRECIOUSMETAL",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No way of identifying lead",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "off",
+       "at": 20,
+       "note": "off can mean gone bad or not as it should be, so the letters it governs are out of their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Computer",
+       "at": 0
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "cut",
+         "at": 16,
+         "note": "cut means trimmed or shortened, so a letter is lost from the end of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "easily",
+         "at": 9
+        },
+        {
+         "gives": "Y"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A PC is too easily disconnected, and nobody can trace the cable responsible.",
+     "walkthrough": "'Cut off' reads as one phrase about a lost connection, but its two words do separate jobs. 'Lead' suggests a cable; it is the chemical element.",
+     "definitionFit": "Lead is a cheap, common element, so nobody would class it with gold, silver or platinum."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lead"
+    }
    }
   },
   {
@@ -1760,10 +1808,48 @@
    },
    "length": 7,
    "clue": {
-    "enumeration": "7",
-    "missing": true
+    "text": "Boat with rum wrecked? That'll take some beating",
+    "enumeration": "7"
    },
-   "solution": "TAMBOUR"
+   "solution": "TAMBOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That'll take some beating",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wrecked",
+       "at": 14,
+       "note": "wrecked means smashed up, so the letters it governs are broken apart and put together differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Boat",
+       "at": 0
+      },
+      {
+       "words": "rum",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vessel lost with its cargo of spirits is a disaster that will be hard to top.",
+     "walkthrough": "'Take some beating' normally means 'be hard to surpass'; here the beating is literal, done with sticks or hands.",
+     "definitionFit": "It is a kind of drum, an instrument made to be struck repeatedly."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "beating"
+    }
+   }
   },
   {
    "number": 31,
@@ -1774,6 +1860,7 @@
    },
    "length": 13,
    "clue": {
+    "text": "Cave said to have been used by the Romans",
     "enumeration": "4,2,7",
     "separators": [
      {
@@ -1784,10 +1871,37 @@
       "at": 6,
       "mark": ","
      }
-    ],
-    "missing": true
+    ]
    },
-   "solution": "WORDOFWARNING"
+   "solution": "WORDOFWARNING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cave said to have been used by the Romans",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cave said to have been used by the Romans",
+       "at": 0,
+       "note": "'Cave' is not a hollow in the rock but the Latin for 'beware', something a Roman would have said, as in 'cave canem', beware of the dog"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Archaeologists believe that an underground cavern was occupied in ancient times.",
+     "walkthrough": "'Said to have been used' sounds like a guidebook reporting a rumour, but 'said' is literal: this is something spoken. British schoolchildren once called 'cave!' when a teacher approached.",
+     "definitionFit": "'Cave' is Latin for 'beware', so a Roman saying it was alerting somebody to danger."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Cave"
+    }
+   }
   }
  ]
 }
