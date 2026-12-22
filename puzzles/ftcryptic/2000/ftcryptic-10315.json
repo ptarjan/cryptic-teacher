@@ -29,7 +29,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1298,7 +1299,56 @@
     "text": "Animal skin beginning to go off in the compound",
     "enumeration": "5"
    },
-   "solution": "OXIDE"
+   "solution": "OXIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the compound",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Animal",
+       "at": 0,
+       "gives": "OX",
+       "note": "an ox is a farm animal"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "beginning to go off",
+         "at": 12,
+         "note": "if a word's beginning goes off, its opening letter leaves"
+        }
+       ],
+       "parts": [
+        {
+         "words": "skin",
+         "at": 7,
+         "gives": "HIDE",
+         "note": "a hide is the skin of an animal"
+        },
+        {
+         "gives": "H"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pelt lying in an enclosure is starting to rot.",
+     "walkthrough": "'Beginning to go off' sounds like rotting, but it is the beginning that goes. The compound is chemical, not an enclosure.",
+     "definitionFit": "Rust is an example: a chemical substance made of oxygen and another element."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "compound"
+    }
+   }
   },
   {
    "number": 22,

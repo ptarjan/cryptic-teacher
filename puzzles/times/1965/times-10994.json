@@ -54,7 +54,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -99,7 +100,6 @@
      "definitionFit": "A pork pie is both a style of brimmed hat and an edible pastry, so it is the one hat you could eat."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "eat"
@@ -142,7 +142,6 @@
      "definitionFit": "A pointer is a gundog that indicates game, and the Pointers are the two stars of Ursa Major aligned with Polaris."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Two-star"
@@ -204,7 +203,6 @@
      "definitionFit": "A rejoinder is a reply, especially a sharp one."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Answer"
     }
@@ -246,7 +244,6 @@
      "definitionFit": "Pre-decimal British pennies were made of copper, so pence are naturally in copper."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "copperplate"
@@ -299,7 +296,6 @@
      "definitionFit": "Epictetus was a Greek philosopher of the Stoic school."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Stoic"
     }
@@ -341,7 +337,6 @@
      "definitionFit": "A caitiff is an old word for a cowardly, despicable wretch, a fellow of base character."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "base"
@@ -357,14 +352,63 @@
    },
    "length": 5,
    "clue": {
-    "text": "Resin in an Italian 23 river rising in a French lake",
+    "text": "Resin in an Italian river rising in a French lake",
     "enumeration": "5"
    },
    "solution": "COPAL",
-   "annotationWithheld": {
-    "why": "Resin in an Italian 23 river rising in a French lake: the held clue carries a stray '23', and the parse rev(PO inside LAC) needs 'rising' to turn the whole container though it stands between its pieces, which the reversal-split rule refuses",
-    "clue": "Resin in an Italian 23 river rising in a French lake",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Resin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "rising",
+       "at": 26,
+       "note": "in a down clue, rising means the letters run from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 33,
+         "pick": 2,
+         "note": "one piece sits within the other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a French lake",
+         "at": 36,
+         "gives": "LAC",
+         "note": "lac is the French word for a lake"
+        },
+        {
+         "words": "an Italian river",
+         "at": 9,
+         "gives": "PO",
+         "note": "the Po is the longest river in Italy"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sticky resin floats in a river that starts in a lake in France.",
+     "walkthrough": "'Rising' reads as where the river has its source. In a down clue it means going upwards, and here it turns the lake as well as the river.",
+     "definitionFit": "This is a hard substance from tropical trees, used in making varnish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rising"
+    }
    }
   },
   {
@@ -426,7 +470,6 @@
      "definitionFit": "Being unable to pay one's debts is the state of a penniless person."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "upset"
     }
@@ -468,7 +511,6 @@
      "definitionFit": "In legal usage the verb means to take effect or operate for someone's benefit."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -523,7 +565,6 @@
      "definitionFit": "A freshet is a rush of fresh water, as from melting snow or heavy rain."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "quick"
     }
@@ -565,7 +606,6 @@
      "definitionFit": "The dated oath 'honest Injun' pairs the word with honesty, and it begins the legal term for a court order."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -630,7 +670,6 @@
      "definitionFit": "An imposture is a deception or pretence, the act of a fraudster."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "turn"
     }
@@ -686,7 +725,6 @@
      "definitionFit": "Tridental is the adjective from the three-pronged fork, so it describes something resembling that tool."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -727,7 +765,6 @@
      "definitionFit": "A leech is a small bloodsucking worm once used by physicians for bloodletting."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "bleeder"
@@ -770,7 +807,6 @@
      "definitionFit": "Rydal, in Cumbria, was where Wordsworth lived at Rydal Mount, a modest seat of poetry."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -811,7 +847,6 @@
      "definitionFit": "The proverb names this tradesman as the one whom love, Cupid with his bow, laughs at."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -859,7 +894,6 @@
      "definitionFit": "Simon Tappertit is a character in Dickens's novel Barnaby Rudge, so the forename identifies him."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "wheel"
     }
@@ -925,7 +959,6 @@
      "definitionFit": "A tabulator is a machine, or typewriter key, for arranging data in columns."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -972,7 +1005,6 @@
      "definitionFit": "Cases are scandals or legal affairs, and those concerning cards are about gambling."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -1014,7 +1046,6 @@
      "definitionFit": "A croaker is a person who grumbles and predicts disaster, croaking like a raven."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -1064,7 +1095,6 @@
      "definitionFit": "The Tiber is the river flowing through Rome."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1111,7 +1141,6 @@
      "definitionFit": "The red hand is the heraldic symbol of Ulster, the northern Irish province."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -1153,7 +1182,6 @@
      "definitionFit": "An oasis is a fertile spot in a desert, the setting for the poem's wilderness meal."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1200,7 +1228,6 @@
      "definitionFit": "Sitta is the scientific genus name of the nuthatches, small climbing songbirds."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1234,7 +1261,6 @@
      "definitionFit": "To chisel is slang for to cheat, and carving with a chisel is how a sculptor shapes stone."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -1276,7 +1302,6 @@
      "definitionFit": "In Carroll's parody poem the crocodile spreads its sharp curved nails to welcome little fishes."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1317,7 +1342,6 @@
      "definitionFit": "Ergot is a fungal disease of rye and other cereals, causing poisonous dark growths in the ears."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1367,7 +1391,6 @@
      "definitionFit": "A kittiwake is a small gull of northern seas."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "bird"
@@ -1410,7 +1433,6 @@
      "definitionFit": "The Almanach de Gotha catalogued the highest-ranking aristocratic families, the social elite."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -1450,7 +1472,6 @@
      "definitionFit": "A river's straight sections are called by the same word as the verb for extending to touch."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1490,7 +1511,6 @@
      "definitionFit": "A tutor gives private coaching, so to be taught that way is to have had a private teacher."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }

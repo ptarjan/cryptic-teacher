@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -262,7 +263,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "ill: quart drunk",
+    "text": "Alcoholic drink makes Mo ill: quart drunk",
     "enumeration": "4,6",
     "separators": [
      {
@@ -272,10 +273,47 @@
     ]
    },
    "solution": "MALTLIQUOR",
-   "annotationWithheld": {
-    "why": "Clue held as 'ill: quart drunk (4,6)': the opening words are missing; ILLQUART is only eight of the ten letters, so the M and O pieces and the definition are lost.",
-    "clue": "ill: quart drunk",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Alcoholic drink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "drunk",
+       "at": 36,
+       "note": "someone drunk is unsteady and disorderly, so the letters lose their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mo",
+       "at": 22
+      },
+      {
+       "words": "ill",
+       "at": 25
+      },
+      {
+       "words": "quart",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mo feels sick after downing two pints of something strong.",
+     "walkthrough": "'Drunk' reads as what happened to the quart, a measure of two pints.",
+     "definitionFit": "It is a strong beer brewed from fermented barley, sold chiefly in America."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "drunk"
+    }
    }
   },
   {
@@ -540,7 +578,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "is something conductor should do",
+    "text": "Maintain prison sentence is something conductor should do",
     "enumeration": "4,4",
     "separators": [
      {
@@ -550,10 +588,39 @@
     ]
    },
    "solution": "KEEPTIME",
-   "annotationWithheld": {
-    "why": "Clue held as 'is something conductor should do (4,4)': the opening words, holding the wordplay or the first definition, are missing.",
-    "clue": "is something conductor should do",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "something conductor should do",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Maintain",
+       "at": 0,
+       "gives": "KEEP",
+       "note": "to keep something up is to maintain it"
+      },
+      {
+       "words": "prison sentence",
+       "at": 9,
+       "gives": "TIME",
+       "note": "time is slang for a prison sentence, as in 'doing time'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A conductor is told to uphold a jail term.",
+     "walkthrough": "The conductor is the one with a baton in front of an orchestra, not one on a bus or upholding a court's ruling.",
+     "definitionFit": "The person with the baton has to hold a steady beat for the orchestra."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sentence"
+    }
    }
   },
   {
@@ -1219,10 +1286,64 @@
     ]
    },
    "solution": "INTRAY",
-   "annotationWithheld": {
-    "why": "Clue held as 'Things to be dealt with by leaderless party, possibly (2-4)': (P)ARTY rearranged gives TRAY, but no word supplies IN; 'by' may be an OCR misread, unconfirmed.",
-    "clue": "Things to be dealt with by leaderless party, possibly",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Things to be dealt with",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "by",
+       "at": 24,
+       "gives": "IN",
+       "note": "by and in can swap, as in 'by doing so' and 'in doing so'"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "possibly",
+         "at": 45,
+         "note": "possibly suggests another arrangement the letters could take"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "leaderless",
+           "at": 27,
+           "note": "without a leader, a word loses its opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "party",
+           "at": 38
+          },
+          {
+           "gives": "P"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A political party with nobody in charge faces a list of problems.",
+     "walkthrough": "'Dealt with by' reads as one phrase; the definition stops before 'by', which has its own small job.",
+     "definitionFit": "Paperwork awaiting attention sits in this desk container, whose name also covers its contents."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "party"
+    }
    }
   },
   {

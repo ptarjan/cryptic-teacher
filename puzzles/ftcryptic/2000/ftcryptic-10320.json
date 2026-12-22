@@ -57,7 +57,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1159,14 +1160,67 @@
    },
    "length": 8,
    "clue": {
-    "text": "Footballers' coach leaves one out",
+    "text": "Footballers' coach only leaves one out",
     "enumeration": "8"
    },
    "solution": "TRANMERE",
-   "annotationWithheld": {
-    "why": "Footballers' coach leaves one out: the answer is a best fit, Tranmere (Rovers), with TRAIN (coach) losing I (one) for TRAN, but no words as held give MERE; the clue looks cut short",
-    "clue": "Footballers' coach leaves one out",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Footballers'",
+      "at": 0,
+      "note": "the name of the club stands for its players"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "leaves",
+         "at": 24,
+         "note": "what leaves a word is no longer in it"
+        },
+        {
+         "text": "out",
+         "at": 35,
+         "note": "out says that something is not kept in"
+        }
+       ],
+       "parts": [
+        {
+         "words": "coach",
+         "at": 13,
+         "gives": "TRAIN",
+         "note": "to train is to coach, as with a sports team"
+        },
+        {
+         "words": "one",
+         "at": 31,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      },
+      {
+       "words": "only",
+       "at": 19,
+       "gives": "MERE",
+       "note": "mere means only, as in 'a mere child'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A team's coach drops just one player from the side.",
+     "walkthrough": "The team is Tranmere Rovers, from Birkenhead, across the River Mersey from Liverpool. 'Coach' is a verb here, not the person in charge.",
+     "definitionFit": "Rovers of this name are a football club from Birkenhead, in north-west England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coach"
+    }
    }
   },
   {
