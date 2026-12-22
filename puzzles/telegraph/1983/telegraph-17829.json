@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1235,14 +1236,76 @@
    },
    "length": 6,
    "clue": {
-    "text": "Such mental pictures when ether first",
+    "text": "Such mental pictures when I'm given gas mixed with ether first",
     "enumeration": "6"
    },
    "solution": "IMAGES",
-   "annotationWithheld": {
-    "why": "clue as held: 'Such mental pictures when ether first' gives no parse for IMAGES; the wording looks garbled by OCR and no source gives the correct text",
-    "clue": "Such mental pictures when ether first",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such mental pictures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "given",
+       "at": 30,
+       "note": "given means supplied with, so what follows is added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I'm",
+       "at": 26,
+       "gives": "IM",
+       "note": "the letters of I'm without its apostrophe"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixed with",
+         "at": 40,
+         "note": "mixed with means stirred together, so the letters are blended into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gas",
+         "at": 36
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "first",
+           "at": 57,
+           "note": "first asks for the opening letter only"
+          }
+         ],
+         "parts": [
+          {
+           "words": "ether",
+           "at": 51
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient under anaesthetic sees visions in the operating theatre.",
+     "walkthrough": "The gas and ether belong to the surface's operating theatre; only one letter of the ether is used.",
+     "definitionFit": "The pictures in the mind's eye are what the imagination forms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
    }
   },
   {

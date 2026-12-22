@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -739,7 +740,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Eve a bespectacled monarch who likes touring around",
+    "text": "Eye a bespectacled monarch who likes touring around",
     "enumeration": "4,4",
     "separators": [
      {
@@ -749,10 +750,58 @@
     ]
    },
    "solution": "LOOKOVER",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Eve a bespectacled monarch who likes touring around', is garbled OCR (perhaps 'Eye, as...'); no reprint or search gives the printed wording, so no parse for LOOK OVER can be shown.",
-    "clue": "Eve a bespectacled monarch who likes touring around",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eye",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "touring around",
+       "at": 37,
+       "note": "to tour around something is to travel round the outside of it, so one part encloses the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "who likes",
+       "at": 27,
+       "gives": "LOVER",
+       "note": "someone who likes a thing is a lover of it"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a bespectacled",
+         "at": 4,
+         "gives": "OO",
+         "note": "a pair of spectacles looks like two letter Os side by side"
+        },
+        {
+         "words": "monarch",
+         "at": 19,
+         "gives": "K",
+         "note": "K is the abbreviation for king"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone ogles a king in glasses who enjoys travelling about.",
+     "walkthrough": "The spectacles are a picture, two round lenses, and they come before the king rather than sitting on him.",
+     "definitionFit": "To eye something is to inspect it or run your gaze across it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "touring"
+    }
    }
   },
   {
@@ -910,9 +959,9 @@
    },
    "solution": "ALGEBRA",
    "annotationWithheld": {
-    "why": "Clue as held, 'Garble a branch of mathematics': ALGEBRA is an anagram of GARBLE A, but no other word signals the anagram, so 'Garble' would be fodder and indicator at once.",
+    "why": "The page prints 'Garble a branch of mathematics' exactly as held: ALGEBRA is an anagram of GARBLE A, but 'Garble' would have to be both the fodder and the anagram indicator, and no other word signals the rearrangement.",
     "clue": "Garble a branch of mathematics",
-    "recheck": "the page scan is now shown"
+    "answer": "ALGEBRA"
    }
   },
   {

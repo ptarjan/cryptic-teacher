@@ -93,7 +93,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -384,14 +385,47 @@
    },
    "length": 10,
    "clue": {
-    "text": "Came across a dissertation calling for verbal transposition 111 ti on?",
+    "text": "Came across a dissertation calling for verbal transposition?",
     "enumeration": "10"
    },
    "solution": "METATHESIS",
-   "annotationWithheld": {
-    "why": "Held as 'Came across a dissertation calling for verbal transposition 111 ti on?': the trailing '111 ti on' is OCR junk, too many letters to repair without a scan. Parse is MET + A + THESIS",
-    "clue": "Came across a dissertation calling for verbal transposition 111 ti on?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "verbal transposition",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Came across",
+       "at": 0,
+       "gives": "MET",
+       "note": "to have come across someone is to have met them"
+      },
+      {
+       "words": "a",
+       "at": 12
+      },
+      {
+       "words": "dissertation",
+       "at": 14,
+       "gives": "THESIS",
+       "note": "a thesis is a long academic essay"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reader finds an essay that needs its words rearranged.",
+     "walkthrough": "'Transposition' looks like an anagram signal, but it is part of the definition. The word names a swap of sounds or letters, as when 'bird' grew out of Old English 'brid'.",
+     "definitionFit": "It is the linguistic term for sounds or letters in a word changing places."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "transposition"
+    }
    }
   },
   {

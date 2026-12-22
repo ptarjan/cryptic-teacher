@@ -53,7 +53,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -194,14 +195,86 @@
    },
    "length": 9,
    "clue": {
-    "text": "Hallo' I stuttered cornered by one keeping",
+    "text": "'Hallo' I stuttered, cornered by one keeping up meaningless repetition",
     "enumeration": "9"
    },
    "solution": "ECHOLALIA",
-   "annotationWithheld": {
-    "why": "The clue as held, \"Hallo' I stuttered cornered by one keeping\", is cut short: an anagram of HALLO I gives HOLALI, but nothing held gives the remaining E, C, A cleanly, and there is no definition of ECHOLALIA.",
-    "clue": "Hallo' I stuttered cornered by one keeping",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "meaningless repetition",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "cornered by",
+       "at": 21,
+       "note": "to be cornered is to be hemmed in, so one part has the other on both sides"
+      },
+      {
+       "text": "keeping",
+       "at": 37,
+       "note": "keeping something means holding it inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 45,
+         "note": "up in a down clue means the letters are written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 33,
+         "gives": "ACE",
+         "note": "an ace is the one in a pack of cards"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "stuttered",
+           "at": 10,
+           "note": "stuttered speech comes out broken and disordered, so the letters are jumbled"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Hallo",
+           "at": 1
+          }
+         ]
+        },
+        {
+         "words": "I",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nervous greeting is given to a bore who will not stop repeating himself.",
+     "walkthrough": "'Keeping up' reads as 'continuing', but the two words do separate jobs, and 'up' only works because this is a down clue.",
+     "definitionFit": "It is the medical term for automatically parroting another person's words."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "keeping"
+    }
    }
   },
   {
@@ -1352,14 +1425,61 @@
    },
    "length": 7,
    "clue": {
-    "text": "Girl taking in lake near",
+    "text": "Girl taking in lake near Mont Blanc, one very cold",
     "enumeration": "7"
    },
    "solution": "GLACIAL",
-   "annotationWithheld": {
-    "why": "The clue as held, 'Girl taking in lake near', is cut short: GAL taking in LAC + I needs a word for I (perhaps 'island') after 'near', and the definition of GLACIAL is missing too.",
-    "clue": "Girl taking in lake near",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very cold",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taking in",
+       "at": 5,
+       "note": "taking in means absorbing, so one part has the rest inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "GAL",
+       "note": "gal is an informal word for a girl"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "lake near Mont Blanc",
+         "at": 15,
+         "gives": "LAC",
+         "note": "Mont Blanc is in the French-speaking Alps, where a lake is a lac"
+        },
+        {
+         "words": "one",
+         "at": 37,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman admires the view of icy water in the Alps.",
+     "walkthrough": "The mountain is there to signal French: Mont Blanc stands on the border of France and Italy.",
+     "definitionFit": "The word describes ice sheets, and so anything freezing or icy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "taking"
+    }
    }
   },
   {

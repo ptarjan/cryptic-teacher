@@ -49,7 +49,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1096,15 +1097,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "Refused to accept what's been done about",
+    "text": "Refused to accept what's been done about Northern Ireland",
     "enumeration": "6",
     "countFrom": "grid"
    },
    "solution": "DENIED",
-   "annotationWithheld": {
-    "why": "Held as \"Refused to accept what's been done about (6)\". 'Refused to accept' defines DENIED and 'what's been done' is DEED going 'about' NI, but no clue word gives NI; a word such as 'province' or 'NI' seems to be missing from the end, and there is no scan to read it from.",
-    "clue": "Refused to accept what's been done about",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Refused to accept",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 35,
+       "note": "about can mean surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "what's been done",
+       "at": 18,
+       "gives": "DEED",
+       "note": "a deed is an act, something that has been done"
+      },
+      {
+       "words": "Northern Ireland",
+       "at": 41,
+       "gives": "NI"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone rejects the political settlement in Belfast.",
+     "walkthrough": "'About' looks like 'concerning', linking the action to the place.",
+     "definitionFit": "To have refused to accept a claim is to have said it was untrue."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {

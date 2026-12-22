@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -828,10 +829,63 @@
     "enumeration": "9"
    },
    "solution": "CANONICAL",
-   "annotationWithheld": {
-    "why": "'Approved comic, far out, you'll find entertaining shortly' (OCR): CANONICAL looks like COMICAL with OM out and ANON (shortly) inside, but nothing printed gives OM; 'far' seems a misread no search confirms",
-    "clue": "Approved comic, far out, you'll find entertaining shortly",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Approved",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "you'll find entertaining",
+       "at": 25,
+       "note": "entertaining someone is having them in as a guest, so one part is taken inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 20,
+         "note": "out means removed, so some letters are dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "comic",
+         "at": 9,
+         "gives": "FARCICAL",
+         "note": "comic can mean farcical, like a farce"
+        },
+        {
+         "words": "far",
+         "at": 16,
+         "gives": "FAR"
+        }
+       ]
+      },
+      {
+       "words": "shortly",
+       "at": 50,
+       "gives": "ANON",
+       "note": "anon is an old word for soon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An officially passed comedian is weird, but you will soon be amused.",
+     "walkthrough": "'Far out' reads as 'weird', but it is an instruction: 'far' itself has to leave the longer word for 'comic'.",
+     "definitionFit": "It describes something accepted as authoritative, such as the official books of scripture."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "entertaining"
+    }
    }
   },
   {

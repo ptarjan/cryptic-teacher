@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -444,10 +445,58 @@
     "enumeration": "5"
    },
    "solution": "CELIA",
-   "annotationWithheld": {
-    "why": "Clue 'Man upholding one lady (5)' with answer CELTA: CELT + A builds the letters, but CELTA is not a lady and no other word or crossing explains the definition; the clue or answer looks garbled.",
-    "clue": "Man upholding one lady",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lady",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 6,
+       "note": "holding something means having it inside, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 4,
+         "note": "up in a down clue means the letters are written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Man",
+         "at": 0,
+         "gives": "ALEC",
+         "note": "Alec is a man's name"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 14,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gentleman lifts a woman off the ground.",
+     "walkthrough": "'Upholding' has to be split into 'up' and 'holding', each half giving its own instruction.",
+     "definitionFit": "It is a woman's name, as borne by Rosalind's cousin in 'As You Like It'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upholding"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -998,14 +999,61 @@
    },
    "length": 7,
    "clue": {
-    "text": "More cheerful sovereigns a with 26 around",
+    "text": "More cheerful sovereigns with 26 around",
     "enumeration": "7"
    },
    "solution": "PERKIER",
-   "annotationWithheld": {
-    "why": "Clue held as 'More cheerful sovereigns a with 26 around': wordplay needs ER plus K (sovereign, king) inside the 26 answer, but 'sovereigns a' is OCR garble with no word for K and no scan to restore it",
-    "clue": "More cheerful sovereigns a with 26 around",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More cheerful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 33,
+       "note": "around means surrounding, so one part encloses the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "26",
+       "at": 30,
+       "gives": "PIER",
+       "note": "26 points to the answer at 26 down, clued as 'Structure ripe for repair': a pier"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "sovereigns",
+         "at": 14,
+         "gives": "ER",
+         "note": "ER is Elizabeth Regina, the late Queen"
+        },
+        {
+         "words": "sovereigns",
+         "at": 14,
+         "gives": "K",
+         "note": "K is the abbreviation for king, the second monarch"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Monarchs are jollier in the company of a couple of dozen people.",
+     "walkthrough": "The plural 'sovereigns' covers two rulers: the reigning Queen when this appeared in 1983, then a king.",
+     "definitionFit": "Someone in better spirits is livelier and more chirpy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "26"
+    }
    }
   },
   {

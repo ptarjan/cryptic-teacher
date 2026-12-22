@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -314,14 +315,68 @@
    },
    "length": 6,
    "clue": {
-    "text": "Divine Roman student in University College",
+    "text": "Divine Roman student in University College occupies leading position",
     "enumeration": "6"
    },
    "solution": "VULCAN",
-   "annotationWithheld": {
-    "why": "Clue as held 'Divine Roman student in University College (6)': VULCAN needs V...AN around U, L, C, but no clue word supplies VAN; a word appears lost in OCR and no source found.",
-    "clue": "Divine Roman student in University College",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Divine Roman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "occupies",
+       "at": 43,
+       "note": "to occupy a place is to be inside it, so one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "leading position",
+       "at": 52,
+       "gives": "VAN",
+       "note": "the van, short for vanguard, is the foremost position"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 21,
+         "note": "in means inside, so one part is placed between the letters of the other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "University College",
+         "at": 24,
+         "gives": "UC",
+         "note": "UC is the abbreviation for University College"
+        },
+        {
+         "words": "student",
+         "at": 13,
+         "gives": "L",
+         "note": "L stands for learner, as on a learner driver's plates"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gorgeous Italian undergraduate is top of the class in London.",
+     "walkthrough": "'Divine' looks like gushing praise of the student, but it is meant literally: the Roman is a god.",
+     "definitionFit": "He was the ancient god of fire and the forge."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Divine"
+    }
    }
   },
   {

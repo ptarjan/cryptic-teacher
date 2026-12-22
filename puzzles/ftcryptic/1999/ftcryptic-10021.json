@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1353,14 +1354,48 @@
    },
    "length": 5,
    "clue": {
-    "text": "Rumour of bouquet received",
+    "text": "Rumour of bouquet I received",
     "enumeration": "5"
    },
    "solution": "NOISE",
-   "annotationWithheld": {
-    "why": "Rumour of bouquet received (5): NOSE gives the bouquet, but no word supplies the I or signals a homophone that gives NOISE; probably cut or misread, no scan to check",
-    "clue": "Rumour of bouquet received",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rumour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "received",
+       "at": 20,
+       "note": "received means taken in, so one part is let inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bouquet",
+       "at": 10,
+       "gives": "NOSE",
+       "note": "the nose of a wine is its bouquet, or smell"
+      },
+      {
+       "words": "I",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gossip says that the speaker has been sent flowers.",
+     "walkthrough": "The bouquet is a wine taster's, not a florist's.",
+     "definitionFit": "In older English this word could mean gossip or common talk, as in 'noised abroad'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bouquet"
+    }
    }
   },
   {

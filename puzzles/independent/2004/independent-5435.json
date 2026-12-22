@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -213,14 +214,61 @@
    },
    "length": 7,
    "clue": {
-    "text": "Vehicle picked up within",
+    "text": "Vehicle picked up within distance? A great surprise",
     "enumeration": "7"
    },
    "solution": "MIRACLE",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Vehicle picked up within (7)', is cut short: the wordplay RAC (CAR reversed) inside MILE needs a word for distance and a definition (wonder) that the held text lacks",
-    "clue": "Vehicle picked up within",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A great surprise",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "within",
+       "at": 18,
+       "note": "within means inside, so one part is placed between the letters of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "distance",
+       "at": 25,
+       "gives": "MILE",
+       "note": "a mile is a unit of distance"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "picked up",
+         "at": 8,
+         "note": "picked up means lifted, so in a down clue the letters are written upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Vehicle",
+         "at": 0,
+         "gives": "CAR",
+         "note": "a car is a common road vehicle"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lift arrives surprisingly close to where the passenger was waiting.",
+     "definitionFit": "It is a marvel, an event so amazing that it seems beyond nature."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "distance"
+    }
    }
   },
   {

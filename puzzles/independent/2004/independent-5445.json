@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -994,14 +995,71 @@
    },
    "length": 6,
    "clue": {
-    "text": "Agent with disc moving",
+    "text": "Agent with disc moving outside US city, going west",
     "enumeration": "6"
    },
    "solution": "SYNDIC",
-   "annotationWithheld": {
-    "why": "Clue held as 'Agent with disc moving' (6): SYN (with) plus the letters of DISC makes seven letters and the Y, N are not both accounted for in any parse; OCR text likely garbled and no scan or reprint available.",
-    "clue": "Agent with disc moving",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Agent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 23,
+       "note": "outside means on the exterior, so one part surrounds the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "moving",
+         "at": 16,
+         "note": "moving means changing position, so the letters shift about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "disc",
+         "at": 11
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "going west",
+         "at": 40,
+         "note": "going west on a map is travelling from right to left, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "US city",
+         "at": 31,
+         "gives": "NY",
+         "note": "NY is the abbreviation for New York"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A representative carries a record beyond an American town, heading for California.",
+     "definitionFit": "It is an official appointed to act for a university, company or other body."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disc"
+    }
    }
   },
   {
