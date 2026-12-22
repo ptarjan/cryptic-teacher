@@ -19,6 +19,20 @@
   "model": "opus",
   "date": "2026-12-06",
   "check": "30 entries, 60 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "6-down",
+    "was": "ABSORB",
+    "now": "ASSURE",
+    "date": "2026-12-22"
+   },
+   {
+    "entry": "18-down",
+    "was": "SPELAEAN",
+    "now": "SPALPEEN",
+    "date": "2026-12-22"
+   }
+  ],
   "looked": {
    "2-down": {
     "answer": "RIPON",
@@ -89,11 +103,32 @@
     "answer": "GYMNASTS",
     "sure": 97,
     "flag": false
+   },
+   "1-down": {
+    "answer": "STRAIGHTFORWARD",
+    "sure": 96,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "ASSURE",
+    "sure": 84,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "STYLE",
+    "sure": 95,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "SCALED",
+    "sure": 96,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -123,14 +158,36 @@
    },
    "length": 15,
    "clue": {
-    "text": "Such a person might, of course, sion bend over backwards.",
+    "text": "Such a person might, of course, on occasion bend over backwards.",
     "enumeration": "15"
    },
    "solution": "STRAIGHTFORWARD",
-   "annotationWithheld": {
-    "why": "Held as \"Such a person might, of course, sion bend over backwards.\": 'sion' is the tail of a word or phrase lost at a line break (perhaps 'on occasion'), so the clue is garbled.",
-    "clue": "Such a person might, of course, sion bend over backwards.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such a person might, of course, on occasion bend over backwards",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such a person might, of course, on occasion bend over backwards",
+       "at": 0,
+       "note": "taken literally, bending and going backwards are the opposites of the two directions named in the word for this person"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "To bend over backwards is to go to great trouble to help. An honest person may do that, though the word for them suggests neither bends nor backward movement.",
+     "definitionFit": "It describes someone frank and honest, whose name suggests no curves and no going back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bend"
+    }
    }
   },
   {
@@ -163,7 +220,6 @@
      "definitionFit": "To tear away is to 'rip on', and Ripon in northern England has been the seat of a bishop."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "see"
@@ -204,7 +260,6 @@
      "definitionFit": "In Britain it is the lane joining or leaving a motorway, though its first word suggests skidding."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -259,7 +314,6 @@
      "definitionFit": "To dodge pursuers is to escape them."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -307,7 +361,6 @@
      "definitionFit": "Béla Bartók was a Hungarian who wrote Bluebeard's Castle and six string quartets."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -321,14 +374,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "It could be a matter of He or do this.",
+    "text": "It could be a matter of life or death to do this.",
     "enumeration": "6"
    },
-   "solution": "ABSORB",
-   "annotationWithheld": {
-    "why": "Held as \"It could be a matter of He or do this.\": the clue is garbled around 'He', and no wordplay or definition can be read from what is left.",
-    "clue": "It could be a matter of He or do this.",
-    "recheck": "the page scan is now shown"
+   "solution": "ASSURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It could be a matter of life or death to do this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It could be a matter of life or death to do this",
+       "at": 0,
+       "note": "think of the policy that pays out when its holder dies: the clue wants the verb for providing that kind of cover"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'A matter of life or death' suggests an emergency, but it is the business of a company selling life policies. In Britain cover against a certain event such as death has its own word, distinct from 'insure'.",
+     "definitionFit": "British firms use this verb for covering a life, because death is certain to come."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "matter"
+    }
    }
   },
   {
@@ -360,7 +435,6 @@
      "definitionFit": "Field testers give a product a trial; and bad weather makes things 'trying' when you are 'out'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -400,7 +474,6 @@
      "definitionFit": "The park notice would tell slimming cattle to give up their usual food."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "absurd"
     }
@@ -449,7 +522,6 @@
      "definitionFit": "Longfellow's poem 'The Wreck of the Hesperus' tells of a schooner lost in a storm."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "wreck"
     }
@@ -489,7 +561,6 @@
      "definitionFit": "In botany a replicate leaf is doubled over on itself; the same Latin root gives 'reply'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -503,14 +574,31 @@
    },
    "length": 5,
    "clue": {
-    "text": "Quite a pointer, in a manner of",
+    "text": "Quite a pointer, in a manner of speaking.",
     "enumeration": "5"
    },
    "solution": "STYLE",
-   "annotationWithheld": {
-    "why": "Held as \"Quite a pointer, in a manner of\": the clue is cut short after 'of' (probably 'speaking'), so its second definition is incomplete.",
-    "clue": "Quite a pointer, in a manner of",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quite a pointer",
+      "at": 0,
+      "meaning": "the pin of a sundial, whose shadow points to the hour, or a pointed writing tool"
+     },
+     {
+      "text": "a manner of speaking",
+      "at": 20,
+      "meaning": "a characteristic way of expressing oneself"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'In a manner of speaking' looks like a mere aside, but it holds the second definition.",
+     "definitionFit": "It names both the rod whose shadow tells the time on a sundial and a person's way of using words."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pointer"
+    }
    }
   },
   {
@@ -547,7 +635,6 @@
      "definitionFit": "Someone living in a pub could whimsically be named this; it is also a target ring, like the magpie."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Magpie"
@@ -595,7 +682,6 @@
      "definitionFit": "Zamenhof invented it in 1887 as an international tongue."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -633,7 +719,6 @@
      "definitionFit": "A thirsty worker up a steeple is literally this; the idiom means stranded without help."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -679,7 +764,6 @@
      "definitionFit": "On British trains the guard rode in the last carriage, though 'van' also means the front."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -719,7 +803,6 @@
      "definitionFit": "Faint heart never won fair lady, so a brunette is left; Shakespeare's sonnets address one."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -767,7 +850,6 @@
      "definitionFit": "This wild relative of the dog is a quadruped."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "fowl"
     }
@@ -782,14 +864,49 @@
    },
    "length": 8,
    "clue": {
-    "text": "organ, seen around.",
+    "text": "Rascally Irishman with a mouth organ seen around.",
     "enumeration": "8"
    },
-   "solution": "SPELAEAN",
-   "annotationWithheld": {
-    "why": "Held as \"organ, seen around.\": the start of the clue, with its definition and most of its wordplay, is missing.",
-    "clue": "organ, seen around.",
-    "recheck": "the page scan is now shown"
+   "solution": "SPALPEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rascally Irishman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 42,
+       "note": "one piece is placed around another, enclosing it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "seen",
+       "at": 37
+      },
+      {
+       "words": "a mouth organ",
+       "at": 23,
+       "gives": "PALP",
+       "note": "a palp is a feeler beside the mouth of an insect or crustacean"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A roguish man from Ireland keeps turning up with his harmonica.",
+     "walkthrough": "The 'mouth organ' is not a harmonica but an organ of the mouth, found on insects.",
+     "definitionFit": "This Irish word, from the Gaelic, means a rogue or good-for-nothing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "organ"
+    }
    }
   },
   {
@@ -819,7 +936,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "What an ill-natured fellow — scorch like that.",
+    "text": "What an ill-natured fellow — scorch past like that.",
     "enumeration": "5-5",
     "separators": [
      {
@@ -829,10 +946,38 @@
     ]
    },
    "solution": "CROSSPATCH",
-   "annotationWithheld": {
-    "why": "Held as \"What an ill-natured fellow — scorch like that.\": the anagram needs the letters SPAT beside 'scorch', and the word giving them is missing from the clue as held.",
-    "clue": "What an ill-natured fellow — scorch like that.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What an ill-natured fellow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "like that",
+       "at": 41,
+       "note": "said with a wave of the hand, this suggests the letters are to be laid out in a different manner"
+      }
+     ],
+     "parts": [
+      {
+       "words": "scorch past",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bad-tempered driver roars by at great speed.",
+     "walkthrough": "'Scorch past' reads as driving by very fast. The signal for rearranging is only the loose phrase 'like that'.",
+     "definitionFit": "A grumpy, bad-tempered person is called this in informal English."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "scorch"
+    }
    }
   },
   {
@@ -844,14 +989,31 @@
    },
    "length": 6,
    "clue": {
-    "text": "heights.",
+    "text": "Graduated and attained the heights.",
     "enumeration": "6"
    },
    "solution": "SCALED",
-   "annotationWithheld": {
-    "why": "Held as \"heights.\": everything before the last word of the clue is missing.",
-    "clue": "heights.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Graduated",
+      "at": 0,
+      "meaning": "marked off in regular divisions, as a thermometer is"
+     },
+     {
+      "text": "attained the heights",
+      "at": 14,
+      "meaning": "climbed to the top, as of a wall or a mountain"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as a student's success story, but 'Graduated' is about measuring marks, not a degree.",
+     "definitionFit": "A ruler with marked divisions is this, and so is a peak that has been climbed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Graduated"
+    }
    }
   },
   {
@@ -906,7 +1068,6 @@
      "definitionFit": "Someone laughed at and made fun of has been treated this way."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Free"
     }
@@ -945,7 +1106,6 @@
      "definitionFit": "Meredith's 'Modern Love' has 'Ah, what a dusty answer gets the soul', the source of the phrase for an unsatisfying reply."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -984,7 +1144,6 @@
      "definitionFit": "Tennyson's poem says Grenville 'lay' at Flores, and this is that verb's participle."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1029,7 +1188,6 @@
      "definitionFit": "Religious pictures of saints, or the little pictures on a screen, are called this."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1068,7 +1226,6 @@
      "definitionFit": "A blacksmith's hammers ring on this iron block, which completes the first line of Kipling's poem."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1107,7 +1264,6 @@
      "definitionFit": "Othello, the Moor of Venice, smothers his wife, and her name contains 'demon'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Possessed"
@@ -1160,7 +1316,6 @@
      "definitionFit": "Both are verbs for stripping something of its covering."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Endued"
     }
@@ -1200,7 +1355,6 @@
      "definitionFit": "These athletes spin on parallel bars and leap over the vaulting horse."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "bars"

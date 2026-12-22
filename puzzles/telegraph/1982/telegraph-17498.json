@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -162,14 +163,42 @@
    },
    "length": 4,
    "clue": {
-    "text": "Rugby's finest hour in a Germany",
+    "text": "Rugby's finest hour in Germany",
     "enumeration": "4"
    },
    "solution": "RUHR",
-   "annotationWithheld": {
-    "why": "Clue as held 'Rugby's finest hour in a Germany' is garbled by OCR: RU (Rugby) + HR (hour) gives the letters, but 'finest' has no job and 'in a Germany' cannot define a German region; the printed wording is not recoverable",
-    "clue": "Rugby's finest hour in a Germany",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Germany",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Rugby's finest",
+       "at": 0,
+       "gives": "RU",
+       "note": "RU is Rugby Union, which its followers would call the best form of rugby, ahead of Rugby League"
+      },
+      {
+       "words": "hour",
+       "at": 15,
+       "gives": "HR"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An English rugby side had its greatest match on German soil.",
+     "walkthrough": "Rugby has two codes, Union and League, and the clue takes sides with 'finest'. The definition gives only a location, so the solver must supply the place.",
+     "definitionFit": "This industrial region around Essen and Dortmund lies in the west of that country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "finest"
+    }
    }
   },
   {

@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -976,10 +977,49 @@
     "enumeration": "8"
    },
    "solution": "WEREWOLF",
-   "annotationWithheld": {
-    "why": "Clue as held 'We pick up someone who turns into a beast (8)': WE is there, but no word gives RE, and 'pick up' would have to give both RE and WOLF; the clue seems cut short.",
-    "clue": "We pick up someone who turns into a beast",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "someone who turns into a beast",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "We",
+       "at": 0
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 8,
+         "note": "in a down answer, up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pick",
+         "at": 3,
+         "gives": "FLOWER",
+         "note": "the pick of a group is its finest part, as in the flower of the nation's youth"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We give a lift to a stranger who becomes a brute.",
+     "walkthrough": "'Pick up' must be split: 'pick' is a noun meaning the best.",
+     "definitionFit": "In folklore this is a human who changes shape at the full moon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pick"
+    }
    }
   },
   {

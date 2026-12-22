@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -868,10 +869,75 @@
     "enumeration": "9"
    },
    "solution": "EXISTENCE",
-   "annotationWithheld": {
-    "why": "The City catches up after oriental team shows some life: E (oriental) + XI (team) accounts for EXI, but no parse of 'The City catches up' gives STENCE; the clue as held (OCR) seems garbled and no reprint or blog was found.",
-    "clue": "The City catches up after oriental team shows some life",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some life",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 20,
+       "note": "what is described first in the clue goes after the other pieces"
+      }
+     ],
+     "parts": [
+      {
+       "words": "oriental",
+       "at": 26,
+       "gives": "E",
+       "note": "oriental means eastern, and E is the abbreviation for east or eastern"
+      },
+      {
+       "words": "team",
+       "at": 35,
+       "gives": "XI",
+       "note": "a cricket or football team has eleven players, XI in Roman numerals"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 17,
+         "note": "in a down answer, up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "The City",
+           "at": 0,
+           "gives": "EC",
+           "note": "EC is the postcode of the City of London, its financial district"
+          },
+          {
+           "words": "catches",
+           "at": 9,
+           "gives": "NETS",
+           "note": "to catch something, such as a fish, is to net it"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "London's financiers draw level once an eastern side becomes lively.",
+     "walkthrough": "'Catches up' must be split: only 'up' does the turning, and it turns the City as well.",
+     "definitionFit": "To be alive is to be, and this is the noun for that state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "City"
+    }
    }
   },
   {

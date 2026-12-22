@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -293,9 +294,30 @@
     "enumeration": "10"
    },
    "solution": "INAPPOSITE",
-   "annotationWithheld": {
-    "why": "'A pie in post (anag.)' gives the anagram but no clue word defines the answer",
-    "clue": "A pie in post (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 15,
+       "note": "short for anagram, it says outright that the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A pie in post",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "No word defines the answer, which means 'out of place' or 'not suitable'; old Times clues sometimes give only the letters and the label."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1286,10 +1308,53 @@
     "enumeration": "5"
    },
    "solution": "STRUT",
-   "annotationWithheld": {
-    "why": "'Not quite true in the saint's case' gives S(TRU)T but no clue word defines the answer; the definition seems lost from the OCR feed",
-    "clue": "Not quite true in the saint's case",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "one piece is placed in another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the saint's case",
+       "at": 18,
+       "gives": "ST",
+       "note": "St is the abbreviation for saint, and it serves as the case, or container"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Not quite",
+         "at": 0,
+         "note": "not quite the whole word is wanted, so its last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "true",
+         "at": 10
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The story told about the holy person is slightly inaccurate.",
+     "walkthrough": "No word defines the answer, a pompous walk or a supporting bar; old Times clues sometimes give the wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "case"
+    }
    }
   },
   {

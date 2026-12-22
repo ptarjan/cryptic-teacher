@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1094,14 +1095,43 @@
    },
    "length": 6,
    "clue": {
-    "text": "Flier just fails 'to cover all one area: in space.",
+    "text": "Flier just fails to cover all one area in space.",
     "enumeration": "6"
    },
    "solution": "PLANET",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Flier just fails 'to cover all one area: in space.', is garbled: PLANE plus a shortened TO gives the letters, but the rest gives no clear definition or role.",
-    "clue": "Flier just fails 'to cover all one area: in space.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one area in space",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Flier",
+       "at": 0,
+       "gives": "PLANE",
+       "note": "a plane is a machine that flies"
+      },
+      {
+       "words": "just fails to cover all",
+       "at": 6,
+       "gives": "T",
+       "note": "the flier covers all of the answer but its last letter, so the missing T has to be added"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pilot narrowly misses surveying the whole of a region of space.",
+     "walkthrough": "The clue compares the flier with the answer itself: it covers every letter except the final one, and the solver supplies that.",
+     "definitionFit": "Mars or Venus is one such region beyond the Earth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cover"
+    }
    }
   },
   {
@@ -1331,14 +1361,36 @@
    },
    "length": 11,
    "clue": {
-    "text": "He should presumably eighteen,..but never one eight!",
+    "text": "He should presumably count up to eighteen, but never one over the eight!",
     "enumeration": "11"
    },
    "solution": "TEETOTALLER",
-   "annotationWithheld": {
-    "why": "Clue as held, 'He should presumably eighteen,..but never one eight!', has words missing (likely 'be' and 'over the'), so the cryptic reading cannot be checked.",
-    "clue": "He should presumably eighteen,..but never one eight!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He should presumably count up to eighteen, but never one over the eight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He should presumably count up to eighteen, but never one over the eight",
+       "at": 0,
+       "note": "a golf course has eighteen holes, each with its starting place to be added up; 'one over the eight' is British slang for drunk"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The first half cuts the word into a golf term and someone who adds up. The second half gives the plain meaning, since 'one over the eight' is British slang for slightly drunk.",
+     "definitionFit": "Someone who never touches alcohol will never have had a drink too many."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "eight"
+    }
    }
   }
  ]
