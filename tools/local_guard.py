@@ -60,7 +60,12 @@ SHELLS = {"bash", "sh", "zsh"}
 PYTHONS = re.compile(r"^python[\d.]*$")
 PUZZLE_SCAN = re.compile(
     r"(puzzles/\*\*|rglob\(|os\.walk\(|glob\.(?:i?glob)\()", re.IGNORECASE)
-PUZZLE_WORD = re.compile(r"puzzles", re.IGNORECASE)
+# What makes such a python a scan rather than a lookup of named ids: os.walk, or a wildcard FILE name
+# (a `*` left in the last part of a quoted or unquoted path). `puzzles/*/*/` + an id + `.json` has none.
+WILD_NAME = re.compile(r"""os\.walk\(|\*[^/'"\s\\]*\\?['"]|puzzles/[^\s'"]*\*[^/\s'"]*(?=\s|$)""")
+# Quoted paths outside the puzzle tree, whose wildcards say nothing about it.
+ELSEWHERE = re.compile(r"""(['"])(?:tools|/tmp)/[^'"\s]*?\\?\1""")
+PUZZLE_WORD =re.compile(r"puzzles", re.IGNORECASE)
 JSON_WORD = re.compile(r"\.json|\*\*", re.IGNORECASE)
 SPLIT = re.compile(r"\|\||&&|[;|\n&]")
 
@@ -192,10 +197,12 @@ def _command_verdict(cmd, depth=0):
     # A python that scans every puzzle: inline (-c), heredoc or stdin.
     if (first not in ALLOWED_PROGRAMS and PUZZLE_SCAN.search(cmd)
             and PUZZLE_WORD.search(cmd) and JSON_WORD.search(cmd)
+            and WILD_NAME.search(ELSEWHERE.sub("", cmd))
             and re.search(r"python[\d.]*\s+(-\w*c\b|-\s|-$)|python[\d.]*.*<<", cmd)):
         return ("python scanning every puzzles/**/*.json. To read ONE puzzle: "
                 "`python3 tools/puzzle_paths.py <id>` prints its file (then Read it), and "
-                "`python3 tools/annotate_check.py --show <id> 6-down ...` prints clues as filed")
+                "`python3 tools/annotate_check.py --show <id> 6-down ...` prints clues as filed. "
+                "For several ids, glob each file by name: glob.glob(f'puzzles/*/*/{i}.json')")
     # $(...) and backticks run too: judge their bodies as commands.
     for sub in re.findall(r"\$\(([^()]*)\)|`([^`]*)`", cmd):
         for body in sub:

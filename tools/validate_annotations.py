@@ -601,11 +601,15 @@ def withheld_undefined(withheld):
             if NO_DEFINITION_WHY.search(why or "") and not OTHER_WITHHELD_WHY.search(why or "")]
 
 
+def withheld_refused(style, withheld):
+    """The ids of `withheld` a run's check refuses (check_withheld_undefined): a run on the puzzle has to
+    write them, whoever wrote the note (annotate_check.to_write)."""
+    return withheld_undefined(withheld) if style.allows_flag("wordplayOnly") else []
+
+
 def check_withheld_undefined(style, withheld, errors, warnings, corpus=False):
     """An error in the run that writes the note; a warning over the committed corpus, whose old notes wait."""
-    if not style.allows_flag("wordplayOnly"):
-        return
-    for cid in withheld_undefined(withheld):
+    for cid in withheld_refused(style, withheld):
         num, direction = cid.split("/")[0].split("-")[:2]
         (warnings if corpus else errors).append(
             f"{num}{'A' if direction == 'across' else 'D'}: withheld only because no word defines the answer, "

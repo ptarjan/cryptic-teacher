@@ -117,6 +117,13 @@ try:
     except SystemExit as err:
         check("a withheld clue needs its reason", a in str(err) and "reason" in str(err))
 
+    # apply() handed a run's own file opens its array clues; a bad one is named, not a traceback.
+    try:
+        A.apply(path, {**copy.deepcopy(full), a: ["x"]}, by="human")
+        check("apply() reads a clue given as an array", False)
+    except SystemExit as err:
+        check("apply() reads a clue given as an array", f"{a}: " in str(err) and "fix these clues" in str(err))
+
     A.apply(path, {**copy.deepcopy(full), a: {"withheld": WHY}}, by="human")
     p = F.read_puzzle_file(path)
     e = by_id(p)[a]
@@ -194,5 +201,17 @@ for date, corpus, want in (("1952-01-26", False, (1, 0)), ("1952-01-26", True, (
                                {"12-across": UNDEFINED[0]}, errs, warns, corpus=corpus)
     check(f"{date} corpus={corpus}: {want}", (len(errs), len(warns)) == want
           and all(m.startswith("12A: ") for m in errs + warns))
+
+# A note the check refuses is the run's to write: listed with the missing clues, or its fix is refused as a
+# rewrite of a clue outside annotateOnly (12-22: 40 of 81 burn sessions paid a second pass for it).
+for date, listed in (("1952-01-26", True), ("1975-01-26", False)):
+    hinted, noted = entry("1-across", annotation=stored()), entry("2-down")
+    noted[F.WITHHELD] = F.withheld_note(UNDEFINED[0], noted)
+    other = entry("3-down")
+    other[F.WITHHELD] = F.withheld_note(WHY, other)
+    p = {"id": "times-1", "series": "times", "date": date, "entries": [hinted, noted, other]}
+    due = AC.to_write(p, None) or []
+    check(f"{date}: the refused note is {'due' if listed else 'left alone'}", due == (["2-down"] if listed else []))
+    check(f"{date}: and the view says why", set(AC.recheck_view(p, due or None)) == ({"2-down"} if listed else set()))
 
 sys.exit(1 if fails else 0)

@@ -1439,6 +1439,7 @@ worker_finish_bag() {   # leader what sidfile log
     [ "$rc" -eq 1 ] && [ -n "$WORKER_RETURNED" ] && WORKER_BAG_REQUEUE="${WORKER_BAG_REQUEUE:+$WORKER_BAG_REQUEUE }$m"
     rm -f "$log.$m"
     if [ "$rc" -eq 3 ]; then
+      for m in "${seen[@]}"; do [ "$m" = "$1" ] || worker_clean "$m"; done
       # Cut off: what validated so far is committed now, the rest stays bagged.
       WORKER_BATCH_ON=""
       worker_commit_batch "$what"
@@ -1453,7 +1454,6 @@ worker_finish_bag() {   # leader what sidfile log
       2) again=$((again + 1)); WORKER_BAG_AGAIN="${WORKER_BAG_AGAIN:+$WORKER_BAG_AGAIN }$m" ;;
       *) lost=$((lost + 1)) ;;
     esac
-    worker_clean "$m"
     seen+=("$m")
     # The caller's turn between two puzzles (the burn fills its free slots): a bag of 25 is a minute and more here.
     [ -z "${WORKER_BETWEEN:-}" ] || "$WORKER_BETWEEN"
@@ -1462,6 +1462,9 @@ worker_finish_bag() {   # leader what sidfile log
   worker_commit_batch "$what"
   worker_bag_drop_all "$sidfile" "${seen[@]}"
   worker_forget "$sidfile"
+  # Only now: the bag's own files are named after its leader, and a later member's fix run reads them.
+  for m in "${seen[@]}"; do worker_clean "$m"; done
+  [[ " ${seen[*]} " == *" $1 "* ]] || worker_clean "$1"
   if [ -n "${WORKER_TURN_LIMIT:-}" ]; then
     local back=0
     [ -n "$WORKER_BAG_REQUEUE" ] && back=$(wc -w <<<"$WORKER_BAG_REQUEUE")

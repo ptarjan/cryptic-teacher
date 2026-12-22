@@ -786,7 +786,10 @@ def apply(path, annotations, by=None, only=None, partial=False):
     puzzle = read_puzzle_file(path)
     # The phrase a hidden-letter device spells is the puzzle's, not a clue's:
     # the _ann file carries it under "messages" beside the entry ids.
-    annotations = dict(annotations)
+    # A caller handing over a run's own file may hold clues as arrays (load_annotations opens them too).
+    annotations, bad = annotate_rows.from_rows(annotations)
+    if bad:
+        raise SystemExit(f"apply_annotations: {path.name}: fix these clues:\n" + "\n".join(bad))
     messages = annotations.pop(MESSAGES_KEY, None)
     swap = annotations.pop(SWAP_KEY, None)
     definition_swap = annotations.pop(DEFINITION_SWAP_KEY, None)

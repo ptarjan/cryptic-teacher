@@ -247,6 +247,16 @@ def unhinted(puzzle):
     return missing
 
 
+def refused_due(puzzle):
+    """{clue id: why} for each clue withheld by an earlier run on grounds the check now refuses
+    (validate_annotations.withheld_refused). The check fails the puzzle until such a clue is written, so
+    the run it checks has to be allowed to write it: left out of annotateOnly, its fix was refused as a
+    rewrite and bought a second pass (12-22: 40 of 81 burn sessions)."""
+    withheld = fetch_puzzle.withheld_clues(puzzle)
+    return {cid: withheld[cid]
+            for cid in validate_annotations.withheld_refused(style_profile.of(puzzle), withheld)}
+
+
 def unhinted_id(pid):
     """How many clues of puzzle `pid` unhinted() lists; 1 when it cannot be read, so a puzzle the
     worker cannot judge is still recorded as a run that wrote nothing."""
@@ -275,6 +285,7 @@ def to_write(puzzle, before):
     only += [cid for cid in blog_due(puzzle) if cid not in only]
     # A field backfill's clues: hinted already, short of the field (CT_BACKFILL_FIELD).
     only += [cid for cid in field_due(puzzle) if cid not in only]
+    only += [cid for cid in refused_due(puzzle) if cid not in only]
     if before is None and (not only or not any(e.get("annotation") for e in clues)):
         return None
     return only
@@ -407,8 +418,13 @@ def recheck_view(puzzle, only):
     """{clue id: what to do} for each clue to write whose withheld note carries `recheck`
     (tools/recheck_withheld.py): an earlier run withheld it for its text, and the page scan is
     shown now, so it is looked at once more. The note says what the earlier run gave; each clue
-    is bought once, as a run that withholds it again writes a note without the mark."""
-    out = {}
+    is bought once, as a run that withholds it again writes a note without the mark.
+
+    Also each clue whose stored note the check refuses (refused_due)."""
+    out = {cid: f"withheld before ({why}), which the check refuses for this source and era: write its `wp` "
+                f"with no `def` and `\"wordplayOnly\": true`, or, if something else stops it, withhold it "
+                f"again giving that reason."
+           for cid, why in refused_due(puzzle).items() if only is None or cid in only}
     for cid, e in fetch_puzzle.clues_by_id(puzzle):
         held = e.get(fetch_puzzle.WITHHELD)
         if (isinstance(held, dict) and held.get(fetch_puzzle.RECHECK) and "annotation" not in e

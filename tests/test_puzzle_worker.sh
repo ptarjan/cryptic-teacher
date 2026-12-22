@@ -597,19 +597,22 @@ bagflow() (   # mode: finish | cutoff | failed
       echo "sid=$([ -e "$sid" ] && echo kept || echo forgotten)" ;;
   esac
   echo "cleaned=$(grep -c '^clean' "$runs/events")"
+  echo "cleanedlate=$(awk '/^finish/ && seen {bad=1} /^clean pw-a$/ {seen=1} END {print bad ? "no" : "yes"}' "$runs/events")"
   echo "visited=$(grep -E '^(finish|failed)' "$runs/events" | awk '{print $2}' | tr '\n' ' ')"
   echo "logs=$(grep '^finish' "$runs/events" | awk '{print $3}' | sort -u | wc -l | tr -d ' ')"
 )
 out=$(bagflow finish)
 check "every puzzle of the bag is finished, each on its own log" "$(got visited)$(got logs)" "pw-a pw-b pw-c pw-d 4"
 check "one that fails (pw-b) does not stop the rest" "$(got rc)" "0"
+check "the leader's files, the bag's among them, outlast every member's fix run" \
+  "$(got cleaned) $(got cleanedlate)" "4 yes"
 check "one reopened to be solved again is handed back" "$(got again)" "pw-c"
 check "and when all are done the conversation is forgotten" "$(got sid) $(got left)" "forgotten "
 out=$(bagflow cutoff)
 check "a cut-off fix run stops the bag with 3" "$(got rc)" "3"
 check "leaving that puzzle and the ones after it on the bag, the conversation kept" \
   "$(got left)|$(got sid)" "pw-c pw-d |kept"
-check "the puzzles before it already finished" "$(got cleaned)" "2"
+check "the puzzles before it are cleaned, the leader's files kept with the conversation" "$(got cleaned)" "1"
 out=$(bagflow failed)
 check "a stopped bag asks each puzzle what to keep" "$(got visited)" "pw-a pw-b pw-c pw-d "
 check "the ones that kept edits are kept (0), the others are not" "$(got rc)" "0"

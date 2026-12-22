@@ -28,8 +28,16 @@ DENY = [
     "track-job.sh ch --run lbl -- python3 -m pytest",
     "python3 -c \"import glob; [open(f) for f in glob.glob('puzzles/**/*.json', recursive=True)]\"",
     "python3 - <<'EOF'\nfrom pathlib import Path\nfor p in Path('puzzles').rglob('*.json'):\n pass\nEOF",
+    "python3 -c \"import glob; glob.glob('puzzles/times/*/times-9*.json')\"",
+    "python3 -c \"import glob,os; glob.glob(os.path.join('puzzles','**','*.json'), recursive=True)\"",
+    "python3 -c 'import os\nfor r,d,f in os.walk(\"puzzles\"): [x for x in f if x.endswith(\".json\")]'",
 ]
 ALLOW = [
+    # Named ids are lookups, not scans (12-22: five refused in one night).
+    "python3 -c 'import glob\nfor i in (\"times-1\",\"times-2\"):\n"
+    " glob.glob(\"puzzles/*/*/\"+i+\".json\")+glob.glob(\"tools/_puzzle_\"+i+\".json\")'",
+    "python3 -c \"import glob; glob.glob('puzzles/times/**/times-%s.json'%i, recursive=True)\"",
+    "python3 -c \"import glob; glob.glob('tools/data/**/*held*', recursive=True); open('puzzles/x/x-1.json')\"",
     "", "ls", "git status", "git log -5 -- tools/x.py", "git log --oneline -3 --name-status -- f.json",
     "git log -n 3", "git log origin/master..HEAD --oneline", "git diff HEAD~1", "git show abc:tools/x.py",
     "git blame tools/x.py", "git log --since=2.days -- tools/x.py", "git --no-pager log -1", "git commit -m 'run pytest in CI'",
