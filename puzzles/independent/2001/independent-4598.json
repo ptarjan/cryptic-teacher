@@ -50,11 +50,27 @@
     "answer": "ROADRUNNER",
     "sure": 96,
     "flag": false
+   },
+   "15-down": {
+    "answer": "BAGATELLE",
+    "sure": 98,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "STRETCHER",
+    "sure": 90,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "TREFOIL",
+    "sure": 95,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -844,14 +860,32 @@
    },
    "length": 9,
    "clue": {
-    "text": "Game yielding negligible late bid amount",
+    "text": "Game yielding negligible amount",
     "enumeration": "9"
    },
    "solution": "BAGATELLE",
-   "annotationWithheld": {
-    "why": "Held as 'Game yielding negligible late bid amount': 'Game' and 'negligible amount' both define BAGATELLE, but the words 'late bid' between them have no job and look like OCR noise; no scan.",
-    "clue": "Game yielding negligible late bid amount",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Game",
+      "at": 0,
+      "meaning": "a table game in which small balls are struck or rolled past pins into numbered holes"
+     },
+     {
+      "text": "negligible amount",
+      "at": 14,
+      "meaning": "a mere trifle, something too small to matter"
+     }
+    ],
+    "explanation": {
+     "surface": "A match brings in hardly any money.",
+     "walkthrough": "'Yielding' only joins the two meanings; the surface is about poor takings.",
+     "definitionFit": "One sense is a relative of billiards and pinball, the other a trifling sum or thing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Game"
+    }
    }
   },
   {
@@ -867,10 +901,33 @@
     "enumeration": "9"
    },
    "solution": "STRETCHER",
-   "annotationWithheld": {
-    "why": "Held as 'It could reproduce a litter': 'a litter' defines STRETCHER and every crossing fits, but 'It could reproduce' yields no sound wordplay or second definition; OCR may have misread it.",
-    "clue": "It could reproduce a litter",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It could reproduce a litter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It could reproduce a litter",
+       "at": 0,
+       "note": "a litter is also a portable bed for carrying a person, and to reproduce something can be to serve as another version of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An animal is capable of giving birth to a batch of young.",
+     "walkthrough": "'Reproduce' and 'litter' point to breeding animals. The litter here is the kind on which a sick or wounded person is carried.",
+     "definitionFit": "It does the same job as a litter: both are light frames for carrying an injured person."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "litter"
+    }
    }
   },
   {
@@ -882,14 +939,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "One of those in clover? Pein",
+    "text": "One of those in clover?",
     "enumeration": "7"
    },
    "solution": "TREFOIL",
-   "annotationWithheld": {
-    "why": "Held as 'One of those in clover? Pein': the OCR cuts the clue short after 'Pein', so the wordplay for TREFOIL is missing and there is no scan.",
-    "clue": "One of those in clover? Pein",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of those in clover?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of those in clover?",
+       "at": 0,
+       "note": "to be in clover is to live in luxury, but here the words are literal: one of the three-part leaves found on the plant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is enjoying a life of ease and luxury.",
+     "walkthrough": "'In clover' is an idiom for living in comfort; take it literally and think of what the plant's leaves look like.",
+     "definitionFit": "Clover has leaves made up of three leaflets, and each such leaf goes by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "clover"
+    }
    }
   },
   {
@@ -901,14 +981,42 @@
    },
    "length": 7,
    "clue": {
-    "text": "Cut some capers in livery with wh",
+    "text": "Cut some capers in livery",
     "enumeration": "7"
    },
    "solution": "COSTUME",
-   "annotationWithheld": {
-    "why": "Held as 'Cut some capers in livery with wh': an anagram (capers) of CUT SOME gives COSTUME, livery, but the trailing 'with wh' is stray or cut-short OCR text and there is no scan.",
-    "clue": "Cut some capers in livery with wh",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "livery",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "capers",
+       "at": 9,
+       "note": "to caper is to leap about playfully, so the letters dance into new positions"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cut some",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in a servant's uniform larks about.",
+     "walkthrough": "'Cut some capers' is an idiom for dancing or fooling about; here 'capers' alone gives the instruction.",
+     "definitionFit": "Livery is a distinctive outfit, such as the uniform worn by a footman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cut"
+    }
    }
   },
   {
@@ -954,14 +1062,60 @@
    },
    "length": 7,
    "clue": {
-    "text": "Extensive draughts in the cha derelict semi",
+    "text": "Extensive draughts in derelict semi",
     "enumeration": "7"
    },
    "solution": "IMMENSE",
-   "annotationWithheld": {
-    "why": "Held as 'Extensive draughts in the cha derelict semi': MEN in an anagram (derelict) of SEMI gives IMMENSE, but 'in the cha' is cut short, so which word gives MEN is unknown; no scan.",
-    "clue": "Extensive draughts in the cha derelict semi",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extensive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in tells you that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "derelict",
+         "at": 22,
+         "note": "derelict means fallen into ruin, so the letters it goes with are broken up and rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "semi",
+         "at": 31
+        }
+       ]
+      },
+      {
+       "words": "draughts",
+       "at": 10,
+       "gives": "MEN",
+       "note": "men are the pieces used in the board game draughts, known as checkers in America"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A run-down house has cold air blowing all through it.",
+     "walkthrough": "'Draughts' suggests cold air, but it is the board game. A 'semi' is British shorthand for a semi-detached house.",
+     "definitionFit": "Both describe something vast, covering a very great area."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "draughts"
+    }
    }
   },
   {
