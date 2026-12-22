@@ -545,7 +545,7 @@ jobs:
           LIGHT: *light
           HANDED: *handed
           CB_PATH: |-   # of the facts; each other restore names its own
-            ~/.cache/cryptic-teacher/code_reach/files
+            ~/.cache/cryptic-teacher/code_reach
             ~/.cache/cryptic-teacher/solved
         run: |
           restore() { CB_KEY="$2-$SHA" CB_RESTORE_KEYS="$2-" CB_PATH="$3" CB_UNPACK="${4:-}" bash tools/cache_bg.sh bg restore "$1"; }
@@ -592,6 +592,7 @@ jobs:
           if [ "$SHARD" = 0 ]; then bash tools/bg_job.sh wait restore-chrome; export CHROMIUM=/dev/shm/arm-chrome/chrome; fi
           touch "$RUNNER_TEMP/restored"
           export CT_FORMULA_PASSES="$HOME/.cache/cryptic-teacher/formula-passes.json" CT_SOLVED="$HOME/.cache/cryptic-teacher/solved"
+          python3 tools/code_facts.py warm   # once, and not in each of the scripts that ask
           # What tests/fast_tier.txt lists runs in fast-tests.yml, and the two readers of
           # the built pages in the smoke and pages jobs.
           fast=$(grep -v '^#' tests/fast_tier.txt | grep . || true)
@@ -622,12 +623,13 @@ jobs:
         id: made
         if: ${{ always() && github.event_name == 'push' && github.ref == 'refs/heads/master' }}
         run: |
+          python3 tools/code_facts.py asked
           newer() { [ -n "$(find "$@" -newer "$RUNNER_TEMP/restored" 2>/dev/null)" ] && echo true || echo false; }
           { echo "hour=$(date -u +%Y%m%d%H)"
             echo "answers=$(newer .git/ct-corpus-answers.pickle .git/ct-filed-answers.pickle)"
             echo "formulas=$(newer ~/.cache/cryptic-teacher/formula-passes.json)"
             echo "chrome=$([ -e /dev/shm/arm-chrome/downloaded ] && echo true || echo false)"
-            echo "facts=$(newer ~/.cache/cryptic-teacher/code_reach/files ~/.cache/cryptic-teacher/solved -type f)"; } >> "$GITHUB_OUTPUT"
+            echo "facts=$(newer ~/.cache/cryptic-teacher/code_reach ~/.cache/cryptic-teacher/solved -type f)"; } >> "$GITHUB_OUTPUT"
       - name: Save the answers the puzzle files hold
         if: ${{ always() && steps.made.outputs.answers == 'true' }}
         uses: actions/cache/save@v5
@@ -653,7 +655,7 @@ jobs:
         uses: actions/cache/save@v5
         with:
           path: |
-            ~/.cache/cryptic-teacher/code_reach/files
+            ~/.cache/cryptic-teacher/code_reach
             ~/.cache/cryptic-teacher/solved
           # By commit, not by the hour: a later run of the hour could not save what it had made.
           key: test-facts-${{ matrix.shard }}-${{ github.sha }}

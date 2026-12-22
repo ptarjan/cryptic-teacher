@@ -363,7 +363,10 @@ const { BACKLOG, CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, a
     }
     assert(enough(anas.length, 300), "the corpus has anagram fodder to ring: " + anas.length);
     let drawn = 0;
-    for (const r of anas.filter(mine)) {
+    // The slice's own, and until one ring is drawn the sample's others: with twelve slices one can have no anagram of its
+    // own, and then drew none to type in (run 51198363463).
+    for (const r of [...anas.filter(mine), ...anas.filter((x) => !mine(x))]) {
+      if (drawn && !mine(r)) break;
       openClue(r);
       let bought = false;
       for (let i = 0; i < 8; i++) {

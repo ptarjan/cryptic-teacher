@@ -8,6 +8,8 @@ still followed afresh by code_reach.reach, from these parts.
     seed()          # code_reach.reach and key read kept facts, in this process, instead of parsing
     facts(path)     # one file's: .imports .defs .methods .memo (what reach asks of a code_reach._Module), .top, .loads
     kept_many(qs, answer)   # code_reach._kept for many questions, with one read and one write of its store
+    code_facts.py warm      # answer now, once, what was asked of the last tree (CI: beside eight scripts that all ask)
+    code_facts.py asked     # keep what was asked of this tree, for the next one's `warm`
 
 A file's facts depend on that file alone: its text, its own name (the module's), the Python that parsed it and the code
 that made them (code_reach's and this module's, digested as loaded), and all four are in the record's key. Whether a used
@@ -239,19 +241,21 @@ def seed():
                 parsed[k] = _Facts(root / e.name)
 
 
+def _reached(name):
+    seen, todo = set(), [name]
+    while todo:
+        m = todo.pop()
+        path = code_reach._source(m)
+        if m in seen or path is None:
+            continue
+        seen.add(m)
+        todo += _Facts(path).loads  # not facts(): the queue asks this at its start and would hold every file's
+    return seen
+
+
 def modules(name):
     """code_reach.modules(name), off the kept facts: every tools/ module `name` may load, itself among them."""
-    def answer():
-        seen, todo = set(), [name]
-        while todo:
-            m = todo.pop()
-            path = code_reach._source(m)
-            if m in seen or path is None:
-                continue
-            seen.add(m)
-            todo += _Facts(path).loads  # not facts(): the queue asks this at its start and would hold every file's
-        return sorted(seen)
-    return set(code_reach._kept(["modules", name], answer))
+    return set(code_reach._kept(["modules", name], lambda: sorted(_reached(name))))
 
 
 def kept_many(questions, answer):
@@ -278,3 +282,54 @@ def kept_many(questions, answer):
         except OSError as e:
             print(f"code_facts: {path} not written: {e}", file=sys.stderr)
     return [made[q] if q in made else kept[q] for q in keys]
+
+
+def _asked():
+    """Where the questions of an earlier tree wait for the next: a list of code_reach._kept's, as JSON texts."""
+    return _dir() / "asked.json"
+
+
+def _answer(question):
+    """The answer code_reach or this module gives to a kept `question`, worked out afresh for this tree, or None for a
+    question put by another module, which that module answers when it asks."""
+    if question[0] == "modules":
+        return sorted(_reached(question[1]))
+    if question[0] == "key":
+        # A text for a module there is none of: key() then answers without a look at the store, once for each question.
+        return code_reach.key(question[1], set(question[2]), texts={"": ""}, opaque=tuple(question[3]))
+    return None
+
+
+def warm():
+    """Answer for this tree, from the kept facts, every question of `asked`: how many there were. A store holds one
+    tree's answers, so after an edit each process that asked worked the same ones out again, eight at once (40 of the
+    180 core-seconds of a CI shard)."""
+    try:
+        asked = [json.loads(q) for q in json.loads(_asked().read_text())]
+    except (OSError, ValueError):
+        return 0
+    seed()
+    asked = [q for q in asked if q and q[0] in ("modules", "key") and code_reach._source(q[1])]
+    kept_many(asked, lambda i: _answer(asked[i]))
+    return len(asked)
+
+
+def keep_asked():
+    """Add the questions this tree's store holds to `asked`, less those of modules that are gone: how many it has."""
+    asked, now = set(), set()
+    for path, into in ((_asked(), asked), (code_reach.STORE / f"{code_reach._tree()}.json", now)):
+        try:
+            into.update(json.loads(path.read_text()))
+        except (OSError, ValueError):
+            pass
+    want = sorted(q for q in asked | now if json.loads(q)[0] in ("modules", "key") and code_reach._source(json.loads(q)[1]))
+    if want != sorted(asked):
+        _asked().parent.mkdir(parents=True, exist_ok=True)
+        _asked().write_text(json.dumps(want))
+    return len(want)
+
+
+if __name__ == "__main__":
+    t0 = time.monotonic()
+    n = {"warm": warm, "asked": keep_asked}[sys.argv[1]]()
+    print(f"code_facts {sys.argv[1]}: {n} questions, {time.monotonic() - t0:.1f}s")

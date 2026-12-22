@@ -158,7 +158,7 @@ jobs:
         env:
           SHA: ${{ github.sha }}
           CB_PATH: &facts |-
-            ~/.cache/cryptic-teacher/code_reach/files
+            ~/.cache/cryptic-teacher/code_reach
             ~/.cache/cryptic-teacher/solved
         run: |
           bash tools/bg_job.sh start restore-facts bash -c '
@@ -180,6 +180,7 @@ jobs:
           bash tools/cache_bg.sh wait restore facts
           touch "$RUNNER_TEMP/restored"
           export CT_SOLVED="$HOME/.cache/cryptic-teacher/solved"
+          python3 tools/code_facts.py warm   # once, and not in each of the scripts that ask
           if [ "$PROBE" = true ]; then
             # Everything the globs match but the two page readers, which need the pages.
             all=()
@@ -211,7 +212,8 @@ jobs:
         id: made
         if: ${{ always() && github.event_name == 'push' && github.ref == 'refs/heads/master' }}
         run: |
-          [ -z "$(find ~/.cache/cryptic-teacher/code_reach/files ~/.cache/cryptic-teacher/solved -type f -newer "$RUNNER_TEMP/restored" 2>/dev/null)" ] ||
+          python3 tools/code_facts.py asked
+          [ -z "$(find ~/.cache/cryptic-teacher/code_reach ~/.cache/cryptic-teacher/solved -type f -newer "$RUNNER_TEMP/restored" 2>/dev/null)" ] ||
             echo "facts=true" >> "$GITHUB_OUTPUT"
       - &light-save-facts
         name: Save what the scripts asked of the code, and the grids they solved
