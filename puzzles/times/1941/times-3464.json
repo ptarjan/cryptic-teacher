@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -504,9 +505,9 @@
    },
    "solution": "REPUTABLE",
    "annotationWithheld": {
-    "why": "'A pure mixture on board' as held: an anagram of PURE on TABLE gives the answer, but no word defines it and 'A' has no role, so the clue looks cut short",
+    "why": "The scan prints the clue exactly as held, 'A pure mixture on board': an anagram of PURE (mixture) on TABLE (board) gives the letters, but no word defines the answer and the opening 'A' has no job.",
     "clue": "A pure mixture on board",
-    "recheck": "the page scan is now shown"
+    "answer": "REPUTABLE"
    }
   },
   {
@@ -633,14 +634,30 @@
    },
    "length": 6,
    "clue": {
-    "text": "C.",
+    "text": "C — S",
     "enumeration": "6"
    },
    "solution": "COVERS",
-   "annotationWithheld": {
-    "why": "'C.' as held: a single letter that cannot define or build the answer, so the clue is cut short and the rest is not in the feed",
-    "clue": "C.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "rebus",
+     "reading": "C above S",
+     "parts": [
+      {
+       "words": "C — S",
+       "at": 0,
+       "note": "the page prints one letter, then a line, then the other letter beneath, so describe where the first stands"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The layout is the whole clue: the page sets the two letters one above the other with a line between them. No word defines the answer.",
+     "definitionFit": "Saying where the upper letter stands in relation to the lower one spells out the word."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -652,14 +669,34 @@
    },
    "length": 8,
    "clue": {
-    "text": "memory.",
+    "text": "Reputed to have a long memory",
     "enumeration": "8"
    },
    "solution": "ELEPHANT",
-   "annotationWithheld": {
-    "why": "'memory.' as held: only the last word of the clue survives, presumably about the animal that never forgets, so it is cut short",
-    "clue": "memory.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reputed to have a long memory",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Reputed to have a long memory",
+       "at": 0,
+       "note": "think of the animal that, in the popular saying, never forgets"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "No wordplay: the clue rests on the popular saying about an animal that never forgets.",
+     "definitionFit": "The popular saying holds that this large animal with a trunk never forgets."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1042,14 +1079,31 @@
    },
    "length": 5,
    "clue": {
-    "text": "Flower put",
+    "text": "Flower put 5",
     "enumeration": "5"
    },
    "solution": "STOCK",
-   "annotationWithheld": {
-    "why": "'Flower put' as held: STOCK is a flower, but 'put' does not define it, so the clue looks cut short or garbled",
-    "clue": "Flower put",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flower",
+      "at": 0,
+      "meaning": "a sweet-scented garden plant, often grown for its clusters of blooms"
+     },
+     {
+      "text": "put 5",
+      "at": 7,
+      "meaning": "the 5 sends you to the entry at 5 down; think of the liquid that a cook puts there"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The number is a cross-reference: replace it with the entry at 5 down, then ask what a cook would put there.",
+     "definitionFit": "The fragrant garden plant shares its name with the liquid made by simmering bones or vegetables."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "put"
+    }
    }
   },
   {
