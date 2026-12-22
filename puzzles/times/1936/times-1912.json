@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -185,14 +186,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "Sort Dad out of less shakes these",
+    "text": "Sort Dad out of these",
     "enumeration": "7"
    },
    "solution": "DOTARDS",
-   "annotationWithheld": {
-    "why": "'Sort Dad out of less shakes these': the anagram of SORT DAD gives the answer, but 'of less shakes these' is garbled in the OCR and leaves no definition that can be stated honestly",
-    "clue": "Sort Dad out of less shakes these",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out of these",
+       "at": 9,
+       "note": "the printed words can be made out of the letters wanted, so the same letters must be put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sort Dad",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pick your father out of this group of people.",
+     "walkthrough": "'Sort' looks like the instruction to rearrange, but it is part of the letters. Nothing strictly defines the answer, though 'Dad' hints at elderly men."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sort"
+    }
    }
   },
   {
@@ -668,9 +691,38 @@
     ]
    },
    "solution": "ASPENLEAF",
-   "annotationWithheld": {
-    "why": "'As write page (two words)': AS + PEN + LEAF builds the answer, but no clue word defines it and the count note '(two words)' cannot be wordplay, so the clue as held has no definition",
-    "clue": "As write page (two words)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "As",
+       "at": 0,
+       "gives": "AS"
+      },
+      {
+       "words": "write",
+       "at": 3,
+       "gives": "PEN",
+       "note": "to pen something is to write it"
+      },
+      {
+       "words": "page",
+       "at": 9,
+       "gives": "LEAF",
+       "note": "a leaf is a sheet of a book, loosely a page"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It seems to describe someone filling a sheet of paper with writing.",
+     "walkthrough": "Nothing here defines the answer, a piece of tree foliage proverbial for trembling: early Times clues sometimes gave the wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "page"
+    }
    }
   },
   {
@@ -762,14 +814,36 @@
    },
    "length": 9,
    "clue": {
-    "text": "You might see stars groom if the answer weren't printed",
+    "text": "You might see stars if the answer weren't printed",
     "enumeration": "9"
    },
    "solution": "ASTERISKS",
-   "annotationWithheld": {
-    "why": "'You might see stars groom if the answer weren't printed': the word 'groom' is a stray in the OCR (it belongs to 1-across) and has no job in any reading",
-    "clue": "You might see stars groom if the answer weren't printed",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You might see stars if the answer weren't printed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You might see stars if the answer weren't printed",
+       "at": 0,
+       "note": "the stars are the printer's little marks, set in a row where a word has been left out"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'See stars' suggests a blow on the head. Here they are typographical, standing in for a word the printer omits.",
+     "definitionFit": "These star-shaped marks are what a printer puts in place of a word that is left out."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stars"
+    }
    }
   },
   {

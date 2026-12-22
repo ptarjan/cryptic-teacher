@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -626,14 +627,32 @@
    },
    "length": 4,
    "clue": {
-    "text": "The hawker's girl 15",
+    "text": "The hawker's girl",
     "enumeration": "4"
    },
    "solution": "JESS",
-   "annotationWithheld": {
-    "why": "Clue as held, 'The hawker's girl 15', has a stray '15' that no reading uses (JESS is a falconer's strap and a girl's name); no crop to read it off.",
-    "clue": "The hawker's girl 15",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The hawker's",
+      "at": 0,
+      "meaning": "a strap on the leg of a bird of prey, part of the equipment of someone who hunts with hawks"
+     },
+     {
+      "text": "girl",
+      "at": 13,
+      "meaning": "a girl's name, short for Jessica"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The hawker is not a street seller but a falconer, someone who hunts with hawks.",
+     "definitionFit": "A falconer fixes this short leather strap to the bird's leg, and it is also a girl's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hawker's"
+    }
    }
   },
   {
@@ -1240,8 +1259,9 @@
    },
    "solution": "TEHERAN",
    "annotationWithheld": {
-    "why": "Clue 'A number divided by a goddess bolted after tittering' has no definition and two complete wordplays (TE(HERA)N and TEHE + RAN); wordplayOnly takes one wordplay and a second needs a def, so the form cannot hold it.",
-    "clue": "A number divided by a goddess bolted after tittering"
+    "why": "The clue builds the answer twice: TEN divided by HERA, then TEHE with RAN after it. A clue of this kind can be filed with one parse only, and whichever is chosen the words of the other ('bolted after tittering') are left with no job.",
+    "clue": "A number divided by a goddess bolted after tittering",
+    "answer": "TEHERAN"
    }
   },
   {
