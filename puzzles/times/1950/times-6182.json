@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -451,14 +452,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "There's nothing in the box from",
+    "text": "There's nothing in the box",
     "enumeration": "7"
    },
    "solution": "CARTOON",
-   "annotationWithheld": {
-    "why": "There's nothing in the box from (7): CART(O)ON gives the wordplay (nothing = O inside a box), but the clue ends at 'from' and no definition survives in the OCR; the final word is missing.",
-    "clue": "There's nothing in the box from",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the box",
+       "at": 19,
+       "gives": "CARTON",
+       "note": "a carton is a cardboard box"
+      },
+      {
+       "words": "There's nothing",
+       "at": 0,
+       "gives": "O",
+       "note": "nothing is zero, written as the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody opens a container and finds it empty.",
+     "walkthrough": "No word defines the answer, a comic drawing; Times clues of this period sometimes gave wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {

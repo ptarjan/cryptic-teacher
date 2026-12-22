@@ -59,7 +59,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -208,9 +209,51 @@
     "enumeration": "7"
    },
    "solution": "MOTTRAM",
-   "annotationWithheld": {
-    "why": "'Tom goes to market upside down (7)': TOM and MART each reversed give MOT + TRAM, but no word in the clue as held defines MOTTRAM, a place name",
-    "clue": "Tom goes to market upside down"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "upside down",
+       "at": 19,
+       "note": "in a down light, turning something upside down makes its letters read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "goes to",
+         "at": 4,
+         "note": "going to a place means arriving next to it, so the two pieces stand side by side"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tom",
+         "at": 0
+        },
+        {
+         "words": "market",
+         "at": 12,
+         "gives": "MART",
+         "note": "a mart is a trading place, or market"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lad sets off for the shops standing on his head.",
+     "walkthrough": "No word defines the answer, a place near Manchester; Times clues of this period sometimes gave wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "goes"
+    }
    }
   },
   {
@@ -226,9 +269,30 @@
     "enumeration": "7"
    },
    "solution": "NOISIER",
-   "annotationWithheld": {
-    "why": "'One iris (anag.) (7)': ONE IRIS rearranged gives NOISIER, but the clue as held has no definition",
-    "clue": "One iris (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 10,
+       "note": "the standard abbreviation for anagram, telling you outright to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One iris",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Times puzzles of this period often included a bare anagram with no definition. The answer means making more of a din."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -282,14 +346,36 @@
    },
    "length": 9,
    "clue": {
-    "text": "Fairy-: fashion",
+    "text": "Fairy fashion",
     "enumeration": "9"
    },
    "solution": "PERISTYLE",
-   "annotationWithheld": {
-    "why": "'Fairy-: fashion (9)': PERI (fairy) + STYLE (fashion) builds PERISTYLE, but the clue as held is garbled and has no word defining a colonnade",
-    "clue": "Fairy-: fashion",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fairy",
+       "at": 0,
+       "gives": "PERI",
+       "note": "a peri is a fairy in Persian mythology"
+      },
+      {
+       "words": "fashion",
+       "at": 6,
+       "gives": "STYLE",
+       "note": "style is another word for fashion"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The latest clothes for the little people with wings.",
+     "walkthrough": "No word defines the answer, a row of columns round a building or courtyard; Times clues of this period sometimes gave wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -536,14 +622,47 @@
    },
    "length": 8,
    "clue": {
-    "text": "Other Binoculars be and Telescopes blending salt with rice",
+    "text": "They can be made by blending salt with rice",
     "enumeration": "8"
    },
    "solution": "ARTICLES",
-   "annotationWithheld": {
-    "why": "'Other Binoculars be and Telescopes blending salt with rice (8)': SALT + RICE rearranged gives ARTICLES, but the words meant to define it are garbled as held and define nothing",
-    "clue": "Other Binoculars be and Telescopes blending salt with rice",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They",
+      "at": 0,
+      "note": "a pronoun standing for unnamed things"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "can be made by blending",
+       "at": 5,
+       "note": "blending mixes ingredients together, so these letters are mixed to make something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "salt",
+       "at": 29
+      },
+      {
+       "words": "rice",
+       "at": 39
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook explains how some savoury snack is prepared from two ingredients.",
+     "walkthrough": "The recipe is for letters, not food. The definition is only the vague pronoun at the start.",
+     "definitionFit": "'They' stands for unspecified things, and items or objects are what this word means."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "blending"
+    }
    }
   },
   {
@@ -639,14 +758,32 @@
    },
    "length": 5,
    "clue": {
-    "text": "Poet very unlike his great hero friends with fragrant blooms from hero",
+    "text": "Poet very unlike his great hero",
     "enumeration": "5"
    },
    "solution": "HOMER",
-   "annotationWithheld": {
-    "why": "'Poet very unlike his great hero friends with fragrant blooms from hero (5)': garbled as held; no wordplay for HOMER can be read from it",
-    "clue": "Poet very unlike his great hero friends with fragrant blooms from hero",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poet",
+      "at": 0,
+      "meaning": "the ancient Greek credited with the Iliad and the Odyssey"
+     },
+     {
+      "text": "very unlike his great hero",
+      "at": 5,
+      "meaning": "the hero is Odysseus, who took ten years to get back; a pigeon that flies straight back is the opposite"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The great hero is Odysseus, whose voyage back from Troy lasted ten years. The second meaning is a kind of pigeon.",
+     "definitionFit": "The epic poet shares his name with a pigeon that returns directly to its loft, which Odysseus notably failed to do."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "unlike"
+    }
    }
   },
   {
@@ -795,9 +932,9 @@
    },
    "solution": "EXAMINE",
    "annotationWithheld": {
-    "why": "'Study (7)': the clue as held is a single word with no wordplay for EXAMINE, so it is cut short",
+    "why": "The printed page has the clue as the single word 'Study (7)', exactly as held: a plain synonym with no wordplay, second meaning or cryptic reading to explain.",
     "clue": "Study",
-    "recheck": "the page scan is now shown"
+    "answer": "EXAMINE"
    }
   },
   {
@@ -813,10 +950,50 @@
     "enumeration": "7"
    },
    "solution": "DEMENTI",
-   "annotationWithheld": {
-    "why": "'Chaps in mixed diet (7)': MEN inside a rearranged DIET builds DEMENTI, but no word in the clue as held defines it (an official denial)",
-    "clue": "Chaps in mixed diet",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixed",
+         "at": 9,
+         "note": "mixed means jumbled, so these letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "diet",
+         "at": 15
+        }
+       ]
+      },
+      {
+       "words": "Chaps",
+       "at": 0,
+       "gives": "MEN",
+       "note": "chaps are men"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some fellows are eating a variety of foods.",
+     "walkthrough": "No word defines the answer, an official denial of a rumour; Times clues of this period sometimes gave wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "diet"
+    }
    }
   },
   {
@@ -964,14 +1141,59 @@
    },
    "length": 5,
    "clue": {
-    "text": "High order with a returned BOATS and launches",
+    "text": "High order with a returned manuscript",
     "enumeration": "5"
    },
    "solution": "CHASM",
-   "annotationWithheld": {
-    "why": "'High order with a returned BOATS and launches (5)': garbled as held; no definition or wordplay for CHASM can be read from it",
-    "clue": "High order with a returned BOATS and launches",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 11,
+       "note": "with means accompanied by, so the next piece joins on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "High order",
+       "at": 0,
+       "gives": "CH",
+       "note": "CH stands for Companion of Honour, a British order limited to a small number of members"
+      },
+      {
+       "words": "a",
+       "at": 16
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 18,
+         "note": "returned means sent back, so what it applies to is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "manuscript",
+         "at": 27,
+         "gives": "MS"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A distinguished author has had a book sent back by the publisher.",
+     "walkthrough": "No word defines the answer, a deep gulf; Times clues of this period sometimes gave wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
    }
   },
   {
@@ -1127,14 +1349,49 @@
    },
    "length": 7,
    "clue": {
-    "text": "Ill spoken of mostly well fast",
+    "text": "Ill spoken of mostly well dressed",
     "enumeration": "7"
    },
    "solution": "ALIGNED",
-   "annotationWithheld": {
-    "why": "'Ill spoken of mostly well fast (7)': MALIGNED cut short suggests the wordplay, but 'mostly well fast' is garbled as held and gives no definition of ALIGNED",
-    "clue": "Ill spoken of mostly well fast",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "well dressed",
+      "at": 21,
+      "note": "in drill, soldiers dress when they form a straight line"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "mostly",
+       "at": 14,
+       "note": "mostly means not wholly, so a letter is lost, here the first one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ill spoken of",
+       "at": 0,
+       "gives": "MALIGNED",
+       "note": "someone maligned is slandered, or spoken of badly"
+      },
+      {
+       "gives": "M"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gossips run down somebody who generally wears smart clothes.",
+     "walkthrough": "'dressed' has nothing to do with clothes: it is the parade-ground term, as in the order 'Right dress!'",
+     "definitionFit": "Troops who have dressed their ranks properly stand in a straight line."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dressed"
+    }
    }
   },
   {
