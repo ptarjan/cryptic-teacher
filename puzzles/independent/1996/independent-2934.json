@@ -38,7 +38,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -646,14 +647,42 @@
    },
    "length": 7,
    "clue": {
-    "text": "ple's sensitivities",
+    "text": "Decreases apparent in people's sensitivities",
     "enumeration": "7"
    },
    "solution": "LESSENS",
-   "annotationWithheld": {
-    "why": "Clue held as \"ple's sensitivities\" has lost its start: LESSENS is hidden in '(peo)ple's sensitivities', but the definition and the hidden-word indicator are missing.",
-    "clue": "ple's sensitivities",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Decreases",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "apparent in",
+       "at": 10,
+       "note": "something apparent in a phrase can be seen there, so look along its letters for a run"
+      }
+     ],
+     "parts": [
+      {
+       "words": "people's sensitivities",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A population is becoming less easily offended or upset.",
+     "walkthrough": "'Decreases' looks like a noun here, but it is a verb; the run of letters crosses the gap between the two words and ignores the apostrophe.",
+     "definitionFit": "To decrease is to grow smaller or reduce, and this verb says the same in the same form."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Decreases"
+    }
    }
   },
   {
@@ -1189,14 +1218,69 @@
    },
    "length": 7,
    "clue": {
-    "text": "A leader of mountaineers angry",
+    "text": "A leader of mountaineers trapped in mount was very angry",
     "enumeration": "7"
    },
    "solution": "STEAMED",
-   "annotationWithheld": {
-    "why": "Clue held as 'A leader of mountaineers angry' looks cut short: A and M go inside STEED to make STEAMED ('angry'), but the words for STEED and the container are missing.",
-    "clue": "A leader of mountaineers angry",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "was very angry",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "trapped in",
+       "at": 25,
+       "note": "something trapped is shut inside something else, so one part is enclosed by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mount",
+       "at": 36,
+       "gives": "STEED",
+       "note": "a mount is a horse for riding, and a steed is a literary word for one"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "leader of",
+           "at": 2,
+           "note": "the leader is the one at the front, so take the opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "mountaineers",
+           "at": 12
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The head of a climbing party is furious at being stuck on a peak.",
+     "walkthrough": "After 'mountaineers', 'mount' looks like a mountain; it is a horse to ride.",
+     "definitionFit": "Someone who fumed or seethed with rage is pictured giving off vapour, like a boiling kettle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mount"
+    }
    }
   },
   {
