@@ -65,7 +65,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -944,11 +945,32 @@
     "enumeration": "9"
    },
    "solution": "ENVIRONED",
-   "annotationWithheld": {
-    "why": "The scan prints 'One driven to get encircled' as held: the letters of 'One driven' rearrange to the answer, but no word signals an anagram; 'driven' is fodder and 'to get' only joins the two halves.",
-    "clue": "One driven to get encircled-",
-    "answer": "ENVIRONED",
-    "recheck": "Anagrams with no signal word are now accepted for this source and year: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "encircled",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "One driven",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person is forced into being surrounded.",
+     "walkthrough": "'One driven' reads as a person under compulsion; it is there only for its letters.",
+     "definitionFit": "Both words mean surrounded on every side."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "driven"
+    }
    }
   },
   {

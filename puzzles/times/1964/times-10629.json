@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -493,10 +494,32 @@
     "enumeration": "7"
    },
    "solution": "ADVISER",
-   "annotationWithheld": {
-    "why": "Clue held as 'Sir Dave, consultant': ADVISER is an anagram of SIR DAVE but no word signals the anagram, so the indicator appears lost.",
-    "clue": "Sir Dave, consultant",
-    "recheck": "Anagrams with no signal word are now accepted for this source and year: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "consultant",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Sir Dave",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A knighted man named Dave works as a consultant.",
+     "walkthrough": "'Sir Dave' seems to be the person described; he is there only for his letters.",
+     "definitionFit": "Someone paid to give expert guidance is a consultant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sir"
+    }
    }
   },
   {
