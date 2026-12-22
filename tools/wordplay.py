@@ -2117,6 +2117,14 @@ def _leaf_trim_hint(node, want, choice=False):
         return None
     if len(found) == 1:
         n, short, where = found[0]
+        from validate_shape_leaf import attested_cut
+        if not attested_cut(n.get("words"), short):
+            g = str(n["gives"])
+            extra = next(g[i] for i in range(len(g)) if g[:i] + g[i + 1:] == short)
+            return (f"{render(node)} gives {_gives(node)}; the answer needs {want} here. {render(n)} has a letter "
+                    f"that does not fit, its {extra}, and {short} is no known way to write {str(n.get('words'))!r}, "
+                    f"so nothing is cut: give the letters those clue words mean, or if another piece is the one "
+                    f"that brings the {extra}, take that piece out")
         return (f"{render(node)} gives {_gives(node)}; the answer needs {want} here. It would give it with "
                 f"{render(n)} shortened at its {where} to {short}: write {render({**n, 'gives': short})} if that "
                 f"is what the clue word means, else another piece is wrong")

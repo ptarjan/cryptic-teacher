@@ -12,6 +12,7 @@ import validate_annotations as V
 import wordplay as W
 from fix_shape_base import walk, leaf
 from fix_shape_gaps import gap_edits
+from validate_shape_leaf import attested_cut
 
 
 # What each op's indicator does, for an indicator the model filed with no note (indicators.note,
@@ -165,13 +166,34 @@ def r_does_not_give(node, parent, ctx):
                     W.evaluate(copy.deepcopy(new), answer)
                 except (W.WordplayError, W._NeedTarget, IndexError, KeyError, TypeError, ValueError):
                     continue
-                if _coins_no_word(node, new):
+                if _coins_no_word(node, new) or _cuts_unattested(node, new):
                     continue
                 key = json.dumps(new, sort_keys=True)
                 if key not in seen:
                     seen.add(key)
                     found.append(new)
     return found[0] if len(found) == 1 else None
+
+
+def _cuts_unattested(old, new):
+    """True when the mended `new` shortens the letters a leaf of `old` wrote for its clue words to a string that is
+    no attested reading of them (validate_shape_leaf.attested_cut). A bare piece a deletion removes has no clue
+    words, so its cut to the letters the answer shows stays."""
+    pairs = lambda t: [(str(n["words"]), W.letters(n["gives"]).upper()) for n, _ in walk(t)
+                       if leaf(n) and n.get("words") and n.get("gives")]
+    had = pairs(old)
+    for words, g in pairs(new):
+        if (words, g) in had:
+            had.remove((words, g))
+            continue
+        longer = any(w == words and len(x) > len(g) and g in _subsequences(x, len(g)) for w, x in had)
+        if longer and not attested_cut(words, g):
+            return True
+    return False
+
+
+def _subsequences(text, size):
+    return {"".join(c) for c in itertools.combinations(text, size)}
 
 
 def _coins_no_word(old, new):

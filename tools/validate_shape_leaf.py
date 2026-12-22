@@ -105,6 +105,13 @@ def leaf_is_no_word(p):
     return not _known_pair(p["words"], wordplay.letters(p["gives"]), hand=True)
 
 
+def attested_cut(words, gives):
+    """Whether `gives` is a known reading of clue words `words` ([volume]V, [editor's]ED), so that a mend may cut a
+    leaf's written letters down to it. Without this the doesNotGive mend filed whatever fitted ([tinned]CAN cut to
+    CN, [fish]IDE to ID) as what the clue words mean."""
+    return _known_pair(words, wordplay.letters(gives).upper(), hand=True)
+
+
 def non_word_operands(tree):
     """Deletions, substitutions and homophones whose operand leaf gives letters that are no word and no
     attested pair (r23 FN: sub(OXCOW), del(DICKEYE), sound(BOYCOT): two synonyms run together in one leaf,
