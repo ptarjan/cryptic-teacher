@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -710,9 +711,9 @@
    },
    "solution": "ESTIMATE",
    "annotationWithheld": {
-    "why": "Judgment-mostly: it's reversed on a. (8): the clue as held is garbled; no parse of these words gives the letters",
+    "why": "The scan prints 'Judgment—mostly it's reversed on a companion.' 'It's' reversed gives STI and 'companion' gives MATE, but that is only most of the answer, as 'mostly' admits: no clue word supplies the opening E.",
     "clue": "Judgment-mostly: it's reversed on a.",
-    "recheck": "the page scan is now shown"
+    "answer": "ESTIMATE"
    }
   },
   {
@@ -1308,15 +1309,37 @@
    },
    "length": 10,
    "clue": {
-    "text": "A drier vest anag down",
+    "text": "A drier vest (anag.).",
     "enumeration": "10",
     "countFrom": "grid"
    },
    "solution": "ADVERTISED",
-   "annotationWithheld": {
-    "why": "A drier vest anag down (10): the feed has the stray word 'down' run into the clue, and 'drier' does not give the letters; no crop to read it off",
-    "clue": "A drier vest anag down",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 14,
+       "note": "the old Times abbreviation for anagram, telling the solver to rearrange the letters before it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A drier vest",
+       "at": 0,
+       "gives": "ADRIEDVEST",
+       "note": "the setter's fodder is one letter out: with 'dried' in place of 'drier' the ten letters are right"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue as printed has a slip: 'drier' has an R where a second D is needed, so read 'dried'. There is no definition."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]
