@@ -29,8 +29,41 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-22",
+  "check": "40 entries, 96 crossings, 0 conflicts",
+  "looked": {
+   "12-across": {
+    "answer": "STAGES",
+    "sure": 96,
+    "flag": false
+   },
+   "12-down": {
+    "answer": "STRAYS",
+    "sure": 96,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "ELLS",
+    "sure": 96,
+    "flag": false
+   },
+   "32-down": {
+    "answer": "ROE",
+    "sure": 97,
+    "flag": false
+   },
+   "34-across": {
+    "answer": "SHORTBREAD",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -43,6 +76,60 @@
    "clue": {
     "text": "A police officer all at sea! A length behind and he'd be a degree off!",
     "enumeration": "12"
+   },
+   "solution": "MASTERATARMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A police officer all at sea",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a degree",
+       "at": 57,
+       "gives": "MASTER",
+       "note": "a master's is a university degree"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "behind and he'd be",
+         "at": 38,
+         "note": "the clue describes what would result if a missing piece were put on at the back, so that piece is absent here"
+        }
+       ],
+       "parts": [
+        {
+         "words": "off",
+         "at": 66,
+         "gives": "ATARMSLENGTH",
+         "note": "off means at a distance, or 'at arm's length'"
+        },
+        {
+         "words": "A length",
+         "at": 29,
+         "gives": "LENGTH",
+         "note": "the clue's own word, as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A naval policeman is confused, trailing in a race and slightly out in his bearings.",
+     "walkthrough": "The second sentence says what the answer would become with an extra word on the end: a degree held at arm's length.",
+     "definitionFit": "This is the petty officer responsible for discipline aboard a warship."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "degree"
+    }
    }
   },
   {
@@ -54,8 +141,43 @@
    },
    "length": 12,
    "clue": {
-    "text": "Though I'm a butterfly, I threw Bedlam into contusion",
+    "text": "Though I'm a butterfly, I threw Bedlam into confusion",
     "enumeration": "12"
+   },
+   "solution": "MARBLEDWHITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Though I'm a butterfly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "into confusion",
+       "at": 39,
+       "note": "things thrown into confusion lose their order, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I threw Bedlam",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A flighty creature claims to have caused chaos in a madhouse.",
+     "walkthrough": "Bedlam was the old London asylum, whose name came to mean uproar.",
+     "definitionFit": "This is a black and white British species found on chalk grassland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "butterfly"
+    }
    }
   },
   {
@@ -68,6 +190,42 @@
    "length": 3,
    "clue": {
     "text": "Steep climbs — that makes three times."
+   },
+   "solution": "TER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "three times",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "climbs",
+       "at": 6,
+       "note": "in a down entry, climbing means the letters run upwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Steep",
+       "at": 0,
+       "gives": "RET",
+       "note": "to ret flax is to steep or soak it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mountaineer has now made a third hard ascent.",
+     "walkthrough": "'Steep' is a verb here: to soak. The answer is Latin, used in prescriptions and music.",
+     "definitionFit": "It is the Latin for thrice, as on a doctor's prescription."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Steep"
+    }
    }
   },
   {
@@ -82,6 +240,40 @@
     "text": "This is a complicated diet to have to cook.",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "EDIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cook",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "complicated",
+       "at": 10,
+       "note": "complicated means tangled or intricate, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "diet",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody in the kitchen faces a fussy eating plan.",
+     "walkthrough": "'Cook' is used as in cooking the books: changing a record to suit yourself.",
+     "definitionFit": "To cook a text or a set of figures is to alter it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cook"
+    }
    }
   },
   {
@@ -95,6 +287,43 @@
    "clue": {
     "text": "The story of a digger's dog-—read aloud.",
     "enumeration": "4"
+   },
+   "solution": "TALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The story",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "TALE",
+     "indicators": [
+      {
+       "text": "read aloud",
+       "at": 29,
+       "note": "what is read aloud reaches the listener by ear, not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a digger's dog",
+       "at": 13,
+       "gives": "TAIL",
+       "note": "to dog someone is to tail them; in Australia, the digger's country, to tail is also to herd stock"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone reads out a yarn about an Australian soldier's pet.",
+     "walkthrough": "'Dog' is a verb, to follow. A digger is an Australian, and tailing stock is an Australian expression.",
+     "definitionFit": "Each is a narrative that someone tells."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dog"
+    }
    }
   },
   {
@@ -108,6 +337,46 @@
    "clue": {
     "text": "Kitty loses her head and gets into mischief.",
     "enumeration": "3"
+   },
+   "solution": "ATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mischief",
+      "at": 35,
+      "note": "this is the Greek goddess who stood for reckless folly and harm"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "loses her head",
+       "at": 6,
+       "note": "the head of a name is its first letter, which is lost"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Kitty",
+       "at": 0,
+       "gives": "KATE",
+       "note": "Kitty and Kate are both pet forms of Katherine"
+      },
+      {
+       "gives": "K"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl panics and lands in trouble.",
+     "walkthrough": "The mischief is a person: the Greek goddess of reckless folly.",
+     "definitionFit": "In Greek myth she personifies the blind folly that leads people to ruin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -121,6 +390,52 @@
    "clue": {
     "text": "Tugs disdain the latitude which I can provide — but I'm not set on tugs these days!",
     "enumeration": "12"
+   },
+   "solution": "STUDDINGSAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I'm not set on tugs these days",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "which I can provide",
+         "at": 26,
+         "note": "the letters are material from which something else can be supplied, in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tugs disdain",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "the latitude",
+       "at": 13,
+       "gives": "L",
+       "note": "L is an abbreviation for latitude"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Small harbour boats scorn the freedom that someone offers them.",
+     "walkthrough": "'Set' is the sailor's word for hoisting canvas; the answer belongs to the age of square-riggers.",
+     "definitionFit": "It is an extra piece of canvas hoisted by old sailing ships, so a modern tug never carries one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "set"
+    }
    }
   },
   {
@@ -134,6 +449,41 @@
    "clue": {
     "text": "Tree caused accident to trains again.",
     "enumeration": "10"
+   },
+   "solution": "REEDUCATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "trains again",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "accident",
+       "at": 12,
+       "note": "an accident leaves things smashed up, so the letters are thrown into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tree caused",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fallen tree has caused another railway accident.",
+     "walkthrough": "'Trains' looks like railway stock, but here it is a verb.",
+     "definitionFit": "To train people again is to teach them afresh."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "trains"
+    }
    }
   },
   {
@@ -147,6 +497,41 @@
    "clue": {
     "text": "Such spectacles make her swear so!",
     "enumeration": "10"
+   },
+   "solution": "RAREESHOWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such spectacles",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "make",
+       "at": 16,
+       "note": "make says something new is built from the letters, so they change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "her swear so",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Her glasses are so bad that they have her cursing.",
+     "walkthrough": "The spectacles are not glasses but things to look at.",
+     "definitionFit": "These were peepshows carried about in a box, or street entertainments."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spectacles"
+    }
    }
   },
   {
@@ -160,6 +545,41 @@
    "clue": {
     "text": "Film directorate makes a slip.",
     "enumeration": "10"
+   },
+   "solution": "SCALEBOARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a slip",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Film",
+       "at": 0,
+       "gives": "SCALE",
+       "note": "scale is a thin film or coating, as inside a kettle"
+      },
+      {
+       "words": "directorate",
+       "at": 5,
+       "gives": "BOARD",
+       "note": "a company's directors are its board"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The people who run a movie studio commit an error.",
+     "walkthrough": "'Film' has nothing to do with the cinema, and the slip is no mistake but a thin strip.",
+     "definitionFit": "It is a very thin strip of wood, as used for veneers or behind a picture."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "slip"
+    }
    }
   },
   {
@@ -173,6 +593,41 @@
    "clue": {
     "text": "Naturally their friction causes blisters",
     "enumeration": "8"
+   },
+   "solution": "BRISTLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Naturally their friction causes blisters",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Naturally their friction causes",
+       "at": 0,
+       "note": "friction is rubbing and chafing, which disturbs the letters and leaves them in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "blisters",
+       "at": 32
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Rubbing against something rough makes the skin come up in sores.",
+     "walkthrough": "The whole clue works twice: it describes the answer and also supplies the letters to be disturbed.",
+     "definitionFit": "Stiff, coarse hairs rubbing on skin can well leave it sore."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "friction"
+    }
    }
   },
   {
@@ -186,6 +641,41 @@
    "clue": {
     "text": "Bill to oppose the cutting down of expenditure.",
     "enumeration": "8"
+   },
+   "solution": "BATTLEAX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bill",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to oppose",
+       "at": 5,
+       "gives": "BATTLE",
+       "note": "to battle something is to fight against it"
+      },
+      {
+       "words": "the cutting down of expenditure",
+       "at": 15,
+       "gives": "AX",
+       "note": "the ax, or axe, is a term for drastic cuts in public spending"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Parliament is asked to vote against a law that reduces public spending.",
+     "walkthrough": "'Bill' looks parliamentary, but it is a weapon, a blade on a long pole.",
+     "definitionFit": "Both are long-handled bladed weapons once carried by foot soldiers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bill"
+    }
    }
   },
   {
@@ -199,6 +689,40 @@
    "clue": {
     "text": "A share I've gambled with on Wall Street causes a frightful row.",
     "enumeration": "8"
+   },
+   "solution": "SHIVAREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a frightful row",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "gambled with on Wall Street",
+       "at": 13,
+       "note": "to gamble with something is to play about with it, so the letters are put at risk of moving"
+      }
+     ],
+     "parts": [
+      {
+       "words": "share I've",
+       "at": 2
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A risky stock market investment starts a terrible quarrel.",
+     "walkthrough": "'On Wall Street' also hints that the word is American: it is the American form of 'charivari'.",
+     "definitionFit": "It is a din made with pots and pans, traditionally to mock newlyweds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "row"
+    }
    }
   },
   {
@@ -210,8 +734,48 @@
    },
    "length": 3,
    "clue": {
-    "text": "In the Rock of Gibraltar you'll, find its lifting!",
+    "text": "In the Rock of Gibraltar you'll find its uplifting!",
     "enumeration": "3"
+   },
+   "solution": "BRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "its uplifting",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in tells you to look inside the words that are given"
+      },
+      {
+       "text": "you'll find",
+       "at": 25,
+       "note": "finding suggests searching within the words for something already there"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Rock of Gibraltar",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visit to the famous Rock at the mouth of the Mediterranean is good for the spirits.",
+     "walkthrough": "'Uplifting' sounds spiritual, but the support offered is purely physical.",
+     "definitionFit": "The undergarment gives physical support by lifting the bust."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "uplifting"
+    }
    }
   },
   {
@@ -225,6 +789,34 @@
    "clue": {
     "text": "Coaches whose journeys are punctuated by bus-stops?",
     "enumeration": "6"
+   },
+   "solution": "STAGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coaches whose journeys are punctuated by bus-stops",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Coaches whose journeys are punctuated by bus-stops",
+       "at": 0,
+       "note": "old horse-drawn coaches had this short name, and a bus route is divided into fare sections that go by the same word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Modern motor coaches keep halting at every bus-stop on the road.",
+     "walkthrough": "The coaches are the old horse-drawn kind. In Britain the same word also names the sections of a bus route used to set fares.",
+     "definitionFit": "Horse-drawn public coaches ran between fixed halts, and the short name for them also means sections of a journey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Coaches"
+    }
    }
   },
   {
@@ -239,6 +831,30 @@
     "text": "Isolated instances of noises interfering with wireless reception.",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "STRAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Isolated instances",
+      "at": 0,
+      "meaning": "odd, scattered examples that turn up on their own"
+     },
+     {
+      "text": "noises interfering with wireless reception",
+      "at": 22,
+      "meaning": "atmospherics, the crackles and hisses heard on a radio"
+     }
+    ],
+    "explanation": {
+     "surface": "Now and again a crackle spoils the radio programme.",
+     "walkthrough": "The clue reads as one phrase about radio, but it divides at 'of'.",
+     "definitionFit": "Odd single examples and random crackles on the radio both go by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Isolated"
+    }
    }
   },
   {
@@ -250,8 +866,68 @@
    },
    "length": 6,
    "clue": {
-    "text": "For it a roundabout way, a compass is needed, without",
+    "text": "For a roundabout way, a compass is needed, without it, it takes a long time.",
     "enumeration": "6"
+   },
+   "solution": "AMBAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a roundabout way",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "it takes",
+       "at": 55,
+       "note": "it takes says that what is left gains something further"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 43,
+         "note": "without means lacking, so some letters are left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a compass",
+         "at": 22,
+         "gives": "AMBIT",
+         "note": "an ambit is a compass in the sense of scope or range"
+        },
+        {
+         "words": "it",
+         "at": 51,
+         "gives": "IT",
+         "note": "the clue's own word, as written"
+        }
+       ]
+      },
+      {
+       "words": "a long time",
+       "at": 64,
+       "gives": "AGE",
+       "note": "an age is a long time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller on an indirect route needs a navigating instrument or will be very late.",
+     "walkthrough": "'Compass' means range, not the instrument with a needle.",
+     "definitionFit": "This is a rare word for a winding, indirect path."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "compass"
+    }
    }
   },
   {
@@ -265,6 +941,44 @@
    "clue": {
     "text": "To hum and haw sounds shyer.",
     "enumeration": "6"
+   },
+   "solution": "GIBBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To hum and haw",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "GIBBER",
+     "indicators": [
+      {
+       "text": "sounds",
+       "at": 15,
+       "note": "sounds says the word is to be taken by ear and not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "shyer",
+       "at": 22,
+       "gives": "JIBBER",
+       "note": "a horse that shies or balks is a jibber"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hesitating in speech makes a person seem more timid.",
+     "walkthrough": "'Shyer' looks like 'more shy', but it is one that shies: a horse that refuses.",
+     "definitionFit": "Both describe making noises that are not clear speech."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shyer"
+    }
    }
   },
   {
@@ -278,6 +992,42 @@
    "clue": {
     "text": "All Hands to the pumps! There's a leak aboard!",
     "enumeration": "6"
+   },
+   "solution": "SWEEPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "All Hands to the pumps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "aboard",
+       "at": 39,
+       "gives": "SS",
+       "note": "aboard means in a ship, or in an SS, so the letters of the ship go round the outside"
+      },
+      {
+       "words": "a leak",
+       "at": 32,
+       "gives": "WEEP",
+       "note": "a weep is a leak, as from a joint in a pipe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The crew must hurry, for the ship is taking in water.",
+     "walkthrough": "A sweep is the long handle of a pump, so the alarm call names a part of the pump.",
+     "definitionFit": "Long handles used to work pumps have this name, so they are what hands go to."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Hands"
+    }
    }
   },
   {
@@ -289,9 +1039,56 @@
    },
    "length": 3,
    "clue": {
-    "text": "This Is tolerated in the, underworld at first.",
+    "text": "This Is tolerated in the underworld at first.",
     "enumeration": "3",
     "countFrom": "grid"
+   },
+   "solution": "HAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This Is tolerated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in says the wanted letters lie within a longer word"
+      },
+      {
+       "text": "at first",
+       "at": 36,
+       "note": "at first means only the opening part is kept, so the end is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the underworld",
+       "at": 21,
+       "gives": "HADES",
+       "note": "Hades is the underworld of Greek myth"
+      },
+      {
+       "gives": "E"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Criminals will put up with something to begin with.",
+     "walkthrough": "The underworld is the one of Greek myth, not of gangsters. The definition is the sense in 'I won't have it'.",
+     "definitionFit": "To have something, as in 'I won't have it', is to put up with it; this is the past participle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "underworld"
+    }
    }
   },
   {
@@ -305,6 +1102,43 @@
    "clue": {
     "text": "Broadcast service is cancelled for one now behind the Iron curtain.",
     "enumeration": "4"
+   },
+   "solution": "LETT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one now behind the Iron curtain",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "LETT",
+     "indicators": [
+      {
+       "text": "Broadcast",
+       "at": 0,
+       "note": "something broadcast goes out over the air, so it is taken by ear and not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "service is cancelled",
+       "at": 10,
+       "gives": "LET",
+       "note": "in tennis a let is a serve that does not count and is played again"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A radio programme has been dropped for the sake of a listener in the Eastern bloc.",
+     "walkthrough": "The service is a tennis one. The puzzle appeared in 1960, when Latvia was part of the Soviet Union.",
+     "definitionFit": "A native of Latvia lived under Soviet rule in 1960, when this clue appeared."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "service"
+    }
    }
   },
   {
@@ -318,6 +1152,49 @@
    "clue": {
     "text": "Am I entertained at first by \"The Girl Friend\"? Yes, but not over here!",
     "enumeration": "4"
+   },
+   "solution": "AMIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Girl Friend\"? Yes, but not over here",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Am I",
+       "at": 0
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "at first",
+         "at": 17,
+         "note": "at first points to the opening letter only"
+        }
+       ],
+       "parts": [
+        {
+         "words": "entertained",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether they enjoyed the opening of the musical The Girl Friend.",
+     "walkthrough": "The Girl Friend was a stage musical, but the phrase is meant plainly. 'Not over here' says the word is used abroad: it is French.",
+     "definitionFit": "In France this is the word for a female friend; an English speaker at home would not use it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Friend"
+    }
    }
   },
   {
@@ -331,6 +1208,40 @@
    "clue": {
     "text": "The distinctive character of gold and radium.",
     "enumeration": "4"
+   },
+   "solution": "AURA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The distinctive character",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "gold",
+       "at": 29,
+       "gives": "AU",
+       "note": "Au is the chemical symbol for gold"
+      },
+      {
+       "words": "radium",
+       "at": 38,
+       "gives": "RA",
+       "note": "Ra is the chemical symbol for radium"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two metals share a special quality.",
+     "definitionFit": "A person or place can have a special atmosphere that seems to surround it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "character"
+    }
    }
   },
   {
@@ -344,6 +1255,31 @@
    "clue": {
     "text": "Letters — which keep one at arm's length?",
     "enumeration": "4"
+   },
+   "solution": "ELLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Letters",
+      "at": 0,
+      "meaning": "two or more of the twelfth character of the alphabet, with its name spelt out"
+     },
+     {
+      "text": "which keep one at arm's length",
+      "at": 10,
+      "meaning": "old cloth measures, whose name is linked with the forearm"
+     }
+    ],
+    "explanation": {
+     "surface": "Correspondence is a way of keeping people at a distance.",
+     "walkthrough": "The letters belong to the alphabet, not the post. 'Arm's length' is literal: the unit began as a forearm.",
+     "definitionFit": "The name of an alphabet character, in the plural, also names old cloth measures based on the arm."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Letters"
+    }
    }
   },
   {
@@ -357,6 +1293,44 @@
    "clue": {
     "text": "Take the heart out of control, and it becomes uncontrolled.",
     "enumeration": "4"
+   },
+   "solution": "WILD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "uncontrolled",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Take the heart out of",
+       "at": 0,
+       "note": "the heart of a word is its middle letter, and here it is to be removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "control",
+       "at": 22,
+       "gives": "WIELD",
+       "note": "to wield power is to control or exercise it"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Remove the core of authority and everything runs riot.",
+     "definitionFit": "Something untamed or unruly is not under anyone's command."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heart"
+    }
    }
   },
   {
@@ -370,6 +1344,49 @@
    "clue": {
     "text": "What rubbish there is in books in code.",
     "enumeration": "6"
+   },
+   "solution": "RUBBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What rubbish there is",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "pick": 2,
+       "note": "in puts one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "code",
+       "at": 34,
+       "gives": "RULE",
+       "note": "a code of conduct is a rule, as with a monastic order"
+      },
+      {
+       "words": "books",
+       "at": 25,
+       "gives": "BB",
+       "note": "B is the abbreviation for book, so two of them make the plural"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone complains about the nonsense published in cipher.",
+     "walkthrough": "'Code' suggests secret writing; it is a set of regulations.",
+     "definitionFit": "Broken bricks and stone from a demolished building are waste."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "code"
+    }
    }
   },
   {
@@ -381,8 +1398,48 @@
    },
    "length": 6,
    "clue": {
-    "text": "A king with the power to make you fit-to work.",
+    "text": "A king with the power to make you fit to work.",
     "enumeration": "6"
+   },
+   "solution": "ARABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fit to work",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "king",
+       "at": 2,
+       "gives": "R",
+       "note": "R is the abbreviation for Rex, Latin for king"
+      },
+      {
+       "words": "with the power",
+       "at": 7,
+       "gives": "ABLE",
+       "note": "someone with the power to do a thing is able to do it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch can force the idle or sick back into employment.",
+     "walkthrough": "'Work' is meant in the farming sense: to work the land is to plough it.",
+     "definitionFit": "Land of this kind is suitable for ploughing and growing crops."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "work"
+    }
    }
   },
   {
@@ -396,6 +1453,43 @@
    "clue": {
     "text": "Means, by the sound of it, pale.",
     "enumeration": "4"
+   },
+   "solution": "WHEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pale",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "WHEY",
+     "indicators": [
+      {
+       "text": "by the sound of it",
+       "at": 7,
+       "note": "this says the word is to be judged by ear and not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Means",
+       "at": 0,
+       "gives": "WAY",
+       "note": "a means of doing something is a way of doing it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Judging from the voice, somebody has lost their colour.",
+     "walkthrough": "'Means' looks like a verb, but it is a noun: a method.",
+     "definitionFit": "The thin, watery part of milk is used to describe a pallid colour, as in a face drained by fear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Means"
+    }
    }
   },
   {
@@ -410,6 +1504,44 @@
     "text": "Boys without leadership for a long time",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "AGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a long time",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without leadership",
+       "at": 5,
+       "note": "the leader of a word is its first letter, so that letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Boys",
+       "at": 0,
+       "gives": "PAGES",
+       "note": "pages are boy attendants, at a wedding or a court"
+      },
+      {
+       "gives": "P"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group of lads has been left with nobody in charge for years.",
+     "definitionFit": "Waiting for a very lengthy period is often described with this informal plural."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leadership"
+    }
    }
   },
   {
@@ -423,6 +1555,49 @@
    "clue": {
     "text": "The sort of grub to swallow — not once off!",
     "enumeration": "4"
+   },
+   "solution": "PROG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sort of grub",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "off",
+       "at": 39,
+       "note": "off means taken away, so some letters are removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "swallow",
+       "at": 20,
+       "gives": "PROGNE",
+       "note": "Progne, in Greek myth, was turned into a swallow, and her name is used for the bird"
+      },
+      {
+       "words": "not once",
+       "at": 30,
+       "gives": "NE",
+       "note": "once means formerly: ne is an old word for not"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This is food to gulp down more than one time.",
+     "walkthrough": "The swallow is a bird, and 'once' marks an archaic word.",
+     "definitionFit": "This is an old slang word for food, or provisions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "swallow"
+    }
    }
   },
   {
@@ -437,6 +1612,48 @@
     "text": "Hold the trick — that's ten less.",
     "enumeration": "3",
     "countFrom": "grid"
+   },
+   "solution": "HOA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hold",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "less",
+       "at": 28,
+       "note": "less means minus, so something is subtracted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the trick",
+       "at": 5,
+       "gives": "HOAX",
+       "note": "a hoax is a trick played on somebody"
+      },
+      {
+       "words": "ten",
+       "at": 24,
+       "gives": "X",
+       "note": "X is the Roman numeral for ten"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A card player is told to keep back a trick, at a cost of ten points.",
+     "walkthrough": "'Hold' is an order to halt, as in 'Hold hard!'. The answer is an old exclamation, a variant of 'ho'.",
+     "definitionFit": "Both are cries telling someone to stop."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trick"
+    }
    }
   },
   {
@@ -448,8 +1665,49 @@
    },
    "length": 6,
    "clue": {
-    "text": "The sort of candles which one who does the pools on burns? Sunday burns?",
+    "text": "The sort of candles which one who does the pools on Sunday burns?",
     "enumeration": "6"
+   },
+   "solution": "SPERMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sort of candles",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 49,
+       "note": "on places one piece on the end of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sunday",
+       "at": 52,
+       "gives": "S"
+      },
+      {
+       "words": "one who does the pools",
+       "at": 26,
+       "gives": "PERMS",
+       "note": "someone who does the football pools perms, choosing combinations of matches"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gambler burns candles on the Sabbath while filling in the football coupon.",
+     "walkthrough": "The pools are a British weekly bet on football results; to perm is to pick a set of permutations of matches for it.",
+     "definitionFit": "Whale oil wax, spermaceti, was once used to make fine candles, which took a short form of its name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pools"
+    }
    }
   },
   {
@@ -463,6 +1721,54 @@
    "clue": {
     "text": "Ward? No, but why not; it's young to be in the swim",
     "enumeration": "4"
+   },
+   "solution": "PARR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's young to be in the swim",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "No, but",
+       "at": 6,
+       "note": "no warns that the first word is not wanted as it stands"
+      },
+      {
+       "text": "not",
+       "at": 18,
+       "note": "not says that something is to be left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ward",
+       "at": 0,
+       "gives": "PARRY",
+       "note": "to ward off a blow is to parry it"
+      },
+      {
+       "words": "why",
+       "at": 14,
+       "gives": "Y",
+       "note": "said aloud, why is the name of the letter Y"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Asked whether a child is a ward, someone says no, though very young for high society.",
+     "walkthrough": "'In the swim' is meant literally: the young one lives in a river.",
+     "definitionFit": "It is a young salmon, which really does swim."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "swim"
+    }
    }
   },
   {
@@ -476,6 +1782,48 @@
    "clue": {
     "text": "It's the primitive in me which makes me shut up.",
     "enumeration": "4"
+   },
+   "solution": "MURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shut up",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in puts one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "me",
+       "at": 22,
+       "gives": "ME"
+      },
+      {
+       "words": "the primitive",
+       "at": 5,
+       "gives": "UR",
+       "note": "ur- is a prefix meaning primitive or original"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "My inner caveman reduces me to silence.",
+     "walkthrough": "'Shut up' does not mean fall silent here but confine behind walls, as in 'immure'.",
+     "definitionFit": "It is an old verb meaning to wall in or imprison."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shut"
+    }
    }
   },
   {
@@ -489,6 +1837,12 @@
    "clue": {
     "text": "Rivers in which some Asiatica bathe.",
     "enumeration": "3"
+   },
+   "solution": "EAS",
+   "annotationWithheld": {
+    "why": "Rivers in which some Asiatics bathe (the scan's reading): 'Rivers' defines EAS and every letter is crossed, but no wordplay found accounts for 'some Asiatics bathe'",
+    "clue": "Rivers in which some Asiatica bathe.",
+    "answer": "EAS"
    }
   },
   {
@@ -500,12 +1854,43 @@
    },
    "length": 8,
    "clue": {
-    "text": "This penetrating device makes one buy extra (Two words.",
+    "text": "This penetrating device makes one buy extra.",
     "enumeration": "8",
-    "asPrinted": [
-     "(Two"
-    ],
     "countFrom": "grid"
+   },
+   "solution": "XRAYTUBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This penetrating device",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "makes one",
+       "at": 24,
+       "note": "the letters are used as material to make something else, so they are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "buy extra",
+       "at": 34
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sharp gadget somehow persuades shoppers to purchase more than they need.",
+     "walkthrough": "'Penetrating' suggests something sharp, but it is radiation that gets through.",
+     "definitionFit": "It produces radiation that passes through flesh to show the bones."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "penetrating"
+    }
    }
   },
   {
@@ -519,6 +1904,31 @@
    "clue": {
     "text": "These eggs sound dear!",
     "enumeration": "3"
+   },
+   "solution": "ROE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These eggs",
+      "at": 0,
+      "meaning": "the mass of eggs inside a female fish"
+     },
+     {
+      "text": "sound dear",
+      "at": 11,
+      "meaning": "said aloud, dear is the same as the word for a woodland animal with antlers, and this is a small kind of it"
+     }
+    ],
+    "explanation": {
+     "surface": "The price of eggs seems rather high.",
+     "walkthrough": "'Sound dear' leads to 'deer', and the second meaning is a small kind of deer.",
+     "definitionFit": "Fish eggs and a small species of deer share this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dear"
+    }
    }
   },
   {
@@ -532,6 +1942,43 @@
    "clue": {
     "text": "Bill turns up, but is my partner",
     "enumeration": "3"
+   },
+   "solution": "BEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "my partner",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turns up",
+       "at": 5,
+       "note": "in a down entry, turning up means the letters run from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bill",
+       "at": 0,
+       "gives": "NEB",
+       "note": "a neb is a bird's beak or bill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody called Bill arrives and proves to be the speaker's other half.",
+     "walkthrough": "Bill and Ben were the Flower Pot Men of 1950s BBC children's television, so 'my' is Bill talking.",
+     "definitionFit": "The two Flower Pot Men of British children's television were a pair, and Bill was the other one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bill"
+    }
    }
   },
   {
@@ -545,6 +1992,35 @@
    "clue": {
     "text": "This food doesn't give you the sort of pain you get in Paris!",
     "enumeration": "10"
+   },
+   "solution": "SHORTBREAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This food doesn't give you the sort of pain you get in Paris",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This food doesn't give you the sort of pain you get in Paris",
+       "at": 0,
+       "note": "pain is the French for a baker's loaf, and this item is a biscuit in spite of its name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Unlike rich Parisian cooking, this dish will not upset your stomach.",
+     "walkthrough": "'Pain' is the French word. The answer is a buttery Scottish biscuit whose name wrongly suggests a loaf.",
+     "definitionFit": "Despite its name it is a buttery biscuit, so nobody in France would call it a loaf."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pain"
+    }
    }
   },
   {
@@ -558,6 +2034,47 @@
    "clue": {
     "text": "Former beauty queen unfit to plead at trial.",
     "enumeration": "12"
+   },
+   "solution": "EXPERIMENTAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at trial",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Former",
+       "at": 0,
+       "gives": "EX",
+       "note": "ex means former, as in ex-wife"
+      },
+      {
+       "words": "beauty queen",
+       "at": 7,
+       "gives": "PERI",
+       "note": "a peri is a beautiful fairy of Persian myth, and so a lovely woman"
+      },
+      {
+       "words": "unfit to plead",
+       "at": 20,
+       "gives": "MENTAL",
+       "note": "mental is a dated slang word for insane, and an insane defendant cannot enter a plea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A one-time pageant winner is in no state to answer the charge in court.",
+     "walkthrough": "'Unfit to plead' and 'trial' suggest a courtroom, but the trial is a test of something new.",
+     "definitionFit": "Something still being tested, such as a new drug, is at the trial stage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trial"
+    }
    }
   }
  ]
