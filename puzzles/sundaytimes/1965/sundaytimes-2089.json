@@ -52,7 +52,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -67,7 +68,36 @@
     "text": "Don't scoff so much, having lost track!",
     "enumeration": "8"
    },
-   "solution": "RAILLESS"
+   "solution": "RAILLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "having lost track",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "RAIL LESS",
+     "parts": [
+      {
+       "words": "Don't scoff so much",
+       "at": 0,
+       "note": "scoffing at something is railing at it, and not so much means a smaller amount"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who has lost the thread is told to stop mocking.",
+     "walkthrough": "'Lost track' sounds like losing the thread of an argument; here the track is the kind that trains run on.",
+     "definitionFit": "A place whose train line has been taken up is left without any metals for trains to run on."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "track"
+    }
+   }
   },
   {
    "number": 1,
@@ -93,22 +123,22 @@
      "op": "anagram",
      "indicators": [
       {
-       "text": "rewritten",
+       "text": "rewritten to win",
        "at": 18,
-       "note": "something rewritten is set down again in another form, so letters take a new order"
+       "note": "something rewritten is set down afresh in another form, and to win is to obtain the result"
       }
      ],
      "parts": [
       {
        "words": "Dance memoirs not",
-       "at": 0,
-       "note": "taken as written, fifteen letters in all"
+       "at": 0
       }
      ]
     },
     "explanation": {
-     "surface": "A dancer's life story has not yet been revised to include glowing tributes.",
-     "definitionFit": "Both are statements praising someone's character or work, such as an employer's reference."
+     "surface": "A dancer's life story earns praise without needing a second draft.",
+     "walkthrough": "'Not' seems to deny the rewriting, but it is there only for its letters.",
+     "definitionFit": "Testimonials are statements by people vouching for someone's merits, as given to an employer."
     },
     "features": {
      "aptDefinition": false,
@@ -125,10 +155,50 @@
    },
    "length": 5,
    "clue": {
-    "text": "When the meal'doesn't start this man points to his stomach!",
+    "text": "When the meal doesn't start this man points to his stomach!",
     "enumeration": "5"
    },
-   "solution": "INNER"
+   "solution": "INNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this man points to his stomach",
+      "at": 28,
+      "note": "a jocular phrase calls the stomach a kind of man, and the answer is the word that goes before 'man'"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "doesn't start",
+       "at": 14,
+       "note": "something that doesn't start goes without its opening, so the first letter is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the meal",
+       "at": 5,
+       "gives": "DINNER",
+       "note": "dinner is the main meal of the day"
+      },
+      {
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hungry guest whose food is late gestures at his empty belly.",
+     "walkthrough": "The definition relies on an old phrase: to satisfy 'the ... man' is to eat well.",
+     "definitionFit": "Placed before 'man', this adjective makes a humorous name for the stomach or appetite."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "man"
+    }
+   }
   },
   {
    "number": 3,
@@ -148,7 +218,40 @@
      }
     ]
    },
-   "solution": "LOOKERON"
+   "solution": "LOOKERON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mere spectator",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "maimed",
+       "at": 10,
+       "note": "maimed means badly injured, so the letters are knocked out of shape"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lone rook",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A solitary bird has been injured by someone who was only watching.",
+     "definitionFit": "It is a bystander, someone who watches without taking part."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "maimed"
+    }
+   }
   },
   {
    "number": 4,
@@ -439,13 +542,43 @@
    },
    "length": 9,
    "clue": {
-    "text": "Large hall provided for you 'to study part of the menu.",
+    "text": "Large hall provided for you to study part of the menu.",
     "enumeration": "9"
    },
    "solution": "CONCOURSE",
-   "annotationWithheld": {
-    "why": "Held as \"Large hall provided for you 'to of the menu.\": words are cut between 'to' and 'of' (those giving CON and COURSE, such as 'study part'), so the wordplay is not in the clue.",
-    "clue": "Large hall provided for you 'to of the menu."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Large hall provided for you",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to study",
+       "at": 28,
+       "gives": "CON",
+       "note": "con is an old verb meaning to study or learn by heart"
+      },
+      {
+       "words": "part of the menu",
+       "at": 37,
+       "gives": "COURSE",
+       "note": "a meal on a menu is divided into stages such as starter, main and pudding"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Diners are given a big room in which to pore over the bill of fare.",
+     "walkthrough": "'Study' and 'menu' suggest a diner reading in a restaurant, but the two phrases are separate pieces. The definition is the public space of a railway station or airport.",
+     "definitionFit": "It is the big open public space in a station or airport, there for travellers to use."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "study"
+    }
    }
   },
   {
@@ -457,14 +590,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "Point to animals one gets 'em in the neck!",
+    "text": "Point to animals — one gets 'em in the neck!",
     "enumeration": "5"
    },
    "solution": "NAPES",
-   "annotationWithheld": {
-    "why": "Held as \"Point to animals one gets 'em neck!\": words are cut before 'neck' (probably 'in the'), so the definition is garbled; N + APES is the wordplay.",
-    "clue": "Point to animals one gets 'em neck!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one gets 'em in the neck",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Point",
+       "at": 0,
+       "gives": "N",
+       "note": "N is the abbreviation for north, a point of the compass"
+      },
+      {
+       "words": "animals",
+       "at": 9,
+       "gives": "APES",
+       "note": "these animals are the tailless primates, such as gorillas and gibbons"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone pointing at the beasts is about to suffer for it.",
+     "walkthrough": "'Getting it in the neck' is British slang for being severely told off or punished; read it literally, as a matter of where on the body these are found.",
+     "definitionFit": "The word is plural, matching 'em, and each is the back part of the body between head and shoulders."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Point"
+    }
    }
   },
   {
@@ -525,7 +688,36 @@
     "text": "One of Hertfordshire's stately homes where goods are stored?",
     "enumeration": "9"
    },
-   "solution": "WAREHOUSE"
+   "solution": "WAREHOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "where goods are stored",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "WARE HOUSE",
+     "parts": [
+      {
+       "words": "One of Hertfordshire's stately homes",
+       "at": 0,
+       "note": "Ware is a town in Hertfordshire, and a stately home is often named as the place plus House"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grand country residence is being used to keep merchandise.",
+     "walkthrough": "Hertfordshire is a county north of London. British stately homes often have names such as Chatsworth House, so the setter invents one for a Hertfordshire town.",
+     "definitionFit": "It is a depot, a large building for keeping stock until it is needed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "homes"
+    }
+   }
   },
   {
    "number": 14,
@@ -536,10 +728,47 @@
    },
    "length": 10,
    "clue": {
-    "text": "Come in with the coal,' staggering-careful!",
+    "text": "Come in with the coal, staggering — careful!",
     "enumeration": "10"
    },
-   "solution": "ECONOMICAL"
+   "solution": "ECONOMICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "careful",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "staggering",
+       "at": 23,
+       "note": "staggering is lurching about unsteadily, so the letters lose their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Come in",
+       "at": 0
+      },
+      {
+       "words": "coal",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone reels through the door under a heavy load of fuel.",
+     "walkthrough": "'Careful' looks like a warning to the person carrying the load; it describes someone watching the pennies.",
+     "definitionFit": "Someone careful with money is thrifty and avoids waste."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "careful"
+    }
+   }
   },
   {
    "number": 15,
@@ -776,7 +1005,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Eggs taken to court in Middlesex-then to another London suburb.",
+    "text": "Eggs taken to court in Middlesex — then to another London suburb.",
     "enumeration": "10"
    },
    "solution": "ROEHAMPTON",
@@ -784,7 +1013,7 @@
     "definitions": [
      {
       "text": "another London suburb",
-      "at": 41
+      "at": 43
      }
     ],
     "wordplay": {
@@ -793,7 +1022,7 @@
       {
        "text": "taken to",
        "at": 5,
-       "note": "taken to means carried up to, so one piece is set against the next"
+       "note": "taken to means carried up to something, so one piece is brought alongside the next"
       }
      ],
      "parts": [
@@ -801,7 +1030,7 @@
        "words": "Eggs",
        "at": 0,
        "gives": "ROE",
-       "note": "roe is the mass of eggs inside a fish"
+       "note": "roe is the mass of eggs inside a female fish"
       },
       {
        "words": "court in Middlesex",
@@ -812,12 +1041,13 @@
      ]
     },
     "explanation": {
-     "surface": "Someone's eggs land them before a Middlesex judge and then in a different part of London.",
-     "walkthrough": "'Court' suggests a trial, but it is Hampton Court, the palace; 'another' because Hampton is itself a suburb.",
-     "definitionFit": "A residential district of south-west London, near Putney and Richmond Park."
+     "surface": "Some eggs are hauled before a Middlesex judge and then moved on across London.",
+     "walkthrough": "'Taken to court' sounds like a prosecution, but this court is Henry VIII's palace. It stands in one suburb, hence 'another' for the answer.",
+     "definitionFit": "It is a residential district in south-west London, near Putney and Richmond Park."
     },
     "features": {
      "aptDefinition": false,
+     "joke": "pun",
      "misdirectedWord": "court"
     }
    }
@@ -881,14 +1111,35 @@
    },
    "length": 9,
    "clue": {
-    "text": "\"All her bright golden hair with rust\" (wilde).",
+    "text": "\"All her bright golden hair —— with rust\" (Wilde).",
     "enumeration": "9"
    },
    "solution": "TARNISHED",
-   "annotationWithheld": {
-    "why": "Held as \"All her bright golden hair rust (wilde)\": the blank and the word 'with' are cut from Wilde's line 'Tarnished with rust', so nothing shows where the missing word goes.",
-    "clue": "\"All her bright golden hair rust\" (wilde).",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "All her bright golden hair —— with rust\" (Wilde)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "All her bright golden hair —— with rust\" (Wilde)",
+       "at": 1,
+       "note": "a quotation with one word left out: the dash marks the gap, and the missing word says what rust has done to the shine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet mourns a woman whose shining hair has lost its colour.",
+     "walkthrough": "The line is from 'Requiescat', the poem Oscar Wilde wrote in memory of his sister Isola, who died in childhood.",
+     "definitionFit": "Metal that has lost its brightness is described this way, and Wilde applies the word to golden hair."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -942,7 +1193,53 @@
     "text": "Nothing turns out to be valid in a despised language.",
     "enumeration": "5"
    },
-   "solution": "LINGO"
+   "solution": "LINGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a despised language",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns out",
+         "at": 8,
+         "note": "turns signals a change of direction, so a piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Nothing",
+         "at": 0,
+         "gives": "NIL",
+         "note": "nil means nothing, as in a football score"
+        }
+       ]
+      },
+      {
+       "words": "to be valid",
+       "at": 18,
+       "gives": "GO",
+       "note": "a rule that is valid goes, as in 'anything goes' or 'what she says goes'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "No statement made in a scorned tongue proves to be sound.",
+     "walkthrough": "'Turns out to be' looks like a single phrase meaning 'proves to be'; split it after 'out'.",
+     "definitionFit": "The word is a disparaging one for a foreign tongue or a jargon the speaker finds unintelligible."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
+   }
   },
   {
    "number": 25,
@@ -995,8 +1292,8 @@
    "annotation": {
     "definitions": [
      {
-      "text": "theatrical entertainment",
-      "at": 31
+      "text": "a theatrical entertainment",
+      "at": 29
      }
     ],
     "wordplay": {
@@ -1005,7 +1302,7 @@
       {
        "text": "will include",
        "at": 16,
-       "note": "to include is to contain, so look for a run of letters inside the neighbouring words"
+       "note": "to include something is to have it within, so the answer lies inside the neighbouring words"
       }
      ],
      "parts": [
@@ -1016,9 +1313,9 @@
      ]
     },
     "explanation": {
-     "surface": "A theatre fan wants London's drama school to put on a show.",
-     "walkthrough": "R.A.D.A. is the Royal Academy of Dramatic Art, the London drama school; ignore its full stops.",
-     "definitionFit": "A musical drama staged for an audience, such as Carmen or Tosca."
+     "surface": "A hopeful person wants the drama school to put on a show.",
+     "walkthrough": "R.A.D.A. is the Royal Academy of Dramatic Art, a London drama school; ignore its full stops.",
+     "definitionFit": "It is a drama set to music and sung on stage."
     },
     "features": {
      "aptDefinition": false,
@@ -1144,7 +1441,35 @@
     "text": "He tries to evade anything in the line of duty.",
     "enumeration": "8"
    },
-   "solution": "SMUGGLER"
+   "solution": "SMUGGLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He tries to evade anything in the line of duty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He tries to evade anything in the line of duty",
+       "at": 0,
+       "note": "duty is the tax charged on imported goods, not a moral or military obligation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shirker does his best to dodge every obligation of his job.",
+     "walkthrough": "'In the line of duty' normally describes a soldier or police officer at work; here the duty is what customs officers collect.",
+     "definitionFit": "Someone who brings goods into a country secretly does it to escape paying customs charges."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "duty"
+    }
+   }
   }
  ]
 }
