@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -308,10 +309,32 @@
     "enumeration": "7"
    },
    "solution": "RESENTS",
-   "annotationWithheld": {
-    "why": "Sterne's objects (7): RESENTS is an anagram of STERNE'S defined by 'objects', but the clue holds no anagram indicator, so the scramble is unsignalled",
-    "clue": "Sterne's objects",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "objects",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Sterne's",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out, and these seven letters are simply to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The clue seems to list the possessions of the author of Tristram Shandy.",
+     "walkthrough": "'Objects' looks like a plural noun, the things Sterne owned; it is a verb. The clue prints no word for the rearrangement.",
+     "definitionFit": "To object to a slight is to feel bitter or indignant about it, so one verb can stand for the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "objects"
+    }
    }
   },
   {
@@ -506,9 +529,40 @@
     "enumeration": "7"
    },
    "solution": "ATTENDS",
-   "annotationWithheld": {
-    "why": "Take care in a former women's service (7): TEND in ATS gives ATTENDS, but no other words remain to define it, so 'Take care' would have to be both TEND and the definition",
-    "clue": "Take care in a former women's service"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in shows that one part sits inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a former women's service",
+       "at": 13,
+       "gives": "ATS",
+       "note": "the ATS was the Auxiliary Territorial Service, the British army's women's branch in the Second World War"
+      },
+      {
+       "words": "Take care",
+       "at": 0,
+       "gives": "TEND",
+       "note": "to tend is to look after or take care of"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A recruit in a disbanded women's corps is warned to be careful.",
+     "walkthrough": "The whole clue is instructions, with no separate definition. The service was replaced in February 1949, just before this puzzle appeared, hence 'former'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "service"
+    }
    }
   },
   {

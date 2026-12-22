@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -392,10 +393,28 @@
     "enumeration": "7"
    },
    "solution": "MEETING",
-   "annotationWithheld": {
-    "why": "Clue 'Get me in (anag.)' gives only an anagram instruction with no defining word for MEETING; the definition is missing.",
-    "clue": "Get me in (anag.)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "the usual short form of anagram, telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Get me in",
+       "at": 0,
+       "note": "these are the seven letters to be rearranged"
+      }
+     ]
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1047,10 +1066,28 @@
     "enumeration": "10"
    },
    "solution": "ISRAELITES",
-   "annotationWithheld": {
-    "why": "Clue 'Late irises (anag.)' gives only an anagram instruction with no defining word for ISRAELITES; the definition is missing.",
-    "clue": "Late irises (anag.)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "the usual short form of anagram, telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Late irises",
+       "at": 0,
+       "note": "these are the ten letters to be rearranged"
+      }
+     ]
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1143,10 +1180,38 @@
     "enumeration": "4"
    },
    "solution": "BARI",
-   "annotationWithheld": {
-    "why": "Clue 'Toneless singer' gives BARITONE less TONE but has no defining word for BARI, the Italian port; the definition is missing.",
-    "clue": "Toneless singer",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Toneless",
+       "at": 0,
+       "note": "read as 'without tone', this tells you to take that very word away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "singer",
+       "at": 9,
+       "gives": "BARITONE",
+       "note": "a baritone is a male singer between tenor and bass"
+      },
+      {
+       "gives": "TONE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vocalist performs in a flat, expressionless voice.",
+     "walkthrough": "'Toneless' seems to criticise the voice, but it is a literal instruction. The Italian port that results is not defined."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Toneless"
+    }
    }
   },
   {

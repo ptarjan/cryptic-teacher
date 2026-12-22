@@ -60,7 +60,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -124,9 +125,51 @@
     "enumeration": "7"
    },
    "solution": "CAPULET",
-   "annotationWithheld": {
-    "why": "Broken lute, after a mild explosive: CAP + anagram of LUTE gives the letters, but no clue word defines the answer",
-    "clue": "Broken lute, after a mild explosive"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 13,
+       "note": "after shows that one part follows the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a mild explosive",
+       "at": 19,
+       "gives": "CAP",
+       "note": "a cap is the tiny charge that makes the bang in a toy pistol"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Broken",
+         "at": 0,
+         "note": "something broken is in pieces, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lute",
+         "at": 7,
+         "note": "these are the four letters to be rearranged"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musical instrument lies in pieces following a small blast.",
+     "walkthrough": "The clue prints no definition: the name that results is that of Juliet's family in Shakespeare."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "explosive"
+    }
    }
   },
   {
@@ -563,9 +606,33 @@
     "enumeration": "5"
    },
    "solution": "EWERS",
-   "annotationWithheld": {
-    "why": "Indispensable to all gum-chewers: the answer sits inside 'chewers', but no clue word defines the jugs",
-    "clue": "Indispensable to all gum-chewers"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Indispensable to",
+       "at": 0,
+       "note": "what is indispensable to something cannot be taken out of it, so look for a run of letters it contains"
+      }
+     ],
+     "parts": [
+      {
+       "words": "all gum-chewers",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People who chew gum all share some vital need.",
+     "walkthrough": "Teeth or jaws come to mind first, but the thing they cannot do without is part of their spelling. No word defines the jugs that result."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Indispensable"
+    }
    }
   },
   {
@@ -712,9 +779,28 @@
     "enumeration": "9"
    },
    "solution": "TROCADERO",
-   "annotationWithheld": {
-    "why": "Ear-doctor (anag.): EAR-DOCTOR rearranged gives the letters, but no clue word defines the answer",
-    "clue": "Ear-doctor (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "the usual short form of anagram, telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ear-doctor",
+       "at": 0,
+       "note": "these are the nine letters to be rearranged"
+      }
+     ]
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1033,14 +1119,56 @@
    },
    "length": 5,
    "clue": {
-    "text": "7 \" to His Memory since he held them dear \" (Tennyson)",
+    "text": "and these turned up impoverished at the same place",
     "enumeration": "5"
    },
    "solution": "TROOP",
-   "annotationWithheld": {
-    "why": "7 \" to His Memory since he held them dear \" (Tennyson): the clue for 7-down is repeated on this light; the clue for the answer is missing",
-    "clue": "7 \" to His Memory since he held them dear \" (Tennyson)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "these",
+      "at": 4,
+      "note": "these stands loosely for a group of people arriving together"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "at the same place",
+       "at": 33,
+       "gives": "T",
+       "note": "the previous clue, 21 down, ends 'on the tee', so the same place is a tee, the name of the letter T"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned up",
+         "at": 10,
+         "note": "in a down answer, turning up means the letters are read from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "impoverished",
+         "at": 20,
+         "gives": "POOR",
+         "note": "someone impoverished has little money, so is poor"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group of people arrive in poverty at a spot already mentioned.",
+     "walkthrough": "The clue runs on from 21 down, which ends 'on the tee'. 'Turned up' reads as 'arrived', but it gives a direction.",
+     "definitionFit": "The word means a company of people, soldiers or Scouts for instance, whom one might point to as 'these'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turned"
+    }
    }
   },
   {
