@@ -1666,6 +1666,40 @@ check("a clue's first word the other reading glued to a misread next word is par
       "A welcome come back",
       oc.vote("A welcome come back (6).", [["Awclcome", "come", "back", "(6)."]] * 2, number=21, count="6")[0])
 check("a known word is not parted by that rule", ["Awelcome", "come"], oc.unglued(["Awelcome", "come"], ["a", "welcome", "come"]) and ["Awelcome", "come"])
+# A lone "8" one reading prints as "a" is the "a" (telegraph-9664 26A, telegraph-6400 5D);
+# where every reading has "8" it stands, as does a reference.
+def eight(what, want, text, readings):
+    check(what, want, oc.figure_a(text, readings))
+
+eight("a lone 8 another reading has as a is the a", "Compasses from all prices (but no use to a mariner)",
+      "Compasses from all prices (but no use to 8 mariner)",
+      ["Compasses from all prices (but no use to 8 mariner)", "Compasses from all prices (but no use to a mariner)"])
+eight("one a outvotes two 8s: no engine reads a printed 8 as a", "Not a singing monk, not even a monk",
+      "Not 8 singing monk, not even a monk",
+      ["Not 8 singing monk, not even a monk", "Not 8 singing monk, not even a monk",
+       "Not a singing monk, not even a monk"])
+eight("each 8 on its own", "Certainly a suitable author for patrons of a lending library.",
+      "Certainly 8 suitable author for patrons of 8 lending library.",
+      ["Certainly a suitable author for patrons of a lending library."])
+eight("a lone & a reading has as a is the a", "Unexpected blessing for a stormbound traveller",
+      "Unexpected blessing for & stormbound traveller", ["Unexpected blessing for a stormbound traveller"])
+eight("a & a reading kept before its a stands", "Weighed down by & a weapon", "Weighed down by & a weapon",
+      ["Weighed down by a weapon"])
+for text, other in (("Bet on Number 8 for the swimmer", "Bet on Number 8 for the swimmer"),
+                    ("8 sent Puck to bring him love", "A sent Puck to bring him love"),
+                    ("Banished the eastern 8 who were in front", "Banished the eastern who were in front"),
+                    ("You would expect him to have 8 down", "You would expect him to have a down"),
+                    ("Supplies 8 to the motorist", "Supplies & to the motorist"),
+                    ("A soldier the French find neat & nimble", "A soldier the French find neat & nimble"),
+                    ("You separate & instrument, friend", "You separate a instrument, friend"),
+                    ("Badge Cockney suggestion with & one, of money.", "furnished with a new one"),
+                    ("Order heard in 8 living over one month", "a quite different clue")):
+    eight(f"8 stands: {text}", text, text, [text, other])
+laid, _ = oc.as_printed({"a": "ACROSS\n1 Not 8 singing monk (3,7)\nDOWN\n2 Pet (3)",
+                         "b": "ACROSS\n1 Not a singing monk (3,7)\nDOWN\n2 Pet (3)"},
+                        {"1-across": ("Not 8 singing monk", "3,7", None)}, {}, fa.parse, {"1-across": 10})
+check("as_printed: the filed clue takes the a a reading prints", "Not a singing monk", laid["1-across"][0])
+
 print(f"FAILS {fails}")
 if fails:
     print("test_ocr_vote_checks: failed")

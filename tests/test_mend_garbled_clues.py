@@ -189,4 +189,30 @@ check("a third differing reading keeps the deletion refused", M.mend_text(HELD, 
 tall = [box(900, 100, "5 Prince with worried look"), (579, 4522, 926, 4660, "have"), box(900, 130, "accepting bill for sum of")]
 check("a blot over twice a line's height is no line", all("have" not in c[1] for c in M.segments(tall)["down"] + M.segments(tall)["across"]))
 
+# --figures: a lone "8" one cached reading prints as "a" is mended, from whichever window or retry read it, its "a" on
+# the line's second box; a box of another column beside it and an "8" no reading doubts are left (telegraph-9664).
+import json
+import tempfile
+from pathlib import Path
+
+with tempfile.TemporaryDirectory() as tmp:
+    (Path(tmp) / "rapid").mkdir()
+    first = [box(100, 0, "26 Compasses from all prices (but"), box(130, 25, "no use to 8 mariner) (9)"),
+             box(500, 0, "Bet on Number 8 for the swimmer")]
+    again = [box(100, 0, "26 Compasses from all prices (but"), box(130, 25, "no use to a mariner) (9)")]
+    (Path(tmp) / "rapid" / "1956-12-11_9664.ch.json").write_text(json.dumps({"words": first}))
+    (Path(tmp) / "rapid" / "1956-12-11_9664.en5.lift.json").write_text(json.dumps({"0,0,9,9": again}))
+    words = [(100 + 50 * i, 100, 140 + 50 * i, 120, w) for i, w in enumerate("noise about a witty remark".split())]
+    (Path(tmp) / "rapid" / "1956-12-16_1730.times-0.json").write_text(json.dumps({"words": words}))
+    entry = lambda n, text: {"number": n, "direction": "across", "clue": {"text": text}}
+    puzzle = {"date": "1956-12-11", "number": 9664, "entries": [
+        entry(26, "Compasses from all prices (but no use to 8 mariner)"), entry(1, "Bet on Number 8 for the swimmer")]}
+    mends, kept = M.figure_plan(puzzle, tmp)
+    check("a figure another reading prints as a is mended",
+          mends == {"26-across": ("Compasses from all prices (but no use to a mariner)", {"en5"})})
+    check("a figure no reading prints as a is left and listed", list(kept) == ["1-across"])
+    puzzle = {"date": "1956-12-16", "number": 1730, "entries": [entry(5, "A noise about 8 witty remark.")]}
+    check("a reader's word boxes are read as their line", M.figure_plan(puzzle, tmp)[0] == {
+        "5-across": ("A noise about a witty remark.", {"times"})})
+
 raise SystemExit(1 if fails else 0)

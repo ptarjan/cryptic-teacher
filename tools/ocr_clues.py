@@ -5615,6 +5615,43 @@ def printed_words(text, theirs, broken=()):
     return out
 
 
+#: FIGURE_A: a lone "8" or "&" standing as a word before another. An old face's "a" reads as either ("but no use
+#: to 8 mariner", telegraph-9664; "for & stormbound traveller", telegraph-7429), and neither is a word suspect()
+#: or the vote doubts (DIGIT_LETTERS holds no 8), so whichever reading was laid kept it over another that read the
+#: "a". Where any reading of the clue has "a" there the print is "a". Where none has, it stands ("8 times", "with 8
+#: finding", "neat & nimble"), as does one before "across" or "down", a reference, and one before a word opening on
+#: a, e or i, where the article is "an" and a reading's "a" is half of it ("You separate & instrument").
+FIGURE_A = re.compile(r"(?<![\w.,/$\u00a3&-])[8&](?=\s+[\"'\u2018\u201c(]*[A-Za-z])")
+
+
+def figure_a(text, readings):
+    """`text` with each lone "8" or "&" (FIGURE_A) that one of `readings` (each a reading's text of the same clue)
+    prints as "a" put as that "a" (FIGURE_A's note). The reading's words on both sides of its "a" must be the clue's
+    own there, each printed (PRINTS_SIMILAR: a looser likeness takes "with a new one" for "with & one"). One opening the clue stands: its capital "A" looks like neither."""
+    def words(t):
+        return re.findall(r"[A-Za-z]+(?:['\u2019][A-Za-z]+)*|\d+|&", t)
+    for m in reversed(list(FIGURE_A.finditer(text))):
+        mine = words(text)
+        i = len(words(text[:m.start()]))
+        after = text[m.end():].lstrip()
+        if not i or LIGHT_WORD.match(after) or re.match(r"[\"'\u2018\u201c(]*[aeiAEI]", after):
+            continue
+        low = [w.lower() for w in mine]
+        got = []
+        for t in readings:
+            theirs = words(t)
+            at = {k: j for k, j in align(low, [w.lower() for w in theirs]) if k is not None and j is not None}
+            j = at.get(i)
+            if j is not None and theirs[j] in ("a", "A") and all(
+                    k in at and at[k] - j == k - i and similar(low[k], theirs[at[k]].lower()) >= PRINTS_SIMILAR
+                    for k in (i - 1, i + 1)):
+                got.append(theirs[j])
+        if got:
+            letter = "a" if "a" in got else "A"
+            text = text[:m.start()] + letter + text[m.end():]
+    return text
+
+
 def as_printed(texts, laid, blank, parse, lengths, uncounted=False):
     """(laid, blank) with every filed clue held to what the readings `texts`
     print for its light: its count takes the shape most of them print
@@ -5640,7 +5677,7 @@ def as_printed(texts, laid, blank, parse, lengths, uncounted=False):
         if why:
             laid[lid], blank[lid] = ("", None, group), why
             continue
-        text = printed_words(text, [t for t, _ in theirs], broken)
+        text = figure_a(printed_words(text, [t for t, _ in theirs], broken), [t for t, _ in theirs])
         laid[lid] = (unstrayed(text, [t for t, _ in theirs]), enum, group)
     return laid, blank
 

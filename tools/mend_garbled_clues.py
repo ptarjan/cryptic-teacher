@@ -2,7 +2,11 @@
 """Put back the words a filed newspaper clue lost at its line ends, or borrowed from the clue beside it, where the
 page's own cached line readings hold the whole clue.
 
-    python3 tools/mend_garbled_clues.py [--write] [--crops DIR] [--report FILE] [--unmended FILE] PATH [PATH ...]
+    python3 tools/mend_garbled_clues.py [--write] [--figures] [--crops DIR] [--report FILE] [--unmended FILE] PATH [PATH ...]
+
+With `--figures` the one mend is a lone "8" or "&" that is the print's "a" (ocr_clues.FIGURE_A): `figure_plan` shows
+ocr_clues.figure_a every line any reader cached of the page, each window's and each retry's, and a clue whose
+figure no reading prints as "a" is left as filed and listed.
 
 A scanned page's clue lists were once cut into columns so that a line's last word, or a whole line of the second
 list, fell outside its window ("It takes us ages when absorb oxygen in its natural"; 3-down's "Churchman's
@@ -879,13 +883,131 @@ EVIDENCE = ("the cached line readings {names} each hold the whole clue as {text!
             "the feed text dropped or borrowed at its line ends")
 
 
-def mend_puzzle(puzzle, listings, only=None, times=None):
+#: Every reader whose lines a page read caches: the two RapidOCR ones and the Tesseract one (ocr_clues.READERS).
+LINE_READERS = ("ch", "en5", "times")
+
+
+@functools.lru_cache(maxsize=1)
+def _cache_files(root):
+    """{page key: [cache file name]} of the line readings under `root`/rapid."""
+    out = {}
+    for name in sorted(os.listdir(os.path.join(root, "rapid"))):
+        if name.endswith(".json"):
+            out.setdefault(name.partition(".")[0], []).append(name)
+    return out
+
+
+def line_lists(key, crops=None):
+    """(reader, [word boxes]) of every list of lines a reader cached of page `key`: a window read's own "words" and
+    "more" ones, and a retry's file (.lift, .third, .under...), {window: words}."""
+    root = str(crops or CROPS)
+    for name in _cache_files(root).get(key, ()):
+        which = name.split(".")[1].partition("-")[0]
+        if which not in LINE_READERS:
+            continue
+        try:
+            d = json.loads(Path(root, "rapid", name).read_text(encoding="utf-8"))
+        except ValueError:
+            continue
+        for words in ([o.get("words") for o in [d, *(d.get("more") or [])]] if "words" in d else d.values()):
+            yield which, [w for w in words or () if isinstance(w, list) and len(w) == 5 and isinstance(w[4], str)]
+
+
+#: A box holding an "a" standing as a word: only its lines can print one where a clue has a FIGURE_A.
+LONE_A = re.compile(r"(?<![A-Za-z'])[aA](?![A-Za-z'])")
+
+
+def line_rows(words):
+    """`words` with each box joined to the one it follows on its row, less than a line's height on: a Tesseract box is
+    one word, and a detector parts a line."""
+    rows = []
+    for x1, y1, x2, y2, text in sorted(words, key=lambda w: (w[0], w[1])):
+        height = y2 - y1
+        for r in rows:
+            if abs((y1 + y2) - (r[1] + r[3])) < height and -height <= x1 - r[2] < height:
+                r[1:] = min(r[1], y1), max(r[2], x2), max(r[3], y2), f"{r[4]} {text}"
+                break
+        else:
+            rows.append([x1, y1, x2, y2, text])
+    return rows
+
+
+def line_streams(words):
+    """The text of each box holding an "a" (LONE_A) with the text before it (the box left of it on its line, or above
+    it in its column) and after it (right, or below) joined on, every pairing: a clue runs on to the next line, and a
+    box beside it may be another column's, so no one order of a page's boxes reads every clue."""
+    for a in words:
+        if not LONE_A.search(a[4]):
+            continue
+        height = a[3] - a[1]
+        left = right = up = down = None
+        for b in words:
+            if b is a or b[1] > a[3] + height or b[3] < a[1] - height:
+                continue
+            middle, mine = (b[1] + b[3]) / 2, (a[1] + a[3]) / 2
+            if abs(middle - mine) < height / 2:
+                if b[0] >= a[2] - height and (right is None or b[0] < right[0]):
+                    right = b
+                if b[2] <= a[0] + height and (left is None or b[2] > left[2]):
+                    left = b
+            elif min(a[2], b[2]) > max(a[0], b[0]):
+                if middle > mine and (down is None or b[1] < down[1]):
+                    down = b
+                if middle < mine and (up is None or b[1] > up[1]):
+                    up = b
+        for before in {left and left[4], up and up[4]}:
+            for after in {right and right[4], down and down[4]}:
+                yield " ".join(t for t in (before, a[4], after) if t)
+
+
+def _holds(stream, clue):
+    """Whether `stream` is a reading of `clue`'s own lines: it holds three of the clue's words in its
+    order (all of them for a shorter clue), so a like pair of words in another clue is not taken for it."""
+    mine = [w for w in re.findall(r"[a-z']+", clue.lower())]
+    theirs = re.findall(r"[a-z']+", stream.lower())
+    got = sum(b.size for b in difflib.SequenceMatcher(None, mine, theirs, autojunk=False).get_matching_blocks())
+    return got >= min(3, len(mine))
+
+
+def figure_plan(puzzle, crops=None):
+    """({light: (its text with each figure that is an "a" put so, {readers that print it})}, {light: why left}) for
+    the clues of `puzzle` with a lone "8" or "&" (ocr_clues.FIGURE_A)."""
+    import ocr_clues
+    held = {entry_id(e): e["clue"]["text"] for e in puzzle.get("entries") or ()
+            if ocr_clues.FIGURE_A.search((e.get("clue") or {}).get("text") or "")}
+    if not held:
+        return {}, {}
+    streams, seen = {}, set()
+    for which, words in line_lists(f"{puzzle.get('date')}_{puzzle.get('number')}", crops):
+        lines = (which, tuple(sorted(tuple(w) for w in words)))
+        if lines not in seen:  # windows that read a column alike
+            seen.add(lines)
+            found = streams.setdefault(which, set())
+            found.update(line_streams(words))
+            found.update(line_streams(line_rows(words)))
+    mends, left = {}, {}
+    for lid, text in held.items():
+        mine = {which: sorted(s for s in found if _holds(s, text)) for which, found in streams.items()}
+        new = ocr_clues.figure_a(text, [s for found in mine.values() for s in found])
+        if new != text:
+            mends[lid] = (new, {which for which, found in mine.items() if ocr_clues.figure_a(text, found) != text})
+        else:
+            left[lid] = "no cached reading of the clue's lines prints an \"a\" there"
+    return mends, left
+
+
+FIGURE_EVIDENCE = ("OCR misread: the print's \"a\" was filed as \"8\" or \"&\"; the cached line readings {names} print "
+                   "\"a\" there, between the same words")
+
+
+def mend_puzzle(puzzle, listings, only=None, times=None, planned=None):
     """Mend `puzzle` in place from `listings`: ({light: (was, now, annotated)}, {light: why left}, [(row key, was, now, readings)]).
-    With `only` (light ids) no other light is mended; with `times` (times_readings) lost first lines are put back too (plan). A clue
+    With `only` (light ids) no other light is mended; with `times` (times_readings) lost first lines are put back too (plan); with
+    `planned` (figure_plan's) its mends are written in place of plan's. A clue
     whose annotationWithheld said its words were cut and held the words just mended is no longer withheld (drop_cut_withheld)."""
     import definitions
     done, left, rows = {}, {}, []
-    mends, refused = plan(puzzle, listings, times)
+    mends, refused = planned or plan(puzzle, listings, times)
     left.update(refused)
     for e in puzzle.get("entries") or ():
         lid = entry_id(e)
@@ -932,7 +1054,7 @@ def evidence(names, text):
     return validate_committed.PAGE_READINGS + form.format(names=names, text=text)
 
 
-def file_rows(rows):
+def file_rows(rows, why=evidence):
     """Put each mend into tools/data/source_clue_wrong as [served text, printed, evidence], the served text of a
     row already there kept (fix_clue_text's rule), so a re-fetch or reread of the same garble writes the mend.
     ROW_NEEDS_FILE: a row goes to the table only when its puzzle's file is filed (puzzle_rows.py refuses one without). A mend of an
@@ -940,7 +1062,7 @@ def file_rows(rows):
     import puzzle_paths
     import sharded_table
     held = sharded_table.load("source_clue_wrong")
-    changed = {k: [held.get(k, [was])[0], new, evidence(names, new)] for k, was, new, names in rows}
+    changed = {k: [held.get(k, [was])[0], new, why(names, new)] for k, was, new, names in rows}
     filed = {pid for pid in {k.partition("/")[0] for k in changed} if puzzle_paths.find(pid) is not None}
     if filed:
         sharded_table.update("source_clue_wrong", {k: row for k, row in changed.items() if k.partition("/")[0] in filed})
@@ -953,13 +1075,21 @@ def file_rows(rows):
         fetch_puzzle.SOURCE_CLUE_WRONG[(puzzle_id, light)] = tuple(row)
 
 
-def mend_file(path, write=False, crops=None, replies=()):
+def mend_file(path, write=False, crops=None, replies=(), figures=False):
     """(done, left) for the puzzle file at `path`; the file and its rows written when `write`. `replies` are
-    the texts of vision-model replies that read the page's lists: one more reading."""
+    the texts of vision-model replies that read the page's lists: one more reading. With `figures` the one mend
+    is figure_plan's."""
     import fetch_puzzle
     import json_merge
     path = Path(path)
     puzzle = json.loads(path.read_text(encoding="utf-8"))
+    if figures:
+        done, left, rows = mend_puzzle(puzzle, {}, planned=figure_plan(puzzle, crops))
+        if done and write:
+            json_merge.save_puzzle(path, puzzle)
+            fetch_puzzle.write_shim(path, puzzle)
+            file_rows(rows, lambda names, _: FIGURE_EVIDENCE.format(names=names))
+        return done, left
     key = f"{puzzle['date']}_{puzzle['number']}"
     most = max(e["number"] for e in puzzle["entries"])
     listings = readings(key, crops, most)
@@ -993,12 +1123,14 @@ def main(argv):
     ap.add_argument("--reply", action="append", default=[], metavar="FILE",
                     help="a vision model's reply holding the page's lists (ACROSS file, then DOWN file): one more reading")
     ap.add_argument("--crops", help="the archive_org_crops directory (default ~/.cache/archive_org_crops)")
+    ap.add_argument("--figures", action="store_true", help='mend only a lone "8" or "&" that is the print\'s "a" (figure_plan)')
     ap.add_argument("--report", help="write {path: {done, left}} here")
     ap.add_argument("--unmended", help="write the lights left as a tsv (puzzle id, light, reason)")
     args = ap.parse_args(argv)
     report = {}
     for p in args.paths:
-        done, left = mend_file(p, args.write, args.crops, [Path(f).read_text(encoding="utf-8") for f in args.reply])
+        done, left = mend_file(p, args.write, args.crops, [Path(f).read_text(encoding="utf-8") for f in args.reply],
+                               args.figures)
         if done or left:
             report[p] = {"done": done, "left": left}
     redo = queued(report)
