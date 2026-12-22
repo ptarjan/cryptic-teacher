@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-10",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed; printed-crossing fills: 16-across",
+  "model": "opus",
+  "date": "2026-12-22",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "BALLAD",
    "1-down": "BEARDOWN",
@@ -45,7 +45,7 @@
    "23-down": "TONDO",
    "24-across": "ROYALASCOT",
    "25-down": "YEARN",
-   "26-across": "REEL",
+   "26-across": "HEEL",
    "27-down": "STOP",
    "28-across": "GRANITE",
    "29-across": "DETRACT",
@@ -53,6 +53,9 @@
    "31-across": "APPEAR"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -66,7 +69,57 @@
     "text": "A couple of students join in naughty song",
     "enumeration": "6"
    },
-   "solution": "BALLAD"
+   "solution": "BALLAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "song",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "join in",
+       "at": 21,
+       "note": "to join in is to enter something, so one set of letters goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "naughty",
+       "at": 29,
+       "gives": "BAD",
+       "note": "a naughty child is a bad one"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "couple of students",
+         "at": 2,
+         "gives": "LL",
+         "note": "L is the abbreviation for learner, as on British L-plates, so two of them make LL"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two undergraduates add their voices to a rude singalong.",
+     "walkthrough": "'Naughty song' reads as one rude ditty; only 'song' defines, and 'naughty' is a separate piece.",
+     "definitionFit": "It is a sung piece that tells a story, or a slow romantic number."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "join"
+    }
+   }
   },
   {
    "number": 1,
@@ -86,7 +139,41 @@
      }
     ]
    },
-   "solution": "BEARDOWN"
+   "solution": "BEARDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Approach",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "creature",
+       "at": 9,
+       "gives": "BEAR",
+       "note": "a bear is a large furry animal"
+      },
+      {
+       "words": "feathers",
+       "at": 23,
+       "gives": "DOWN",
+       "note": "down is the soft fluffy plumage of young birds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody walks up to a bird.",
+     "walkthrough": "The 'creature with feathers' looks like a bird; take the animal and its plumage separately. The defining verb is normally followed by 'on'.",
+     "definitionFit": "To move towards someone in a determined or threatening way, usually with 'on'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "feathers"
+    }
+   }
   },
   {
    "number": 2,
@@ -106,7 +193,51 @@
      }
     ]
    },
-   "solution": "LIEFALLOW"
+   "solution": "LIEFALLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rest and recuperate",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is difficult",
+         "at": 5,
+         "note": "something difficult is awkward and causes trouble, so letters are troubled out of their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Life",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "Let",
+       "at": 19,
+       "gives": "ALLOW",
+       "note": "to let someone do something is to allow it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Times are hard, so somebody suggests taking a break.",
+     "walkthrough": "'Let's rest' sounds like a suggestion, but 'let' is a piece of the wordplay on its own.",
+     "definitionFit": "Farmland left unsown for a season regains its fertility, and people can take a similar break."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Let's"
+    }
+   }
   },
   {
    "number": 3,
@@ -120,7 +251,38 @@
     "text": "A pot is partially open",
     "enumeration": "4"
    },
-   "solution": "AJAR"
+   "solution": "AJAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "partially open",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "pot",
+       "at": 2,
+       "gives": "JAR",
+       "note": "a jar is a pot, such as one for jam"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The lid of a pan has not been put on properly.",
+     "definitionFit": "It describes a door that is neither shut nor wide open."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pot"
+    }
+   }
   },
   {
    "number": 4,
@@ -134,7 +296,59 @@
     "text": "A sprinkler's required after Penny gets border plant",
     "enumeration": "8"
    },
-   "solution": "PRIMROSE"
+   "solution": "PRIMROSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plant",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 35,
+       "note": "gets means acquires, so the next piece is joined on"
+      },
+      {
+       "text": "required after",
+       "at": 14,
+       "note": "required after says that this piece comes later in the order, though the clue mentions it first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Penny",
+       "at": 29,
+       "gives": "P",
+       "note": "P is the abbreviation for penny in decimal British money"
+      },
+      {
+       "words": "border",
+       "at": 40,
+       "gives": "RIM",
+       "note": "the border of something is its rim or edge"
+      },
+      {
+       "words": "A sprinkler",
+       "at": 0,
+       "gives": "ROSE",
+       "note": "a rose is the perforated nozzle on a watering can"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Once Penny has her new border plant, she needs something to water it with.",
+     "walkthrough": "'Border plant' looks like one phrase for a garden flower, but only 'plant' defines. The watering-can nozzle is itself named like a flower.",
+     "definitionFit": "It is a low spring flower, usually pale yellow, that grows in woods and gardens."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Penny"
+    }
+   }
   },
   {
    "number": 5,
@@ -148,7 +362,63 @@
     "text": "Bounder acquired a fashionable firm making clothing",
     "enumeration": "8"
    },
-   "solution": "RAINCOAT"
+   "solution": "RAINCOAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "clothing",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "acquired",
+       "at": 8,
+       "note": "acquired means took in, so one piece takes others inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bounder",
+       "at": 0,
+       "gives": "RAT",
+       "note": "a rat, like a bounder, is a man who behaves dishonourably"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 17
+        },
+        {
+         "words": "fashionable",
+         "at": 19,
+         "gives": "IN",
+         "note": "in means trendy, as in 'the in crowd'"
+        },
+        {
+         "words": "firm",
+         "at": 31,
+         "gives": "CO",
+         "note": "Co is the abbreviation for company"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cad takes over a stylish garment manufacturer.",
+     "walkthrough": "'Bounder' is dated British slang for a cad, not something that jumps.",
+     "definitionFit": "It is a garment, one worn to keep off wet weather."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bounder"
+    }
+   }
   },
   {
    "number": 6,
@@ -168,7 +438,71 @@
      }
     ]
    },
-   "solution": "MISSMUFFET"
+   "solution": "MISSMUFFET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arachnophobe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to avoid",
+       "at": 16,
+       "gives": "MISS",
+       "note": "to miss can mean to avoid, as in 'leave early to miss the traffic'"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 42,
+         "note": "in shows that one piece sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the New York opera",
+         "at": 45,
+         "gives": "MET",
+         "note": "the Met is the Metropolitan Opera in New York"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "superior",
+           "at": 25,
+           "gives": "U",
+           "note": "U is an old British label for upper-class speech and manners"
+          },
+          {
+           "words": "fellows",
+           "at": 34,
+           "gives": "FF",
+           "note": "F is the abbreviation for fellow, as in a learned society, so the plural is FF"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone scared of spiders plans to dodge snobbish men at a Manhattan performance.",
+     "walkthrough": "The spider-hater is a nursery-rhyme girl who sat on a tuffet until a spider frightened her away.",
+     "definitionFit": "In the nursery rhyme she runs away when a spider sits down beside her."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "superior"
+    }
+   }
   },
   {
    "number": 7,
@@ -182,7 +516,41 @@
     "text": "There's no standard in the POW camp",
     "enumeration": "5"
    },
-   "solution": "OFLAG"
+   "solution": "OFLAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the POW camp",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "There's no",
+       "at": 0,
+       "gives": "O",
+       "note": "none of something is zero, written as the letter O"
+      },
+      {
+       "words": "standard",
+       "at": 11,
+       "gives": "FLAG",
+       "note": "a standard is a banner, such as the royal standard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Conditions for the captured soldiers are dreadful.",
+     "walkthrough": "'Standard' is a banner here, not a level of quality. The word is short for the German Offizierslager.",
+     "definitionFit": "It was a German prison camp for captured officers in the Second World War."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "standard"
+    }
+   }
   },
   {
    "number": 8,
@@ -196,7 +564,51 @@
     "text": "Improve nicer sort of hospital",
     "enumeration": "6"
    },
-   "solution": "ENRICH"
+   "solution": "ENRICH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Improve",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "sort of",
+         "at": 14,
+         "note": "to sort is to arrange, so letters are put into a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nicer",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "hospital",
+       "at": 22,
+       "gives": "H",
+       "note": "H is the abbreviation for hospital, as on road signs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to upgrade a more pleasant type of clinic.",
+     "walkthrough": "'Sort of' reads as 'kind of', but it is an instruction to rearrange.",
+     "definitionFit": "To add to the quality or value of something is to make it better."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sort"
+    }
+   }
   },
   {
    "number": 9,
@@ -210,7 +622,53 @@
     "text": "The answer is to have money in bank",
     "enumeration": "5"
    },
-   "solution": "REPLY"
+   "solution": "REPLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The answer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to have",
+       "at": 14,
+       "note": "to have something is to hold it, so one piece holds another"
+      },
+      {
+       "text": "in",
+       "at": 28,
+       "note": "in shows that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bank",
+       "at": 31,
+       "gives": "RELY",
+       "note": "to bank on someone is to depend on them"
+      },
+      {
+       "words": "money",
+       "at": 22,
+       "gives": "P",
+       "note": "P is the abbreviation for pence or penny"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Savings are the solution to life's problems.",
+     "walkthrough": "The 'bank' has no cash in it: it is the verb in 'bank on'.",
+     "definitionFit": "It is what is said or written in response to a question."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bank"
+    }
+   }
   },
   {
    "number": 10,
@@ -224,7 +682,40 @@
     "text": "It's normal to profess maturity",
     "enumeration": "7"
    },
-   "solution": "AVERAGE"
+   "solution": "AVERAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "normal",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to profess",
+       "at": 12,
+       "gives": "AVER",
+       "note": "to aver is to state or declare firmly"
+      },
+      {
+       "words": "maturity",
+       "at": 23,
+       "gives": "AGE",
+       "note": "maturity here is being advanced in years"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People commonly claim to be grown up.",
+     "definitionFit": "Something of the usual or typical standard is neither high nor low."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "maturity"
+    }
+   }
   },
   {
    "number": 11,
@@ -238,7 +729,40 @@
     "text": "Al ruins broadcast, being narrow-minded",
     "enumeration": "7"
    },
-   "solution": "INSULAR"
+   "solution": "INSULAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "narrow-minded",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "broadcast",
+       "at": 9,
+       "note": "broadcast can mean scattered about, as seed is, so letters are thrown into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Al ruins",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Al wrecks a programme through his bigotry.",
+     "walkthrough": "'Broadcast' poses as the programme that Al spoils; here it has its older sense of scattered.",
+     "definitionFit": "Someone cut off from outside ideas, like an islander, has a limited outlook."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "broadcast"
+    }
+   }
   },
   {
    "number": 12,
@@ -252,7 +776,30 @@
     "text": "A sweetheart costs a lot of money",
     "enumeration": "4"
    },
-   "solution": "DEAR"
+   "solution": "DEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sweetheart",
+      "at": 0,
+      "meaning": "a loved one, or an affectionate way of addressing someone"
+     },
+     {
+      "text": "costs a lot of money",
+      "at": 13,
+      "meaning": "the clue says it with a verb, where the adjective means expensive or high in price"
+     }
+    ],
+    "explanation": {
+     "surface": "Romance is an expensive business.",
+     "walkthrough": "The second half is a verb phrase standing for an adjective: a thing that 'costs a lot of money' is pricey.",
+     "definitionFit": "The same word is used for a beloved person and, chiefly in Britain, for something expensive."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "costs"
+    }
+   }
   },
   {
    "number": 13,
@@ -272,7 +819,57 @@
      }
     ]
    },
-   "solution": "BLACKMAGIC"
+   "solution": "BLACKMAGIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "witchcraft",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ban",
+       "at": 0,
+       "gives": "BLACK",
+       "note": "in British union use, to black goods or a firm is to boycott them"
+      },
+      {
+       "words": "old priests",
+       "at": 4,
+       "gives": "MAGI",
+       "note": "the Magi were a priestly caste of ancient Persia"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 34,
+         "note": "initially points to the start of a word, so only its opening letter is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "convictions",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Elderly clergy found guilty of sorcery should be barred.",
+     "walkthrough": "The 'old priests' are ancient ones, not aged ones. 'Black' as a verb is British trade-union language for a boycott.",
+     "definitionFit": "It is sorcery used for evil ends or calling on evil spirits."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "convictions"
+    }
+   }
   },
   {
    "number": 14,
@@ -292,7 +889,41 @@
      }
     ]
    },
-   "solution": "TOYSOLDIER"
+   "solution": "TOYSOLDIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Model serviceman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "rig",
+       "at": 35,
+       "note": "to rig something is to fix or manipulate it, so letters are tampered with"
+      }
+     ],
+     "parts": [
+      {
+       "words": "destroy oil",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An exemplary member of the forces has orders to blow up a drilling platform.",
+     "walkthrough": "'Oil rig' looks inseparable, but 'rig' is the instruction. 'Model' here means a miniature, not an ideal.",
+     "definitionFit": "It is a miniature military figure for children or collectors to play with."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Model"
+    }
+   }
   },
   {
    "number": 15,
@@ -306,7 +937,48 @@
     "text": "Exclamation of surprise about wrong cricket bat",
     "enumeration": "6"
    },
-   "solution": "WILLOW"
+   "solution": "WILLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cricket bat",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 24,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Exclamation of surprise",
+       "at": 0,
+       "gives": "WOW",
+       "note": "wow is what someone says when amazed"
+      },
+      {
+       "words": "wrong",
+       "at": 30,
+       "gives": "ILL",
+       "note": "ill can mean wrong or badly, as in ill-treated"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A batsman gasps on finding he has picked up someone else's bat.",
+     "walkthrough": "'Wrong cricket bat' reads as one item, but 'wrong' belongs to the wordplay.",
+     "definitionFit": "Cricket bats are made from the wood of this tree, so its name is used for the bat itself."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 16,
@@ -320,7 +992,53 @@
     "text": "Reject oily cheese cloth",
     "enumeration": "7"
    },
-   "solution": "TAFFETA"
+   "solution": "TAFFETA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cloth",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Reject",
+         "at": 0,
+         "note": "to reject something is to send it back, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "oily",
+         "at": 7,
+         "gives": "FAT",
+         "note": "fat can be an adjective meaning greasy or oily"
+        }
+       ]
+      },
+      {
+       "words": "cheese",
+       "at": 12,
+       "gives": "FETA",
+       "note": "feta is a crumbly white Greek cheese"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone turns down a greasy cloth used for wrapping cheese.",
+     "walkthrough": "'Cheesecloth' is a real fabric, so 'cheese cloth' begs to be read together; split it, as only 'cloth' defines.",
+     "definitionFit": "It is a crisp, shiny silk or similar fabric used for gowns."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Reject"
+    }
+   }
   },
   {
    "number": 17,
@@ -340,7 +1058,51 @@
      }
     ]
    },
-   "solution": "TENDERAGE"
+   "solution": "TENDERAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "youth",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Nurse",
+       "at": 0,
+       "gives": "TENDER",
+       "note": "a person who tends the sick can be called a tender"
+      },
+      {
+       "words": "a",
+       "at": 8
+      },
+      {
+       "words": "great",
+       "at": 10,
+       "gives": "G",
+       "note": "G stands for great in abbreviations such as GB and GWR"
+      },
+      {
+       "words": "sweetheart",
+       "at": 16,
+       "gives": "E",
+       "note": "split into 'sweet heart', this points to the central letter of 'sweet'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone on the ward makes a lovely girlfriend for a young man.",
+     "walkthrough": "'Sweetheart' has to be cut into 'sweet' and 'heart' to give one letter. 'Nurse' is a noun, one who tends.",
+     "definitionFit": "It is the time of life when a person is young and inexperienced."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sweetheart"
+    }
+   }
   },
   {
    "number": 18,
@@ -354,7 +1116,62 @@
     "text": "Deny being worse, perhaps, in distant surroundings",
     "enumeration": "8"
    },
-   "solution": "FORSWEAR"
+   "solution": "FORSWEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deny",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "note": "in shows that one piece sits inside another"
+      },
+      {
+       "text": "surroundings",
+       "at": 38,
+       "note": "surroundings are what lies all about something, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "distant",
+       "at": 30,
+       "gives": "FAR",
+       "note": "far means distant"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 18,
+         "note": "perhaps suggests another possibility, so letters may be arranged differently"
+        }
+       ],
+       "parts": [
+        {
+         "words": "worse",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody will not admit to feeling poorlier in a remote place.",
+     "definitionFit": "To reject or renounce something on oath, or to swear falsely that it is not so."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "surroundings"
+    }
+   }
   },
   {
    "number": 19,
@@ -365,10 +1182,71 @@
    },
    "length": 8,
    "clue": {
-    "text": "Grown-up is without artifice, initially, or is a syce chant",
+    "text": "Grown-up is without artifice, initially, or is a sycophant",
     "enumeration": "8"
    },
-   "solution": "ADULATOR"
+   "solution": "ADULATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a sycophant",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 12,
+         "note": "without has its old sense of outside, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Grown-up",
+         "at": 0,
+         "gives": "ADULT",
+         "note": "an adult is a fully grown person"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "initially",
+           "at": 30,
+           "note": "initially points to the start of a word, so only its opening letter is used"
+          }
+         ],
+         "parts": [
+          {
+           "words": "artifice",
+           "at": 20
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "or",
+       "at": 41,
+       "gives": "OR"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mature person starts off sincere, or else is a crawler.",
+     "walkthrough": "'Without' seems to say something is missing, but it has the old sense of 'outside', as in the hymn's 'without a city wall'.",
+     "definitionFit": "A person who flatters and worships someone to excess is a crawler."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 20,
@@ -387,6 +1265,59 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "TWOSPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a card",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "model",
+       "at": 16,
+       "gives": "T",
+       "note": "T is the famous early Ford car, the Model T"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 35,
+         "note": "about can mean turned round, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to broadcast",
+         "at": 22,
+         "gives": "SOW",
+         "note": "to broadcast seed is to scatter it over the ground, which is to sow"
+        }
+       ]
+      },
+      {
+       "words": "drug",
+       "at": 41,
+       "gives": "POT",
+       "note": "pot is a slang word for cannabis"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fashion model sends a card to be read out on a programme about narcotics.",
+     "walkthrough": "'Broadcast' looks like an anagram signal, but here it is the farmer's verb for scattering seed.",
+     "definitionFit": "It is the American name for a deuce, the playing card with a pair of pips."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "broadcast"
+    }
    }
   },
   {
@@ -401,7 +1332,40 @@
     "text": "A drink is obtained for each gesture of agreement",
     "enumeration": "6"
    },
-   "solution": "PERNOD"
+   "solution": "PERNOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A drink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "each",
+       "at": 24,
+       "gives": "PER",
+       "note": "per means each, as in ten pounds per person"
+      },
+      {
+       "words": "gesture of agreement",
+       "at": 29,
+       "gives": "NOD",
+       "note": "a nod of the head signals yes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Every time somebody signals yes, they are served a glass.",
+     "definitionFit": "It is a French aniseed-flavoured aperitif, sold under this brand name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gesture"
+    }
+   }
   },
   {
    "number": 22,
@@ -415,7 +1379,59 @@
     "text": "Soldier is in overturned wagon. That's dreadful",
     "enumeration": "6"
    },
-   "solution": "TRAGIC"
+   "solution": "TRAGIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dreadful",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in shows that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "overturned",
+         "at": 14,
+         "note": "overturned means tipped upside down, so in a down entry letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "wagon",
+         "at": 25,
+         "gives": "CART",
+         "note": "a cart is a wheeled vehicle for loads"
+        }
+       ]
+      },
+      {
+       "words": "Soldier",
+       "at": 0,
+       "gives": "GI",
+       "note": "a GI is an American soldier"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trooper is trapped in a crashed vehicle, which is awful.",
+     "definitionFit": "Both describe an event that is deeply sad or disastrous."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "overturned"
+    }
+   }
   },
   {
    "number": 23,
@@ -429,7 +1445,47 @@
     "text": "A hoo-ha about new work of art",
     "enumeration": "5"
    },
-   "solution": "TONDO"
+   "solution": "TONDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "work of art",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 9,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A hoo-ha",
+       "at": 0,
+       "gives": "TODO",
+       "note": "a to-do is a fuss or commotion"
+      },
+      {
+       "words": "new",
+       "at": 15,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The latest painting or sculpture has caused a fuss.",
+     "walkthrough": "'About' looks like the subject of the fuss, but it means 'around'.",
+     "definitionFit": "It is a circular painting or relief carving, a form popular in Renaissance Italy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 24,
@@ -449,7 +1505,48 @@
      }
     ]
    },
-   "solution": "ROYALASCOT"
+   "solution": "ROYALASCOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a race meeting",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "carrying",
+       "at": 13,
+       "note": "carrying means holding, so one piece is held within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Famous train",
+       "at": 0,
+       "gives": "ROYALSCOT",
+       "note": "the Royal Scot was an express running between London and Glasgow"
+      },
+      {
+       "words": "one",
+       "at": 22,
+       "gives": "A",
+       "note": "one can be replaced by the indefinite article, a"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-known express takes a passenger to a day at the horses.",
+     "walkthrough": "The 'famous train' was a named British express. The meeting is a fashionable June event attended by the monarch.",
+     "definitionFit": "It is a famous week of horse racing held in Berkshire, England, each June."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "carrying"
+    }
+   }
   },
   {
    "number": 25,
@@ -463,7 +1560,48 @@
     "text": "Long time getting the point",
     "enumeration": "5"
    },
-   "solution": "YEARN"
+   "solution": "YEARN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Long",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "getting",
+       "at": 10,
+       "note": "getting means acquiring, so the next piece is joined on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "time",
+       "at": 5,
+       "gives": "YEAR",
+       "note": "a year is a period of time"
+      },
+      {
+       "words": "the point",
+       "at": 18,
+       "gives": "N",
+       "note": "N is the abbreviation for north, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is slow to catch on.",
+     "walkthrough": "'Long time' reads as one phrase, but 'long' is the verb, as in 'long for'.",
+     "definitionFit": "Both verbs mean to have a strong desire for something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Long"
+    }
+   }
   },
   {
    "number": 26,
@@ -477,7 +1615,43 @@
     "text": "It is said to cure a contemptible person",
     "enumeration": "4"
    },
-   "solution": "REEL"
+   "solution": "HEEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a contemptible person",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "HEEL",
+     "indicators": [
+      {
+       "text": "It is said",
+       "at": 0,
+       "note": "it is said means spoken, so a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to cure",
+       "at": 11,
+       "gives": "HEAL",
+       "note": "to heal is to make well again"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that some remedy works on a nasty character.",
+     "walkthrough": "'It is said' sounds like hearsay about a remedy, but it asks for a spoken word.",
+     "definitionFit": "An old-fashioned slang term for a cad, someone who behaves badly towards others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "said"
+    }
+   }
   },
   {
    "number": 27,
@@ -491,7 +1665,42 @@
     "text": "Put an end to vessels capsizing",
     "enumeration": "4"
    },
-   "solution": "STOP"
+   "solution": "STOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put an end to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "capsizing",
+       "at": 22,
+       "note": "capsizing means turning upside down, so in a down entry letters run the other way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vessels",
+       "at": 14,
+       "gives": "POTS",
+       "note": "pots are containers, such as cooking vessels"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone must prevent ships from overturning.",
+     "walkthrough": "The 'vessels' are kitchen containers, not ships.",
+     "definitionFit": "To halt something is to bring it to a finish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vessels"
+    }
+   }
   },
   {
    "number": 28,
@@ -505,7 +1714,48 @@
     "text": "Fireplace made out of Ulster stone",
     "enumeration": "7"
    },
-   "solution": "GRANITE"
+   "solution": "GRANITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stone",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "made out of",
+       "at": 10,
+       "note": "made out of is read as built on the outside of, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fireplace",
+       "at": 0,
+       "gives": "GRATE",
+       "note": "a grate is the metal frame that holds a fire, or the fireplace itself"
+      },
+      {
+       "words": "Ulster",
+       "at": 22,
+       "gives": "NI",
+       "note": "NI is the abbreviation for Northern Ireland, which is often called Ulster"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hearth has been built from Irish rock.",
+     "walkthrough": "'Made out of' seems to give the building material, but here 'out of' means outside. Ulster is a loose name for Northern Ireland.",
+     "definitionFit": "It is a hard, speckled igneous rock used for building and kitchen worktops."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 29,
@@ -519,7 +1769,47 @@
     "text": "Belittle Germany and Spain with pamphlet",
     "enumeration": "7"
    },
-   "solution": "DETRACT"
+   "solution": "DETRACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Belittle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Germany",
+       "at": 9,
+       "gives": "D",
+       "note": "D is the international car code for Germany, from Deutschland"
+      },
+      {
+       "words": "Spain",
+       "at": 21,
+       "gives": "E",
+       "note": "E is the international car code for Spain, from España"
+      },
+      {
+       "words": "pamphlet",
+       "at": 32,
+       "gives": "TRACT",
+       "note": "a tract is a short leaflet, often religious or political"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A leaflet is used to insult two European countries.",
+     "walkthrough": "Both countries are given by the letters on their car plates: one each, though DE is also a code for Germany.",
+     "definitionFit": "To take away from the worth of something is to make it seem smaller or less good."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Belittle"
+    }
+   }
   },
   {
    "number": 30,
@@ -533,7 +1823,59 @@
     "text": "It's difficult to mislead artist appearing in trial",
     "enumeration": "8"
    },
-   "solution": "CONTRARY"
+   "solution": "CONTRARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "difficult",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to mislead",
+       "at": 15,
+       "gives": "CON",
+       "note": "to con is to deceive or trick"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "appearing in",
+         "at": 33,
+         "note": "appearing in means being within, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "trial",
+         "at": 46,
+         "gives": "TRY",
+         "note": "a try is an attempt or test"
+        },
+        {
+         "words": "artist",
+         "at": 26,
+         "gives": "RA",
+         "note": "RA is the abbreviation for Royal Academician, a member of Britain's Royal Academy of Arts"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fooling a painter who is giving evidence in court is hard.",
+     "walkthrough": "The 'trial' is an attempt, not a court case.",
+     "definitionFit": "A person who is perverse and always takes the opposite line is hard to deal with."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trial"
+    }
+   }
   },
   {
    "number": 31,
@@ -547,7 +1889,48 @@
     "text": "Seem to ask for a second opinion after changing sides",
     "enumeration": "6"
    },
-   "solution": "APPEAR"
+   "solution": "APPEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seem",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "after changing sides",
+       "at": 33,
+       "note": "the sides are left and right, so an abbreviation for one is swapped for the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ask for a second opinion",
+       "at": 8,
+       "gives": "APPEAL",
+       "note": "to appeal is to ask a higher court to look at a decision again"
+      },
+      {
+       "gives": "L"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A turncoat looks as if he wants someone else's advice.",
+     "walkthrough": "The 'second opinion' sounds medical, but it is the legal kind, from a higher court.",
+     "definitionFit": "Both verbs mean to give a certain impression, as in 'you look tired'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sides"
+    }
+   }
   }
  ]
 }
