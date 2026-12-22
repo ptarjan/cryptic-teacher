@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -703,14 +704,62 @@
    },
    "length": 5,
    "clue": {
-    "text": "Message academic found",
+    "text": "Message academic found in story, after reflection",
     "enumeration": "5"
    },
    "solution": "EMAIL",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Message academic found (5)'. It is cut short: 'academic' may give MA, but no words supply the E, I and L.",
-    "clue": "Message academic found",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Message",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 17,
+       "note": "what is found in something lies inside it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "after reflection",
+         "at": 33,
+         "note": "a reflection is a mirror image, so the letters it governs run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "story",
+         "at": 26,
+         "gives": "LIE",
+         "note": "a story can be an untruth, a lie"
+        }
+       ]
+      },
+      {
+       "words": "academic",
+       "at": 8,
+       "gives": "MA",
+       "note": "an MA is a Master of Arts, someone with a university degree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "On thinking it over, a scholar discovers a hidden meaning in a tale.",
+     "walkthrough": "'After reflection' suggests careful thought, but it is a mirror image.",
+     "definitionFit": "It is a note sent from one computer to another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reflection"
+    }
    }
   },
   {
@@ -1104,14 +1153,61 @@
    },
    "length": 6,
    "clue": {
-    "text": "Disturbance a mode of brought about",
+    "text": "Disturbance a mode of transport in science fiction brought about",
     "enumeration": "6"
    },
    "solution": "FRACAS",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Disturbance a mode of brought about (6)'. Words are missing after 'mode of' (perhaps 'transport', for CAR reversed), and nothing gives the other letters.",
-    "clue": "Disturbance a mode of brought about",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disturbance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "brought about",
+       "at": 51,
+       "note": "to bring something about can mean to turn it round, so the assembled letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 32,
+         "note": "in places one piece within the letters of another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "science fiction",
+         "at": 35,
+         "gives": "SF"
+        },
+        {
+         "words": "a mode of transport",
+         "at": 12,
+         "gives": "ACAR",
+         "note": "a car is a mode of transport"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A futuristic vehicle in a novel causes an upheaval.",
+     "walkthrough": "'Brought about' looks like 'caused', but it is a turning round.",
+     "definitionFit": "It is a noisy quarrel or uproar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {

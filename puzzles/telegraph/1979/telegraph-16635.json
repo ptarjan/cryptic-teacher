@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -689,10 +690,47 @@
     "enumeration": "5"
    },
    "solution": "ANONA",
-   "annotationWithheld": {
-    "why": "'Hungry girl building another' (5) for ANONA: no parse found; 'Hungry' and 'building another' give no letters for ANONA, and the clue may be misread in OCR.",
-    "clue": "Hungry girl building another",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "another",
+      "at": 21,
+      "note": "another here is short for another girl, so a second girl's name is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "building",
+       "at": 12,
+       "note": "building means putting parts together, here by fitting one part inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "girl",
+       "at": 7,
+       "gives": "ANNA",
+       "note": "Anna is a girl's name"
+      },
+      {
+       "words": "Hungry",
+       "at": 0,
+       "gives": "O",
+       "note": "someone hungry has nothing inside, and nothing is the figure 0, written O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A starving young woman is putting up a second building.",
+     "walkthrough": "'Building another' suggests a second building; 'another' points back to 'girl', so the clue turns one girl's name into a different one.",
+     "definitionFit": "It is a female forename, as in the broadcaster Anona Winn, so it is a second girl after the first."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "building"
+    }
    }
   },
   {

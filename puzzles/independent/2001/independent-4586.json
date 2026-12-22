@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -695,14 +696,59 @@
    },
    "length": 5,
    "clue": {
-    "text": "into ship",
+    "text": "Go and get last of seamen into ship",
     "enumeration": "5"
    },
    "solution": "BRING",
-   "annotationWithheld": {
-    "why": "Clue held as 'into ship (5)': the start of the clue is lost in OCR and no reprint or search gave it, so no definition can be shown.",
-    "clue": "into ship",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go and get",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 26,
+       "note": "into shows movement inside, so one piece enters another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ship",
+       "at": 31,
+       "gives": "BRIG",
+       "note": "a brig is a two-masted sailing ship"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "last of",
+         "at": 11,
+         "note": "the last of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "seamen",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fetch the one remaining sailor and put him aboard.",
+     "definitionFit": "To go and get something is to fetch it and carry it back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "last"
+    }
    }
   },
   {
