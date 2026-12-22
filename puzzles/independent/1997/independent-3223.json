@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -702,14 +703,55 @@
    },
    "length": 4,
    "clue": {
-    "text": "In south of France, it's",
+    "text": "In south of France, it's stupid going back to Italy",
     "enumeration": "4"
    },
    "solution": "MIDI",
-   "annotationWithheld": {
-    "why": "Clue held as 'In south of France, it's (4)' looks cut short: it gives no definition or wordplay for MIDI beyond the region, and no scan or search supplies the rest",
-    "clue": "In south of France, it's",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "south of France",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "going back",
+         "at": 32,
+         "note": "going back means moving the other way, so the letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "stupid",
+         "at": 25,
+         "gives": "DIM",
+         "note": "dim is an informal word for not very bright"
+        }
+       ]
+      },
+      {
+       "words": "Italy",
+       "at": 46,
+       "gives": "I",
+       "note": "I is the international vehicle registration code for Italy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "On holiday near the Riviera, someone thinks it foolish to return to Italy.",
+     "walkthrough": "'Going back to Italy' reads as a journey home, but 'going back' belongs to the word before it.",
+     "definitionFit": "The French use this word for the southern part of their country, as well as for noon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stupid"
+    }
    }
   },
   {

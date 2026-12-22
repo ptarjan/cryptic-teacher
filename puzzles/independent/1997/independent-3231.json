@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -849,10 +850,45 @@
     "enumeration": "10"
    },
    "solution": "PERORATION",
-   "annotationWithheld": {
-    "why": "Clue as held, 'For one on own no allowance is made in speech', parses as PER (for one) + O (no) + RATION (allowance), but 'on own' does no job in any parse; likely OCR damage, no reprint found.",
-    "clue": "For one on own no allowance is made in speech",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "speech",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "For one on own",
+       "at": 0,
+       "gives": "PER",
+       "note": "per means for each one taken singly, as in a price per person"
+      },
+      {
+       "words": "no",
+       "at": 15,
+       "gives": "O",
+       "note": "no is read as nought, written as the letter O"
+      },
+      {
+       "words": "allowance",
+       "at": 18,
+       "gives": "RATION",
+       "note": "a ration is a fixed allowance of something, such as food"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone speaking alone is given no special concessions.",
+     "walkthrough": "'No allowance' reads as one phrase, but each of its words does a separate job.",
+     "definitionFit": "It is a formal address, or more strictly the rousing summing-up that closes one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "allowance"
+    }
    }
   },
   {
@@ -1390,15 +1426,79 @@
    },
    "length": 10,
    "clue": {
-    "text": "Power shown by Forster novel about mum in typical part of",
+    "text": "Power shown by Forster novel about mum in typical part of Siberia?",
     "enumeration": "10",
     "countFrom": "grid"
    },
    "solution": "PERMAFROST",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Power shown by Forster novel about mum in typical part of', is cut short: the defining word after 'of' is missing, though P + an anagram of FORSTER round MA gives the letters.",
-    "clue": "Power shown by Forster novel about mum in typical part of",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "typical part of Siberia",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "shown by",
+       "at": 6,
+       "note": "one thing shown by another is displayed next to it, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Power",
+       "at": 0,
+       "gives": "P",
+       "note": "P is the symbol for power in physics"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 29,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "novel",
+           "at": 23,
+           "note": "novel means new, so the letters it points at take on a new order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Forster",
+           "at": 15
+          }
+         ]
+        },
+        {
+         "words": "mum",
+         "at": 35,
+         "gives": "MA",
+         "note": "ma is a familiar word for one's mother"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One of E. M. Forster's books, on motherhood in Russia, shows his strength.",
+     "walkthrough": "E. M. Forster wrote A Passage to India, so 'Forster novel' looks like a book title to find; 'novel' is really an adjective.",
+     "definitionFit": "Much of that cold region of Russia lies on ground that stays frozen all year."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "novel"
+    }
    }
   },
   {

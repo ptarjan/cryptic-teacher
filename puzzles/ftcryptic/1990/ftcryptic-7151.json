@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -855,14 +856,70 @@
    },
    "length": 9,
    "clue": {
-    "text": "Herden — unstable element in German borders",
+    "text": "Herren — unstable element in German borders",
     "enumeration": "9"
    },
-   "solution": "GENTLEMAN",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Herden — unstable element in German borders'; 'Herden' looks like an OCR garble of the definition (Herr?), and an anagram of 'element' has three Es where GENTLEMAN needs ENTLEMA inside G...N, so the wording as printed is unclear",
-    "clue": "Herden — unstable element in German borders",
-    "recheck": "the page scan is now shown"
+   "solution": "GENTLEMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Herren",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "borders",
+         "at": 36,
+         "note": "borders are the outside edges, so only the first and last letters of a word are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "German",
+         "at": 29
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unstable",
+         "at": 9,
+         "note": "something unstable will not keep its form, so the letters shift into a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "element",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A volatile group of men is loose on the frontiers of Germany.",
+     "walkthrough": "'Unstable element' suggests radioactive chemistry. 'Herren' is plural, so the answer must be plural too, although the printed solution has the singular.",
+     "definitionFit": "It is the German for men, politely addressed, as seen on lavatory doors."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "element"
+    }
    }
   },
   {
@@ -1280,14 +1337,47 @@
    },
    "length": 4,
    "clue": {
-    "text": "Squandered, and now penniless Jess, has become miserable",
+    "text": "Squandered, and now penniless, has become miserable",
     "enumeration": "4"
    },
    "solution": "BLUE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Squandered, and now penniless Jess, has become miserable'; BLUE is BLEW said aloud with no homophone indicator, and 'and now penniless Jess, has become' has no part in any parse found, so the clue looks garbled",
-    "clue": "Squandered, and now penniless Jess, has become miserable",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "miserable",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "now penniless",
+       "at": 16,
+       "note": "being without a penny means losing the letter D, the sign for an old penny before 1971"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Squandered",
+       "at": 0,
+       "gives": "BLUED",
+       "note": "to ... money is an old slang way of saying to spend it recklessly"
+      },
+      {
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has thrown their money away and is broke and unhappy.",
+     "walkthrough": "In British money before 1971 the penny was written 'd', from the Latin denarius.",
+     "definitionFit": "To feel low or down in the dumps is to feel this colour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "penniless"
+    }
    }
   },
   {

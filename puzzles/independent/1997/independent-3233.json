@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -954,15 +955,51 @@
    },
    "length": 5,
    "clue": {
-    "text": "Several thousand must be in-",
+    "text": "Several thousand must be involved in Great War battle",
     "enumeration": "5",
     "countFrom": "grid"
    },
    "solution": "SOMME",
-   "annotationWithheld": {
-    "why": "'Several thousand must be in-' is cut short at a line-end hyphen: SOME round M is visible, but the rest of the clue, with the definition (a battle or river), is missing.",
-    "clue": "Several thousand must be in-",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Great War battle",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "must be involved in",
+       "at": 17,
+       "note": "to be involved in something is to be wrapped up inside it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Several",
+       "at": 0,
+       "gives": "SOME",
+       "note": "several is an indefinite number of things, as is some"
+      },
+      {
+       "words": "thousand",
+       "at": 8,
+       "gives": "M",
+       "note": "M is the Roman numeral for 1,000"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Thousands of soldiers are caught up in a First World War battle.",
+     "walkthrough": "'Several thousand' reads as one number of troops; take the two words separately.",
+     "definitionFit": "This was the 1916 offensive in northern France, one of the bloodiest of the First World War."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "thousand"
+    }
    }
   },
   {
