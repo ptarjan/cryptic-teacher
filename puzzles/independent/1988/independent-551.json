@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -132,14 +133,42 @@
    },
    "length": 5,
    "clue": {
-    "text": "Bird seen through pair 'binoculars binoculars",
+    "text": "Bird seen through pair o' binoculars",
     "enumeration": "5"
    },
    "solution": "ROBIN",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Bird seen through pair 'binoculars binoculars', is garbled by OCR: a word is repeated and the hidden run for the bird cannot be read from 'pair'",
-    "clue": "Bird seen through pair 'binoculars binoculars",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "seen through",
+       "at": 5,
+       "note": "seen through means visible within something, so look inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pair o' binoculars",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A birdwatcher spots something through field glasses.",
+     "walkthrough": "The clipped 'o'' for 'of' is there because its letter is needed.",
+     "definitionFit": "It is the small red-breasted songbird familiar in British gardens."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "through"
+    }
    }
   },
   {
@@ -1202,7 +1231,30 @@
     "text": "Plant at Sellafield — one making a response?",
     "enumeration": "7"
    },
-   "solution": "REACTOR"
+   "solution": "REACTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant at Sellafield",
+      "at": 0,
+      "meaning": "Sellafield is a nuclear site in north-west England, so the plant is atomic machinery"
+     },
+     {
+      "text": "one making a response?",
+      "at": 22,
+      "meaning": "a person or thing that responds to something, taken literally from the verb"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody at a nuclear site is asked for an answer.",
+     "walkthrough": "'Plant' is industrial, not botanical: Sellafield is a nuclear site in Cumbria, in north-west England.",
+     "definitionFit": "Nuclear power comes from such an installation, and anyone who responds to an event could be called the same."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Plant"
+    }
+   }
   },
   {
    "number": 23,
@@ -1402,20 +1454,22 @@
      {
       "text": "Those who explain",
       "at": 0,
-      "meaning": "people who expound or interpret ideas"
+      "meaning": "people who set out and interpret an idea or theory for others"
      },
      {
       "text": "the powers of a mathematician",
       "at": 18,
-      "meaning": "a mathematician's powers are the small raised numbers on a term"
+      "meaning": "the small raised figures showing how many times a number is multiplied by itself"
      }
     ],
     "explanation": {
-     "walkthrough": "'Powers' looks like strength; for the mathematician it is a raised index.",
-     "definitionFit": "The word means people who expound ideas and the indices showing powers in mathematics."
+     "surface": "Some people describe how gifted a mathematician is.",
+     "walkthrough": "'Powers' looks like talents; in mathematics a power is the raised figure, like the 2 in x squared.",
+     "definitionFit": "People who expound a theory share their name with the raised figures, or indices, used in algebra."
     },
     "features": {
      "aptDefinition": false,
+     "joke": "pun",
      "misdirectedWord": "powers"
     }
    }
