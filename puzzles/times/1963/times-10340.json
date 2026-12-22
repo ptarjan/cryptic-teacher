@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -525,11 +526,33 @@
     "enumeration": "9"
    },
    "solution": "CHARWOMAN",
-   "annotationWithheld": {
-    "why": "The page prints 'Charm won a lady' with nothing missing: CHARWOMAN is an anagram of CHARM WON A and 'lady' defines it, but no word in the clue signals the anagram.",
-    "clue": "Charm won a lady :",
-    "answer": "CHARWOMAN",
-    "recheck": "Anagrams with no signal word are now accepted for this source and year: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lady",
+      "at": 12,
+      "note": "a female person, here one employed to clean, as in 'cleaning lady'"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Charm won a",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A suitor's winning manner gained him a wife.",
+     "walkthrough": "'Lady' suggests someone grand, but the person wanted scrubs floors: the word is a British one for a cleaner.",
+     "definitionFit": "She is a woman paid to clean, as in the phrase 'cleaning lady'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lady"
+    }
    }
   },
   {
