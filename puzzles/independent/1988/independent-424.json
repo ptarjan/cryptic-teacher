@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1030,7 +1031,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Soldiers leave parade and quarrel- 306.0567 Prison",
+    "text": "Soldiers leave parade and quarrel",
     "enumeration": "4,3",
     "separators": [
      {
@@ -1040,10 +1041,28 @@
     ]
    },
    "solution": "FALLOUT",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Soldiers leave parade and quarrel- 306.0567 Prison (4,3)'. The stray '306.0567 Prison' ran in from elsewhere on the page and no scan exists to read the clue off.",
-    "clue": "Soldiers leave parade and quarrel- 306.0567 Prison",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soldiers leave parade",
+      "at": 0,
+      "meaning": "on the drill sergeant's order, troops break ranks and go off duty"
+     },
+     {
+      "text": "quarrel",
+      "at": 26,
+      "meaning": "to have a row and stop being friends"
+     }
+    ],
+    "explanation": {
+     "surface": "Troops walk off the drill square and start a squabble.",
+     "walkthrough": "The first half is the drill command that dismisses troops.",
+     "definitionFit": "Troops do this when dismissed from their ranks, and friends do it when they argue."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "parade"
+    }
    }
   },
   {
@@ -1140,14 +1159,55 @@
    },
    "length": 5,
    "clue": {
-    "text": "Sing the praises of Book Two, 10,Norway much turned over",
+    "text": "Sing the praises of Book Two, much turned over",
     "enumeration": "5"
    },
    "solution": "EXTOL",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Sing the praises of Book Two, 10,Norway much turned over (5)'. The stray '10,Norway' ran in from elsewhere on the page and no scan exists to read the clue off.",
-    "clue": "Sing the praises of Book Two, 10,Norway much turned over",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sing the praises of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Book Two",
+       "at": 20,
+       "gives": "EX",
+       "note": "the second book of the Bible is Exodus, abbreviated to Ex"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned over",
+         "at": 35,
+         "note": "turned over means flipped, so the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "much",
+         "at": 30,
+         "gives": "LOT",
+         "note": "much means a great deal, a lot"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Admire a second volume whose pages have been well thumbed.",
+     "walkthrough": "'Book Two' looks like the second part of a novel, but the book is the Bible.",
+     "definitionFit": "To praise someone to the skies is to sing their praises."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Book"
+    }
    }
   },
   {
