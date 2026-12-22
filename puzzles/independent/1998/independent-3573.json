@@ -64,7 +64,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1337,14 +1338,53 @@
    },
    "length": 5,
    "clue": {
-    "text": "Shame car has been spilt",
+    "text": "Shame tar has been spilt",
     "enumeration": "5"
    },
    "solution": "ABASH",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Shame car has been spilt'. ABASH fits 'Shame' and all crossings, but no wordplay gives it from 'car has been spilt': HAS gives only ASH and nothing gives AB (or SAAB leaves H unexplained); the OCR may have misread 'car'.",
-    "clue": "Shame car has been spilt",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shame",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "tar",
+       "at": 6,
+       "gives": "AB",
+       "note": "a tar is a sailor, and AB stands for able-bodied seaman"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "been spilt",
+         "at": 14,
+         "note": "something spilt has gone everywhere, so the letters are thrown into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "has",
+         "at": 10
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is a pity that the sticky black road surfacing has been spilt.",
+     "walkthrough": "'Shame' looks like an exclamation of regret, but it is a verb here; the tar is a sailor.",
+     "definitionFit": "As a verb, to shame someone is to embarrass or disconcert them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tar"
+    }
    }
   },
   {

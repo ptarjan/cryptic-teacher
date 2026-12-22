@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1183,14 +1184,71 @@
    },
    "length": 7,
    "clue": {
-    "text": "European girl taking in Tolstoy's original tale",
+    "text": "A European girl taking in Tolstoy's original tale",
     "enumeration": "7"
    },
    "solution": "UNTRUTH",
-   "annotationWithheld": {
-    "why": "Clue held as 'European girl taking in Tolstoy's original tale': RUTH and T (Tolstoy's original) make TRUTH, but no reading of 'European' gives UN, and T is not taken inside the girl; the clue looks misread and no other print was found.",
-    "clue": "European girl taking in Tolstoy's original tale",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tale",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taking in",
+       "at": 16,
+       "note": "taking something in means having it inside, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A European",
+         "at": 0,
+         "gives": "UN",
+         "note": "un is the word for 'a' in French, a European language"
+        },
+        {
+         "words": "girl",
+         "at": 11,
+         "gives": "RUTH",
+         "note": "Ruth is a girl's name"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "original",
+         "at": 36,
+         "note": "original can mean first, so only the opening letter counts"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tolstoy's",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl from the Continent is reading an early story by the Russian novelist.",
+     "walkthrough": "'A European' is not a person here: it asks for the word 'a' in another European language.",
+     "definitionFit": "To tell tales is to tell lies, so a tale can be a falsehood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "European"
+    }
    }
   },
   {

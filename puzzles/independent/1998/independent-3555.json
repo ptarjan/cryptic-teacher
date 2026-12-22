@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -263,14 +264,49 @@
    },
    "length": 9,
    "clue": {
-    "text": "to go over embassy",
+    "text": "Charge made, these days, to go over embassy",
     "enumeration": "9"
    },
    "solution": "ADMISSION",
-   "annotationWithheld": {
-    "why": "Clue held as 'to go over embassy' (9): it begins in lower case, so its first word, which should be the definition, has been lost; AD (Latin 'to') + MISSION (embassy) builds the answer but no defining word remains.",
-    "clue": "to go over embassy",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Charge made",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to go over",
+       "at": 25,
+       "note": "in a down entry, going over means being written above the next piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "these days",
+       "at": 13,
+       "gives": "AD",
+       "note": "AD marks the years of the present era"
+      },
+      {
+       "words": "embassy",
+       "at": 36,
+       "gives": "MISSION",
+       "note": "a mission is a group of diplomats sent abroad, or their base"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nowadays people have to pay to look round a diplomatic building.",
+     "definitionFit": "This is the fee charged to enter a museum or a match."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Charge"
+    }
    }
   },
   {
@@ -1084,10 +1120,55 @@
     "enumeration": "5"
    },
    "solution": "YUKON",
-   "annotationWithheld": {
-    "why": "Clue held as 'You know half will turn out in area of rushes' (5): 'You know' sounds like the answer, but no reading of 'half will turn out' takes YOUKNOW to YUKON; probably OCR damage, with no reprint found.",
-    "clue": "You know half will turn out in area of rushes",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "area of rushes",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "will turn out",
+       "at": 14,
+       "note": "how things turn out is the form they end up in, so the letters take a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "You",
+       "at": 0
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half",
+         "at": 9,
+         "note": "only half of the word it touches is wanted, here the front half"
+        }
+       ],
+       "parts": [
+        {
+         "words": "know",
+         "at": 4
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Half the crowd, you know, will come out to a reedy marsh.",
+     "walkthrough": "The rushes are not marsh plants but stampedes for gold, such as the Klondike rush of the 1890s.",
+     "definitionFit": "This Canadian territory saw the Klondike gold rush of the 1890s."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rushes"
+    }
    }
   },
   {

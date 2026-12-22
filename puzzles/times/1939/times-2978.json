@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -441,14 +442,33 @@
    },
    "length": 6,
    "clue": {
-    "text": "Cheek is beneath business in the such a place of textile industry worship",
+    "text": "Cheek is beneath such a place of worship",
     "enumeration": "6"
    },
    "solution": "TEMPLE",
-   "annotationWithheld": {
-    "why": "Held as 'Cheek is beneath business in the such a place of textile industry worship': words of 22-across are run into it. It was probably 'Cheek is beneath such a place of worship', but no print confirms that.",
-    "clue": "Cheek is beneath business in the such a place of textile industry worship",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cheek is beneath such",
+      "at": 0,
+      "meaning": "the flat part of the head beside the forehead, just above the cheek"
+     },
+     {
+      "text": "a place of worship",
+      "at": 22,
+      "meaning": "a building dedicated to a god or gods"
+     }
+    ],
+    "explanation": {
+     "surface": "Impudence is unworthy of a holy building.",
+     "walkthrough": "'Cheek' suggests impudence and 'beneath' suggests unworthy of, but both are meant physically: one part of the face lies below another.",
+     "definitionFit": "The side of the forehead lies above the cheek, and the same word names a sacred building."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Cheek"
+    }
    }
   },
   {
@@ -539,9 +559,9 @@
    },
    "solution": "TRIAL",
    "annotationWithheld": {
-    "why": "Held as the single word 'Test', a bare synonym with no second definition or wordplay: the rest of the clue looks cut off in the scan.",
+    "why": "The page scan confirms the whole clue is the one word 'Test (5)': it is a plain synonym of the answer, with no wordplay and no second sense, so there is no mechanism to explain.",
     "clue": "Test",
-    "recheck": "the page scan is now shown"
+    "answer": "TRIAL"
    }
   },
   {
@@ -595,14 +615,51 @@
    },
    "length": 5,
    "clue": {
-    "text": "He doesn' lot quite",
+    "text": "He doesn't get the lot quite",
     "enumeration": "5"
    },
    "solution": "HELOT",
-   "annotationWithheld": {
-    "why": "Held as 'He doesn' lot quite': words are missing or out of order, and neither the definition nor the wordplay beyond HE and LOT can be recovered.",
-    "clue": "He doesn' lot quite",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He doesn't get the lot quite",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "doesn't get",
+       "at": 3,
+       "note": "failing to get something means going without part of it, so a letter is lost"
+      },
+      {
+       "text": "quite",
+       "at": 23,
+       "note": "with the negative earlier in the clue this says 'not quite', so the phrase falls just short of complete"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the lot",
+       "at": 15
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A man comes away with slightly less than everything.",
+     "walkthrough": "The whole clue doubles as the definition: a serf in ancient Sparta certainly did not get everything.",
+     "definitionFit": "This was a serf in ancient Sparta, who had to give up much of his produce."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "lot"
+    }
    }
   },
   {
@@ -627,14 +684,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "Late's predilection",
+    "text": "Tate's predilection",
     "enumeration": "5"
    },
    "solution": "TASTE",
-   "annotationWithheld": {
-    "why": "Held as 'Late's predilection': the first word is probably misread (Tate's is an anagram of the answer), but the clue then has no anagram indicator.",
-    "clue": "Late's predilection",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "predilection",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Tate's",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It mentions the preference of somebody called Tate, or of the London gallery.",
+     "walkthrough": "The Tate is a London art gallery. Nothing tells you to rearrange its name, a habit of old Times puzzles.",
+     "definitionFit": "A predilection is a liking or preference for something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tate's"
+    }
    }
   },
   {
@@ -687,17 +766,42 @@
    },
    "length": 7,
    "clue": {
-    "text": "Nought's broken in amuse 27 (two the armoury",
-    "enumeration": "7",
-    "asPrinted": [
-     "(two"
-    ]
+    "text": "Nought's broken in the armoury",
+    "enumeration": "7"
    },
    "solution": "SHOTGUN",
-   "annotationWithheld": {
-    "why": "Held as 'Nought's broken in amuse 27 (two the armoury': words of 28-across are run into it. The anagram of NOUGHT'S is clear, but no print confirms the full clue.",
-    "clue": "Nought's broken in amuse 27 (two the armoury",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the armoury",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "broken",
+       "at": 9,
+       "note": "something broken is in pieces, so the letters can be put together differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nought's",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nothing at all is damaged in the weapon store.",
+     "walkthrough": "'Nought's broken' is dialect for 'nothing is broken'; take the first word as raw letters instead.",
+     "definitionFit": "An armoury is a weapon store, so a firearm of this kind might be found there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Nought's"
+    }
    }
   },
   {
@@ -796,13 +900,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "The National start work on an A.R.P. shelter (three words)"
+    "text": "The National theatre"
    },
    "solution": "AINTREE",
-   "annotationWithheld": {
-    "why": "Held as 'The National start work on an A.R.P. shelter (three words)': all after 'The National' belongs to 10-down, and this clue's own ending is lost.",
-    "clue": "The National start work on an A.R.P. shelter (three words)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The National theatre",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The National theatre",
+       "at": 0,
+       "note": "the National is the Grand National steeplechase, and a theatre can be the scene of any action"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It seems to mean the famous London playhouse.",
+     "walkthrough": "The Grand National is Britain's best-known steeplechase, run each spring near Liverpool; no stage is involved.",
+     "definitionFit": "This racecourse near Liverpool is the scene of the Grand National."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "theatre"
+    }
    }
   },
   {
@@ -948,14 +1075,45 @@
    },
    "length": 4,
    "clue": {
-    "text": "One of the U.S.A. lot of water in",
+    "text": "Puzzled monkeys rather than monkey puzzles in the garden",
     "enumeration": "4"
    },
    "solution": "PEAS",
-   "annotationWithheld": {
-    "why": "Held as 'One of the U.S.A. lot of water in': these are words of 25-down and 18-down, and this answer's own clue is lost.",
-    "clue": "One of the U.S.A. lot of water in",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rather than monkey puzzles in the garden",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Puzzled",
+       "at": 0,
+       "note": "someone puzzled is confused, so the letters are in confusion too"
+      }
+     ],
+     "parts": [
+      {
+       "words": "monkeys",
+       "at": 8,
+       "gives": "APES",
+       "note": "apes, loosely called monkeys"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bewildered primates are preferred to spiky trees in the garden.",
+     "walkthrough": "A monkey puzzle is a spiky evergreen tree from Chile; the gardener grows something more useful instead. The rearranged word is not printed.",
+     "definitionFit": "They are vegetables, a likelier garden crop than spiky Chilean trees."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Puzzled"
+    }
    }
   },
   {

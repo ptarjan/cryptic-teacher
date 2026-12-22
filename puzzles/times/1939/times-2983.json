@@ -64,7 +64,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -742,9 +743,34 @@
     "enumeration": "5"
    },
    "solution": "ABETS",
-   "annotationWithheld": {
-    "why": "Clue 'Wager undefined' for ABETS: 'undefined' gives the indefinite article A and 'Wager' gives BET, but nothing gives the final S and nothing defines the answer; perhaps 'Wagers' was printed.",
-    "clue": "Wager undefined"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "undefined",
+       "at": 6,
+       "gives": "A",
+       "note": "the indefinite article is 'a', the one that leaves its noun undefined"
+      },
+      {
+       "words": "Wager",
+       "at": 0,
+       "gives": "BETS",
+       "note": "wagers are stakes laid on a result; the plural is needed, though the clue prints the singular"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has laid a stake without saying what it is on.",
+     "walkthrough": "'Undefined' is a grammatical joke about the indefinite article. The clue prints 'Wager' where the entry needs 'Wagers', and nothing defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "undefined"
+    }
    }
   },
   {
@@ -760,10 +786,32 @@
     "enumeration": "4"
    },
    "solution": "IPSE",
-   "annotationWithheld": {
-    "why": "Clue 'Pies for himself': an anagram of PIES for 'himself', but no separate word signals the anagram; 'Pies' (jumbled type) would have to be both indicator and fodder.",
-    "clue": "Pies for himself",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "himself",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Pies",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A greedy man has some pastries set aside all for his own use.",
+     "walkthrough": "Nothing tells you to rearrange the first word, a habit of old Times puzzles. The answer is Latin, familiar from the phrase 'ipso facto', which uses another form of it.",
+     "definitionFit": "This is the Latin emphatic pronoun, as in the boss in person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pies"
+    }
    }
   },
   {
