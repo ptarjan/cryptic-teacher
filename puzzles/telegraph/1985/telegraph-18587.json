@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -668,10 +669,38 @@
     "enumeration": "3"
    },
    "solution": "ERG",
-   "annotationWithheld": {
-    "why": "'Work-unit set in outer Glasgow' (3) for ERG: no parse gives ERG from 'set in outer Glasgow' (outer letters G, W), and a search of the exact text found nothing; likely an OCR misread",
-    "clue": "Work-unit set in outer Glasgow",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Work-unit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "set in",
+       "at": 10,
+       "note": "something set in a phrase is embedded there, so look for a run of letters inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "outer Glasgow",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A team of labourers is based in the suburbs of a Scottish city.",
+     "walkthrough": "'Outer' looks like an instruction to take the outside letters of 'Glasgow', which gives only G and W; it is part of the text to search.",
+     "definitionFit": "In physics this is the centimetre-gram-second measure of energy, or work done."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outer"
+    }
    }
   },
   {

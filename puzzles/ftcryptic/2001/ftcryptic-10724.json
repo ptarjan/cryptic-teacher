@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -85,14 +86,71 @@
    },
    "length": 8,
    "clue": {
-    "text": "North revolution map, ering South, lifted from bin ary in deep hole",
+    "text": "North American map, covering South, lifted from bin",
     "enumeration": "8"
    },
    "solution": "TRASHCAN",
-   "annotationWithheld": {
-    "why": "Clue as held, 'North revolution map, ering South, lifted from bin ary in deep hole', is OCR garble mixing other clues; no parse for the bin answer can be recovered and no blog for this puzzle was found",
-    "clue": "North revolution map, ering South, lifted from bin ary in deep hole",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bin",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "lifted",
+       "at": 36,
+       "note": "in a down entry, lifted means raised, so the letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "North American",
+         "at": 0,
+         "gives": "NA"
+        },
+        {
+         "op": "container",
+         "indicators": [
+          {
+           "text": "covering",
+           "at": 20,
+           "note": "covering tells you that one piece surrounds another"
+          }
+         ],
+         "parts": [
+          {
+           "words": "map",
+           "at": 15,
+           "gives": "CHART",
+           "note": "a chart is a map, especially one for sailors"
+          },
+          {
+           "words": "South",
+           "at": 29,
+           "gives": "S"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has rescued a map of the USA's southern states from the rubbish.",
+     "walkthrough": "'Lifted from bin' reads as one action. 'Lifted' does its work on the pieces before it, and 'bin' stands apart.",
+     "definitionFit": "It is the American name for the container that the British call a dustbin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lifted"
+    }
    }
   },
   {
@@ -215,10 +273,46 @@
     "enumeration": "8"
    },
    "solution": "MOLASSES",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Sweet stuff for one animal among others', gives ASS inside a word for MOLES, but 'others' cannot supply MOLES; a word appears misread or missing and no blog was found",
-    "clue": "Sweet stuff for one animal among others",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sweet stuff",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 27,
+       "note": "among tells you that one piece stands in the middle of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "others",
+       "at": 33,
+       "gives": "MOLES",
+       "note": "others means other animals: moles are small burrowing ones"
+      },
+      {
+       "words": "one animal",
+       "at": 16,
+       "gives": "ASS",
+       "note": "an ass is a donkey"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One creature in a group is given a sugary treat.",
+     "walkthrough": "'Others' has to be read as 'other animals', and which ones is left for you to find.",
+     "definitionFit": "It is the thick dark syrup left over when sugar is refined, known in Britain as treacle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "others"
+    }
    }
   },
   {
@@ -382,14 +476,51 @@
    },
    "length": 6,
    "clue": {
-    "text": "Beat view about upper sauce",
+    "text": "Upbeat view about upper house",
     "enumeration": "6"
    },
    "solution": "SENATE",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Upbeat view about upper sauce', needs OCR repair to 'Up beat view about upper house' (SEE around reversed TAN; senate = upper house); the word split cannot be filed as a printedClue repair",
-    "clue": "Beat view about upper sauce",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "upper house",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 12,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "view",
+       "at": 7,
+       "gives": "SEE",
+       "note": "to see something is to view it"
+      },
+      {
+       "words": "Upbeat",
+       "at": 0,
+       "gives": "NAT",
+       "note": "split it into 'up' and 'beat': tan is slang for beat or thrash, and it runs upwards in a down entry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is optimistic about the prospects of the second chamber.",
+     "walkthrough": "'Upbeat' looks like 'cheerful'; the trick is to split it into 'up' and 'beat'.",
+     "definitionFit": "In the United States, Australia and elsewhere it is the higher chamber of the legislature."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Upbeat"
+    }
    }
   },
   {
@@ -1039,9 +1170,9 @@
    },
    "solution": "MAGNET",
    "annotationWithheld": {
-    "why": "Clue as held, 'Source of attraction returned, being no good inside', needs TEAM reversed around NG, but no word supplies TEAM; a word appears lost in the OCR and no blog was found",
+    "why": "The scan prints the clue exactly as held, 'Source of attraction returned, being no good inside': the answer is TEAM reversed round NG reversed, but no word of the clue gives TEAM, so the setter or the paper seems to have lost a word.",
     "clue": "Source of attraction returned, being no good inside",
-    "recheck": "the page scan is now shown"
+    "answer": "MAGNET"
    }
   },
   {

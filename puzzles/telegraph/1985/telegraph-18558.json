@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -357,10 +358,51 @@
     "enumeration": "5"
    },
    "solution": "ELATE",
-   "annotationWithheld": {
-    "why": "'Cheer up relation with a note' (5): no parse of 'relation' gives ELAT or LATE with an indicator; likely an OCR misreading of the printed clue that a search could not recover.",
-    "clue": "Cheer up relation with a note",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cheer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 6,
+         "note": "in a down entry, up tells you to read letters from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "relation",
+         "at": 9,
+         "gives": "TALE",
+         "note": "a relation can be the telling of a story, and a tale is a story told"
+        }
+       ]
+      },
+      {
+       "words": "a note",
+       "at": 23,
+       "gives": "E",
+       "note": "E is a note of the musical scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Send a few kind words to lift a family member's spirits.",
+     "walkthrough": "'Cheer up' reads as one phrase, but 'up' belongs to the wordplay. The 'relation' is not family: it is something related, or told.",
+     "definitionFit": "To raise someone's spirits is to make them joyful."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "relation"
+    }
    }
   },
   {
