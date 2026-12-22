@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -639,14 +640,44 @@
    },
    "length": 8,
    "clue": {
-    "text": "E.g. in the end of!",
+    "text": "E.g. in the end of 1",
     "enumeration": "8"
    },
    "solution": "NEGATION",
-   "annotationWithheld": {
-    "why": "Clue held as 'E.g. in the end of!' looks cut short: EG inside NATION gives the answer, but no word in the held clue gives NATION and the definition is unclear; no search found the full text.",
-    "clue": "E.g. in the end of!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the end of 1",
+       "at": 8,
+       "gives": "NATION",
+       "note": "1 is the answer at 1 across in this puzzle, and its last six letters are wanted"
+      },
+      {
+       "words": "E.g.",
+       "at": 0,
+       "gives": "EG",
+       "note": "the abbreviation itself, without its full stops"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It reads like a scrap of a footnote giving an example.",
+     "walkthrough": "There is no defining word: the clue is wordplay only, and '1' is a cross-reference to 1 across, so that light has to be solved first."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "1"
+    }
    }
   },
   {

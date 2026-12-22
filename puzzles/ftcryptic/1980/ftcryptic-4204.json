@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -212,13 +213,48 @@
    },
    "length": 10,
    "clue": {
-    "text": "But German fellowwith Scottish name could be a"
+    "text": "But German fellow with Scottish name could be a Scotsman"
    },
    "solution": "ABERDONIAN",
-   "annotationWithheld": {
-    "why": "Clue as held: 'But German fellowwith Scottish name could be a'. ABER + DON + IAN is clear, but the text stops at 'could be a': the rest of the clue, which holds the definition, is missing.",
-    "clue": "But German fellowwith Scottish name could be a",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a Scotsman",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "But German",
+       "at": 0,
+       "gives": "ABER",
+       "note": "aber is the German word for but"
+      },
+      {
+       "words": "fellow",
+       "at": 11,
+       "gives": "DON",
+       "note": "a don is a fellow of a university college"
+      },
+      {
+       "words": "Scottish name",
+       "at": 23,
+       "gives": "IAN",
+       "note": "Ian is a man's name of Scottish origin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A German with a Scottish name might be taken for a Scot.",
+     "walkthrough": "'But German' is not a contrast with a nationality: it asks for the German word for 'but'. A 'fellow' here is a college teacher.",
+     "definitionFit": "The word names a native of Aberdeen, a city in north-east Scotland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fellow"
+    }
    }
   },
   {

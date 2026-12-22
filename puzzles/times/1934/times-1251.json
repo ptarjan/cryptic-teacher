@@ -63,7 +63,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -351,14 +352,33 @@
    },
    "length": 4,
    "clue": {
-    "text": "Pure consort for a chased",
+    "text": "Pure consort for a tiger",
     "enumeration": "4"
    },
    "solution": "LILY",
-   "annotationWithheld": {
-    "why": "Held as 'Pure consort for a chased', which stops without a noun and looks cut short or misread: a lily is an emblem of purity, but nothing explains 'consort for a chased'.",
-    "clue": "Pure consort for a chased",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pure",
+      "at": 0,
+      "meaning": "used as an adjective, white and unblemished like the flower"
+     },
+     {
+      "text": "consort for a tiger",
+      "at": 5,
+      "meaning": "the word that keeps company with tiger in the name of a spotted orange garden flower"
+     }
+    ],
+    "explanation": {
+     "surface": "A tiger is to be given a chaste and virtuous mate.",
+     "walkthrough": "The 'consort' is not a tigress but the word that goes with 'tiger' in the name of a garden flower.",
+     "definitionFit": "The white flower stands for purity, and its name follows 'tiger' in that of an orange, dark-spotted bloom."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "consort"
+    }
    }
   },
   {
@@ -768,14 +788,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "For lightarticles",
+    "text": "\"For light articles only\" at the place of refreshment?",
     "enumeration": "7"
    },
    "solution": "BARRACK",
-   "annotationWithheld": {
-    "why": "Held as 'For lightarticles', two words run together and evidently damaged: 'for light articles' is the notice on a luggage RACK, but nothing in the clue as held gives BAR or defines BARRACK, so words seem to be missing.",
-    "clue": "For lightarticles",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 26,
+       "note": "at places one thing beside another, so the two pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the place of refreshment",
+       "at": 29,
+       "gives": "BAR",
+       "note": "a bar is a counter where drinks are served"
+      },
+      {
+       "words": "For light articles only",
+       "at": 1,
+       "gives": "RACK",
+       "note": "this was the notice on the luggage rack above the seats in British railway carriages"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A notice about luggage hangs in a station buffet.",
+     "walkthrough": "There is no defining word: the clue is wordplay only. The quoted words were the notice on luggage racks in British railway carriages."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "light"
+    }
    }
   },
   {

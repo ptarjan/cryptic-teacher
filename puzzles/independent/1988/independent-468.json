@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -77,14 +78,44 @@
    },
    "length": 6,
    "clue": {
-    "text": "Notes there's a musical instrument ment on board",
+    "text": "Notes there's a musical instrument on board",
     "enumeration": "6"
    },
    "solution": "SHARPS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Notes there's a musical instrument ment on board': the stray word 'ment' is a column or OCR run-on, and with no scan crop the printed clue cannot be confirmed",
-    "clue": "Notes there's a musical instrument ment on board",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Notes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "on board",
+       "at": 35,
+       "gives": "SS",
+       "note": "on board means in an SS, a steamship, so the other piece goes within those two letters"
+      },
+      {
+       "words": "musical instrument",
+       "at": 16,
+       "gives": "HARP",
+       "note": "a harp is a large plucked string instrument"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone observes that a ship is carrying an instrument.",
+     "walkthrough": "'Notes' looks like a verb, someone observing; it is a plural noun from music.",
+     "definitionFit": "They are musical tones raised by a semitone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Notes"
+    }
    }
   },
   {
@@ -660,14 +691,71 @@
    },
    "length": 10,
    "clue": {
-    "text": "No one thanks soldiers very much for returning allowance third.",
+    "text": "No one thanks soldiers very much for returning allowance",
     "enumeration": "10"
    },
    "solution": "TOLERATION",
-   "annotationWithheld": {
-    "why": "Clue held as 'No one thanks soldiers very much for returning allowance third.': the stray word 'third.' is a column run-on, and with no scan crop the printed clue cannot be confirmed",
-    "clue": "No one thanks soldiers very much for returning allowance third.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "allowance",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returning",
+       "at": 37,
+       "note": "returning means going back, so what it applies to is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "No",
+         "at": 0
+        },
+        {
+         "words": "one",
+         "at": 3,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "thanks",
+         "at": 7,
+         "gives": "TA",
+         "note": "ta is informal British English for thanks"
+        },
+        {
+         "words": "soldiers",
+         "at": 14,
+         "gives": "RE",
+         "note": "RE stands for the Royal Engineers, a corps of the British Army"
+        },
+        {
+         "words": "very much",
+         "at": 23,
+         "gives": "LOT",
+         "note": "a lot means very much"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops who hand back their pay get little gratitude.",
+     "walkthrough": "'No one' looks like a single word for nobody; it splits in two. The 'allowance' is not money.",
+     "definitionFit": "Making allowance for what one dislikes is putting up with it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "allowance"
+    }
    }
   },
   {
