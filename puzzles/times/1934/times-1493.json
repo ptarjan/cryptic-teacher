@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1358,14 +1359,44 @@
    },
    "length": 3,
    "clue": {
-    "text": "Centre of",
+    "text": "Centre of 6",
     "enumeration": "3"
    },
    "solution": "EAT",
-   "annotationWithheld": {
-    "why": "'Centre of (3)' is cut short: it must be 'Centre of 6' (the middle of TETEATETE), but the cross-reference number is missing from the held clue",
-    "clue": "Centre of",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Centre of",
+       "at": 0,
+       "note": "the centre is the part in the middle, with equal amounts dropped from each side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "6",
+       "at": 10,
+       "gives": "TETEATETE",
+       "note": "the number sends you to the answer at 6 down, a French phrase for a private talk between two people"
+      },
+      {
+       "gives": "TET"
+      },
+      {
+       "gives": "ETE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bare pointer to the midpoint of a number.",
+     "walkthrough": "The figure is a cross-reference, not a number to halve, so 6 down has to be solved first. No word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "6"
+    }
    }
   },
   {
