@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -85,14 +86,46 @@
    },
    "length": 5,
    "clue": {
-    "text": "An Irishman and I,",
+    "text": "An Irishman and I, none else, in the courtyard",
     "enumeration": "5"
    },
    "solution": "PATIO",
-   "annotationWithheld": {
-    "why": "Clue held as 'An Irishman and I,' ends at a comma: PAT (Irishman) + I + O is visible but the definition and whatever gives O are cut off.",
-    "clue": "An Irishman and I,",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the courtyard",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An Irishman",
+       "at": 0,
+       "gives": "PAT",
+       "note": "Pat, short for Patrick, is a stock name for an Irishman"
+      },
+      {
+       "words": "I",
+       "at": 16
+      },
+      {
+       "words": "none else",
+       "at": 19,
+       "gives": "O",
+       "note": "none is nought, written as the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people, one of them Irish, have an enclosed yard to themselves.",
+     "walkthrough": "'None else' completes the picture of two people alone, but it supplies a letter shaped like a zero.",
+     "definitionFit": "It is a paved outdoor area beside a house, originally the inner court of a Spanish one."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -251,14 +284,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "In a clandestine manner else, in the manner",
+    "text": "In a clandestine manner",
     "enumeration": "5"
    },
    "solution": "ANDES",
-   "annotationWithheld": {
-    "why": "Clue held as 'In a clandestine manner else, in the manner': ANDES is in 'clandestine', but the definition (mountains) is missing and the rest is garbled by the feed.",
-    "clue": "In a clandestine manner else, in the manner",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in tells you to look inside the words that follow, where the letters run in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a clandestine manner",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is going about things secretly.",
+     "walkthrough": "Nothing in the clue defines the South American mountain range; the words only say where its name is written."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "In"
+    }
    }
   },
   {
@@ -556,14 +611,38 @@
    },
    "length": 9,
    "clue": {
-    "text": "Is the foreigner one to come down on a less",
+    "text": "Is the foreigner one to come down on a sitter?",
     "enumeration": "9"
    },
    "solution": "LAPLANDER",
-   "annotationWithheld": {
-    "why": "Clue held as 'Is the foreigner one to come down on a less': the end is garbled (probably 'a lap', LAP + LANDER), and no print or search gives the words.",
-    "clue": "Is the foreigner one to come down on a less",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the foreigner",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "LAP LANDER",
+     "parts": [
+      {
+       "words": "one to come down on a sitter",
+       "at": 17,
+       "note": "a seated person makes a level place on the thighs, and whoever drops there has come down on it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether a visitor from abroad will descend on a person in a chair.",
+     "walkthrough": "Only a seated person has a lap, which is why the clue needs a 'sitter'.",
+     "definitionFit": "To a British solver, someone from the far north of Scandinavia is from abroad."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sitter"
+    }
    }
   },
   {
@@ -610,7 +689,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Wrong sort of mount for the Light school gade (two words)",
+    "text": "Wrong sort of mount for the Light Brigade (two words)",
     "enumeration": "4,5",
     "separators": [
      {
@@ -620,10 +699,32 @@
     ]
    },
    "solution": "DARKHORSE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Wrong sort of mount for the Light school gade (two words)': 'school gade' is garbled (Light Brigade?), so the parse cannot be checked.",
-    "clue": "Wrong sort of mount for the Light school gade (two words)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wrong sort of mount for the Light Brigade",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wrong sort of mount for the Light Brigade",
+       "at": 0,
+       "note": "take 'Light' as a colour or shade, so the wrong mount for them would be one of the opposite shade"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Light Brigade was the British cavalry of the famous charge at Balaclava in 1854, 'light' for its equipment. The answer is also a phrase for a little-known contender.",
+     "definitionFit": "Cavalry who are 'light' by shade ought not to ride an animal of the opposite shade."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Light"
+    }
    }
   },
   {
@@ -675,14 +776,36 @@
    },
    "length": 9,
    "clue": {
-    "text": "Accusation of men to a poet?",
+    "text": "Accusation of mendacity to a poet?",
     "enumeration": "9"
    },
    "solution": "FALSEHOOD",
-   "annotationWithheld": {
-    "why": "Clue held as 'Accusation of men to a poet?': FALSE + HOOD (Thomas Hood, the poet) is visible, but 'of men' does not fit and seems garbled.",
-    "clue": "Accusation of men to a poet?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Accusation of mendacity to a poet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Accusation of mendacity to a poet",
+       "at": 0,
+       "note": "the poet is Thomas, who wrote 'I remember, I remember'; put a word for 'untrue' before his surname, as if telling him he lies"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Mendacity is lying, so the whole word fits the charge as well. The poet is a nineteenth-century Englishman known for comic verse.",
+     "definitionFit": "Mendacity is untruthfulness, and split in two the word calls an English poet a liar."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "poet"
+    }
    }
   },
   {
@@ -953,14 +1076,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "Found in water or",
+    "text": "Found in water or pottery",
     "enumeration": "5"
    },
    "solution": "OTTER",
-   "annotationWithheld": {
-    "why": "Clue held as 'Found in water or': cut short, and 'water or' does not hold the answer; the rest of the clue is lost.",
-    "clue": "Found in water or",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Found in water or pottery",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Found in",
+       "at": 0,
+       "note": "found in tells you to search inside the words that follow for a run of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "water or pottery",
+       "at": 9
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Something turns up both in streams and among the crockery.",
+     "walkthrough": "The animal is found in water, and its name is found in the word 'pottery'.",
+     "definitionFit": "The animal swims in rivers, and its name is spelt out within the last word."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Found"
+    }
    }
   },
   {
