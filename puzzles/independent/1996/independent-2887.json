@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -341,14 +342,66 @@
    },
    "length": 9,
    "clue": {
-    "text": "Local resident in Edinny and gaining nothing",
+    "text": "Local resident in Edinburgh upset, losing old penny and gaining nothing",
     "enumeration": "9"
    },
    "solution": "NEIGHBOUR",
-   "annotationWithheld": {
-    "why": "Clue as held 'Local resident in Edinny and gaining nothing' is garbled OCR: 'Edinny' is no word, and NEIGH (whinny) plus BOUR cannot be built from what is printed; no reprint found.",
-    "clue": "Local resident in Edinny and gaining nothing",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Local resident",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 28,
+       "note": "to upset something is to knock it over and disorder it, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "losing",
+         "at": 35,
+         "note": "losing something means it is taken away from the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Edinburgh",
+         "at": 18
+        },
+        {
+         "words": "old penny",
+         "at": 42,
+         "gives": "D",
+         "note": "D was the sign for a penny before British money went decimal in 1971, from the Latin denarius"
+        }
+       ]
+      },
+      {
+       "words": "nothing",
+       "at": 64,
+       "gives": "O",
+       "note": "O looks like a zero"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone living in the Scottish capital is distressed at being robbed of a coin and getting nothing back.",
+     "walkthrough": "'Local resident in Edinburgh' reads as one phrase, but the city is only a supply of letters.",
+     "definitionFit": "Someone who lives close by, perhaps next door, is a resident of your own locality."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
