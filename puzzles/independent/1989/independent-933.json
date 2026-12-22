@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1480,14 +1481,59 @@
    },
    "length": 5,
    "clue": {
-    "text": "Rope from Victory, beginning to erode",
+    "text": "Rope from t' Victory, beginning to erode",
     "enumeration": "5"
    },
    "solution": "TWINE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Rope from Victory, beginning to erode (5)'. 'Rope' defines TWINE, with WIN for 'Victory' and E for 'beginning to erode', but no word gives the opening T: 'beginning' would have to pick from both 'to' and 'erode', and then nothing puts WIN between them. Words may be missing; no scan or reprint was found.",
-    "clue": "Rope from Victory, beginning to erode",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rope",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "t'",
+       "at": 10,
+       "gives": "T",
+       "note": "t' is the clipped northern English form of 'the', giving just its consonant"
+      },
+      {
+       "words": "Victory",
+       "at": 13,
+       "gives": "WIN",
+       "note": "a victory is a success in a contest; the wordplay needs the everyday noun, not the ship"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "beginning to",
+         "at": 22,
+         "note": "the beginning of a word is its opening letter, so only that much is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "erode",
+         "at": 35
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rope off Nelson's old flagship is starting to wear away.",
+     "walkthrough": "The italic Victory is HMS Victory, Nelson's flagship at Trafalgar, but the wordplay wants only the ordinary word for a success.",
+     "definitionFit": "Strong string made of twisted strands is a light kind of cord."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Victory"
+    }
    }
   },
   {
