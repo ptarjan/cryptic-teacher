@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -439,23 +440,57 @@
    },
    "length": 11,
    "clue": {
-    "text": "Without the fifth letter this feature of Alice's tea party might represent one of the participants (two words—",
+    "text": "Without the fifth letter this feature of Alice's tea party might represent one of the participants",
     "enumeration": "4,7",
     "separators": [
      {
       "at": 4,
       "mark": ","
      }
-    ],
-    "asPrinted": [
-     "(two"
     ]
    },
    "solution": "IDLECHATTER",
-   "annotationWithheld": {
-    "why": "the clue 'Without the fifth letter this feature of Alice's tea party might represent one of the participants (two words— (4,7)' is cut off at '(two words—' and its letter-dropping reading builds a different phrase from the answer, so no wp gives the answer",
-    "clue": "Without the fifth letter this feature of Alice's tea party might represent one of the participants (two words—",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this feature of Alice's tea party",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Without",
+       "at": 0,
+       "note": "without has its old sense of outside, so one piece stands on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "might represent one of the participants",
+       "at": 59,
+       "gives": "IDLEHATTER",
+       "note": "the Mad Hatter is a guest in Lewis Carroll's story, and sitting at tea all day he could be called an idle one"
+      },
+      {
+       "words": "the fifth letter",
+       "at": 8,
+       "gives": "C",
+       "note": "the letter that stands fifth in the entry is C"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One guest at Alice's tea party would be summed up if a letter were dropped.",
+     "walkthrough": "The plain reading works too: remove the entry's fifth letter and a lazy guest remains. The party is the Mad Hatter's in 'Alice in Wonderland'.",
+     "definitionFit": "The guests at the Mad Hatter's table talk nonsense and gossip to no purpose."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Without"
+    }
    }
   },
   {
