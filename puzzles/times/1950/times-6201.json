@@ -61,7 +61,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -301,13 +302,38 @@
    },
    "length": 8,
    "clue": {
-    "text": "21'swill indeed!",
+    "text": "21's will indeed!",
     "enumeration": "8"
    },
    "solution": "DEVILLED",
-   "annotationWithheld": {
-    "why": "Clue held as '21'swill indeed!' (printed '21's will in deed!') is wordplay only: Weller's 'vill' inside DEED gives the letters, but no clue word defines the answer",
-    "clue": "21'swill indeed!"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "indeed",
+       "at": 10,
+       "gives": "DEED",
+       "note": "split it as 'in deed': the other piece goes in the word 'deed'"
+      },
+      {
+       "words": "21's will",
+       "at": 0,
+       "gives": "VILL",
+       "note": "21 across is Dickens's Cockney Sam, who says V for W, so this is 'will' as he would pronounce it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's last testament is confirmed with great emphasis.",
+     "walkthrough": "Sam, Mr Pickwick's servant in The Pickwick Papers, swaps his Vs and Ws. No word of the clue defines the answer, a practice Times setters of the day allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "will"
+    }
    }
   },
   {
@@ -323,9 +349,30 @@
     "enumeration": "10"
    },
    "solution": "UNDISMAYED",
-   "annotationWithheld": {
-    "why": "Clue held as 'In muddy sea (anag.)' is fodder and anagram sign only: no clue word defines the answer",
-    "clue": "In muddy sea (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "the usual abbreviation for anagram, telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "In muddy sea",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "No word defines the answer: Times setters of the day sometimes gave only the letters and the label."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -383,9 +430,34 @@
     "enumeration": "6"
    },
    "solution": "SEATED",
-   "annotationWithheld": {
-    "why": "Clue held as 'Submarine Edward' is wordplay only (SEA + TED): no clue word defines the answer",
-    "clue": "Submarine Edward"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Submarine",
+       "at": 0,
+       "gives": "SEA",
+       "note": "submarine means under the sea, so in this down clue the sea stands above what follows"
+      },
+      {
+       "words": "Edward",
+       "at": 10,
+       "gives": "TED",
+       "note": "Ted is a short form of Edward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A naval vessel has been given a king's name.",
+     "walkthrough": "'Submarine' is an adjective here, not a vessel. No word of the clue defines the answer, a practice Times setters of the day allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Submarine"
+    }
    }
   },
   {
@@ -634,14 +706,59 @@
    },
    "length": 6,
    "clue": {
-    "text": "He's got about its retreat red for",
+    "text": "He's got about its retreat",
     "enumeration": "6"
    },
    "solution": "TOSTIG",
-   "annotationWithheld": {
-    "why": "Clue held as 'He's got about its retreat red for' is garbled: TO(STI)G gives the letters (GOT about with ITS reversed inside), but 'red for' is not a definition and no print gives the missing words",
-    "clue": "He's got about its retreat red for",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0,
+      "note": "a man is meant, here an earl of Northumbria in the eleventh century"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "retreat",
+       "at": 19,
+       "note": "to retreat is to go back, so everything built so far is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 9,
+         "note": "about can mean surrounding, so one piece is wrapped round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "got",
+         "at": 5
+        },
+        {
+         "words": "its",
+         "at": 15
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man has found his way round the place his army fell back to.",
+     "walkthrough": "The definition is only 'He': the man is King Harold's rebellious brother, killed at Stamford Bridge in 1066.",
+     "definitionFit": "The pronoun points to a male person, here Harold Godwinson's brother, the exiled Earl of Northumbria."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -696,9 +813,38 @@
     "enumeration": "8"
    },
    "solution": "RELAPSED",
-   "annotationWithheld": {
-    "why": "Clue held as 'Slip in red' is wordplay only (LAPSE inside RED): no clue word defines the answer",
-    "clue": "Slip in red"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "red",
+       "at": 8
+      },
+      {
+       "words": "Slip",
+       "at": 0,
+       "gives": "LAPSE",
+       "note": "a slip is a small error or lapse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman's undergarment comes in a bright colour.",
+     "walkthrough": "'Slip' suggests a petticoat, but it is a mistake. No word of the clue defines the answer, a practice Times setters of the day allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Slip"
+    }
    }
   },
   {
@@ -755,9 +901,30 @@
     "enumeration": "8"
    },
    "solution": "EDUCATES",
-   "annotationWithheld": {
-    "why": "Clue held as 'Sue acted (anag.)' is fodder and anagram sign only: no clue word defines the answer",
-    "clue": "Sue acted (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "the usual abbreviation for anagram, telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sue acted",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "No word defines the answer: Times setters of the day sometimes gave only the letters and the label."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -773,9 +940,38 @@
     "enumeration": "8"
    },
    "solution": "STIPENDS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Sends round a gratuity' is wordplay only (SENDS round TIP): no clue word defines the answer",
-    "clue": "Sends round a gratuity"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 6,
+       "note": "round can mean surrounding, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sends",
+       "at": 0
+      },
+      {
+       "words": "a gratuity",
+       "at": 12,
+       "gives": "TIP",
+       "note": "a gratuity is a tip, the extra money left for a waiter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone passes a little extra money about among the staff.",
+     "walkthrough": "'Sends round' reads as one phrase, to circulate, but the two words do separate jobs. No word defines the answer, a practice Times setters of the day allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -791,9 +987,32 @@
     "enumeration": "6"
    },
    "solution": "SATRAP",
-   "annotationWithheld": {
-    "why": "Clue held as 'An inhabitant of Sparta' is wordplay only (the letters of SPARTA rearranged): no clue word defines the answer",
-    "clue": "An inhabitant of Sparta"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "An inhabitant of",
+       "at": 0,
+       "note": "an inhabitant lives within a place, hinting that the answer is to be found in the letters of its name, reordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sparta",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A citizen of an ancient Greek city is wanted.",
+     "walkthrough": "'Spartan' is the first thought, but it has seven letters. The answer is a Persian provincial governor, and no word of the clue defines him."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "inhabitant"
+    }
    }
   },
   {
@@ -900,9 +1119,52 @@
     ]
    },
    "solution": "LUGSAIL",
-   "annotationWithheld": {
-    "why": "Clue held as 'The garden pest is confused before getting ill' is wordplay only (LUGS + AIL): no clue word defines the answer",
-    "clue": "The garden pest is confused before getting ill"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 28,
+       "note": "before gives the order: one piece comes ahead of the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is confused",
+         "at": 16,
+         "note": "something confused is out of order, so the letters are to be rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The garden pest",
+         "at": 0,
+         "gives": "SLUG",
+         "note": "a slug is a pest that eats garden plants"
+        }
+       ]
+      },
+      {
+       "words": "getting ill",
+       "at": 35,
+       "gives": "AIL",
+       "note": "to ail is to be or become ill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A creature in the flower beds loses its bearings, then falls sick.",
+     "walkthrough": "The pest has to be named before its letters can be rearranged. No word defines the answer, a four-sided piece of a boat's canvas."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "confused"
+    }
    }
   },
   {
@@ -1168,9 +1430,52 @@
     "enumeration": "7"
    },
    "solution": "LOUVAIN",
-   "annotationWithheld": {
-    "why": "Clue held as 'Louis is absent and vain' is wordplay only (LOU + VAIN): no clue word defines the answer",
-    "clue": "Louis is absent and vain"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 16,
+       "note": "and joins one piece to the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "absent",
+         "at": 9,
+         "note": "absent means missing, so some letters are to be taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Louis",
+         "at": 0
+        },
+        {
+         "words": "is",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "words": "vain",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A conceited man called Louis has not turned up.",
+     "walkthrough": "'is' looks like the verb of the sentence, but it is what goes missing. No word defines the answer, a Belgian university city."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "is"
+    }
    }
   },
   {
@@ -1182,14 +1487,52 @@
    },
    "length": 14,
    "clue": {
-    "text": "He's Lee M. P, very con a buyers top, fused about his top",
+    "text": "He's Lee M.P., very confused about his top",
     "enumeration": "14"
    },
    "solution": "MEPHISTOPHELES",
-   "annotationWithheld": {
-    "why": "Clue held as 'He's Lee M. P, very con a buyers top, fused about his top' is garbled: HE'S LEE MP and HIS TOP anagram to the answer, but 'very con a buyers top' is unreadable and holds the definition; no print gives it",
-    "clue": "He's Lee M. P, very con a buyers top, fused about his top",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 29,
+       "note": "about can mean surrounding, so one piece is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "very confused",
+         "at": 15,
+         "note": "something very confused is in disorder, so the letters need putting in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "He's Lee M.P.",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "his top",
+       "at": 35
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lee, a Member of Parliament, is in a muddle over his toy or his jacket.",
+     "walkthrough": "No word defines the answer, a practice Times setters of the day allowed. It is the demon to whom Faust sells his soul."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   }
  ]
