@@ -3216,7 +3216,7 @@ def rejoined(text):
 
     def join(m):
         a, b = m.group(1), m.group(2)
-        return a + b if not known(a) and not known(b) and known(a + b) else m.group()
+        return a if not known(a) and not known(b) and known(a + b) else m.group()
 
     def twice(m):
         a, b = m.group(1), m.group(2)
@@ -3231,9 +3231,11 @@ def rejoined(text):
             return a + b
         return m.group()
 
-    text = re.sub(r"\b([A-Za-z]{2,})\s+([a-z]{2,})\b", join, text)
+    # The second word is only looked at, so it can open the next pair: "no conse quence" was paired "no conse" and passed by.
+    text = re.sub(r"\b([A-Za-z]{2,})\s+(?=([a-z]{2,})\b)", join, text)
     text = re.sub(r"\b([A-Za-z]{5,}) ([a-z]{3,})\b", twice, text)
     text = re.sub(r"(?<![\w'])([A-Z])'([a-z]{2,})\b", capital, text)
+    text = re.sub(r"(?<![\w.])([A-Z]\. ?[A-Z]\.)(?=[a-z]{2})", r"\1 ", text)  # two initials, the space lost after: "F. D.is"
     return re.sub(r"\b([A-Z][a-z]{0,2})\.(?=[A-Z][a-z]{2})", r"\1. ", text)
 
 
@@ -4814,7 +4816,13 @@ def suspect(text, vouched=(), printed=()):
     # ("Island where Persian king invested Persian capital"), as for every other flag above; the read recorded it so and the filing
     # check held the clue for it all the same. The lone letters stay flagged whatever the readers print: two readers share a
     # worn letter ("freed f not at a seance"), where a repeated word is a whole word set twice.
-    return out + [(t, why) for t, why in stray(text) if not (why == "an earlier word repeated inside the clue" and t in printed)]
+    # A lone letter after a dash is the one exception: the print's blanked word with its last letter kept ("When Adam — d, and
+    # Eve span"), held where every reading (two at least) sets it there (held_strays).
+    raw = (text or "").split()
+    blanked = {b for a, b in zip(raw, raw[1:]) if a in ("—", "–", "-", "--") and b in printed}
+    return out + [(t, why) for t, why in stray(text)
+                  if not (why == "an earlier word repeated inside the clue" and t in printed
+                          or why == "a stray letter" and t in blanked)]
 
 
 #: A quotation opening: a quote mark at the clue's start or after a space
