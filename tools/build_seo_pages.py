@@ -3673,9 +3673,9 @@ def outputs(check=False, first=False, limit=None, first_ids=None):
         took("the wait for the index", started)
     first_ids = set(Path(first_ids).read_text(encoding="utf-8").split()) if first_ids else frozenset()
     idx = index_json()
-    if archive:   # a second pass through it, beside what follows: the smoke test's puzzles, and the pages it opens
+    if archive:   # pages the smoke test opens and this build does not make
         plain = (p["id"] for p in idx["puzzles"] if not p.get("annotated") and p.get("hasSolutions") and "blog" not in p)
-        owed = parallel.aside(archive.write, [*first_ids, *itertools.islice(plain, 10)])   # degraded_open.js: the first
+        owed = parallel.aside(archive.write, [*itertools.islice(plain, 10)])   # degraded_open.js: the first
     meta = {p["id"]: p for p in idx["puzzles"]}
     # The whole-site copy checks go before any page is written, so a refusal writes nothing.
     home = patch_homepage(idx)
@@ -3719,7 +3719,9 @@ def outputs(check=False, first=False, limit=None, first_ids=None):
             got.update(carried)
             took(f"carrying {len(carried)} page(s)", started)
         if archive:
-            archive.write([stubs[i]["id"] for i in missed])   # to be restamped, or compared with their render
+            # To be restamped. One not held is of the `first_ids` or new, and is rendered: finding those ~60 took a
+            # second pass through the whole archive, 13 s beside a push's other work.
+            archive.write([stubs[i]["id"] for i in missed if stubs[i]["id"] in archive.held])
         got.update(zip(missed, render_timed(missed)))
         took(f"the render of {len(missed)} page(s)", started)
         results = [got[j] for j in range(len(solved))]
