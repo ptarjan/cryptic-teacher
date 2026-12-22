@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -142,16 +143,51 @@
    },
    "length": 4,
    "clue": {
-    "text": "US lawman's seizure of",
+    "text": "US lawman's seizure of Ecstasy is professionally remunerated",
     "enumeration": "4",
     "countFrom": "grid"
    },
    "solution": "FEED",
-   "annotationWithheld": {
-    "why": "The clue as held, \"US lawman's seizure of (4)\", is cut short after 'of': FED (US lawman) round a missing word for E, and the definition is missing too. No scan, and a search of the text found no other print.",
-    "clue": "US lawman's seizure of",
-    "answer": "FEED",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "professionally remunerated",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "seizure of",
+       "at": 12,
+       "note": "seizing something means taking hold of it, so one piece closes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "US lawman's",
+       "at": 0,
+       "gives": "FED",
+       "note": "a Fed is an American federal agent"
+      },
+      {
+       "words": "Ecstasy",
+       "at": 23,
+       "gives": "E",
+       "note": "E is the slang abbreviation for the drug Ecstasy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An American agent is paid for confiscating illegal drugs.",
+     "walkthrough": "The answer has nothing to do with eating here: it is 'fee' used as a verb, in the past tense, sometimes written with an apostrophe.",
+     "definitionFit": "To fee a lawyer or doctor is to pay for their services, and this is its past participle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ecstasy"
+    }
    }
   },
   {
@@ -306,15 +342,50 @@
    },
    "length": 9,
    "clue": {
-    "text": "Stilted note introduced by",
+    "text": "Stilted note introduced by peacekeeping organisation",
     "enumeration": "9"
    },
    "solution": "UNNATURAL",
-   "annotationWithheld": {
-    "why": "The clue as held, \"Stilted note introduced by (9)\", is cut short after 'by': 'Stilted' defines the answer and NATURAL is the note, but the words giving UN are missing. No scan, and a search of the text found no other print.",
-    "clue": "Stilted note introduced by",
-    "answer": "UNNATURAL",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stilted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "introduced by",
+       "at": 13,
+       "note": "being introduced by something means that it comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "peacekeeping organisation",
+       "at": 27,
+       "gives": "UN",
+       "note": "the UN, or United Nations, sends out peacekeeping forces"
+      },
+      {
+       "words": "note",
+       "at": 8,
+       "gives": "NATURAL",
+       "note": "a natural is a musical note that is neither sharp nor flat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An awkwardly worded message is presented by an international body.",
+     "walkthrough": "'Note' suggests a diplomatic message, but it is a musical one.",
+     "definitionFit": "Stilted speech or behaviour is stiff and artificial."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
    }
   },
   {
