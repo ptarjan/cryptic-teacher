@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -395,10 +396,33 @@
     "enumeration": "4"
    },
    "solution": "CORD",
-   "annotationWithheld": {
-    "why": "Clue as held 'One end of candid yarn (4)' gives only C from candid; nothing gives ORD for CORD, so the clue looks cut short or misread by OCR, and no reprint was found.",
-    "clue": "One end of candid yarn",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "yarn",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "C OR D",
+     "parts": [
+      {
+       "words": "One end of candid",
+       "at": 0,
+       "note": "the word candid has two ends, its first letter and its last, and one end means either of them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Part of an honest story is being described.",
+     "walkthrough": "'One end' does not say which, so both possibilities are spelt out with the word that offers a choice between them.",
+     "definitionFit": "Both are strands of twisted fibre, thread or string."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "yarn"
+    }
    }
   },
   {
@@ -904,14 +928,57 @@
    },
    "length": 9,
    "clue": {
-    "text": "Duke in formal party",
+    "text": "King's ruse, bumping off Duke in formal party",
     "enumeration": "9"
    },
    "solution": "RECEPTION",
-   "annotationWithheld": {
-    "why": "Clue as held 'Duke in formal party (9)' has no D in RECEPTION and no wordplay for it; the clue looks garbled by OCR or cut short, and no reprint was found.",
-    "clue": "Duke in formal party",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "formal party",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "King's",
+       "at": 0,
+       "gives": "R",
+       "note": "R is the abbreviation for king, from the Latin rex"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "bumping off",
+         "at": 13,
+         "note": "bumping off is slang for killing, so something is got rid of"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ruse",
+         "at": 7,
+         "gives": "DECEPTION",
+         "note": "a ruse is a trick, an act of deceiving"
+        },
+        {
+         "gives": "D"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch plots to have a nobleman murdered at a grand function.",
+     "definitionFit": "It is an official social function, such as the one held after a wedding."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bumping"
+    }
    }
   },
   {
