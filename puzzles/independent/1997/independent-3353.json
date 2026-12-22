@@ -55,7 +55,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1132,15 +1133,48 @@
    },
    "length": 7,
    "clue": {
-    "text": "Length one's altered to re-",
+    "text": "Length one's altered to reduce weight",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "LIGHTEN",
-   "annotationWithheld": {
-    "why": "The clue as held, 'Length one's altered to re-', is cut short at a line-end hyphen: the rest of the defining word after 're-' is missing, and no scan exists to read it from. The wordplay (anagram of LENGTH and I) is sound, but there is no complete definition.",
-    "clue": "Length one's altered to re-",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "reduce weight",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "altered",
+       "at": 13,
+       "note": "altered means changed, so the letters are put into a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Length",
+       "at": 0
+      },
+      {
+       "words": "one's",
+       "at": 7,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A garment's length is changed so that it weighs less.",
+     "definitionFit": "To take some of the load off something is to make it less heavy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Length"
+    }
    }
   },
   {
@@ -1549,14 +1583,72 @@
    },
    "length": 4,
    "clue": {
-    "text": "Moisture and first sign of",
+    "text": "Moisture and first sign of mould in upper apartment",
     "enumeration": "4"
    },
    "solution": "DAMP",
-   "annotationWithheld": {
-    "why": "The clue as held, 'Moisture and first sign of', is cut short: the word or words after 'of' are missing, so the wordplay cannot be completed, and no scan exists to read them from.",
-    "clue": "Moisture and first sign of",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Moisture",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 33,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upper",
+         "at": 36,
+         "note": "upper suggests going up, and in a down entry that means reading from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "apartment",
+         "at": 42,
+         "gives": "PAD",
+         "note": "a pad is an informal word for a flat"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first sign of",
+         "at": 13,
+         "note": "the first sign of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mould",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A top-floor flat is getting wet and starting to go mouldy.",
+     "walkthrough": "'Upper apartment' looks like a flat on a high floor, but 'upper' is a direction that works because this is a down clue.",
+     "definitionFit": "Slight wetness in the air or in a wall is what both words describe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upper"
+    }
    }
   },
   {

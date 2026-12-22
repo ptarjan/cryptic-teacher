@@ -108,7 +108,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -396,14 +397,51 @@
    },
    "length": 7,
    "clue": {
-    "text": "It is a curse to a male, in a manner serious of speaking",
+    "text": "It is a curse to a male, in a manner of speaking",
     "enumeration": "7"
    },
    "solution": "DICTION",
-   "annotationWithheld": {
-    "why": "Clue as held: 'It is a curse to a male, in a manner serious of speaking'. The stray word 'serious' has run in from another clue, and removing it changes more than three letters.",
-    "clue": "It is a curse to a male, in a manner serious of speaking",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a manner of speaking",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 14,
+       "note": "to here joins one thing on to another, so the longer word gives up the piece it was joined with"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a curse",
+       "at": 6,
+       "gives": "MALEDICTION",
+       "note": "a malediction is a spoken wish that harm should come to somebody"
+      },
+      {
+       "words": "a male",
+       "at": 17,
+       "gives": "MALE",
+       "note": "male is taken straight from the clue, without its article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is, so to speak, a curse to a man.",
+     "walkthrough": "'In a manner of speaking' looks like a throwaway phrase meaning 'so to speak'; take it literally, as the way somebody speaks.",
+     "definitionFit": "How clearly or stylishly a person pronounces words is their way of speaking."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "manner"
+    }
    }
   },
   {
@@ -456,14 +494,53 @@
    },
    "length": 7,
    "clue": {
-    "text": "Seem to be in Singular beach temperate",
+    "text": "Singular beach wear?",
     "enumeration": "7"
    },
    "solution": "SANDBAG",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Seem to be in Singular beach temperate'. It is garbled, with 'temperate' apparently run in from 19-across ('intemperate'), and no parse gives the answer.",
-    "clue": "Seem to be in Singular beach temperate",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "beach",
+       "at": 9,
+       "gives": "SAND",
+       "note": "a beach is a stretch of this fine grainy stuff"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Singular",
+         "at": 0,
+         "note": "singular means one only, so a plural word gives up its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "wear",
+         "at": 15,
+         "gives": "BAGS",
+         "note": "bags is an old British slang word for loose trousers"
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is wearing a peculiar outfit at the seaside.",
+     "walkthrough": "'Singular' looks like 'odd', but it is the grammatical term. Oxford bags were very wide trousers fashionable in Britain between the wars."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Singular"
+    }
    }
   },
   {
