@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -57,7 +58,6 @@
      "definitionFit": "A set of cooking instructions only promises a pudding; the eating is the proof, so the instructions are far from it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -97,7 +97,6 @@
      "definitionFit": "To deliver a learned passage before listeners is to speak words already known by heart."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -111,14 +110,57 @@
    },
    "length": 7,
    "clue": {
-    "text": "Put it in a broken last word",
+    "text": "Put it in a broken larch",
     "enumeration": "7"
    },
    "solution": "CHITRAL",
-   "annotationWithheld": {
-    "why": "Held as 'Put it in a broken last word (7)': IT goes into an anagram of CHRAL, but no clue word gives those letters ('a broken last word' is garbled) and no definition of the Pakistani town survives",
-    "clue": "Put it in a broken last word",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Put",
+       "at": 0,
+       "note": "an instruction to place one thing somewhere, here within another"
+      },
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in shows that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a broken",
+         "at": 10,
+         "note": "something broken is in pieces, so the letters are put together in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "larch",
+         "at": 19
+        }
+       ]
+      },
+      {
+       "words": "it",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to place an object inside a damaged tree.",
+     "walkthrough": "The clue has no definition. The answer is a town and district in the far north-west of what was British India, now Pakistan."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "broken"
+    }
    }
   },
   {
@@ -130,14 +172,32 @@
    },
    "length": 7,
    "clue": {
-    "text": "Another game of private two words bridge",
+    "text": "Another game of bridge",
     "enumeration": "7"
    },
    "solution": "PONTOON",
-   "annotationWithheld": {
-    "why": "Held as 'Another game of private two words bridge (7)': the words 'private two words' are OCR debris carried from another clue, so the clue as held cannot be parsed",
-    "clue": "Another game of private two words bridge",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Another game",
+      "at": 0,
+      "meaning": "a card game in which players try to reach twenty-one, also called vingt-et-un"
+     },
+     {
+      "text": "bridge",
+      "at": 16,
+      "meaning": "a temporary crossing over a river, carried on floating supports"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Game of bridge' suggests cards throughout, but only the first part is a card game; the bridge is one that crosses water.",
+     "definitionFit": "It names both the card game vingt-et-un and a floating structure for crossing a river."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bridge"
+    }
    }
   },
   {
@@ -190,7 +250,6 @@
      "definitionFit": "To draw out or bring forth something latent is to lead it out, the Latin sense of the verb."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "leads"
     }
@@ -239,7 +298,6 @@
      "definitionFit": "To unsettle or throw into disorder is exactly what happens when letters burst apart and rearrange."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -254,14 +312,54 @@
    },
    "length": 7,
    "clue": {
-    "text": "A motor has a different start in late",
+    "text": "A motor has a different start in Wales",
     "enumeration": "7"
    },
    "solution": "CARDIFF",
-   "annotationWithheld": {
-    "why": "Held as 'A motor has a different start in late (7)': CAR and DIFF are visible but 'start in late' is garbled and no definition of the Welsh capital survives",
-    "clue": "A motor has a different start in late",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Wales",
+      "at": 30,
+      "note": "only gives the city's whereabouts"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A motor",
+       "at": 0,
+       "gives": "CAR",
+       "note": "a motor is an old-fashioned word for a car"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start",
+         "at": 24,
+         "note": "the start of a word is its opening letters, here the first four"
+        }
+       ],
+       "parts": [
+        {
+         "words": "different",
+         "at": 14
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A car sets off in an unusual way somewhere in Wales.",
+     "walkthrough": "'Start' takes four letters, not just one, from the word beside it.",
+     "definitionFit": "It is a port and the largest city in Wales."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "start"
+    }
    }
   },
   {
@@ -309,7 +407,6 @@
      "definitionFit": "No defining word is printed; the wordplay alone names the pollen-bearing organ at the heart of a flower."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "last"
     }
@@ -324,7 +421,7 @@
    },
    "length": 13,
    "clue": {
-    "text": "They are as far as possible from being private (two words bridge)",
+    "text": "They are as far as possible from being private (two words)",
     "enumeration": "5,8",
     "separators": [
      {
@@ -334,10 +431,32 @@
     ]
    },
    "solution": "FIELDMARSHALS",
-   "annotationWithheld": {
-    "why": "Held as 'They are as far as possible from being private (two words bridge) (5,8)': 'bridge' is OCR debris carried from another clue, so the clue as held holds a word with no job",
-    "clue": "They are as far as possible from being private (two words bridge)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are as far as possible from being private",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are as far as possible from being private",
+       "at": 0,
+       "note": "a private is a soldier of the lowest rank, so these are at the opposite end of the army"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Private' reads as 'secret' or 'secluded', but it is the lowest army rank; the clue wants the highest.",
+     "definitionFit": "They hold the top rank in the British Army, and a private holds the bottom one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "private"
+    }
    }
   },
   {
@@ -382,7 +501,6 @@
      "definitionFit": "The ground spice is red in colour and pungent to taste, yet it is never heated to a glow."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -466,7 +584,6 @@
      "definitionFit": "No defining word is printed; the wordplay alone names the Alpine republic whose capital is Vienna."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Commonwealth"
     }
@@ -508,7 +625,6 @@
      "definitionFit": "A state of great confusion and agitation is the opposite of stillness."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "still"
     }
@@ -548,7 +664,6 @@
      "definitionFit": "Someone of wide scholarship and reading is a learned person, a direct synonym."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -562,7 +677,7 @@
    },
    "length": 13,
    "clue": {
-    "text": "The colour of the sightless is a game (dead three words)",
+    "text": "The colour of the sightless is a game (three words)",
     "enumeration": "5,4,4",
     "separators": [
      {
@@ -576,10 +691,40 @@
     ]
    },
    "solution": "BLINDMANSBUFF",
-   "annotationWithheld": {
-    "why": "Held as 'The colour of the sightless is a game (dead three words) (5,4,4)': BUFF and BLIND MAN'S are clear but 'dead' is OCR debris with no job in the clue",
-    "clue": "The colour of the sightless is a game (dead three words)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a game",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "of the sightless",
+       "at": 11,
+       "gives": "BLINDMANS",
+       "note": "the possessive of a person who cannot see"
+      },
+      {
+       "words": "The colour",
+       "at": 0,
+       "gives": "BUFF",
+       "note": "buff is a dull yellowish-brown colour"
+      }
+     ]
+    },
+    "spelling": "BLIND MAN'S BUFF",
+    "explanation": {
+     "surface": "People who cannot see choose a colour as part of a game.",
+     "walkthrough": "The clue gives the colour first, though it belongs at the end.",
+     "definitionFit": "It is a children's party pastime in which a blindfolded player tries to catch the others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "colour"
+    }
    }
   },
   {
@@ -591,7 +736,7 @@
    },
    "length": 13,
    "clue": {
-    "text": "Where to expect moving scenes (ding two words)",
+    "text": "Where to expect moving scenes (two words)",
     "enumeration": "7,6",
     "separators": [
      {
@@ -601,10 +746,32 @@
     ]
    },
    "solution": "PICTUREPALACE",
-   "annotationWithheld": {
-    "why": "Held as 'Where to expect moving scenes (ding two words) (7,6)': 'ding' is OCR debris with no job in the clue as held",
-    "clue": "Where to expect moving scenes (ding two words)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where to expect moving scenes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where to expect moving scenes",
+       "at": 0,
+       "note": "the scenes move because they are on film, not because they are touching"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Moving' reads as 'touching', but here the images themselves are in motion. The answer is an old name for a cinema.",
+     "definitionFit": "It is an old-fashioned name for a cinema, where films are shown."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "moving"
+    }
    }
   },
   {
@@ -643,7 +810,6 @@
      "definitionFit": "A coroner's hearing into a death is said to sit on the case of the deceased."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "late"
@@ -683,7 +849,6 @@
      "definitionFit": "Something slight is of little weight or consequence, a direct synonym."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -728,7 +893,6 @@
      "definitionFit": "To fail a person who trusted you is to disappoint them, a phrasal-verb synonym."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -778,7 +942,6 @@
      "definitionFit": "No defining word is printed; the wordplay alone names the hooked staff carried by a bishop."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "newsagent"
     }
@@ -828,7 +991,6 @@
      "definitionFit": "The clergyman whose offspring is described is the subject of the whole clue, the son set on a par with him."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -870,7 +1032,6 @@
      "definitionFit": "The word names a ray-like flat fish and also the bladed boots used on ice."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -885,14 +1046,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "Oxford also in the leads",
+    "text": "Oxford also in the end",
     "enumeration": "7"
    },
    "solution": "ASQUITH",
-   "annotationWithheld": {
-    "why": "Held as 'Oxford also in the leads (7)': the Earl of Oxford and Asquith gives the definition, but 'in the leads' yields no wordplay for the name and looks garbled",
-    "clue": "Oxford also in the leads",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oxford also in the end",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Oxford also in the end",
+       "at": 0,
+       "note": "a Liberal Prime Minister was made an earl late in life, and Oxford became part of his title"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Oxford looks like the city or university, but it is half of a title: the Prime Minister of 1908 to 1916 became an earl in 1925.",
+     "definitionFit": "The former Prime Minister ended his career as an earl with Oxford added to his own surname."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Oxford"
+    }
    }
   },
   {
@@ -931,7 +1113,6 @@
      "definitionFit": "The hook over a hearth and a child's curved practice stroke share one name because of their shape."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -973,7 +1154,6 @@
      "definitionFit": "No defining word is printed; the bare anagram alone gives the adjective for something exceptional or set apart."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -987,14 +1167,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "No. 1 is his con condition",
+    "text": "No. 1 is his concern",
     "enumeration": "7"
    },
    "solution": "EGOTIST",
-   "annotationWithheld": {
-    "why": "Held as 'No. 1 is his con condition (7)': 'con condition' is garbled OCR, so the clue cannot be parsed as held",
-    "clue": "No. 1 is his con condition",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No. 1 is his concern",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No. 1 is his concern",
+       "at": 0,
+       "note": "'number one' is slang for oneself, so this man cares chiefly about himself"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'No. 1' could be a clue number or a house, but it is the slang phrase for oneself, as in 'looking after number one'.",
+     "definitionFit": "A self-centred person thinks chiefly of himself, his own 'number one'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "concern"
+    }
    }
   },
   {
@@ -1033,7 +1235,6 @@
      "definitionFit": "The dead-nettle bears the word dead in its name, but the stinging weed and its cousin are both living plants."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "dead"
@@ -1077,7 +1278,6 @@
      "definitionFit": "No defining word is printed; the wordplay alone names the French neoclassical painter of La Grande Odalisque."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Singer"
     }
