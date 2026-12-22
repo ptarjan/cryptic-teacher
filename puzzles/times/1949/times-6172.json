@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -67,7 +68,6 @@
      "definitionFit": "To snub somebody is to ignore them, and the decorator is a man who works with a brush."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "brush-worker"
@@ -124,7 +124,6 @@
      "definitionFit": "Umbria is a region of central Italy, so a native of it is described by that regional label."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "absurd",
      "misdirectedWord": "hesitation"
@@ -143,10 +142,39 @@
     "text": "Betsey out of wood"
    },
    "solution": "TROT",
-   "annotationWithheld": {
-    "why": "Clue held as 'Betsey out of wood' with no enumeration: TROTWOOD (Betsey Trotwood, Dickens) less WOOD gives the letters, but no word defines the answer, so the clue appears cut short.",
-    "clue": "Betsey out of wood",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "out of",
+       "at": 7,
+       "note": "something that is out of a place has left it, so letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Betsey",
+       "at": 0,
+       "gives": "TROTWOOD",
+       "note": "Betsey is the great-aunt in Dickens's David Copperfield, known here by her surname"
+      },
+      {
+       "words": "wood",
+       "at": 14,
+       "note": "these letters are used exactly as they are printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman called Betsey emerges from the trees, or is carved from timber.",
+     "walkthrough": "Betsey Trotwood is David Copperfield's formidable great-aunt. 'Out of' reads as 'made from', and the clue has to be turned about: it is the wood that leaves Betsey. Nothing in the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wood"
+    }
    }
   },
   {
@@ -191,7 +219,6 @@
      "definitionFit": "Hermits live apart from society, so they are people who shut others out."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Exclusive"
     }
@@ -245,7 +272,6 @@
      "definitionFit": "A wartime fighter pilot with many kills was hailed as a hero of the skies, a celebrated flyer."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "nation"
     }
@@ -264,10 +290,60 @@
     "enumeration": "10"
    },
    "solution": "NIDAMENTAL",
-   "annotationWithheld": {
-    "why": "Clue held as 'Misnamed in Latin looked at the wrong way': NAMED shuffled in LATIN gives the letters, but 'Mis' is welded to the fodder word and nothing defines NIDAMENTAL (of egg-cases), so the clue appears garbled.",
-    "clue": "Misnamed in Latin looked at the wrong way",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "looked at the wrong way",
+       "at": 18,
+       "note": "looking at a word the wrong way means reading it from its far end to its start"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 9,
+         "note": "one thing in another sits inside it, so a piece goes within the other's letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Latin",
+         "at": 12
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "Mis",
+           "at": 0,
+           "note": "as a prefix it means wrongly, so letters are put in a wrong order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "named",
+           "at": 3
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something was given the wrong Latin name because someone misread it.",
+     "walkthrough": "'Misnamed' has to be cut into 'Mis' and 'named', an old liberty. Nothing defines the answer, a rare adjective for the egg-cases or nests of certain sea creatures."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Misnamed"
+    }
    }
   },
   {
@@ -305,7 +381,6 @@
      "definitionFit": "Putting something inside a letter or package is what is done with a reply envelope sent out."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -352,7 +427,6 @@
      "definitionFit": "Wayfaring means travelling on foot like a tramp, and the plant is a tree-like shrub."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "tramp"
@@ -401,7 +475,6 @@
      "definitionFit": "The tree whose wood makes cricket bats, in its drooping form, is named as if it were crying."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Bat"
@@ -455,7 +528,6 @@
      "definitionFit": "It is a man's first name, borne by a fourth-century saint and bishop of Milan."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Name"
     }
@@ -474,10 +546,32 @@
     "enumeration": "7"
    },
    "solution": "RADICLE",
-   "annotationWithheld": {
-    "why": "Clue held as 'I'd clear out of this': I'D CLEAR shuffled gives the letters, but the same words appear in the garbled 10-across and nothing defines RADICLE, so the clue as held is incomplete.",
-    "clue": "I'd clear out of this",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out of this",
+       "at": 10,
+       "note": "something made out of this material uses the same letters in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I'd clear",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone says they would leave this place at once.",
+     "walkthrough": "'Clear out' wants to be read as one phrase meaning leave; split it, and 'out of this' tells you what to do with the words before it. Nothing defines the answer, the embryo root of a plant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clear"
+    }
    }
   },
   {
@@ -493,10 +587,39 @@
     "enumeration": "4"
    },
    "solution": "FAIR",
-   "annotationWithheld": {
-    "why": "Clue held as 'Way down the course': it points at FAIRWAY but no word defines FAIR or removes WAY, so the clue appears cut short.",
-    "clue": "Way down the course",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "down",
+       "at": 4,
+       "note": "to down something is to knock it away, so letters are removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the course",
+       "at": 9,
+       "gives": "FAIRWAY",
+       "note": "on a golf course, this is the mown strip between tee and green"
+      },
+      {
+       "words": "Way",
+       "at": 0,
+       "note": "these letters are used exactly as they are printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Directions for a path that leads down a course.",
+     "walkthrough": "The whole phrase describes the mown strip a golfer plays along, which is the longer word needed. 'Way' then has to be taken off it. Nothing defines what is left."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "down"
+    }
    }
   },
   {
@@ -508,14 +631,81 @@
    },
    "length": 10,
    "clue": {
-    "text": "Mis-spelled corporal all grass embraces non-commissioned officer at the led house 15 end of the ship",
+    "text": "Mis-spelled corporal embraces non-commissioned officer at the end of the ship",
     "enumeration": "10"
    },
    "solution": "NINCOMPOOP",
-   "annotationWithheld": {
-    "why": "Clue held as 'Mis-spelled corporal all grass embraces non-commissioned officer at the led house 15 end of the ship': OCR garble; no parse to NINCOMPOOP can be recovered.",
-    "clue": "Mis-spelled corporal all grass embraces non-commissioned officer at the led house 15 end of the ship",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 55,
+       "note": "being at a place means standing next to it, so the pieces sit side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "embraces",
+         "at": 21,
+         "note": "to embrace is to hold in one's arms, so one piece wraps round another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "substitution",
+         "indicators": [
+          {
+           "text": "Mis-spelled",
+           "at": 0,
+           "note": "a mis-spelled word has a wrong letter in it, so one letter is swapped for another"
+          }
+         ],
+         "parts": [
+          {
+           "words": "corporal",
+           "at": 12,
+           "gives": "NYM",
+           "note": "Corporal Nym is one of Falstaff's companions in Shakespeare"
+          },
+          {
+           "gives": "Y"
+          },
+          {
+           "gives": "I"
+          }
+         ]
+        },
+        {
+         "words": "non-commissioned officer",
+         "at": 30,
+         "gives": "NCO",
+         "note": "NCO is the usual army abbreviation for this rank"
+        }
+       ]
+      },
+      {
+       "words": "the end of the ship",
+       "at": 58,
+       "gives": "POOP",
+       "note": "the poop is the raised deck at the stern of a vessel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A corporal hugs a fellow soldier at the stern of a ship.",
+     "walkthrough": "The corporal is Shakespeare's Nym, from Henry V and The Merry Wives of Windsor, spelt with an I. Nothing defines the answer, a word for a silly person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "corporal"
+    }
    }
   },
   {
@@ -531,10 +721,32 @@
     "enumeration": "10"
    },
    "solution": "COASTGUARD",
-   "annotationWithheld": {
-    "why": "Clue held as 'Gad, our cat's transformed!': GAD OUR CATS shuffled gives the letters, but no word defines the answer, so the clue is incomplete as held.",
-    "clue": "Gad, our cat's transformed!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "transformed",
+       "at": 15,
+       "note": "something transformed has changed its form, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gad, our cat's",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An owner exclaims in amazement at how much the family cat has changed.",
+     "walkthrough": "'Gad' is an old mild oath, but here it is only letters. Nothing in the clue defines the answer, a person who keeps watch by the sea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Gad"
+    }
    }
   },
   {
@@ -586,7 +798,6 @@
      "definitionFit": "Hostages for whom payment is made are freed, so bought out of captivity means set at liberty."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Some"
     }
@@ -601,14 +812,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "How can one prepare for oms, bath this examination?",
+    "text": "How can one prepare for this examination?",
     "enumeration": "6"
    },
    "solution": "UNSEEN",
-   "annotationWithheld": {
-    "why": "Clue held as 'How can one prepare for oms, bath this examination?': 'oms, bath' is OCR garble and no scan restores it.",
-    "clue": "How can one prepare for oms, bath this examination?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How can one prepare for this examination?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How can one prepare for this examination?",
+       "at": 0,
+       "note": "it asks how you could revise for a paper whose passages you have never set eyes on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worried candidate wonders how to revise for a test.",
+     "walkthrough": "The question is real: in British schools this is the name of a paper in which pupils translate a Latin or Greek passage they have not studied, so there is nothing to revise.",
+     "definitionFit": "A test of translating an unfamiliar passage cannot be revised for, because the text is kept from candidates until the day."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -651,7 +884,6 @@
      "definitionFit": "A driver cruising fast selects the top ratio, and equipment placed up aloft fits the same two words."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "top"
@@ -694,7 +926,6 @@
      "definitionFit": "A knobbly form is described by the botanical word for having swellings or knots."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "shape"
@@ -714,9 +945,30 @@
     "enumeration": "7"
    },
    "solution": "DIPLOMA",
-   "annotationWithheld": {
-    "why": "Clue held as 'Lido map (anag.)': LIDO MAP shuffled gives the letters, but no word defines the answer.",
-    "clue": "Lido map (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 10,
+       "note": "the setter's own label, short for anagram, says the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lido map",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Times clues of this period sometimes gave only letters and a label. Nothing defines the answer, a certificate awarded for study."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -732,9 +984,30 @@
     "enumeration": "8"
    },
    "solution": "DISALLOW",
-   "annotationWithheld": {
-    "why": "Clue held as 'Solid law (anag.)': SOLID LAW shuffled gives the letters, but no word defines the answer.",
-    "clue": "Solid law (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "the setter's own label, short for anagram, says the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Solid law",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Times clues of this period sometimes gave only letters and a label. Nothing defines the answer, a verb meaning to refuse to permit."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -750,9 +1023,38 @@
     "enumeration": "7"
    },
    "solution": "LIBERAL",
-   "annotationWithheld": {
-    "why": "Clue held as 'Libel about, an artist': LIBEL around RA gives the letters, but no word defines the answer.",
-    "clue": "Libel about, an artist"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Libel",
+       "at": 0
+      },
+      {
+       "words": "an artist",
+       "at": 13,
+       "gives": "RA",
+       "note": "RA stands for Royal Academician, a member of the Royal Academy of Arts in London"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has published a damaging falsehood concerning a painter.",
+     "walkthrough": "'About' looks like 'concerning', the subject of the libel, but it gives a position. Nothing in the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -791,7 +1093,6 @@
      "definitionFit": "Caryatids take their name from the Peloponnesian town whose women were said to be their models."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Hold-up"
@@ -834,7 +1135,6 @@
      "definitionFit": "The study of the surface features of a region is a subject for people interested in places."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "place-seekers"
@@ -872,7 +1172,6 @@
      "definitionFit": "A cricketer of the 1890s for the Surrey county club shares his surname with the murdered son of Adam in Genesis."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "character"
     }
@@ -913,7 +1212,6 @@
      "definitionFit": "The duelling sword in fencing has a blunt-edged triangular blade and scores only by thrusts."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "point"
@@ -956,7 +1254,6 @@
      "definitionFit": "Anthropology term: the rule of marrying outside the kin group makes relatives by marriage outsiders."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "strangers"
     }
@@ -975,9 +1272,49 @@
     "enumeration": "7"
    },
    "solution": "ESPARTO",
-   "annotationWithheld": {
-    "why": "Clue held as 'Poe's so confused about art': POES shuffled around ART gives the letters, but no word defines ESPARTO (a grass).",
-    "clue": "Poe's so confused about art"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 18,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "so confused",
+         "at": 6,
+         "note": "confused things are in disorder, so the letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Poe's",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "art",
+       "at": 24,
+       "note": "these letters are used exactly as they are printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The writer Edgar Allan Poe is baffled by paintings.",
+     "walkthrough": "'Poe's' looks like 'Poe is', but only its letters matter. Nothing in the clue defines the answer, a tough grass used in making paper and rope."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -993,9 +1330,49 @@
     "enumeration": "13"
    },
    "solution": "HARDHEARTEDLY",
-   "annotationWithheld": {
-    "why": "Clue held as 'Read the mixture hardly bound': READ THE shuffled inside HARDLY gives the letters, but no word defines the answer.",
-    "clue": "Read the mixture hardly bound"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "bound",
+       "at": 24,
+       "note": "something bound is tied round, so one piece is wrapped about another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hardly",
+       "at": 17,
+       "note": "these letters are used exactly as they are printed"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixture",
+         "at": 9,
+         "note": "a mixture is things stirred together, so the letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Read the",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice to read a book whose binding is barely holding together.",
+     "walkthrough": "'Hardly bound' reads as 'barely tied', but 'hardly' is what does the binding. Nothing in the clue defines the answer, an adverb for acting without pity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hardly"
+    }
    }
   }
  ]
