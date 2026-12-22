@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -289,14 +290,59 @@
    },
    "length": 7,
    "clue": {
-    "text": "Open seal on container to get at",
+    "text": "Open seal on container to get at protein",
     "enumeration": "7"
    },
    "solution": "ELASTIN",
-   "annotationWithheld": {
-    "why": "Clue held as 'Open seal on container to get at': ana(seal) + TIN gives ELASTIN, but the definition (something like 'protein') is missing, cut from the end of the clue",
-    "clue": "Open seal on container to get at",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "protein",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 10,
+       "note": "in a down answer, one piece on another stands above it, so it comes first"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Open",
+         "at": 0,
+         "note": "to open something up is to undo it, so the letters come loose and are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "seal",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "words": "container",
+       "at": 13,
+       "gives": "TIN",
+       "note": "a tin is a metal container"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone breaks the seal on a food packet to reach the nourishment inside.",
+     "definitionFit": "This is the stretchy substance in skin and connective tissue, one example of a protein."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "seal"
+    }
    }
   },
   {
@@ -1345,14 +1391,59 @@
    },
    "length": 7,
    "clue": {
-    "text": "East deadlock",
+    "text": "I proceed to get caught in Middle East deadlock",
     "enumeration": "7"
    },
    "solution": "IMPASSE",
-   "annotationWithheld": {
-    "why": "Clue held as 'East deadlock': E for East and the definition 'deadlock' are there, but the words giving IMPASS (perhaps IMP + ASS) are missing, cut from the start of the clue",
-    "clue": "East deadlock",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "deadlock",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 0,
+       "gives": "I"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "to get caught in",
+         "at": 10,
+         "note": "something caught in a trap is held within it, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Middle East",
+         "at": 27,
+         "gives": "ME"
+        },
+        {
+         "words": "proceed",
+         "at": 2,
+         "gives": "PASS",
+         "note": "to pass is to proceed or go by"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller goes on and is trapped in stalled peace talks in the Middle East.",
+     "walkthrough": "'Middle East deadlock' reads as one news headline; the split comes before the last word.",
+     "definitionFit": "Both describe a position in which no progress can be made by either side."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "caught"
+    }
    }
   },
   {

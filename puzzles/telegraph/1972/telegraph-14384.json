@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1038,14 +1039,65 @@
    },
    "length": 6,
    "clue": {
-    "text": "A constable holding male ruffian in Paris",
+    "text": "A constable holding a male ruffian in Paris",
     "enumeration": "6"
    },
    "solution": "APACHE",
-   "annotationWithheld": {
-    "why": "'A constable holding male ruffian in Paris' as held gives A + PC + HE, one A short of APACHE; the wordplay needs a second 'a' (A PC holding A) that the feed does not print and no scan is available",
-    "clue": "A constable holding male ruffian in Paris",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ruffian in Paris",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "holding",
+         "at": 12,
+         "note": "holding something means having it in one's grasp, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "constable",
+         "at": 2,
+         "gives": "PC",
+         "note": "PC is the abbreviation for police constable"
+        },
+        {
+         "words": "a",
+         "at": 20,
+         "gives": "A"
+        }
+       ]
+      },
+      {
+       "words": "male",
+       "at": 22,
+       "gives": "HE",
+       "note": "a male is a he"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A police officer has arrested a male thug in the French capital.",
+     "walkthrough": "'Male ruffian' wants to stay together, but 'male' belongs to the wordplay. Parisian street thugs of the early 1900s were named after the Native American people.",
+     "definitionFit": "In early twentieth-century France the word was used for a violent street criminal of the capital."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "holding"
+    }
    }
   },
   {

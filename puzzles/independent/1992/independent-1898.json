@@ -48,7 +48,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -683,14 +684,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "I'llbeoverw ned by'huge figure he painted",
+    "text": "I'll be overwhelmed by huge figure he painted",
     "enumeration": "6"
    },
    "solution": "TITIAN",
-   "annotationWithheld": {
-    "why": "The clue as held reads \"I'llbeoverw ned by'huge figure he painted\": letters are lost in the verb (probably 'overwhelmed'), which is the container indicator, and no page image exists to read it from",
-    "clue": "I'llbeoverw ned by'huge figure he painted",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he painted",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "be overwhelmed by",
+       "at": 5,
+       "note": "to be overwhelmed is to be swallowed up, so one piece ends up inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "huge figure",
+       "at": 23,
+       "gives": "TITAN",
+       "note": "a Titan is a giant of Greek myth"
+      },
+      {
+       "words": "I'll",
+       "at": 0,
+       "gives": "I",
+       "note": "only the speaker's I is used; 'll be runs on into the instruction"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone expects to be overcome by an enormous figure in a painting.",
+     "walkthrough": "'Figure he painted' reads as the subject of a picture; cut it after 'figure' and the last two words point to the artist.",
+     "definitionFit": "The Venetian master of the sixteenth century was a man who painted, so 'he painted' describes him."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "figure"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -551,14 +552,31 @@
    },
    "length": 6,
    "clue": {
-    "text": "Vapours go up it and fluids down it should quadrupeds",
+    "text": "Vapours go up it and fluids down it",
     "enumeration": "6"
    },
    "solution": "FUNNEL",
-   "annotationWithheld": {
-    "why": "Clue held as 'Vapours go up it and fluids down it should quadrupeds': 'should quadrupeds' is a stray fragment of the 29-across clue, and no scan shows the clue as printed",
-    "clue": "Vapours go up it and fluids down it should quadrupeds",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vapours go up it",
+      "at": 0,
+      "meaning": "smoke and steam leave a ship or an engine through this chimney"
+     },
+     {
+      "text": "fluids down it",
+      "at": 21,
+      "meaning": "liquids are poured through this cone into a narrow-necked bottle"
+     }
+    ],
+    "explanation": {
+     "surface": "One mysterious pipe carries gases upwards and liquids downwards.",
+     "walkthrough": "It sounds like one object with traffic both ways; there are two, one on a steamship and one in the kitchen.",
+     "definitionFit": "A steamer's chimney lets smoke rise, and the kitchen cone of the same name guides liquid down into a bottle."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -919,14 +937,42 @@
    },
    "length": 6,
    "clue": {
-    "text": "I'moutofcaroils",
+    "text": "I'm out of car oils",
     "enumeration": "6"
    },
    "solution": "CAROLS",
-   "annotationWithheld": {
-    "why": "Clue held as 'I'moutofcaroils' run together; the reading 'I'm out of caroils' needs 'I'm' to be both the letter removed and the removal signal",
-    "clue": "I'moutofcaroils",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "out of",
+       "at": 4,
+       "note": "something out of a place has left it, so a letter is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "car oils",
+       "at": 11
+      },
+      {
+       "words": "I'm",
+       "at": 0,
+       "gives": "I",
+       "note": "the speaker is simply the letter I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A motorist has run short of engine lubricant.",
+     "walkthrough": "Nothing in the clue defines the answer, which was allowed in Times puzzles of the 1930s: every word is wordplay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "I'm"
+    }
    }
   },
   {
@@ -941,9 +987,32 @@
     "text": "Angola"
    },
    "solution": "ANGORA",
-   "annotationWithheld": {
-    "why": "Clue held as 'Angola' with no count; no definition or wordplay links it to the answer and no print gives more",
-    "clue": "Angola"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Angola",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Angola",
+       "at": 0,
+       "note": "besides the African country, this is an old trade name for a soft goat-hair cloth, a corruption of the wool's proper name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A country in south-west Africa.",
+     "walkthrough": "The map is the trap: drapers once used the country's name for a woollen fabric, by confusion with the name of a goat's wool.",
+     "definitionFit": "Drapers used the country's name as a variant for this soft goat's wool and the cloth made from it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Angola"
+    }
    }
   },
   {
