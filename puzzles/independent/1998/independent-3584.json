@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -918,7 +919,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Job description by fashionable",
+    "text": "Job description by fashionable person attending hospital",
     "enumeration": "2-7",
     "separators": [
      {
@@ -928,10 +929,47 @@
     ]
    },
    "solution": "INPATIENT",
-   "annotationWithheld": {
-    "why": "Clue held as 'Job description by fashionable' (OCR): IN + PATIENT gives the answer but no defining word survives at either end; the clue looks cut short and no reprint was found",
-    "clue": "Job description by fashionable",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "person attending hospital",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 16,
+       "note": "by means beside, so the two parts are set next to each other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fashionable",
+       "at": 19,
+       "gives": "IN",
+       "note": "in is an informal word for in vogue"
+      },
+      {
+       "words": "Job description",
+       "at": 0,
+       "gives": "PATIENT",
+       "note": "Job, in the Bible, is proverbial for enduring his troubles calmly, so this is an adjective describing him"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stylish visitor to a hospital has written an account of the duties of a post.",
+     "walkthrough": "'Job description' looks like an employer's document; Job is the long-suffering man of the Old Testament.",
+     "definitionFit": "Someone staying in a ward for treatment is attending hospital."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Job"
+    }
    }
   },
   {

@@ -62,7 +62,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -703,14 +704,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "4A steel plant",
+    "text": "A steel plant",
     "enumeration": "6"
    },
    "solution": "TEASEL",
-   "annotationWithheld": {
-    "why": "Held as '4A steel plant'. TEASEL is a plant and an anagram of A STEEL, but no word left in the clue signals an anagram: 'plant' would have to be both definition and indicator, and the '4' is a stray scan mark (perhaps an opening quotation mark).",
-    "clue": "4A steel plant",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plant",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "A steel",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A factory where metal is made.",
+     "walkthrough": "'Steel plant' looks like a foundry; split the pair, and the plant is one that grows.",
+     "definitionFit": "It is a tall prickly wild flower whose dried heads were used to raise the nap on cloth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plant"
+    }
    }
   },
   {
@@ -1236,14 +1259,47 @@
    },
    "length": 4,
    "clue": {
-    "text": "Fowl extremes",
+    "text": "Fowl extremes of 14",
     "enumeration": "4"
    },
    "solution": "TEAL",
-   "annotationWithheld": {
-    "why": "Held as 'Fowl extremes'. TEAL is a fowl, but no reading of 'extremes' gives its letters, so the rest of the clue is either misread by the scan or cut short.",
-    "clue": "Fowl extremes",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fowl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "extremes of",
+       "at": 5,
+       "note": "the extremes are the parts at either end, so what lies in the middle is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "14",
+       "at": 17,
+       "gives": "TEASEL",
+       "note": "the number points to the answer at 14 across, a prickly plant"
+      },
+      {
+       "gives": "SE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something about the far limits of a bird.",
+     "walkthrough": "The number is a cross-reference, not a quantity. The ends kept are unequal, three letters from the front and one from the back.",
+     "definitionFit": "It is a small freshwater duck, and ducks are wildfowl."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "extremes"
+    }
    }
   },
   {
