@@ -44,4 +44,23 @@ with tempfile.TemporaryDirectory() as tmp:
     n, wrong = card_heads.cut(og)
     assert n == 4 and len(wrong) == 2, wrong
     assert any("a-2.png is 600x315" in w for w in wrong) and any("a-3.png is not a PNG" in w for w in wrong), wrong
+
+# Both callers end red on such a card and leave no heads behind: the deploy's (--keep), so that none are saved and the
+# test run fetches the cards themselves, and the test run's own (its job `generated`), so that the push is red.
+TOOL = Path(__file__).resolve().parent.parent / "tools" / "card_heads.py"
+os.environ["CI"] = "1"   # it cuts og/ in place only there
+def bad_set(args, good=False):
+    """(exit status, whether it left a tar, what it said) of the tool over one right card and, unless `good`, a small one."""
+    with tempfile.TemporaryDirectory() as d:
+        og = Path(d) / "og"
+        og.mkdir()
+        for name, size in (("b-1.png", (1200, 630)), ("b-2.png", (1200, 630) if good else (600, 315))):
+            (og / name).write_bytes(png(*size))
+        ran = subprocess.run([sys.executable, str(TOOL), *args], cwd=d, capture_output=True, text=True)
+        return ran.returncode, (Path(d) / "heads.tar").exists(), ran.stdout + ran.stderr
+for args in (["--keep", "heads.tar"], ["heads.tar"]):
+    status, left, said = bad_set(args)
+    assert status and not left and "b-2.png is 600x315" in said, (args, status, left, said)
+    status, left, said = bad_set(args, good=True)
+    assert status == 0 and left, (args, status, left, said)
 print("ok")

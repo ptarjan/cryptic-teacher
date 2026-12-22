@@ -2,7 +2,7 @@
 # fast-tests.yml runs the ones that do not (tests/fast_tier.txt).
 #
 #   generated   the corpus-wide checks: schema, integrity, code lint, prompt text
-#   smoke       tools/smoke_test.js, but for its checks of the built pages
+#   smoke       tools/smoke_test.js, but for its checks of the built pages, then a share of the scripts
 #   pages       builds the site's pages, then those checks and tests/test_og_tags.js
 #   test        every other script, six at a time on each runner
 #   tests-passed  the one verdict, reported on every run: the red-CI alarm keys on it
@@ -369,6 +369,13 @@ jobs:
           if [ "${#fails[@]}" -gt 0 ]; then
             echo "FAILED: ${#fails[@]}"; printf '  - %s\n' "${fails[@]}"; exit 1
           fi
+      # This job has the index and ends first: it takes some of the scripts that read one (tools/ci_shards.js,
+      # SMOKE_COST), so that a shard fewer builds it.
+      - name: Run this job's share of the test scripts
+        if: ${{ !cancelled() && steps.rows.outcome == 'success' }}
+        run: |
+          grep -v '^#' tests/needs_index.txt | node tools/ci_shards.js smoke 7 > "$RUNNER_TEMP/late"
+          python3 tools/run_scripts.py --jobs 6 --late "$RUNNER_TEMP/late" --build true < /dev/null
       - name: Save the smoke test's passes
         if: ${{ always() && github.ref == 'refs/heads/master' }}
         uses: actions/cache/save@v5

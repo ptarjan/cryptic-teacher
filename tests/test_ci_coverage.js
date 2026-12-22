@@ -167,12 +167,12 @@ if (shardIds.length >= 2) {
   const late = lateSet();
   late.forEach((f) => assert(files.includes(f),
     `tests/needs_index.txt names ${f}, which is not a corpus-tier test entry point`));
-  const { early, late: lateSplit } = parts(files, shardIds.length);
+  const { early, late: lateSplit, smoke } = parts(files, shardIds.length);
   early.forEach((s) => s.forEach((f) => assert(!late.has(f), `${f} reads the index and would start before it is built`)));
   early.forEach((s, i) => assert(s.length > 0,
     `shard ${i} of ${shardIds.length} is handed no tests — drop a shard rather ` +
     "than paying for a job that passes by running nothing"));
-  const placed = [...early.flat(), ...lateSplit.flat()];
+  const placed = [...early.flat(), ...lateSplit.flat(), ...smoke];
   const seen = new Set();
   placed.forEach((f) => {
     assert(!seen.has(f), `${f} is in two shards, so the suite pays for it twice`);
@@ -198,6 +198,14 @@ if (shardIds.length >= 2) {
   drives.forEach((f) => assert(lateSplit[0].includes(f), `${f} needs Chrome and is not on shard 0`));
   assert(/runs-on: \$\{\{ matrix\.shard == 0 && 'ubuntu-latest' \|\| 'ubuntu-24\.04-arm' \}\}/.test(testJob),
     "tests.yml runs shard 0 on an x64 runner, which has Chrome");
+  // The smoke job runs what is dealt to it: all of it reads the index, which that job has built, and the
+  // list it deals from is the late one, dealt before the early one and so the same from either.
+  smoke.forEach((f) => assert(late.has(f.split(" ")[0]), `${f} is the smoke job's and is not on tests/needs_index.txt`));
+  assert(smoke.length > 0 && parts([...late], shardIds.length).smoke.join() === smoke.join(),
+    `the smoke job, dealing from tests/needs_index.txt alone, runs the scripts no shard is given: ${smoke.join(", ")}`);
+  assert(smokeJob.includes(`grep -v '^#' tests/needs_index.txt | node tools/ci_shards.js smoke ${shardIds.length} > "$RUNNER_TEMP/late"`)
+    && /python3 tools\/run_scripts\.py --jobs \d+ --late "\$RUNNER_TEMP\/late" --build true < \/dev\/null\n/.test(smokeJob),
+    `the smoke job runs its share of the scripts, dealt as for ${shardIds.length} shards`);
   // Only the first LATE_SHARDS shards unpack the shims and build the index, so what reads it is on those.
   lateSplit.forEach((s, i) => assert(i < LATE_SHARDS || !s.length,
     `shard ${i} is dealt ${s.join(", ")}, which read the index, and builds none`));

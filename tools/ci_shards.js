@@ -138,11 +138,12 @@ const deal = (files) => files.flatMap((f) => (SLICED[f]
 const cost = (f) => COST[f] || (COST[f.split(" ")[0]] || 0) / 2 || DEFAULT_COST;
 
 // `load`: what each shard already carries; `slow`: how many times longer it takes than the others.
-function shards(files, count, load = [], slow = []) {
-  const bins = Array.from({ length: count }, (_, i) => ({ cost: load[i] || 0, slow: slow[i] || 1, files: [] }));
+// `may(file, i)`: whether bin i can take the file at all.
+function shards(files, count, load = [], slow = [], may = () => true) {
+  const bins = Array.from({ length: count }, (_, i) => ({ i, cost: load[i] || 0, slow: slow[i] || 1, files: [] }));
   for (const f of [...files].sort((a, b) => cost(b) - cost(a) || (a < b ? -1 : 1))) {
     const after = (b) => b.cost + cost(f) * b.slow;
-    const bin = bins.reduce((least, b) => (after(b) < after(least) ? b : least));
+    const bin = bins.filter((b) => may(f, b.i)).reduce((least, b) => (after(b) < after(least) ? b : least));
     bin.cost = after(bin);
     bin.files.push(f);
   }
@@ -158,7 +159,12 @@ function lateSet() {
 // The scripts that read the index all go to the first LATE_SHARDS shards, the only ones that build it:
 // unpacking the shims and building it took each of ten runners about a minute of its cores and disk,
 // beside the scripts, for a fifth of the scripts' work.
-const LATE_SHARDS = 3;
+const LATE_SHARDS = 2;
+// The smoke job has built the index too, and its test ends well before the shards do: when it has, it runs
+// the scripts dealt to it here. Only the JavaScript ones: the job restores none of the stores the Python ones read
+// (clue index, answers, test facts), nor test_formula_math.js's passes. SMOKE_COST: the script seconds it has by then.
+const SMOKE_COST = 71 + 4 * 28;
+const forSmoke = (f) => f.endsWith(".js") && f !== "tests/test_formula_math.js";
 // Script seconds the index build costs a shard, its waiting too: the shard's step times four, less its scripts
 // (medians over the same five runs: 71 on the ten Arm shards, 131 on shard 0's x64).
 const INDEX_COST = [131, 71];
@@ -175,20 +181,24 @@ function parts(files, count) {
   const set = lateSet();
   const sum = (list, i) => list.reduce((all, f) => all + cost(f), 0) * (SLOW[i] || 1);
   const chrome = deal(files.filter((f) => CHROME.has(f)));
-  const late = shards(deal(files.filter((f) => set.has(f) && !CHROME.has(f))), Math.min(LATE_SHARDS, count),
-    SLOW_INDEX.map((x, i) => x + (i ? 0 : sum(chrome, 0))), SLOW);
+  const builders = Math.min(LATE_SHARDS, count);
+  const late = shards(deal(files.filter((f) => set.has(f) && !CHROME.has(f))), builders + 1,
+    [...SLOW_INDEX.slice(0, builders).map((x, i) => x + (i ? 0 : sum(chrome, 0))), SMOKE_COST], SLOW,
+    (f, i) => i < builders || forSmoke(f.split(" ")[0]));
+  const smoke = late.pop();
   late[0].unshift(...chrome);
   while (late.length < count) late.push([]);
   const load = late.map((s, i) => (s.length ? SLOW_INDEX[i] : 0) + sum(s, i));
-  return { late, early: shards(deal(files.filter((f) => !set.has(f) && !CHROME.has(f))), count, load, SLOW) };
+  return { late, smoke, early: shards(deal(files.filter((f) => !set.has(f) && !CHROME.has(f))), count, load, SLOW) };
 }
 
 module.exports = { shards, parts, lateSet, SLICED, LATE_SHARDS, CHROME };
 
 if (require.main === module) {
-  const [index, count] = process.argv.slice(2).map(Number);
+  const forSmokeJob = process.argv[2] === "smoke";   // the smoke job's scripts, of the list its shards are dealt
+  const [index, count] = [forSmokeJob ? 0 : Number(process.argv[2]), Number(process.argv[3])];
   if (!Number.isInteger(index) || !Number.isInteger(count) || index < 0 || index >= count) {
-    console.error(`usage: node ${process.argv[1]} <shard-index> <shard-count>`);
+    console.error(`usage: node ${process.argv[1]} <shard-index>|smoke <shard-count>`);
     process.exit(2);
   }
   const fs = require("fs");
@@ -201,6 +211,6 @@ if (require.main === module) {
   // `early` or `late` as a third argument: only the scripts off, or on, tests/needs_index.txt.
   const part = process.argv[4];
   if (part && part !== "early" && part !== "late") { console.error("ci_shards: the part is early or late"); process.exit(2); }
-  const mine = (part ? parts(files, count)[part] : shards(deal(files), count))[index];
+  const mine = forSmokeJob ? parts(files, count).smoke : (part ? parts(files, count)[part] : shards(deal(files), count))[index];
   if (mine.length) console.log(mine.join("\n"));
 }
