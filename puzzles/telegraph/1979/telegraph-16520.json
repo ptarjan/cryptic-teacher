@@ -93,7 +93,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1097,10 +1098,39 @@
     "enumeration": "4"
    },
    "solution": "SOPS",
-   "annotationWithheld": {
-    "why": "'Concessionary gifts for work aboard': SOPS is OP (work) in SS (a ship), but 'aboard' has to supply both the letters SS and the instruction to put OP inside them.",
-    "clue": "Concessionary gifts for work aboard",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Concessionary gifts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "aboard",
+       "at": 29,
+       "gives": "SS",
+       "note": "aboard means in an SS, a steamship"
+      },
+      {
+       "words": "work",
+       "at": 24,
+       "gives": "OP",
+       "note": "OP is short for opus, a musical work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Presents or perks are handed out to people employed on a ship.",
+     "walkthrough": "'Work aboard' sounds like a sailor's job; take 'work' as a composer's piece, and the ship as a steamship.",
+     "definitionFit": "These are things of little value given to pacify someone, as in a gesture to appease critics."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "work"
+    }
    }
   },
   {

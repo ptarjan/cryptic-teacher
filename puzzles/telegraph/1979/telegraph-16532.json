@@ -61,7 +61,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -361,10 +362,41 @@
     "enumeration": "7"
    },
    "solution": "STRAITS",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Indication aboard of difficulty in passage?' The parse is TRAIT (indication) inside SS, where 'aboard' must be both the ship SS and the only container indicator.",
-    "clue": "Indication aboard of difficulty in passage?",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "difficulty in passage?",
+      "at": 21,
+      "note": "a singular phrase for a word that is plural in form, used of a tricky situation or a narrow channel"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "aboard",
+       "at": 11,
+       "gives": "SS",
+       "note": "aboard means in an SS, a steamship"
+      },
+      {
+       "words": "Indication",
+       "at": 0,
+       "gives": "TRAIT",
+       "note": "an indication can be a distinguishing mark or characteristic, which is a trait"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Passengers on a ship see signs that the voyage will be rough.",
+     "walkthrough": "'Passage' covers both a sea channel and getting through life: the word means narrow water and also trouble, as in 'dire' ones.",
+     "definitionFit": "Narrow channels are awkward for ships to pass through, and the same word means a troubled situation."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "passage"
+    }
    }
   },
   {
