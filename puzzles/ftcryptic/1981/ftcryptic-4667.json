@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -493,14 +494,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "A good man with mother urged to cone on",
+    "text": "A good man with mother urged to come on",
     "enumeration": "5"
    },
    "solution": "STEVE",
-   "annotationWithheld": {
-    "why": "'A good man with mother urged to cone on': OCR garbled ('cone' for 'come'?); ST + EVE fits but no clue word defines the answer",
-    "clue": "A good man with mother urged to cone on",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "urged to come on",
+      "at": 23,
+      "note": "a man to whom a famous racing crowd's shout was addressed"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A good man",
+       "at": 0,
+       "gives": "ST",
+       "note": "St is the abbreviation for saint, a good man"
+      },
+      {
+       "words": "mother",
+       "at": 16,
+       "gives": "EVE",
+       "note": "in Genesis, Eve is the mother of all living people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A decent chap and his mum are encouraged to hurry along.",
+     "walkthrough": "'Come on, Steve!' was the British racing crowd's cry to the jockey Steve Donoghue, who won the Derby six times, and it became a catchphrase.",
+     "definitionFit": "Racegoers cheered the jockey Donoghue with a shout of 'Come on' followed by his first name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "mother"
+    }
    }
   },
   {
