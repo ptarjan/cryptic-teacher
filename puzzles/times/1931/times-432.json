@@ -65,7 +65,8 @@
  },
  "annotatedBy": [
   "claude-opus-5-5",
-  "claude-opus-5"
+  "claude-opus-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -207,15 +208,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "A north of the Tweed, sign to know",
+    "text": "A sign to know north of the Tweed.",
     "enumeration": "5",
     "countFrom": "grid"
    },
    "solution": "TOKEN",
-   "annotationWithheld": {
-    "why": "The clue as held, 'A north of the Tweed, sign to know', has its words out of order: the printed line was evidently 'A sign to know, north of the Tweed' (a sign; 'to know' in Scots), so the definition 'A sign' is split and stands mid-clue. No scan to restore the order from.",
-    "clue": "A north of the Tweed, sign to know",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sign",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to",
+       "at": 7,
+       "gives": "TO"
+      },
+      {
+       "words": "know north of the Tweed",
+       "at": 10,
+       "gives": "KEN",
+       "note": "the Tweed is a river on the border of England and Scotland, and to ken is Scots for to know"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller is told which signpost to look out for in Scotland.",
+     "walkthrough": "'North of the Tweed' reads as the place where the sign stands; it only marks 'know' as a Scottish word.",
+     "definitionFit": "Something given as a mark or symbol, such as a small gift showing affection, is a sign."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sign"
+    }
    }
   },
   {
@@ -565,7 +594,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Pikes end (anag.). tonal.",
+    "text": "Pikes end (anag.).",
     "enumeration": "4-4",
     "separators": [
      {
@@ -575,10 +604,27 @@
     ]
    },
    "solution": "SKINDEEP",
-   "annotationWithheld": {
-    "why": "The clue as held, 'Pikes end (anag.). tonal.', carries a stray 'tonal' that another column of the page ran into it. It plays no part in the anagram of 'Pikes end', and no page image shows what was printed.",
-    "clue": "Pikes end (anag.). tonal.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 11,
+       "note": "short for anagram, the setter's plain label telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pikes end",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1171,15 +1217,37 @@
    },
    "length": 4,
    "clue": {
-    "text": "Suggestive of time of royal birds, cats, and angler, horses.",
+    "text": "Suggestive of birds, cats, and horses.",
     "enumeration": "4",
     "countFrom": "grid"
    },
    "solution": "MEWS",
-   "annotationWithheld": {
-    "why": "The clue as held, 'Suggestive of time of royal birds, cats, and angler, horses', has words of another line ('time of', 'royal', 'angler', cf. 21-across and 21-down) run into it by the scan; what is left is roughly 'Suggestive of birds, cats, and horses'. No page image to confirm the printed wording.",
-    "clue": "Suggestive of time of royal birds, cats, and angler, horses.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suggestive of birds, cats, and horses",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suggestive of birds, cats, and horses",
+       "at": 0,
+       "note": "one word belongs to all three creatures: gulls or the cages of hawks, the cry of a kitten, and a row of stables"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something calls a whole mixed menagerie to mind.",
+     "walkthrough": "The three animals share one word in three senses: a gull (or a hawk's cage), a kitten's cry, and town stables, many of them in London now turned into houses.",
+     "definitionFit": "The word names gulls, describes the sound a kitten makes and means stabling round a yard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Suggestive"
+    }
    }
   },
   {
