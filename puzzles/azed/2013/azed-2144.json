@@ -45,7 +45,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1830,10 +1831,40 @@
     "enumeration": "4"
    },
    "solution": "ARAK",
-   "annotationWithheld": {
-    "why": "'Bard who's one that's boxed?': the definition 'Bard who's' is 'hard booze', but the wordplay is A (one) in ARK, with 'boxed' both supplying ARK and signalling the insertion",
-    "clue": "Bard who's one that's boxed?",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bard who's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "that's boxed",
+       "at": 15,
+       "gives": "ARK",
+       "note": "boxed means in an ARK, an ark being an old or dialect word for a chest or box"
+      },
+      {
+       "words": "one",
+       "at": 11,
+       "gives": "A",
+       "note": "one is the indefinite article A, as in 'a dozen'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet has ended up shut inside a box, or perhaps in a coffin.",
+     "walkthrough": "The preamble says one Spoonerism distorts the definition in clues like this: swap the opening sounds of 'Bard who's' and you hear 'hard booze'. No poet is wanted.",
+     "definitionFit": "Undo the Spoonerism and it says 'hard booze': this is a strong aniseed-flavoured spirit of the Middle East."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bard"
+    }
    }
   },
   {
