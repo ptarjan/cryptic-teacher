@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -772,14 +773,62 @@
    },
    "length": 8,
    "clue": {
-    "text": "Wine in quantity",
+    "text": "Wine in quantity knocked back by trainee",
     "enumeration": "8"
    },
    "solution": "MUSCADET",
-   "annotationWithheld": {
-    "why": "Clue held as 'Wine in quantity (8)' is cut short by the OCR: 'Wine' defines MUSCADET but 'in quantity' builds none of it, and no search found the rest.",
-    "clue": "Wine in quantity",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 30,
+       "note": "by means next to, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "knocked back",
+         "at": 17,
+         "note": "something knocked back goes the other way, so the letters are read in reverse"
+        }
+       ],
+       "parts": [
+        {
+         "words": "quantity",
+         "at": 8,
+         "gives": "SUM",
+         "note": "a sum is a quantity, especially of money"
+        }
+       ]
+      },
+      {
+       "words": "trainee",
+       "at": 33,
+       "gives": "CADET",
+       "note": "a cadet is a trainee in the armed forces or police"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A novice has been downing a great deal of wine.",
+     "walkthrough": "'Knocked back' suggests drinking the wine, but it is an instruction about spelling.",
+     "definitionFit": "It is a dry white from the Loire valley in France."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "knocked"
+    }
    }
   },
   {
@@ -913,15 +962,62 @@
    },
    "length": 8,
    "clue": {
-    "text": "Married well, in France,",
+    "text": "Married well, in France, in super atmosphere",
     "enumeration": "8",
     "countFrom": "grid"
    },
    "solution": "AMBIENCE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Married well, in France, (8)' is cut short by the OCR: it ends on a comma with no definition, and M plus BIEN leaves the rest of AMBIENCE unclued; no search found the missing words.",
-    "clue": "Married well, in France,",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "atmosphere",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "pick": 2,
+       "note": "in means inside, so what comes before it is placed within another piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "super",
+       "at": 28,
+       "gives": "ACE",
+       "note": "ace is informal for super, excellent"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Married",
+         "at": 0,
+         "gives": "M",
+         "note": "m is the abbreviation for married, used in family trees"
+        },
+        {
+         "words": "well, in France",
+         "at": 8,
+         "gives": "BIEN",
+         "note": "bien is the French word for well"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody had a splendid French wedding with a wonderful mood.",
+     "definitionFit": "It is the mood or character of a place, such as a restaurant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "super"
+    }
    }
   },
   {

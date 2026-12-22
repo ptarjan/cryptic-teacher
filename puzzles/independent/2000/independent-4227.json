@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -233,14 +234,61 @@
    },
    "length": 9,
    "clue": {
-    "text": "Indisposed to invade Kalahari, say, comes up",
+    "text": "Indisposed to invade Kalahari, say, comes up with structured framework",
     "enumeration": "9"
    },
    "solution": "TRELLISED",
-   "annotationWithheld": {
-    "why": "Clue held as 'Indisposed to invade Kalahari, say, comes up (9)': wordplay ILL inside DESERT, reversed, gives TRELLISED, but no clue word is left to define it; the definition looks cut off and no reprint was found.",
-    "clue": "Indisposed to invade Kalahari, say, comes up",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with structured framework",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "comes up",
+       "at": 36,
+       "note": "in a down clue something that comes up is read from the bottom to the top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "to invade",
+         "at": 11,
+         "note": "to invade is to enter, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Kalahari, say",
+         "at": 21,
+         "gives": "DESERT",
+         "note": "the Kalahari in southern Africa is an example of a desert"
+        },
+        {
+         "words": "Indisposed",
+         "at": 0,
+         "gives": "ILL",
+         "note": "indisposed means ill, unwell"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plan to march into the Kalahari while unwell arises, properly organised.",
+     "definitionFit": "It describes something fitted with a lattice of crossed bars, such as a wall for climbing plants."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Indisposed"
+    }
    }
   },
   {
@@ -252,14 +300,54 @@
    },
    "length": 7,
    "clue": {
-    "text": "Blemishes of French cat, perhaps",
+    "text": "Blemishes of French cafés, perhaps",
     "enumeration": "7"
    },
    "solution": "DEFACES",
-   "annotationWithheld": {
-    "why": "Clue held as 'Blemishes of French cat, perhaps (7)': DE (of, in French) leaves FACES, which 'cat, perhaps' does not give; a word looks misread (perhaps 'clock' or 'coal') and no reprint was found.",
-    "clue": "Blemishes of French cat, perhaps",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blemishes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "of French",
+       "at": 10,
+       "gives": "DE",
+       "note": "de is the French word for of"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 27,
+         "note": "perhaps suggests another possibility, so the letters may be set out in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cafés",
+         "at": 20,
+         "gives": "CAFES"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stains are found at bistros in France, maybe.",
+     "walkthrough": "'French cafés' belongs together in the surface, but 'French' goes with 'of'. 'Blemishes' looks like a noun and is a verb.",
+     "definitionFit": "To spoil the look of something, as graffiti does to a wall, is to blemish it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Blemishes"
+    }
    }
   },
   {

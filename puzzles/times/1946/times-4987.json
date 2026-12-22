@@ -52,7 +52,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -904,14 +905,42 @@
    },
    "length": 7,
    "clue": {
-    "text": "The dog goes in caps",
+    "text": "The dog goes in leaps",
     "enumeration": "7"
    },
    "solution": "SPANIEL",
-   "annotationWithheld": {
-    "why": "'The dog goes in caps' (7) as held: no parse found for SPANIEL from 'goes in caps'; likely an OCR misread, not recoverable from the feed",
-    "clue": "The dog goes in caps",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The dog",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "goes",
+       "at": 8,
+       "note": "goes suggests moving about, so the letters move to new places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in leaps",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dog bounds along.",
+     "walkthrough": "'Goes in leaps' reads as the way the animal runs, but 'goes' tells you to move the letters.",
+     "definitionFit": "It is a breed with long drooping ears, used as a gun dog."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "goes"
+    }
    }
   },
   {
