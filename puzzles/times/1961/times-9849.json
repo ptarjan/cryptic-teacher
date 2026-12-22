@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -442,9 +443,9 @@
    },
    "solution": "SLOGAN",
    "annotationWithheld": {
-    "why": "Held as 'There is nothing in adapting slang for it': O inside an anagram of SLANG gives SLOGAN, but no word defines a slogan ('for it' looks cut short or misread) and the scan is not available.",
+    "why": "The scan prints exactly 'There is nothing in adapting slang for it (6)': O inside an anagram of SLANG gives SLOGAN, but no word or phrase of the clue defines a slogan, and 'for it' is left over.",
     "clue": "There is nothing in adapting slang for it",
-    "recheck": "the page scan is now shown"
+    "answer": "SLOGAN"
    }
   },
   {
@@ -944,14 +945,67 @@
    },
    "length": 7,
    "clue": {
-    "text": "The soldier dis- covers. there is nothing in sending",
+    "text": "The soldier discovers there is nothing in sending up a message",
     "enumeration": "7"
    },
    "solution": "TROOPER",
-   "annotationWithheld": {
-    "why": "Held as 'The soldier dis- covers. there is nothing in sending': O (nothing) inside something gives TROOPER, but no reading of 'sending' supplies TROPER, so the clue looks misread and the scan is not available.",
-    "clue": "The soldier dis- covers. there is nothing in sending",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The soldier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "discovers",
+       "at": 12,
+       "note": "to discover something in a place is to find it there, so one piece turns up within another"
+      },
+      {
+       "text": "in",
+       "at": 39,
+       "note": "in says that one piece sits within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "sending up",
+         "at": 42,
+         "note": "in a down entry, sending something up makes it climb the grid, so it is read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a message",
+         "at": 53,
+         "gives": "REPORT",
+         "note": "a report is a message giving news or information"
+        }
+       ]
+      },
+      {
+       "words": "nothing",
+       "at": 31,
+       "gives": "O",
+       "note": "nothing is zero, written as the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier relaying a message finds that the transmission is empty.",
+     "walkthrough": "'Sending up a message' sounds like signalling work, but 'up' is literal here because this is a down entry.",
+     "definitionFit": "A trooper is a private in a cavalry or armoured regiment, so he is one kind of soldier."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sending"
+    }
    }
   },
   {
