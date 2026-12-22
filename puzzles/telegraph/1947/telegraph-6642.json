@@ -15,8 +15,50 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-22",
+  "check": "36 entries, 64 crossings, 0 conflicts, agrees with the 34 answers the paper printed",
+  "printed": {
+   "1-down": "PONY",
+   "2-down": "DEAL",
+   "3-down": "DIAMOND",
+   "4-down": "STRAY",
+   "5-across": "BOA",
+   "7-down": "LAUNCESTON",
+   "8-across": "COMEDIETTA",
+   "9-across": "BOAR",
+   "10-across": "BYALLMEANS",
+   "10-down": "BYE",
+   "11-across": "VENT",
+   "12-across": "ELEGANT",
+   "13-down": "LEADENHALL",
+   "14-down": "GLENALMOND",
+   "15-down": "TENOR",
+   "16-across": "COBBLED",
+   "16-down": "CODED",
+   "17-across": "DEMON",
+   "18-across": "VALET",
+   "19-across": "DARTS",
+   "20-across": "POKER",
+   "20-down": "PERFORM",
+   "21-down": "REPINED",
+   "22-across": "DEBATER",
+   "23-across": "DEADEND",
+   "24-down": "DRY",
+   "25-down": "MINDS",
+   "26-across": "WHIM",
+   "27-across": "FRITILLARY",
+   "28-down": "LORY",
+   "29-down": "RING",
+   "30-across": "ELAN",
+   "31-across": "REDHERRING",
+   "32-across": "DIM"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +72,30 @@
     "text": "Horse of sterling worth",
     "enumeration": "4"
    },
-   "solution": "PONY"
+   "solution": "PONY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horse",
+      "at": 0,
+      "meaning": "a small breed of riding animal, often a child's first mount"
+     },
+     {
+      "text": "of sterling worth",
+      "at": 6,
+      "meaning": "in betting slang the word stands for a sum of twenty-five pounds sterling"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Of sterling worth' sounds like praise for a reliable animal. Sterling is British money, and the slang name for £25 is wanted.",
+     "definitionFit": "A small horse, and British betting slang for twenty-five pounds."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sterling"
+    }
+   }
   },
   {
    "number": 2,
@@ -41,10 +106,56 @@
    },
    "length": 4,
    "clue": {
-    "text": "Transaction out of order down",
+    "text": "Transaction out of order in 13 down",
     "enumeration": "4"
    },
-   "solution": "DEAL"
+   "solution": "DEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Transaction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out of order",
+       "at": 12,
+       "note": "out of order means not in the proper sequence, so the letters need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 25,
+         "note": "in points to something contained, so only a run of letters is taken from a longer stretch"
+        }
+       ],
+       "parts": [
+        {
+         "words": "13 down",
+         "at": 28,
+         "gives": "LEADENHALL"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of business has broken the rules.",
+     "walkthrough": "The '13 down' is the answer to that clue, a London market, and only its opening four letters are used.",
+     "definitionFit": "A transaction is a piece of business agreed between two parties."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 3,
@@ -58,7 +169,29 @@
     "text": "Valuable stone suit",
     "enumeration": "7"
    },
-   "solution": "DIAMOND"
+   "solution": "DIAMOND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Valuable stone",
+      "at": 0,
+      "meaning": "a precious gem, the hardest natural mineral"
+     },
+     {
+      "text": "suit",
+      "at": 15,
+      "meaning": "one of the four sets in a pack of playing cards, named here by a single card of it"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Suit' has nothing to do with clothes or matching: it belongs to a pack of cards.",
+     "definitionFit": "A precious gem, and a card from one of the red sets in the pack."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "suit"
+    }
+   }
   },
   {
    "number": 4,
@@ -72,7 +205,32 @@
     "text": "Wander",
     "enumeration": "5"
    },
-   "solution": "STRAY"
+   "solution": "STRAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wander",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wander",
+       "at": 0,
+       "note": "a plain synonym with no wordplay: to roam or drift away from the proper path"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight definition, as old newspaper cryptics often allowed, so the crossing letters have to choose among the synonyms.",
+     "definitionFit": "To drift away from the right path or the group is to roam."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -86,7 +244,41 @@
     "text": "Reptilian part of 6 down",
     "enumeration": "3"
    },
-   "solution": "ROS"
+   "solution": "BOA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reptilian",
+      "at": 0,
+      "note": "an adjective in the clue, standing for the creature itself: a large snake that squeezes its prey"
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "part of",
+       "at": 10,
+       "note": "part of means only a portion is wanted, so a run of letters is taken from a longer stretch"
+      }
+     ],
+     "parts": [
+      {
+       "words": "6 down",
+       "at": 18,
+       "gives": "ABOVEBOARD"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has a section that resembles a snake or a lizard.",
+     "walkthrough": "Solve 6 down first: its answer has a snake within it, and the boar of 9 across overlaps the same letters.",
+     "definitionFit": "This constricting snake is a reptile."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -97,8 +289,38 @@
    },
    "length": 7,
    "clue": {
-    "enumeration": "7",
-    "missing": true
+    "text": "Undergrads may look forward to being this musical instrument",
+    "enumeration": "7"
+   },
+   "solution": "BASSOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "musical instrument",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BA S SOON",
+     "parts": [
+      {
+       "words": "Undergrads may look forward to being this",
+       "at": 0,
+       "note": "students hope to be Bachelors of Arts before long: the degree letters in the plural, then a word for shortly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Students dream of turning into something that is played in an orchestra.",
+     "walkthrough": "BA is Bachelor of Arts, the degree an undergraduate is working towards; the holders of it are called by the same letters.",
+     "definitionFit": "It is a low-pitched double-reed woodwind of the orchestra."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "being"
+    }
    }
   },
   {
@@ -110,8 +332,44 @@
    },
    "length": 10,
    "clue": {
-    "enumeration": "10",
-    "missing": true
+    "text": "Open on the counter?",
+    "enumeration": "10"
+   },
+   "solution": "ABOVEBOARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Open",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "on",
+       "at": 5,
+       "gives": "ABOVE",
+       "note": "on can mean higher than or over"
+      },
+      {
+       "words": "the counter",
+       "at": 8,
+       "gives": "BOARD",
+       "note": "a counter is a flat surface for serving or trading, as is a plank or table"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shop displays something unwrapped where customers are served.",
+     "walkthrough": "'Open' looks like goods lying unwrapped in a shop, but it describes conduct with nothing concealed.",
+     "definitionFit": "Dealings that are honest and hide nothing are open."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Open"
+    }
    }
   },
   {
@@ -126,7 +384,35 @@
     "text": "W. country town that suggests an absurd weight for a sand-eel",
     "enumeration": "10"
    },
-   "solution": "LAUNCESTON"
+   "solution": "LAUNCESTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "W. country town",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "LAUNCE S TON",
+     "parts": [
+      {
+       "words": "an absurd weight for a sand-eel",
+       "at": 30,
+       "note": "launce is another name for the sand-eel, a slim little fish; give it a possessive ending and then a very heavy weight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A place name conjures up a tiny fish of monstrous heaviness.",
+     "walkthrough": "The West Country is the south-west of England, and this town is in Cornwall. The fish name is the hard part: a sand-eel is also called a launce.",
+     "definitionFit": "It is a town in Cornwall, in England's West Country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 8,
@@ -140,7 +426,32 @@
     "text": "Funny little play",
     "enumeration": "10"
    },
-   "solution": "COMEDIETTA"
+   "solution": "COMEDIETTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Funny little play",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Funny little play",
+       "at": 0,
+       "note": "a plain description with no wordplay: a short and light piece for the theatre"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight definition. The word came into English from Italian, where the ending makes a thing small.",
+     "definitionFit": "It is a short, humorous piece for the stage."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -154,7 +465,41 @@
     "text": "Animal part of 6 down",
     "enumeration": "4"
    },
-   "solution": "ROAD"
+   "solution": "BOAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "part of",
+       "at": 7,
+       "note": "part of means only a portion is wanted, so a run of letters is taken from a longer stretch"
+      }
+     ],
+     "parts": [
+      {
+       "words": "6 down",
+       "at": 15,
+       "gives": "ABOVEBOARD"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is half beast and half something else.",
+     "walkthrough": "Solve 6 down first: its answer has a beast within it, overlapping the snake of 5 across.",
+     "definitionFit": "This is a male pig, or the wild kind with tusks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Animal"
+    }
+   }
   },
   {
    "number": 10,
@@ -178,7 +523,30 @@
      }
     ]
    },
-   "solution": "BYALLMEANS"
+   "solution": "BYALLMEANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Certainly",
+      "at": 0,
+      "meaning": "a polite and emphatic yes, given when someone asks permission"
+     },
+     {
+      "text": "any way you like",
+      "at": 11,
+      "meaning": "taken literally, using every possible method"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first half is the idiom; the second takes the same three words at their literal value.",
+     "definitionFit": "The phrase is a hearty 'of course', and read literally it says that every method is allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 10,
@@ -192,7 +560,34 @@
     "text": "This often ends the game of golf",
     "enumeration": "3"
    },
-   "solution": "BYE"
+   "solution": "BYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This often ends the game of golf",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This often ends the game of golf",
+       "at": 0,
+       "note": "in match play, the holes left over once the match is decided may be played as a short extra contest; it is also a word said on parting"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In match-play golf one side can win with holes to spare, and the leftover holes have their own name. The word is also a farewell, so it ends a meeting too.",
+     "definitionFit": "Golfers use the word for the holes still to be played after a match has been won."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ends"
+    }
+   }
   },
   {
    "number": 11,
@@ -206,7 +601,40 @@
     "text": "Convention admits an outlet",
     "enumeration": "4"
    },
-   "solution": "VENT"
+   "solution": "VENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an outlet",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "admits",
+       "at": 11,
+       "note": "admits means lets in, so the word concerned has something inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Convention",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A formal gathering concedes that people need to let off steam.",
+     "walkthrough": "'Admits' looks like a confession, but it has its older sense of letting in.",
+     "definitionFit": "Both are openings that let air, smoke or feelings escape."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "admits"
+    }
+   }
   },
   {
    "number": 12,
@@ -220,7 +648,34 @@
     "text": "Dainty but not edible",
     "enumeration": "7"
    },
-   "solution": "ELEGANT"
+   "solution": "ELEGANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dainty but not edible",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dainty but not edible",
+       "at": 0,
+       "note": "a dainty can be a tasty titbit, but the clue rules that out and leaves the adjective for graceful and refined"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "As a noun, a dainty is a delicacy to eat; 'not edible' tells you to take the adjective instead.",
+     "definitionFit": "Something dainty in the adjective's sense is graceful and refined."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Dainty"
+    }
+   }
   },
   {
    "number": 13,
@@ -234,7 +689,32 @@
     "text": "London market",
     "enumeration": "10"
    },
-   "solution": "LEADENHALL"
+   "solution": "LEADENHALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "London market",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "London market",
+       "at": 0,
+       "note": "a plain description with no wordplay: a covered market in the City, long known for meat and poultry"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight general-knowledge clue. The market is a Victorian arcade in the City of London, once famous for poultry; other London markets include Smithfield and Billingsgate.",
+     "definitionFit": "It is a historic covered market in the City of London."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -248,7 +728,33 @@
     "text": "Northern school",
     "enumeration": "10"
    },
-   "solution": "GLENALMOND"
+   "solution": "GLENALMOND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Northern school",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Northern school",
+       "at": 0,
+       "note": "a plain description with no wordplay: a boarding school in Perthshire, so well to the north of Britain"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight general-knowledge clue. 'Northern' means Scottish here: the school is a private boarding school near Perth.",
+     "definitionFit": "It is a boarding school in Perthshire, Scotland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Northern"
+    }
+   }
   },
   {
    "number": 15,
@@ -262,7 +768,39 @@
     "text": "Number or voice",
     "enumeration": "5"
    },
-   "solution": "TENOR"
+   "solution": "TENOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "voice",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Number",
+       "at": 0,
+       "gives": "TEN",
+       "note": "the number is ten"
+      },
+      {
+       "words": "or",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is offered a choice between a figure and a sound.",
+     "walkthrough": "'Or' looks like a mere joining word offering two definitions, but its letters are used as they stand.",
+     "definitionFit": "This is the high adult male singing range."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
+   }
   },
   {
    "number": 16,
@@ -276,7 +814,34 @@
     "text": "Has this street been mended at last?",
     "enumeration": "7"
    },
-   "solution": "COBBLED"
+   "solution": "COBBLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Has this street been mended at last?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Has this street been mended at last?",
+       "at": 0,
+       "note": "a last is the foot-shaped block on which a shoemaker repairs shoes, and the same word describes a road paved with rounded stones"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'At last' sounds like 'finally', but a last is a shoemaker's foot-shaped block. The word for a shoe mended there also describes an old stone-paved street.",
+     "definitionFit": "The word describes a street paved with rounded stones, and shoes that have been repaired."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "last"
+    }
+   }
   },
   {
    "number": 16,
@@ -290,7 +855,33 @@
     "text": "In hidden form",
     "enumeration": "5"
    },
-   "solution": "CODED"
+   "solution": "CODED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In hidden form",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In hidden form",
+       "at": 0,
+       "note": "a plain description with no wordplay: written so that only someone with the key can read it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Hidden' suggests looking for a word tucked inside the clue, but there is none: it is a straight definition of a secret message.",
+     "definitionFit": "A message in cipher has its meaning concealed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hidden"
+    }
+   }
   },
   {
    "number": 17,
@@ -304,7 +895,42 @@
     "text": "Spirit from the French world",
     "enumeration": "5"
    },
-   "solution": "DEMON"
+   "solution": "DEMON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spirit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 7,
+       "note": "from says that one thing is made out of another, so the letters are reworked into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the French world",
+       "at": 12,
+       "gives": "MONDE",
+       "note": "monde is the French word for world"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ghost or a strong drink has come over from France.",
+     "walkthrough": "'The French' often gives LE or LA in a cryptic clue, but here it only tells you which language to put 'world' into.",
+     "definitionFit": "An evil spirit is one kind of supernatural being."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spirit"
+    }
+   }
   },
   {
    "number": 18,
@@ -318,7 +944,30 @@
     "text": "This manservant is a knave abroad",
     "enumeration": "5"
    },
-   "solution": "VALET"
+   "solution": "VALET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This manservant",
+      "at": 0,
+      "meaning": "a gentleman's personal attendant, who looks after his clothes"
+     },
+     {
+      "text": "a knave abroad",
+      "at": 19,
+      "meaning": "the French name for the jack in a pack of cards"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Knave' looks like a rascal on his travels, but it is the old name for the jack in cards, and 'abroad' asks for the French word for it.",
+     "definitionFit": "A gentleman's personal attendant, and what French card players call the jack."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "knave"
+    }
+   }
   },
   {
    "number": 19,
@@ -332,7 +981,29 @@
     "text": "Game that moves fast",
     "enumeration": "5"
    },
-   "solution": "DARTS"
+   "solution": "DARTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Game",
+      "at": 0,
+      "meaning": "a pub pastime of throwing small pointed missiles at a round board"
+     },
+     {
+      "text": "moves fast",
+      "at": 10,
+      "meaning": "a verb: rushes or runs suddenly"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one description of a speedy sport; split it and the second half is a verb.",
+     "definitionFit": "A pub throwing contest, and a verb for rushes suddenly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "moves"
+    }
+   }
   },
   {
    "number": 20,
@@ -346,7 +1017,30 @@
     "text": "Fireside game",
     "enumeration": "5"
    },
-   "solution": "POKER"
+   "solution": "POKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fireside",
+      "at": 0,
+      "meaning": "describes the metal rod kept by the hearth for stirring the coals"
+     },
+     {
+      "text": "game",
+      "at": 9,
+      "meaning": "a card contest of betting and bluffing"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as a cosy pastime for a winter evening. 'Fireside' points instead to the rod for stirring the coals.",
+     "definitionFit": "A rod kept beside the hearth, and a card contest played for stakes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Fireside"
+    }
+   }
   },
   {
    "number": 20,
@@ -360,7 +1054,41 @@
     "text": "Carry out by means of the bench",
     "enumeration": "7"
    },
-   "solution": "PERFORM"
+   "solution": "PERFORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Carry out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "by means of",
+       "at": 10,
+       "gives": "PER",
+       "note": "per is a Latin preposition used in English for through or by means of"
+      },
+      {
+       "words": "the bench",
+       "at": 22,
+       "gives": "FORM",
+       "note": "a form is a long seat without a back, once common in British schools"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is removed from a room on a wooden seat, or by order of the magistrates.",
+     "walkthrough": "A 'form' is an old British name for a long backless school seat, which is the piece most likely to puzzle a modern solver.",
+     "definitionFit": "To carry out a task is to do it or execute it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bench"
+    }
+   }
   },
   {
    "number": 21,
@@ -374,7 +1102,12 @@
     "text": "This may be made of the red pine",
     "enumeration": "7"
    },
-   "solution": "REPINED"
+   "solution": "REPINED",
+   "annotationWithheld": {
+    "why": "'This may be made of the red pine': the anagram of 'red pine' gives REPINED, but no word of the clue defines it ('This' only points at the answer), and the clue read whole does not describe fretting",
+    "clue": "This may be made of the red pine",
+    "answer": "REPINED"
+   }
   },
   {
    "number": 22,
@@ -388,7 +1121,32 @@
     "text": "Discussion is his accomplishment",
     "enumeration": "7"
    },
-   "solution": "DEBATER"
+   "solution": "DEBATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Discussion is his accomplishment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Discussion is his accomplishment",
+       "at": 0,
+       "note": "a plain description with no wordplay: someone skilled at arguing for or against a motion"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a gentle description, not a construction: think of a person who shines at formal argument.",
+     "definitionFit": "Someone skilled in formal argument has discussion as an accomplishment."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -408,7 +1166,33 @@
      }
     ]
    },
-   "solution": "DEADEND"
+   "solution": "DEADEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This stops further progress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This stops further progress",
+       "at": 0,
+       "note": "a plain description with no wordplay: a road closed at one point, so that a traveller must turn back"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Progress' sounds abstract, as in a project, but think of a traveller on a road.",
+     "definitionFit": "A road with no way through leaves the traveller unable to go on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "progress"
+    }
+   }
   },
   {
    "number": 24,
@@ -422,7 +1206,34 @@
     "text": "Seems a strange description of many a good wine",
     "enumeration": "3"
    },
-   "solution": "DRY"
+   "solution": "DRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seems a strange description of many a good wine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Seems a strange description of many a good wine",
+       "at": 0,
+       "note": "a liquid is by nature wet, so the usual word for a wine that is not sweet looks like a contradiction"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The oddity is that a drink is wet, yet the ordinary word for one without sweetness says the opposite.",
+     "definitionFit": "A wine that is not sweet is described by a word that usually means free of liquid."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "strange"
+    }
+   }
   },
   {
    "number": 25,
@@ -436,7 +1247,32 @@
     "text": "Remembers in Scotland",
     "enumeration": "5"
    },
-   "solution": "MINDS"
+   "solution": "MINDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Remembers in Scotland",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Remembers in Scotland",
+       "at": 0,
+       "note": "a plain definition with no wordplay: a Scottish use of an everyday verb that elsewhere means objects to or looks after"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In Scots speech 'I mind the day' means 'I recall the day'; in the rest of Britain the verb usually means to object or to look after.",
+     "definitionFit": "Scots use this verb for recalling something."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -450,7 +1286,33 @@
     "text": "Just a fancy",
     "enumeration": "4"
    },
-   "solution": "WHIM"
+   "solution": "WHIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just a fancy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Just a fancy",
+       "at": 0,
+       "note": "a plain description with no wordplay: a passing idea or sudden wish with no serious reason behind it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Fancy' is a noun here, a passing notion, and not the adjective for something elaborate.",
+     "definitionFit": "It is a passing, capricious idea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fancy"
+    }
+   }
   },
   {
    "number": 27,
@@ -464,7 +1326,49 @@
     "text": "The butterfly that shows where the Friars keep their money",
     "enumeration": "10"
    },
-   "solution": "FRITILLARY"
+   "solution": "FRITILLARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The butterfly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "keep",
+       "at": 42,
+       "note": "keep means to hold or store, so one piece is held within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "where the Friars",
+       "at": 25,
+       "gives": "FRIARY",
+       "note": "friars live in a friary"
+      },
+      {
+       "words": "their money",
+       "at": 47,
+       "gives": "TILL",
+       "note": "a till is the drawer or box in which money is held"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An insect gives away the hiding place of a religious order's savings.",
+     "walkthrough": "The picture is literal: a cash drawer kept in a religious house. The butterfly has chequered wings, and a spotted spring flower shares its name.",
+     "definitionFit": "It is a kind of butterfly with chequered orange and brown wings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "keep"
+    }
+   }
   },
   {
    "number": 28,
@@ -478,7 +1382,32 @@
     "text": "The bird that wouldn't tell Alice its age",
     "enumeration": "4"
    },
-   "solution": "LORY"
+   "solution": "LORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The bird that wouldn't tell Alice its age",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The bird that wouldn't tell Alice its age",
+       "at": 0,
+       "note": "in Alice's Adventures in Wonderland this small parrot claims to be older than Alice but refuses to say how old"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a literary reference. In the third chapter of Lewis Carroll's Wonderland, the parrot says 'I am older than you, and must know better', and will not give its age.",
+     "definitionFit": "It is the parrot in Lewis Carroll's story that refuses to say how old it is."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -492,7 +1421,34 @@
     "text": "It's all square in boxing",
     "enumeration": "4"
    },
-   "solution": "RING"
+   "solution": "RING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's all square in boxing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's all square in boxing",
+       "at": 0,
+       "note": "'all square' usually means the scores are level, but here it describes the shape of the place where boxers fight"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'All square' sounds like a tied contest. Take 'square' as a shape: the boxers' enclosure has four equal sides, although its name suggests a circle.",
+     "definitionFit": "The roped area where boxers fight is square, despite its name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "square"
+    }
+   }
   },
   {
    "number": 30,
@@ -506,7 +1462,12 @@
     "text": "Liveliness from abroad, the French interior",
     "enumeration": "4"
    },
-   "solution": "ELAN"
+   "solution": "ELAN",
+   "annotationWithheld": {
+    "why": "'Liveliness from abroad, the French interior': 'the French' gives LA for the middle of ELAN, but no words of the clue supply the outer E and N, so the wordplay is only half accounted for",
+    "clue": "Liveliness from abroad, the French interior",
+    "answer": "ELAN"
+   }
   },
   {
    "number": 31,
@@ -526,7 +1487,33 @@
      }
     ]
    },
-   "solution": "REDHERRING"
+   "solution": "REDHERRING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is meant to offer you some distraction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This is meant to offer you some distraction",
+       "at": 0,
+       "note": "distraction suggests entertainment, but here it is a false trail laid to draw attention from the truth"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Distraction' sounds like light amusement, but it means being led off the scent, as by a false clue in a detective story.",
+     "definitionFit": "It is a false clue planted to lead people away from the truth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "distraction"
+    }
+   }
   },
   {
    "number": 32,
@@ -540,7 +1527,32 @@
     "text": "Indistinct",
     "enumeration": "3"
    },
-   "solution": "DIM"
+   "solution": "DIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indistinct",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Indistinct",
+       "at": 0,
+       "note": "a plain synonym with no wordplay: hard to see clearly, as in poor light"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight definition, so the crossing letters decide among the short synonyms.",
+     "definitionFit": "Something faint or poorly lit is hard to make out."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
