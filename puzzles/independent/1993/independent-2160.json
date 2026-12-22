@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -199,10 +200,46 @@
     "enumeration": "5"
    },
    "solution": "REALM",
-   "annotationWithheld": {
-    "why": "The committed clue reads 'Sphere of papers grips Liberal It's difficult to walk under the influence that restricts': 4 down's clue is run on to its end. annotate_check cuts it to 'Sphere of papers grips Liberal', but check_clue_unchanged refuses an annotation until that cut is committed, and there is no scan. Once committed it parses soundly: REAM (papers) round L (Liberal), definition 'Sphere'.",
-    "clue": "Sphere of papers grips Liberal",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sphere",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "grips",
+       "at": 17,
+       "note": "to grip is to hold tightly, so one piece is held inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "papers",
+       "at": 10,
+       "gives": "REAM",
+       "note": "a ream is a quantity of paper, about 500 sheets"
+      },
+      {
+       "words": "Liberal",
+       "at": 23,
+       "gives": "L",
+       "note": "L is the abbreviation for the Liberal party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Liberal politician is captivated by the world of newspapers.",
+     "walkthrough": "'Papers' suggests the press; here it is a stationer's quantity of sheets.",
+     "definitionFit": "Both words can mean a field or domain of activity or influence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "papers"
+    }
    }
   },
   {

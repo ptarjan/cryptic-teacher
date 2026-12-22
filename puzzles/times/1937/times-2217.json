@@ -54,7 +54,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -739,14 +740,48 @@
    },
    "length": 6,
    "clue": {
-    "text": "It is almost impossible for the florist the florist this plant",
+    "text": "It is almost impossible for the florist to supply this plant",
     "enumeration": "6"
    },
    "solution": "NOSTOC",
-   "annotationWithheld": {
-    "why": "Held clue 'It is almost impossible for the florist the florist this plant' is garbled: 'the florist' is doubled and the words that led to 'this plant' (probably 'to stock', for NO STOC(k)) are missing.",
-    "clue": "It is almost impossible for the florist the florist this plant",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this plant",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "It is almost",
+       "at": 0,
+       "note": "almost means not quite the whole thing, so the last letter is left off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "impossible for the florist to supply",
+       "at": 13,
+       "gives": "NOSTOCK",
+       "note": "a shop that has no stock cannot supply what is asked for"
+      },
+      {
+       "gives": "K"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A flower shop struggles to get hold of a certain plant.",
+     "walkthrough": "'Almost' belongs to the spelling, not to 'impossible'. Stock is also a garden flower, which suits the florist.",
+     "definitionFit": "It is a jelly-like blue-green alga found on damp ground, loosely counted as vegetable life."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "almost"
+    }
    }
   },
   {
@@ -1333,9 +1368,41 @@
     "enumeration": "7"
    },
    "solution": "YARDARM",
-   "annotationWithheld": {
-    "why": "'Not three hands on a leg, but contrariwise': the contrary is three feet (YARD) on an ARM, but no word defines the answer and no clue words give the pieces directly",
-    "clue": "Not three hands on a leg, but contrariwise"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 16,
+       "note": "on means one piece is set directly against the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Not three hands",
+       "at": 0,
+       "gives": "YARD",
+       "note": "the contrary of hands is feet, and three feet make a yard"
+      },
+      {
+       "words": "a leg, but contrariwise",
+       "at": 19,
+       "gives": "ARM",
+       "note": "the contrary limb to a leg is an arm"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has the wrong number of hands on a leg.",
+     "walkthrough": "'Contrariwise' swaps upper and lower limbs throughout: hands become feet and leg becomes its opposite. No word defines the answer, which is the end of a spar on a sailing ship."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "hands"
+    }
    }
   },
   {
