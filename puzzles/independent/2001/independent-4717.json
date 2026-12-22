@@ -53,7 +53,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -65,14 +66,61 @@
    },
    "length": 9,
    "clue": {
-    "text": "should wear appropriate colour",
+    "text": "Suggest communist people should wear appropriate colour",
     "enumeration": "9"
    },
    "solution": "RECOMMEND",
-   "annotationWithheld": {
-    "why": "Held clue is 'should wear appropriate colour': the opening words are cut off, so the definition and whatever gives COMMEN inside RED are missing.",
-    "clue": "should wear appropriate colour",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suggest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "should wear",
+       "at": 25,
+       "note": "whatever wears a garment is inside it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "appropriate colour",
+       "at": 37,
+       "gives": "RED",
+       "note": "red is the colour linked with the political left"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "communist",
+         "at": 8,
+         "gives": "COM",
+         "note": "Com. is an abbreviation for Communist"
+        },
+        {
+         "words": "people",
+         "at": 18,
+         "gives": "MEN",
+         "note": "men can mean people in general"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Party members on the far left are advised to dress in a shade that suits them.",
+     "walkthrough": "The colour is 'appropriate' because it is the traditional colour of the communists just mentioned.",
+     "definitionFit": "Both verbs mean to put something forward as a good choice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wear"
+    }
    }
   },
   {

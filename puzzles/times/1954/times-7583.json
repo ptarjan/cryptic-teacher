@@ -21,7 +21,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -205,9 +206,32 @@
     "enumeration": "4"
    },
    "solution": "OWNS",
-   "annotationWithheld": {
-    "why": "Clue as held 'Always to be found in a brown study': the answer is hidden in 'brown study' but no clue word defines it (possesses/admits), so a word seems lost",
-    "clue": "Always to be found in a brown study"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Always to be found in",
+       "at": 0,
+       "note": "what can be found in some words is a run of letters inside them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a brown study",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is forever lost in gloomy thought.",
+     "walkthrough": "A 'brown study' is an old phrase for deep, moody absorption. The setter gives no definition of the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "study"
+    }
    }
   },
   {
@@ -446,10 +470,50 @@
     "enumeration": "7"
    },
    "solution": "ROOSTED",
-   "annotationWithheld": {
-    "why": "Clue as held 'Soot mixed in colour': SOOT rearranged inside RED gives the answer, but no clue word defines it (perched), so the definition seems lost",
-    "clue": "Soot mixed in colour",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "colour",
+       "at": 14,
+       "gives": "RED",
+       "note": "red is a colour"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixed",
+         "at": 5,
+         "note": "mixed means stirred together, so these letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Soot",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter's pigment has been blended with chimney dirt.",
+     "walkthrough": "The setter gives no definition here: every word belongs to the wordplay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "colour"
+    }
    }
   },
   {
@@ -574,9 +638,9 @@
    },
    "solution": "CATTERMOLE",
    "annotationWithheld": {
-    "why": "Clue as held 'Puss has a spell at that better one perhaps': CAT + TERM gives the start, but nothing clear gives OLE or defines the painter Cattermole, so the clue seems garbled",
+    "why": "The scan prints the clue as held, 'Puss has a spell at that better one perhaps'. CAT + TERM accounts for 'Puss has a spell', but 'at that better one perhaps' has no job: nothing in those words gives the letters OLE",
     "clue": "Puss has a spell at that better one perhaps",
-    "recheck": "the page scan is now shown"
+    "answer": "CATTERMOLE"
    }
   },
   {
@@ -680,9 +744,32 @@
     ]
    },
    "solution": "WATERMELON",
-   "annotationWithheld": {
-    "why": "Clue as held 'Melton wear (anag.)': an anagram of MELTON WEAR with no word defining the fruit, so the definition seems lost",
-    "clue": "Melton wear (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "anag. is short for anagram, the setter's plain label for letters to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Melton wear",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "These are clothes suited to the hunting country round Melton Mowbray.",
+     "walkthrough": "Melton is a Leicestershire town known for fox-hunting. The clue is only the letters and a label, with no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wear"
+    }
    }
   },
   {
@@ -866,10 +953,39 @@
     "enumeration": "6"
    },
    "solution": "CONNIE",
-   "annotationWithheld": {
-    "why": "Clue as held 'She might go in once': no parse of these words gives the answer or defines it as a girl's name, so the clue seems garbled",
-    "clue": "She might go in once",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0,
+      "note": "the pronoun says only that the answer is a woman's name"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might go",
+       "at": 4,
+       "note": "letters that might go are free to move about into other places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in once",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman may possibly pay a single visit.",
+     "walkthrough": "'She' is all the definition there is: old Times clues often defined a girl's name by a pronoun alone.",
+     "definitionFit": "The pronoun stands for a female person, here one known by a short form of Constance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "go"
+    }
    }
   },
   {
@@ -1020,9 +1136,45 @@
     "enumeration": "5"
    },
    "solution": "NARKS",
-   "annotationWithheld": {
-    "why": "Clue as held 'They appear to get Noah between the poles': ARK between N and S gives the letters, but no clue word defines informers, so the definition seems lost",
-    "clue": "They appear to get Noah between the poles"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "They appear to get",
+       "at": 0,
+       "note": "getting something means taking it in, so one piece receives another"
+      },
+      {
+       "text": "between",
+       "at": 24,
+       "note": "between says that something stands with a piece on either side of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the poles",
+       "at": 32,
+       "gives": "NS",
+       "note": "the poles are north and south, N and S"
+      },
+      {
+       "words": "Noah",
+       "at": 19,
+       "gives": "ARK",
+       "note": "Noah is known for the vessel he built, which here stands for him"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people seem to have fetched the biblical sailor from the middle of the globe.",
+     "walkthrough": "'Noah' is a loose pointer to the boat he built. The setter gives no definition of the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "poles"
+    }
    }
   },
   {
@@ -1038,9 +1190,34 @@
     "enumeration": "4"
    },
    "solution": "STOP",
-   "annotationWithheld": {
-    "why": "Clue as held 'Overturned vessels': POTS reversed gives the letters, but no clue word defines the answer, so the definition seems lost",
-    "clue": "Overturned vessels"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Overturned",
+       "at": 0,
+       "note": "something overturned is upside down, so in a down clue the letters read upwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vessels",
+       "at": 11,
+       "gives": "POTS",
+       "note": "pots are vessels for cooking or storing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several boats have capsized.",
+     "walkthrough": "'Vessels' suggests boats, but they come from the kitchen. The setter gives no definition of the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vessels"
+    }
    }
   },
   {
@@ -1109,9 +1286,40 @@
     "enumeration": "7"
    },
    "solution": "TANAGER",
-   "annotationWithheld": {
-    "why": "Clue as held 'Three times about an anagram': TER round ANAG gives the letters, but no clue word defines the bird, so the definition seems lost",
-    "clue": "Three times about an anagram"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 12,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Three times",
+       "at": 0,
+       "gives": "TER",
+       "note": "ter is Latin for three times, once used on prescriptions"
+      },
+      {
+       "words": "an anagram",
+       "at": 18,
+       "gives": "ANAG",
+       "note": "anag. is the usual short form of anagram in crossword clues"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has made three attempts at a word puzzle.",
+     "walkthrough": "'Anagram' looks like an instruction to rearrange letters, but only its short form is wanted. The setter gives no definition of the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "anagram"
+    }
    }
   },
   {
@@ -1166,10 +1374,54 @@
     "enumeration": "9"
    },
    "solution": "EXPRESSES",
-   "annotationWithheld": {
-    "why": "Clue as held 'Expenses round the newspaper world are small': EXES round PRESS gives the letters, but 'are small' defines nothing in the answer, so the clue seems garbled",
-    "clue": "Expenses round the newspaper world are small",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 9,
+       "note": "round means surrounding, so one piece goes on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "are small",
+         "at": 35,
+         "note": "being small signals that a word is cut down to a shorter form"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Expenses",
+         "at": 0,
+         "note": "the word is cut down to exes, an old informal short form"
+        },
+        {
+         "gives": "PENS"
+        }
+       ]
+      },
+      {
+       "words": "the newspaper world",
+       "at": 15,
+       "gives": "PRESS",
+       "note": "newspapers and the people who work on them are together called the press"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Journalists apparently claim very little for their costs.",
+     "walkthrough": "'Exes' was everyday slang for what a reporter claims back from the office. The setter gives no definition of the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "small"
+    }
    }
   }
  ]
