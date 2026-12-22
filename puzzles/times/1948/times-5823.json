@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -652,9 +653,9 @@
    },
    "solution": "PROPERTY",
    "annotationWithheld": {
-    "why": "Clue as held: 'Not the attribute of the extra substitute signature'. It looks mixed with stray text from the page; 'attribute' defines PROPERTY, but the remaining words give no parse.",
+    "why": "Scan reads 'Not the attribute of the substitute signature' (8), so the stray 'extra' is gone and 'attribute' could define PROPERTY, but the remaining words ('Not', 'substitute signature') still give no sound parse: per pro reversed would give PROPER only by ignoring 'Not', and leaves TY with no source.",
     "clue": "Not the attribute of the extra substitute signature",
-    "recheck": "the page scan is now shown"
+    "answer": "PROPERTY"
    }
   },
   {
@@ -802,14 +803,36 @@
    },
    "length": 8,
    "clue": {
-    "text": "Not birds of the pasture rooms,",
+    "text": "Not birds of the pasture",
     "enumeration": "8"
    },
    "solution": "HAYCOCKS",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Not birds of the pasture rooms,'. The last word 'rooms,' is stray page text with no job for HAYCOCKS, and no scan is held to confirm the printed clue.",
-    "clue": "Not birds of the pasture rooms,",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not birds of the pasture",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not birds of the pasture",
+       "at": 0,
+       "note": "the name ends like a word for male birds, but the things meant are heaps of dried grass standing in a field"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue warns against the name itself: its second half suggests farmyard birds, yet these never had feathers.",
+     "definitionFit": "They are conical piles of cut grass left to dry in a meadow, and only their name suggests poultry."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "birds"
+    }
    }
   },
   {
@@ -861,7 +884,7 @@
    },
    "length": 14,
    "clue": {
-    "text": "In which alteration seems utter to have a rotten sequel london",
+    "text": "In which alteration seems to have a rotten sequel",
     "enumeration": "6,3,5",
     "separators": [
      {
@@ -875,10 +898,32 @@
     ]
    },
    "solution": "CHANGEANDDECAY",
-   "annotationWithheld": {
-    "why": "Clue as held: 'In which alteration seems utter to have a rotten sequel london'. 'utter' and 'london' look like stray page text with no job for CHANGE AND DECAY, and no scan is held to confirm the printed clue.",
-    "clue": "In which alteration seems utter to have a rotten sequel london",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In which alteration seems to have a rotten sequel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In which alteration seems to have a rotten sequel",
+       "at": 0,
+       "note": "the phrase wanted has a word for alteration followed by a word for rotting"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase comes from the hymn 'Abide with Me', where it is what the singer sees 'in all around'. 'Rotten' is meant literally, not as a complaint about a poor follow-up.",
+     "definitionFit": "The hymn's phrase names alteration first and then rotting, so the rot is literally the sequel."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rotten"
+    }
    }
   },
   {
@@ -966,7 +1011,7 @@
    },
    "length": 5,
    "clue": {
-    "text": "Beginning, almost over nothing nothing",
+    "text": "Beginning, almost over nothing",
     "enumeration": "2,3",
     "separators": [
      {
@@ -976,10 +1021,55 @@
     ]
    },
    "solution": "ABOVO",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Beginning, almost over nothing nothing'. ABOV(e) + O accounts for one 'nothing'; the second has no job and looks like a doubled word, with no scan held to confirm it.",
-    "clue": "Beginning, almost over nothing nothing",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beginning",
+      "at": 0,
+      "note": "the answer is a Latin adverbial phrase, so the definition gives its sense loosely: from the beginning"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 11,
+         "note": "almost means not quite all, so the word stops one letter short"
+        }
+       ],
+       "parts": [
+        {
+         "words": "over",
+         "at": 18,
+         "gives": "ABOVE",
+         "note": "over and above both mean higher than"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "nothing",
+       "at": 23,
+       "gives": "O",
+       "note": "O looks like a zero, so it stands for nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is starting up although hardly anything is left.",
+     "walkthrough": "The answer is Latin, literally 'from the egg', which is why a clue about a beginning suits it.",
+     "definitionFit": "The Latin phrase literally means from the egg, that is, from the very start."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -991,14 +1081,34 @@
    },
    "length": 9,
    "clue": {
-    "text": "Maryland's starting",
+    "text": "Maryland's starling",
     "enumeration": "9"
    },
    "solution": "BALTIMORE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Maryland's starting'. It is cut short: 'starting' has no noun after it, so the definition of BALTIMORE is incomplete.",
-    "clue": "Maryland's starting",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Maryland's starling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Maryland's starling",
+       "at": 0,
+       "note": "an orange and black American songbird shares its name with the largest city in the state of Maryland"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The bird meant is an oriole, not a true starling; American orioles belong to a family once called the American starlings.",
+     "definitionFit": "Maryland's largest city gives its name to an American oriole, the bird the clue calls a starling."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1058,14 +1168,36 @@
    },
    "length": 4,
    "clue": {
-    "text": "To Bebe she is indicative, maids as it were",
+    "text": "To Bebe she is indicative, as it were",
     "enumeration": "4"
    },
    "solution": "ISIS",
-   "annotationWithheld": {
-    "why": "Clue as held: 'To Bebe she is indicative, maids as it were'. IS + IS is the indicative of 'to be' twice, but 'maids' is stray page text with no job, and no scan is held to confirm the printed clue.",
-    "clue": "To Bebe she is indicative, maids as it were",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To Bebe she is indicative, as it were",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "To Bebe she is indicative, as it were",
+       "at": 0,
+       "note": "'To Bebe' is the verb 'to be' with its second word doubled; put that verb into the indicative mood, third person, both times"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Bebe' looks like a person's name and 'indicative' like 'suggestive'; it is the grammatical mood, and 'she' is an Egyptian goddess.",
+     "definitionFit": "She is the Egyptian goddess, wife of Osiris, whose name looks like a present tense verb repeated."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "indicative"
+    }
    }
   }
  ]

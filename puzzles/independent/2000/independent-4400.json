@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1365,15 +1366,69 @@
    },
    "length": 6,
    "clue": {
-    "text": "List dropping article on",
+    "text": "List dropping article on 'decade' for 'decayed'",
     "enumeration": "6",
     "countFrom": "grid"
    },
    "solution": "ROTTEN",
-   "annotationWithheld": {
-    "why": "Clue held as 'List dropping article on' (6) for ROTTEN: ROTA less A gives ROT, but nothing in 'on' gives TEN and no word defines rotten; the clue appears cut or misread and no reprint was found.",
-    "clue": "List dropping article on",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "decayed",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 22,
+       "note": "on means attached to, so the next piece is joined to what came before"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "dropping",
+         "at": 5,
+         "note": "dropping something means letting it go, so a letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "List",
+         "at": 0,
+         "gives": "ROTA",
+         "note": "a rota is a list of people's turns at a duty, mainly a British word"
+        },
+        {
+         "words": "article",
+         "at": 14,
+         "gives": "A",
+         "note": "a is the indefinite article in grammar"
+        }
+       ]
+      },
+      {
+       "words": "decade",
+       "at": 26,
+       "gives": "TEN",
+       "note": "a decade is a group or period of ten"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An index of errors leaves out a piece that printed one word in place of a similar one.",
+     "walkthrough": "'Decade' and 'decayed' look like a misprint and its correction, but one is wordplay and the other is the definition.",
+     "definitionFit": "Something that has decayed has gone bad, as old fruit or damp wood does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
    }
   },
   {

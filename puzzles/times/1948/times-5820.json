@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -113,9 +114,31 @@
     "enumeration": "6"
    },
    "solution": "KINDLE",
-   "annotationWithheld": {
-    "why": "Linked change: an anagram of LINKED gives the letters, but no clue word defines the answer",
-    "clue": "Linked change"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "change",
+       "at": 7,
+       "note": "to change something is to alter it, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Linked",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "No word defines the answer, as was allowed in Times puzzles of the 1940s: it means to set alight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
    }
   },
   {
@@ -853,14 +876,54 @@
    },
    "length": 6,
    "clue": {
-    "text": "South-west and see change",
+    "text": "South-west and soon change",
     "enumeration": "6"
    },
    "solution": "SWOONS",
-   "annotationWithheld": {
-    "why": "South-west and see change: SW gives two letters, but 'see change' gives no OONS and nothing defines the answer; probably misprinted",
-    "clue": "South-west and see change",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 11,
+       "note": "and adds the next piece to the one before it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "South-west",
+       "at": 0,
+       "gives": "SW",
+       "note": "SW is the compass abbreviation for south-west"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "change",
+         "at": 20,
+         "note": "to change something is to alter it, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "soon",
+         "at": 15
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A forecast says the wind is in one quarter but will shortly shift.",
+     "walkthrough": "It reads like a weather report. No word defines the answer, as was allowed in Times puzzles of the 1940s: it means faints."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
    }
   },
   {

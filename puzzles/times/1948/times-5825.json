@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -568,10 +569,40 @@
     "enumeration": "9"
    },
    "solution": "STARINGLY",
-   "annotationWithheld": {
-    "why": "Clue held as 'Alone takes salt' (9): wordplay SINGLY taking TAR gives the answer, but no word defines STARINGLY; a definition seems missing from the OCR.",
-    "clue": "Alone takes salt",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 6,
+       "note": "taking something means receiving it within, so one piece holds the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Alone",
+       "at": 0,
+       "gives": "SINGLY",
+       "note": "singly means one at a time, alone"
+      },
+      {
+       "words": "salt",
+       "at": 12,
+       "gives": "TAR",
+       "note": "a tar, like a salt, is an informal word for a sailor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone on their own helps themselves to seasoning.",
+     "walkthrough": "The salt is a sailor. No word defines the answer, as was allowed in Times puzzles of the 1940s: it means with a fixed, wide-eyed gaze."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "salt"
+    }
    }
   },
   {
@@ -873,9 +904,48 @@
     ]
    },
    "solution": "ASIAMINOR",
-   "annotationWithheld": {
-    "why": "Clue held as 'As I am in or closed up' (4,5): the words AS I AM IN OR closed up give the letters, but no word defines ASIA MINOR, so there is no definition.",
-    "clue": "As I am in or closed up"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "closed up",
+       "at": 14,
+       "note": "closing up a row means shutting the gaps, so the words are run together with no spaces"
+      }
+     ],
+     "parts": [
+      {
+       "words": "As",
+       "at": 0
+      },
+      {
+       "words": "I",
+       "at": 3
+      },
+      {
+       "words": "am",
+       "at": 5
+      },
+      {
+       "words": "in",
+       "at": 8
+      },
+      {
+       "words": "or",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone explains that they are indoors, or else shut away.",
+     "walkthrough": "No word defines the place, as was allowed in Times puzzles of the 1940s: it is the peninsula that forms most of modern Turkey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "closed"
+    }
    }
   },
   {
@@ -1157,9 +1227,37 @@
     "enumeration": "9"
    },
    "solution": "ISINGLASS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Girl I make music to' (9): I + SING + LASS gives the letters, but no word defines ISINGLASS, so there is no definition.",
-    "clue": "Girl I make music to"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 5
+      },
+      {
+       "words": "make music",
+       "at": 7,
+       "gives": "SING",
+       "note": "to sing is to make music with the voice"
+      },
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "LASS",
+       "note": "a lass is a girl, especially in Scotland and northern England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician speaks of the young woman they serenade.",
+     "walkthrough": "The girl comes last although the clue names her first. No word defines the answer, as was allowed in Times puzzles of the 1940s: it is a gelatine got from fish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Girl"
+    }
    }
   }
  ]
