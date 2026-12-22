@@ -36,11 +36,19 @@ TIMEOUT_SECONDS = 600
 RUNNING, RUNNING_LOCK = set(), threading.Lock()
 
 
-def run(item, building=False):
-    """(item, exit status, seconds, output) for one script; `building` while the index is being built beside it."""
+# How far a shard's other scripts step back for its heaviest, which sets when it ends, and for the
+# index build: six at a time on four cores, the heaviest took half as long again as alone.
+STEP_BACK = 5
+
+
+def run(item, building=False, lead=True):
+    """(item, exit status, seconds, output) for one script; `building` while the index is being built
+    beside it, `lead` for one that keeps its full share of the cores."""
     script = item.split(" ")[0]
     cmd = RUNNERS[Path(script).suffix] + [script]
     env = dict(os.environ)
+    if not lead:
+        cmd = ["nice", "-n", str(STEP_BACK), *cmd]
     if " " in item:
         env["CI_SLICE"] = item.split(" ", 1)[1]
     if building:
@@ -101,6 +109,7 @@ class Turns:
 
     def __init__(self, early, late, build=None):
         self.early, self.late = list(early), list(late)
+        self.lead = {*self.early[:1], *self.late[:1]}   # each list is heaviest first
         self.building, self.broken = build is not None, False
         self.log, self.page = "", None   # the build's output, and index.html as the build left it
         self.again = set()
@@ -217,7 +226,7 @@ def main():
             item, building = got
             status = 1
             try:
-                _, status, secs, out = run(item, building)
+                _, status, secs, out = run(item, building, item in turns.lead)
             finally:  # the turn is given back even when the run itself raised (counted below as never run)
                 verdict = turns.ended(item, building, status)
             with say:

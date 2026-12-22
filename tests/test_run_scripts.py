@@ -33,7 +33,7 @@ def main():
         (root / "index.html").write_text("page")
         say = 'echo "$(basename "$0" .sh) ${CT_INDEX_BUILDING:-0}" >> order\n'
         for name, body in {
-                "quick": say, "slow": say + "sleep 4\n", "last": say, "reads": say + "test -f built\n",
+                "quick": say, **{f"nice{i}": "nice >> order\n" for i in (1, 2, 3)}, "slow": say + "sleep 4\n", "last": say, "reads": say + "test -f built\n",
                 "unlisted": say + "test -f built\n", "bad": say + "echo 'FAIL: by design'; exit 3\n",
                 "litters": say + "touch litter\n", "restamps": say + "echo x >> index.html\n",
                 "build": "sleep 1; echo stamped > index.html; touch built; echo built >> order\n",
@@ -69,6 +69,10 @@ def main():
         check("a script that needed the index and was not listed runs again after it, and is named",
               rc == 0 and order == ["unlisted 1", "built", "unlisted 0"]
               and "tests/unlisted.sh failed without the index and passes with it" in out, f"{order}\n{out}")
+        rc, out, order = go(["nice1", "nice2"], ["nice3"], jobs=1)
+        base = int(subprocess.run(["nice"], capture_output=True, text=True).stdout)
+        check("the first script of each list keeps its share of the cores, the others step back",
+              rc == 0 and sorted(order) == sorted([str(base), str(base), str(base + 5), "built"]), f"{order}\n{out}")
         rc, out, order = go(["bad"], [])
         check("one that fails both times fails the run", rc == 1 and order == ["bad 1", "built", "bad 0"], f"{order}\n{out}")
         rc, out, order = go(["quick"], ["reads"], build="nobuild")

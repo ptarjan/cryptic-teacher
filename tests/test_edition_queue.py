@@ -4496,7 +4496,7 @@ with open(lock_path, "a") as lk:
 check("a start waits while the tree moves, then runs", (True, 0), (blocked, waiting.wait(timeout=120)))
 # ci-part-end
 
-# ci-part: 2
+# ci-part: 7
 # ---- hot reload (tools/hot_reload.py): which pushes trigger it, and the drain
 import hot_reload as hr
 check("a tools/ change is code; puzzles, tests, docs are not",

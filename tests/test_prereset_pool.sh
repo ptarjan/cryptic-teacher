@@ -224,6 +224,28 @@ parts 3
 WAVE_WHAT=Annotate   # run_pool sets it in its subshell only; what is called outside one reads it
 out="" handled=0
 
+# Both halves of the re-plan cases (parts 1 and 3) use these.
+replan_pool() {  # replan_pool <tag>: run a reordering pool of 8, re-planning each second
+  : >"$EVENTS"
+  POOL_SYNC_SECS=${SYNC_SECS:-1} POOL_REPLANNED_US=0 handled=0
+  echo 2 >"$WIDTH_FILE"
+  rm -f "$WIDTH_FILE.one" "$WIDTH_FILE.zeroed" "$WIDTH_FILE.napped"
+  queue=(); for i in $(seq 1 "${POOL_N:-8}"); do queue+=("pooltest-$$-$1$i"); done
+  [ -z "${QUEUE_DUP:-}" ] || queue+=("pooltest-$$-$1$QUEUE_DUP")
+  at=0
+  out=$(run_pool "Annotate" "Annotate @ in @PATH@" 1 2>&1)
+}
+replan_verdict() {  # starts while a plan ran, launches over the width, ids not handled once
+  printf '%s\n' "$out" | awk '/^--- re-planning/ { inplan = 1 } /^--- pool of/ { inplan = 0 }
+       / started/ && inplan { during++ } END { print (during > 0) }' | tr '\n' ' '
+  awk '$1 == "width" { w = $2 }
+       $1 == "start" { inflight++; if (inflight > w) over++; s[$2]++ }
+       $1 == "end" { inflight-- }
+       $1 == "ok" || $1 == "fail" { h[$2]++ }
+       END { bad = 0; for (i in s) if (s[i] != 1) bad++; for (i in h) if (h[i] != 1) bad++
+             print over + 0, length(h), bad }' "$EVENTS"
+}
+
 if part 0; then
 ids=()
 for i in $(seq 1 16); do ids+=("pooltest-$$-$i"); done
@@ -368,26 +390,6 @@ grep -q '^ALERT' "$EVENTS" && { echo "FAIL alert raised: $(grep '^ALERT' "$EVENT
 # A slow re-plan runs in the background: runs go on starting at the width in
 # force while it works, never past it, and its order (here reversed) is taken
 # for what is still unlaunched when it lands.
-replan_pool() {  # replan_pool <tag>: run a reordering pool of 8, re-planning each second
-  : >"$EVENTS"
-  POOL_SYNC_SECS=${SYNC_SECS:-1} POOL_REPLANNED_US=0 handled=0
-  echo 2 >"$WIDTH_FILE"
-  rm -f "$WIDTH_FILE.one" "$WIDTH_FILE.zeroed" "$WIDTH_FILE.napped"
-  queue=(); for i in $(seq 1 "${POOL_N:-8}"); do queue+=("pooltest-$$-$1$i"); done
-  [ -z "${QUEUE_DUP:-}" ] || queue+=("pooltest-$$-$1$QUEUE_DUP")
-  at=0
-  out=$(run_pool "Annotate" "Annotate @ in @PATH@" 1 2>&1)
-}
-replan_verdict() {  # starts while a plan ran, launches over the width, ids not handled once
-  printf '%s\n' "$out" | awk '/^--- re-planning/ { inplan = 1 } /^--- pool of/ { inplan = 0 }
-       / started/ && inplan { during++ } END { print (during > 0) }' | tr '\n' ' '
-  awk '$1 == "width" { w = $2 }
-       $1 == "start" { inflight++; if (inflight > w) over++; s[$2]++ }
-       $1 == "end" { inflight-- }
-       $1 == "ok" || $1 == "fail" { h[$2]++ }
-       END { bad = 0; for (i in s) if (s[i] != 1) bad++; for (i in h) if (h[i] != 1) bad++
-             print over + 0, length(h), bad }' "$EVENTS"
-}
 PLAN_UNTIL_START=1 PLAN_REVERSE=1 POOL_PLAN_SECS=60 POOL_PLAN_POLL=0.1 replan_pool s
 check "a slow re-plan: runs start while it works, within the width, each id once" \
   "1 0 8 0" "$(replan_verdict)"
@@ -423,6 +425,9 @@ starts_after_fail() {  # runs started after $1 failed, before the next width rea
 SYNC_SECS=0 PLAN_UNTIL_REFILL=1 FAIL_ID="pooltest-$$-f3" POOL_PLAN_SECS=30 POOL_PLAN_POLL=0.1 replan_pool f
 check "a failure mid re-plan: the pool keeps filling its slots" 1 \
   "$(( $(starts_after_fail "pooltest-$$-f3") > 0 ))"
+fi  # part
+
+if part 3; then
 # A re-plan that hangs is killed at POOL_PLAN_SECS (5: a run lasts up to 0.9s and
 # the pool looks every 0.1s, so runs end and start inside the window however
 # loaded the runner), everything under it too, and the queue keeps its order.
