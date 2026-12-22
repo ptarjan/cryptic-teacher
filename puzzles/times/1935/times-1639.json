@@ -61,7 +61,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -328,14 +329,51 @@
    },
    "length": 4,
    "clue": {
-    "text": "I should make dreamer girl of this French",
+    "text": "I should make a girl of this Frenchman",
     "enumeration": "4"
    },
    "solution": "RENE",
-   "annotationWithheld": {
-    "why": "Held as 'I should make dreamer girl of this French': 'dreamer' is a stray word run in from 21 across, and the page has no scan to read the true wording from.",
-    "clue": "I should make dreamer girl of this French",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this Frenchman",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "should make",
+       "at": 2,
+       "note": "the one speaking would complete a longer word, so taking that piece away again leaves what is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "girl",
+       "at": 16,
+       "gives": "IRENE",
+       "note": "Irene is a girl's name"
+      },
+      {
+       "words": "I",
+       "at": 0,
+       "gives": "I",
+       "note": "I is taken as the letter itself"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone threatens to turn a man from France into a young woman.",
+     "walkthrough": "The clue works backwards: adding 'I' to the answer would produce the girl, so it has to be removed from her name.",
+     "definitionFit": "It is a common French man's name, as in the philosopher Descartes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "I"
+    }
    }
   },
   {
@@ -580,14 +618,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Not the work of",
+    "text": "Not the work of Burns",
     "enumeration": "5"
    },
    "solution": "ARSON",
-   "annotationWithheld": {
-    "why": "Held as 'Not the work of', which is cut short: the words after 'of' are missing, there is no scan, and nothing left defines the answer.",
-    "clue": "Not the work of",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the work of Burns",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the work of Burns",
+       "at": 0,
+       "note": "Burns looks like the Scottish poet, but someone who burns things may be guilty of a crime"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scholar rules out Robert Burns as the author of some verses.",
+     "walkthrough": "Burns is the Scottish poet Robert Burns on the surface. The clue denies that he wrote it, while hinting that burning is just what is involved.",
+     "definitionFit": "It is the crime of setting fire to property, so it is the work of one who burns and not of the poet."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Burns"
+    }
    }
   },
   {
@@ -961,14 +1022,50 @@
    },
    "length": 5,
    "clue": {
-    "text": "This place offers an pilferer alternative to finality",
+    "text": "This place offers an indefinite alternative to finality",
     "enumeration": "5"
    },
    "solution": "ENDOR",
-   "annotationWithheld": {
-    "why": "Held as 'This place offers an pilferer alternative to finality': 'pilferer' is a stray word run in from 9 across, and the page has no scan to read the true wording from.",
-    "clue": "This place offers an pilferer alternative to finality",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 44,
+       "note": "one piece is attached to another, so it is joined on to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "finality",
+       "at": 47,
+       "gives": "END",
+       "note": "finality is the state of being at an end"
+      },
+      {
+       "words": "an indefinite alternative",
+       "at": 18,
+       "gives": "OR",
+       "note": "the word or introduces an alternative without saying which is chosen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somewhere leaves you a vague way out instead of a definite conclusion.",
+     "walkthrough": "'alternative' is not a word for a choice here but the little word that introduces one. The place is in the Bible, where Saul consulted a witch.",
+     "definitionFit": "It is the biblical village where King Saul went to consult a medium."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "alternative"
+    }
    }
   },
   {
@@ -1118,14 +1215,50 @@
    },
    "length": 4,
    "clue": {
-    "text": "Those who are born after this are re",
+    "text": "Those who are born after this are refractory",
     "enumeration": "4"
    },
    "solution": "STUB",
-   "annotationWithheld": {
-    "why": "Held as 'Those who are born after this are re', which is cut short: the last word breaks off after 're', and there is no scan to supply the rest.",
-    "clue": "Those who are born after this are re",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Those who are",
+       "at": 0,
+       "note": "the people meant are the longer word that results when a piece is joined on, so that piece has to come off"
+      },
+      {
+       "text": "after this are",
+       "at": 19,
+       "note": "something comes after what is wanted, so what follows must be taken away to leave it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "refractory",
+       "at": 34,
+       "gives": "STUBBORN",
+       "note": "refractory means stubborn or unmanageable"
+      },
+      {
+       "words": "born",
+       "at": 14,
+       "gives": "BORN",
+       "note": "born is used as the word itself"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Children who arrive later than a certain date turn out to be difficult.",
+     "walkthrough": "The clue has no definition, as Times clues of the 1930s allowed. It says what the answer would become with 'born' placed after it, so work back from 'refractory'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "born"
+    }
    }
   },
   {
