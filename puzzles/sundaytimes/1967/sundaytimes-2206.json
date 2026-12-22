@@ -52,7 +52,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -470,14 +471,46 @@
    },
    "length": 7,
    "clue": {
-    "text": "They are plainly Russian but though they may be mounted.",
+    "text": "They are plainly Russian but sound as though they may be mounted.",
     "enumeration": "7"
    },
    "solution": "STEPPES",
-   "annotationWithheld": {
-    "why": "Held as 'They are plainly Russian but though they may be mounted': the words after 'but' are lost (something like 'sound as'), so the homophone of STEPS has no indicator.",
-    "clue": "They are plainly Russian but though they may be mounted.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are plainly Russian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "STEPPES",
+     "indicators": [
+      {
+       "text": "sound as though",
+       "at": 29,
+       "note": "this says the match is one of sound and not of spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "they may be mounted",
+       "at": 45,
+       "gives": "STEPS",
+       "note": "steps are stairs, which a person can mount, meaning climb"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people are obviously from Russia, but from the noise they could be on horseback.",
+     "walkthrough": "'Plainly' looks like 'obviously', but it is a pun on plains, and 'mounted' has nothing to do with horses.",
+     "definitionFit": "These are the vast, treeless grasslands of Russia, so they are plains in the geographical sense."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "plainly"
+    }
    }
   },
   {

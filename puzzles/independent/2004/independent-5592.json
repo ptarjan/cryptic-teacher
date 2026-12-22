@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -927,14 +928,62 @@
    },
    "length": 6,
    "clue": {
-    "text": "Keen expressions of disapproval raised in A &",
+    "text": "Keen expressions of disapproval raised in A & E",
     "enumeration": "6"
    },
    "solution": "ASTUTE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Keen expressions of disapproval raised in A &' is cut short: the wordplay A + rev(TUTS) + E needs a final E ('A & E'), missing from the held text, and no scan or web source gives it.",
-    "clue": "Keen expressions of disapproval raised in A &",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 39,
+       "note": "in tells you that one piece sits between the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A & E",
+       "at": 42,
+       "gives": "AE",
+       "note": "the two letters are used just as they stand; A & E is the accident and emergency department of a British hospital"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "raised",
+         "at": 32,
+         "note": "raised means lifted up, so in a down clue the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "expressions of disapproval",
+         "at": 5,
+         "gives": "TUTS",
+         "note": "tuts are the clicking noises people make when they disapprove"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Eager patients grumble loudly in the hospital's emergency department.",
+     "walkthrough": "'Keen' reads as eager on the surface, but it is meant in the sense of sharp.",
+     "definitionFit": "A keen mind is a sharp, shrewd one that sees quickly where advantage lies."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Keen"
+    }
    }
   },
   {

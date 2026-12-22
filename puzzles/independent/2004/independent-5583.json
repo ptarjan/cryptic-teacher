@@ -30,11 +30,17 @@
     "answer": "WINDUP",
     "sure": 97,
     "flag": false
+   },
+   "3-down": {
+    "answer": "STERN",
+    "sure": 98,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -309,13 +315,31 @@
    },
    "length": 5,
    "clue": {
-    "text": "Demanding bow? Quite"
+    "text": "Demanding bow? Quite the opposite"
    },
    "solution": "STERN",
-   "annotationWithheld": {
-    "why": "Held as 'Demanding bow? Quite' with no enumeration: cut short. It probably went on 'the opposite' or similar (a stern is the opposite of a bow), and those words are missing.",
-    "clue": "Demanding bow? Quite",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Demanding",
+      "at": 0,
+      "meaning": "strict and severe, like a hard teacher"
+     },
+     {
+      "text": "bow? Quite the opposite",
+      "at": 10,
+      "meaning": "the bow is the front of a ship, so the other end is wanted"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Bow' looks like bending from the waist before a demanding ruler, but it is the front part of a ship.",
+     "definitionFit": "One sense is severe or strict; the other is the rear of a ship, the end furthest from the bow."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bow"
+    }
    }
   },
   {
@@ -1182,15 +1206,69 @@
    },
    "length": 9,
    "clue": {
-    "text": "Dramatist about to fill",
+    "text": "Dramatist about to fill gaps after concession",
     "enumeration": "9",
     "countFrom": "grid"
    },
    "solution": "SOPHOCLES",
-   "annotationWithheld": {
-    "why": "Held as 'Dramatist about to fill (9)': cut short. C (about) would fill SOPHOLES (SOP + HOLES), but the words giving those letters are missing.",
-    "clue": "Dramatist about to fill",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dramatist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 29,
+       "note": "after tells you that what was named earlier in the clue follows what comes next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "concession",
+       "at": 35,
+       "gives": "SOP",
+       "note": "a sop is something given to keep a person quiet or satisfied"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "to fill",
+         "at": 16,
+         "note": "to fill something is to go inside it, so one piece goes into another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gaps",
+         "at": 24,
+         "gives": "HOLES",
+         "note": "holes are gaps"
+        },
+        {
+         "words": "about",
+         "at": 10,
+         "gives": "C",
+         "note": "C is short for circa, Latin for about, used with dates"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A playwright gives way to his producer and gets ready to patch up a script.",
+     "walkthrough": "'About to' looks like 'on the point of', but the two words do separate jobs.",
+     "definitionFit": "He was an ancient Greek writer of tragedies, the author of Antigone and Oedipus the King."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
