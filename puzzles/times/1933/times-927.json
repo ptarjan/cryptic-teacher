@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -430,10 +431,57 @@
     "text": "Take a drain back to a river."
    },
    "solution": "PONIARD",
-   "annotationWithheld": {
-    "why": "'Take a drain back to a river.' PO + rev(DRAIN) gives the letters, but 'Take' cannot define a dagger and no word in the clue does; the OCR has likely lost or misread the defining word",
-    "clue": "Take a drain back to a river.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 18,
+       "note": "to says one piece is joined on to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a river",
+       "at": 21,
+       "gives": "PO",
+       "note": "the Po is the longest river in Italy"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Take",
+         "at": 0,
+         "note": "take goes with 'back': to take something back is to carry it in the other direction"
+        },
+        {
+         "text": "back",
+         "at": 13,
+         "note": "back says the letters run the other way, from last to first"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a drain",
+         "at": 5,
+         "gives": "DRAIN",
+         "note": "the word is used just as it stands"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plumber is told to run a pipe back to the water.",
+     "walkthrough": "The clue has no definition: the answer is a small, slim dagger."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drain"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -933,9 +934,9 @@
    },
    "solution": "DETAIL",
    "annotationWithheld": {
-    "why": "Clue as held reads 'How the' nigger 2123 Was upset.': OCR has garbled it and merged it with the next clue, so its wordplay for DETAIL cannot be recovered.",
+    "why": "The scan shows the whole clue, running on to 'might refer to the queue': it depends on a racial slur and on mock-dialect for 'the tail', so it is not suitable to teach from.",
     "clue": "How the' nigger 2123 Was upset.",
-    "recheck": "the page scan is now shown"
+    "answer": "DETAIL"
    }
   },
   {
@@ -950,10 +951,32 @@
     "text": "Was upset."
    },
    "solution": "WASTES",
-   "annotationWithheld": {
-    "why": "Clue as held reads 'Was upset.', the same tail OCR merged into 22-down; 'upset' would have to be both the reversal sign and the SET it turns, so the clue looks cut short.",
-    "clue": "Was upset.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Was",
+       "at": 0
+      },
+      {
+       "words": "upset",
+       "at": 4,
+       "gives": "TES",
+       "note": "split the word into 'up' and 'set': in a down answer, 'set' written upwards"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody had taken bad news hard.",
+     "walkthrough": "The clue has no definition; the whole trick is that 'upset' can be read as an instruction about the word 'set'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "upset"
+    }
    }
   },
   {

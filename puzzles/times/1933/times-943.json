@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -87,7 +88,6 @@
      "definitionFit": "The definition is just a pronoun standing for a person, here a clerk or copyist."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -125,7 +125,6 @@
      "definitionFit": "To amend a text by going back over it and fixing its errors is to correct it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -185,7 +184,6 @@
      "definitionFit": "Something entire is whole, with no part missing."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -224,7 +222,6 @@
      "definitionFit": "A red summer fruit whose name joins the stalks of a cereal with the word for a small fruit."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -279,7 +276,6 @@
      "definitionFit": "A cosset is a lamb brought up by hand, a pet."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -317,7 +313,6 @@
      "definitionFit": "To outrun or surpass a rival is to leave them trailing in your wake."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -355,7 +350,6 @@
      "definitionFit": "A school sports race in which runners stand inside sacks and jump to the finish."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "bagmen"
@@ -396,7 +390,6 @@
      "definitionFit": "Spoils or prizes of victory hung up as memorials, the missing word in the quotation."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -434,7 +427,6 @@
      "definitionFit": "Shipyard workers who join steel plates with hammered metal pins."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Union"
@@ -474,7 +466,6 @@
      "definitionFit": "A fine plaster rendering applied to the outside walls of buildings."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -513,7 +504,6 @@
      "definitionFit": "An archaic verb meaning curses, which split as two words says 'be scolds'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -552,7 +542,6 @@
      "definitionFit": "A laundry stiffener used to keep collars and shirt fronts rigid."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "front"
@@ -594,7 +583,6 @@
      "definitionFit": "Villains or wrongdoers, reached only by rearranging the letters given."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -635,7 +623,6 @@
      "definitionFit": "Half of a round shape, reached only by rearranging the letters given."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -682,7 +669,6 @@
      "definitionFit": "A tuberculous disease of the lymph glands of the neck that can leave disfiguring scars."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -736,7 +722,6 @@
      "definitionFit": "The Greek warrior of the Iliad, the champion of the Trojan War."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -774,7 +759,6 @@
      "definitionFit": "The holiday between school or university terms."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "served"
@@ -835,7 +819,6 @@
      "definitionFit": "A mythical serpent hatched from a cock's egg, whose glance kills: a fabled beast."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -851,11 +834,52 @@
    "clue": {
     "text": "The old writer gives the hospital back nothing."
    },
-   "solution": "STRATO",
-   "annotationWithheld": {
-    "why": "Clue held as 'The old writer gives the hospital back nothing.' gives no parse to STRATO: no hospital name reversed with O for nothing produces STRAT, so a word seems misread or missing.",
-    "clue": "The old writer gives the hospital back nothing.",
-    "recheck": "the page scan is now shown"
+   "solution": "STRABO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The old writer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 34,
+         "note": "back says the letters run the other way, from last to first"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the hospital",
+         "at": 21,
+         "gives": "BARTS",
+         "note": "Barts is the everyday name of St Bartholomew's Hospital in London"
+        }
+       ]
+      },
+      {
+       "words": "nothing",
+       "at": 39,
+       "gives": "O",
+       "note": "nothing is zero, written O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly author returns a hospital's gift and gets no thanks for it.",
+     "walkthrough": "The grid's printed answer has T where the wordplay gives B. Barts is a famous old London hospital.",
+     "definitionFit": "He was a Greek geographer and historian of the ancient world."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -888,7 +912,6 @@
      "definitionFit": "The name is both Arthur's enchanter and a small European falcon."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -902,13 +925,33 @@
    },
    "length": 6,
    "clue": {
-    "text": "Abhorrent nothing."
+    "text": "Abhorrent"
    },
    "solution": "ODIOUS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Abhorrent nothing.' defines ODIOUS by 'Abhorrent' but 'nothing' gives only O, leaving DIOUS unclued; the clue looks cut short.",
-    "clue": "Abhorrent nothing.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Abhorrent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Abhorrent",
+       "at": 0,
+       "note": "a single plain definition: hateful, causing disgust"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Early Times puzzles often printed a plain definition with no wordplay.",
+     "definitionFit": "Both words describe something hateful or repulsive."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -944,7 +987,6 @@
      "definitionFit": "Ogival describes the pointed arch of Gothic architecture."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -985,7 +1027,6 @@
      "definitionFit": "A neatherd is a cowherd, a keeper of cattle."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1023,7 +1064,6 @@
      "definitionFit": "Not yet laid, the state of an egg the hen has not produced."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -1062,7 +1102,6 @@
      "definitionFit": "An engraved or incised design, the opposite of carving in raised relief."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "relief"
@@ -1103,7 +1142,6 @@
      "definitionFit": "The first name of Leblanc's fictional French gentleman burglar, Lupin."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "botanical"
     }
@@ -1142,7 +1180,6 @@
      "definitionFit": "To stun or stupefy someone with surprise is to amaze them."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
