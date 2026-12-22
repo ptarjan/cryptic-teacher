@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -296,9 +297,9 @@
    },
    "solution": "EVADE",
    "annotationWithheld": {
-    "why": "Clue held as 'Dodge (5)': a bare definition with no wordplay or cryptic reading, likely cut short in the OCR, and no scan to restore it",
+    "why": "The scan prints just 'Dodge (5)', as held: a bare one-word definition with no wordplay, no second definition and no cryptic reading to explain",
     "clue": "Dodge",
-    "recheck": "the page scan is now shown"
+    "answer": "EVADE"
    }
   },
   {
@@ -1219,14 +1220,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "How: Miss Laurie ding ?",
+    "text": "How Miss Laurie looked at her wedding?",
     "enumeration": "8"
    },
    "solution": "ANIMATED",
-   "annotationWithheld": {
-    "why": "Clue held as 'How: Miss Laurie ding ?': 'ding' is an OCR garble of the key word of a pun on Annie Laurie, and with no scan its printed form cannot be restored",
-    "clue": "How: Miss Laurie ding ?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How Miss Laurie looked at her wedding?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How Miss Laurie looked at her wedding?",
+       "at": 0,
+       "note": "Miss Laurie is the girl of the old Scottish song; say her first name, then a word for having taken a partner, and you hear a word for lively"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Guests recall how a bride appeared on her big day.",
+     "walkthrough": "'Annie Laurie' is a traditional Scottish love song. The pun works by ear, since the spelling has one N and no E.",
+     "definitionFit": "A happy bride looks lively and full of spirit, and the word also puns on Annie having found a husband."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "looked"
+    }
    }
   }
  ]

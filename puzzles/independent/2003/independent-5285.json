@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1120,15 +1121,61 @@
    },
    "length": 6,
    "clue": {
-    "text": "Soldier, leader of revolutionaries in",
+    "text": "Soldier, leader of revolutionaries in American state",
     "enumeration": "6",
     "countFrom": "grid"
    },
    "solution": "MARINE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Soldier, leader of revolutionaries in (6)': the word after 'in' (the container) is missing from the OCR and no source was found.",
-    "clue": "Soldier, leader of revolutionaries in",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soldier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 35,
+       "note": "in puts one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "American state",
+       "at": 38,
+       "gives": "MAINE",
+       "note": "the state in the far north-east of the USA"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader of",
+         "at": 9,
+         "note": "the leader of a word is the letter at its head"
+        }
+       ],
+       "parts": [
+        {
+         "words": "revolutionaries",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A military man heads an uprising somewhere in the USA.",
+     "walkthrough": "The comma separates the definition from the rest, so the soldier is not himself the 'leader'.",
+     "definitionFit": "He belongs to a force trained to fight on land and at sea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leader"
+    }
    }
   },
   {
