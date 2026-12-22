@@ -22,10 +22,53 @@
   "partial": [
    "21-across",
    "3-down"
-  ]
+  ],
+  "looked": {
+   "1-across": {
+    "answer": "PLAYWITHFIRE",
+    "sure": 97,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "FALL",
+    "sure": 72,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "RETREAT",
+    "sure": 96,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "PRECIPITATION",
+    "sure": 97,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "CHOW",
+    "sure": 97,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "CAUTION",
+    "sure": 96,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "TRUE",
+    "sure": 93,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "TWAIN",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -37,7 +80,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "How to give a spirited performance in \"Live long\"",
+    "text": "How to give a spirited performance in \"Live Dangerously\"",
     "enumeration": "4,4,4",
     "separators": [
      {
@@ -51,10 +94,29 @@
     ]
    },
    "solution": "PLAYWITHFIRE",
-   "annotationWithheld": {
-    "why": "Held as 'How to give a spirited performance in \"Live long\"'. The first part defines the answer, but 'in \"Live long\"' does not, so the second half of the clue looks misread and the printed words are missing.",
-    "clue": "How to give a spirited performance in \"Live long\"",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How to give a spirited performance",
+      "at": 0,
+      "meaning": "an actor or musician with passion and energy is said to have a blaze inside, so this describes performing in that style"
+     },
+     {
+      "text": "Live Dangerously",
+      "at": 39,
+      "meaning": "an idiom for taking foolish risks, like a child with matches"
+     }
+    ],
+    "explanation": {
+     "surface": "An actor is told how to put real energy into a show called 'Live Dangerously'.",
+     "walkthrough": "The quotation marks and capitals make the last two words look like the title of a show, but they are simply a second meaning.",
+     "definitionFit": "Performing passionately is the literal reading, and courting danger by taking foolish risks is the idiom."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "performance"
+    }
    }
   },
   {
@@ -127,14 +189,38 @@
    },
    "length": 4,
    "clue": {
-    "text": "Over and above the first The rain",
+    "text": "Over and above the first sixteen letters",
     "enumeration": "4"
    },
    "solution": "ATOP",
-   "annotationWithheld": {
-    "why": "Held as 'Over and above the first The rain'. 'The rain' is a stray copy of the opening of 9-across, and the rest of the wordplay after 'the first' may be missing.",
-    "clue": "Over and above the first The rain",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Over and above",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A TO P",
+     "parts": [
+      {
+       "words": "the first sixteen letters",
+       "at": 15,
+       "note": "P is the sixteenth letter of the alphabet, so this is the stretch from its start as far as there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has received more than the sixteen letters that arrived first in the post.",
+     "walkthrough": "'Letters' suggests correspondence; count through the alphabet instead.",
+     "definitionFit": "Something resting on the summit of a thing is over it and above it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "letters"
+    }
    }
   },
   {
@@ -163,14 +249,58 @@
    },
    "length": 7,
    "clue": {
-    "text": "Flying, they can get in Place to buy ringside to america",
+    "text": "Flying, they can get in to America",
     "enumeration": "7"
    },
    "solution": "TOUCANS",
-   "annotationWithheld": {
-    "why": "Held as 'Flying, they can get in Place to buy ringside to america'. 'Place to buy ringside' is stray text from elsewhere on the page with no job here; CAN in TO US works without it, but the printed clue is not available to confirm.",
-    "clue": "Flying, they can get in Place to buy ringside to america",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flying, they",
+      "at": 0,
+      "note": "'they' stands for the plural creatures wanted, seen on the wing"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to",
+       "at": 24
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "get in",
+         "at": 17,
+         "note": "to get in is to enter, so one piece goes inside what surrounds it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "America",
+         "at": 27,
+         "gives": "US",
+         "note": "US is the abbreviation for the United States"
+        },
+        {
+         "words": "can",
+         "at": 13
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Travellers who go by plane are able to enter the United States.",
+     "walkthrough": "'Flying' suggests airline passengers, but these travellers have wings of their own. The definition is loose: it says only that they fly.",
+     "definitionFit": "These are big-billed tropical birds, so 'they' may well be seen in the air."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Flying"
+    }
    }
   },
   {
@@ -217,14 +347,32 @@
    },
    "length": 7,
    "clue": {
-    "text": "Safe home from the motorcyclist's cocktail flight",
+    "text": "Safe home from the flight",
     "enumeration": "7"
    },
    "solution": "RETREAT",
-   "annotationWithheld": {
-    "why": "Held as 'Safe home from the motorcyclist's cocktail flight'. 'motorcyclist's cocktail' is stray text (it describes a sidecar) with no job here, so the printed clue is not available to confirm.",
-    "clue": "Safe home from the motorcyclist's cocktail flight",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Safe home",
+      "at": 0,
+      "meaning": "a refuge or quiet place where someone can withdraw from the world"
+     },
+     {
+      "text": "flight",
+      "at": 19,
+      "meaning": "the act of running away, as an army does when it falls back"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone has arrived home safely after a journey by air.",
+     "walkthrough": "'Flight' looks like a plane trip, but here it is the noun from 'flee'.",
+     "definitionFit": "A refuge is a secure place to stay, and an army's withdrawal is a flight from the enemy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flight"
+    }
    }
   },
   {
@@ -546,14 +694,50 @@
    },
    "length": 4,
    "clue": {
-    "text": "Tailing the man again flight to this location",
+    "text": "Tailing the man again to this location",
     "enumeration": "4"
    },
    "solution": "HERE",
-   "annotationWithheld": {
-    "why": "Held as 'Tailing the man again flight to this location'. 'flight' is a stray word, apparently printed for 6-down, and has no job here; HE + RE works without it, but the printed clue is not available to confirm.",
-    "clue": "Tailing the man again flight to this location",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to this location",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Tailing",
+       "at": 0,
+       "note": "tailing means following behind, so one piece comes after another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the man",
+       "at": 8,
+       "gives": "HE",
+       "note": "he is the pronoun for a man"
+      },
+      {
+       "words": "again",
+       "at": 16,
+       "gives": "RE",
+       "note": "re- is a prefix meaning again, as in 'rewrite'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A detective is once more following a suspect to a particular spot.",
+     "walkthrough": "'Tailing' suggests a detective shadowing a suspect, but it only sets the order of the pieces.",
+     "definitionFit": "In 'come to this location', the last three words can be replaced by one adverb for the place where the speaker is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tailing"
+    }
    }
   },
   {
@@ -876,14 +1060,60 @@
    },
    "length": 7,
    "clue": {
-    "text": "After he won, mark both again: an also-ran",
+    "text": "After he won, lost again: an also-ran",
     "enumeration": "7"
    },
    "solution": "NOWHERE",
-   "annotationWithheld": {
-    "why": "Held as 'After he won, mark both again: an also-ran'. 'mark both' is a stray copy of 24-across, standing where the anagram signal for HE WON should be; that word is missing.",
-    "clue": "After he won, mark both again: an also-ran",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an also-ran",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "after means later in line, so one piece comes behind another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "lost",
+         "at": 14,
+         "note": "lost can mean astray or confused, so the letters lose their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "he won",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "words": "again",
+       "at": 19,
+       "gives": "RE",
+       "note": "re- is a prefix meaning again, as in 'rewrite'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A competitor who had one victory was beaten next time and finished among the unplaced.",
+     "walkthrough": "'Lost again' reads as one phrase about a second defeat; split it, because the two words do separate jobs.",
+     "definitionFit": "In racing slang, a horse that finishes unplaced, out of the running, is said to come in there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lost"
+    }
    }
   },
   {
@@ -1183,14 +1413,52 @@
    },
    "length": 4,
    "clue": {
-    "text": "Get a fellow if girl",
+    "text": "Producing a fellow if I get a girl",
     "enumeration": "4"
    },
    "solution": "FIFI",
-   "annotationWithheld": {
-    "why": "Held as 'Get a fellow if girl'. The wordplay gives F (fellow) and IF but nothing for the last letter, so a word, probably 'I', is missing between 'if' and 'girl'.",
-    "clue": "Get a fellow if girl",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a girl",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Producing",
+       "at": 0,
+       "note": "producing means bringing forward, so the pieces are set out one after another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a fellow",
+       "at": 10,
+       "gives": "F",
+       "note": "F is the abbreviation for fellow, as in the letters after a scholar's name"
+      },
+      {
+       "words": "if",
+       "at": 19
+      },
+      {
+       "words": "I",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone promises to turn up with a man, provided they are given a girl in exchange.",
+     "walkthrough": "The girl is just a female first name, a French pet form of Josephine.",
+     "definitionFit": "This is a woman's name, French in origin, so the clue defines it only by example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fellow"
+    }
    }
   },
   {
