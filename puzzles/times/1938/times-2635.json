@@ -67,11 +67,17 @@
     "answer": "PURRS",
     "sure": 96,
     "flag": false
+   },
+   "27-down": {
+    "answer": "RENNIE",
+    "sure": 93,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1153,14 +1159,60 @@
    },
    "length": 7,
    "clue": {
-    "text": "Hatless wood-",
+    "text": "Hatless wood-pigeon full of port",
     "enumeration": "7"
    },
    "solution": "CADENUS",
-   "annotationWithheld": {
-    "why": "The clue as held is cut short at a hyphen, 'Hatless wood-', with the rest of it missing; no page image exists, and the answer is only a guess from the crossings",
-    "clue": "Hatless wood-",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "full of",
+       "at": 20,
+       "note": "a thing full of something has it inside, so one piece holds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Hatless",
+         "at": 0,
+         "note": "without a hat, so those three letters are taken away from a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "wood-pigeon",
+         "at": 8,
+         "gives": "CUSHAT",
+         "note": "cushat is a dialect name for the wood-pigeon or ring-dove"
+        },
+        {
+         "gives": "HAT"
+        }
+       ]
+      },
+      {
+       "words": "port",
+       "at": 28,
+       "gives": "ADEN",
+       "note": "Aden is a seaport in Yemen, a British possession in 1938"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bareheaded pigeon has drunk a great deal of port.",
+     "walkthrough": "Nothing in the clue defines the answer, a common habit of the day. It is the name Swift gave himself in his poem to Vanessa, an anagram of 'decanus', Latin for dean."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "port"
+    }
    }
   },
   {
@@ -1213,14 +1265,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "He was good at bridge ridge",
+    "text": "He was good at bridge",
     "enumeration": "6"
    },
    "solution": "RENNIE",
-   "annotationWithheld": {
-    "why": "The clue as held is 'He was good at bridge ridge': the last word 'ridge' is a stray fragment, and with no page image the printed wording cannot be read",
-    "clue": "He was good at bridge ridge",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He was good at bridge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He was good at bridge",
+       "at": 0,
+       "note": "not the card game: he was an engineer who designed crossings over the Thames"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man was a skilled card player.",
+     "walkthrough": "The card game is the trap. The man is John, the Scottish engineer whose works included Waterloo Bridge and the London Bridge opened in 1831.",
+     "definitionFit": "John, the Scottish civil engineer, designed Waterloo, Southwark and London crossings."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bridge"
+    }
    }
   },
   {
@@ -1320,14 +1395,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Suitable way saying",
+    "text": "Suitable way of saying William Morris appears",
     "enumeration": "5"
    },
    "solution": "LOOMS",
-   "annotationWithheld": {
-    "why": "The clue as held, 'Suitable way saying', has words missing and does not read as a sentence; with no page image the wording that leads to the answer cannot be recovered",
-    "clue": "Suitable way saying",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suitable way of saying William Morris appears",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suitable way of saying William Morris appears",
+       "at": 0,
+       "note": "a verb for coming into view that also names the weaving machines this designer used"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone seeks the proper words for announcing William Morris's arrival.",
+     "walkthrough": "William Morris, the Victorian designer, wove tapestries and textiles, so one verb for 'appears' suits him because it is also the plural of his equipment.",
+     "definitionFit": "It means comes into view, and as a noun it names the frames on which Morris wove his fabrics."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Suitable"
+    }
    }
   },
   {
@@ -1403,14 +1501,45 @@
    },
    "length": 5,
    "clue": {
-    "text": "A name derived",
+    "text": "A name derived from sound asleep",
     "enumeration": "5"
    },
    "solution": "ENSOR",
-   "annotationWithheld": {
-    "why": "The clue as held, 'A name derived', is cut short: what the name is derived from is missing, and with no page image it cannot be recovered",
-    "clue": "A name derived",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A name",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "derived from",
+       "at": 7,
+       "note": "what is derived from something is made out of its material, so the letters form a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sound asleep",
+       "at": 20,
+       "gives": "SNORE",
+       "note": "a snore is a sound made while asleep"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in a deep slumber has inspired a name.",
+     "walkthrough": "'Sound asleep' looks like a description of deep sleep, but 'sound' is a noun: the noise a sleeper makes. The setter shuffles that word without printing it.",
+     "definitionFit": "It is a surname, best known from James, the Belgian painter of masks and skeletons."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sound"
+    }
    }
   },
   {

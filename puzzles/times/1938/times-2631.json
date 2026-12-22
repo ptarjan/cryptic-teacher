@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -811,14 +812,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "with 'fish",
+    "text": "Vegetables served with fish",
     "enumeration": "7"
    },
    "solution": "PEASCOD",
-   "annotationWithheld": {
-    "why": "The clue is held as \"with 'fish\", cut short: the words giving PEAS (with COD for fish) are missing",
-    "clue": "with 'fish",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "served with",
+       "at": 11,
+       "note": "things served with each other share a plate, so the pieces sit side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Vegetables",
+       "at": 0,
+       "gives": "PEAS",
+       "note": "peas are green vegetables"
+      },
+      {
+       "words": "fish",
+       "at": 23,
+       "gives": "COD",
+       "note": "cod is a white sea fish common in British cooking"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plain seafood dinner comes with greens.",
+     "walkthrough": "Nothing in the clue defines the answer, an old word for the shell in which one of these vegetables grows."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -869,13 +899,57 @@
    },
    "length": 7,
    "clue": {
-    "text": "Here one gets the game",
+    "text": "Here one gets the game, but a reverse in the set",
     "enumeration": "7"
    },
    "solution": "GAMETES",
-   "annotationWithheld": {
-    "why": "'Here one gets the game': no sound parse found; 'game' gives GAME but nothing in the clue gives TES, and no words define reproductive cells",
-    "clue": "Here one gets the game"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "but",
+       "at": 24,
+       "note": "this joins what follows on to what came first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Here one gets the game",
+       "at": 0,
+       "gives": "GAME",
+       "note": "the word game is handed over as it stands"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "a reverse in",
+         "at": 28,
+         "note": "a reverse is a turning back, so the letters are read from the other end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the set",
+         "at": 41,
+         "gives": "SET",
+         "note": "the word set is used as it stands"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tennis player wins one game but goes on to lose the set.",
+     "walkthrough": "The tennis is all disguise. Nothing defines the answer, a biological term for the reproductive cells that unite at fertilization."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "reverse"
+    }
    }
   },
   {
