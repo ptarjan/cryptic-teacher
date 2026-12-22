@@ -43,7 +43,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1341,14 +1342,61 @@
    },
    "length": 9,
    "clue": {
-    "text": "twin seats of Irish kings",
+    "text": "Flourish of brass is new in twin seats of Irish kings",
     "enumeration": "9"
    },
    "solution": "TARANTARA",
-   "annotationWithheld": {
-    "why": "Held as 'twin seats of Irish kings', starting in lower case: the opening words, with the definition (a trumpet sound), are missing. The wordplay seems to be TARA twice joined by N.",
-    "clue": "twin seats of Irish kings",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flourish of brass",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "in means inside, so one piece goes within the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "twin",
+         "at": 28,
+         "note": "twins come as a matching pair, so the piece is written two times"
+        }
+       ],
+       "parts": [
+        {
+         "words": "seats of Irish kings",
+         "at": 33,
+         "gives": "TARA",
+         "note": "Tara, a hill in County Meath, was the seat of the High Kings of Ireland"
+        }
+       ]
+      },
+      {
+       "words": "new",
+       "at": 21,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Royal thrones in Ireland have fresh metal decoration.",
+     "walkthrough": "'Brass' suggests ornamental metalwork; think instead of the section of an orchestra.",
+     "definitionFit": "It imitates the sound of a trumpet or bugle fanfare."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "brass"
+    }
    }
   },
   {
