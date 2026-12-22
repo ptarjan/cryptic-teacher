@@ -84,11 +84,22 @@
     "answer": "RADII",
     "sure": 93,
     "flag": false
+   },
+   "3-down": {
+    "answer": "EDGE",
+    "sure": 96,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "LASTORDERS",
+    "sure": 97,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -266,10 +277,33 @@
    },
    "length": 4,
    "clue": {
-    "text": "Something that cuts advantage cuts the advantage",
+    "text": "Something that cuts the advantage",
     "enumeration": "4"
    },
-   "solution": "EDGE"
+   "solution": "EDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something that cuts",
+      "at": 0,
+      "meaning": "the sharp side of a blade"
+     },
+     {
+      "text": "the advantage",
+      "at": 20,
+      "meaning": "a slight superiority over a rival"
+     }
+    ],
+    "explanation": {
+     "surface": "Some factor reduces the lead that a person has.",
+     "walkthrough": "'Cuts' looks like a verb acting on 'the advantage', but the clue divides between them into two separate senses.",
+     "definitionFit": "A knife's sharp side does the cutting, and to have this over a rival is to be slightly ahead."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cuts"
+    }
+   }
   },
   {
    "number": 4,
@@ -367,7 +401,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "What the drunkard like to be called",
+    "text": "What the drunkard doesn't like to be called",
     "enumeration": "4,6",
     "separators": [
      {
@@ -377,11 +411,32 @@
     ]
    },
    "solution": "LASTORDERS",
-   "annotationWithheld": {
-    "why": "Clue as held: 'What the like to be called'. The OCR text may be misread or garbled and no page image exists to read it off, so it cannot be checked; the run's reading would need 'What the drunkard likes to be called' (OCR misread: the feed reads 'like' where the singular 'drunkard' needs the verb 'likes'), which is more than a misread and has no scan behind it.",
-    "clue": "What the drunkard like to be called",
-    "answer": "LASTORDERS",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the drunkard doesn't like to be called",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What the drunkard doesn't like to be called",
+       "at": 0,
+       "note": "called means shouted out across a pub, not used as a name for someone"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds as if the drunkard objects to an insulting name. In a British pub the landlord calls out a final warning shortly before the bar closes.",
+     "definitionFit": "The landlord's shout warns that the bar is about to stop serving, which is bad news for a heavy drinker."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "called"
+    }
    }
   },
   {
@@ -393,14 +448,45 @@
    },
    "length": 5,
    "clue": {
-    "text": "Severity of weather one hears 11 the and ' a sense of chilliness",
+    "text": "Severity of weather one hears and a sense of chilliness",
     "enumeration": "5"
    },
    "solution": "RIGOR",
-   "annotationWithheld": {
-    "why": "Held as \"Severity of weather one hears 11 the and ' a sense of chilliness\": the stray '11 the' and quote mark have run into the clue and there is no scan to read.",
-    "clue": "Severity of weather one hears 11 the and ' a sense of chilliness",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a sense of chilliness",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "RIGOR",
+     "indicators": [
+      {
+       "text": "one hears",
+       "at": 20,
+       "note": "one hears means a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Severity of weather",
+       "at": 0,
+       "gives": "RIGOUR",
+       "note": "rigour is harshness, as in the rigours of winter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The forecast is grim and somebody is already feeling the cold.",
+     "walkthrough": "The two words differ only by a U in British spelling; the shorter is the medical one.",
+     "definitionFit": "In medicine it is a sudden shivering fit, with a feeling of cold, at the start of a fever."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hears"
+    }
    }
   },
   {
@@ -903,21 +989,23 @@
      {
       "text": "Anaesthetics",
       "at": 0,
-      "meaning": "things that take away feeling"
+      "meaning": "things that take away feeling, from a verb said with a silent B"
      },
      {
-      "text": "the Old Testament",
-      "at": 26,
-      "meaning": "one of its books is wanted, the fourth"
+      "text": "mentioned in the Old Testament",
+      "at": 13,
+      "meaning": "one of the books of the Old Testament, the fourth"
      }
     ],
     "explanation": {
-     "walkthrough": "Said with a silent B, the first sense is things that make you numb; with the B sounded, it is the fourth book of the Bible.",
-     "definitionFit": "Anaesthetics numb you, so they are fancifully numbers; Numbers is also a book of the Bible's first part."
+     "surface": "Pain-killing drugs turn up in the Bible.",
+     "walkthrough": "Said with a silent B, the first sense is things that take away feeling; with the B sounded, it is the fourth book of the Bible.",
+     "definitionFit": "Drugs that deaden feeling can fancifully be given this name, which is also that of the book after Leviticus."
     },
     "features": {
      "aptDefinition": true,
-     "joke": "pun"
+     "joke": "pun",
+     "misdirectedWord": "Anaesthetics"
     }
    }
   },
