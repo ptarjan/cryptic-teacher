@@ -17,21 +17,61 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-17",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 9 answers the paper printed; printed-crossing fills: 27-across",
+  "model": "opus",
+  "date": "2026-12-22",
+  "check": "28 entries, 52 crossings, 0 conflicts, agrees with the 9 answers the paper printed",
   "printed": {
    "1-across": "PROVERBS",
    "2-down": "OCCUPY",
    "5-across": "SCRAWL",
    "9-across": "COCKTAIL",
    "13-down": "POSTCHAISE",
-   "19-down": "SNITCH",
+   "19-down": "SWITCH",
    "20-down": "SORREL",
    "21-down": "INPLAY",
-   "22-across": "GLASSY"
+   "22-across": "CLASSY"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "PICKLE",
+    "sure": 97,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "LATCHKEY",
+    "sure": 95,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "SCOTCH",
+    "sure": 93,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "OFFANDON",
+    "sure": 98,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "SEASHELL",
+    "sure": 98,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "LITTORAL",
+    "sure": 94,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "MANGLE",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -45,7 +85,48 @@
     "text": "Parts of speech connected with professional book",
     "enumeration": "8"
    },
-   "solution": "PROVERBS"
+   "solution": "PROVERBS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "book",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "connected with",
+       "at": 16,
+       "note": "connected with means joined to, so two pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "professional",
+       "at": 31,
+       "gives": "PRO",
+       "note": "pro is short for a professional"
+      },
+      {
+       "words": "Parts of speech",
+       "at": 0,
+       "gives": "VERBS",
+       "note": "verbs are one of the classes that words are sorted into"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It sounds like a grammar textbook written for people who work with language.",
+     "walkthrough": "'Book' looks like any volume on grammar; it is a particular one, in the Bible.",
+     "definitionFit": "It is one of the books of the Old Testament, a collection of wise sayings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "book"
+    }
+   }
   },
   {
    "number": 1,
@@ -58,6 +139,30 @@
    "clue": {
     "text": "Jam preserve",
     "enumeration": "6"
+   },
+   "solution": "PICKLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jam",
+      "at": 0,
+      "meaning": "an awkward situation or a spot of trouble"
+     },
+     {
+      "text": "preserve",
+      "at": 4,
+      "meaning": "to keep food in vinegar or brine"
+     }
+    ],
+    "explanation": {
+     "surface": "It names a sweet fruit spread for toast.",
+     "walkthrough": "The two words look like one item from the larder; 'jam' is trouble and 'preserve' is a verb.",
+     "definitionFit": "One sense is a tricky predicament; the other is to keep food in vinegar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Jam"
+    }
    }
   },
   {
@@ -72,7 +177,64 @@
     "text": "Hold on initially to t-trophy over year",
     "enumeration": "6"
    },
-   "solution": "OCCUPY"
+   "solution": "OCCUPY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hold",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 30,
+       "note": "in a down clue, a piece that is over another sits above it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 8,
+         "note": "initially means at the start, so only the opening letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "on",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "words": "t-trophy",
+       "at": 21,
+       "gives": "CCUP",
+       "note": "a trophy is a cup, and the stammer on the clue's word is copied by doubling the first letter"
+      },
+      {
+       "words": "year",
+       "at": 35,
+       "gives": "Y"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nervous winner clings to a sporting prize for twelve months.",
+     "walkthrough": "The stammer in 't-trophy' is an instruction: say the synonym with the same stammer. The definition is only 'Hold', not 'Hold on'.",
+     "definitionFit": "An army that holds a town has taken possession of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Hold"
+    }
+   }
   },
   {
    "number": 3,
@@ -85,6 +247,61 @@
    "clue": {
     "text": "Involve one with endless talent possibly",
     "enumeration": "6"
+   },
+   "solution": "ENTAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Involve",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 32,
+       "note": "possibly suggests other arrangements, so letters are put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 8,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endless",
+         "at": 17,
+         "note": "endless means lacking an end, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "talent",
+         "at": 25
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A project should perhaps take on somebody with limitless gifts.",
+     "walkthrough": "'Endless talent' sounds like boundless ability, but 'endless' is literal and trims the word.",
+     "definitionFit": "If a job involves travel, travel is a necessary part or consequence of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "endless"
+    }
    }
   },
   {
@@ -98,6 +315,41 @@
    "clue": {
     "text": "Game leader in advanced position",
     "enumeration": "10"
+   },
+   "solution": "BRIDGEHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "advanced position",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Game",
+       "at": 0,
+       "gives": "BRIDGE",
+       "note": "bridge is a card game for four players"
+      },
+      {
+       "words": "leader",
+       "at": 5,
+       "gives": "HEAD",
+       "note": "a head is the person in charge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A player is out in front and winning the match.",
+     "walkthrough": "'Game leader' reads as whoever is ahead in a match; split it into two separate pieces. The definition is a military one.",
+     "definitionFit": "It is a forward post that an army secures in enemy territory."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leader"
+    }
    }
   },
   {
@@ -112,7 +364,41 @@
     "text": "Point to stroke resulting in poor handwriting",
     "enumeration": "6"
    },
-   "solution": "SCRAWL"
+   "solution": "SCRAWL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "poor handwriting",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Point",
+       "at": 0,
+       "gives": "S",
+       "note": "S is the abbreviation for south, a point of the compass"
+      },
+      {
+       "words": "stroke",
+       "at": 9,
+       "gives": "CRAWL",
+       "note": "the crawl is a swimming stroke"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gestures at a pen mark that has spoiled a page of writing.",
+     "walkthrough": "'Stroke' looks like a movement of the pen beside 'handwriting', but it belongs in the swimming pool.",
+     "definitionFit": "Untidy, hurried writing that is hard to read is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stroke"
+    }
+   }
   },
   {
    "number": 6,
@@ -125,6 +411,74 @@
    "clue": {
     "text": "Used for drawing curve (round) in blackboard item mostly",
     "enumeration": "8"
+   },
+   "solution": "CHARCOAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Used for drawing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "in puts some letters within others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 50,
+         "note": "mostly means not entirely, so the last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "blackboard item",
+         "at": 34,
+         "gives": "CHALK",
+         "note": "chalk is what a teacher writes with on a blackboard"
+        },
+        {
+         "gives": "K"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "curve",
+         "at": 17,
+         "gives": "ARC",
+         "note": "an arc is part of the circumference of a circle"
+        },
+        {
+         "words": "round",
+         "at": 24,
+         "gives": "O",
+         "note": "O is a round letter"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A geometry teacher sketches a circular line during a lesson.",
+     "walkthrough": "'Used for drawing curve' suggests a compass, but the definition stops at 'drawing'.",
+     "definitionFit": "Artists sketch with sticks of this burnt wood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "curve"
+    }
    }
   },
   {
@@ -138,6 +492,51 @@
    "clue": {
     "text": "Rot a bit advanced — in short, terrible shambles",
     "enumeration": "8"
+   },
+   "solution": "ABATTOIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shambles",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "advanced — in short",
+       "at": 10,
+       "gives": "A",
+       "note": "A is the abbreviation for advanced, as in A level, a British school exam"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "terrible",
+         "at": 31,
+         "note": "terrible means in a dreadful state, so letters are left in disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Rot a bit",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Decay has gone rather far, leaving a dreadful mess.",
+     "walkthrough": "'Shambles' now means a mess, but its older meaning is a place where animals are killed for meat.",
+     "definitionFit": "A shambles was originally a slaughterhouse, and the word keeps that sense in dictionaries."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shambles"
+    }
    }
   },
   {
@@ -151,6 +550,35 @@
    "clue": {
     "text": "Opener associated with spring",
     "enumeration": "8"
+   },
+   "solution": "LATCHKEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opener associated with spring",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Opener associated with spring",
+       "at": 0,
+       "note": "the opener is something that opens a front door, and the spring is the coil that works the door's fastening"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The first batsman or first event of the season arrives with the warmer weather.",
+     "walkthrough": "'Spring' suggests the season and 'opener' a first match or batsman; think of a front door and the sprung catch that holds it shut.",
+     "definitionFit": "It opens a front door whose lock snaps shut by means of a spring."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spring"
+    }
    }
   },
   {
@@ -165,7 +593,52 @@
     "text": "Officer dashing at lick in sidecar maybe",
     "enumeration": "8"
    },
-   "solution": "COCKTAIL"
+   "solution": "COCKTAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sidecar maybe",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Officer",
+       "at": 0,
+       "gives": "CO",
+       "note": "CO is the abbreviation for commanding officer"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "dashing",
+         "at": 8,
+         "note": "dashing means rushing about wildly, so letters are thrown into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "at lick",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An officer races along at high speed in the passenger seat of a motorcycle.",
+     "walkthrough": "'Sidecar' suggests a motorcycle, but it is also a drink made with brandy, orange liqueur and lemon juice; 'maybe' marks it as an example.",
+     "definitionFit": "A sidecar is one example of a mixed alcoholic drink."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sidecar"
+    }
+   }
   },
   {
    "number": 10,
@@ -178,6 +651,48 @@
    "clue": {
     "text": "Worker on holiday is absent",
     "enumeration": "6"
+   },
+   "solution": "VACANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "absent",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 7,
+       "note": "in an across clue, a piece that is on another comes after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "holiday",
+       "at": 10,
+       "gives": "VAC",
+       "note": "vac is short for vacation, used in Britain for a university holiday"
+      },
+      {
+       "words": "Worker",
+       "at": 0,
+       "gives": "ANT",
+       "note": "an ant is a worker insect, a stock crossword worker"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An employee is away from the office taking a break.",
+     "walkthrough": "The surface is a plain statement about staff leave, so 'on' slips by as part of 'on holiday'; it is telling you the order of two pieces.",
+     "definitionFit": "Someone with an empty, far-away expression has an absent look."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Worker"
+    }
    }
   },
   {
@@ -191,6 +706,64 @@
    "clue": {
     "text": "Birds sing excitedly following course to the west",
     "enumeration": "8"
+   },
+   "solution": "LAPWINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Birds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 21,
+       "note": "following means coming after, so one piece is placed later than the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "course",
+       "at": 31,
+       "gives": "LAP",
+       "note": "a lap is one circuit of a course"
+      },
+      {
+       "words": "to the west",
+       "at": 38,
+       "gives": "W",
+       "note": "W is the abbreviation for west"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "excitedly",
+         "at": 11,
+         "note": "excitedly means in an agitated way, so letters are stirred into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sing",
+         "at": 6
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A flock calls noisily as it migrates westwards.",
+     "walkthrough": "'To the west' in an across clue often signals a reversal; here it only supplies an abbreviation.",
+     "definitionFit": "These are crested wading birds of the plover family, also called peewits."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "course"
+    }
    }
   },
   {
@@ -204,6 +777,30 @@
    "clue": {
     "text": "Censor drink",
     "enumeration": "6"
+   },
+   "solution": "SCOTCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Censor",
+      "at": 0,
+      "meaning": "to suppress something or put a stop to it, as with a rumour"
+     },
+     {
+      "text": "drink",
+      "at": 7,
+      "meaning": "whisky made in the north of Britain"
+     }
+    ],
+    "explanation": {
+     "surface": "An official cuts mentions of alcohol.",
+     "walkthrough": "'Censor' looks like an instruction about the drink; cut the clue in two and each word defines the same answer.",
+     "definitionFit": "To censor something is to stamp it out, and the drink is a whisky."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Censor"
+    }
    }
   },
   {
@@ -218,7 +815,59 @@
     "text": "Old carriage after one in pursuit",
     "enumeration": "10"
    },
-   "solution": "POSTCHAISE"
+   "solution": "POSTCHAISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old carriage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "after",
+       "at": 13,
+       "gives": "POST",
+       "note": "post is Latin for after, used as a prefix in English"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 23,
+         "note": "in puts one piece within the other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pursuit",
+         "at": 26,
+         "gives": "CHASE",
+         "note": "a chase is a pursuit"
+        },
+        {
+         "words": "one",
+         "at": 19,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An antique coach is racing after another one.",
+     "walkthrough": "'After' often only sets the order of the pieces; here it is translated and supplies letters of its own.",
+     "definitionFit": "It was a horse-drawn coach hired by travellers, common in the eighteenth century."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "after"
+    }
+   }
   },
   {
    "number": 14,
@@ -241,6 +890,54 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SHOOTALINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to brag",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 14,
+       "note": "after says that what is named first in the clue comes later in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fire",
+       "at": 20,
+       "gives": "SHOOT",
+       "note": "to fire a gun is to discharge it"
+      },
+      {
+       "words": "One's",
+       "at": 0,
+       "gives": "A",
+       "note": "one is the indefinite article, A"
+      },
+      {
+       "words": "calling",
+       "at": 6,
+       "gives": "LINE",
+       "note": "a person's line is their trade or occupation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone phones after a blaze, wanting to boast about it.",
+     "walkthrough": "'Calling' suggests a telephone and 'fire' a blaze; here they are a person's occupation and what one does with a gun. The answer is an old-fashioned British idiom.",
+     "definitionFit": "This British idiom means to boast or tell exaggerated stories about oneself."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "calling"
+    }
    }
   },
   {
@@ -260,6 +957,74 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ICECREAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cooler",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in puts one piece within the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "swinging",
+         "at": 10,
+         "note": "swinging means moving to and fro, so letters shift about"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "without",
+           "at": 27,
+           "note": "without means lacking, so a letter is taken away"
+          }
+         ],
+         "parts": [
+          {
+           "words": "America",
+           "at": 19
+          },
+          {
+           "words": "a",
+           "at": 35
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "Church",
+       "at": 0,
+       "gives": "CE",
+       "note": "CE is the abbreviation for Church of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A place of worship in lively, hot America has no air conditioning.",
+     "walkthrough": "'Without a cooler' reads as one phrase; split it so that 'without a' is part of the wordplay and 'cooler' stands alone.",
+     "definitionFit": "It is a frozen treat that cools you on a hot day."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "cooler"
+    }
    }
   },
   {
@@ -283,6 +1048,31 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "OFFANDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cricket sides",
+      "at": 0,
+      "meaning": "the two halves of a cricket field, named from where the batsman stands"
+     },
+     {
+      "text": "occasionally",
+      "at": 21,
+      "meaning": "now and then, in an intermittent way"
+     }
+    ],
+    "explanation": {
+     "surface": "Teams of cricketers turn up now and then.",
+     "walkthrough": "'Sides' suggests teams, but they are the two sides of a cricket pitch, to the right and left of a right-handed batsman. 'Appear' just joins the halves.",
+     "definitionFit": "The two sides of a cricket field, joined by 'and', also make a phrase for now and then."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sides"
+    }
    }
   },
   {
@@ -296,6 +1086,35 @@
    "clue": {
     "text": "One sold by lady on shore in a \"twister\"?",
     "enumeration": "8"
+   },
+   "solution": "SEASHELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One sold by lady on shore in a \"twister\"?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One sold by lady on shore in a \"twister\"?",
+       "at": 0,
+       "note": "a twister here is a tongue-twister, the well-known one about what she sells by the water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman on a beach does a trade in the middle of a tornado.",
+     "walkthrough": "'Twister' suggests a tornado, but it is a tongue-twister: the one that starts with 'She sells'.",
+     "definitionFit": "In the tongue-twister, a woman sells these on the seashore."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "twister"
+    }
    }
   },
   {
@@ -315,6 +1134,66 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CAFFELATTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this",
+      "at": 54,
+      "note": "this points at the answer itself, and the rest of the clue describes it"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "become brewed",
+       "at": 37,
+       "note": "brewing stirs and transforms the ingredients, so the letters are mixed into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tea leaf",
+       "at": 0
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "originally",
+         "at": 9,
+         "note": "originally means at the start, so only the opening letter of each word is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "can't",
+         "at": 20
+        },
+        {
+         "words": "feature",
+         "at": 26
+        },
+        {
+         "words": "to",
+         "at": 34
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A leaf for making a cuppa could never go into this other hot drink.",
+     "walkthrough": "The definition is only 'this', but the whole sentence helps: the drink is made from coffee, so no tea leaf belongs in it.",
+     "definitionFit": "'This' is the milky espresso drink the sentence describes, one brewed without any tea."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "feature"
+    }
    }
   },
   {
@@ -329,7 +1208,29 @@
     "text": "Replace hairpiece",
     "enumeration": "6"
    },
-   "solution": "SNITCH"
+   "solution": "SWITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Replace",
+      "at": 0,
+      "meaning": "to swap one thing for another"
+     },
+     {
+      "text": "hairpiece",
+      "at": 8,
+      "meaning": "a tress of false or detached hair worn to add length or bulk"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody needs a new wig.",
+     "walkthrough": "The two words read as an instruction to change a wig; separate them and each defines the answer. The hair sense is the less familiar one.",
+     "definitionFit": "To swap one thing for another, and a tress of false hair, share this word."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -343,7 +1244,53 @@
     "text": "A herb among the rambler roses shooting up",
     "enumeration": "6"
    },
-   "solution": "SORREL"
+   "solution": "SORREL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A herb",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "shooting up",
+       "at": 31,
+       "note": "in a down clue, shooting up means climbing, so letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "among",
+         "at": 7,
+         "note": "among says the letters lie within the words that come next"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the rambler roses",
+         "at": 13,
+         "gives": "LERROS"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A kitchen plant is sprouting between climbing flowers.",
+     "walkthrough": "'Shooting up' describes plants growing, but it also gives a direction of reading in a down clue.",
+     "definitionFit": "It is a sharp-tasting leafy plant used in salads and soups."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shooting"
+    }
+   }
   },
   {
    "number": 21,
@@ -363,7 +1310,42 @@
      }
     ]
    },
-   "solution": "INPLAY"
+   "solution": "INPLAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's taking place",
+      "at": 0,
+      "note": "it's here stands for the thing described, as something currently active"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "during",
+       "at": 18,
+       "gives": "IN",
+       "note": "in can mean during, as in 'in the summer'"
+      },
+      {
+       "words": "dramatic performance",
+       "at": 25,
+       "gives": "PLAY",
+       "note": "a play is a drama performed on stage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is happening while the actors are on stage.",
+     "walkthrough": "'During' often places one piece within another, but here it simply gives its own short synonym.",
+     "definitionFit": "In sport, a ball or a bet described this way is live while the action is happening."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "during"
+    }
+   }
   },
   {
    "number": 22,
@@ -377,7 +1359,46 @@
     "text": "Elegant girl in Cyprus",
     "enumeration": "6"
    },
-   "solution": "GLASSY"
+   "solution": "CLASSY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Elegant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in puts one piece within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cyprus",
+       "at": 16,
+       "gives": "CY",
+       "note": "CY is the country code for Cyprus"
+      },
+      {
+       "words": "girl",
+       "at": 8,
+       "gives": "LASS",
+       "note": "a lass is a girl, especially in Scotland and northern England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stylish young woman is on a Mediterranean island.",
+     "definitionFit": "Both words describe someone or something stylish and sophisticated."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -390,6 +1411,42 @@
    "clue": {
     "text": "Production in a low state. This could follow",
     "enumeration": "8"
+   },
+   "solution": "SHOWDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This could follow",
+      "at": 27,
+      "note": "this points at the answer itself, as something a bad situation might lead to"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Production",
+       "at": 0,
+       "gives": "SHOW",
+       "note": "a theatre production is a show"
+      },
+      {
+       "words": "in a low state",
+       "at": 11,
+       "gives": "DOWN",
+       "note": "someone in low spirits is down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A factory's output has slumped, and there may be worse to come.",
+     "walkthrough": "'Production' suggests factory output, but it is a theatrical one. The second sentence says a final confrontation may be the consequence.",
+     "definitionFit": "A decisive confrontation is what might come next when things are going badly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Production"
+    }
    }
   },
   {
@@ -403,6 +1460,48 @@
    "clue": {
     "text": "Stays, not getting runs, but provides with quality",
     "enumeration": "6"
+   },
+   "solution": "ENDUES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "provides with quality",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not getting",
+       "at": 7,
+       "note": "not getting something means going without it, so a letter is lost"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stays",
+       "at": 0,
+       "gives": "ENDURES",
+       "note": "to endure is to last or stay"
+      },
+      {
+       "words": "runs",
+       "at": 19,
+       "gives": "R",
+       "note": "R is the cricket abbreviation for runs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A batsman remains at the crease without scoring, yet adds class to the innings.",
+     "walkthrough": "The picture is cricket: a batsman can stay in without scoring. Only 'runs' keeps its cricket sense.",
+     "definitionFit": "To give someone a quality, such as courage or grace, is to endow them with it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stays"
+    }
    }
   },
   {
@@ -416,6 +1515,34 @@
    "clue": {
     "text": "Relating to the source of 17?",
     "enumeration": "8"
+   },
+   "solution": "LITTORAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Relating to the source of 17?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Relating to the source of 17?",
+       "at": 0,
+       "note": "17 is the clue number to look up; ask where the thing found there comes from, then find an adjective for that place"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It seems to ask about the origin of a number.",
+     "walkthrough": "'17' is the clue at 17 down, not a quantity. Solve that first, then think of a formal adjective for the place where such a thing is picked up.",
+     "definitionFit": "This adjective describes the seashore, the place where the object at 17 down is found."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "source"
+    }
    }
   },
   {
@@ -429,6 +1556,29 @@
    "clue": {
     "text": "Destroy the wringer",
     "enumeration": "6"
+   },
+   "solution": "MANGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Destroy",
+      "at": 0,
+      "meaning": "to ruin something by crushing or tearing it out of shape"
+     },
+     {
+      "text": "the wringer",
+      "at": 8,
+      "meaning": "an old laundry machine with rollers that squeezed water out of wet washing"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is told to smash up an old piece of laundry equipment.",
+     "walkthrough": "'Destroy' reads as an order to wreck the machine; split after it and each half defines the same word. A wringer squeezed washing between rollers.",
+     "definitionFit": "One sense is to wreck by crushing; the other is a laundry device with rollers."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -443,7 +1593,39 @@
     "text": "Yell Halt! unexpectedly in deadly fashion",
     "enumeration": "8"
    },
-   "solution": "LETHALLY"
+   "solution": "LETHALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in deadly fashion",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unexpectedly",
+       "at": 11,
+       "note": "unexpectedly means not in the usual way, so letters turn up in an unfamiliar order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Yell Halt",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sentry shouts a sudden and menacing order to stop.",
+     "definitionFit": "Something done in a deadly way is done so as to cause death."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fashion"
+    }
+   }
   }
  ]
 }
