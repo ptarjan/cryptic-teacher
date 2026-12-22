@@ -780,12 +780,13 @@ def history_of(rows):
             j += 1
         day_rows = rows[i:j]
         for _, pid, sols, pairs in day_rows:
+            # fsum: the same whatever order the sets give, so two builds of one corpus rate alike to the last bit.
             a = [-math.log((seen.get(s, 0) + 1) / (n_all + 1)) for s in sols]
             p = [-math.log1p(paired.get(k, 0) * PAIRING_SCALE / n_defined) for k in pairs] \
                 if n_defined else []
             out[pid] = {
-                "answer_novelty": sum(a) / len(a) if a and n_all >= HISTORY_FLOOR else None,
-                "pairing_novelty": sum(p) / len(p) if p and n_defined >= HISTORY_FLOOR else None}
+                "answer_novelty": math.fsum(a) / len(a) if a and n_all >= HISTORY_FLOOR else None,
+                "pairing_novelty": math.fsum(p) / len(p) if p and n_defined >= HISTORY_FLOOR else None}
         # A day's puzzles are added only after all of them are scored, so no
         # puzzle counts one printed the same day.
         for _, _, sols, pairs in day_rows:

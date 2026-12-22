@@ -137,6 +137,8 @@ assert(/CB_KEY="\$HANDED" CB_PATH='~\/handed-index\.tar' bash tools\/bg_job\.sh 
   /CB_POLL=\d+ CB_KEY="\$HANDED" CB_PATH='~\/handed-index\.tar' bash tools\/cache_bg\.sh bg restore handed\n/.test(testShards) &&
   pagesJob.includes("CB_PATH='~/handed-index.tar' bash tools/cache_bg.sh bg restore handed\n"),
   "the smoke job saves the index where the shards look for it, and they give up waiting in the end");
+assert(smokeJob.includes('CT_INDEX_HAND="$HOME/handed-index.tar" bash tools/ci_corpus_index.sh') && smokeJob.includes("bash tools/bg_job.sh wait pack-index || fails+=("),
+  "an index the smoke job cannot pack fails that job");
 // The smoke job builds no pages and leaves out the checks that read them (onPages,
 // tools/smoke/harness.js); the pages job runs those. One without the other drops checks in silence.
 assert(/CT_SMOKE_PART: app\n/.test(smokeJob) && !/CT_SMOKE_PART=/.test(smokeJob),

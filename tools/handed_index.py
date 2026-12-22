@@ -11,8 +11,11 @@ not come or does not fit. Every one of them built the same index before, 20 to 3
 TAR holds what the build wrote and not the ~111,000 shims, which both sides restore from the deploy's cache. The
 two restores may bring different ones (a deploy can save between them), so a shim is in TAR unless
 tools/shim_record.py's record vouches for it by size and time, and `take` holds every other shim of the index
-to that record: one that is missing, or not the very file the build hashed, refuses the whole index.
+to that record. One whose size or time is another's is judged by its bytes: the same hash is the same shim, saved by
+another deploy. One that is missing, or older than its puzzle, is written here as the build would, and has to
+come out with the build's hash. Any that does not refuses the whole index (as more than REMAKE_MAX of them do, unread).
 """
+import hashlib
 import json
 import os
 import shutil
@@ -29,6 +32,10 @@ ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = "handed-index.json"
 #: What `--reindex` and the glossary build write beside the shims, from the repo's root.
 WHOLE = ("abbreviations.js", "puzzles/index.json", f"puzzles/{shim_record.RECORD}")
+
+
+#: More shims than this to hash or write means a restore that brought next to nothing: a build of its own is as quick.
+REMAKE_MAX = 2000
 
 
 class Unfit(Exception):
@@ -56,6 +63,33 @@ def vouched(record, name, sig):
     return isinstance(known, list) and known[1:] == sig
 
 
+def written(names):
+    """{shim name: the text the index build writes for it} from this checkout's puzzle files; one of no puzzle is left out."""
+    import fetch_puzzle
+    import puzzle_paths
+    out = {}
+    for name in names:
+        path = puzzle_paths.find(name.removesuffix(".js"))
+        if path and path.exists():
+            out[name] = fetch_puzzle.shim_text(path, fetch_puzzle.read_puzzle_view(path))
+    return out
+
+
+def mended(folder, record, here, other, make):
+    """({name: text or None}, [names]) of the shims `other`, which the record does not vouch for here: the text to write
+    for one that has to be made (`make`), None for one that is the build's but for its time; and those that are neither."""
+    def same(name, data):
+        known = record.get(name)
+        return isinstance(known, list) and len(data) == known[1] and hashlib.md5(data).hexdigest()[:8] == known[0]
+
+    if len(other) > REMAKE_MAX:
+        return {}, other
+    mend = {n: None for n in other if n in here and same(n, (folder / n).read_bytes())}
+    if left := [n for n in other if n not in mend]:
+        mend.update((n, text) for n, text in make(left).items() if same(n, text.encode("utf-8")))
+    return mend, [n for n in other if n not in mend]
+
+
 def pack(tar, root=ROOT):
     folder = root / "puzzles"
     prune_shims.prune(folder)
@@ -73,7 +107,7 @@ def pack(tar, root=ROOT):
     print(f"handed index: packed {len(files)} file(s), {len(loose)} of them shims, {tar.stat().st_size / 1e6:.1f} MB")
 
 
-def take(tar, root=ROOT):
+def take(tar, root=ROOT, make=written):
     folder = root / "puzzles"
     with tempfile.TemporaryDirectory(dir=tar.parent) as tmp:
         new = Path(tmp)
@@ -91,12 +125,17 @@ def take(tar, root=ROOT):
             raise Unfit(f"{len(absent)} of its files are not in it, {min(absent)} for one")
         came, here, want = shims_on_disk(new / "puzzles"), shims_on_disk(folder), set(told["shims"])
         other = [n for n in want - came.keys() if n not in here or not vouched(record, n, here[n])]
+        mend, other = mended(folder, record, here, sorted(other), make)
         if other:
             raise Unfit(f"{len(other)} shim(s) here are not the ones it was built with, {min(other)} for one")
         # From here on it is put in place. A build that has to start over after this writes all of it again.
         shutil.rmtree(folder / "idx", ignore_errors=True)
         for name in here.keys() - want:
             (folder / name).unlink()
+        for name, text in mend.items():   # and at the recorded time, for the readers of the record
+            if text is not None:
+                (folder / name).write_text(text, encoding="utf-8")
+            os.utime(folder / name, (record[name][2],) * 2)
         for f in told["files"]:
             (root / f).parent.mkdir(parents=True, exist_ok=True)
             shutil.move(new / f, root / f)
@@ -107,7 +146,8 @@ def take(tar, root=ROOT):
         if f.startswith("puzzles/idx/") or f == "puzzles/index.json":
             os.utime(root / f, (now, now))
     print(f"handed index: took {len(told['files'])} file(s) built at {told['commit'][:11]}; "
-          f"{len(want - came.keys())} shims are the ones it was built with, {len(here.keys() - want)} removed")
+          f"{len(want - came.keys())} shims are the ones it was built with ({len(mend)} of another time here, "
+          f"{sum(t is not None for t in mend.values())} of them written again), {len(here.keys() - want)} removed")
 
 
 def main(argv):

@@ -9,6 +9,8 @@
 # `percentile` within 1 (the cut points make it exact for a monotone rank).
 import json
 import os
+import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -101,6 +103,28 @@ def check(index, label):
 
 
 check(synthetic(), "synthetic")
+# The files are compared byte for byte (tools/wait_for_deploy.py, the app's update check): the same index gives the same
+# ones in every process, whatever order its sets have, down to the clue families a row counts.
+SCRIPT = """import json, sys
+sys.path[:0] = ["tests", "tools"]
+import clue_types, index_idx
+fams = {}
+for name, t in clue_types.TYPES.items():
+    fams.setdefault(t["family"], name)
+index = json.load(sys.stdin)
+index["puzzles"][0]["famHits"] = hits = clue_types.family_hits({"entries": [{"annotation": {"type": list(fams.values())}}]})
+json.dump([index, index_idx.build(index), list(hits) == list(fams)], sys.stdout)"""
+
+
+def seeded(seed):
+    done = subprocess.run(["env", f"PYTHONHASHSEED={seed}", sys.executable, "-c", SCRIPT], input=json.dumps(synthetic()),
+                          capture_output=True, text=True, check=True)
+    return done.stdout
+
+
+outs = [seeded(seed) for seed in (1, 2, 3, 4)]
+assert len(set(outs)) == 1, "the index's files depend on the process's hash seed"
+assert json.loads(outs[0])[2] is True, "a puzzle's clue families are not in the order its clue names them"
 # the cut points give the percentile of every rated index
 cuts = ix.percentile_cuts(synthetic()["puzzles"])
 assert [ix.percentile(cuts, i) for i in (0.5, 1.5, 1.6, 2.5)] == [0, 50, 75, 100]

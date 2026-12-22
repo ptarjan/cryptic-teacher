@@ -10,6 +10,8 @@
 # packed path, is written as a shim, evaluated the way the app and the Node
 # harnesses evaluate one, and compared key for key with what Python says the
 # browser should hold.
+# Three slices (tests/_slices.py), each with every third puzzle of the sample.
+import _slices; _slices.start(__file__, globals(), slices=3)
 import copy
 import json
 import multiprocessing
@@ -24,6 +26,8 @@ import _path  # puts tools/ on sys.path
 import fetch_puzzle as fp
 
 STRIDE = 20
+#: This run's slice of the sample; slice 0 also has the made-up entries and the fixtures.
+SLICE, SLICES = (int(x) for x in os.environ["CI_SLICE"].split("/"))
 
 JS = r"""
 const fs = require("fs"), path = require("path");
@@ -93,13 +97,13 @@ def write_shims(out):
                {"number": "4", "direction": "across",
                 "position": {"x": 2, "y": 2}, "length": 1, "clue": {"text": "e", "enumeration": "1"}, "solution": "E"},
            ]}
-    cases = [(Path(f"puzzles/{odd['id']}.json"), odd)]
+    cases = [] if SLICE else [(Path(f"puzzles/{odd['id']}.json"), odd)]
     # The corpus is ~60k puzzles, more than CI's timeout allows at ~20 ms of
     # browser_puzzle each. The packer's branches depend on an entry's shape, which
     # every series repeats, so every STRIDE-th file (in sorted order, so the same
     # ones every run) stands for the rest.
     files = fp.puzzle_files()
-    cases += [(f, fp.read_puzzle_file(f)) for f in files[::STRIDE]]
+    cases += [(f, fp.read_puzzle_file(f)) for f in files[::STRIDE][SLICE::SLICES]]
 
     # The format fixtures (tools/fixtures/format-puzzles) join the corpus: a file
     # stores no name, series or derived annotation field, and browser_puzzle reads
@@ -127,7 +131,7 @@ def write_shims(out):
         sys.exit(1)
     # A fixture is a frozen copy of a corpus file: its shim takes that file's place
     # (shims are named by id), and one the corpus no longer holds is added.
-    cases = [fixed.pop(p["id"], (path, p)) for path, p in cases] + list(fixed.values())
+    cases = [(path, p) for path, p in cases if p["id"] not in fixed] + ([] if SLICE else list(fixed.values()))
     global CASES
     CASES = cases
     # The corpus is tens of thousands of puzzles at ~20 ms of browser_puzzle each, so

@@ -6,6 +6,9 @@
 # The browser draws a puzzle from its own file before the index has its row
 # (app-boot.js fastOpen) and reads this stamp instead of working the verdict out
 # again, so the two must come from the one rule, fetch_puzzle.puzzle_is_annotated.
+# Two slices (tests/_slices.py), each with every other puzzle of the sample.
+import _slices; _slices.start(__file__, globals(), slices=2)
+import os
 import sys
 from pathlib import Path
 
@@ -22,7 +25,8 @@ def main():
     # The re-annotation list stands still while this runs: its ~185 files are not statted again for every puzzle (16 s of 25).
     held = shape_queue.stamp()
     shape_queue.stamp = lambda: held
-    files = sorted(fp.puzzle_files())[::STRIDE]
+    mine, of = (int(x) for x in os.environ["CI_SLICE"].split("/"))
+    files = sorted(fp.puzzle_files())[::STRIDE][mine::of]
     bad = []
     seen = {True: 0, False: 0}
     for f in files:

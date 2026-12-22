@@ -382,6 +382,7 @@ jobs:
           node tools/smoke_run.js run "$RUNNER_TEMP/smoke" --cache "$passes" --shard ${{ matrix.half }}/${{ strategy.job-total }} --procs 4 --owed 8 --first "$RUNNER_TEMP/changed-puzzles" --deadline 420
           node tools/smoke_run.js report "$RUNNER_TEMP/smoke" --slices 4 --of $((4 * ${{ strategy.job-total }})) \
             --cache "$passes" --save "$HOME/smoke-push-${{ matrix.half }}.json" || fails+=("tools/smoke_test.js")
+          bash tools/bg_job.sh wait pack-index || fails+=("the index could not be packed for the other jobs")
           if [ "$(git status --porcelain)" != "$before" ]; then git status --short | head -20; fails+=("a test left the working tree dirty"); fi
           if [ "${#fails[@]}" -gt 0 ]; then
             echo "FAILED: ${#fails[@]}"; printf '  - %s\n' "${fails[@]}"; exit 1

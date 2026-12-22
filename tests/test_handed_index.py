@@ -6,6 +6,7 @@
 # Two made-up checkouts of one commit: one builds an index (files written by hand here) and packs it, the other takes
 # it (tools/handed_index.py). Then the wait for it (tools/cache_bg.sh, CB_POLL) against a stand-in for actions/cache,
 # and tools/ci_corpus_index.sh choosing between the two: it builds its own whenever the handed one is not taken.
+import hashlib
 import json
 import os
 import shutil
@@ -54,18 +55,18 @@ def built(root):
     """What an index build leaves: a-2's shim is new, a-1's and a-3's are vouched for by the record."""
     restored(root)
     put(root / "puzzles/a-2.js", "newer a-2")
-    size = len("old a-1")
-    put(root / "puzzles" / H.shim_record.RECORD, json.dumps({f"{n}.js": ["0" * 8, size, OLD] for n in ("a-1", "a-2", "a-3")}))
+    put(root / "puzzles" / H.shim_record.RECORD, json.dumps({f"{n}.js": [
+        hashlib.md5(f"old {n}".encode()).hexdigest()[:8], len("old a-1"), OLD] for n in ("a-1", "a-2", "a-3")}))
     put(root / "puzzles/index.json", json.dumps({"puzzles": [{"file": "a-1.js"}, {"file": "a-2.js"}], "unlisted": [{"file": "a-3.js"}]}))
     put(root / "puzzles/idx/head-live.json", "head")
     put(root / "puzzles/idx/part/1.json", "part")
     put(root / "abbreviations.js", "glossary")
 
 
-def taken(tar, root):
+def taken(tar, root, make=lambda names: {}):
     """Why `take` refused, or ""."""
     try:
-        H.take(tar, root)
+        H.take(tar, root, make)
         return ""
     except H.Unfit as err:
         return str(err)
@@ -84,7 +85,7 @@ def handing(tmp):
         restored(tmp / name)
         return tmp / name
 
-    two, moved, short, later = map(another, ("two", "moved", "short", "later"))
+    two, moved, short, later, again, older = map(another, ("two", "moved", "short", "later", "again", "older"))
     built(one)
     tar = tmp / "handed.tar"
     H.pack(tar, one)
@@ -99,13 +100,29 @@ def handing(tmp):
           {k for k in tree(two).keys() | tree(one).keys() if tree(two).get(k) != tree(one).get(k)})
     check("and it is newer than the sources", all((two / f).stat().st_mtime >= soon - 5 for f in ("puzzles/index.json", "puzzles/idx/head-live.json")))
 
-    def refused(name, root, tar, why):
+    # A deploy saved its shims between the two restores.
+    put(again / "puzzles/a-1.js", "old a-1", OLD + 60)
+    check("a shim of another time and the same bytes is the builder's", taken(tar, again) == "" and tree(again) == tree(one))
+    check("and has the recorded time from here on", (again / "puzzles/a-1.js").stat().st_mtime == OLD)
+    put(older / "puzzles/a-1.js", "older a-1", OLD - 60)
+    (older / "puzzles/a-3.js").unlink()
+    asked = []
+
+    def make(names):
+        asked.extend(names)
+        return {n: f"old {n[:-3]}" for n in names}
+
+    check("an older shim and a missing one are written here", taken(tar, older, make) == "" and tree(older) == tree(one), asked)
+    check("and no other is", asked == ["a-1.js", "a-3.js"], asked)
+
+    def refused(name, root, tar, why, make=lambda names: {}):
         before = tree(root)
-        said = taken(tar, root)
+        said = taken(tar, root, make)
         check(f"refused, and nothing touched: {name}", why in said and tree(root) == before, said)
 
     put(moved / "puzzles/a-3.js", "old a-X", OLD + 60)   # the restore brought another deploy's shims
     refused("a shim here is not the one it was built with", moved, tar, "1 shim(s) here are not the ones it was built with, a-3.js")
+    refused("one that is written here and comes out different", moved, tar, "a-3.js", lambda names: {n: "old a-Y" for n in names})
     (short / "puzzles/a-1.js").unlink()
     refused("a shim is missing here", short, tar, "a-1.js for one")
     git(later, "commit", "-qm", "two", "--allow-empty")
@@ -146,7 +163,7 @@ if (n >= Number(process.env.FROM)) { fs.writeFileSync("came", process.env.INPUT_
 def choosing(tmp):
     """tools/ci_corpus_index.sh with its programs stubbed: what it ran, by whether the index came and fitted."""
     root = tmp / "choose"
-    for name in ("cache_bg.sh", "cache_tar.sh"):
+    for name in ("cache_bg.sh", "cache_tar.sh", "bg_job.sh"):
         put(root / "tools" / name, f'echo "{name} $*" >> ran\n')
     for name in ("build_abbreviations", "fetch_puzzle", "prune_shims"):
         put(root / "tools" / f"{name}.py", f"print({name!r}, file=open('ran', 'a'))\n")
@@ -167,8 +184,8 @@ def choosing(tmp):
     own = ["build_abbreviations", "fetch_puzzle", "prune_shims"]
     check("one that did not come is built here", ran(CT_INDEX_TAKE=away) == (0, [wait, *own]), ran(CT_INDEX_TAKE=away))
     check("so is one that does not fit", ran(CT_INDEX_TAKE=here, UNFIT="1") == (0, [wait, "shims", "handed take", *own]))
-    check("the job that hands it on packs it after the build, and prunes there", ran(CT_INDEX_HAND=here) == (0, [*own[:2], "handed pack"]))
-    check("a build that cannot be packed is a failed build", ran(CT_INDEX_HAND=here, UNFIT="1")[0] != 0)
+    check("the job that hands it on packs it after the build, beside what follows",
+          ran(CT_INDEX_HAND=here) == (0, [*own, f"bg_job.sh start pack-index python3 tools/handed_index.py pack {here}"]))
 
 
 with tempfile.TemporaryDirectory() as scratch:

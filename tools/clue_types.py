@@ -61,7 +61,8 @@ def family_hits(puzzle):
     for e in puzzle.get("entries") or ():
         types = (e.get("annotation") or {}).get("type")
         if isinstance(types, list):
-            for fam in {TYPES[t]["family"] for t in types if t in TYPES}:
+            # In the order named, not a set's: the index is compared byte for byte, and a set's order is each process's own.
+            for fam in dict.fromkeys(TYPES[t]["family"] for t in types if t in TYPES):
                 hits[fam] = hits.get(fam, 0) + 1
     return hits
 
