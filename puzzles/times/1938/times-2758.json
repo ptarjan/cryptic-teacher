@@ -77,7 +77,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -185,14 +186,55 @@
    },
    "length": 4,
    "clue": {
-    "text": "The French of both sexes are loyal, across the columns standing face to give up",
+    "text": "The French of both sexes are loyal, standing face to face",
     "enumeration": "4"
    },
    "solution": "LEAL",
-   "annotationWithheld": {
-    "why": "Held as 'The French of both sexes are loyal, across the columns standing face to give up': the words after 'loyal' ('across the columns standing face to give up') are stray text run into the clue, and no scan crop is available.",
-    "clue": "The French of both sexes are loyal, across the columns standing face to give up",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "loyal",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The French",
+       "at": 0,
+       "gives": "LE",
+       "note": "le is the French masculine word for 'the'"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "standing face to face",
+         "at": 36,
+         "note": "two things face to face look towards each other, so the second is turned round to run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "of both sexes",
+         "at": 11,
+         "gives": "LA",
+         "note": "both sexes means the feminine French article is needed as well, and that is la"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "French men and women alike stand together in loyalty.",
+     "walkthrough": "French has a masculine and a feminine word for 'the', and the clue wants one of each. The definition is a Scots word.",
+     "definitionFit": "It is a chiefly Scots word for faithful and true, as in 'the land o' the leal'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "face"
+    }
    }
   },
   {
@@ -282,14 +324,45 @@
    },
    "length": 4,
    "clue": {
-    "text": "She is possibly an word",
+    "text": "She is possibly an alien",
     "enumeration": "4"
    },
    "solution": "EDNA",
-   "annotationWithheld": {
-    "why": "Held as 'She is possibly an word': a word has dropped out between 'an' and 'word', and the letters E and D of EDNA have nothing to come from; no scan crop is available.",
-    "clue": "She is possibly an word",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0,
+      "note": "only a woman's name is meant, with no hint as to which"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 7,
+       "note": "possibly says the letters could be put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an alien",
+       "at": 16,
+       "gives": "DANE",
+       "note": "a Dane is a foreigner in Britain, one example of an alien"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman may be a foreigner.",
+     "walkthrough": "The letters to be mixed are not printed: first find the nationality that 'an alien' suggests. Modern setters avoid such an indirect anagram.",
+     "definitionFit": "The pronoun stands for any woman, and this is a woman's first name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "alien"
+    }
    }
   },
   {
@@ -944,14 +1017,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "So much French it",
+    "text": "So much French liquor",
     "enumeration": "7"
    },
    "solution": "TANTRUM",
-   "annotationWithheld": {
-    "why": "Held as 'So much French it': TANT is French for so much, but nothing in 'it' gives RUM; the last word is probably a cut-short 'spirit', four letters missing, and there is no scan to confirm it.",
-    "clue": "So much French it",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "So much French",
+       "at": 0,
+       "gives": "TANT",
+       "note": "tant is the French for 'so much'"
+      },
+      {
+       "words": "liquor",
+       "at": 15,
+       "gives": "RUM",
+       "note": "rum is a liquor made from sugar cane"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a great deal of drink from France.",
+     "walkthrough": "'French' says which language 'so much' must be put into; it does not describe the liquor. No word defines the fit of temper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {
