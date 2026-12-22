@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -398,14 +399,53 @@
    },
    "length": 5,
    "clue": {
-    "text": "Car tax initially comes to light in Johnstone 2. check of accounts",
+    "text": "Car tax initially comes to light in check of accounts",
     "enumeration": "5"
    },
    "solution": "AUDIT",
-   "annotationWithheld": {
-    "why": "Car tax initially comes to light in Johnstone 2. check of accounts: stray words from the page ('Johnstone 2.') run into the clue",
-    "clue": "Car tax initially comes to light in Johnstone 2. check of accounts",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "check of accounts",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Car",
+       "at": 0,
+       "gives": "AUDI",
+       "note": "Audi is a German make of car"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially comes to light",
+         "at": 8,
+         "note": "initially means at the start, so only the opening letter comes into view"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tax",
+         "at": 4
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A motoring duty is first noticed while someone goes through the books.",
+     "walkthrough": "'Car tax' reads as one thing, the duty on a vehicle; split it, because each word does its own job.",
+     "definitionFit": "An official inspection of a company's books is exactly this kind of examination."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Car"
+    }
    }
   },
   {
@@ -497,14 +537,31 @@
    },
    "length": 7,
    "clue": {
-    "text": "Book player who wears the UEFA CUP Munich No 12 shirt?",
+    "text": "Book player who wears the No 12 shirt?",
     "enumeration": "7"
    },
    "solution": "RESERVE",
-   "annotationWithheld": {
-    "why": "Book player who wears the UEFA CUP Munich No 12 shirt?: stray words from the page ('UEFA CUP Munich') run into the clue",
-    "clue": "Book player who wears the UEFA CUP Munich No 12 shirt?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Book",
+      "at": 0,
+      "meaning": "to book a table or a seat is to have it kept for you"
+     },
+     {
+      "text": "player who wears the No 12 shirt?",
+      "at": 5,
+      "meaning": "a football team has eleven players, so the twelfth shirt went to the substitute"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Book player' suggests a referee cautioning a footballer. Break the phrase after 'Book', which is about tables and tickets.",
+     "definitionFit": "To book a seat is to have it kept for you; a twelfth man in an eleven-a-side game is a substitute."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Book"
+    }
    }
   },
   {
@@ -1167,14 +1224,50 @@
    },
    "length": 5,
    "clue": {
-    "text": "Servant needs key to open apart- NE 6,Bolton ment",
+    "text": "Servant needs key to open apartment",
     "enumeration": "5"
    },
    "solution": "GROOM",
-   "annotationWithheld": {
-    "why": "Servant needs key to open apart- NE 6,Bolton ment: stray words from the page ('NE 6,Bolton') run into the clue",
-    "clue": "Servant needs key to open apart- NE 6,Bolton ment",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Servant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to open",
+       "at": 18,
+       "note": "what opens something comes at its start, so this piece stands first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "key",
+       "at": 14,
+       "gives": "G",
+       "note": "G is one of the musical keys"
+      },
+      {
+       "words": "apartment",
+       "at": 26,
+       "gives": "ROOM",
+       "note": "an apartment can be a single room, especially in a grand house"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A member of the household staff cannot get into a flat without help.",
+     "walkthrough": "The key belongs to music, not to a lock. 'Apartment' is used in its older sense of one chamber in a house.",
+     "definitionFit": "This is a person employed to look after horses, one of a household's staff."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "key"
+    }
    }
   },
   {
