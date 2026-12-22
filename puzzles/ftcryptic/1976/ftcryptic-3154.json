@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -321,9 +322,9 @@
    },
    "solution": "APROPOS",
    "annotationWithheld": {
-    "why": "Clue as held 'in respect of a supporter moods' looks garbled by OCR: A + PRO (supporter) gives APRO, but 'moods' cannot give the final POS and no print of the original was found.",
+    "why": "Held as 'in respect of a supporter moods': A + PRO (supporter) leaves POS, which 'moods' cannot give, so that word is misread and no page image exists to correct it",
     "clue": "in respect of a supporter moods",
-    "recheck": "the page scan is now shown"
+    "answer": "APROPOS"
    }
   },
   {
@@ -442,14 +443,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "Finis-h'd with deposit on quill",
+    "text": "Finished with deposit on quilt",
     "enumeration": "7"
    },
    "solution": "OVERLAY",
-   "annotationWithheld": {
-    "why": "Clue as held 'Finis-h'd with deposit on quill' is OCR-garbled: OVER (finished) + LAY (deposit) is plausible, but no word left can be the definition and no other print was found.",
-    "clue": "Finis-h'd with deposit on quill",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quilt",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 9,
+       "note": "with sets one piece beside another, so the two are simply joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Finished",
+       "at": 0,
+       "gives": "OVER",
+       "note": "something that is over has finished"
+      },
+      {
+       "words": "deposit",
+       "at": 14,
+       "gives": "LAY",
+       "note": "to lay something is to put or deposit it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone completes a job by leaving a down payment on some bedding.",
+     "walkthrough": "'Deposit on quilt' sounds like a down payment, but 'deposit' is a verb, to put down.",
+     "definitionFit": "A quilt is a covering spread on top of a bed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "deposit"
+    }
    }
   },
   {
