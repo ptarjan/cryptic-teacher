@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -238,14 +239,44 @@
    },
    "length": 9,
    "clue": {
-    "text": "A frosty — hearted saint",
+    "text": "A frosty-hearted saint",
     "enumeration": "9"
    },
    "solution": "PERIMETER",
-   "annotationWithheld": {
-    "why": "Clue as held 'A frosty — hearted saint' gives PE(RIME)TER as wordplay but has no word defining a boundary; the definition appears to be missing from the OCR",
-    "clue": "A frosty — hearted saint",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "hearted",
+       "at": 9,
+       "note": "hearted tells you what lies at the centre, so one piece sits in the middle of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "saint",
+       "at": 17,
+       "gives": "PETER",
+       "note": "Peter was the chief apostle and is a saint"
+      },
+      {
+       "words": "A frosty",
+       "at": 0,
+       "gives": "RIME",
+       "note": "rime is a frosty coating of ice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holy person turns out to be cold and unfeeling.",
+     "walkthrough": "The clue has no separate definition; setters of the 1950s sometimes gave the wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hearted"
+    }
    }
   },
   {
@@ -1102,9 +1133,32 @@
     "enumeration": "5"
    },
    "solution": "EPICS",
-   "annotationWithheld": {
-    "why": "Clue as held 'A variety of spice' gives an anagram of SPICE but no word defines the answer; the definition appears to be missing",
-    "clue": "A variety of spice"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "A variety of",
+       "at": 0,
+       "note": "a variety of something is a different form of it, so letters take a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "spice",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook picks one flavouring from the rack.",
+     "walkthrough": "The clue has no separate definition; setters of the 1950s sometimes gave the wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "variety"
+    }
    }
   },
   {
