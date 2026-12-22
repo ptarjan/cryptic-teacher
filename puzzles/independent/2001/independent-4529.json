@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -810,14 +811,73 @@
    },
    "length": 10,
    "clue": {
-    "text": "Ghostly place, home to",
+    "text": "Ghostly place, home to hard worker like mother?",
     "enumeration": "10"
    },
    "solution": "PHANTASMAL",
-   "annotationWithheld": {
-    "why": "Clue held as 'Ghostly place, home to (10)' is cut short: 'Ghostly' defines it and P (place) may start it, but the words giving the rest of the letters are missing and no print or search supplies them.",
-    "clue": "Ghostly place, home to",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ghostly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "home to",
+       "at": 15,
+       "note": "a home has someone living inside it, so one part holds the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "place",
+       "at": 8,
+       "gives": "PL",
+       "note": "Pl. is the abbreviation for place in street names"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "hard",
+         "at": 23,
+         "gives": "H",
+         "note": "H is the abbreviation for hard, as marked on pencils"
+        },
+        {
+         "words": "worker",
+         "at": 28,
+         "gives": "ANT",
+         "note": "an ant is a worker insect"
+        },
+        {
+         "words": "like",
+         "at": 35,
+         "gives": "AS",
+         "note": "as can mean like, as in 'dressed as a clown'"
+        },
+        {
+         "words": "mother",
+         "at": 40,
+         "gives": "MA",
+         "note": "ma is an informal word for mother"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A haunted house is where somebody toils as hard as their mum.",
+     "walkthrough": "'Ghostly place' looks like a haunted house, but the first word alone is the definition. 'Hard worker' is split too.",
+     "definitionFit": "Something spectral or unreal, like an apparition, is described by this adjective."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "worker"
+    }
    }
   },
   {

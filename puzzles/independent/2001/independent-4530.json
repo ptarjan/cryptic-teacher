@@ -51,7 +51,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -501,14 +502,80 @@
    },
    "length": 9,
    "clue": {
-    "text": "large punishment for foolish behaviour",
+    "text": "Leader of sit-in is receiving large punishment for foolish behaviour",
     "enumeration": "9"
    },
    "solution": "SILLINESS",
-   "annotationWithheld": {
-    "why": "held as 'large punishment for foolish behaviour': the start of the clue is cut off; it must supply S, I and the final S of SILLINESS (L and LINES are there)",
-    "clue": "large punishment for foolish behaviour",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "foolish behaviour",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Leader of",
+         "at": 0,
+         "note": "the leader is the one at the front, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sit-in",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "receiving",
+         "at": 20,
+         "note": "receiving means taking in, so one part goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is",
+         "at": 17
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "large",
+           "at": 30,
+           "gives": "L",
+           "note": "L is the abbreviation for large, as on clothes labels"
+          },
+          {
+           "words": "punishment",
+           "at": 36,
+           "gives": "LINES",
+           "note": "lines are a school punishment: the same sentence written out many times"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The organiser of a protest is being heavily punished for acting stupidly.",
+     "walkthrough": "The small word 'is' is part of the wordplay, not a verb: it is split to take in what follows.",
+     "definitionFit": "Daft or frivolous conduct is what this noun describes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Leader"
+    }
    }
   },
   {
@@ -999,7 +1066,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Small sum of money On the contrary",
+    "text": "Small sum of money rendered to help hot spot? On the contrary",
     "enumeration": "5,4",
     "separators": [
      {
@@ -1009,10 +1076,50 @@
     ]
    },
    "solution": "SOUTHPOLE",
-   "annotationWithheld": {
-    "why": "held as 'Small sum of money On the contrary': SOU is 'Small sum of money', but nothing gives THPOLE and no word defines SOUTH POLE; the clue is garbled or cut",
-    "clue": "Small sum of money On the contrary",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hot spot? On the contrary",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Small sum of money",
+       "at": 0,
+       "gives": "SOU",
+       "note": "a sou was an old French coin of very little value"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rendered",
+         "at": 19,
+         "note": "rendered can mean turned into another form, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to help",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little cash is handed over to assist a trouble zone, or perhaps not.",
+     "walkthrough": "'On the contrary' belongs to the definition: it turns 'hot spot' into its opposite, a very cold place.",
+     "definitionFit": "Antarctica's extreme point is one of the coldest places on Earth, the very opposite of a hot spot."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rendered"
+    }
    }
   },
   {
