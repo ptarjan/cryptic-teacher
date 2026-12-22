@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1257,10 +1258,80 @@
     "enumeration": "5"
    },
    "solution": "LOUIS",
-   "annotationWithheld": {
-    "why": "King of France? Yes, there, between Charles V and Charles VII (5): OUI is clear, but no reading of 'Charles V and Charles VII' gives the L and S around it; the clue as held looks garbled.",
-    "clue": "King of France? Yes, there, between Charles V and Charles VII",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "King of France",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "between",
+       "at": 28,
+       "note": "between two things means in the gap they leave, so one piece sits with others on either side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "nth",
+         "n": 5,
+         "indicators": [
+          {
+           "text": "V",
+           "at": 44,
+           "note": "V is the Roman numeral five, here a position to count to in the word before it"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Charles",
+           "at": 36
+          }
+         ]
+        },
+        {
+         "op": "nth",
+         "n": 7,
+         "indicators": [
+          {
+           "text": "VII",
+           "at": 58,
+           "note": "VII is the Roman numeral seven, here a position to count to in the word before it"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Charles",
+           "at": 50
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "Yes, there",
+       "at": 16,
+       "gives": "OUI",
+       "note": "'there' points back to France, where the word for yes is oui"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quiz question asks which French king reigned between two monarchs called Charles.",
+     "walkthrough": "History wants Charles VI, who really did reign between them. The numerals are not regnal numbers here: they count along the letters of the name.",
+     "definitionFit": "Eighteen French monarchs bore this name, the last of the numbered ones being restored after Napoleon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "V"
+    }
    }
   },
   {

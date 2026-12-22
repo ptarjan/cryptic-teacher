@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -296,10 +297,40 @@
     "enumeration": "5"
    },
    "solution": "PROUD",
-   "annotationWithheld": {
-    "why": "It is the Bishop of Barchester that is missing (5): wordplay is PROUDIE (Trollope's bishop) less IE ('that is'), but no clue word defines PROUD; 'It is' gives no definition",
-    "clue": "It is' the Bishop of Barchester that is missing",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "missing",
+       "at": 40,
+       "note": "missing means not there, so some letters have to be left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It is' the Bishop of Barchester",
+       "at": 0,
+       "gives": "PROUDIE",
+       "note": "Dr Proudie is the henpecked bishop in Trollope's Barchester novels"
+      },
+      {
+       "words": "that is",
+       "at": 32,
+       "gives": "IE",
+       "note": "'that is' is the meaning of the Latin id est, shortened to i.e."
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cathedral city is alarmed because its bishop has vanished.",
+     "walkthrough": "The surface makes the bishop the missing party, but 'that is' is what goes missing, in its Latin abbreviation. Barchester is the invented cathedral city of Trollope's novels."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "that"
+    }
    }
   },
   {

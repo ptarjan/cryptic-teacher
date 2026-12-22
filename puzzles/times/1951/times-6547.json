@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -169,9 +170,30 @@
     "enumeration": "9"
    },
    "solution": "SENESCHAL",
-   "annotationWithheld": {
-    "why": "She's clean (anag.): a bare anagram with no defining word; the wordplay covers every clue word and there is no preamble to define the answer",
-    "clue": "She's clean (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "anag. is short for anagram, a plain instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "She's clean",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue gives only letters to rearrange and no definition. The answer is the steward of a great medieval house."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -392,9 +414,30 @@
     "enumeration": "8"
    },
    "solution": "REGINALD",
-   "annotationWithheld": {
-    "why": "Lead ring (anag.): a bare anagram with no defining word; the wordplay covers every clue word and there is no preamble to define the answer",
-    "clue": "Lead ring (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "anag. is short for anagram, a plain instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lead ring",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue gives only letters to rearrange and no definition. The answer is a man's first name."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -870,10 +913,55 @@
     "enumeration": "6"
    },
    "solution": "ATHENE",
-   "annotationWithheld": {
-    "why": "He is in mixed undiluted surroundings: HE inside an anagram of NEAT, but no clue word defines the goddess and there is no preamble",
-    "clue": "He is in mixed undiluted surroundings",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is in",
+       "at": 3,
+       "note": "being in something means having it on both sides, so one piece goes inside another"
+      },
+      {
+       "text": "surroundings",
+       "at": 25,
+       "note": "surroundings are what lies all round, so this marks the outer piece"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixed",
+         "at": 9,
+         "note": "mixed means stirred up, so the letters change their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "undiluted",
+         "at": 15,
+         "gives": "NEAT",
+         "note": "a drink taken undiluted, with no water, is neat"
+        }
+       ]
+      },
+      {
+       "words": "He",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man finds himself in a varied but wholly unspoilt setting.",
+     "walkthrough": "Nothing in the clue defines the answer, who is the Greek goddess of wisdom. 'Undiluted' has to be turned into another word before its letters are mixed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "undiluted"
+    }
    }
   },
   {
@@ -1024,9 +1112,40 @@
     "enumeration": "6"
    },
    "solution": "AXIOMS",
-   "annotationWithheld": {
-    "why": "Morning's lengthened by having ten twice: X and IO inside AMS, but no clue word defines the answer and there is no preamble",
-    "clue": "Morning's lengthened by having ten twice"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "lengthened by having",
+       "at": 10,
+       "note": "a word gets longer when it has something extra put into it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Morning's",
+       "at": 0,
+       "gives": "AMS",
+       "note": "a.m. stands for the morning, and the possessive adds an S"
+      },
+      {
+       "words": "ten twice",
+       "at": 31,
+       "gives": "XIO",
+       "note": "ten is written in two ways, as the Roman numeral X and as the figures 10, which look like IO"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A morning seems to go on longer because ten o'clock comes round twice.",
+     "walkthrough": "'Ten twice' is not twenty but the same number in two notations, Roman and then Arabic. Nothing in the clue defines the answer, which means self-evident truths."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "twice"
+    }
    }
   },
   {

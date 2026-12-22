@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -34,9 +35,30 @@
     "enumeration": "13"
    },
    "solution": "MECHANIZATION",
-   "annotationWithheld": {
-    "why": "Zeno hit maniac (anag.) (13): the anagram gives MECHANIZATION but no clue word defines it",
-    "clue": "Zeno hit maniac (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 17,
+       "note": "anag. is short for anagram, a plain instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Zeno hit maniac",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue gives only letters to rearrange and no definition. The answer is the change from hand work to machine work."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -328,14 +350,92 @@
    },
    "length": 13,
    "clue": {
-    "text": "In matron's 'embrace. I take sides about a' mixed cult",
+    "text": "In matron's embrace I take sides about a mixed cult",
     "enumeration": "13"
    },
    "solution": "MATRICULATION",
-   "annotationWithheld": {
-    "why": "In matron's 'embrace. I take sides about a' mixed cult (13): MATR(I+CULAT+I)ON is complete but every word is wordplay, so nothing defines MATRICULATION",
-    "clue": "In matron's 'embrace. I take sides about a' mixed cult",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in signals that something goes inside another piece"
+      },
+      {
+       "text": "embrace",
+       "at": 12,
+       "note": "an embrace holds a person on both sides, so this piece wraps round what it holds"
+      }
+     ],
+     "parts": [
+      {
+       "words": "matron's",
+       "at": 3,
+       "gives": "MATRON",
+       "note": "the matron herself supplies the letters, without the possessive ending"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 33,
+         "note": "about means on either side of, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "repeat",
+         "indicators": [
+          {
+           "text": "take sides",
+           "at": 22,
+           "note": "taking both sides means appearing on the left and on the right, so the letter is used twice"
+          }
+         ],
+         "parts": [
+          {
+           "words": "I",
+           "at": 20
+          }
+         ]
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "mixed",
+           "at": 41,
+           "note": "mixed means stirred up, so the letters change their order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "a",
+           "at": 39
+          },
+          {
+           "words": "cult",
+           "at": 47
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Held in the arms of a hospital matron, the speaker argues about a cult.",
+     "walkthrough": "'Take sides' looks like joining an argument, but it places a letter at each side. Nothing in the clue defines the answer, which is admission to a university."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "sides"
+    }
    }
   },
   {
@@ -439,9 +539,32 @@
     "enumeration": "7"
    },
    "solution": "RINALDO",
-   "annotationWithheld": {
-    "why": "Arnold I might be (7): anagram of ARNOLD I with no word defining RINALDO",
-    "clue": "Arnold I might be"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might be",
+       "at": 9,
+       "note": "might be suggests another possible form, so the letters can be arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Arnold I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A king called Arnold, the first of that name, is tentatively identified.",
+     "walkthrough": "The 'I' looks like a regnal number but is just another letter to use. Nothing in the clue defines the answer, a knight of Charlemagne in Italian romance and the hero of a Handel opera."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "I"
+    }
    }
   },
   {
@@ -496,9 +619,39 @@
     "enumeration": "5"
    },
    "solution": "STABS",
-   "annotationWithheld": {
-    "why": "Label in a ship (5): wordplay S(TAB)S is complete but no word in the clue defines STABS",
-    "clue": "Label in a ship"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in signals that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a ship",
+       "at": 9,
+       "gives": "SS",
+       "note": "SS, for steamship, is put before a ship's name"
+      },
+      {
+       "words": "Label",
+       "at": 0,
+       "gives": "TAB",
+       "note": "a tab is a small label or tag attached to something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a luggage tag aboard a vessel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Label"
+    }
    }
   },
   {
@@ -915,9 +1068,38 @@
     "enumeration": "6"
    },
    "solution": "GANDHI",
-   "annotationWithheld": {
-    "why": "Three consecutive letters and dividing two (6): G(AND)HI is complete but no word defines GANDHI",
-    "clue": "Three consecutive letters and dividing two"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "dividing two",
+       "at": 30,
+       "note": "dividing means coming between parts and splitting them, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Three consecutive letters",
+       "at": 0,
+       "gives": "GHI",
+       "note": "three neighbours in the alphabet, from the seventh letter to the ninth"
+      },
+      {
+       "words": "and",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sum involves three letters in a row and the number two.",
+     "walkthrough": "'And' looks like a mere joining word, but its own letters are used. Nothing in the clue defines the answer, the leader of India's independence movement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "and"
+    }
    }
   },
   {
@@ -1272,9 +1454,34 @@
     ]
    },
    "solution": "SKIRTINGBOARD",
-   "annotationWithheld": {
-    "why": "Just avoiding contact with the directors (8,5): SKIRTING + BOARD with no word left to define SKIRTING BOARD",
-    "clue": "Just avoiding contact with the directors"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Just avoiding contact with",
+       "at": 0,
+       "gives": "SKIRTING",
+       "note": "to skirt something is to pass round its edge without touching it"
+      },
+      {
+       "words": "the directors",
+       "at": 27,
+       "gives": "BOARD",
+       "note": "the directors of a company sit together as its board"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An employee takes care not to run into the company's bosses.",
+     "walkthrough": "Nothing in the clue defines the answer, the British name for the strip of wood along the foot of an indoor wall, which Americans call a baseboard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "contact"
+    }
    }
   }
  ]
