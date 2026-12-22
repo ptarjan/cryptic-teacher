@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -816,10 +817,56 @@
     "12-across",
     "15-down"
    ],
-   "annotationWithheld": {
-    "why": "Clue as held: 'It's clear, not obscure, in ethically driven race to the Mediterranean' — 'race to the Mediterranean' defines it, but no parse of 'It's clear, not obscure, in ethically driven' gives the letters; the OCR text looks garbled and no scan or reprint is available.",
-    "clue": "It's clear, not obscure, in ethically driven race to the Mediterranean",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "driven race to the Mediterranean",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "in tells you that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ethically",
+       "at": 28,
+       "gives": "MORALLY",
+       "note": "to act ethically is to act in a moral way: MORALLY"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "obscure",
+         "at": 16,
+         "note": "obscure means hard to make out, so the letters are muddled out of their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "clear, not",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A principled motor race to the coast is praised for being easy to follow.",
+     "walkthrough": "'Clear, not obscure' reads as one plain statement; put the comma aside, and 'not' joins 'clear' as fodder. The event is a car race that ends in Monaco.",
+     "definitionFit": "It is a famous motoring event in which cars are driven to Monaco, on the Mediterranean coast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "obscure"
+    }
    }
   },
   {
