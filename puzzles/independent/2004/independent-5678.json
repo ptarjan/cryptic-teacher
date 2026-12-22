@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -92,10 +93,60 @@
     "enumeration": "7"
    },
    "solution": "ALABAMA",
-   "annotationWithheld": {
-    "why": "Clue as held: 'A political party, one capturing American state (7)'. A + LAB + A + MA would need M inside a single A; the letters AMA cannot come from 'one capturing American', likely an OCR loss.",
-    "clue": "A political party, one capturing American state",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "state",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "capturing",
+       "at": 23,
+       "note": "to capture is to take hold of something, so one piece is held within the rest"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "political party",
+         "at": 2,
+         "gives": "LAB",
+         "note": "Lab is the usual short form of Labour, the British political party"
+        },
+        {
+         "words": "one",
+         "at": 19,
+         "gives": "A",
+         "note": "a can mean one, as in 'a pound a kilo'"
+        }
+       ]
+      },
+      {
+       "words": "American",
+       "at": 33,
+       "gives": "AM"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single political party wins control of one of the states in the USA.",
+     "walkthrough": "'American state' looks like the whole definition, but 'American' is needed for the wordplay and only 'state' defines.",
+     "definitionFit": "It is one of the fifty that make up the USA, in the Deep South with Montgomery as its capital."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "American"
+    }
    }
   },
   {
@@ -603,10 +654,28 @@
     ]
    },
    "solution": "HOMEANDAWAY",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Series of fixtures (4,3,4)': only a plain definition survives with no wordplay or cryptic reading, likely cut short in OCR.",
-    "clue": "Series of fixtures",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Series",
+      "at": 0,
+      "meaning": "a long-running Australian television soap set in Summer Bay"
+     },
+     {
+      "text": "of fixtures",
+      "at": 7,
+      "meaning": "describing sports matches played at a team's own ground and at its opponents'"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Series of fixtures' reads as one phrase about a sporting calendar, but the first word means a television programme. The soap is Australian and long popular in Britain.",
+     "definitionFit": "The Australian soap shares its name with the phrase for matches played at both sides' grounds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Series"
+    }
    }
   },
   {
@@ -1240,7 +1309,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Old combat vehicles for the troops",
+    "text": "Old combat vehicles German man brought in for the troops",
     "enumeration": "5,5",
     "separators": [
      {
@@ -1250,10 +1319,56 @@
     ]
    },
    "solution": "OTHERRANKS",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Old combat vehicles for the troops (5,5)': O + TANKS cannot give the letters; a piece (perhaps HERR inside TANKS with THE) seems lost in OCR.",
-    "clue": "Old combat vehicles for the troops",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the troops",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Old",
+       "at": 0,
+       "gives": "O"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "brought in",
+         "at": 31,
+         "note": "brought in means taken inside, so one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "combat vehicles",
+         "at": 4,
+         "gives": "TANKS",
+         "note": "tanks are armoured fighting vehicles"
+        },
+        {
+         "words": "German man",
+         "at": 20,
+         "gives": "HERR",
+         "note": "Herr is the German title for a man, like Mr"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A German has been called in to supply the soldiers with veteran armoured vehicles.",
+     "walkthrough": "'Old' seems to describe the vehicles, but it is a separate abbreviation.",
+     "definitionFit": "This is the British military term for all soldiers who are not commissioned officers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Old"
+    }
    }
   },
   {

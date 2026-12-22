@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -737,14 +738,42 @@
    },
    "length": 7,
    "clue": {
-    "text": "Cancel a procedure that's sully in order",
+    "text": "Cancel a procedure that's fully in order",
     "enumeration": "7"
    },
    "solution": "NULLIFY",
-   "annotationWithheld": {
-    "why": "Clue held as 'Cancel a procedure that's sully in order': 'sully' and 'a procedure that's ... in order' give no parse for the answer, and the printed words seem garbled",
-    "clue": "Cancel a procedure that's sully in order",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cancel a procedure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "order",
+       "at": 35,
+       "note": "to order things is to arrange them, so the letters are to be put into a new sequence"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fully in",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone calls off an operation although all the paperwork is correct.",
+     "walkthrough": "'in order' reads as one phrase, but 'in' belongs with the letters to be rearranged and only 'order' is the signal.",
+     "definitionFit": "To make a decision or a marriage legally void is to cancel it, as if it had no force."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
    }
   },
   {

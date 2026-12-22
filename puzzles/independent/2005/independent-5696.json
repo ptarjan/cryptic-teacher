@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -228,15 +229,59 @@
    },
    "length": 7,
    "clue": {
-    "text": "The line we get right, wrong",
+    "text": "The line we get right, following a quote that's wrong",
     "enumeration": "7"
    },
    "solution": "EQUATOR",
-   "annotationWithheld": {
-    "why": "Clue as held: 'The line we get right, wrong'. 'The line' would define EQUATOR and 'right' gives R with 'wrong' as an anagram signal, but no words give the other letters EQUATO; the clue looks cut short (an anagram of QUOTE A R would fit) and no scan or reprint was found",
-    "clue": "The line we get right, wrong",
-    "answer": "EQUATOR",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The line",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 23,
+       "note": "following means coming behind, so this piece takes the later place"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "that's wrong",
+         "at": 41,
+         "note": "something wrong is out of its proper state, so the letters need putting into a different arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a quote",
+         "at": 33
+        }
+       ]
+      },
+      {
+       "words": "right",
+       "at": 16,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People repeat an inaccurate quotation and then manage to deliver the line correctly.",
+     "walkthrough": "'The line' suggests an actor's words, but it is a line on the globe.",
+     "definitionFit": "It is the imaginary circle round the middle of the Earth, known to sailors simply as the line."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "line"
+    }
    }
   },
   {
