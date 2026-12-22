@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1155,15 +1156,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "The person on whom cannot be held",
+    "text": "The person on whom an inquest cannot be held",
     "enumeration": "6"
    },
    "solution": "NOBODY",
-   "annotationWithheld": {
-    "why": "'The person on whom cannot be held' is cut short: a noun is missing between 'whom' and 'cannot' (probably 'an inquest'), and no scan or reprint supplies the word",
-    "clue": "The person on whom cannot be held",
-    "answer": "NOBODY",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The person on whom an inquest cannot be held",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The person on whom an inquest cannot be held",
+       "at": 0,
+       "note": "an inquest needs a corpse, so think how one would say that there is none"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone enjoys a strange legal exemption from any coroner's inquiry.",
+     "walkthrough": "A coroner's inquest looks into a death and traditionally needed a corpse. Split the answer in two to see what is missing.",
+     "definitionFit": "It means not a single person, and a coroner without a corpse has no case to examine."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "person"
+    }
    }
   },
   {

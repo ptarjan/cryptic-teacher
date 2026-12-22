@@ -19,7 +19,8 @@
  },
  "annotatedBy": [
   "claude-opus-5-5",
-  "claude-opus-5"
+  "claude-opus-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -580,9 +581,9 @@
    },
    "solution": "TIN",
    "annotationWithheld": {
-    "why": "Clue held as 'May unexpectedly be across (3)' is garbled: no definition or wordplay for the answer can be read from it",
+    "why": "The scan reads 'May unexpectedly be found in 13 across'. The answer is hidden in the solution at 13 across, but every word belongs to the wordplay and none defines the answer.",
     "clue": "May unexpectedly be across",
-    "recheck": "the page scan is now shown"
+    "answer": "TIN"
    }
   },
   {
@@ -788,14 +789,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "-If in aught, the love he bore to learning was in fault, Goldsmith",
+    "text": "\"If —— in aught, the love he bore to learning was in fault,\" Goldsmith",
     "enumeration": "6"
    },
    "solution": "SEVERE",
-   "annotationWithheld": {
-    "why": "Clue held as '-If in aught, the love he bore to learning was in fault, Goldsmith' is garbled: the quotation's word before 'in aught' is cut and the line is mangled",
-    "clue": "-If in aught, the love he bore to learning was in fault, Goldsmith",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"If —— in aught, the love he bore to learning was in fault,\" Goldsmith",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"If —— in aught, the love he bore to learning was in fault,\" Goldsmith",
+       "at": 0,
+       "note": "a line about the village schoolmaster in Oliver Goldsmith's poem The Deserted Village, with one word left out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet excuses a man's fault by blaming his devotion to learning.",
+     "walkthrough": "The poem's line begins 'Yet he was kind; or if ...', so the missing word is a contrast to kind.",
+     "definitionFit": "Goldsmith's schoolmaster was strict with his pupils, and the poem blames his love of learning."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -807,14 +829,35 @@
    },
    "length": 3,
    "clue": {
-    "text": "This route is not. ne Roman road",
+    "text": "This route is not necessarily a Roman road",
     "enumeration": "3"
    },
    "solution": "VIA",
-   "annotationWithheld": {
-    "why": "Clue held as 'This route is not. ne Roman road' is garbled OCR: words are missing and the clue cannot be read",
-    "clue": "This route is not. ne Roman road",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This route is not necessarily a Roman road",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This route is not necessarily a Roman road",
+       "at": 0,
+       "note": "the Latin word for a road is also used in English for the route by which one travels"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller is told that an old straight track may not be ancient after all.",
+     "walkthrough": "The Romans used the word for their roads, as in the Appian Way; in English it introduces any place passed through on a journey.",
+     "definitionFit": "It is Latin for a road, and in English it names the places a journey passes through."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -950,14 +993,56 @@
    },
    "length": 3,
    "clue": {
-    "text": "It's a little out of order in",
+    "text": "It's a little out of order in 18 down",
     "enumeration": "3"
    },
    "solution": "WEE",
-   "annotationWithheld": {
-    "why": "Clue held as 'It's a little out of order in (3)' is cut short: the words after 'in' are missing",
-    "clue": "It's a little out of order in",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "little",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out of order",
+       "at": 14,
+       "note": "out of order means not in the proper sequence, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 27,
+         "note": "in shows that the letters needed lie together within a longer word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "18 down",
+         "at": 30,
+         "gives": "EWE",
+         "note": "this points to the solution at 18 down, which has to be found first"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something at another clue is slightly broken.",
+     "walkthrough": "'A little out of order' reads as slightly faulty, but 'little' stands alone as the definition.",
+     "definitionFit": "Scots use this word for anything small or tiny."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "little"
+    }
    }
   },
   {
@@ -1245,14 +1330,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "Give me that man that is not passion's slave, and I will wear him core, \"Hamlet",
+    "text": "\"Give me that man that is not passion's slave, and I will wear him in my —— core,\" Hamlet",
     "enumeration": "6"
    },
    "solution": "HEARTS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Give me that man that is not passion's slave, and I will wear him core, \"Hamlet (6)' is garbled: the quotation is cut before 'core' and the missing word cannot be read",
-    "clue": "Give me that man that is not passion's slave, and I will wear him core, \"Hamlet",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Give me that man that is not passion's slave, and I will wear him in my —— core,\" Hamlet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Give me that man that is not passion's slave, and I will wear him in my —— core,\" Hamlet",
+       "at": 0,
+       "note": "Hamlet is praising Horatio's steady temper, and one word of the speech is left out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hamlet vows to cherish any friend who can master his own feelings.",
+     "walkthrough": "The missing word is a possessive, so it is entered without its apostrophe. The speech goes on 'ay, in my heart of heart'.",
+     "definitionFit": "Hamlet would keep such a friend at the centre of his affections, the organ linked with feeling."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]
