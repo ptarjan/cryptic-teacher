@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1166,14 +1167,51 @@
    },
    "length": 7,
    "clue": {
-    "text": "Bluster in Marseilles as one leaves ings",
+    "text": "Bluster in Marseilles as one leaves abortive court proceedings",
     "enumeration": "7"
    },
    "solution": "MISTRAL",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Bluster in Marseilles as one leaves ings'. The answer is MISTRIAL without I, but the words for the mistrial are garbled to 'ings' in the OCR.",
-    "clue": "Bluster in Marseilles as one leaves ings",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bluster in Marseilles",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "leaves",
+       "at": 29,
+       "note": "to leave is to go away, so something departs from a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "abortive court proceedings",
+       "at": 36,
+       "gives": "MISTRIAL",
+       "note": "a trial that is abandoned without a valid verdict is a mistrial"
+      },
+      {
+       "words": "one",
+       "at": 25,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone rants in a French port as a person walks out of a collapsed trial.",
+     "walkthrough": "'Bluster' suggests loud talk, but here it is what a wind does; the place name tells you which country's wind.",
+     "definitionFit": "This is the cold, strong north wind that blows down the Rhone valley to the Mediterranean coast of France."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bluster"
+    }
    }
   },
   {
