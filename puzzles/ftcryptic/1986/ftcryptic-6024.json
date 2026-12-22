@@ -28,7 +28,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1483,14 +1484,53 @@
    },
    "length": 5,
    "clue": {
-    "text": "Poe, writing about the BBC1 church era",
+    "text": "Poe, writing about the church era",
     "enumeration": "5"
    },
    "solution": "EPOCH",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Poe, writing about the BBC1 church era'. Anagram of POE plus CH (church) gives EPOCH (era), but 'the BBC1' has no job and looks like a garbled scan.",
-    "clue": "Poe, writing about the BBC1 church era",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "era",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "writing about",
+         "at": 5,
+         "note": "writing something about suggests setting its letters down afresh in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Poe",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "the church",
+       "at": 19,
+       "gives": "CH",
+       "note": "CH is the usual abbreviation for church"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Edgar Allan Poe is at work on a piece about a period in church history.",
+     "walkthrough": "'Church era' reads as one phrase, but the two words do separate jobs.",
+     "definitionFit": "Each is a long stretch of history marked by its own character."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "writing"
+    }
    }
   },
   {

@@ -19,6 +19,14 @@
   "model": "opus",
   "date": "2026-12-08",
   "check": "32 entries, 56 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "12-across",
+    "was": "ARAK",
+    "now": "ARAB",
+    "date": "2026-12-22"
+   }
+  ],
   "looked": {
    "3-down": {
     "answer": "LENT",
@@ -78,7 +86,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -667,14 +676,54 @@
    },
    "length": 4,
    "clue": {
-    "text": "A spot of refreshment stored in the Middle East",
+    "text": "A spot of refreshment restored in the Middle East",
     "enumeration": "4"
    },
-   "solution": "ARAK",
-   "annotationWithheld": {
-    "why": "Held as 'A spot of refreshment stored in the Middle East': ARAK (a Middle Eastern spirit) is only a fit to A?A?, and nothing accounts for 'spot' or 'stored'; a word may be misread.",
-    "clue": "A spot of refreshment stored in the Middle East",
-    "recheck": "the page scan is now shown"
+   "solution": "ARAB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the Middle East",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "restored",
+         "at": 22,
+         "note": "restored means put back, so the letters it points at go backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "spot of refreshment",
+         "at": 2,
+         "gives": "BAR",
+         "note": "a place where drinks are served"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gets their strength back with a snack while travelling in the Middle East.",
+     "walkthrough": "'Spot' looks like a small amount, but here it is a place. The solution once held for this light, ARAK, is a spirit that the wordplay does not build.",
+     "definitionFit": "It describes a people and much of the culture of that region, as in the countries of the League based in Cairo."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spot"
+    }
    }
   },
   {
@@ -1329,13 +1378,43 @@
    },
    "length": 4,
    "clue": {
-    "text": "Refuse tip of the French"
+    "text": "Refuse tip of the French politician"
    },
    "solution": "DUMP",
-   "annotationWithheld": {
-    "why": "Held as 'Refuse tip of the French' with no letter count: the clue is cut short. DU ('of the French') is the start of DUMP, but the words giving MP are missing.",
-    "clue": "Refuse tip of the French",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Refuse tip",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "of the French",
+       "at": 11,
+       "gives": "DU",
+       "note": "du is French for 'of the'"
+      },
+      {
+       "words": "politician",
+       "at": 25,
+       "gives": "MP",
+       "note": "MP is short for Member of Parliament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to turn down a gratuity from a French politician.",
+     "walkthrough": "'Refuse' looks like a verb and 'tip' like a gratuity, but here one is a noun meaning rubbish and the other is where it goes.",
+     "definitionFit": "In Britain a tip is a place where rubbish is thrown away."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tip"
+    }
    }
   },
   {
@@ -1476,13 +1555,40 @@
    },
    "length": 5,
    "clue": {
-    "text": "Father went first, but showed"
+    "text": "Father went first, but showed some sign of fright"
    },
    "solution": "PALED",
-   "annotationWithheld": {
-    "why": "Held as 'Father went first, but showed' with no letter count: the clue is cut short. PA + LED gives PALED, but the rest of the definition after 'showed' is missing.",
-    "clue": "Father went first, but showed",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "showed some sign of fright",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Father",
+       "at": 0,
+       "gives": "PA",
+       "note": "pa is a familiar word for father"
+      },
+      {
+       "words": "went first",
+       "at": 7,
+       "gives": "LED",
+       "note": "to have gone first is to have been in front"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dad bravely takes the lead but looks scared.",
+     "definitionFit": "The colour drains from a scared person's face, so turning white is a sign of fear."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]

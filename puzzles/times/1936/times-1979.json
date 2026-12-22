@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -57,7 +58,6 @@
      "definitionFit": "Wilhelmine is the daughter of old Kaspar's child in the poem, which is exactly that family relation."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -98,7 +98,6 @@
      "definitionFit": "The slang phrase meaning everything is shipshape is built on this general's first name, so it fills the gap after 'Sir'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -134,7 +133,6 @@
      "definitionFit": "A bowman shoots with a bow, and Fred Archer was the most celebrated flat-racing jockey of the 1870s and 1880s."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Bowman"
     }
@@ -176,7 +174,6 @@
      "definitionFit": "An adjective meaning dog-like or fond of hounds describes the fashion fitting a canine show."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Style"
@@ -192,14 +189,50 @@
    },
    "length": 8,
    "clue": {
-    "text": "It sounds anything artist but soft raiment",
+    "text": "It sounds anything but soft raiment",
     "enumeration": "8"
    },
    "solution": "HARDWARE",
-   "annotationWithheld": {
-    "why": "Clue held as 'It sounds anything artist but soft raiment': the word 'artist' has no job; the wordplay 'anything but soft' (HARD) plus a sound of 'raiment' (WEAR) needs the clue without it, and no scan or reprint gives the printed text.",
-    "clue": "It sounds anything artist but soft raiment",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "anything but soft",
+       "at": 10,
+       "gives": "HARD",
+       "note": "anything but soft means the very opposite of soft"
+      },
+      {
+       "op": "homophone",
+       "spelt": "WARE",
+       "indicators": [
+        {
+         "text": "It sounds",
+         "at": 0,
+         "note": "it sounds means a word is taken by ear, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "raiment",
+         "at": 28,
+         "gives": "WEAR",
+         "note": "raiment is an old word for clothing"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some clothing seems, from its rustle, to be rough and stiff.",
+     "walkthrough": "No word defines the answer, a usage the Times allowed at this date. 'It sounds' governs the last word, not the ones beside it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sounds"
+    }
    }
   },
   {
@@ -245,7 +278,6 @@
      "definitionFit": "Loyal subjects owing feudal allegiance to a lord are the people meant by 'they' here."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -259,14 +291,45 @@
    },
    "length": 4,
    "clue": {
-    "text": "Stuck-up aspect of the American luggage",
+    "text": "Stuck-up aspect of American luggage",
     "enumeration": "4"
    },
-   "solution": "BRIG",
-   "annotationWithheld": {
-    "why": "Clue held as 'Stuck-up aspect of the American luggage': no parse yields BRIG and the words look like a fragment of two clues; no scan or reprint gives the text.",
-    "clue": "Stuck-up aspect of the American luggage",
-    "recheck": "the page scan is now shown"
+   "solution": "PRIG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stuck-up",
+      "at": 0,
+      "note": "an adjective, used here to point to the sort of person it describes"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "aspect of",
+       "at": 9,
+       "note": "an aspect is one way of looking at a thing, so the same letters are seen in another arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "American luggage",
+       "at": 19,
+       "gives": "GRIP",
+       "note": "a grip is a travelling bag in American English"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finds American suitcases rather haughty.",
+     "walkthrough": "The luggage has to be found first and then rearranged, which modern setters avoid. The solution printed the next day confirms the first letter is P.",
+     "definitionFit": "A self-righteous person who feels superior to others is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stuck-up"
+    }
    }
   },
   {
@@ -278,7 +341,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Even if the driver",
+    "text": "Even if the driver can't keep cool this should",
     "enumeration": "4,4",
     "separators": [
      {
@@ -288,10 +351,33 @@
     ]
    },
    "solution": "RADIATOR",
-   "annotationWithheld": {
-    "why": "Clue held as 'Even if the driver (4,4)': the enumeration (4,4) does not fit the one-word answer and the clue is cut short; no scan or reprint gives the rest.",
-    "clue": "Even if the driver",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Even if the driver can't keep cool this should",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Even if the driver can't keep cool this should",
+       "at": 0,
+       "note": "the part of a car whose job is to stop the engine overheating, whatever the temper of the person at the wheel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A motorist is losing their temper while something else stays calm.",
+     "walkthrough": "'Keep cool' means staying calm for the driver, but it is meant literally for the car part.",
+     "definitionFit": "It circulates water to carry heat away from a car's engine."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cool"
+    }
    }
   },
   {
@@ -329,7 +415,6 @@
      "definitionFit": "A gambler, one who habitually plays for money, is always ready to take a chance."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -376,7 +461,6 @@
      "definitionFit": "A rockery is a bed of stones and alpine plants, the natural home for sedums."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -418,7 +502,6 @@
      "definitionFit": "The same biblical first name belongs to the man in the garden, the servant in Arden and Eliot's woodworking hero."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -437,10 +520,40 @@
     "enumeration": "6"
    },
    "solution": "STRAIT",
-   "annotationWithheld": {
-    "why": "Clue held as 'Difficulty of an artist': only 'Difficulty' defines the answer and 'of an artist' gives no letters that build it, so the clue looks cut short; no scan or reprint gives the rest.",
-    "clue": "Difficulty of an artist",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Difficulty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 11,
+       "note": "of can mean made out of, so new letters are formed from the same material"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an artist",
+       "at": 14,
+       "gives": "ARTIST",
+       "note": "the word itself supplies the six letters, without its article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter is having trouble with something.",
+     "walkthrough": "'Of' is a very light signal for a rearrangement, typical of Times clues of the 1930s.",
+     "definitionFit": "A person in trouble is in dire ones; the word is now usually plural in this sense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "artist"
+    }
    }
   },
   {
@@ -479,7 +592,6 @@
      "definitionFit": "A dark granular abrasive is glued to paper or cloth to smooth and polish surfaces."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "paper"
@@ -516,7 +628,6 @@
      "definitionFit": "The bird is a small chat with a white rump, and the grain heads of a cereal crop swell before reaping."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "grow"
@@ -536,10 +647,29 @@
     "enumeration": "5"
    },
    "solution": "SCARE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Frighten': a bare definition with no wordplay, so the clue is cut short; no scan or reprint gives the rest.",
-    "clue": "Frighten",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frighten",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Frighten",
+       "at": 0,
+       "note": "a plain one-word definition: to make someone afraid"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To alarm somebody or make them afraid; a straight synonym."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -555,10 +685,41 @@
     "enumeration": "6"
    },
    "solution": "CARESS",
-   "annotationWithheld": {
-    "why": "Clue held as 'She motor': garbled; CAR may come from 'motor' but nothing gives the rest of the letters and no definition is present; no scan or reprint gives the text.",
-    "clue": "She motor",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "She",
+       "at": 0,
+       "note": "she marks a female, and the ending -ess does that in words such as lioness"
+      }
+     ],
+     "parts": [
+      {
+       "words": "motor",
+       "at": 4,
+       "gives": "CAR",
+       "note": "motor is an old-fashioned word for an automobile"
+      },
+      {
+       "words": "motor",
+       "at": 4,
+       "gives": "ESS",
+       "note": "motor is an old-fashioned word for an automobile"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman is linked with an automobile.",
+     "walkthrough": "No word defines the answer, a usage the Times allowed at this date. The clue treats the word as if it meant a female automobile."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "She"
+    }
    }
   },
   {
@@ -597,7 +758,6 @@
      "definitionFit": "A prisoner released on his word of honour is bound by that pledge not to escape or misbehave."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "binding"
     }
@@ -616,10 +776,29 @@
     "enumeration": "8"
    },
    "solution": "TRAMPLES",
-   "annotationWithheld": {
-    "why": "Clue held as 'Treads heavily': a bare definition with no wordplay, so the clue is cut short; no scan or reprint gives the rest.",
-    "clue": "Treads heavily",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Treads heavily",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Treads heavily",
+       "at": 0,
+       "note": "a plain definition: stamps or crushes underfoot"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To walk so as to crush things underfoot is to do this."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -631,7 +810,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Not the wear for a can't keep cool this lock-out (two words) should",
+    "text": "Not the wear for a lock-out",
     "enumeration": "4,4",
     "separators": [
      {
@@ -641,10 +820,33 @@
     ]
    },
    "solution": "OPENWORK",
-   "annotationWithheld": {
-    "why": "Clue held as 'Not the wear for a can't keep cool this lock-out (two words) should': garbled OCR merging several clues; no scan or reprint gives the text.",
-    "clue": "Not the wear for a can't keep cool this lock-out (two words) should",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the wear for a lock-out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the wear for a lock-out",
+       "at": 0,
+       "note": "in a lock-out employers shut the workplace, while this kind of fabric with gaps in it suggests the opposite"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone advises on what to put on during an industrial dispute.",
+     "walkthrough": "In a lock-out the factory is closed to its workers; split in two, the answer suggests it is not. As one word it is a decorative fabric.",
+     "definitionFit": "It is ornamental fabric with a pattern of holes, and its two halves suggest a workplace that has not shut its gates."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wear"
+    }
    }
   },
   {
@@ -656,14 +858,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "In a military sensei 23 A fellow looks up he comes next to to father in the right South Wales",
+    "text": "In a military sense he comes next to South Wales",
     "enumeration": "8"
    },
    "solution": "BORDERER",
-   "annotationWithheld": {
-    "why": "Clue held as 'In a military sensei 23 A fellow looks up he comes next to to father in the right South Wales': garbled OCR mixing this clue with 23-down; no scan or reprint gives the text.",
-    "clue": "In a military sensei 23 A fellow looks up he comes next to to father in the right South Wales",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In a military sense he comes next to South Wales",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In a military sense he comes next to South Wales",
+       "at": 0,
+       "note": "a British infantry regiment of the time had 'South Wales' in its title, and this soldier's name comes straight after those words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier is posted just outside South Wales.",
+     "walkthrough": "'Next to' suggests geography, but it is also the order of words in a regiment's name: the South Wales Borderers.",
+     "definitionFit": "The regiment recruited along the Welsh frontier, and each of its soldiers was known by this name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "next"
+    }
    }
   },
   {
@@ -702,7 +927,6 @@
      "definitionFit": "A gunshot's bang and a journalist's account of events share this one word."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -744,7 +968,6 @@
      "definitionFit": "The compass point of cold lands completes Addison's line about pale, unripened beauty."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -785,7 +1008,6 @@
      "definitionFit": "The starchy tuber is the vegetable whose name, minus its head, reads the same backwards."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "decapitated"
@@ -857,7 +1079,6 @@
      "definitionFit": "A Panama is a lightweight straw hat originally woven in Ecuador."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -898,7 +1119,6 @@
      "definitionFit": "Sardines usually come preserved in sealed tins, which this word describes."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -939,7 +1159,6 @@
      "definitionFit": "Aconite is the poisonous plant with hooded blue flowers, named for their likeness to a friar's cowl."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -981,7 +1200,6 @@
      "definitionFit": "The Bible names this stream, with the Pharpar, as one of the two waterways of the Syrian capital."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1027,7 +1245,6 @@
      "definitionFit": "Doing something once more means it is done a second time, which the adverb expresses."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "profit"
     }
@@ -1069,7 +1286,6 @@
      "definitionFit": "Snug's role in the mechanicals' performance is the big cat that frightens Thisbe."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1116,7 +1332,6 @@
      "definitionFit": "Taking a second spouse requires having wed before, impossible for someone single."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "single"
@@ -1159,7 +1374,6 @@
      "definitionFit": "Rice wine is the national alcoholic beverage served warm in Japan."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "drunk"
@@ -1212,7 +1426,6 @@
      "definitionFit": "The phrase names both a coach with four horses and one driver, and holding all the aces."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
