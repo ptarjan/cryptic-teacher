@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""The slow test scripts' seconds, from a run's log, for tools/ci_shards.js's COST.
+"""The slow test scripts' seconds, from runs' logs, for tools/ci_shards.js's COST: the median of the logs given. Give
+those of three pushes or more, both workflows': one runner in three is a third quicker than the rest.
 
     gh run view <run-id> --repo <owner>/<repo> --log > /tmp/run.log
     python3 tools/ci_costs.py /tmp/run.log                            # slowest first
-    python3 tools/ci_costs.py /tmp/run.log --write tools/ci_shards.js # replace the table
+    python3 tools/ci_costs.py /tmp/run*.log --write tools/ci_shards.js # replace the table
 
 tools/run_scripts.py heads each script's log group with its seconds. The fast
 tier's scripts come from its own run (fast-tests.yml), so --write keeps a row the
 log does not hold while its file is there.
 """
 import argparse
+import collections
 import re
+import statistics
 import sys
 from pathlib import Path
 
@@ -22,12 +25,16 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("log")
+    ap.add_argument("log", nargs="+")
     ap.add_argument("--write", metavar="CI_SHARDS_JS", help="rewrite that file's COST table from this run")
     args = ap.parse_args()
-    secs = {name: int(s) for name, s in GROUP.findall(Path(args.log).read_text(errors="replace"))}
+    seen = collections.defaultdict(list)
+    for log in args.log:
+        for name, s in GROUP.findall(Path(log).read_text(errors="replace")):
+            seen[name].append(int(s))
+    secs = {name: round(statistics.median(v)) for name, v in seen.items()}
     if not secs:
-        sys.exit(f"ci_costs: no script groups in {args.log}: pass `gh run view <id> --log` output")
+        sys.exit(f"ci_costs: no script groups in {' '.join(args.log)}: pass `gh run view <id> --log` output")
     if args.write:
         path = Path(args.write)
         text = path.read_text(encoding="utf-8")
