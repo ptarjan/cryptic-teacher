@@ -33,7 +33,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -963,14 +964,49 @@
    },
    "length": 8,
    "clue": {
-    "text": "Author of elegies has type",
+    "text": "Author of elegies has number printed in stylish type",
     "enumeration": "8"
    },
    "solution": "MONODIST",
-   "annotationWithheld": {
-    "why": "'Author of elegies has type' as held: 'Author of elegies' defines MONODIST, but 'has type' gives none of its letters, so the clue looks cut short or misread by OCR",
-    "clue": "Author of elegies has type",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Author of elegies",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "printed in",
+       "at": 29,
+       "note": "what is printed in something appears inside it, so one part goes within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stylish type",
+       "at": 40,
+       "gives": "MODIST",
+       "note": "a modist is a follower of fashion, a stylish type of person"
+      },
+      {
+       "words": "number",
+       "at": 22,
+       "gives": "NO"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer of mournful poems has a figure set in an elegant typeface.",
+     "walkthrough": "'Type' suggests a printer's typeface, but it is a type of person.",
+     "definitionFit": "A monody is a poem lamenting a death, and this is the person who writes one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "type"
+    }
    }
   },
   {
@@ -1185,14 +1221,72 @@
    },
    "length": 6,
    "clue": {
-    "text": "holding party up",
+    "text": "Cloggy food gets changed, holding party up",
     "enumeration": "6"
    },
    "solution": "STODGE",
-   "annotationWithheld": {
-    "why": "'holding party up' as held: the start of the clue, with the definition and the outer letters round the reversed DO, is missing",
-    "clue": "holding party up",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cloggy food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 26,
+       "note": "holding something means having it in your grasp, so one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "changed",
+         "at": 17,
+         "note": "changed means altered, so the letters take a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gets",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 40,
+         "note": "in a down clue, up means read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "party",
+         "at": 34,
+         "gives": "DO",
+         "note": "a do is an informal British word for a party"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Heavy food has to be swapped, and the party is delayed by it.",
+     "walkthrough": "'Holding party up' reads as causing a delay, but 'holding' and 'up' are two separate instructions.",
+     "definitionFit": "It is an informal British word for heavy, starchy, filling food, such as suet pudding."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "holding"
+    }
    }
   },
   {

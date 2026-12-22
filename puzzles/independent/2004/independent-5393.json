@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -204,15 +205,75 @@
    },
    "length": 8,
    "clue": {
-    "text": "Horse almost jibbing,",
+    "text": "Horse almost jibbing, taking in first of obstacles",
     "enumeration": "8"
    },
    "solution": "STALLION",
-   "annotationWithheld": {
-    "why": "The clue as held is 'Horse almost jibbing, (8)': it breaks off after the comma. STALLIN(g) is 'almost jibbing', but the words that supply and place the O are missing, with no scan and no other print found.",
-    "clue": "Horse almost jibbing,",
-    "answer": "STALLION",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taking in",
+       "at": 22,
+       "note": "to take something in is to admit it, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 6,
+         "note": "almost means not quite all of it, so the last letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "jibbing",
+         "at": 13,
+         "gives": "STALLING",
+         "note": "a horse that jibs refuses to go on: it is stalling"
+        },
+        {
+         "gives": "G"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first of",
+         "at": 32,
+         "note": "first of asks for the opening letter only"
+        }
+       ],
+       "parts": [
+        {
+         "words": "obstacles",
+         "at": 41
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A horse comes close to refusing as it faces the opening fence of a course.",
+     "walkthrough": "To jib is to stop and refuse to go forward, said of a horse.",
+     "definitionFit": "The animal is an uncastrated male, so the general word covers it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "taking"
+    }
    }
   },
   {
