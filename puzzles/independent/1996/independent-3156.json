@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1204,10 +1205,51 @@
     "enumeration": "5"
    },
    "solution": "ACRID",
-   "annotationWithheld": {
-    "why": "'A hundred on free beer' as held: A + C (hundred) + RID (free) builds the answer, but 'beer' cannot define it; the definition (likely 'bitter') is misread or missing and no source gives the printed clue.",
-    "clue": "A hundred on free beer",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "beer",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 10,
+       "note": "in a down clue, one piece on another stands above it, so it comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "hundred",
+       "at": 2,
+       "gives": "C",
+       "note": "C is the Roman numeral for 100"
+      },
+      {
+       "words": "free",
+       "at": 13,
+       "gives": "RID",
+       "note": "to free someone of something is to rid them of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drinks are on the house for a crowd of a hundred.",
+     "walkthrough": "The definition takes two steps: 'beer' stands for 'bitter', the British ale, and it is the taste sense of 'bitter' that matches.",
+     "definitionFit": "Bitter is a traditional British ale, and as an adjective bitter describes the same sharp, pungent taste."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "beer"
+    }
    }
   },
   {

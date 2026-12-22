@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -790,14 +791,43 @@
    },
    "length": 6,
    "clue": {
-    "text": "To be in company three words",
+    "text": "To be in company seems weak",
     "enumeration": "6"
    },
    "solution": "INFIRM",
-   "annotationWithheld": {
-    "why": "Held as 'To be in company three words' (6), answer INFIRM: IN FIRM gives in company, but nothing in the held clue defines the answer and 'three words' fits neither reading; the clue looks garbled by OCR.",
-    "clue": "To be in company three words",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "weak",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "To be in",
+       "at": 0,
+       "gives": "IN",
+       "note": "to be in is to be at home, or inside"
+      },
+      {
+       "words": "company",
+       "at": 9,
+       "gives": "FIRM",
+       "note": "a firm is a business"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person appears feeble when other people are around.",
+     "walkthrough": "'In company' sounds social, but the company is a business. 'Seems' only joins the two halves.",
+     "definitionFit": "Both describe someone frail in body, often through age or illness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "company"
+    }
    }
   },
   {

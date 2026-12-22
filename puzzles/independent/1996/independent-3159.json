@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1048,17 +1049,61 @@
    },
    "length": 7,
    "clue": {
-    "text": "ter of reservists",
-    "enumeration": "7",
-    "asPrinted": [
-     "ter"
-    ]
+    "text": "Loss of pay involving quarter of reservists",
+    "enumeration": "7"
    },
    "solution": "WASTAGE",
-   "annotationWithheld": {
-    "why": "clue held as 'ter of reservists (7)', cut short at the start by OCR; no reprint found to restore the missing words",
-    "clue": "ter of reservists",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Loss",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "involving",
+       "at": 12,
+       "note": "involving means including, so one piece takes others inside itself"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pay",
+       "at": 8,
+       "gives": "WAGE",
+       "note": "pay is a wage, money earned for work"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "quarter",
+         "at": 22,
+         "gives": "S",
+         "note": "S is the abbreviation for south, one of the quarters of the compass"
+        },
+        {
+         "words": "reservists",
+         "at": 33,
+         "gives": "TA",
+         "note": "the TA was the Territorial Army, Britain's volunteer reserve force"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some of the army's part-time soldiers have had their pay docked.",
+     "walkthrough": "'Quarter' suggests a fourth part of the reservists, but it is a compass quarter. The TA, or Territorial Army, was Britain's part-time volunteer force.",
+     "definitionFit": "Both words cover what is used up or thrown away to no benefit, such as stock spoiled in a shop."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quarter"
+    }
    }
   },
   {
