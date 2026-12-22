@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -534,9 +535,9 @@
    },
    "solution": "VINTAGE",
    "annotationWithheld": {
-    "why": "Clue as held, 'T.V. Age or years of Hollywood', has no word giving the IN of VINTAGE (likely a word lost in OCR), and no scan or reprint supplies it",
+    "why": "The scan prints 'T.V. Age—or years of Hollywood (7)', the same words as held: T.V. AGE gives five letters of VINTAGE, but no word supplies the IN and none signals an anagram",
     "clue": "T.V. Age or years of Hollywood",
-    "recheck": "the page scan is now shown"
+    "answer": "VINTAGE"
    }
   },
   {
@@ -552,10 +553,42 @@
     "enumeration": "5"
    },
    "solution": "IONIA",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Arms from Asia Minor ? What part ?', yields no parse for IONIA: neither 'Arms' nor 'What part' gives letters, and no scan or reprint shows a fuller clue",
-    "clue": "Arms from Asia Minor ? What part ?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What part ?",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 5,
+       "note": "from says that one set of letters is to be taken away out of another, leaving the rest to be arranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Asia Minor",
+       "at": 10
+      },
+      {
+       "words": "Arms",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks which region of Turkey a shipment of weapons came from.",
+     "walkthrough": "Nothing is a synonym here: the letters of 'Arms' are taken out of 'Asia Minor' and what remains is rearranged. The definition leans on the rest of the clue, asking which part of Asia Minor is meant.",
+     "definitionFit": "It was the ancient Greek region on the western coast of Asia Minor, so it answers the question of which part."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Arms"
+    }
    }
   },
   {

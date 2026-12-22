@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -606,14 +607,49 @@
    },
    "length": 5,
    "clue": {
-    "text": "take a stroll outside the city",
+    "text": "I take a stroll outside the city",
     "enumeration": "5"
    },
    "solution": "TURIN",
-   "annotationWithheld": {
-    "why": "Clue as held 'take a stroll outside the city' lacks the I that TURN goes around (TUR-I-N); the opening word, probably 'I', is missing from the OCR feed and no scan is available",
-    "clue": "take a stroll outside the city",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the city",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 16,
+       "note": "outside says that one piece stands on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "take a stroll",
+       "at": 2,
+       "gives": "TURN",
+       "note": "to turn, or take a turn, is an old expression for a short walk, as in a turn round the garden"
+      },
+      {
+       "words": "I",
+       "at": 0,
+       "gives": "I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody goes for a walk beyond the town limits.",
+     "walkthrough": "'Outside the city' reads as one phrase about the suburbs, but it divides: 'the city' is the definition.",
+     "definitionFit": "It is a large Italian city, the capital of Piedmont."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outside"
+    }
    }
   },
   {

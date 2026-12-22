@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -714,14 +715,38 @@
    },
    "length": 5,
    "clue": {
-    "text": "Highland lass out of reach \" of \" a library ?",
+    "text": "Highland lass out of reach of a library ?",
     "enumeration": "5"
    },
    "solution": "OREAD",
-   "annotationWithheld": {
-    "why": "Highland lass out of reach \" of \" a library ? : the clue as held has stray quotation marks and no parse found gives O + READ from 'out of reach' and 'a library'; the printed wording is likely garbled",
-    "clue": "Highland lass out of reach \" of \" a library ?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Highland lass",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "O READ",
+     "parts": [
+      {
+       "words": "out of reach of a library",
+       "at": 14,
+       "note": "someone with no library to hand has nothing to look at in print; a nought followed by a verb says so"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scottish girl lives too far away to borrow any books.",
+     "walkthrough": "'Highland' suggests Scotland, but it means any high land: the lass belongs to Greek myth. The first letter is to be taken as a zero.",
+     "definitionFit": "In Greek myth she is a nymph of the mountains, so a girl of the high land."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Highland"
+    }
    }
   },
   {
