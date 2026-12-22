@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1131,15 +1132,66 @@
    },
    "length": 7,
    "clue": {
-    "text": "Plague? Curse, mostly,",
+    "text": "Plague? Curse, mostly, with large numbers flying round",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "LOCUSTS",
-   "annotationWithheld": {
-    "why": "Clue as held 'Plague? Curse, mostly, (7)' is cut short: 'Curse, mostly' gives at most CUS(S), and the rest of the wordplay is missing; no scan or search supplies it.",
-    "clue": "Plague? Curse, mostly,",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plague",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "flying round",
+       "at": 42,
+       "note": "flying round something means circling it, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "large numbers",
+       "at": 28,
+       "gives": "LOTS",
+       "note": "lots are large numbers of things"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 15,
+         "note": "mostly means not quite all, so the last letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Curse",
+         "at": 8,
+         "gives": "CUSS",
+         "note": "to cuss is to curse or swear"
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An epidemic is raging, and curses are heard everywhere.",
+     "walkthrough": "'flying' looks like a signal to mix letters, but with 'round' it only means circling. The whole clue also paints the answer, a swarm in the air.",
+     "definitionFit": "Swarms of these crop-eating insects were one of the ten plagues of Egypt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Curse"
+    }
    }
   },
   {

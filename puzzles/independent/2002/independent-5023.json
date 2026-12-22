@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1552,14 +1553,59 @@
    },
    "length": 8,
    "clue": {
-    "text": "A refusal to accept rebel suggestion from religious rebel",
+    "text": "A refusal to accept suggestion from religious rebel",
     "enumeration": "8"
    },
    "solution": "ANTIPOPE",
-   "annotationWithheld": {
-    "why": "Clue held as 'A refusal to accept rebel suggestion from religious rebel'. A + NOPE around TIP (suggestion) gives the answer, but the first 'rebel' gives no letters and is no indicator; it looks like an OCR duplication, and no source confirms the printed words.",
-    "clue": "A refusal to accept rebel suggestion from religious rebel",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "religious rebel",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "to accept",
+         "at": 10,
+         "note": "to accept is to take in, so one part receives another inside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "refusal",
+         "at": 2,
+         "gives": "NOPE",
+         "note": "nope is an informal way of saying no"
+        },
+        {
+         "words": "suggestion",
+         "at": 20,
+         "gives": "TIP",
+         "note": "a tip is a helpful suggestion or piece of advice"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone will not take advice from a dissenter in the church.",
+     "walkthrough": "'A refusal to accept' reads as one phrase, but the refusal is what does the accepting.",
+     "definitionFit": "He was a rival claimant to the papacy, set up in opposition to the one lawfully elected."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "accept"
+    }
    }
   },
   {

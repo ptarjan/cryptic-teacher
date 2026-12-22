@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -95,14 +96,65 @@
    },
    "length": 8,
    "clue": {
-    "text": "Player endlessly pondering",
+    "text": "Player endlessly pondering about agents' organisation",
     "enumeration": "8"
    },
    "solution": "MUSICIAN",
-   "annotationWithheld": {
-    "why": "Clue held as 'Player endlessly pondering (8)': MUSING endlessly gives only MUSIN, and no word in the clue supplies the remaining letters of the 8-letter answer; the clue looks cut short by the OCR, and a search for its text found no fuller print.",
-    "clue": "Player endlessly pondering",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Player",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 27,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endlessly",
+         "at": 7,
+         "note": "endlessly means without its end, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pondering",
+         "at": 17,
+         "gives": "MUSING",
+         "note": "musing is thinking something over, or pondering"
+        },
+        {
+         "gives": "G"
+        }
+       ]
+      },
+      {
+       "words": "agents' organisation",
+       "at": 33,
+       "gives": "CIA",
+       "note": "the CIA is the American intelligence agency, which employs secret agents"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sportsman cannot stop thinking about the body that represents agents.",
+     "walkthrough": "'about' looks like the subject of the pondering, and the agents like sporting ones; these are spies.",
+     "definitionFit": "Someone who plays an instrument is a player, in an orchestra for example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "agents'"
+    }
    }
   },
   {
@@ -1114,14 +1166,60 @@
    },
    "length": 5,
    "clue": {
-    "text": "grave, primarily",
+    "text": "Song that's terrible, about grave, primarily",
     "enumeration": "5"
    },
    "solution": "DIRGE",
-   "annotationWithheld": {
-    "why": "Clue held as 'grave, primarily (5)': the first letters of the five words the wordplay needs are missing, leaving only two words; the clue is cut short in the OCR and no fuller print was found.",
-    "clue": "grave, primarily",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Song",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 22,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "terrible",
+       "at": 12,
+       "gives": "DIRE",
+       "note": "dire means terrible or dreadful"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "primarily",
+         "at": 35,
+         "note": "primarily means at the start, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "grave",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An awful song deals mainly with a tomb.",
+     "walkthrough": "The surface hints at the answer's mood, since such a song belongs at a graveside, but only 'Song' defines it.",
+     "definitionFit": "It is a slow, mournful piece sung for the dead."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "grave"
+    }
    }
   },
   {

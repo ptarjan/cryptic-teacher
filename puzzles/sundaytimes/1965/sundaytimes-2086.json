@@ -59,11 +59,17 @@
     "answer": "SHED",
     "sure": 94,
     "flag": false
+   },
+   "15-across": {
+    "answer": "ADORNS",
+    "sure": 99,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -273,14 +279,83 @@
    },
    "length": 8,
    "clue": {
-    "text": "It's a muddle in minor streets, and another and all due politicians!",
+    "text": "It's a muddle in minor streets, one way and another — and all due to the politicians!",
     "enumeration": "8"
    },
    "solution": "STATISTS",
-   "annotationWithheld": {
-    "why": "Held as 'It's a muddle in minor streets, and another and all due politicians!': 'and all due' is garbled, so the mix of IT'S A with the ST abbreviations cannot be assigned to its indicators",
-    "clue": "It's a muddle in minor streets, and another and all due politicians!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the politicians",
+      "at": 69
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "minor streets",
+         "at": 17,
+         "gives": "ST",
+         "note": "ST is the abbreviation for street, a minor or shortened form of the word"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "one way and another",
+           "at": 32,
+           "note": "one way and another means the two run in opposite directions, so the second is read backwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "minor streets",
+           "at": 17,
+           "gives": "ST",
+           "note": "the plural gives a second street, shortened in the same way"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "muddle",
+         "at": 7,
+         "note": "a muddle is a state of disorder, so the letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "It's a",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The back streets are in chaos, and voters blame those in power.",
+     "walkthrough": "The two streets are the same abbreviation, one printed forwards and one backwards, like a pair of one-way roads.",
+     "definitionFit": "They are politicians who believe in strong central control of economic and social affairs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "minor"
+    }
    }
   },
   {
@@ -589,23 +664,56 @@
    },
    "length": 13,
    "clue": {
-    "text": "tomer makes it!",
+    "text": "Grade by grade, the regular customer makes it!",
     "enumeration": "8,5",
     "separators": [
      {
       "at": 8,
       "mark": ","
      }
-    ],
-    "asPrinted": [
-     "tomer"
     ]
    },
    "solution": "STANDINGORDER",
-   "annotationWithheld": {
-    "why": "Held as 'tomer makes it!': the start of the clue is cut off (probably '... customer makes it!')",
-    "clue": "tomer makes it!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the regular customer makes it",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 6,
+       "note": "by places one piece beside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Grade",
+       "at": 0,
+       "gives": "STANDING",
+       "note": "a person's standing is their rank or grade"
+      },
+      {
+       "words": "grade",
+       "at": 9,
+       "gives": "ORDER",
+       "note": "an order can be a rank or class, as in the lower orders"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A loyal shopper works steadily up through the ranks.",
+     "walkthrough": "'Grade by grade' reads as 'step by step', but it is two separate synonyms side by side. In Britain the answer is also a regular bank payment.",
+     "definitionFit": "It is a request for the same goods or the same payment again and again, which suits someone who buys regularly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "regular"
+    }
    }
   },
   {
@@ -671,14 +779,42 @@
    },
    "length": 10,
    "clue": {
-    "text": "badly.",
+    "text": "Asserts that this is a set priced badly.",
     "enumeration": "10"
    },
    "solution": "PREDICATES",
-   "annotationWithheld": {
-    "why": "Held as 'badly.': everything but the last word of the clue is cut off",
-    "clue": "badly.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Asserts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "badly",
+       "at": 34,
+       "note": "badly means not in the proper way, so the letters are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a set priced",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopper complains that a collection of goods carries the wrong price.",
+     "walkthrough": "'priced badly' belongs together in the story, but 'badly' acts on all three words before it.",
+     "definitionFit": "In logic and grammar, to state something about a subject is to affirm or assert it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
    }
   },
   {
@@ -725,14 +861,34 @@
    },
    "length": 6,
    "clue": {
-    "text": "\"Hope, like the gleaming, taper's and cheers our way\"",
+    "text": "\"Hope, like the gleaming taper's light, —— and cheers our way\" (Goldsmith)",
     "enumeration": "6"
    },
    "solution": "ADORNS",
-   "annotationWithheld": {
-    "why": "Held as \"Hope, like the gleaming, taper's and cheers our way\": a Goldsmith quotation ('Hope, like the gleaming taper's light, Adorns and cheers our way') whose missing words and blank the OCR lost, so nothing in the clue stands for the answer",
-    "clue": "\"Hope, like the gleaming, taper's and cheers our way\"",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Hope, like the gleaming taper's light, —— and cheers our way\" (Goldsmith)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Hope, like the gleaming taper's light, —— and cheers our way\" (Goldsmith)",
+       "at": 0,
+       "note": "a quotation with one word missing: the verb that goes with 'cheers' to say what hope and a candle do for our path"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line is from Oliver Goldsmith's oratorio The Captivity. The blank needs a verb to match 'cheers'.",
+     "definitionFit": "The missing verb says that hope beautifies our path as well as cheering it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -965,14 +1121,47 @@
    },
    "length": 13,
    "clue": {
-    "text": "Try to accord in a new and fashion.",
+    "text": "Try to accord in a new and inconsistent fashion.",
     "enumeration": "13"
    },
    "solution": "CONTRADICTORY",
-   "annotationWithheld": {
-    "why": "Held as 'Try to accord in a new and fashion': the anagram of TRY TO ACCORD IN is plain, but the adjective between 'and' and 'fashion', which is the definition, is lost",
-    "clue": "Try to accord in a new and fashion.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "inconsistent",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "a new",
+       "at": 17,
+       "note": "a new arrangement is wanted, so the letters are placed afresh"
+      },
+      {
+       "text": "fashion",
+       "at": 40,
+       "note": "fashion is the manner of arranging, which completes the signal to rework the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Try to accord in",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are urged to agree in an original but erratic manner.",
+     "walkthrough": "'new' and 'fashion' work together as the signal, on either side of the definition.",
+     "definitionFit": "Statements that conflict with one another cannot both be true, so they do not agree."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fashion"
+    }
    }
   },
   {
@@ -1081,14 +1270,60 @@
    },
    "length": 9,
    "clue": {
-    "text": "He's responsible for the money, fluctuation showing more finally.",
+    "text": "He's responsible for the money rate fluctuation showing more certainty finally.",
     "enumeration": "9"
    },
    "solution": "TREASURER",
-   "annotationWithheld": {
-    "why": "Held as 'He's responsible for the money, fluctuation showing more finally': the definition fits TREASURER, but words are lost from the rest and no wordplay for the answer remains",
-    "clue": "He's responsible for the money, fluctuation showing more finally.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's responsible for the money",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "finally",
+       "at": 71,
+       "note": "finally puts this piece at the end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "fluctuation",
+         "at": 36,
+         "note": "fluctuation is constant change, so the letters shift about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rate",
+         "at": 31
+        }
+       ]
+      },
+      {
+       "words": "more certainty",
+       "at": 56,
+       "gives": "SURER",
+       "note": "surer means more certain; the clue prints the noun, which is loose"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A currency official can relax as the exchange rate settles down.",
+     "walkthrough": "'money rate' reads as one phrase in the surface, but the definition stops at 'money'.",
+     "definitionFit": "He is the officer who looks after the funds of a club or company."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rate"
+    }
    }
   },
   {
