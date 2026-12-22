@@ -55,11 +55,17 @@
     "answer": "TRASH",
     "sure": 93,
     "flag": false
+   },
+   "21-down": {
+    "answer": "DULLARD",
+    "sure": 95,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -113,14 +119,33 @@
    },
    "length": 7,
    "clue": {
-    "text": "This horse should know all about the indecisive conduct price",
+    "text": "This horse should know all about the price",
     "enumeration": "7"
    },
    "solution": "CHARGER",
-   "annotationWithheld": {
-    "why": "'This horse should know all about the indecisive conduct price': 'indecisive conduct' is run in from 6-down, and no scan is held to read the clue off.",
-    "clue": "This horse should know all about the indecisive conduct price",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This horse",
+      "at": 0,
+      "meaning": "a knight's or cavalry officer's mount, ridden into battle"
+     },
+     {
+      "text": "should know all about the price",
+      "at": 11,
+      "meaning": "someone who asks a sum of money for goods must know what they cost"
+     }
+    ],
+    "explanation": {
+     "surface": "A horse is expected to be an expert on what things cost.",
+     "walkthrough": "The second half turns on a different verb: not galloping at the enemy but asking money for something.",
+     "definitionFit": "A cavalry officer's mount has this name, and a person who sets the sum to be paid could be called the same."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "price"
+    }
    }
   },
   {
@@ -568,14 +593,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Use me in Paris back",
+    "text": "Use me in Paris",
     "enumeration": "5"
    },
    "solution": "MUSEE",
-   "annotationWithheld": {
-    "why": "'Use me in Paris back': 'back' is a stray word run in from another column (27-across ends with it), and no scan is held to read the clue off.",
-    "clue": "Use me in Paris back",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Paris",
+      "at": 7,
+      "note": "says only where the thing is found, so the answer is the French word for it"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Use me",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something in the French capital invites visitors to make use of it.",
+     "walkthrough": "No word signals the anagram, as often happened in Times puzzles of the 1930s. The definition is slight: it gives a place, and so a French word, usually written with an accent.",
+     "definitionFit": "It is the French word for a museum, such as the Louvre, so it is something a visitor finds there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Use"
+    }
    }
   },
   {
@@ -624,14 +672,34 @@
    },
    "length": 10,
    "clue": {
-    "text": "Sand please (anag ment, course,)",
+    "text": "Sand please (anag.)",
     "enumeration": "10"
    },
    "solution": "ESPLANADES",
-   "annotationWithheld": {
-    "why": "'Sand please (anag ment, course,)': 'ment, course,' is run in from another column (1-across) and the clue is garbled; SAND PLEASE is an anagram of the answer.",
-    "clue": "Sand please (anag ment, course,)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 13,
+       "note": "the usual short form of anagram, telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sand please",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Early Times puzzles sometimes gave only the letters and the label, with no definition. The fodder hints at the seaside, where these promenades are found."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -943,14 +1011,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "The last thing to hand, great Anarch! call John Bright",
+    "text": "The last thing to call John Bright",
     "enumeration": "7"
    },
    "solution": "DULLARD",
-   "annotationWithheld": {
-    "why": "'The last thing to hand, great Anarch! call John Bright': 'hand, great Anarch!' is run in from 18-down's quotation, and no scan is held to read the clue off.",
-    "clue": "The last thing to hand, great Anarch! call John Bright",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The last thing to call John Bright",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The last thing to call John Bright",
+       "at": 0,
+       "note": "take the surname as an adjective, and look for a person who is its opposite"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders about the final name to give a Victorian politician.",
+     "walkthrough": "John Bright was a famous Victorian orator and Liberal statesman. 'The last thing' means the least suitable, and his surname read as an adjective says why.",
+     "definitionFit": "A stupid person is the very opposite of a bright one, so the name would suit this statesman least of all."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "last"
+    }
    }
   },
   {
@@ -1022,13 +1113,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Part of a lesson on ceramics bird",
+    "text": "Part of a lesson on ceramics",
     "enumeration": "5"
    },
    "solution": "NONCE",
-   "annotationWithheld": {
-    "why": "'Part of a lesson on ceramics bird': 'bird' is run in from 19-down and does not define NONCE, so the draft's definition is wrong; the letters are hidden in 'lessoN ON CEramics', but 'a' and a true definition are unaccounted for.",
-    "clue": "Part of a lesson on ceramics bird"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Part of",
+       "at": 0,
+       "note": "says that only a stretch of the letters in the words that follow is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a lesson on ceramics",
+       "at": 8,
+       "gives": "NONCE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A class about pottery is under way, and we are given a portion of it.",
+     "walkthrough": "There is no definition: Times puzzles of this period sometimes gave the wordplay alone. The word survives mainly in 'for the ...', meaning for the time being."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Part"
+    }
    }
   },
   {
@@ -1200,14 +1315,36 @@
    },
    "length": 9,
    "clue": {
-    "text": "Having had one's not holiday read purse taken away? ing, perhaps",
+    "text": "Having had one's purse taken away?",
     "enumeration": "9"
    },
    "solution": "DISPERSED",
-   "annotationWithheld": {
-    "why": "'Having had one's not holiday read purse taken away? ing, perhaps': 'not holiday read' and 'ing, perhaps' are run in from 13-across; the clue is presumably 'Having had one's purse taken away?', and no scan is held.",
-    "clue": "Having had one's not holiday read purse taken away? ing, perhaps",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having had one's purse taken away",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Having had one's purse taken away",
+       "at": 0,
+       "note": "invent a verb for robbing someone of a money bag, using the prefix found in 'disarmed', and say it aloud"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has been robbed of their money.",
+     "walkthrough": "The pun is on sound: the ending of the answer is said just like a verb made from 'purse', and its opening means deprived of. The real word means scattered.",
+     "definitionFit": "By ear the word suggests being deprived of a purse, though its real sense is scattered."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   }
  ]

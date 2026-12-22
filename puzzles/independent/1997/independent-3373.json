@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -507,10 +508,57 @@
     "enumeration": "13"
    },
    "solution": "UNDERESTIMATE",
-   "annotationWithheld": {
-    "why": "Discount for European articles? I'm holding out (13): UN and DER (articles) with IM inside ESTATE would give the answer, but no sense of 'out' gives ESTATE, so the clue seems misread or garbled",
-    "clue": "Discount for European articles? I'm holding out",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Discount",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "European articles",
+       "at": 13,
+       "gives": "UNDER",
+       "note": "un is French for a and der is German for the, two articles side by side"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 44,
+         "note": "out here means on the outside, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "holding",
+         "at": 36,
+         "gives": "ESTATE",
+         "note": "a holding is land someone owns, an estate"
+        },
+        {
+         "words": "I'm",
+         "at": 32,
+         "gives": "IM",
+         "note": "the letters of I'm, without the apostrophe"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A buyer refuses to give in until the price of some continental goods is cut.",
+     "walkthrough": "'Holding out' looks like one phrase meaning resisting; split it, and the holding is a piece of land.",
+     "definitionFit": "To discount a rival, say, is to rate them too low or not take them seriously enough."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "holding"
+    }
    }
   },
   {

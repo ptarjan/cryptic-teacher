@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -976,14 +977,62 @@
    },
    "length": 6,
    "clue": {
-    "text": "Parchment, very expensive, ly, starting letters?",
+    "text": "Parchment, very expensive, learned lawyers used mainly, starting letters?",
     "enumeration": "6"
    },
    "solution": "VELLUM",
-   "annotationWithheld": {
-    "why": "Clue held as 'Parchment, very expensive, ly, starting letters?' is garbled: the run of words whose first letters should spell the answer is cut to 'ly', and no search found the full text.",
-    "clue": "Parchment, very expensive, ly, starting letters?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Parchment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "starting letters",
+       "at": 56,
+       "note": "asks for only the opening letter of each word in the list before it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "very",
+       "at": 11
+      },
+      {
+       "words": "expensive",
+       "at": 16
+      },
+      {
+       "words": "learned",
+       "at": 27
+      },
+      {
+       "words": "lawyers",
+       "at": 35
+      },
+      {
+       "words": "used",
+       "at": 43
+      },
+      {
+       "words": "mainly",
+       "at": 48
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Costly sheets are bought chiefly by scholarly legal people, perhaps for writing out their opening correspondence.",
+     "walkthrough": "'Starting letters' sounds like beginning one's correspondence; here it means the initials of the six words between it and the definition.",
+     "definitionFit": "Both name fine animal skin, usually calf, prepared as a writing surface for deeds and manuscripts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letters"
+    }
    }
   },
   {
@@ -1088,10 +1137,48 @@
     "enumeration": "6"
    },
    "solution": "DEEJAY",
-   "annotationWithheld": {
-    "why": "Clue held as 'Black plumage associated with a river bird?': DEE + JAY is clear for 'a river bird', but 'Black plumage associated with' gives no definition of a disc jockey; the clue looks misread and no search found it.",
-    "clue": "Black plumage associated with a river bird?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Black plumage",
+      "at": 0,
+      "note": "a fanciful name for a man's black evening jacket, whose initials are said as two letters"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "associated with",
+       "at": 14,
+       "note": "being associated with something is being joined to it, so two parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a river",
+       "at": 30,
+       "gives": "DEE",
+       "note": "the Dee is a British river, flowing through Aberdeenshire; another of the name reaches the sea near Chester"
+      },
+      {
+       "words": "bird",
+       "at": 38,
+       "gives": "JAY",
+       "note": "a jay is a colourful member of the crow family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dark feathers are linked with some bird that lives by the water.",
+     "walkthrough": "The plumage is a man's finery, not feathers: a dinner jacket is a DJ for short, and the answer spells those two initials out as they are said.",
+     "definitionFit": "A dinner jacket, DJ for short, is the black finery a man puts on for a formal evening."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "plumage"
+    }
    }
   },
   {

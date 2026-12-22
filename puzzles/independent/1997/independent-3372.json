@@ -49,7 +49,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -535,7 +536,7 @@
    },
    "length": 13,
    "clue": {
-    "text": "Guess nocturnal para-",
+    "text": "Guess nocturnal paratroopers will do",
     "enumeration": "4,2,3,4",
     "separators": [
      {
@@ -553,10 +554,29 @@
     ]
    },
    "solution": "LEAPINTHEDARK",
-   "annotationWithheld": {
-    "why": "Clue as held is 'Guess nocturnal para-', cut off at a line-break hyphen: the rest of the word beginning 'para-' and anything after it is missing, so the second half cannot be parsed; there is no scan.",
-    "clue": "Guess nocturnal para-",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Guess",
+      "at": 0,
+      "meaning": "an act whose outcome cannot be foreseen, done on trust"
+     },
+     {
+      "text": "nocturnal paratroopers will do",
+      "at": 6,
+      "meaning": "what airborne soldiers do when they jump from a plane at night"
+     }
+    ],
+    "explanation": {
+     "surface": "Speculate about what airborne soldiers will get up to at night.",
+     "walkthrough": "'Guess' looks like an order to the solver, but it is a noun, the first of two definitions.",
+     "definitionFit": "The idiom means an uncertain venture made without knowledge, and soldiers parachuting at night would literally make such a jump."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Guess"
+    }
    }
   },
   {
@@ -914,7 +934,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Symbol of America un- 1?",
+    "text": "Symbol of America unpleasantly masculine? Not I?",
     "enumeration": "5,3",
     "separators": [
      {
@@ -924,10 +944,54 @@
     ]
    },
    "solution": "UNCLESAM",
-   "annotationWithheld": {
-    "why": "Clue as held is 'Symbol of America un- 1?', broken at a line-break hyphen: the rest of the word beginning 'un-' and what follows is missing or garbled, so the wordplay cannot be read; there is no scan.",
-    "clue": "Symbol of America un- 1?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Symbol of America",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unpleasantly",
+       "at": 18,
+       "note": "done in a nasty way, so the letters are roughly treated and disarranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Not",
+         "at": 42,
+         "note": "not says that something is to be left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "masculine",
+         "at": 31
+        },
+        {
+         "words": "I",
+         "at": 46
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone denies being like a national figure who is offensively macho.",
+     "walkthrough": "'Not I?' sounds like a denial by the speaker, but it is an instruction about a single letter.",
+     "definitionFit": "He is the bearded figure in a starred top hat who personifies the United States, as on the 'I want you' recruiting poster."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "I"
+    }
    }
   },
   {
