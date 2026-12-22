@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -78,9 +79,9 @@
    },
    "solution": "DRASTIC",
    "annotationWithheld": {
-    "why": "Clue held as 'Radical, startling point for an academic': DR (academic) is clear but no reading of 'startling point' gives ASTIC; likely an OCR or text error that no search recovers.",
+    "why": "The scan prints exactly what is held, 'Radical, startling point for an academic': DR (academic) is clear, but no reading of 'startling point', nor of the likely misprint 'starting point', gives ASTIC.",
     "clue": "Radical, startling point for an academic",
-    "recheck": "the page scan is now shown"
+    "answer": "DRASTIC"
    }
   },
   {
@@ -421,10 +422,45 @@
     "enumeration": "5"
    },
    "solution": "OMEGA",
-   "annotationWithheld": {
-    "why": "Clue held as 'Letter from the States': no hidden word, charade or pun of these words gives OMEGA; likely an OCR or text error that no search recovers.",
-    "clue": "Letter from the States",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Letter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the States",
+       "at": 12,
+       "gives": "O",
+       "note": "O is an old abbreviation for Ohio"
+      },
+      {
+       "words": "the States",
+       "at": 12,
+       "gives": "ME",
+       "note": "ME is the abbreviation for Maine"
+      },
+      {
+       "words": "the States",
+       "at": 12,
+       "gives": "GA",
+       "note": "GA is the abbreviation for Georgia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some post has arrived from America.",
+     "walkthrough": "'Letter' suggests an envelope with a US stamp, but it is a character of an alphabet. The plural 'States' covers three abbreviations.",
+     "definitionFit": "It is the last character of the Greek alphabet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Letter"
+    }
    }
   },
   {

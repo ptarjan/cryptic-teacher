@@ -22,7 +22,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -825,15 +826,42 @@
    },
    "length": 5,
    "clue": {
-    "text": "Out of bed, group of stu-",
+    "text": "Out of bed, group of students cause disturbance",
     "enumeration": "5",
     "countFrom": "grid"
    },
    "solution": "UPSET",
-   "annotationWithheld": {
-    "why": "Held as 'Out of bed, group of stu-': the clue is cut off at a line-end hyphen (probably 'students ...'), so UP + SET is visible but the definition is missing",
-    "clue": "Out of bed, group of stu-",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cause disturbance",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Out of bed",
+       "at": 0,
+       "gives": "UP",
+       "note": "someone out of bed is up"
+      },
+      {
+       "words": "group of students",
+       "at": 12,
+       "gives": "SET",
+       "note": "a set is a group of pupils taught together, usually of similar ability"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Young people who are up and about make trouble.",
+     "definitionFit": "To trouble or disorder something, such as a plan or a stomach, is to disturb it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {

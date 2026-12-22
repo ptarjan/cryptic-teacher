@@ -83,11 +83,17 @@
     "answer": "DIRTTRACKRACERS",
     "sure": 98,
     "flag": false
+   },
+   "8-down": {
+    "answer": "KINGSMESSENGERS",
+    "sure": 96,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -334,14 +340,56 @@
    },
    "length": 6,
    "clue": {
-    "text": "The medical officer am not even of health gets up second three on time",
+    "text": "The medical officer of health gets up on time",
     "enumeration": "6"
    },
    "solution": "HOMAGE",
-   "annotationWithheld": {
-    "why": "Held as 'The medical officer am not even of health gets up second three on time': words of 1 down ('am not even', 'second', 'three') are run into it, and there is no scan to show the clue as printed.",
-    "clue": "The medical officer am not even of health gets up second three on time",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 38,
+       "note": "in a down entry, one piece on another sits directly above it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "gets up",
+         "at": 30,
+         "note": "in a down entry, getting up means the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The medical officer of health",
+         "at": 0,
+         "gives": "MOH",
+         "note": "MOH stands for Medical Officer of Health, once a British local council's chief doctor"
+        }
+       ]
+      },
+      {
+       "words": "time",
+       "at": 41,
+       "gives": "AGE",
+       "note": "an age is a long stretch of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A punctual council doctor leaves his bed at the proper hour.",
+     "walkthrough": "The clue has no defining words: it only builds the word, which means respect paid to someone. The Medical Officer of Health was a British council's chief doctor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -426,7 +474,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "They travel, no reckoned by the doubt, with a note of majesty (two words)",
+    "text": "They travel, no doubt, with a note of majesty (two words)",
     "enumeration": "5,10",
     "separators": [
      {
@@ -436,10 +484,33 @@
     ]
    },
    "solution": "KINGSMESSENGERS",
-   "annotationWithheld": {
-    "why": "Held as 'They travel, no reckoned by the doubt, with a note of majesty': the words 'reckoned by the' from 4 down are run into it, and there is no scan to show the clue as printed.",
-    "clue": "They travel, no reckoned by the doubt, with a note of majesty (two words)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They travel, no doubt, with a note of majesty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They travel, no doubt, with a note of majesty",
+       "at": 0,
+       "note": "'note' is a written message, and 'of majesty' says whose it is: these are couriers on royal service"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some rather grand people go about with a regal air.",
+     "walkthrough": "'A note of majesty' sounds like a touch of grandeur in their manner. In Britain these couriers carry the government's diplomatic papers abroad.",
+     "definitionFit": "These British couriers carry official despatches abroad in the sovereign's name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "note"
+    }
    }
   },
   {
