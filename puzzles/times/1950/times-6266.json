@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -62,7 +63,6 @@
      "definitionFit": "The poem compares flying sparks to chaff, which flies off the hard floor where grain is beaten out."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -103,7 +103,6 @@
      "definitionFit": "Poe's To Helen describes Helen's curling locks with this flower name, recalling the curls of the Greek youth Hyakinthos."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -121,10 +120,45 @@
     "enumeration": "5"
    },
    "solution": "EXILE",
-   "annotationWithheld": {
-    "why": "'No abstainers among the textiles' as held: removing TT from TEXTILES gives EXILES, not EXILE, and no word defines banishment; text appears cut short",
-    "clue": "No abstainers among the textiles",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "No",
+       "at": 0,
+       "note": "no says that something is absent, so letters are to be removed"
+      },
+      {
+       "text": "among",
+       "at": 14,
+       "note": "among says the letters to be removed are scattered through the longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the textiles",
+       "at": 20,
+       "gives": "TEXTILE",
+       "note": "the cloth word is needed in the singular, textile"
+      },
+      {
+       "words": "abstainers",
+       "at": 3,
+       "gives": "TT",
+       "note": "TT is short for teetotal, describing people who drink no alcohol"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everyone in the cloth trade enjoys a drink.",
+     "walkthrough": "The clue prints a plural, but its last letter has no place in the answer: the setter has slipped, and the singular is needed. No part of the clue defines the result."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "abstainers"
+    }
    }
   },
   {
@@ -175,7 +209,6 @@
      "definitionFit": "The standout feature of an event is the part given most emphasis and attention."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "clue"
     }
@@ -226,7 +259,6 @@
      "definitionFit": "The nape is the back of the neck."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "neck"
     }
@@ -267,7 +299,6 @@
      "definitionFit": "Flatfish of this name share it with a verb meaning to struggle or blunder clumsily."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -309,7 +340,6 @@
      "definitionFit": "Without the prefix Blenheim, the apple's name becomes the citrus fruit or colour."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -357,7 +387,6 @@
      "definitionFit": "Joints of meat cooked in the oven are the dishes prepared in the kitchen."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "arts"
     }
@@ -399,7 +428,6 @@
      "definitionFit": "A runner starting from the line with no handicap allowance starts from this, and withdrawing an entry is also called this."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "start"
@@ -442,7 +470,6 @@
      "definitionFit": "The Kent village and the London landmark Charing Cross share the same first word."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "cross"
@@ -468,9 +495,52 @@
     ]
    },
    "solution": "PRORATA",
-   "annotationWithheld": {
-    "why": "'Sailor turns back in a Malay boat' as held: PROA around TAR reversed gives the letters, but no clue word defines 'proportionally'; the definition appears lost",
-    "clue": "Sailor turns back in a Malay boat"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in says that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a Malay boat",
+       "at": 21,
+       "gives": "PROA",
+       "note": "a proa is a fast Malay sailing boat with an outrigger"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns back",
+         "at": 7,
+         "note": "to turn back is to go the other way, so the letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sailor",
+         "at": 0,
+         "gives": "TAR",
+         "note": "tar is an old word for a sailor"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman in an Asian craft decides to head for home.",
+     "walkthrough": "'Turns back' is not the voyage but the direction of the letters. No part of the clue defines the result."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
    }
   },
   {
@@ -509,7 +579,6 @@
      "definitionFit": "Chesterton's novel Manalive joins man with this word meaning living."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -557,7 +626,6 @@
      "definitionFit": "The closing performance of a theatrical season is the one given on its final evening."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "run"
@@ -595,7 +663,6 @@
      "definitionFit": "The word is both a surgeon's double-edged amputating knife and an archaic word for a kitten."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "sharp"
     }
@@ -643,7 +710,6 @@
      "definitionFit": "An intendant is an administrator or superintendent, especially of an opera house or province."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Mean"
     }
@@ -685,7 +751,6 @@
      "definitionFit": "Mendelssohn's piece is popularly titled after the wedding of these honey-making insects."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -726,7 +791,6 @@
      "definitionFit": "Watson asks the splendour to be either less lovely or less short-lived."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -773,7 +837,6 @@
      "definitionFit": "Anserine means relating to or like a goose, from Latin anser."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "goosey"
     }
@@ -820,7 +883,6 @@
      "definitionFit": "An extra slip fixed to the end of a bill of exchange to take further endorsements bears this name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "bill"
     }
@@ -861,7 +923,6 @@
      "definitionFit": "The Latin proof mark meaning let it stand cancels a correction after reconsideration."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -902,7 +963,6 @@
      "definitionFit": "A store of weapons and the London football club named after the Woolwich arms depot share this name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -943,7 +1003,6 @@
      "definitionFit": "The word names both a light carriage with a folding hood and a woman's hooped bonnet shaped like that hood."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -980,7 +1039,6 @@
      "definitionFit": "The word is both a size of printing type and a servile follower or subordinate."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "type"
     }
@@ -999,9 +1057,30 @@
     "enumeration": "9"
    },
    "solution": "ALIGNMENT",
-   "annotationWithheld": {
-    "why": "'Lamenting (anag.)' as held: an anagram of LAMENTING gives the letters but no clue word defines the answer",
-    "clue": "Lamenting (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "anag. is short for anagram, so the letters given are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lamenting",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain old-style clue: letters and a label, with no part of it defining the answer."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1038,7 +1117,6 @@
      "definitionFit": "To escape a blow or duty is to dodge or avoid it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1079,7 +1157,6 @@
      "definitionFit": "The Latin first-person verb meaning 'I believe' became the word for a statement of faith."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "believe"
@@ -1133,7 +1210,6 @@
      "definitionFit": "Croup is a childhood inflammation of the windpipe causing a harsh barking cough."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "developed"
     }
@@ -1181,7 +1257,6 @@
      "definitionFit": "The woodcutter of the Arabian Nights tale is an Eastern hero whose name ends in a doubled graduate abbreviation."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -1228,7 +1303,6 @@
      "definitionFit": "A court jester's job was clowning about and playing the buffoon."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "golf"
     }
@@ -1280,7 +1354,6 @@
      "definitionFit": "The parlour game has players searching for a shoe, the reverse of the prince's shoe searching for a foot."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -698,14 +699,45 @@
    },
    "length": 4,
    "clue": {
-    "text": "Old articles of 28 at",
+    "text": "Old articles of 28 at ¼d.",
     "enumeration": "4"
    },
    "solution": "ALES",
-   "annotationWithheld": {
-    "why": "Clue as held reads 'Old articles of 28 at (4)': '28 at' looks garbled by OCR (28 is DRESS, suggesting old articles of dress, which does not give ALES), and no source gives the true wording.",
-    "clue": "Old articles of 28 at",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 19,
+       "note": "at sets a price beside the goods, so the longer word is this coin's name with the answer after it; take the coin away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Old articles of 28",
+       "at": 0,
+       "gives": "FARTHINGALES",
+       "note": "the number stands for another light, a word for clothing; farthingales were hooped petticoats of Tudor times"
+      },
+      {
+       "words": "¼d.",
+       "at": 22,
+       "gives": "FARTHING",
+       "note": "a quarter of an old penny, written d., was the coin called a farthing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some antique goods are going for next to nothing.",
+     "walkthrough": "The price is part of the word, not a bargain: put the coin in front of the answer and you have the old hooped garments. No part of the clue defines the answer alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "at"
+    }
    }
   },
   {

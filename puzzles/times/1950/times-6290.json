@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -711,9 +712,45 @@
     ]
    },
    "solution": "NOSECAP",
-   "annotationWithheld": {
-    "why": "Proceeds slowly forward and upward: the letters come from PACES + ON turned upward, but no word in the clue defines NOSECAP",
-    "clue": "Proceeds slowly forward and upward"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "and upward",
+       "at": 24,
+       "note": "in a down entry, going upward means the letters are written from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Proceeds slowly",
+         "at": 0,
+         "gives": "PACES",
+         "note": "to pace is to walk with slow, regular steps"
+        },
+        {
+         "words": "forward",
+         "at": 16,
+         "gives": "ON",
+         "note": "on means forward, as in 'move on'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes gradual progress along and up a hill.",
+     "walkthrough": "'Upward' works because this is a down entry, and it turns everything that comes before it. No part of the clue defines the result."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upward"
+    }
    }
   },
   {
@@ -735,9 +772,31 @@
     ]
    },
    "solution": "HEEHAWS",
-   "annotationWithheld": {
-    "why": "Was he, eh? (anag.): the anagram of WAS HE EH gives the letters, but no word in the clue defines HEEHAWS",
-    "clue": "Was he, eh? (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "anag. is short for anagram, so the letters given are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Was he, eh",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody queries, with a raised eyebrow, what is being said about a man.",
+     "walkthrough": "This is a plain old-style clue: letters and a label, with no part of it defining the answer."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1042,10 +1101,43 @@
     "enumeration": "7"
    },
    "solution": "CARBIDE",
-   "annotationWithheld": {
-    "why": "Take care about your call at bridge: CAR(BID)E gives the letters, but no word defines CARBIDE ('Take' cannot), so the clue as held is incomplete",
-    "clue": "Take care about your call at bridge",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Take",
+       "at": 0,
+       "note": "take is an instruction to the solver to pick up the word that comes next and use it"
+      },
+      {
+       "text": "about",
+       "at": 10,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "care",
+       "at": 5
+      },
+      {
+       "words": "your call at bridge",
+       "at": 16,
+       "gives": "BID",
+       "note": "in the card game bridge, a call that names a contract is a bid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A card player is advised to think before speaking in the auction.",
+     "walkthrough": "'Take care about' reads as advice to be cautious, but 'about' means surrounding here. No part of the clue defines the result."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {

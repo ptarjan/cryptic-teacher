@@ -21,7 +21,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -368,9 +369,58 @@
     "enumeration": "8"
    },
    "solution": "SOLVABLE",
-   "annotationWithheld": {
-    "why": "Fish divided by a sailor under fifty-five: the wordplay SO(LV+AB)LE gives the letters, but no clue word defines the answer",
-    "clue": "Fish divided by a sailor under fifty-five"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "divided by",
+       "at": 5,
+       "note": "something divided by another thing is split apart by it, so one piece is cut open to hold the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fish",
+       "at": 0,
+       "gives": "SOLE",
+       "note": "a sole is a flat fish"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "under",
+         "at": 25,
+         "note": "in a down entry, a piece that is under another is written below it, so it comes later"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fifty-five",
+         "at": 31,
+         "gives": "LV",
+         "note": "fifty-five in Roman numerals is LV"
+        },
+        {
+         "words": "a sailor",
+         "at": 16,
+         "gives": "AB",
+         "note": "AB is the abbreviation for able-bodied seaman"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman not yet fifty-five shares out his catch.",
+     "walkthrough": "'Under fifty-five' suggests the sailor's age, but it tells you where he stands in a down answer. No part of the clue defines the result."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "under"
+    }
    }
   },
   {
@@ -462,14 +512,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "At",
+    "text": "At seven, sang Pippa",
     "enumeration": "7"
    },
    "solution": "MORNING",
-   "annotationWithheld": {
-    "why": "The clue as held is only 'At (7)': the OCR cut it short, no scan crop exists for this edition, and the one word can neither define MORNING nor give any wordplay for it.",
-    "clue": "At",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At seven, sang Pippa",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "At seven, sang Pippa",
+       "at": 0,
+       "note": "in Browning's verse drama Pippa Passes the girl sings of the year at the spring and the day at a certain time, then names the part of the day that is 'at seven'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl called Pippa gives a song at seven o'clock.",
+     "walkthrough": "The clue leans on Browning's Pippa Passes, the song that ends 'God's in his heaven, All's right with the world'. The missing subject of her line about seven is what you want.",
+     "definitionFit": "In Pippa's song this early part of the day is said to be at seven."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "seven"
+    }
    }
   },
   {
@@ -640,9 +712,31 @@
     "enumeration": "12"
    },
    "solution": "ASTRONOMICAL",
-   "annotationWithheld": {
-    "why": "No cat is moral (anag.): the anagram gives the letters, but no clue word defines the answer",
-    "clue": "No cat is moral (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 17,
+       "note": "anag. is short for anagram, so the letters given are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No cat is moral",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cats, one and all, are said to have no ethics.",
+     "walkthrough": "This is a plain old-style clue: letters and a label, with no part of it defining the answer."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -895,9 +989,36 @@
     "enumeration": "6"
    },
    "solution": "INCHES",
-   "annotationWithheld": {
-    "why": "Wert not in Winchester ?: removing the letters of 'Wert' from Winchester leaves the letters, but no clue word defines the answer",
-    "clue": "Wert not in Winchester ?"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "not in",
+       "at": 5,
+       "note": "not in says that one word's letters are absent from the other, so take them away and see what remains"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Winchester",
+       "at": 12
+      },
+      {
+       "words": "Wert",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked, in old-fashioned English, whether they were away from a cathedral city.",
+     "walkthrough": "'Wert' is the old form of 'were' used with 'thou', but only its letters matter: they lie at the two ends of the city's name, in a different order. No part of the clue defines what remains."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wert"
+    }
    }
   },
   {
@@ -1030,10 +1151,30 @@
     "enumeration": "4"
    },
    "solution": "GAZE",
-   "annotationWithheld": {
-    "why": "Just look! (4): no parse of these two words gives the letters; the clue appears cut short and no scan or reprint is available",
-    "clue": "Just look!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just look!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Just look!",
+       "at": 0,
+       "note": "a plain clue in the old style: to look and do nothing else is to keep the eyes fixed on something"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The exclamation mark makes it sound like a cry of surprise, but it is a simple definition with no wordplay.",
+     "definitionFit": "To do this is to look steadily, simply staring at something."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1067,9 +1208,48 @@
     "enumeration": "8"
    },
    "solution": "GALOSHES",
-   "annotationWithheld": {
-    "why": "She is in the ruins of Lagos: SHE inside an anagram of LAGOS gives the letters, but no clue word defines the answer",
-    "clue": "She is in the ruins of Lagos"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is in",
+       "at": 4,
+       "note": "is in says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "the ruins of",
+         "at": 10,
+         "note": "something in ruins has fallen to pieces, so the letters concerned are broken up and rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lagos",
+         "at": 23
+        }
+       ]
+      },
+      {
+       "words": "She",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman wanders through the remains of a wrecked Nigerian city.",
+     "walkthrough": "The woman is not a character to identify: 'She' is used just as it is spelt. No part of the clue defines the result."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ruins"
+    }
    }
   },
   {
