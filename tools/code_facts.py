@@ -25,6 +25,7 @@ missing one is worked out again from the source, and two writers of one record w
 import ast
 import hashlib
 import json
+import multiprocessing
 import os
 import sys
 import tempfile
@@ -300,6 +301,20 @@ def _answer(question):
     return None
 
 
+def _record(path):
+    _Facts(path).rec()
+
+
+def _make_all():
+    """Have the record of every file that has had one before, a core to each: one after the other the files of a push that
+    leaves all without (an edit here, a lost store) took 9 to 15 s (run 51200666251)."""
+    known = {p.name.split(".")[0] for p in _dir().glob("*.z")}
+    paths = [p for p in sorted(code_reach.TOOLS.glob("*.py")) if p.stem in known]
+    if len(paths) > 1:
+        with multiprocessing.get_context("fork").Pool() as pool:
+            pool.map(_record, paths, chunksize=1)
+
+
 def warm():
     """Answer for this tree, from the kept facts, every question of `asked`: how many there were. A store holds one
     tree's answers, so after an edit each process that asked worked the same ones out again, eight at once (40 of the
@@ -308,6 +323,7 @@ def warm():
         asked = [json.loads(q) for q in json.loads(_asked().read_text())]
     except (OSError, ValueError):
         return 0
+    _make_all()
     seed()
     asked = [q for q in asked if q and q[0] in ("modules", "key") and code_reach._source(q[1])]
     kept_many(asked, lambda i: _answer(asked[i]))
