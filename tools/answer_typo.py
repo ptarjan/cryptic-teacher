@@ -136,6 +136,44 @@ def hint_proves_held(puzzle, new):
     return out
 
 
+def hinted(puzzle):
+    """The ids of `puzzle`'s entries holding a hint: what drop_stale_linked asks about after a change."""
+    return {entry_id(e) for e in puzzle["entries"] if e.get("annotation")}
+
+
+def drop_stale_linked(puzzle, changed, held_hints=()):
+    """The leaders whose linked answer's hint a change of answer left stale, dropped from `puzzle` in
+    place. A linked answer's hint is filed on its leader, so correcting another of its lights
+    (`changed`, entry ids) leaves it: it goes where annotation.view no longer checks it against the new
+    full answer. A leader the filer already stripped (`held_hints`, hinted() before the change) is one
+    too. Give the result to queue_stale once the puzzle is written."""
+    import annotation
+    out = []
+    for h in puzzle["entries"]:
+        hid = entry_id(h)
+        if not any(eid != hid and eid in changed for eid in h.get("group") or []):
+            continue
+        if h.get("annotation"):
+            try:
+                annotation.view(h["annotation"], h, puzzle)
+                continue
+            except ValueError:      # wordplay.WordplayError is one
+                h.pop("annotation")
+        elif hid not in held_hints:
+            continue
+        out.append(h)
+    return out
+
+
+def queue_stale(pid, leaders):
+    """List drop_stale_linked's `leaders` of puzzle `pid` for re-annotation (tools/shape_queue.py)."""
+    if not leaders:
+        return
+    import mend_run_on_clues
+    import shape_queue
+    mend_run_on_clues.queue_clues({pid: [shape_queue.clue_key(e) for e in leaders]}, "answer_key_mend")
+
+
 def blind_typos(puzzle, wrong, held=None, data=None):
     """The misses of a model's graded solve that are the publisher's typo.
 
@@ -145,7 +183,10 @@ def blind_typos(puzzle, wrong, held=None, data=None):
     our stored annotation is an exact letter-level wordplay that builds our
     answer and not theirs, and answer_typo_problems (the refusals of an
     annotation's `answerTypo`: same length, at most TYPO_LETTERS letters, no
-    crossing light holding another letter) finds nothing against it.
+    crossing light holding another letter) finds nothing against it. A linked
+    answer's other lights carry no annotation: theirs is the leader's, judged by
+    hint_proves_held, and a miss that stands drops it where it no longer checks
+    (drop_stale_linked).
 
     Each typo is filed through file_row (the table saved, the corrected letters
     put in `puzzle`'s grid, the annotation put back). Returns (the typos filed
@@ -160,8 +201,20 @@ def blind_typos(puzzle, wrong, held=None, data=None):
         ann = entry.get("annotation") or (was.get(eid) or {}).get("annotation")
         ours = letters(mine)
         theirs_letters = letters(theirs)
-        if (not ann or not exact_wordplay_builds(puzzle, entry, ann, ours, theirs_letters)
-                or answer_typo_problems(puzzle, eid, ours, theirs_letters, {eid: ours})):
+        lead, proven = entry, False
+        if ann:
+            proven = exact_wordplay_builds(puzzle, entry, ann, ours, theirs_letters)
+        else:
+            guesses = {i: letters(m) for i, m, _ in wrong}
+            as_held = {**puzzle, "entries": [
+                {**e, "solution": guesses.get(i, e.get("solution")),
+                 "annotation": e.get("annotation") or (was.get(i) or {}).get("annotation")}
+                for e in puzzle["entries"] for i in [entry_id(e)]]}
+            leader = next((e for e in as_held["entries"]
+                           if entry_id(e) != eid and eid in (e.get("group") or []) and e["annotation"]), None)
+            if leader and eid in hint_proves_held(as_held, {eid: theirs_letters}):
+                lead, ann, proven = by_id[entry_id(leader)], leader["annotation"], True
+        if not proven or answer_typo_problems(puzzle, eid, ours, theirs_letters, {eid: ours}):
             standing.append((eid, mine, theirs))
             continue
         op = ann["wordplay"]["op"]
@@ -170,13 +223,15 @@ def blind_typos(puzzle, wrong, held=None, data=None):
                f"letter for letter and cannot spell {theirs_letters}; letter(s) {cells} of the "
                f"answer are held by no crossing light.")
         file_row(puzzle["id"], entry, theirs_letters, ours, why, rows)
-        entry["annotation"] = ann
+        lead["annotation"] = ann
         filed.append((eid, mine, theirs))
         print(f"  published typo {eid}: answer is {ours}, the key printed {theirs_letters}")
     if filed:
         sharded_table.update("source_answer_wrong", rows, data)
         if held and held.get("annotatedBy") and not puzzle.get("annotatedBy"):
             puzzle["annotatedBy"] = held["annotatedBy"]
+    queue_stale(puzzle["id"], drop_stale_linked(puzzle, {eid for eid, _, _ in standing},
+                                                hinted(held) if held else ()))
     return filed, standing
 
 
