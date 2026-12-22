@@ -58,7 +58,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -817,7 +818,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Reward given to part of Ireland to stop on bottle Peter",
+    "text": "Reward given to part of Ireland to stop on bottle",
     "enumeration": "5,4",
     "separators": [
      {
@@ -827,10 +828,46 @@
     ]
    },
    "solution": "CROWNCORK",
-   "annotationWithheld": {
-    "why": "Held as 'Reward given to part of Ireland to stop on bottle Peter': CROWN + CORK is clear, but the stray 'Peter' and 'to stop on' are OCR damage (probably 'stopper on bottle') and no scan crop is available to read the definition",
-    "clue": "Reward given to part of Ireland to stop on bottle Peter",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stop on bottle",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "given to",
+       "at": 7,
+       "note": "one thing given to another is attached to it, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Reward",
+       "at": 0,
+       "gives": "CROWN",
+       "note": "to crown is to reward or honour, as when success crowns an effort"
+      },
+      {
+       "words": "part of Ireland",
+       "at": 16,
+       "gives": "CORK",
+       "note": "Cork is a county and a city in the south of Ireland"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Irish region is being paid to give up the drink.",
+     "walkthrough": "'To stop on bottle' hints at drinkers and drinking, but 'stop' is a noun here, a stopper: the crimped metal cap used on beer bottles.",
+     "definitionFit": "It is the crimped metal cap, lined inside, that seals beer and fizzy drinks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stop"
+    }
    }
   },
   {

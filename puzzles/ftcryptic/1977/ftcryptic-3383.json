@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1006,14 +1007,58 @@
    },
    "length": 6,
    "clue": {
-    "text": "Tape one bone to of another",
+    "text": "Tape one bone to ¾ of another",
     "enumeration": "6"
    },
    "solution": "RIBBON",
-   "annotationWithheld": {
-    "why": "Clue held as 'Tape one bone to of another': 'to of' is garbled; RIB accounts for one bone but no reading of the rest gives BON, and no reprint was found",
-    "clue": "Tape one bone to of another",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tape",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one bone",
+       "at": 5,
+       "gives": "RIB",
+       "note": "a rib is one of the curved bones of the chest"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "¾ of",
+         "at": 17,
+         "note": "three quarters of a four-letter word is three of its letters, so the last one is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "another",
+         "at": 22,
+         "gives": "BONE",
+         "note": "another points back to the word bone, taken here as it stands"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is strapping one bone to most of a second one, as if giving first aid.",
+     "walkthrough": "'Tape' reads as an instruction to a first-aider, but it is a noun here. The fraction is exact: three letters are kept out of four.",
+     "definitionFit": "Both are narrow strips of material, used for tying or trimming."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tape"
+    }
    }
   },
   {
