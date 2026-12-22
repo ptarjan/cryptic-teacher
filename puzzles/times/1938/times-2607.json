@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -70,7 +71,6 @@
      "definitionFit": "The idiom describes someone carrying every possible weapon, which a war god's child might be expected to do from the start."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -125,7 +125,6 @@
      "definitionFit": "Moire is watered silk, a fabric with a rippled sheen."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "garbed"
     }
@@ -144,10 +143,47 @@
     "enumeration": "4"
    },
    "solution": "DRUG",
-   "annotationWithheld": {
-    "why": "Clue as held 'The heartless guard is coming up' gives DRUG as GUARD minus its middle A, reversed, but no word defines DRUG and 'The' has no job; the definition seems lost in the OCR.",
-    "clue": "The heartless guard is coming up",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "is coming up",
+       "at": 20,
+       "note": "in a down entry, coming up means the letters are read from the bottom to the top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "The heartless",
+         "at": 0,
+         "note": "to be heartless is to lack a heart, so the letter at the very centre is taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "guard",
+         "at": 14
+        },
+        {
+         "gives": "A"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cruel guard is approaching.",
+     "walkthrough": "Old Times clues sometimes give wordplay alone: nothing here defines the answer, so do not hunt for a definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heartless"
+    }
    }
   },
   {
@@ -182,7 +218,6 @@
      "definitionFit": "To supervise work is what managers and superintendents do; the split reading places a prelate above his diocese."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -218,7 +253,6 @@
      "definitionFit": "Examples of a kind are its representatives, and printers' metal letters for setting text bear the same name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Specimens"
     }
@@ -265,7 +299,6 @@
      "definitionFit": "Something stylish and refined in movement or manner is both graceful and polished."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -311,7 +344,6 @@
      "definitionFit": "A non-literal expression is a rhetorical device, while the second sense is a number quoted in the minister's address."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -352,7 +384,6 @@
      "definitionFit": "The Welsh town carries the name of the hard grey stone prehistoric people chipped into blades."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -399,7 +430,6 @@
      "definitionFit": "The phrase normally means luxurious, extravagant life; read literally it is a parish post at altitude."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "cure"
@@ -447,7 +477,6 @@
      "definitionFit": "The top poker hand, five cards in sequence of one suit, read literally is a monarch's blush."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -483,7 +512,6 @@
      "definitionFit": "A cricket term for six deliveries from one end, and also a word for ended, as in 'the party is done'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Cricket"
     }
@@ -546,7 +574,6 @@
      "definitionFit": "Asti is a sparkling white wine from Piedmont in Italy."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -585,7 +612,6 @@
      "definitionFit": "Informal vocabulary of street and conversation is a broader name for such casual expressions."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -625,7 +651,6 @@
      "definitionFit": "A line of poetry that fits its metre is said to do this, its stresses falling correctly."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "feet"
@@ -669,7 +694,6 @@
      "definitionFit": "The braggart soldier of the history plays bears a name which, taken literally, is an antique handgun."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -687,11 +711,29 @@
     "text": "When I want a lot.",
     "enumeration": "4"
    },
-   "solution": "IRID",
-   "annotationWithheld": {
-    "why": "Clue as held 'When I want a lot.' gives no parse for IRID (a plant of the iris family); the clue seems garbled in the OCR.",
-    "clue": "When I want a lot.",
-    "recheck": "the page scan is now shown"
+   "solution": "IBID",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "I BID",
+     "parts": [
+      {
+       "words": "When I want a lot",
+       "at": 0,
+       "note": "a lot is an item at an auction, and this is what I do there when I want one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is greedy for a great deal.",
+     "walkthrough": "Nothing defines the answer, a Latin abbreviation used in footnotes for 'in the same place'; old Times clues sometimes give wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "lot"
+    }
    }
   },
   {
@@ -735,7 +777,6 @@
      "definitionFit": "Squads of soldiers detailed to shoot at an execution or salute, read here as gangs of fire-raisers."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Confederates"
@@ -787,7 +828,6 @@
      "definitionFit": "Regalia are the emblems of royalty, such as crown, sceptre and orb."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -801,14 +841,42 @@
    },
    "length": 5,
    "clue": {
-    "text": "A point to notice fierce light which in apron girdles",
+    "text": "A point to notice in apron girdles",
     "enumeration": "5"
    },
    "solution": "PRONG",
-   "annotationWithheld": {
-    "why": "Clue as held 'A point to notice fierce light which in apron girdles' has 'fierce light which' copied from 10-down; the hidden PRONG in 'apron girdles' needs the clue without those words, beyond an OCR repair.",
-    "clue": "A point to notice fierce light which in apron girdles",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A point",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "to notice in",
+       "at": 8,
+       "note": "the solver is told to spot something lying inside the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "apron girdles",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone remarks on a detail of the strings that tie an apron.",
+     "walkthrough": "'A point to notice' reads as one phrase, a detail worth remarking; the point is a physical one.",
+     "definitionFit": "Each sharp tine of a fork is a point."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
    }
   },
   {
@@ -846,7 +914,6 @@
      "definitionFit": "To reduce is to make smaller or lessen."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -886,7 +953,6 @@
      "definitionFit": "The missing verb means presses, prompts or encourages, as retirement spurs a return."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -923,7 +989,6 @@
      "definitionFit": "Sets of matching clothes share their name with the four card groups of hearts, clubs, diamonds and spades."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "deck"
@@ -965,7 +1030,6 @@
      "definitionFit": "The word means heavy chances against success, which Horatius faced holding the bridge alone."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1012,7 +1076,6 @@
      "definitionFit": "To knock someone senseless is what a crack on the head does."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -1061,7 +1124,6 @@
      "definitionFit": "This bright spring flower grows from a bulb and lights up a flower bed with colour."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "bulb"
     }
@@ -1117,7 +1179,6 @@
      "definitionFit": "A one-off expert, someone outstanding at something, is called this in British slang."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1167,7 +1228,6 @@
      "definitionFit": "Being able to rival someone is the idiom's sense; literally it is carrying a light."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -1218,7 +1278,6 @@
      "definitionFit": "The national flag of the USA, read literally as officers' and NCOs' insignia."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "standard"

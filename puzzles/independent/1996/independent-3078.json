@@ -48,7 +48,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1233,14 +1234,82 @@
    },
    "length": 9,
    "clue": {
-    "text": "Articles about races con- THE FRANKLIN SCRAMBLE elude with plaudit, finally, for steward",
+    "text": "Articles about races conclude with plaudit, finally, for steward",
     "enumeration": "9"
    },
    "solution": "ATTENDANT",
-   "annotationWithheld": {
-    "why": "Clue as held reads 'Articles about races con- THE FRANKLIN SCRAMBLE elude with plaudit, finally, for steward': a page headline is scanned into the hyphenated word 'conclude', and no scan is available to confirm the repair",
-    "clue": "Articles about races con- THE FRANKLIN SCRAMBLE elude with plaudit, finally, for steward",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "steward",
+      "at": 57
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 9,
+         "note": "about can mean surrounding, so the first piece goes round what comes next"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Articles",
+         "at": 0,
+         "gives": "AAN",
+         "note": "the two forms of the indefinite article, a and an"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "races",
+           "at": 15,
+           "gives": "TT",
+           "note": "TT is the Tourist Trophy, the motorcycle races held on the Isle of Man"
+          },
+          {
+           "words": "conclude",
+           "at": 21,
+           "gives": "END",
+           "note": "to conclude is to end"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 44,
+         "note": "only the letter that comes at the finish of the word is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "plaudit",
+         "at": 35
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Newspaper pieces on racing finish by praising an official.",
+     "walkthrough": "'Articles about races' sounds like sports journalism, but these articles are grammatical ones.",
+     "definitionFit": "A steward looks after passengers or guests, and so is someone who waits on others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Articles"
+    }
    }
   },
   {
