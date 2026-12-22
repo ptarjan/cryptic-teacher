@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1177,10 +1178,40 @@
     "enumeration": "5"
    },
    "solution": "PECAN",
-   "annotationWithheld": {
-    "why": "'Nut from California incarcerated there' (5): CA inside PEN, but no clue word gives PEN apart from 'incarcerated', which would have to be both the pen and the container indicator.",
-    "clue": "Nut from California incarcerated there",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nut",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "incarcerated there",
+       "at": 20,
+       "gives": "PEN",
+       "note": "incarcerated there means in a PEN, American slang for a penitentiary"
+      },
+      {
+       "words": "California",
+       "at": 9,
+       "gives": "CA",
+       "note": "CA is the postal abbreviation for California"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crazy person from the West Coast is locked up in a prison there.",
+     "walkthrough": "'Nut' looks like slang for a mad person, but it is the edible kind. 'Pen' is short for penitentiary in the USA, which is why the prison is 'there'.",
+     "definitionFit": "This is an edible nut from a North American hickory tree, often baked in pies."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Nut"
+    }
    }
   },
   {

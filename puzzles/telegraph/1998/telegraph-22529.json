@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1089,10 +1090,39 @@
     "enumeration": "6"
    },
    "solution": "BANNED",
-   "annotationWithheld": {
-    "why": "Forbidden for a retired woman (6): the parse is ANN in BED, with 'retired' giving BED and also signalling the containment, one word doing two jobs",
-    "clue": "Forbidden for a retired woman",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Forbidden",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "retired",
+       "at": 16,
+       "gives": "BED",
+       "note": "retired means in BED, as someone who has gone up for the night is"
+      },
+      {
+       "words": "woman",
+       "at": 24,
+       "gives": "ANN",
+       "note": "Ann is a woman's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly lady who has stopped work is not allowed something.",
+     "walkthrough": "'Retired' suggests a pensioner, but here it is the older sense of having turned in for the night.",
+     "definitionFit": "Something forbidden is prohibited by law or by rule."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retired"
+    }
    }
   },
   {

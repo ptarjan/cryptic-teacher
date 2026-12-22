@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1258,10 +1259,40 @@
     "enumeration": "5"
    },
    "solution": "PECAN",
-   "annotationWithheld": {
-    "why": "Accountant is jailed: it's a hard case (5): CA inside PEN, but 'jailed' would have to be both the PEN and the container signal",
-    "clue": "Accountant is jailed: it's a hard case",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's a hard case",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "is jailed",
+       "at": 11,
+       "gives": "PEN",
+       "note": "is jailed means is in the PEN, American slang for a penitentiary"
+      },
+      {
+       "words": "Accountant",
+       "at": 0,
+       "gives": "CA",
+       "note": "CA is the abbreviation for chartered accountant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A financial professional is sent to prison, and the affair is a tough one.",
+     "walkthrough": "'Hard case' suggests a tough criminal or a difficult trial, but it is literally a hard outer covering.",
+     "definitionFit": "This nut comes enclosed in a hard shell."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "case"
+    }
    }
   },
   {

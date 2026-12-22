@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -925,10 +926,39 @@
     "enumeration": "9"
    },
    "solution": "CASTELLAN",
-   "annotationWithheld": {
-    "why": "Governor of stronghold imprisoned girl? (9): wordplay is STELLA in CAN, where 'imprisoned' is both the prison CAN and the container indicator, one word doing two jobs",
-    "clue": "Governor of stronghold imprisoned girl?",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Governor of stronghold",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "imprisoned",
+       "at": 23,
+       "gives": "CAN",
+       "note": "imprisoned means in the CAN, slang for prison"
+      },
+      {
+       "words": "girl",
+       "at": 34,
+       "gives": "STELLA",
+       "note": "Stella is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The commander of a fortress has locked up a young woman.",
+     "walkthrough": "'Imprisoned' reads as what the governor did to the girl, but the definition has already ended at 'stronghold'.",
+     "definitionFit": "This is the keeper put in charge of a castle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "imprisoned"
+    }
    }
   },
   {

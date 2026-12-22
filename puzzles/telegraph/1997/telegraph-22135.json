@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1271,10 +1272,39 @@
     "enumeration": "4"
    },
    "solution": "BRED",
-   "annotationWithheld": {
-    "why": "Regina retired and had children (4): R inside BED, but 'retired' must give BED and also signal the insertion, one word doing two jobs",
-    "clue": "Regina retired and had children",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "had children",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "retired",
+       "at": 7,
+       "gives": "BED",
+       "note": "retired means in BED, having turned in for the night"
+      },
+      {
+       "words": "Regina",
+       "at": 0,
+       "gives": "R",
+       "note": "R is the abbreviation for Regina, Latin for queen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman called Regina gave up her job and started a family.",
+     "walkthrough": "'Retired' suggests leaving work, but it is the older sense of going up for the night.",
+     "definitionFit": "Those who had children had reproduced and raised offspring."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retired"
+    }
    }
   },
   {

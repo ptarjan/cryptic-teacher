@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -862,10 +863,39 @@
     "enumeration": "8"
    },
    "solution": "BESTOWED",
-   "annotationWithheld": {
-    "why": "'Donated to school when retired': STOWE (school) in BED, but 'retired' has to give both BED and the insertion ('in bed'), so one word does two jobs and no other word signals the container",
-    "clue": "Donated to school when retired",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Donated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "when retired",
+       "at": 18,
+       "gives": "BED",
+       "note": "when retired means when in BED, after turning in for the night"
+      },
+      {
+       "words": "school",
+       "at": 11,
+       "gives": "STOWE",
+       "note": "Stowe is an English public school, a fee-paying one, in Buckinghamshire"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A former pupil or teacher gave money to a school after finishing work.",
+     "walkthrough": "'Donated to school' reads as one phrase, but the school is a particular one, to be named.",
+     "definitionFit": "Something donated has been given or conferred as a gift."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retired"
+    }
    }
   },
   {

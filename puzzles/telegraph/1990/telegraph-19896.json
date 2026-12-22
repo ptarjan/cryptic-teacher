@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -68,7 +69,6 @@
      "definitionFit": "The courtier famous for the legend of laying his cloak across a puddle for his monarch."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "absurd",
      "misdirectedWord": "girl"
@@ -105,7 +105,6 @@
      "definitionFit": "It means harder or less smooth, and in golf the long grass beside the fairway is called the rough."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "fairway"
     }
@@ -152,7 +151,6 @@
      "definitionFit": "It is the popular name of the wild arum plant and also a phrase for titled men and women collectively."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "rum"
@@ -208,7 +206,6 @@
      "definitionFit": "Shakespeare's villain who corrupts Othello's thoughts with false suspicion of his wife."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "ring"
     }
@@ -256,7 +253,6 @@
      "definitionFit": "Hitchin is a market town in the county of Hertfordshire, England."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "hold-up"
     }
@@ -322,7 +318,6 @@
      "definitionFit": "Spry describes someone nimble and lively, the same as quick on their feet."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "capital"
     }
@@ -362,7 +357,6 @@
      "definitionFit": "Breathing noisily through the nose and mouth during sleep."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Sound"
@@ -399,7 +393,6 @@
      "definitionFit": "It is a fragrant garden bloom, a part of a region's plant life, and also means stood or climbed upward."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Flora"
     }
@@ -455,7 +448,6 @@
      "definitionFit": "A descent is a going down, the act of lowering oneself."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Nice"
     }
@@ -512,7 +504,6 @@
      "definitionFit": "An idiom for taking revenge on someone who wronged you, read literally as recovering what you lost."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "satisfaction"
@@ -574,7 +565,6 @@
      "definitionFit": "Wickedness or sinfulness: the state of being morally wrong, which a wayward sin exemplifies."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Guess"
     }
@@ -610,7 +600,6 @@
      "definitionFit": "A host is both a multitude, as in a heavenly throng, and the person who entertains guests at home."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Crowd"
     }
@@ -646,7 +635,6 @@
      "definitionFit": "It is both an old surveying measure of 22 yards and a series of connected metal rings."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "links"
     }
@@ -688,7 +676,6 @@
      "definitionFit": "A word meaning only or single, which is also the name of a sea area off south-west England in the forecast."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -708,10 +695,39 @@
     "countFrom": "grid"
    },
    "solution": "TOXIN",
-   "annotationWithheld": {
-    "why": "'Harmful substance from canned beef!': only parse is OX inside TIN, with 'canned' giving TIN and also signalling the container (a word doing two jobs)",
-    "clue": "Harmful substance from canned beef!",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Harmful substance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "canned",
+       "at": 23,
+       "gives": "TIN",
+       "note": "canned means in a TIN, the British word for a food can"
+      },
+      {
+       "words": "beef",
+       "at": 30,
+       "gives": "OX",
+       "note": "an ox is an animal reared for beef, and 'beef' can itself mean such an animal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tinned meat has given off something that could make you ill.",
+     "walkthrough": "'Beef' is not only the meat: it is also an old word for the animal itself.",
+     "definitionFit": "It is a poison, especially one produced by bacteria or other living things."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "beef"
+    }
    }
   },
   {
@@ -756,7 +772,6 @@
      "definitionFit": "From the biblical tower where languages were confounded, babel means a confused noise or scene."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "arms"
     }
@@ -805,7 +820,6 @@
      "definitionFit": "Runcorn is an industrial town located in the county of Cheshire, near the Mersey."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "single"
     }
@@ -852,7 +866,6 @@
      "definitionFit": "Gravest means the most serious or weighty, hence the most important."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "important"
     }
@@ -908,7 +921,6 @@
      "definitionFit": "A member of an army is a person trained to fight in battle."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "join"
     }
@@ -944,7 +956,6 @@
      "definitionFit": "It is dated slang for anything first-rate and also a fore-and-aft sail set on a ship's rearmost mast."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "sail"
     }
@@ -999,7 +1010,6 @@
      "definitionFit": "To rebuff is to reject or snub, the same as to spurn."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "picture"
     }
@@ -1055,7 +1065,6 @@
      "definitionFit": "A cheroot is a cigar cut square at both ends, something one smokes."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "brave"
     }
@@ -1097,7 +1106,6 @@
      "definitionFit": "It means to hand over money reluctantly, and literally to expel phlegm from the throat."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "phlegmatic"
@@ -1145,7 +1153,6 @@
      "definitionFit": "Treason is betrayal of one's country or ruler, the gravest disloyal act."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Time"
     }
@@ -1201,7 +1208,6 @@
      "definitionFit": "To add something is to put it on top of what is already there, so adds means puts on."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "around"
     }
@@ -1237,7 +1243,6 @@
      "definitionFit": "It names a reversal of direction in a military drill command and also means scattered around in various places."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "turn"
     }
@@ -1285,7 +1290,6 @@
      "definitionFit": "An ante is the stake a poker player puts into the pot before the deal."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "bet"
     }
@@ -1343,7 +1347,6 @@
      "definitionFit": "A toga is a loose outer garment of ancient Rome, something that covers the body."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "back"
     }
@@ -1391,7 +1394,6 @@
      "definitionFit": "Agog means keenly expectant and excited, so eager."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "giant"
     }
@@ -1447,7 +1449,6 @@
      "definitionFit": "A sign in a park telling people not to walk on the lawn."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "wearing"
@@ -1484,7 +1485,6 @@
      "definitionFit": "It is both the lowest male singing voice and a type of sea fish caught in coastal waters."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "deep"
     }
@@ -1526,7 +1526,6 @@
      "definitionFit": "Leather made from the hide of a hog, as once used for footballs."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Sounder"

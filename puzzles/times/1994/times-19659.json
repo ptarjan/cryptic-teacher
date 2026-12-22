@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -421,10 +422,49 @@
     "enumeration": "8"
    },
    "solution": "BETRAYED",
-   "annotationWithheld": {
-    "why": "Retired eastern carrier is sold down the river (8): E + TRAY inside BED gives the answer, but 'Retired' must be both BED and the container signal, one word doing two jobs",
-    "clue": "Retired eastern carrier is sold down the river",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sold down the river",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "Retired",
+       "at": 0,
+       "gives": "BED",
+       "note": "retired means in BED, having turned in for the night"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "eastern",
+         "at": 8,
+         "gives": "E"
+        },
+        {
+         "words": "carrier",
+         "at": 16,
+         "gives": "TRAY",
+         "note": "a tray is used for carrying food and drinks"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old Asian ship or airline that is out of service has been sold off downstream.",
+     "walkthrough": "'Carrier' suggests an airline or a ship, but it is something a waiter holds.",
+     "definitionFit": "To sell people down the river is to be disloyal and hand them over to their enemies."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "carrier"
+    }
    }
   },
   {

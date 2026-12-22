@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1145,10 +1146,60 @@
     "enumeration": "7"
    },
    "solution": "CARNAGE",
-   "annotationWithheld": {
-    "why": "Originally all the sailors imprisoned for butchery: A + RN must go into CAGE, but no clue word gives CAGE except imprisoned, which would also have to be the insertion indicator",
-    "clue": "Originally all the sailors imprisoned for butchery",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "butchery",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "imprisoned",
+       "at": 27,
+       "gives": "CAGE",
+       "note": "imprisoned means in a CAGE, shut up behind bars"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "Originally",
+           "at": 0,
+           "note": "originally means at the start, so only an opening letter is wanted"
+          }
+         ],
+         "parts": [
+          {
+           "words": "all",
+           "at": 11
+          }
+         ]
+        },
+        {
+         "words": "the sailors",
+         "at": 15,
+         "gives": "RN",
+         "note": "RN is the abbreviation for the Royal Navy, Britain's sailors"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At first the whole crew was locked up for a massacre.",
+     "walkthrough": "'Originally' reads as 'at first' in a story about a crew, but it applies to one word only.",
+     "definitionFit": "Both describe the slaughter of a great many people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Originally"
+    }
    }
   },
   {

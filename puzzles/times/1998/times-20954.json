@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -716,10 +717,39 @@
     "enumeration": "9"
    },
    "solution": "BLISTERED",
-   "annotationWithheld": {
-    "why": "Retired surgeon affected by skin problem (9): the only parse is LISTER inside BED, where 'Retired' both gives BED and signals the containment (retired = in bed), one word doing two jobs",
-    "clue": "Retired surgeon affected by skin problem",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "affected by skin problem",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "Retired",
+       "at": 0,
+       "gives": "BED",
+       "note": "retired means in BED, having turned in for the night"
+      },
+      {
+       "words": "surgeon",
+       "at": 8,
+       "gives": "LISTER",
+       "note": "Joseph Lister was the British surgeon who pioneered antiseptic operations"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A surgeon who has given up work is suffering from a rash.",
+     "walkthrough": "'Retired' suggests a pensioner, but it is the older sense of having turned in for the night.",
+     "definitionFit": "Skin in this state has raised, fluid-filled bubbles from burns or rubbing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Retired"
+    }
    }
   },
   {

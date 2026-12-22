@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -778,10 +779,39 @@
     "enumeration": "5"
    },
    "solution": "BASED",
-   "annotationWithheld": {
-    "why": "Grounded when retired (5): the only parse is AS (when) inside BED, with 'retired' giving both BED and the containment, one word doing two jobs",
-    "clue": "Grounded when retired",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grounded",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "retired",
+       "at": 14,
+       "gives": "BED",
+       "note": "retired means in BED, having turned in for the night"
+      },
+      {
+       "words": "when",
+       "at": 9,
+       "gives": "AS",
+       "note": "as can mean when, as in 'as I was leaving'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pilot or an aircraft no longer flies after leaving service.",
+     "walkthrough": "'Grounded' suggests aircraft kept from flying, but here it means founded, as an argument is on facts.",
+     "definitionFit": "An argument grounded in fact has fact as its foundation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Grounded"
+    }
    }
   },
   {

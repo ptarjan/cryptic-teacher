@@ -58,7 +58,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -450,10 +451,55 @@
     "enumeration": "9"
    },
    "solution": "INTRINSIC",
-   "annotationWithheld": {
-    "why": "Clue as held: 'At home right to be canned, thus essential'. IN + R inside TIN + SIC, but 'canned' does two jobs: it gives the letters TIN and is the only container indicator.",
-    "clue": "At home right to be canned, thus essential",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "essential",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "At home",
+       "at": 0,
+       "gives": "IN",
+       "note": "in means at home, as in 'is anyone in?'"
+      },
+      {
+       "op": "container",
+       "parts": [
+        {
+         "words": "to be canned",
+         "at": 14,
+         "gives": "TIN",
+         "note": "to be canned means to be in a TIN, the British word for a food can"
+        },
+        {
+         "words": "right",
+         "at": 8,
+         "gives": "R"
+        }
+       ]
+      },
+      {
+       "words": "thus",
+       "at": 28,
+       "gives": "SIC",
+       "note": "sic is Latin for thus, used in print to mark an odd quotation as accurate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is correct, and so necessary, to put food in cans in one's own kitchen.",
+     "walkthrough": "'At home right' has to be split: only the second part is what gets 'canned'.",
+     "definitionFit": "Both describe a quality that belongs to a thing by its very nature."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {

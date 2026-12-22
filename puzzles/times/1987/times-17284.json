@@ -59,7 +59,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -576,10 +577,50 @@
     "enumeration": "5"
    },
    "solution": "VIRAL",
-   "annotationWithheld": {
-    "why": "'Kind of disorder bottled beer finally produces': R (beer finally) goes inside VIAL, but 'bottled' is the only word for both the VIAL and the container indicator",
-    "clue": "Kind of disorder bottled beer finally produces",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of disorder",
+      "at": 0,
+      "note": "the answer is an adjective saying which kind of disorder it is"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "bottled",
+       "at": 17,
+       "gives": "VIAL",
+       "note": "bottled means in a VIAL, a small glass bottle"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 30,
+         "note": "finally means at the end, so only a closing letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "beer",
+         "at": 25
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drinking too much beer from bottles leads in the end to rowdy behaviour.",
+     "walkthrough": "'Disorder' suggests drunken trouble in the street, but it is a medical complaint.",
+     "definitionFit": "Influenza and measles are disorders of this kind, caused by a microscopic infectious agent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disorder"
+    }
    }
   },
   {

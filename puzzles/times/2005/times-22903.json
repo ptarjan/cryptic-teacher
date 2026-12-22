@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1565,11 +1566,40 @@
     "enumeration": "8"
    },
    "solution": "BEGGARED",
-   "annotationWithheld": {
-    "why": "The scan prints 'Reduced to penury, flighty creature has retired? (8)', the same as our text. The parse is EGGAR (a moth) in BED, but 'has retired' alone has to give both BED and the container, so it does two jobs.",
-    "clue": "Reduced to penury, flighty creature has retired?",
-    "answer": "BEGGARED",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reduced to penury",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "has retired",
+       "at": 36,
+       "gives": "BED",
+       "note": "has retired means is in BED, having turned in for the night"
+      },
+      {
+       "words": "flighty creature",
+       "at": 19,
+       "gives": "EGGAR",
+       "note": "an eggar is a large brown moth, a creature that takes flight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A capricious person has stopped work and ended up without any money.",
+     "walkthrough": "'Flighty' is not fickle here: the creature simply flies, being a moth.",
+     "definitionFit": "Someone reduced to penury has been made extremely poor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "flighty"
+    }
    }
   }
  ]

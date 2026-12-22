@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -307,10 +308,39 @@
     "enumeration": "6"
    },
    "solution": "GAMBOL",
-   "annotationWithheld": {
-    "why": "Clue as held 'Spring imprisoned doctor' (6): the only parse puts MB in GAOL, with 'imprisoned' both supplying GAOL and signalling the insertion, one word doing two jobs.",
-    "clue": "Spring imprisoned doctor",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spring",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "imprisoned",
+       "at": 7,
+       "gives": "GAOL",
+       "note": "imprisoned means in GAOL, the traditional British spelling of jail"
+      },
+      {
+       "words": "doctor",
+       "at": 18,
+       "gives": "MB",
+       "note": "MB stands for Bachelor of Medicine, a doctor's degree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A medical man has been locked up in springtime, or perhaps by it.",
+     "walkthrough": "'Spring' looks like the season, but it is a leap.",
+     "definitionFit": "To spring about is to leap playfully, as lambs do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spring"
+    }
    }
   },
   {
