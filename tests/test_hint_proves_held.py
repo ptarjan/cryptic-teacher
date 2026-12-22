@@ -7,8 +7,15 @@
 import os
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+import tempfile
+from pathlib import Path
+
 import _path  # puts tools/ on sys.path
 import file_archive_org_puzzles as archive
+import shape_queue
+
+# A reading taken here leaves FOOT's hint stale, which queues it: not on the real list.
+shape_queue.PATH = Path(tempfile.mkdtemp()) / "shape_reannotate.json"
 
 fails = 0
 
