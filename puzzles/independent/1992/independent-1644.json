@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -889,14 +890,60 @@
    },
    "length": 8,
    "clue": {
-    "text": "Type found in sea'd tra divers",
+    "text": "Type found in sea'd trained divers",
     "enumeration": "8"
    },
    "solution": "ASSORTED",
-   "annotationWithheld": {
-    "why": "Held as 'Type found in sea'd tra divers': the OCR is garbled at 'tra', where the word signalling an anagram should stand, and no scan or search supplies it",
-    "clue": "Type found in sea'd tra divers",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "divers",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 5,
+       "note": "found in means located inside, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "trained",
+         "at": 20,
+         "note": "trained means drilled into shape, so the letters are put into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sea'd",
+         "at": 14
+        }
+       ]
+      },
+      {
+       "words": "Type",
+       "at": 0,
+       "gives": "SORT",
+       "note": "a type is a sort or kind"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A certain kind of person turns up among frogmen schooled at sea.",
+     "walkthrough": "'Divers' wants to be people under water; it is the old adjective, a relative of 'diverse'.",
+     "definitionFit": "Divers is an old adjective meaning various or of several kinds, like a mixed bag of sweets."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "divers"
+    }
    }
   },
   {

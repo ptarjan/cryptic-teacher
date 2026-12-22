@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -67,14 +68,30 @@
    },
    "length": 9,
    "clue": {
-    "text": "Worth",
+    "text": "Worht",
     "enumeration": "9"
    },
    "solution": "THROWBACK",
-   "annotationWithheld": {
-    "why": "Clue held as 'Worth (9)': a single word that neither defines nor builds THROWBACK; the rest of the clue is lost in the OCR feed.",
-    "clue": "Worth",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reverse",
+     "reading": "THROW + BACK",
+     "parts": [
+      {
+       "words": "Worht",
+       "at": 0,
+       "note": "this is no English word: it is what results when throw is written from right to left"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It looks like a misprint for 'worth', but the odd spelling is deliberate. Nothing defines the answer, a habit of early Times puzzles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -128,10 +145,33 @@
     "enumeration": "6"
    },
    "solution": "FELONY",
-   "annotationWithheld": {
-    "why": "Clue held as 'Crime of one fly (6)': ONE FLY rearranges to the answer but no word signals an anagram; the indicator (probably '(anag.)') is lost from the feed.",
-    "clue": "Crime of one fly",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crime",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "one fly",
+       "at": 9,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single insect has broken the law.",
+     "walkthrough": "Early Times puzzles often gave the letters to rearrange with no signal at all, as here.",
+     "definitionFit": "In law it is a grave offence such as murder or burglary, more serious than a misdemeanour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "fly"
+    }
    }
   },
   {
@@ -233,14 +273,44 @@
    },
    "length": 6,
    "clue": {
-    "text": "What made the Star Chamber a bit stiff day to day shake",
+    "text": "What made the Star Chamber a bit stiff",
     "enumeration": "6"
    },
    "solution": "STARCH",
-   "annotationWithheld": {
-    "why": "Clue held as 'What made the Star Chamber a bit stiff day to day shake (6)': 'day to day shake' is OCR debris from another clue, so the words cannot all be placed.",
-    "clue": "What made the Star Chamber a bit stiff day to day shake",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What made the Star Chamber a bit stiff",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "a bit",
+       "at": 27,
+       "note": "a bit means a small part, so only a portion of the letters is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Star Chamber",
+       "at": 14
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A notoriously harsh English court had something that made it rather formal.",
+     "walkthrough": "The Star Chamber was a feared English royal court, abolished in 1641. The whole clue also serves as the definition, since a part of the name is a stiffener.",
+     "definitionFit": "It is the laundry stiffener for collars and cuffs, and the court's own name contains some."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stiff"
+    }
    }
   },
   {
@@ -292,10 +362,31 @@
     "enumeration": "6"
    },
    "solution": "STORMY",
-   "annotationWithheld": {
-    "why": "Clue held as 'The winds that did blow (6)': no word defines or builds STORMY; it looks like a quotation fill-in whose blank and source are lost from the feed.",
-    "clue": "The winds that did blow",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The winds that did blow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The winds that did blow",
+       "at": 0,
+       "note": "an echo of the refrain of the old sea song The Mermaid, which tells what kind of winds did blow while the seas did roar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody recalls the gusts of an earlier day.",
+     "walkthrough": "The odd phrase 'did blow' is the giveaway: it is lifted from the chorus of a traditional British sea song, and the word wanted describes the winds there.",
+     "definitionFit": "In the chorus of The Mermaid this is the adjective for the gales that blow as the raging seas roar."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -396,9 +487,38 @@
     "enumeration": "4"
    },
    "solution": "HART",
-   "annotationWithheld": {
-    "why": "Clue held as 'Shorn to provide ammonia (4)': the answer is the missing first half of a word completed by 'shorn' (the old source of ammonia), but nothing in the held clue defines it.",
-    "clue": "Shorn to provide ammonia"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "to provide",
+       "at": 6,
+       "note": "to provide means to supply the result, so the word before it is only a part that has to be completed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ammonia",
+       "at": 17,
+       "gives": "HARTSHORN",
+       "note": "hartshorn is an old name for ammonia, once distilled from deer's antlers"
+      },
+      {
+       "words": "Shorn",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sheep are clipped so that a chemical can be made.",
+     "walkthrough": "Nothing defines the answer: it is what must be put with 'shorn' to make the old name for smelling salts. Early Times puzzles allowed this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shorn"
+    }
    }
   },
   {
@@ -541,14 +661,34 @@
    },
    "length": 9,
    "clue": {
-    "text": "Less range (anag about one unmoved.)",
+    "text": "Less range (anag.)",
     "enumeration": "9"
    },
    "solution": "LARGENESS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Less range (anag about one unmoved.) (9)': 'about one unmoved.' is OCR debris from another clue, so the clue words cannot all be placed.",
-    "clue": "Less range (anag about one unmoved.)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 12,
+       "note": "the usual short form of anagram, telling the solver outright to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Less range",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Early Times puzzles sometimes gave only the letters and the label, with nothing to define the answer."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -647,14 +787,46 @@
    },
    "length": 7,
    "clue": {
-    "text": "A boy, by the sound of it, in an elevator guignol",
+    "text": "A boy, by the sound of it, in an elevator",
     "enumeration": "7"
    },
    "solution": "DERRICK",
-   "annotationWithheld": {
-    "why": "Clue held as 'A boy, by the sound of it, in an elevator guignol (7)': 'guignol' is OCR debris from 1-across, so the clue words cannot all be placed.",
-    "clue": "A boy, by the sound of it, in an elevator guignol",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an elevator",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "DERRICK",
+     "indicators": [
+      {
+       "text": "by the sound of it",
+       "at": 7,
+       "note": "by the sound of it means judging by the ear, so a word is taken as it is heard"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A boy",
+       "at": 0,
+       "gives": "DEREK",
+       "note": "Derek is a boy's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hears a child travelling in a lift.",
+     "walkthrough": "'Elevator' suggests a lift for passengers; here it is anything that raises a load.",
+     "definitionFit": "It is a crane for hoisting cargo, so it elevates things."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "elevator"
+    }
    }
   },
   {
@@ -801,14 +973,35 @@
    },
    "length": 10,
    "clue": {
-    "text": "\"Contrariwise, if it mouth was so, it might be; and if it were so, it would be; but as it shorn isn't, it ain't. That's ammonia logic,\" he said",
+    "text": "\"Contrariwise, if it was so, it might be; and if it were so, it would be; but as it isn't, it ain't. That's logic,\" he said",
     "enumeration": "10"
    },
    "solution": "TWEEDLEDEE",
-   "annotationWithheld": {
-    "why": "Clue held with 'mouth', 'shorn' and 'ammonia' (OCR debris from 10-across and 12-across) inserted into the Lewis Carroll quotation, so the clue words cannot all be placed.",
-    "clue": "\"Contrariwise, if it mouth was so, it might be; and if it were so, it would be; but as it shorn isn't, it ain't. That's ammonia logic,\" he said",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Contrariwise, if it was so, it might be; and if it were so, it would be; but as it isn't, it ain't. That's logic,\" he said",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Contrariwise, if it was so, it might be; and if it were so, it would be; but as it isn't, it ain't. That's logic,\" he said",
+       "at": 1,
+       "note": "a speech from Lewis Carroll's Through the Looking-Glass, so the solver must name the speaker"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody argues in circles and calls it reasoning.",
+     "walkthrough": "This is a quotation to identify, not wordplay. 'Contrariwise' is the catchword of one of the fat twin brothers Alice meets in the wood.",
+     "definitionFit": "He is the twin in Through the Looking-Glass who speaks these lines to Alice."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {

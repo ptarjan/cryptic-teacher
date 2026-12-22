@@ -58,7 +58,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -965,14 +966,55 @@
    },
    "length": 9,
    "clue": {
-    "text": "Cannon Street, London France",
+    "text": "Vegetable put in in inn in France",
     "enumeration": "9"
    },
    "solution": "AUBERGINE",
-   "annotationWithheld": {
-    "why": "'Cannon Street, London France' as held neither defines nor builds the crossing fit AUBERGINE; the clue looks garbled or misplaced and no scan is held.",
-    "clue": "Cannon Street, London France",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vegetable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put",
+       "at": 10,
+       "note": "put says that something is being placed, which here means set inside something else"
+      },
+      {
+       "text": "in",
+       "at": 17,
+       "pick": 2,
+       "note": "the second in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "inn in France",
+       "at": 20,
+       "gives": "AUBERGE",
+       "note": "auberge is the French word for an inn"
+      },
+      {
+       "words": "in",
+       "at": 14,
+       "gives": "IN"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has delivered vegetables to a French hotel.",
+     "walkthrough": "The run 'in in inn in' is the trap: the first 'in' is itself the thing being placed, and the second says where it goes.",
+     "definitionFit": "It is the purple-skinned plant that Americans call eggplant, cooked and eaten as a vegetable."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -1670,10 +1712,39 @@
     ]
    },
    "solution": "OLDBEAN",
-   "annotationWithheld": {
-    "why": "'Vegetable that's not fresh bald one?' The first part gives OLD BEAN, but 'bald one' neither defines it nor builds it; 'bald' looks like an OCR misread and no scan is held.",
-    "clue": "Vegetable that's not fresh bald one?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vegetable that's not",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "fresh",
+       "at": 21,
+       "note": "fresh can mean new or different, so the letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bald one",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether a stale vegetable has lost its hair.",
+     "walkthrough": "'Not fresh' looks like a unit meaning stale, but the words divide between them: 'not' ends the definition and 'fresh' starts the wordplay.",
+     "definitionFit": "The phrase is a dated British way to address a friend, so it names something from the vegetable patch yet means a person."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fresh"
+    }
    }
   }
  ]

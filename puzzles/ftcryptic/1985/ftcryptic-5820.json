@@ -55,7 +55,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -593,14 +594,72 @@
    },
    "length": 9,
    "clue": {
-    "text": "Plant designated as over overbearing by Racine?",
+    "text": "Plant designated as over-bearing by Racine?",
     "enumeration": "9"
    },
    "solution": "CINERARIA",
-   "annotationWithheld": {
-    "why": "'Plant designated as over overbearing by Racine?' looks garbled: CINERARIA seems to be an anagram of RACINE plus AIR (bearing) turned over, but 'bearing' is only part of 'overbearing', and 'designated as over' has no job.",
-    "clue": "Plant designated as over overbearing by Racine?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 33,
+       "note": "by means next to, so one part stands beside the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "designated as",
+         "at": 6,
+         "note": "to designate is to give a new label, so the letters are taken to be recast under another name"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Racine",
+         "at": 36
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "over",
+         "at": 20,
+         "note": "over means turned over, so what it governs is read from the far end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bearing",
+         "at": 25,
+         "gives": "AIR",
+         "note": "a person's bearing is their air or manner"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A playwright has labelled some plant as domineering.",
+     "walkthrough": "The page breaks 'over-bearing' at a line end, and the clue needs that break: 'over' acts on 'bearing'. 'Designated as' is a loose signal for rearranging the French dramatist's name.",
+     "definitionFit": "It is a pot flower of the daisy family, grown for its bright heads."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over-bearing"
+    }
    }
   },
   {
