@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1042,14 +1043,60 @@
    },
    "length": 10,
    "clue": {
-    "text": "Article, piece part revised, without name 6",
+    "text": "Article, piece part revised, without name",
     "enumeration": "10"
    },
    "solution": "APPRENTICE",
-   "annotationWithheld": {
-    "why": "Held as 'Article, piece part revised, without name 6 (10)': AN plus an anagram of PIECE PART less an A gives the letters, but the held clue has no word for that A and no definition ('name 6' looks cut short by OCR); no reprint found",
-    "clue": "Article, piece part revised, without name 6",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Article",
+      "at": 0,
+      "note": "used here as a verb: to bind someone by articles to a trade or firm"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 29,
+       "note": "without can mean outside, the opposite of within, so one piece stands around another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "revised",
+         "at": 20,
+         "note": "something revised has been altered, so the letters are put into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "piece part",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "name",
+       "at": 37,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unsigned newspaper piece has been partly rewritten.",
+     "walkthrough": "'Article' wants to be A, AN or THE; here it is a verb and the whole definition. 'Without' is the old sense, outside.",
+     "definitionFit": "To article a youngster is to bind them to an employer for training, as with an articled clerk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Article"
+    }
    }
   },
   {

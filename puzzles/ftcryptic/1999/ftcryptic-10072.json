@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -31,14 +32,65 @@
    },
    "length": 8,
    "clue": {
-    "text": "Russian mystic as installed 0 by Russian leader",
+    "text": "Russian mystic as installed by Russian leader",
     "enumeration": "8"
    },
    "solution": "RASPUTIN",
-   "annotationWithheld": {
-    "why": "Clue held as 'Russian mystic as installed 0 by Russian leader': the '0' is an OCR garble of a lost word, and without it the wordplay R + AS + PUTIN has no clear source for the R",
-    "clue": "Russian mystic as installed 0 by Russian leader",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Russian mystic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 28,
+       "note": "by means beside, so the pieces stand next to each other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 39,
+         "note": "the leader of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Russian",
+         "at": 31
+        }
+       ]
+      },
+      {
+       "words": "as",
+       "at": 15,
+       "gives": "AS"
+      },
+      {
+       "words": "installed",
+       "at": 18,
+       "gives": "PUTIN",
+       "note": "installed means placed in position, two words run together"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Kremlin chief appoints a holy man to office.",
+     "walkthrough": "A topical 'Russian leader' surfaces in the answer, but the clue's 'leader' only asks for an initial.",
+     "definitionFit": "Grigori, the Siberian holy man at the court of the last Tsar, was a mystic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leader"
+    }
    }
   },
   {

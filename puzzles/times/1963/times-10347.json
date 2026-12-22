@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1016,14 +1017,52 @@
    },
    "length": 6,
    "clue": {
-    "text": "2 150 give. 25 orders",
+    "text": "150 give 25 orders",
     "enumeration": "6"
    },
    "solution": "CLERIC",
-   "annotationWithheld": {
-    "why": "Clue as held '2 150 give. 25 orders': CL (150) + ERIC (25-across) is plain, but the leading '2' and the stray stop look like OCR garble and the definition cannot be fixed without the printed clue.",
-    "clue": "2 150 give. 25 orders",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "orders",
+      "at": 12,
+      "note": "an allusion to holy orders, the ranks of the ordained ministry"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "give",
+       "at": 4,
+       "note": "to give is to hand over, so one piece is passed on to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "150",
+       "at": 0,
+       "gives": "CL",
+       "note": "CL is 150 in Roman numerals"
+      },
+      {
+       "words": "25",
+       "at": 9,
+       "gives": "ERIC",
+       "note": "the number points to the answer at 25 across"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hundred and fifty people issue twenty-five commands.",
+     "walkthrough": "One number is a Roman numeral and the other is a clue number. 'Orders' is holy orders, so the definition is loose: it names the calling, not the person.",
+     "definitionFit": "A member of the clergy is a person in holy orders."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "orders"
+    }
    }
   },
   {

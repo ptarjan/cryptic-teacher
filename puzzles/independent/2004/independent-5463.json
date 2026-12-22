@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1096,7 +1097,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "on item worn on head",
+    "text": "Insects in desert dropping on item worn on head",
     "enumeration": "5,4",
     "separators": [
      {
@@ -1106,10 +1107,63 @@
     ]
    },
    "solution": "ALICEBAND",
-   "annotationWithheld": {
-    "why": "Clue as held is 'on item worn on head' (5,4): its opening words are cut off, so the wordplay giving ALICE is missing; no scan or reprint found.",
-    "clue": "on item worn on head",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "item worn on head",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "dropping",
+         "at": 18,
+         "note": "dropping something means letting it go, so letters are lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "desert",
+         "at": 11,
+         "gives": "ABANDON",
+         "note": "as a verb: to leave someone in the lurch"
+        },
+        {
+         "words": "on",
+         "at": 27,
+         "gives": "ON"
+        }
+       ]
+      },
+      {
+       "words": "Insects",
+       "at": 0,
+       "gives": "LICE",
+       "note": "small parasitic insects that live in hair"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Desert bugs fall onto somebody's hat.",
+     "walkthrough": "'Desert' looks like sand but is a verb, stressed on its second syllable.",
+     "definitionFit": "This is a hoop for holding back the hair, named after Lewis Carroll's heroine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "desert"
+    }
    }
   },
   {
