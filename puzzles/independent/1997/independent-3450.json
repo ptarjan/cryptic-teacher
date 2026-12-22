@@ -60,7 +60,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -215,14 +216,71 @@
    },
    "length": 9,
    "clue": {
-    "text": "er-medical attention needed",
+    "text": "Swallow a little mud in river — medical attention needed",
     "enumeration": "9"
    },
    "solution": "TREATMENT",
-   "annotationWithheld": {
-    "why": "Held as 'er-medical attention needed': the OCR has lost the start of the clue (it opens in mid-word in lower case), so the definition can be seen but no words remain to build TREATMENT.",
-    "clue": "er-medical attention needed",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "medical attention needed",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "one part is placed inside another, as a thing lies in a container"
+      }
+     ],
+     "parts": [
+      {
+       "words": "river",
+       "at": 24,
+       "gives": "TRENT",
+       "note": "the Trent is a river of the English Midlands"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Swallow",
+         "at": 0,
+         "gives": "EAT",
+         "note": "to swallow food is to eat it"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "a little",
+           "at": 8,
+           "note": "only a small part of the next word is wanted, its opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "mud",
+           "at": 17
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gulps down some dirty river water and has to see a doctor.",
+     "walkthrough": "'Swallow' could be the bird, but the surface needs the verb and so does the wordplay.",
+     "definitionFit": "Care given by a doctor to a patient is the medical attention a sick person needs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Swallow"
+    }
    }
   },
   {

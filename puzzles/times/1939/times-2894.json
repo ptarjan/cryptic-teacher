@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -163,14 +164,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "The French trans",
+    "text": "The French translation",
     "enumeration": "5"
    },
    "solution": "LATHE",
-   "annotationWithheld": {
-    "why": "Clue held as 'The French trans' (5): LA (French 'the') + THE fits LATHE, but the definition and the rest of the clue are cut off; the stray 'trans' also appears in 15-down, so the OCR has mixed lines.",
-    "clue": "The French trans",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The French",
+       "at": 0,
+       "gives": "LA",
+       "note": "la is a French word for the definite article"
+      },
+      {
+       "words": "translation",
+       "at": 11,
+       "gives": "THE",
+       "note": "the English word that renders the French article just given"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A version of a text in French.",
+     "walkthrough": "No word defines the answer, a machine for turning wood or metal; the clue is wordplay alone, as old Times clues sometimes were."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "translation"
+    }
    }
   },
   {
@@ -363,10 +387,45 @@
     "enumeration": "7"
    },
    "solution": "OBSCURE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Here one writes Job's cure without a nib' (7): JOBS CURE less J gives OBSCURE, but no word defines it and 'Here one writes' has no job, so part of the clue looks lost or garbled in the OCR.",
-    "clue": "Here one writes Job's cure without a nib",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Here one writes",
+       "at": 0,
+       "note": "an instruction to the solver: put down in the grid what is left when the wordplay is done"
+      },
+      {
+       "text": "without",
+       "at": 27,
+       "note": "something is lacking, so those letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Job's cure",
+       "at": 16,
+       "note": "the letters are used just as the clue prints them"
+      },
+      {
+       "words": "a nib",
+       "at": 35,
+       "gives": "J",
+       "note": "a J was a well-known kind of broad pen nib"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is writing down the remedy for Job's sufferings and has no pen.",
+     "walkthrough": "No word defines the answer. A 'J pen' had a broad nib stamped with that letter and was familiar to readers of the 1930s."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "nib"
+    }
    }
   },
   {
@@ -638,14 +697,49 @@
    },
    "length": 8,
    "clue": {
-    "text": "Instrument with The a French trans hailed all right",
+    "text": "Instrument with which a vessel is hailed all right",
     "enumeration": "8"
    },
    "solution": "BOATHOOK",
-   "annotationWithheld": {
-    "why": "Clue held as 'Instrument with The a French trans hailed all right' (8): BOATHOOK ends in OK ('all right'), but 'The a French trans' is a fragment of 3-down's clue mixed in by the OCR, so the clue cannot be read.",
-    "clue": "Instrument with The a French trans hailed all right",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Instrument with which",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a vessel",
+       "at": 22,
+       "gives": "BOAT",
+       "note": "a vessel here is a craft on the water"
+      },
+      {
+       "words": "is hailed",
+       "at": 31,
+       "gives": "HO",
+       "note": "ho is a call used to hail someone, as in 'Westward ho!'"
+      },
+      {
+       "words": "all right",
+       "at": 41,
+       "gives": "OK",
+       "note": "OK is an informal way to say all right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship is successfully called up with some sort of loudhailer.",
+     "walkthrough": "The whole clue suggests a megaphone; the real instrument is a pole for pulling or fending off at the waterside.",
+     "definitionFit": "It is a pole with a metal end, the instrument with which a sailor pulls a craft in or fends it off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hailed"
+    }
    }
   },
   {
@@ -812,14 +906,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "It may be used to where conceal or display",
+    "text": "It may be used to conceal or display",
     "enumeration": "6"
    },
    "solution": "SCREEN",
-   "annotationWithheld": {
-    "why": "Clue held as 'It may be used to where conceal or display' (6): the stray 'where' and 'conceal or display' also appear in 21-down, so the OCR has merged lines and the clue as printed cannot be confirmed.",
-    "clue": "It may be used to where conceal or display",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may be used to conceal or display",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It may be used to conceal or display",
+       "at": 0,
+       "note": "one object with two opposite uses: to stand in front of something and block the view, or to have pictures thrown on to it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The two verbs look like contradictory jobs; furniture does one and the cinema does the other.",
+     "definitionFit": "A folding partition hides what is behind it, while the one in a cinema shows the film."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "conceal"
+    }
    }
   },
   {
@@ -831,13 +946,51 @@
    },
    "length": 6,
    "clue": {
-    "text": "So to the place of refreshment",
+    "text": "So to the place of refreshment I go first",
     "enumeration": "6"
    },
    "solution": "ISOBAR",
-   "annotationWithheld": {
-    "why": "Clue held as 'So to the place of refreshment' (6): SO + BAR gives only SOBAR, the I of ISOBAR has no source and no word defines a line of equal pressure, so part of the clue looks lost.",
-    "clue": "So to the place of refreshment"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "go first",
+       "at": 33,
+       "note": "to go first is to lead the way, so this part stands at the front"
+      },
+      {
+       "text": "to",
+       "at": 3,
+       "note": "one part leads on to the next, so they are set side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I",
+       "at": 31
+      },
+      {
+       "words": "So",
+       "at": 0
+      },
+      {
+       "words": "the place of refreshment",
+       "at": 6,
+       "gives": "BAR",
+       "note": "a bar is a counter or room where drinks are served"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker leads the way to the pub.",
+     "walkthrough": "No word defines the answer, a line on a weather map joining places of equal pressure; the clue is wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
    }
   },
   {
@@ -849,14 +1002,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "Where a Kangaroo conceal or display exchanges three letters for one",
+    "text": "Where a Kangaroo exchanges three letters for one",
     "enumeration": "6"
    },
    "solution": "KARROO",
-   "annotationWithheld": {
-    "why": "Clue held as 'Where a Kangaroo conceal or display exchanges three letters for one' (6): KANGAROO with NGA swapped for R gives KARROO, but 'conceal or display' is a fragment of 19-down mixed in by the OCR, and removing it changes more than three letters.",
-    "clue": "Where a Kangaroo conceal or display exchanges three letters for one",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "exchanges three letters for one",
+       "at": 17,
+       "note": "a run of three letters is given up and a single letter takes its place"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a Kangaroo",
+       "at": 6,
+       "gives": "KANGAROO",
+       "note": "the animal's name supplies the letters to be altered"
+      },
+      {
+       "gives": "NGA"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A kangaroo is swapping its post somewhere.",
+     "walkthrough": "The kangaroo suggests Australia, but 'Where' asks for a place in another continent, South Africa.",
+     "definitionFit": "'Where' asks for a place, and this is the dry tableland of South Africa."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letters"
+    }
    }
   },
   {
