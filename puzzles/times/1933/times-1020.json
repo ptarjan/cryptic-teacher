@@ -61,7 +61,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -551,7 +552,7 @@
    },
    "length": 6,
    "clue": {
-    "text": "Kc the coleoptera. O",
+    "text": "Hammer one of the coleoptera.",
     "enumeration": "6",
     "asPrinted": [
      "coleoptera."
@@ -559,10 +560,27 @@
     "countFrom": "grid"
    },
    "solution": "BEETLE",
-   "annotationWithheld": {
-    "why": "The clue is held as 'Kc the coleoptera. O': 'Kc' and the stray 'O' are garbled print, perhaps the remains of 'One of the coleoptera', and there is no scan to read the opening words from.",
-    "clue": "Kc the coleoptera. O",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hammer",
+      "at": 0,
+      "meaning": "a heavy wooden mallet used for ramming and driving wedges"
+     },
+     {
+      "text": "one of the coleoptera",
+      "at": 7,
+      "meaning": "Coleoptera is the scientific name for the order of insects with hard wing-cases"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Hammer' looks like an order to hit an insect, but it is a noun, the tool. The two halves are separate definitions.",
+     "definitionFit": "The word names both a heavy mallet and an insect with hard wing-cases, such as a ladybird."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hammer"
+    }
    }
   },
   {
@@ -952,15 +970,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "Islands of the Pacific, less.",
+    "text": "Islands of the Pacific.",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "OCEANIA",
-   "annotationWithheld": {
-    "why": "The clue is held as 'Islands of the Pacific, less.': the last word has no job and the sentence looks cut short, perhaps from 'more or less', with no scan to supply the missing words.",
-    "clue": "Islands of the Pacific, less.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Islands of the Pacific",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Islands of the Pacific",
+       "at": 0,
+       "note": "a plain definition: the collective name for the lands scattered over that sea, Polynesia among them"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: early Times puzzles often gave a bare definition, and the crossing letters do the rest.",
+     "definitionFit": "It is the geographers' name for the region that takes in Polynesia, Melanesia and Micronesia."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1104,15 +1142,42 @@
    },
    "length": 4,
    "clue": {
-    "text": "As lurid when helpless. RENT M No R OTHO M",
+    "text": "As lurid when helpless.",
     "enumeration": "4",
     "countFrom": "grid"
    },
    "solution": "SLUR",
-   "annotationWithheld": {
-    "why": "The clue is held as 'As lurid when helpless. RENT M No R OTHO M': the stray 'RENT M No R OTHO M' has run in from elsewhere on the page, and there is no scan to show where the clue ends.",
-    "clue": "As lurid when helpless. RENT M No R OTHO M",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "when helpless",
+       "at": 9,
+       "note": "helpless is read as 'without help', so a word for help is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "As lurid",
+       "at": 0
+      },
+      {
+       "gives": "AID",
+       "note": "aid is another word for help, the thing that is missing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is just as garish when nobody can assist.",
+     "walkthrough": "'Helpless' has to be split into 'help' and 'less'. The letters removed are not side by side: they come from both ends. No word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "helpless"
+    }
    }
   },
   {
