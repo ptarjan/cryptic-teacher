@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1119,15 +1120,51 @@
    },
    "length": 5,
    "clue": {
-    "text": "Stones contain key to",
+    "text": "Stones contain key to ancient race",
     "enumeration": "5",
     "countFrom": "grid"
    },
    "solution": "PICTS",
-   "annotationWithheld": {
-    "why": "Clue as held 'Stones contain key to (5)' for PICTS: the feed looks cut short and no search found the rest, so no parse builds the answer.",
-    "clue": "Stones contain key to",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ancient race",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "contain",
+       "at": 7,
+       "note": "to contain something is to hold it inside, so one piece goes within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stones",
+       "at": 0,
+       "gives": "PITS",
+       "note": "the stones of cherries or plums are also called pits"
+      },
+      {
+       "words": "key",
+       "at": 15,
+       "gives": "C",
+       "note": "C is one of the musical keys"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Carved rocks may unlock the secrets of a long-lost people.",
+     "walkthrough": "The stones are in fruit, not in a field. The race lived in what is now northern Scotland.",
+     "definitionFit": "They were a people of northern Scotland in Roman times and after."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stones"
+    }
    }
   },
   {
