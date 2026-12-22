@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -219,14 +220,48 @@
    },
    "length": 6,
    "clue": {
-    "text": "He enjoys the chase from the across",
+    "text": "He enjoys the chase from the 24 across",
     "enumeration": "6"
    },
    "solution": "HUNTER",
-   "annotationWithheld": {
-    "why": "Held as 'He enjoys the chase from the across': a number, presumably 24 (URN, for an anagram of THE URN), and any anagram indicator are missing before 'across'",
-    "clue": "He enjoys the chase from the across",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He enjoys the chase",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 20,
+       "note": "from can mean made out of, so the letters that follow are the raw material for a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the",
+       "at": 25
+      },
+      {
+       "words": "24 across",
+       "at": 29,
+       "gives": "URN",
+       "note": "the solution at 24 across is URN, so those three letters are borrowed from there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sportsman likes the pursuit that starts from another place in the grid.",
+     "walkthrough": "The cross-reference is part of the wordplay, so 24 across has to be solved first; 'from' alone tells you to rearrange.",
+     "definitionFit": "A person who pursues game for sport takes pleasure in the pursuit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "from"
+    }
    }
   },
   {
