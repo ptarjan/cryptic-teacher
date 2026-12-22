@@ -255,10 +255,13 @@ def money(start, end):
     rows = [r for r in led.read_all() if start <= led.parse(r["end"]) <= end]
     p = sum(r.get("puzzles") or 0 for r in rows)
     c = sum(r.get("clues") or 0 for r in rows)
-    usd = sum(r.get("cost") or 0 for r in rows)
-    return {"puzzles": p, "clues": c, "usd": round(usd, 2),
-            "usd_per_clue": round(usd / c, 5) if c else None,
-            "usd_per_puzzle": round(usd / p, 4) if p else None}
+    # A row of unknown cost (a model with no price) leaves the day's dollars unknown and stays out of the rates.
+    priced = [r for r in rows if r.get("cost") is not None]
+    usd = sum(r["cost"] for r in priced)
+    pp, pc = (sum(r.get(k) or 0 for r in priced) for k in ("puzzles", "clues"))
+    return {"puzzles": p, "clues": c, "usd": round(usd, 2) if len(priced) == len(rows) else None,
+            "usd_per_clue": round(usd / pc, 5) if pc else None,
+            "usd_per_puzzle": round(usd / pp, 4) if pp else None}
 
 
 def retry_causes(start, end):
@@ -270,7 +273,7 @@ def retry_causes(start, end):
         for c in res["causes"]:
             m = merged.setdefault(c["key"], {"key": c["key"], "label": c["label"], "sessions": 0, "post_fail_usd": 0.0})
             m["sessions"] += c["sessions"]
-            m["post_fail_usd"] += c["cost_after_check"]
+            m["post_fail_usd"] += c["cost_after_check"] or 0   # unknown: no loss is ranked from it
     out = [dict(c, post_fail_usd=round(c["post_fail_usd"], 2)) for c in merged.values() if c["post_fail_usd"] > 0]
     return sorted(out, key=lambda c: (-c["post_fail_usd"], c["key"]))
 
@@ -450,7 +453,9 @@ def digest(row, reasons, raised=None):
     if row["status"] != "ok":
         tail = " The burn log and cost ledger gave no usable day; check .prereset.log and the plugin's log."
     else:
-        tail = (f" {row['puzzles']} puzzles, {row['clues']} clues, ${row['usd']:.2f} (${row['usd_per_clue']:.4f}/clue), "
+        usd, rate = row["usd"], row["usd_per_clue"]
+        tail = (f" {row['puzzles']} puzzles, {row['clues']} clues, "
+                f"{'cost unknown' if usd is None else f'${usd:.2f}'} ({'?' if rate is None else f'${rate:.4f}'}/clue), "
                 f"{row['width1_hours']:.1f}h at width 1.")
         tail += (f" Top of the ranked list: {top['label']} = {top['puzzles_lost']:g} puzzles lost/day."
                  if top else " Nothing ranked.")

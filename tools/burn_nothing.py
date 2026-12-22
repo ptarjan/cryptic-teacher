@@ -50,7 +50,7 @@ NOTHING = ("repeat", "no_change", "thrown_invalid", "cut_off")
 
 def read(path):
     """One transcript's facts: {start, usd, first_user, wrote, checked, last_check_failed, ended}, or None."""
-    first_user, start, usd = None, None, 0.0
+    first_user, start = None, None
     turns, calls, checks = {}, {}, {}
     wrote = exited = False
     billed = None
@@ -104,8 +104,8 @@ def read(path):
                 last_type, last_stop = "assistant", msg.get("stop_reason")
     if first_user is None or not turns:
         return None
-    for model, usage in turns.values():
-        usd += token_prices.cost(model, usage) or 0.0
+    costs = [token_prices.cost(m, u) for m, u in turns.values() if not str(m).startswith("<")]
+    usd = None if None in costs else sum(costs)   # a model with no price row: unknown, not $0
     if isinstance(billed, (int, float)) and billed > 0:
         usd = float(billed)
     return {"start": start, "usd": usd, "first_user": first_user.strip(), "wrote": wrote,
@@ -173,7 +173,11 @@ def analyse(start, end=None):
 
 def summarise(classified):
     classes = collections.defaultdict(lambda: {"calls": 0, "usd": 0.0})
+    unpriced = 0
     for cls, usd in classified:
+        if usd is None:
+            unpriced += 1
+            continue
         classes[cls]["calls"] += 1
         classes[cls]["usd"] += usd
     total = sum(c["usd"] for k, c in classes.items() if k != "other")
@@ -182,7 +186,7 @@ def summarise(classified):
     nothing_calls = sum(classes[k]["calls"] for k in NOTHING if k in classes)
     return {"classes": {k: {"calls": v["calls"], "usd": round(v["usd"], 2)} for k, v in classes.items()},
             "usd": round(total, 2), "calls": calls, "nothing_usd": round(nothing, 2), "nothing_calls": nothing_calls,
-            "nothing_share": round(nothing / total, 4) if total else 0.0}
+            "nothing_share": round(nothing / total, 4) if total else 0.0, "unpriced": unpriced}
 
 
 def item(res):
@@ -212,6 +216,8 @@ def main(argv=None):
         return 0
     print(f"{res['calls']} sessions, ${res['usd']:.2f}; changed nothing: {res['nothing_calls']} sessions, "
           f"${res['nothing_usd']:.2f} ({res['nothing_share']:.1%})")
+    if res["unpriced"]:
+        print(f"{res['unpriced']} more sessions ran a model tools/token_prices.py has no row for: cost unknown, left out")
     for k, v in sorted(res["classes"].items(), key=lambda kv: -kv[1]["usd"]):
         print(f"  {k:<15} {v['calls']:>5} calls  {v['usd'] * 100:>8.0f} cents")
     return 0

@@ -258,40 +258,75 @@ check(("s/clue after check" in reason, "agent-min fix" in reason, "$" in reason.
 wbad = wflat[:5] + [wrow(6, 200.0)]
 left(100)   # payback too small to wake on its own, so the wall regression decides
 check(L.should_wake(wflat, None, quiet, now)[0], None, "flat wall time, small backlog: quiet")
-told = L.should_wake(wbad, None, quiet, now)[1]["cur_wall"]
-check(L.should_wake(wbad, None, dict(quiet, commit=None, wall=told), now)[0], None, "same slow level already told: quiet")
-check(L.should_wake(wbad, None, dict(quiet, commit=None, wall=told / 1.2), now)[0] is not None, True, "20% slower than told: wake")
-check("s/clue is +" in (L.should_wake(wbad, None, quiet, now)[0] or ""), True,
-      "wall s/clue 10%+ over the best wakes even with $/clue flat")
-# 12-21: 8 sessions at 11.4 s/clue against one run at 7.2 since a commit woke the room with
-# "run-to-run noise ±0.0". Two runs do not show the noise: the runs before the commit do.
-def runs(*s_per_clue, start=1):
-    return [wrow(i, s * 100 / 60) for i, s in enumerate(s_per_clue, start)]
-before = runs(7.0, 9.6, 7.4, 10.1, 7.2, 9.8, 7.1)   # a run lands about 30% off the one before
-commit = (T0 + datetime.timedelta(hours=7.5)).isoformat()
-said = L.should_wake(before + runs(7.2, 11.4, start=8), commit, quiet, now)
-check((said[0], "within the run-to-run noise ±" in said[1], "±0.0" in said[1]), (None, True, False),
-      "one slow run after a commit, inside the earlier runs' noise: quiet, with a real figure")
-check("run-to-run noise ±" in (L.should_wake(before + runs(7.2, 15.0, start=8), commit, quiet, now)[0] or ""), True,
-      "a run at twice the best level, two runs after a commit: wakes")
-calm = runs(7.0, 7.2, 7.1, 7.3, 7.0, 7.2, 7.1)
-check(L.should_wake(calm + runs(7.2, 11.4, start=8), commit, quiet, now)[0] is not None, True,
-      "the same slow run after steady ones is a regression: wakes")
-moved = runs(20.0, 20.4, 19.8, 20.2, 7.1, 7.0, 7.2)
-check(L.should_wake(moved + runs(7.2, 11.4, start=8), commit, quiet, now)[0] is not None, True,
-      "an earlier lasting change of level is not noise: wakes")
-said = L.should_wake(before[-2:] + runs(7.2, 11.4, start=8), commit, quiet, now)
-check((said[0], "noise is unknown" in said[1]), (None, True), "too few runs before the commit too: held as unknown")
-check(L.should_wake(before + runs(7.2, 11.4, 11.6, 11.3, 11.5, 11.4, start=8), commit, quiet, now)[0] is not None, True,
-      "the slow level lasting six runs: wakes on their own spread")
-# Long steady runs do not vouch for a short one: 200 sessions land 10% apart, so 8 land far wider.
-def sized(i, s_per_clue, n):
-    return dict(wrow(i, s_per_clue * n * 10 / 60), sessions=n, clues=n * 10)
-steady = [sized(i, s, 200) for i, s in enumerate([7.0, 7.7, 7.0, 7.7, 7.0, 7.7, 7.0], 1)]
-check(L.should_wake(steady + [sized(8, 7.2, 20), sized(9, 11.4, 8)], commit, quiet, now)[0], None,
-      "8 sessions 58% over best after long steady runs: quiet")
-check(L.should_wake(steady + [sized(8, 7.2, 200), sized(9, 11.4, 200)], commit, quiet, now)[0] is not None, True,
-      "200 sessions 58% over best after the same runs: wakes")
+told = L.should_wake(wbad, None, quiet, now)[1]["slow"].ratio
+check(round(told, 2), 2.0, "200 min for what the runs before took 100 for: 2x")
+check(L.should_wake(wbad, None, dict(quiet, commit=None, slow=told), now)[0], None, "same slow level already told: quiet")
+check(L.should_wake(wbad, None, dict(quiet, commit=None, slow=told / 1.2), now)[0] is not None, True, "20% slower than told: wake")
+check((L.should_wake(wbad, None, quiet, now)[0] or "").startswith("slow: 120.0 s/clue, 2.00x"), True,
+      "a run slower than its like wakes even with $/clue flat")
+# Real rows (end, sessions, puzzles, clues, wall minutes). Whole puzzles take 3-4 s a clue, bags of a clue a
+# puzzle 11-20, and s/clue alone woke the room on 12-21 23:20 and 12-22 00:34 for being bags.
+REAL = [
+    ("12-20T19:31", 34, 34, 995, 55.82), ("12-20T20:33", 40, 40, 1295, 70.28), ("12-20T21:38", 156, 159, 4832, 230.8),
+    ("12-20T21:52", 18, 18, 630, 27.58), ("12-20T22:12", 12, 12, 376, 19.8), ("12-20T22:23", 16, 16, 462, 28.68),
+    ("12-20T23:12", 25, 25, 656, 44.57), ("12-20T23:39", 100, 100, 3114, 205.11), ("12-21T00:39", 278, 280, 8152, 558.54),
+    ("12-21T00:58", 87, 89, 1549, 100.08), ("12-21T01:38", 289, 309, 6293, 374.89), ("12-21T02:42", 256, 258, 7650, 509.51),
+    ("12-21T03:13", 136, 136, 4060, 276.12), ("12-21T03:29", 59, 59, 1796, 132.18), ("12-21T04:07", 31, 31, 908, 60.38),
+    ("12-21T04:42", 33, 33, 988, 65.0), ("12-21T05:55", 226, 237, 430, 107.43), ("12-21T06:43", 128, 128, 74, 51.32),
+    ("12-21T07:39", 297, 308, 428, 132.19), ("12-21T08:11", 143, 143, 151, 57.68), ("12-21T08:28", 60, 60, 57, 20.55),
+    ("12-21T09:28", 322, 341, 365, 124.94), ("12-21T10:24", 142, 159, 250, 61.14), ("12-21T10:42", 90, 90, 114, 33.68),
+    ("12-21T15:41", 85, 99, 123, 31.47), ("12-21T17:43", 21, 236, 389, 455.88), ("12-21T18:23", 11, 187, 121, 36.66),
+    ("12-21T18:38", 24, 221, 264, 49.35), ("12-21T19:20", 5, 133, 38, 22.69), ("12-21T19:45", 5, 104, 19, 17.58),
+    ("12-21T20:05", 11, 170, 201, 39.49), ("12-21T20:17", 10, 215, 223, 55.0), ("12-21T21:29", 9, 201, 143, 52.86),
+    ("12-21T22:01", 20, 63, 432, 50.7), ("12-21T22:18", 14, 14, 306, 40.7), ("12-21T23:02", 20, 100, 567, 68.02),
+    ("12-21T23:20", 8, 150, 224, 42.4), ("12-21T23:45", 11, 206, 287, 54.88), ("12-21T23:56", 8, 154, 200, 38.46),
+    ("12-22T00:05", 6, 113, 126, 28.3), ("12-22T00:22", 7, 113, 160, 33.08), ("12-22T00:34", 5, 123, 91, 30.43),
+    ("12-22T00:53", 10, 213, 197, 57.75), ("12-22T02:11", 9, 137, 255, 34.77), ("12-22T02:29", 6, 113, 150, 27.61),
+    ("12-22T03:31", 23, 396, 566, 93.63), ("12-22T04:26", 16, 214, 525, 114.85), ("12-22T05:37", 23, 336, 626, 172.25),
+    ("12-22T06:07", 8, 138, 265, 80.52), ("12-22T07:21", 29, 297, 857, 100.77), ("12-22T08:06", 21, 181, 592, 62.13),
+    ("12-22T08:25", 6, 46, 150, 19.76), ("12-22T09:26", 22, 208, 576, 76.21), ("12-22T10:27", 21, 377, 549, 98.09),
+]
+def real(last, cost=1.0, **more):
+    """The rows up to the one that ends at `last`, the last two of them since the newest code commit:
+    should_wake's (reason, facts), judged as that row was written."""
+    out = []
+    for end, sessions, puzzles, clues, wall in REAL:
+        day = f"2026-{end}:00+00:00"
+        out.append({"start": out[-1]["end"] if out else "2026-12-20T18:32:00+00:00", "end": day, "sessions": sessions,
+                    "puzzles": puzzles, "clues": clues, "cost": cost, "cost_per_clue": cost and cost / clues, "wall_min": wall,
+                    "top_causes": [], **more})
+        if end == last:
+            return L.should_wake(out, out[-2]["end"], {}, L.parse(day))
+    raise KeyError(last)
+for end, what in [("12-21T23:20", "8 sessions, 150 puzzles, 224 clues at 11.4 s/clue"),
+                  ("12-22T00:34", "5 sessions, 123 puzzles, 91 clues at 20.1 s/clue"),
+                  ("12-22T10:27", "21 sessions, 377 puzzles, 549 clues at 10.7 s/clue"),
+                  ("12-21T06:43", "128 one-clue sessions at 41.6 s/clue")]:
+    said = real(end)
+    check((said[0], "what earlier runs say" in said[1]), (None, True), f"{what} is what such a run takes: quiet")
+for end, ratio, what in [("12-21T17:43", 10, "456 min for 389 clues"), ("12-22T05:37", 1.5, "172 min for 626 clues")]:
+    said = real(end)
+    check((said[0] or "").startswith("slow: ") and said[1]["slow"].ratio > ratio, True, f"{what}: over {ratio}x its like, wakes")
+said = L.should_wake(wbad[-3:], None, quiet, now)
+check((said[0], "under 5 earlier runs" in said[1]), (None, True), "too few earlier runs to say: held")
+coef, scatter = L.expected_wall([{"wall_min": 2 * s + 0.1 * p + 0.05 * c, "sessions": s, "puzzles": p, "clues": c}
+                                 for s, p, c in [(10, 10, 300), (5, 100, 90), (20, 60, 400), (100, 100, 100), (8, 150, 220), (30, 30, 900)]])
+check(([round(x, 3) for x in coef], scatter), ([2.0, 0.1, 0.05], L.FIT_FLOOR), "the fit finds what a session, a puzzle and a clue take")
+
+# A model with no price (12-21: Opus 5.6 ran nine rows at "$0"): the cost is unknown, said so, and alarmed once.
+said = real("12-22T00:34", cost=None)
+check((said[0], "$0" in said[1]), (None, False), "unknown cost: judged in wall time all the same, and never written as $0")
+check(L.pooled([{"clues": 10, "cost": 1.0}, {"clues": 10, "cost": None}]), None, "one unknown cost makes the pooled $/clue unknown")
+no_price = dict(row(6, 0.04), cost=None, cost_per_clue=None, unpriced=["claude-opus-9-9"])
+no_price["top_causes"] = [dict(no_price["top_causes"][0], cost_after_check=None)]
+said = L.should_wake([no_price] * 3, None, quiet, now)
+check((said[0], "unknown" in said[1]), (None, True), "neither cost nor wall time known: quiet, and says so")
+woke = list(L.alarms(flat + [no_price], {}, now))
+check((len(woke), "claude-opus-9-9" in woke[0][0], woke[0][1]), (1, True, {"unpriced": ["claude-opus-9-9"]}), "a model with no price wakes, by its id")
+check(list(L.alarms(flat + [no_price], woke[0][1], now)), [], "once")
+check(list(L.alarms(flat, {}, now)), [], "priced rows: quiet")
+rep = L.report(flat + [no_price])["annotate"]
+check((round(rep["cost_per_clue"], 4), rep["clues"] - rep["priced_clues"]), (0.04, 100), "the report's $/clue is of the priced clues")
 left(10 ** 6)
 # a cause's rank is by wall minutes, not dollars or sessions
 rank = sorted([{"key": "x", "wall_after_check_min": 1.0, "sessions": 9, "cost_after_check": 5.0},
@@ -402,6 +437,16 @@ check((row2["sessions"], row2["clues"], row2["wall_min"]), (2, 26, 50.0),
 check((row2["start"], row1["sessions"] + row2["sessions"], row1["clues"] + row2["clues"]),
       (row1["end"], 5, 53), "every session counted once across the two rows")
 check(len(L.read_ledger(kind="hint")), 1, "no hint session, no second hint row")
+
+# reprice: a row of unknown cost is filled from its transcripts; one with a cost, or too old, is left
+rows_now = [json.loads(x) for x in L.LEDGER.read_text().splitlines()]
+was = next(r for r in rows_now if r["end"] == row2["end"] and "kind" not in r)
+check(was["cost"] > 0, True, "a priced model's row has its cost")
+L.LEDGER.write_text("".join(json.dumps(dict(r, cost=None, cost_per_clue=None) if r == was else r) + "\n" for r in rows_now))
+check(L.reprice(now=clock2 + datetime.timedelta(days=L.REPRICE_DAYS + 1)), 0, "a row older than REPRICE_DAYS is not looked at")
+check((L.reprice(now=clock2, dry_run=True), json.loads(L.LEDGER.read_text().splitlines()[rows_now.index(was)])["cost"]), (1, None),
+      "a dry run writes nothing")
+check((L.reprice(now=clock2), [json.loads(x) for x in L.LEDGER.read_text().splitlines()]), (1, rows_now), "the row gets its cost back, the others stand")
 
 # finished(): the idle marker plus a grace, else half an hour of silence
 fin = lambda done, idle_min: A.finished({"end": sess_time(4, 0), "done": done}, sess_time(4, 0) + datetime.timedelta(minutes=idle_min))

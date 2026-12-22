@@ -169,6 +169,11 @@ with tempfile.TemporaryDirectory() as tmp:
                   [g[1] for g in got] == sampled and None not in sampled)
     stale = P.bridge_spend(home, [], start + 30 * 60 + 35 * 60)
     check(f"stale: both rates are the mean on file ({stale})", (stale.short, stale.mean, stale.stale) == (2.2, 2.2, True))
+    (home / P.BRIDGE_MEAN_FILE).write_text(json.dumps(dict(measured, prices="old")))
+    for at, what in [(35, "sampled"), (65, "not sampled")]:
+        moved = P.bridge_spend(home, [], start + at * 60, spawn=False)
+        check(f"a price moved, {what}: the last fit's points an hour stand until the refit ({moved})",
+              (moved.mean, round(moved.rate, 3), moved.short >= 2.2) == (2.2, 0.425, True))
     (home / P.BRIDGE_MEAN_FILE).write_text(json.dumps(dict(measured, rest=None, per_weight=None)))
     check("no fit on file: the mean it holds", P.bridge_spend(home, [], start + 65 * 60)[:2] == (0.54, 0.54))
     (home / P.BRIDGE_MEAN_FILE).unlink()

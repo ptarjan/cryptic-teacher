@@ -576,7 +576,8 @@ def _advance(st, path, offset, kind):
                         if ek:
                             st["tool_errors"][ek] += 1
             elif rec.get("type") == "assistant":
-                st["model"] = msg.get("model") or st["model"]
+                if not str(msg.get("model") or "<").startswith("<"):   # "<synthetic>": the CLI's own error line
+                    st["model"] = msg["model"]
                 mid = msg.get("id") or rec.get("uuid")
                 if mid not in st["turns"]:
                     st["turns"][mid] = (_slim_usage(msg.get("usage") or {}), bool(st["check_ids"]))
@@ -613,6 +614,7 @@ def _finish(st, templates, retired=()):
     # is_check again: a state cached before it counted every mode of annotate_check.
     check_outs, writes = [c for c in st["check_outs"] if is_check(c[0])], st["writes"]
     costs = [(token_prices.cost(model, u), after) for u, after in turns.values()]
+    priced = all(c is not None for c, _ in costs)
     first_usage = next(iter(turns.values()))[0]
     s.update(
         start=datetime.datetime.fromisoformat(t0.replace("Z", "+00:00")),
@@ -624,8 +626,9 @@ def _finish(st, templates, retired=()):
         whole=not ids and clues_written(writes) >= WHOLE_CLUES,
         wall_min=st["active_s"] / 60,
         wall_after_check_min=st["active_after_check_s"] / 60 if st.get("t_check") else 0.0,
-        cost=None if any(c is None for c, _ in costs) else sum(c for c, _ in costs),
-        cost_after_check=sum(c or 0 for c, after in costs if after),
+        # unknown, not 0, for a model token_prices has no row for
+        cost=sum(c for c, _ in costs) if priced else None,
+        cost_after_check=sum(c for c, after in costs if after) if priced else None,
         turns_after_check=sum(1 for _, after in costs if after),
         first_ctx=sum(first_usage.get(k, 0) for k in
                       ("input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens")),
@@ -962,7 +965,8 @@ def fail_by_source(checked):
 
 def summarise(rows):
     checked = [r for r in rows if r["first_fail"] is not None]
-    total = sum(r["cost"] or 0 for r in rows)
+    priced = [r for r in rows if r["cost"] is not None]
+    total = sum(r["cost"] for r in priced)
     return {
         "n": len(rows),
         "puzzles": sum(r.get("puzzles", 1) for r in rows),
@@ -982,7 +986,7 @@ def summarise(rows):
         "first_units": sum(r["first_units"] for r in checked),
         "whole_fail": fail_by_source(checked),
         "first_errors": med(sum(r["first_rules"].values()) for r in checked),
-        "after_check_share": (sum(r["cost_after_check"] for r in rows) / total) if total else None,
+        "after_check_share": (sum(r["cost_after_check"] for r in priced) / total) if total else None,
         "turns_after_check": med(r["turns_after_check"] for r in rows),
         "first_ctx": med(r["first_ctx"] for r in rows),
     }
@@ -1237,6 +1241,12 @@ def wake_text(item, why, cur, extra=""):
     return "\n".join(p for p in (head, extra, tail) if p)[:WAKE_CAP]
 
 
+def total_cost(rows, field="cost"):
+    """The dollars of `field` over sessions, None (unknown) when any of them has no price."""
+    costs = [r.get(field) for r in rows]
+    return None if None in costs else round(sum(costs), 4)
+
+
 def causes(rows):
     """Ranked causes as data: [{label, sessions, share, wall_after_check_min, cost_after_check}],
     most wall time after the first failing check first (Paul 11-21: "It is wall time"), then
@@ -1247,8 +1257,8 @@ def causes(rows):
         out.append({"label": f["title"], "key": f["key"], "sessions": len(hit),
                     "share": round(len(hit) / n, 4) if n else 0,
                     "wall_after_check_min": round(sum(r.get("wall_after_check_min") or 0 for r in hit), 2),
-                    "cost_after_check": round(sum(r.get("cost_after_check") or 0 for r in hit), 4)})
-    out.sort(key=lambda c: (-c["wall_after_check_min"], -c["sessions"], -c["cost_after_check"], c["key"]))
+                    "cost_after_check": total_cost(hit, "cost_after_check")})
+    out.sort(key=lambda c: (-c["wall_after_check_min"], -c["sessions"], -(c["cost_after_check"] or 0), c["key"]))
     return out
 
 
@@ -1296,10 +1306,11 @@ def _window_audit(since, until, kind, now=None, min_start=None):
             and (min_start is None or r["start"] >= min_start)]
     save_session_cache()
     s = summarise(rows)
+    cost = total_cost(rows)
     return {"since": since.isoformat(), "until": until.isoformat() if until else None,
             "sessions": s["n"], "puzzles": s["puzzles"], "clues": s["clues"],
-            "cost": round(sum(r["cost"] or 0 for r in rows), 4),
-            "cost_per_clue": s["cost_per_clue"], "turns_per_clue": s["turns_per_clue"],
+            "cost": cost, "cost_per_clue": None if cost is None else s["cost_per_clue"],
+            "unpriced": sorted({str(r["model"]) for r in rows if r["cost"] is None}), "turns_per_clue": s["turns_per_clue"],
             "wall_min": round(s["wall_total_min"], 2), "wall_s_per_clue": s["wall_s_per_clue"],
             "first_fail": s["first_fail"], "causes": causes(rows)}
 
@@ -1332,12 +1343,12 @@ def _main(argv=None):
             print()
         else:
             print(f"{res['since']} .. {res['until'] or 'now'}: {res['sessions']} sessions, "
-                  f"{res['puzzles']} puzzles, {res['clues']} clues, ${res['cost']:.2f}, "
+                  f"{res['puzzles']} puzzles, {res['clues']} clues, {fmt_money(res['cost'])}, "
                   f"{fmt_money(res['cost_per_clue']) if res['cost_per_clue'] is None else '$%.3f' % res['cost_per_clue']}/clue, "
                   f"{res['turns_per_clue'] or 0:.2f} turns/clue")
             for i, c in enumerate(res["causes"][:10], 1):
                 print(f"{i:3d}. {c['sessions']:3d} sessions {c['wall_after_check_min']:.1f} min "
-                      f"${c['cost_after_check']:.2f}  {c['label']}")
+                      f"{fmt_money(c['cost_after_check'])}  {c['label']}")
         return 0
     templates = load_templates(validator_source())
     window = datetime.timedelta(hours=args.hours)

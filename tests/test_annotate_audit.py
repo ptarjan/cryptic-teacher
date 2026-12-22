@@ -391,6 +391,10 @@ check(tp.price(provenance.ANNOTATOR_MODEL) is not None, True, "the annotator mod
 use = {"input_tokens": 1_000_000, "output_tokens": 1_000_000, "cache_read_input_tokens": 1_000_000,
        "cache_creation_input_tokens": 1_000_000}
 check(tp.cost("claude-opus-5-5", use), 4 + 20 + 0.20 + 5, "Opus 5.5: cache hit at 0.05x, 5-minute write at 1.25x")
+check(tp.cost("claude-opus-5-6", use), 4 + 20 + 0.20 + 5, "Opus 5.6, the current opus, costs as 5.5")
+check(tp.CURRENT["opus"], "claude-opus-5-6", "the alias's current model")
+check((a.total_cost([{"cost": 1.0}, {"cost": 2.0}]), a.total_cost([{"cost": 1.0}, {"cost": None}])), (3.0, None),
+      "a window with one session of unknown cost costs an unknown amount")
 check(tp.cost("claude-fable-5-2", dict(use, cache_creation={"ephemeral_1h_input_tokens": 1_000_000})), 8 + 40 + 0.20 + 16,
       "a split cache write is priced by its duration")
 check(tp.cost("claude-haiku-4-5-20251001", {"input_tokens": 1_000_000}), 1, "a dated id is priced as its undated one")

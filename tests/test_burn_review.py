@@ -67,6 +67,17 @@ check([(i["key"], i["puzzles_lost"]) for i in items], [("rule:a", 20.0)], "retry
 check(dropped, ["rule:muted"], "a no-lever cause is dropped from the actionable list")
 check([i["key"] for i in B.rank(w + items)], ["width1:memory", "width1:pressure", "rule:a"], "one ranked list")
 
+# A row of unknown cost (a model with no price) leaves the day's dollars unknown and the rates to the priced rows.
+import annotate_ledger as led
+day = datetime.datetime(2026, 12, 21, tzinfo=datetime.timezone.utc)
+paid = {"end": day.isoformat(), "puzzles": 10, "clues": 200, "cost": 4.0}
+real_read, led.read_all = led.read_all, lambda: [paid, dict(paid, cost=None)]
+m = B.money(day, day)
+check((m["usd"], m["usd_per_clue"], m["usd_per_puzzle"], m["clues"]), (None, 0.02, 0.4, 400), "an unpriced row is not $0")
+led.read_all = lambda: [paid, paid]
+check(B.money(day, day)["usd"], 8.0, "priced rows add up")
+led.read_all = real_read
+
 ok = {"status": "ok", "top_key": "width1:memory", "usd_per_clue": 0.010, "width1_hours": 2.0}
 check(B.trips(dict(ok), dict(ok)), [], "an unchanged day is quiet")
 check(len(B.trips(dict(ok, top_key="rule:a"), ok)), 1, "a new top item trips")

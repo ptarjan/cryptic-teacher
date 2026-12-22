@@ -82,6 +82,9 @@ check((s["wrote"], s["checked"], s["last_check_failed"], s["ended"], s["usd"]), 
       "a transcript's facts: wrote, last check failed, exited by itself, billed")
 tr.write_text("".join(json.dumps(r) + "\n" for r in rows[:-1]))
 check(N.read(tr)["ended"], False, "no cost-state: the run never exited by itself (killed)")
+check(N.read(tr)["usd"], None, "...and a model with no price: its cost is unknown, not $0")
+part = N.summarise([("first_hints", 10.0), ("repeat", None)])
+check((part["usd"], part["calls"], part["unpriced"]), (10.0, 1, 1), "a session of unknown cost is counted apart from the shares")
 # A check the run's hook ran on its Write is its check too.
 hooked = [rows[0], {"type": "assistant", "timestamp": "2026-12-10T20:00:05Z", "message": {"id": "m1", "model": "x", "usage": {}, "content": [
     {"type": "tool_use", "id": "t1", "name": "Write", "input": {"file_path": "/w/tools/_ann_a-1.json", "content": "{}"}}]}},

@@ -6,19 +6,23 @@
                           # a model with no row is priced as its family's current one, as Opus if none
     price(model)          # the row ($/MTok: input, output, cache read, 5-minute write, 1-hour write), or None
 
-Source: https://platform.claude.com/docs/en/about-claude/pricing (read 2026-12-11). A dated id
+Source: https://platform.claude.com/docs/en/about-claude/pricing (read 2026-12-22). A dated id
 ("claude-haiku-4-5-20251001") is priced as its undated one. A cache hit is 0.1x the input
-price, but 0.05x on Opus 5.5 and Sonnet 5.5 and 0.025x on Fable 5.1 and 5.2: the rows hold the
+price, but 0.05x on Opus and Sonnet 5.5 and 5.6 and 0.025x on Fable 5.1 and 5.2: the rows hold the
 price, not a multiplier. A new model needs its row here (a test fails while provenance.ANNOTATOR_MODEL has none).
+Until it has one its cost is unknown, never $0: annotate_ledger records null and wakes the room once, naming the id
+(12-21: `--model opus` moved to 5.6 and nine rows read $0).
 """
 import hashlib
 import json
 import re
 
+SOURCE = "https://platform.claude.com/docs/en/about-claude/pricing"
 PRICES = {
     "claude-fable-5-2": (8, 40, 0.20, 10, 16),
     "claude-fable-5-1": (10, 50, 0.25, 12.5, 20),
     "claude-fable-5": (10, 50, 1, 12.5, 20),
+    "claude-opus-5-6": (4, 20, 0.20, 5, 8),
     "claude-opus-5-5": (4, 20, 0.20, 5, 8),
     "claude-opus-5": (5, 25, 0.50, 6.25, 10),
     "claude-opus-4-8": (5, 25, 0.50, 6.25, 10),
@@ -27,6 +31,7 @@ PRICES = {
     "claude-opus-4-5": (5, 25, 0.50, 6.25, 10),
     "claude-opus-4-1": (15, 75, 1.50, 18.75, 30),
     "claude-opus-4": (15, 75, 1.50, 18.75, 30),
+    "claude-sonnet-5-6": (2, 10, 0.10, 2.5, 4),
     "claude-sonnet-5-5": (2, 10, 0.10, 2.5, 4),
     "claude-sonnet-5": (2, 10, 0.20, 2.5, 4),
     "claude-sonnet-4-6": (3, 15, 0.30, 3.75, 6),
@@ -39,7 +44,7 @@ PRICES = {
 LONG_PROMPT = {"claude-haiku-5-5": (0.50, 2.50, 0.05, 0.625, 1)}
 LONG_PROMPT_TOKENS = 100_000
 # The row a model of a family with no row of its own (an alias such as "opus") is priced at.
-CURRENT = {"fable": "claude-fable-5-2", "opus": "claude-opus-5-5", "sonnet": "claude-sonnet-5-5",
+CURRENT = {"fable": "claude-fable-5-2", "opus": "claude-opus-5-6", "sonnet": "claude-sonnet-5-6",
            "haiku": "claude-haiku-5-5"}
 # $/MTok of the input price a weight of 1 stands for: the Opus 5 price the burn's weights were first set against.
 WEIGHT_UNIT = 5.0

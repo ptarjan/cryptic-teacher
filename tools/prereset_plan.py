@@ -1381,7 +1381,8 @@ def bridge_spend(home, lines, now=None, hours=None, spawn=True):
     fit = bool(per_weight and slot)
     if not rise:
         mean = other_mean(text, now)
-        return Spend(mean, mean, per_weight * slot if fit else per_run_rate(lines), fit, True)
+        rate = per_weight * slot if fit else week_rate(text)
+        return Spend(mean, mean, rate or per_run_rate(lines), rate is not None, True)
     fit = fit and rise[1] > 0
     if fit:
         spent = per_weight * sum(w for _, w in burn)
@@ -1390,6 +1391,10 @@ def bridge_spend(home, lines, now=None, hours=None, spawn=True):
         short, rate = local_split(rise, marks, run_hours)
         rate = capped_rate(rate, per_run_rate(lines))
     mean = bridge_mean(home, now, short, spawn, "rest" if fit else "rate")
+    if not fit and week_rate(text) and mean_fresh(text, now, "rest"):
+        # Prices moved: the refit runs, and the last one's points (not its weights) still hold.
+        mean = other_mean(text, now)
+        return Spend(max(short or 0.0, mean), mean, week_rate(text), True, False)
     return Spend(short, mean, rate, fit, False)
 
 
@@ -1404,6 +1409,16 @@ def local_split(rise, marks, run_hours):
     """split_rates of the rise between this machine's own transcripts."""
     return split_rates(rise, sum(w for b, w, _ in marks if not b),
                        sum(w for b, w, _ in marks if b), run_hours)
+
+
+def week_rate(text):
+    """Points a slot spends an hour from a BRIDGE_MEAN_FILE's fit, None with none on file. The
+    product of its two weights holds at any price, where fitted's own must match today's."""
+    try:
+        rec = json.loads(text)
+        return float(rec["per_weight"]) * float(rec["slot_weight"]) or None
+    except (TypeError, ValueError, KeyError, AttributeError):
+        return None
 
 
 def fitted(text):

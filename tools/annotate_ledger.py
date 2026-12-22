@@ -4,6 +4,7 @@
     python3 tools/annotate_ledger.py record            # audit since the last row, append one
     python3 tools/annotate_ledger.py record --since 2026-10-20T10:00:00+00:00 --dry-run
     python3 tools/annotate_ledger.py decide [--dry-run]  # the wake rule over the ledger
+    python3 tools/annotate_ledger.py reprice [--since ISO] [--dry-run]  # fill in rows of unknown cost
     python3 tools/annotate_ledger.py --no-lever "<cause key or label>"  # investigated, no lever
 
 Paul 10-20: "check each run and hill climb on the cost" (target $0.022/clue, the
@@ -38,9 +39,11 @@ The wake rule (should_wake), in code, queued quietly (wake.sh -q) to the room:
       filing inflow until the /progress/ hinted ETA, capped at 12 months; x mean
       clues/puzzle) x SUCCESS_RATE (0.5) exceeds FIX_COST (~$6, one Sonnet worker),
       whatever the $/clue; or
-  (b) regression: the latest window's pooled $/clue is more than 10% above the best such
-      level since the last commit touching annotate code, and by more than the run-to-run
-      noise (noise_band; held while that is unknown);
+  (b) regression: the latest window took longer than runs like it: its wall time against what the
+      FIT_ROWS rows before it say its sessions, puzzles and clues take (expected_wall), by more
+      than 10% and than those rows' own scatter; held while under FIT_MIN of them can say.
+      Rows without wall time: pooled $/clue against the best level since the last commit
+      touching annotate code, by more than 10% and the levels' noise (noise_band);
 at most once per COOLDOWN_H (1) hours. The wake text carries the payback numbers.
 
 11-19: the room was woken hourly about a cause it had settled as a genuine model error
@@ -71,17 +74,18 @@ import contextlib
 import datetime
 import itertools
 import json
-import math
 import os
 import pathlib
 import subprocess
 import sys
 import statistics
 import time
+from typing import NamedTuple
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import annotate_audit as audit
 import gitlog_cache
+import token_prices
 import wake_room
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
@@ -125,8 +129,12 @@ UNBAGGED_CLUES = 5      # ...writing under this many clues each wakes the room (
 UNBAGGED_AGAIN_H = 3    # and again after this long if it goes on
 USUAL_ROWS = 20      # the rows whose median clues/session is "usual"
 NOISE_SIGMAS = 2      # the best of a noisy series is biased low: a rise must also clear 2 sigma of the rolling levels
-NOISE_ROWS = 6        # levels since the commit before their own spread is the noise; under it the runs before
-                      # the commit say how far a run of its size lands from the next (12-21: 2 runs read as "noise ±0.0")
+NOISE_ROWS = 6        # levels it takes for their spread to be the noise; with fewer it is unknown and nothing fires
+FIT_ROWS = 40         # earlier rows the expected wall time is fitted on (about two days)
+FIT_MIN = 5           # ...and the fewest that can say anything
+FIT_SIGMAS = 3        # a run is slow when it is over what the fit expects by more than this many sigma of the fit's
+                      # own scatter: replayed on the 71 rows of 16-22 Dec, 2 also fired on +34% and +39%
+FIT_FLOOR = 0.05      # the least scatter a fit is credited with
 COOLDOWN_H = 1        # was 4
 # Payback gate: wake when fixing the top cause is expected to save more than the fix costs.
 # Paul 10-23: "I think the savings is over many months" - so the horizon is the clues still
@@ -194,9 +202,15 @@ def read_all(path=None):
 
 
 def pooled(rows):
-    """$/clue over rows: total cost over total clues, so a thin row weighs by its work."""
+    """$/clue over rows: total cost over total clues, so a thin row weighs by its work.
+    None when any row's cost is unknown (null: a model with no price)."""
     clues = sum(r.get("clues") or 0 for r in rows)
-    return sum(r.get("cost") or 0 for r in rows) / clues if clues else None
+    return sum(r["cost"] for r in rows) / clues if clues and all(r.get("cost") is not None for r in rows) else None
+
+
+def usd(x, places=3):
+    """Dollars as text; an unknown cost says so."""
+    return "$ unknown" if x is None else f"${x:.{places}f}"
 
 
 def window(rows):
@@ -237,6 +251,8 @@ def make_row(res, sha, kind="annotate"):
             "top_causes": [{k: c[k] for k in ("key", "label", "sessions", "cost_after_check",
                                               "wall_after_check_min") if k in c}
                            for c in res["causes"][:3]]}
+    if res.get("unpriced"):
+        row["unpriced"] = res["unpriced"]   # the models with no price: cost is null, unknown
     if res.get("wall_min") is not None:   # 11-21: wall time is the headline; older rows lack it
         row["wall_min"] = res["wall_min"]
         row["wall_s_per_clue"] = res.get("wall_s_per_clue")
@@ -249,17 +265,20 @@ def make_row(res, sha, kind="annotate"):
 
 def report(rows=None):
     """$ per clue by kind over `rows` (default the whole ledger): what the daily burn-log review
-    reads. {kind: {rows, sessions, puzzles, clues, cost, cost_per_clue}}; hint is never in annotate's."""
+    reads. {kind: {rows, sessions, puzzles, clues, cost, cost_per_clue}}; hint is never in annotate's.
+    cost and cost_per_clue are of the priced rows, whose clues are priced_clues."""
     out = {}
     for r in rows if rows is not None else read_all():
-        d = out.setdefault(row_kind(r), {"rows": 0, "sessions": 0, "puzzles": 0, "clues": 0, "cost": 0.0})
+        d = out.setdefault(row_kind(r), {"rows": 0, "sessions": 0, "puzzles": 0, "clues": 0, "cost": 0.0, "priced_clues": 0})
         d["rows"] += 1
         for k in ("sessions", "puzzles", "clues"):
             d[k] += r.get(k) or 0
-        d["cost"] += r.get("cost") or 0
+        if r.get("cost") is not None:
+            d["cost"] += r["cost"]
+            d["priced_clues"] += r.get("clues") or 0
     for d in out.values():
         d["cost"] = round(d["cost"], 4)
-        d["cost_per_clue"] = d["cost"] / d["clues"] if d["clues"] else None
+        d["cost_per_clue"] = d["cost"] / d["priced_clues"] if d["priced_clues"] else None
     return out
 
 
@@ -291,7 +310,7 @@ def muted(rec, per_clue, now=None, wall=None):
     if wall is not None and rec.get("wall_s_per_clue"):
         if wall >= rec["wall_s_per_clue"] * NO_LEVER_RISE:
             return False
-    elif per_clue >= rec.get("per_clue", 0) * NO_LEVER_RISE:
+    elif per_clue is not None and per_clue >= (rec.get("per_clue") or 0) * NO_LEVER_RISE:
         return False
     if rec.get("date"):
         now = now or now_utc()
@@ -321,7 +340,7 @@ def mark_no_lever(cause, rows, commit, now=None):
                 key = c["key"]
                 per_clue, _ = cause_per_clue(rows, key)
                 rec = {"label": c.get("label"), "date": now.date().isoformat(),
-                       "per_clue": round(per_clue, 6), "commit": commit[0], "commit_time": commit[1]}
+                       "per_clue": None if per_clue is None else round(per_clue, 6), "commit": commit[0], "commit_time": commit[1]}
                 wall_s = cause_wall(rows, key)[0]
                 if wall_s:
                     rec["wall_s_per_clue"] = round(wall_s, 4)
@@ -360,23 +379,20 @@ def should_wake(rows, since_commit, state, now, no_lever=None):
     wall s/clue, the payback burn-hours saved vs agent-minutes to fix. Older rows fall back to
     dollars."""
     usual = statistics.median([per_session([r]) for r in rows[-USUAL_ROWS:]] or [0])
-    earlier = []
+    every = rows
     if since_commit:
-        earlier = [r for r in rows if parse(r["end"]) < parse(since_commit) and (r.get("clues") or 0) >= MIN_CLUES
-                   and per_session([r]) >= SMALL_SESSIONS * usual][-USUAL_ROWS:]
         rows = [r for r in rows if parse(r["end"]) >= parse(since_commit)]
     need = AFTER_COMMIT_ROWS if since_commit else 1
     if len(rows) < need:
         return None, f"only {len(rows)} rows since the last annotate-code commit"
     last = window(rows)
-    cur = pooled(last)
-    if cur is None:
+    if not last:
         return None, f"under {MIN_CLUES} clues in the last {ROLL} rows - too thin to judge"
+    cur = pooled(last)
     rolls = [pooled(window(rows[:i + 1])) for i in range(len(rows))]
     best = min((x for x in rolls if x is not None), default=None)
     cur_wall = wall_level(last)
-    wall_rolls = [x for x in (wall_level(window(rows[:i + 1])) for i in range(len(rows))) if x is not None]
-    best_wall = min(wall_rolls, default=None) if cur_wall is not None else None
+    slow = None if cur_wall is None else slowness(last, every[:len(every) - len(last)])
     top_cause = (rows[-1].get("top_causes") or [{}])[0]
     per_clue, mean_clues = cause_per_clue(rows, top_cause.get("key"))
     key = top_cause.get("key")
@@ -385,7 +401,7 @@ def should_wake(rows, since_commit, state, now, no_lever=None):
     n_inv = (rec or {}).get("count") or (1 if rec else 0)
     fix_cost = FIX_COST + FIX_COST_PER_INVESTIGATION * n_inv
     fix_min = FIX_MIN + FIX_MIN_PER_INVESTIGATION * n_inv
-    saving = per_clue * left * SUCCESS_RATE
+    saving = (per_clue or 0) * left * SUCCESS_RATE
     rate = cause_rate(rows, key)
     wall_s, wall_rate, wall_share = cause_wall(rows, key)
     timed = wall_s > 0
@@ -395,42 +411,50 @@ def should_wake(rows, since_commit, state, now, no_lever=None):
              "thin": seen < MIN_CAUSE_SESSIONS, "cur": cur, "best": best, "rate": rate, "saving": saving, "left": left,
              "per_clue": per_clue, "key": key, "fix_cost": fix_cost,
              "investigated": investigated(rec), "timed": timed, "cur_wall": cur_wall,
-             "best_wall": best_wall, "wall_s": wall_s, "wall_rate": wall_rate,
+             "slow": slow, "wall_s": wall_s, "wall_rate": wall_rate,
              "wall_share": wall_share, "saving_h": saving_h, "fix_min": fix_min}
     woken = state.get("woken")
     if woken and (now - parse(woken)).total_seconds() < COOLDOWN_H * 3600:
         return None, f"woken {woken}, inside the {COOLDOWN_H}h cooldown"
     if timed:
         pay = (f"top cause `{key}` ({wall_s:.1f} s/clue after check, {wall_rate:.1f} min/h, "
-               f"{wall_share:.0%} of sessions, ${per_clue:.4f}/clue): est. saving {saving_h:.1f} burn-h "
+               f"{wall_share:.0%} of sessions, {usd(per_clue, 4)}/clue): est. saving {saving_h:.1f} burn-h "
                f"over the next ~{left:,.0f} clues vs ~{fix_min:.0f} agent-min fix")
         pays = saving_h * 60 > fix_min
     else:
-        pay = (f"top cause `{key}` (${per_clue:.4f}/clue after check, ${rate:.2f}/h): "
+        pay = (f"top cause `{key}` ({usd(per_clue, 4)}/clue after check, ${rate:.2f}/h): "
                f"est. saving ${saving:.0f} over the next ~{left:,.0f} clues vs ~${fix_cost:.0f} fix cost")
         pays = saving > fix_cost
+    if key is None:
+        pay, pays = "no first-check failure", False
+    elif per_clue is None and not timed:
+        pay, pays = f"top cause `{key}`: its cost is unknown (a model with no price)", False
     if pays and facts["thin"]:
         pay += f" - seen in only {seen} session(s), under {MIN_CAUSE_SESSIONS}: too thin to project"
     elif pays:
         if muted(rec, per_clue, now, wall_s if timed else None):
             return None, f"{pay} - marked no-lever ({investigated(rec)}), under {NO_LEVER_RISE}x and {NO_LEVER_DAYS} days"
         return pay, facts
+    if cur_wall is not None:
+        if slow is None:
+            return None, (f"{cur_wall:.1f} s/clue, but under {FIT_MIN} earlier runs to say what its mix should take; "
+                          f"{pay} - not worth a fix")
+        mix = (f"{cur_wall:.1f} s/clue, {slow.ratio:.2f}x what earlier runs say {slow.mix} take "
+               f"(they scatter ±{slow.noise:.0%})")
+        if slow.ratio > 1 + max(REGRESS, slow.noise):
+            told = state.get("slow")
+            if told and state.get("commit") == since_commit and slow.ratio <= told * (1 + REGRESS):
+                return None, (f"{mix}: the room was already told of {told:.2f}x since this annotate-code commit; "
+                              f"{pay} - not worth a fix")
+            return f"slow: {mix}; {pay}", facts
+        return None, f"{mix}; {pay} - not worth a fix"
+    if cur is None or best is None:
+        return None, f"cost unknown and no wall time to judge by; {pay} - not worth a fix"
     if per_session(last) < SMALL_SESSIONS * usual:
         return None, (f"{per_session(last):.1f} clues a session against the usual {usual:.1f}: "
                       f"small redo sessions, not comparable; {pay} - not worth a fix")
-    if cur_wall is not None and best_wall:
-        noise = noise_band(rows, wall_level, earlier)
-        if regressed(cur_wall, best_wall, noise):
-            told = state.get("wall")
-            if told and state.get("commit") == since_commit and cur_wall <= told * (1 + REGRESS):
-                return None, (f"{cur_wall:.1f} s/clue: the room was already told of {told:.1f} s/clue "
-                              f"since this annotate-code commit; {pay} - not worth a fix")
-            return (f"latest {cur_wall:.1f} s/clue is {cur_wall / best_wall - 1:+.0%} over the best level "
-                    f"{best_wall:.1f} since the last annotate-code commit (run-to-run noise ±{noise:.1f}); {pay}"), facts
-        return None, (f"{cur_wall:.1f} s/clue is {cur_wall / best_wall - 1:+.0%} over best {best_wall:.1f} but "
-                      f"{held_by(cur_wall, best_wall, noise, '.1f')}; {pay} - not worth a fix")
-    if best and cur > best * (1 + REGRESS):
-        noise = noise_band(rows, pooled, earlier)
+    if cur > best * (1 + REGRESS):
+        noise = noise_band([x for x in rolls if x is not None])
         if regressed(cur, best, noise):
             return (f"latest ${cur:.3f}/clue is {cur / best - 1:+.0%} over the best level "
                     f"${best:.3f} since the last annotate-code commit (run-to-run noise ±${noise:.3f}); {pay}"), facts
@@ -445,39 +469,87 @@ def per_session(rows):
     return sum(r.get("clues") or 0 for r in rows) / n if n else 0.0
 
 
-def noise_band(rows, level, earlier=()):
-    """The rise of the latest rolling `level` (wall_level or pooled) over the best that
-    run-to-run noise alone explains, or None while it is unknown: NOISE_SIGMAS x the
-    population std dev of the levels since the commit, or, with under NOISE_ROWS of them
-    (the rise itself is most of so few levels' spread), x the noise the `earlier` runs
-    show between two runs of the latest's and the best's sessions (session_noise)."""
-    rolls = [window(rows[:i + 1]) for i in range(len(rows))]
-    levels = [(x, sessions(w)) for x, w in ((level(w), w) for w in rolls) if x is not None]
-    if len(levels) >= NOISE_ROWS:
-        return NOISE_SIGMAS * statistics.pstdev([x for x, _ in levels])
-    share = session_noise([(level([r]), sessions([r])) for r in earlier])
-    if share is None or not levels:
+def noise_band(levels):
+    """NOISE_SIGMAS x the population std dev of the rolling levels, None (unknown) under NOISE_ROWS:
+    the rise itself is most of so few levels' spread."""
+    return NOISE_SIGMAS * statistics.pstdev(levels) if len(levels) >= NOISE_ROWS else None
+
+
+class Slow(NamedTuple):
+    ratio: float   # wall time over the expected
+    noise: float   # FIT_SIGMAS of the fit's scatter, as a share of the expected
+    mix: str       # what was done, in words
+
+
+def work(row):
+    """What a row's wall time goes on. A session has its start-up, a puzzle its fixed read and a clue
+    its writing, so s/clue says nothing across mixes: 12-22 00:34 read 20.1 s/clue (5 sessions, 123
+    puzzles, 91 clues) and woke the room over the 7.2 of 20 sessions, 100 puzzles, 567 clues."""
+    return tuple(row.get(k) or 0 for k in ("sessions", "puzzles", "clues"))
+
+
+def slowness(last, earlier):
+    """The Slow of the rows `last` by the `earlier` ones, oldest first; None when too few can say."""
+    fit = expected_wall([r for r in earlier if r.get("wall_min") and r.get("clues")][-FIT_ROWS:])
+    done = [sum(x) for x in zip(*map(work, last))]
+    expected = sum(a * b for a, b in zip(fit[0], done)) if fit else 0
+    if not expected:
         return None
-    best, n = min(levels)
-    return NOISE_SIGMAS * share * (1 / levels[-1][1] + 1 / n) ** 0.5 * best
+    return Slow(sum(r["wall_min"] for r in last) / expected, FIT_SIGMAS * fit[1],
+                "{:,} sessions, {:,} puzzles and {:,} clues".format(*done))
 
 
-def session_noise(runs):
-    """The std dev of one session's level as a share of it, from [(level, sessions)] of runs
-    in a row: a run of n sessions is off by that over sqrt(n), so a long steady run does not
-    vouch for a short one. From the median step between runs, as they span code changes: a
-    lasting change of level is one step, not noise. None under NOISE_ROWS runs."""
-    runs = [(math.log(x), n) for x, n in runs if x]
-    if len(runs) < NOISE_ROWS:
+def expected_wall(rows):
+    """((minutes a session, a puzzle, a clue), scatter as a share of the expected): the least-squares
+    fit of the rows' relative errors, no part negative, a row far off the rest weighing little (a
+    stalled run must not raise what the next is expected to take). None under FIT_MIN rows."""
+    if len(rows) < FIT_MIN:
         return None
-    # Half of normal differences are under 0.6745 std devs.
-    return statistics.median(abs(b - a) / (1 / m + 1 / n) ** 0.5
-                             for (a, m), (b, n) in itertools.pairwise(runs)) / 0.6745
+    xs, ys = [work(r) for r in rows], [r["wall_min"] for r in rows]
+    weights = [1 / y ** 2 for y in ys]
+    for _ in range(8):   # settles in a few rounds
+        coef = least_squares(xs, ys, weights)
+        if coef is None:
+            return None
+        want = [sum(a * b for a, b in zip(coef, x)) or 1e-9 for x in xs]
+        off = [abs(y / w - 1) for y, w in zip(ys, want)]
+        scatter = max(FIT_FLOOR, statistics.median(off) / 0.6745)   # the median error of a normal one
+        weights = [min(1, 1.5 * scatter / o if o else 1) / w ** 2 for o, w in zip(off, want)]
+    return coef, scatter
 
 
-def sessions(rows):
-    """Sessions over rows, at least 1."""
-    return max(1, sum(r.get("sessions") or 0 for r in rows))
+def least_squares(xs, ys, weights):
+    """The non-negative coefficients with the least weighted squared error: the best of every
+    subset of the columns solved alone (there are three), or None."""
+    best, n = None, len(xs[0])
+    dot = lambda i, j: sum(w * x[i] * x[j] for x, w in zip(xs, weights))
+    for keep in itertools.chain.from_iterable(itertools.combinations(range(n), k) for k in range(1, n + 1)):
+        rows = [[dot(i, j) for j in keep] + [sum(w * x[i] * y for x, y, w in zip(xs, ys, weights))] for i in keep]
+        solved = solve(rows)
+        if solved is None or min(solved) < 0:
+            continue
+        coef = [0.0] * n
+        for i, c in zip(keep, solved):
+            coef[i] = c
+        err = sum(w * (y - sum(a * b for a, b in zip(coef, x))) ** 2 for x, y, w in zip(xs, ys, weights))
+        if best is None or err < best[0] * (1 - 1e-9):
+            best = err, coef
+    return best and best[1]
+
+
+def solve(rows):
+    """The solution of the linear equations `rows` ([coefficients..., value]); None when they do not
+    settle one (columns that move together)."""
+    size = [abs(row[i]) for i, row in enumerate(rows)]
+    for i in range(len(rows)):
+        p = max(range(i, len(rows)), key=lambda k: abs(rows[k][i]))
+        if abs(rows[p][i]) <= 1e-9 * size[i]:
+            return None
+        rows[i], rows[p] = rows[p], rows[i]
+        for k, row in enumerate(rows):
+            if k != i:
+                rows[k] = [a - row[i] / rows[i][i] * b for a, b in zip(row, rows[i])]
+    return [row[-1] / row[i] for i, row in enumerate(rows)]
 
 
 def regressed(cur, best, noise):
@@ -491,7 +563,7 @@ def held_by(cur, best, noise, fmt):
     if cur <= best * (1 + REGRESS):
         return f"under the {REGRESS:.0%} threshold"
     if noise is None:
-        return f"the run-to-run noise is unknown: under {NOISE_ROWS} runs since the last annotate-code commit, and before it"
+        return f"the run-to-run noise is unknown: under {NOISE_ROWS} runs since the last annotate-code commit"
     return f"within the run-to-run noise ±{format(noise, fmt)}"
 
 
@@ -556,17 +628,21 @@ def cause_evidence(rows, key):
 
 def cause_per_clue(rows, key):
     """(the cause's $/clue after the check, mean clues per puzzle), over the last RATE_ROWS
-    rows: cost over the clues of the rows that list the cause; 0 when none does."""
+    rows: cost over the clues of the rows that list the cause and have a price; 0 when none
+    lists it, None (unknown) when those that do have none."""
     cost = clues = 0.0
+    unknown = False
     for r in rows[-RATE_ROWS:]:
         for c in r.get("top_causes") or []:
-            if c.get("key") == key:
-                cost += c.get("cost_after_check") or 0
+            if c.get("key") == key and c.get("cost_after_check") is None:
+                unknown = True
+            elif c.get("key") == key:
+                cost += c["cost_after_check"]
                 clues += r.get("clues") or 0
     recent = rows[-RATE_ROWS:]
     puzzles = sum(r.get("puzzles") or 0 for r in recent)
     mean = sum(r.get("clues") or 0 for r in recent) / puzzles if puzzles else DEFAULT_CLUES_PER_PUZZLE
-    return (cost / clues if clues else 0.0), mean
+    return (cost / clues if clues else None if unknown else 0.0), mean
 
 
 def backlog_counts(days=None):
@@ -604,19 +680,17 @@ def work_order(reason, facts, rows, commit):
     Dollars are a secondary column (Paul 11-21: wall time is the thing to optimise)."""
     last = rows[-ROLL:]
     cur, best = facts["cur"], facts["best"]
-    cw, bw = facts.get("cur_wall"), facts.get("best_wall")
+    cw, slow = facts.get("cur_wall"), facts.get("slow")
     first = last[0].get("cost_per_clue") if last else None
-    firstw = wall_level(last[:1]) if last else None
     tpc = last[-1].get("turns_per_clue") if last else None
     trend = ""
-    if cw is not None and firstw and len(last) > 1:
-        trend = f", {cw / firstw - 1:+.0%} over the last {len(last)} runs"
-    elif cw is None and first and len(last) > 1:
+    if cw is None and first and cur and len(last) > 1:
         trend = f", {cur / first - 1:+.0%} over the last {len(last)} runs"
     if cw is not None:
         lines = [f"Annotate wall time: {cw:.1f} s/clue"
                  + (f", {tpc:.2f} turns/clue" if tpc is not None else "")
-                 + f" now (best since the last code change {bw:.1f}{trend}); ${cur:.3f}/clue."]
+                 + (f", {slow.ratio:.2f}x what earlier runs say its {slow.mix} take (they scatter ±{slow.noise:.0%})"
+                    if slow else "") + f"; {usd(cur)}/clue."]
     else:
         lines = [f"Annotate cost: ${cur:.3f}/clue now (best since the last code change ${best:.3f}{trend})."]
     top = (last[-1].get("top_causes") or [None])[0]
@@ -629,14 +703,14 @@ def work_order(reason, facts, rows, commit):
                      f"under {MIN_CAUSE_SESSIONS}, so no payback is projected from it.")
     elif top:
         pc = facts.get("per_clue")
-        usd = f"${pc:.4f}/clue" if pc is not None else f"${top['cost_after_check']:.2f} total"
+        spent = f"{usd(pc, 4)}/clue" if pc is not None else f"{usd(top.get('cost_after_check'), 2)} total"
         if timed:
             lines.append(f"Top cause: {top['label']} - {facts['wall_share']:.0%} of sessions "
                          f"({facts['seen']} of {facts['all_sessions']} over the last {facts['n_rows']} runs), "
                          f"{facts['wall_s']:.1f} s/clue and {facts['wall_rate']:.1f} min per burn hour "
-                         f"spent after the check ({usd}).")
+                         f"spent after the check ({spent}).")
         else:
-            lines.append(f"Top cause: {top['label']} - {top['sessions']} sessions, {usd} spent after the check"
+            lines.append(f"Top cause: {top['label']} - {top['sessions']} sessions, {spent} spent after the check"
                          + (f", ${facts['rate']:.2f}/h." if facts.get("rate") is not None else "."))
     if thin:
         worth = False
@@ -656,11 +730,11 @@ def work_order(reason, facts, rows, commit):
         lines.append(f"This cause: {facts['investigated']}.")
     lines.append("Next: find a fix already landed for this cause; if none, have one Sonnet worker fix it."
                  if worth else "Next: nothing to fix for this cause; check what changed in the last code commit.")
-    lines.append("Recent runs (end, sessions, clues, s/clue, turns/clue, $/clue):")
+    lines.append("Recent runs (end, sessions, puzzles, clues, s/clue, turns/clue, $/clue):")
     for r in last:
         pc, tc, w = r.get("cost_per_clue"), r.get("turns_per_clue"), wall_level([r])
-        lines.append(f"  {r['end'][:16]}  {r['sessions']} sess, {r.get('clues', 0)} clues, "
-                     + (f"{w:.1f} s, " if w is not None else "") + f"{tc or 0:.2f} turns, ${pc or 0:.3f}")
+        lines.append(f"  {r['end'][:16]}  {r['sessions']} sess, {r.get('puzzles', 0)} puzzles, {r.get('clues', 0)} clues, "
+                     + (f"{w:.1f} s, " if w is not None else "") + f"{tc or 0:.2f} turns, {usd(pc)}")
     lines.append("Last code change: %s %s" % (commit[0] or "?", commit[2] or ""))
     lines.append("--- Instructions for the agent ---")
     tail = ("Optimise WALL TIME, not dollars (Paul 11-21: \"Price isn't the thing to optimized. It is wall "
@@ -690,9 +764,32 @@ def unbagged(rows, state, now):
     if told and (now - parse(told)).total_seconds() < UNBAGGED_AGAIN_H * 3600:
         return None
     return (f"The burn is not bagging: its last {n} sessions wrote {row.get('clues')} clues, "
-            f"{per_session([row]):.1f} each against ~30 in a bag, at ${row.get('cost_per_clue') or 0:.3f}/clue.\n"
+            f"{per_session([row]):.1f} each against ~30 in a bag, at {usd(row.get('cost_per_clue'))}/clue.\n"
             "Find why the puzzles it is running are not bagged (tools/clue_bag.py --tails and --due on ids "
             "from .prereset.log, in the burn's own tree) and fix it now; do not wait to be asked.")
+
+
+def unpriced(rows, state):
+    """(the wake text, the models told of so far) when the newest row ran a model with no price
+    row that the room was not told of; (None, those) otherwise. One alarm a model."""
+    told = state.get("unpriced") or []
+    new = [m for m in (rows[-1].get("unpriced") if rows else None) or [] if m not in told]
+    if not new:
+        return None, told
+    names = ", ".join(new)
+    return (f"No price for {names}: the burn's costs are recorded as unknown until it has one.\n"
+            f"Add its row to tools/token_prices.py from {token_prices.SOURCE} (never a guess), update CURRENT if it is "
+            "its family's newest, push, then `python3 tools/annotate_ledger.py reprice` fills the rows in."), told + new
+
+
+def alarms(rows, state, now):
+    """(wake text, what to note in the state, a few words) of each alarm that needs no baseline."""
+    text, told = unpriced(rows, state)
+    if text:
+        yield text, {"unpriced": told}, "a model with no price"
+    text = unbagged(rows, state, now)
+    if text:
+        yield text, {"unbagged": now.isoformat(timespec="seconds")}, "sessions of a few clues each"
 
 
 def decide(dry_run=False, now=None):
@@ -704,18 +801,17 @@ def decide(dry_run=False, now=None):
         state = json.loads(STATE.read_text())
     except (OSError, ValueError):
         pass
-    text = unbagged(rows, state, now)
-    if text and dry_run:
-        print("annotate ledger: WOULD WAKE (dry run)\n" + text)
-        return 0
-    if text:
+    for text, note, what in alarms(rows, state, now):
+        if dry_run:
+            print("annotate ledger: WOULD WAKE (dry run)\n" + text)
+            return 0
         rc = wake_room.wake(text, WAKE_ROOM, quiet=False)
         if rc:
             print(f"annotate ledger: wake.sh exited {rc}; nothing recorded")
             return rc
         STATE.parent.mkdir(parents=True, exist_ok=True)
-        STATE.write_text(json.dumps({**state, "unbagged": now.isoformat(timespec="seconds")}, indent=1) + "\n")
-        print("annotate ledger: woke the room (sessions of a few clues each)")
+        STATE.write_text(json.dumps({**state, **note}, indent=1) + "\n")
+        print(f"annotate ledger: woke the room ({what})")
         return 0
     reason, facts = should_wake(rows, commit[1], state, now, read_no_lever())
     if not reason:
@@ -737,8 +833,8 @@ def decide(dry_run=False, now=None):
     STATE.parent.mkdir(parents=True, exist_ok=True)
     STATE.write_text(json.dumps({"woken": now.isoformat(timespec="seconds"), "top": top,
                                  "reason": reason, "commit": commit[1],
-                                 "wall": facts["cur_wall"],
-                                 **({"unbagged": state["unbagged"]} if "unbagged" in state else {})}, indent=1) + "\n")
+                                 "slow": facts["slow"] and facts["slow"].ratio,
+                                 **{k: state[k] for k in ("unbagged", "unpriced") if k in state}}, indent=1) + "\n")
     print(f"annotate ledger: woke the room ({reason})")
     return 0
 
@@ -803,9 +899,57 @@ def _record(now, since, until, dry_run, clock=None):
     return row
 
 
+REPRICE_DAYS = 3   # reprice looks this far back without --since: a new model's price is due within a day, and
+                   # each row's audit reads every transcript written since it (all of 2026's took over 10 min)
+
+
+def reprice(since=None, dry_run=False, now=None):
+    """Fill in the rows of unknown cost (null, or the $0 written before 12-22) that end at or after
+    `since` (default REPRICE_DAYS ago) from their sessions' transcripts at today's prices. A row is left alone when
+    the audit of its window no longer finds the same sessions and clues, or a model still has no
+    price. The audit lock is let go between rows, so the burn's own `record` is not held up.
+    Returns the rows filled in."""
+    now = now or now_utc()
+    since = since or now - datetime.timedelta(days=REPRICE_DAYS)
+    due = lambda r: not r.get("cost") and r.get("sessions") and r.get("clues") and parse(r["end"]) >= since
+    name = lambda r: (r["start"], r["end"], row_kind(r))
+    priced = {}
+    for row in filter(due, read_all(LEDGER)):
+        res = audit.window_audit(parse(row["start"]), parse(row["end"]), row_kind(row), now=now)
+        same = all(res[k] == row[k] for k in ("sessions", "puzzles", "clues"))
+        if not same or res["cost"] is None:
+            print(f"{row['end'][:16]} left as it is: "
+                  + (f"no price for {', '.join(res['unpriced'])}" if same else "its transcripts have moved"))
+            continue
+        priced[name(row)] = res
+        print(f"{row['end'][:16]} {row_kind(row)} {row['clues']} clues: {usd(res['cost'], 2)}, {usd(res['cost_per_clue'])}/clue")
+    if priced and not dry_run:
+        with audit._exclusive():   # `record` appends under it: no row is lost to the rewrite
+            lines = LEDGER.read_text().splitlines(keepends=True)
+            for i, line in enumerate(lines):
+                try:
+                    row = json.loads(line)
+                except ValueError:
+                    continue
+                res = priced.get(name(row)) if due(row) else None
+                if res is None:
+                    continue
+                row.update(cost=res["cost"], cost_per_clue=res["cost_per_clue"])
+                row.pop("unpriced", None)
+                spent = {c["key"]: c["cost_after_check"] for c in res["causes"]}
+                for c in row.get("top_causes") or []:
+                    c["cost_after_check"] = spent.get(c["key"], c.get("cost_after_check"))
+                lines[i] = json.dumps(row) + "\n"
+            tmp = LEDGER.with_name(LEDGER.name + ".tmp")
+            tmp.write_text("".join(lines))
+            tmp.replace(LEDGER)   # a new inode: read_jsonl_incremental reads it whole again
+    print(f"annotate ledger: {len(priced)} row(s) {'would be ' if dry_run else ''}repriced")
+    return len(priced)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("cmd", nargs="?", choices=["record", "decide", "report"])
+    ap.add_argument("cmd", nargs="?", choices=["record", "decide", "report", "reprice"])
     ap.add_argument("--no-lever", metavar="CAUSE",
                     help="mark a top cause (its key or label) investigated with no lever: the alert "
                     "stays quiet until its wall s/clue (else $/clue) passes 1.5x the recorded or 14 days pass")
@@ -826,7 +970,12 @@ def main(argv=None):
             for kind, d in report().items():
                 pc = d["cost_per_clue"]
                 print(f"{kind}: {d['rows']} rows, {d['clues']} clues, ${d['cost']:.2f}, "
-                      + (f"${pc:.4f}/clue" if pc is not None else "no clues"))
+                      + f"{usd(pc, 4)}/clue"
+                      + (f" ({d['clues'] - d['priced_clues']} clues of unknown cost left out)"
+                         if d["clues"] > d["priced_clues"] else ""))
+            return 0
+        if args.cmd == "reprice":
+            reprice(audit.parse_time(args.since) if args.since else None, args.dry_run)
             return 0
         if args.cmd == "decide":
             return decide(args.dry_run)
