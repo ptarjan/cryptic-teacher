@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -857,15 +858,62 @@
    },
    "length": 6,
    "clue": {
-    "text": "Understand article in behind",
+    "text": "Understand article in newspaper, on reflection",
     "enumeration": "6"
    },
    "solution": "GATHER",
-   "annotationWithheld": {
-    "why": "The clue as held, 'Understand article in behind', does not give GATHER: THE is the article, but the letters left, GAR, are not a word for 'behind', so a word looks misread or missing and there is no scan to read it from.",
-    "clue": "Understand article in behind",
-    "answer": "GATHER",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Understand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in tells you one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "on reflection",
+         "at": 33,
+         "note": "a reflection in a mirror is back to front, so the piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "newspaper",
+         "at": 22,
+         "gives": "RAG",
+         "note": "rag is slang for a newspaper, especially a poor one"
+        }
+       ]
+      },
+      {
+       "words": "article",
+       "at": 11,
+       "gives": "THE",
+       "note": "the is the definite article in grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finally makes sense of a press story after thinking it over.",
+     "walkthrough": "'On reflection' suggests second thoughts, and 'article' a press story; it is only a word from grammar.",
+     "definitionFit": "To infer something from what you hear is to come to know it, as in 'I believe you're leaving'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
    }
   },
   {

@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -31,14 +32,68 @@
    },
    "length": 7,
    "clue": {
-    "text": "Doctor one lot of cream drinks",
+    "text": "I doctor one lot of cream drinks",
     "enumeration": "7"
    },
    "solution": "IMBIBES",
-   "annotationWithheld": {
-    "why": "Held as 'Doctor one lot of cream drinks (7)': I + MB + I + BES needs two words for 'one' (I twice), but the held clue has only one; a word looks lost from the OCR and no reprint or search gives it",
-    "clue": "Doctor one lot of cream drinks",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drinks",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 0
+      },
+      {
+       "words": "doctor",
+       "at": 2,
+       "gives": "MB",
+       "note": "MB is Bachelor of Medicine, a doctor's degree"
+      },
+      {
+       "words": "one",
+       "at": 9,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "lot of",
+         "at": 13,
+         "note": "a lot of something is most of it but not all, so the last letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cream",
+         "at": 20,
+         "gives": "BEST",
+         "note": "the cream of anything is its finest part, the best"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone confesses to tampering with a batch of creamy drinks.",
+     "walkthrough": "'Doctor' looks like a verb meaning tamper with, but it is a noun here, and 'lot of cream' has nothing to do with milk.",
+     "definitionFit": "To take in alcohol or another liquid is to swallow it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "doctor"
+    }
    }
   },
   {
@@ -105,7 +160,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "later time?",
+    "text": "Indication of arrival at a later time?",
     "enumeration": "8,7",
     "separators": [
      {
@@ -115,10 +170,33 @@
     ]
    },
    "solution": "BIRTHDAYPRESENT",
-   "annotationWithheld": {
-    "why": "Held as 'later time? (8,7)': the clue is cut short in the OCR, leaving only its last two words, and no scan, reprint or blog gives the rest",
-    "clue": "later time?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indication of arrival at a later time?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Indication of arrival at a later time?",
+       "at": 0,
+       "note": "the arrival is a baby's, and the later time is any anniversary of it, when a token marks the occasion"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A station board shows that a train is running late.",
+     "walkthrough": "It reads like a delayed train, but the arrival is a person's entry into the world, marked again each year.",
+     "definitionFit": "A gift given each year marks the day someone came into the world, long after the event."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "arrival"
+    }
    }
   },
   {

@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1020,10 +1021,64 @@
     "enumeration": "4"
    },
    "solution": "HONE",
-   "annotationWithheld": {
-    "why": "Clue as held is 'Whetstone's gone west no time to get another? (4)': 'Whetstone' defines HONE, but no parse of the rest builds the letters; the text looks garbled and no search found it.",
-    "clue": "Whetstone's gone west no time to get another?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "another?",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "no",
+       "at": 22,
+       "note": "no says that something is absent, so it is taken out"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "gone",
+         "at": 12,
+         "note": "gone means departed, so the letters it refers to leave the word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Whetstone's",
+         "at": 0,
+         "gives": "WHETSTONE",
+         "note": "the word itself supplies the letters to be cut down"
+        },
+        {
+         "words": "west",
+         "at": 17,
+         "gives": "WEST",
+         "note": "these four letters are scattered in order through the longer word"
+        }
+       ]
+      },
+      {
+       "words": "time",
+       "at": 25,
+       "gives": "T",
+       "note": "t is the abbreviation for time in physics"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sharpening stone has vanished and there is no time to buy a replacement.",
+     "walkthrough": "'Gone west' looks like the idiom for lost, but 'west' is a word whose letters go. 'Another' means another word for the first word of the clue.",
+     "definitionFit": "'Another' is another whetstone: a stone used for sharpening blades."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "west"
+    }
    }
   },
   {
