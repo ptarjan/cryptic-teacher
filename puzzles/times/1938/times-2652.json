@@ -63,7 +63,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -181,14 +182,59 @@
    },
    "length": 7,
    "clue": {
-    "text": "Confirm that the to horse that lost has admitting lost its head",
+    "text": "Confirm that the horse that lost has lost its head",
     "enumeration": "7"
    },
    "solution": "ENDORSE",
-   "annotationWithheld": {
-    "why": "Held as 'Confirm that the to horse that lost has admitting lost its head': 'to' and 'admitting' are stray words run in from a neighbouring clue, and no scan crop is available.",
-    "clue": "Confirm that the to horse that lost has admitting lost its head",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Confirm",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "that lost",
+       "at": 23,
+       "gives": "END",
+       "note": "the runner that lost came in at the end of the field"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "has lost its head",
+         "at": 33,
+         "note": "a word's head is its first letter, so losing it means the first letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the horse",
+         "at": 13,
+         "gives": "HORSE",
+         "note": "the word 'horse' is used as printed, with 'the' only introducing it"
+        },
+        {
+         "gives": "H"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to verify that a beaten racehorse panicked.",
+     "walkthrough": "'Lost its head' looks like panic. The second 'lost' is what trims a letter, while the first describes finishing last.",
+     "definitionFit": "To confirm a statement or a decision is to give it your approval and support."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -200,14 +246,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "If the Blenheim dearth of accent sort it isn't",
+    "text": "If the Blenheim sort it isn't",
     "enumeration": "6"
    },
    "solution": "ORANGE",
-   "annotationWithheld": {
-    "why": "Held as 'If the Blenheim dearth of accent sort it isn't': 'dearth of accent' is stray, run in from 7-down, and no scan crop is available.",
-    "clue": "If the Blenheim dearth of accent sort it isn't",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If the Blenheim sort it isn't",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If the Blenheim sort it isn't",
+       "at": 0,
+       "note": "Blenheim is the first word of an apple's name, and the second word of that name is a different fruit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The clue seems to deny something about people or things from Blenheim Palace.",
+     "walkthrough": "The Blenheim variety is an English apple raised near the palace, so despite its name it is not the citrus fruit that its second word suggests.",
+     "definitionFit": "The apple called Blenheim has this citrus fruit in its name, yet an apple is not one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Blenheim"
+    }
    }
   },
   {
@@ -237,14 +306,42 @@
    },
    "length": 4,
    "clue": {
-    "text": "So as to discover the business two mountain",
+    "text": "So as to discover a mountain",
     "enumeration": "4"
    },
    "solution": "OSSA",
-   "annotationWithheld": {
-    "why": "Held as 'So as to discover the business two mountain': 'the business two' is stray, run in from 8-down, and no scan crop is available.",
-    "clue": "So as to discover the business two mountain",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a mountain",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to discover",
+       "at": 6,
+       "note": "the solver is told to find something new in these letters, so they are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "So as",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An explorer sets out in the hope of finding a new peak.",
+     "walkthrough": "'So as to' reads as a single phrase of purpose; it has to be cut after its second word.",
+     "definitionFit": "This is a peak in Thessaly, which the giants of Greek myth piled together with Pelion to reach the gods."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "So"
+    }
    }
   },
   {
@@ -613,14 +710,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Ability to dance for a spell or not",
+    "text": "Ability to dance for a spell",
     "enumeration": "7"
    },
    "solution": "CANTRIP",
-   "annotationWithheld": {
-    "why": "Held as 'Ability to dance for a spell or not': CAN TRIP and 'spell' account for the rest, but 'or not' has no job and seems run in from 24-down, whose clue is mixed with this one.",
-    "clue": "Ability to dance for a spell or not",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a spell",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CAN TRIP",
+     "parts": [
+      {
+       "words": "Ability to dance",
+       "at": 0,
+       "note": "'can' expresses ability, and to trip is to dance lightly, as in 'trip the light fantastic'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is able to keep dancing for a little while.",
+     "walkthrough": "'For a spell' looks like 'for a while', but the spell is a witch's. The answer is chiefly a Scots word.",
+     "definitionFit": "In Scots this is a witch's charm, a piece of magic, or a mischievous trick."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spell"
+    }
    }
   },
   {
@@ -782,14 +902,47 @@
    },
    "length": 7,
    "clue": {
-    "text": "One can find it in teams playing on any sort of fatuity",
+    "text": "One can find it in any sort of fatuity",
     "enumeration": "7"
    },
    "solution": "INANITY",
-   "annotationWithheld": {
-    "why": "Held as 'One can find it in teams playing on any sort of fatuity': 'teams playing on' is stray, run in from 1-across, and no scan crop is available.",
-    "clue": "One can find it in teams playing on any sort of fatuity",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fatuity",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "One can find",
+       "at": 0,
+       "note": "this tells the solver that something can be found in the letters that come next"
+      },
+      {
+       "text": "sort of",
+       "at": 23,
+       "note": "to sort things is to put them in a different order, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it in any",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Foolishness of every kind is said to contain some unnamed quality.",
+     "walkthrough": "'Any sort of fatuity' reads as one phrase, but it has to be broken after 'any' and again before the last word.",
+     "definitionFit": "Fatuity is silliness or emptiness of mind, and this noun means the same."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sort"
+    }
    }
   },
   {
@@ -925,14 +1078,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "River with an standing on its hind legs makes the regular tidal wave sheep gasp!",
+    "text": "Evidently standing on its hind legs makes the sheep gasp!",
     "enumeration": "7"
    },
    "solution": "RAMPANT",
-   "annotationWithheld": {
-    "why": "Held as 'River with an standing on its hind legs makes the regular tidal wave sheep gasp!': words of 28-down ('River with an', 'regular tidal wave') are run in, and no scan crop is available.",
-    "clue": "River with an standing on its hind legs makes the regular tidal wave sheep gasp!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Evidently standing on its hind legs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the sheep",
+       "at": 42,
+       "gives": "RAM",
+       "note": "a ram is a male sheep"
+      },
+      {
+       "words": "gasp",
+       "at": 52,
+       "gives": "PANT",
+       "note": "to pant is to gasp for breath"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sheep is astonished by an animal rearing up in front of it.",
+     "walkthrough": "The definition comes from heraldry, where it describes a beast, usually a lion, reared up on a shield.",
+     "definitionFit": "On a coat of arms, a lion reared up with its forepaws in the air is described by this word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "gasp"
+    }
    }
   },
   {
@@ -944,14 +1127,52 @@
    },
    "length": 7,
    "clue": {
-    "text": "Bury the fellow twinge of con without his head science",
+    "text": "Bury the fellow without his head",
     "enumeration": "7"
    },
    "solution": "INTERIM",
-   "annotationWithheld": {
-    "why": "Held as 'Bury the fellow twinge of con without his head science': 'twinge of con' and 'science' are stray, run in from 10-across, and no scan crop is available.",
-    "clue": "Bury the fellow twinge of con without his head science",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bury",
+       "at": 0,
+       "gives": "INTER",
+       "note": "to inter a body is to bury it"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without his head",
+         "at": 16,
+         "note": "a word's head is its first letter, so being without it means the first letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the fellow",
+         "at": 5,
+         "gives": "HIM",
+         "note": "'him' is a pronoun for the fellow being spoken of"
+        },
+        {
+         "gives": "H"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grisly order to put a beheaded man in his grave.",
+     "walkthrough": "No word of the clue defines the answer, which is a word for the time between two events; Times setters of the day sometimes gave the wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -967,10 +1188,33 @@
     "enumeration": "6"
    },
    "solution": "INDIAN",
-   "annotationWithheld": {
-    "why": "Held as 'Of clubs generally a two': the clue appears cut short or mixed with a neighbour's '(two words)', and no scan crop is available to read the missing word.",
-    "clue": "Of clubs generally a two",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Of clubs generally a two",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Of clubs generally a two",
+       "at": 0,
+       "note": "these clubs are not playing cards but bottle-shaped exercise weights, swung one in each hand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A card player describes a low card, the two of clubs.",
+     "walkthrough": "The two of clubs is a decoy. The clubs are the bottle-shaped ones swung for exercise, and the answer is the word that goes before 'clubs'.",
+     "definitionFit": "The gymnast's clubs of this name are normally swung as a pair, one in each hand."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "clubs"
+    }
    }
   },
   {
@@ -982,14 +1226,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "Ability to dance by vegetarians or not",
+    "text": "Eaten by vegetarians or not",
     "enumeration": "6"
    },
    "solution": "MARROW",
-   "annotationWithheld": {
-    "why": "Held as 'Ability to dance by vegetarians or not': 'Ability to dance' belongs to 14-down and this clue's own opening words are lost; no scan crop is available.",
-    "clue": "Ability to dance by vegetarians or not",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eaten by vegetarians or not",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Eaten by vegetarians or not",
+       "at": 0,
+       "note": "one word names two foods, a garden vegetable and something found inside bones, so only one of them suits a vegetarian"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dish is on the table, and it may or may not suit vegetarians.",
+     "walkthrough": "In Britain the vegetable is a large relative of the courgette. The other food of the same name is the soft filling of bones, which vegetarians refuse.",
+     "definitionFit": "The vegetable of this name suits vegetarians, while the substance from inside bones does not."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "not"
+    }
    }
   },
   {
@@ -1001,14 +1268,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "The noise of Hen",
+    "text": "The noise of Henley",
     "enumeration": "6"
    },
    "solution": "ROWING",
-   "annotationWithheld": {
-    "why": "Held as 'The noise of Hen': cut short in the middle of a word (probably Henley), and no scan crop is available to read the rest.",
-    "clue": "The noise of Hen",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The noise of Henley",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The noise of Henley",
+       "at": 0,
+       "note": "a loud noise or quarrel is a 'row', and Henley is the Thames town known for its regatta"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor remarks on the din made by a riverside town.",
+     "walkthrough": "Henley-on-Thames holds a famous boat-racing regatta every summer. The same spelling, said to rhyme with 'now', suggests making a din.",
+     "definitionFit": "Henley is famous for its regatta, where crews race with oars, and the same spelling can mean making a din."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "noise"
+    }
    }
   },
   {

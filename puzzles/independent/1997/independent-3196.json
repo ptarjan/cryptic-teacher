@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -846,14 +847,42 @@
    },
    "length": 5,
    "clue": {
-    "text": "Blackfly caught in trap,",
+    "text": "Blackfly caught in trap, hiding ——",
     "enumeration": "5"
    },
    "solution": "APHID",
-   "annotationWithheld": {
-    "why": "Held as 'Blackfly caught in trap,' with the end cut off: a hidden word whose run starts in 'trAP' and needs a following word beginning HID, which is missing and not found elsewhere.",
-    "clue": "Blackfly caught in trap,",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blackfly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "caught in",
+       "at": 9,
+       "note": "what is caught in something is held inside it, so look within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "trap, hiding ——",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An insect has been trapped while trying to keep out of sight.",
+     "walkthrough": "'Hiding' looks like the signal, but it is part of the text to search; the run crosses the comma. The dash leads on to the next clue.",
+     "definitionFit": "A blackfly is a small sap-sucking insect that gardeners find on beans, one of the plant lice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hiding"
+    }
    }
   },
   {

@@ -19,7 +19,8 @@
   "previousOrigin": "model"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1159,14 +1160,48 @@
    },
    "length": 4,
    "clue": {
-    "text": "In the end I make a girl eat up",
+    "text": "In the end I make a girl",
     "enumeration": "4"
    },
    "solution": "ENID",
-   "annotationWithheld": {
-    "why": "Clue as held: 'In the end I make a girl eat up'. The wordplay is I in END and the definition 'a girl'; 'eat up' is stray, probably from 21-down (GOBBLE), and removing it changes more than three letters.",
-    "clue": "In the end I make a girl eat up",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a girl",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "'in' puts one piece inside another, so the outer piece opens to hold it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the end",
+       "at": 3,
+       "gives": "END",
+       "note": "the word 'end' is used as it stands, with 'the' only filling out the phrase"
+      },
+      {
+       "words": "I",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "After much trying, the speaker finally succeeds in creating a girl.",
+     "walkthrough": "'In the end' reads as 'finally', but it has to be taken literally as a place to put something.",
+     "definitionFit": "It is a female first name, known from Tennyson's Idylls of the King."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "In"
+    }
    }
   },
   {
