@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -218,7 +219,7 @@
       {
        "text": "gripped by",
        "at": 20,
-       "note": "gripped by means held inside, so the king goes within the skin problem"
+       "note": "something gripped is held tightly on both sides, so one piece sits inside another"
       }
      ],
      "parts": [
@@ -226,23 +227,34 @@
        "words": "skin problem",
        "at": 31,
        "gives": "RASH",
-       "note": "a rash is an outbreak on the skin"
+       "note": "a rash is an outbreak of spots or redness on the skin"
       },
       {
-       "words": "king",
-       "at": 10,
-       "gives": "KI",
-       "note": "K is the chess and cards abbreviation for king; the I needed beside it is missing from the clue"
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half",
+         "at": 15,
+         "note": "half tells you to keep only part of a word, here the opening two letters of four"
+        }
+       ],
+       "parts": [
+        {
+         "words": "king",
+         "at": 10
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A dissolute monarch is afflicted by a nasty skin complaint.",
-     "walkthrough": "As held the clue gives only K for 'king', yet RAKISH needs KI inside RASH; the I (one) appears to have dropped out of the clue.",
-     "definitionFit": "Rakish describes someone dissolute and pleasure-seeking, like a rake."
+     "surface": "A dissolute monarch is partly in the clutches of a nasty skin complaint.",
+     "walkthrough": "'King half' does not ask for an abbreviation such as K or R: the word itself is cut in two.",
+     "definitionFit": "It describes someone who lives a dissolute, pleasure-seeking life, as a rake does."
     },
     "features": {
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "king"
     }
    }
   },
