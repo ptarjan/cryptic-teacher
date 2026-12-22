@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -676,14 +677,49 @@
    },
    "length": 8,
    "clue": {
-    "text": "Her name spells moment success, provided the colour's right",
+    "text": "Her name spells success, provided the colour's right",
     "enumeration": "8"
    },
    "solution": "WINIFRED",
-   "annotationWithheld": {
-    "why": "Held as 'Her name spells moment success, provided the colour's right': WIN + IF + RED is clear, but 'moment' is a stray word from the OCR and the true wording is not known",
-    "clue": "Her name spells moment success, provided the colour's right",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Her name",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "success",
+       "at": 16,
+       "gives": "WIN",
+       "note": "a win is a success"
+      },
+      {
+       "words": "provided",
+       "at": 25,
+       "gives": "IF",
+       "note": "provided can mean on condition that, which is if"
+      },
+      {
+       "words": "the colour's right",
+       "at": 34,
+       "gives": "RED",
+       "note": "red is the colour wanted, the one that turns out to be right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman is promised good fortune so long as she picks the proper shade.",
+     "walkthrough": "'Provided' looks like a verb, but it is the conjunction. The clue names no particular colour, so the crossing letters have to settle which one is 'right'.",
+     "definitionFit": "It is a woman's given name, of Welsh origin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "provided"
+    }
    }
   },
   {
@@ -699,10 +735,39 @@
     "enumeration": "3"
    },
    "solution": "FAT",
-   "annotationWithheld": {
-    "why": "Held as 'Accompanying her priest': the end of the clue is garbled by OCR with words from a neighbouring column, and nothing left defines FAT",
-    "clue": "Accompanying her priest",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Accompanying",
+       "at": 0,
+       "note": "accompanying says the longer word is made when an extra piece goes along with the answer, so that piece must come off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "priest",
+       "at": 17,
+       "gives": "FATHER",
+       "note": "a priest is addressed as Father"
+      },
+      {
+       "words": "her",
+       "at": 13,
+       "note": "her is taken as it is written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman is escorting a woman.",
+     "walkthrough": "The clue tells you what the answer turns into with a word beside it, so work back from the longer word. Nothing in it defines the answer itself."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "her"
+    }
    }
   },
   {
@@ -873,14 +938,31 @@
    },
    "length": 5,
    "clue": {
-    "text": "Tangle or the oppo",
+    "text": "Tangle or the opposite",
     "enumeration": "5"
    },
    "solution": "RAVEL",
-   "annotationWithheld": {
-    "why": "Held as 'Tangle or the oppo': cut short by the OCR, probably 'Tangle or the opposite', as the word can mean both tangle and untangle",
-    "clue": "Tangle or the oppo",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tangle",
+      "at": 0,
+      "meaning": "to twist threads into a knotted mess"
+     },
+     {
+      "text": "the opposite",
+      "at": 10,
+      "meaning": "the reverse of tangling, to separate the threads again"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The word is its own opposite: it has been used both for knotting threads together and for teasing them apart.",
+     "definitionFit": "This odd verb can mean either to snarl threads up or to work them loose."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "opposite"
+    }
    }
   },
   {
@@ -1231,14 +1313,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "Not a benevolent site",
+    "text": "Not a benevolent spirit",
     "enumeration": "6"
    },
    "solution": "ANIMUS",
-   "annotationWithheld": {
-    "why": "Held as 'Not a benevolent site': 'site' is the OCR's stray ending of another clue's 'opposite', and the true last word is not known",
-    "clue": "Not a benevolent site",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a benevolent spirit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a benevolent spirit",
+       "at": 0,
+       "note": "spirit here is a feeling or attitude towards someone, and an ill-disposed one, not a ghost"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue conjures up an evil ghost; the 'spirit' is a frame of mind. The Latin word behind the answer itself means spirit or mind.",
+     "definitionFit": "It is a feeling of hostility or ill will towards someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spirit"
+    }
    }
   },
   {
@@ -1371,14 +1475,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "You won't get far if rainbow ghost",
+    "text": "You won't get far if you do",
     "enumeration": "6"
    },
    "solution": "ADHERE",
-   "annotationWithheld": {
-    "why": "Held as 'You won't get far if rainbow ghost': 'rainbow ghost' is the OCR's repeat of the end of 23 down, and the true ending is lost",
-    "clue": "You won't get far if rainbow ghost",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You won't get far if you do",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You won't get far if you do",
+       "at": 0,
+       "note": "the clue describes a verb for staying stuck fast to something, which leaves no chance of travelling"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a warning about failure in life; 'get far' is meant as actual distance.",
+     "definitionFit": "Anything that sticks fast to a surface cannot travel any distance."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "far"
+    }
    }
   },
   {
@@ -1486,14 +1612,44 @@
    },
    "length": 4,
    "clue": {
-    "text": "Born to be con",
+    "text": "Born to be contumacious",
     "enumeration": "4"
    },
    "solution": "STUB",
-   "annotationWithheld": {
-    "why": "Held as 'Born to be con': the clue is cut short by the OCR and what is left does not give STUB",
-    "clue": "Born to be con",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "to be",
+       "at": 5,
+       "note": "to be says what the answer turns into once an extra piece is supplied, so that piece must come off the longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "contumacious",
+       "at": 11,
+       "gives": "STUBBORN",
+       "note": "contumacious means wilfully disobedient, or stubborn"
+      },
+      {
+       "words": "Born",
+       "at": 0,
+       "note": "born is taken as it is written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has been rebellious by nature since birth.",
+     "walkthrough": "The clue says that the answer needs 'Born' if it is to mean contumacious, so work back from the longer word. Nothing in it defines the answer itself."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Born"
+    }
    }
   },
   {
@@ -1505,14 +1661,36 @@
    },
    "length": 9,
    "clue": {
-    "text": "If prone to be this, priest turn over",
+    "text": "If prone to be this, turn over",
     "enumeration": "9"
    },
    "solution": "RECUMBENT",
-   "annotationWithheld": {
-    "why": "Held as 'If prone to be this, priest turn over': 'priest' is a stray word from the OCR and the true wording is not known",
-    "clue": "If prone to be this, priest turn over",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If prone to be this, turn over",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If prone to be this, turn over",
+       "at": 0,
+       "note": "prone means lying face down as well as inclined to, so turning over puts you flat on your back"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Prone to be' looks like 'inclined to be'. Strictly, prone is face down, and the setter takes the answer as the opposite posture.",
+     "definitionFit": "Someone lying face down who rolls over is still lying down, but now on their back."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "prone"
+    }
    }
   },
   {
@@ -1563,14 +1741,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "Not fair wear and poet",
+    "text": "Not fair wear and tear",
     "enumeration": "6"
    },
    "solution": "MISUSE",
-   "annotationWithheld": {
-    "why": "Held as 'Not fair wear and poet': 'poet' is a stray word from the OCR in place of, probably, 'tear', and the true wording is not known",
-    "clue": "Not fair wear and poet",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not fair wear and tear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not fair wear and tear",
+       "at": 0,
+       "note": "fair wear and tear is the lease phrase for damage from normal use, so the clue describes treatment that goes beyond it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Fair wear and tear' is the phrase in British leases for the ordinary ageing a tenant need not pay for.",
+     "definitionFit": "Damage beyond what normal handling causes comes from treating a thing badly or wrongly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fair"
+    }
    }
   },
   {
@@ -1582,14 +1781,36 @@
    },
    "length": 8,
    "clue": {
-    "text": "A state of suspense brake",
+    "text": "A state of suspense",
     "enumeration": "8"
    },
    "solution": "ABEYANCE",
-   "annotationWithheld": {
-    "why": "Held as 'A state of suspense brake': 'brake' is a stray word from the OCR (it ends 21 across) and the true wording is not known",
-    "clue": "A state of suspense brake",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A state of suspense",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A state of suspense",
+       "at": 0,
+       "note": "suspense is taken in its older sense of being suspended, as with a rule or plan put on hold"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Suspense' suggests a thriller, but here it is the condition of something suspended.",
+     "definitionFit": "A law or claim that is temporarily set aside is held over, neither active nor abolished."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "suspense"
+    }
    }
   }
  ]

@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -906,14 +907,54 @@
    },
    "length": 8,
    "clue": {
-    "text": "Make out newspaper man's com- 9,768 ing up with nothing",
+    "text": "Make out newspaper man's coming up with nothing",
     "enumeration": "8"
    },
    "solution": "DECIPHER",
-   "annotationWithheld": {
-    "why": "Held as 'Make out newspaper man's com- 9,768 ing up with nothing': the stray number '9,768' ran into the word 'coming' from another column",
-    "clue": "Make out newspaper man's com- 9,768 ing up with nothing",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "coming up",
+         "at": 25,
+         "note": "in a down clue, coming up means travelling from bottom to top, so the piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "newspaper man's",
+         "at": 9,
+         "gives": "ED",
+         "note": "ed is short for editor, the person in charge of a newspaper"
+        }
+       ]
+      },
+      {
+       "words": "nothing",
+       "at": 40,
+       "gives": "CIPHER",
+       "note": "a cipher is an old word for the figure zero"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone must report that a journalist has failed to find a story.",
+     "definitionFit": "To make out bad handwriting or a code is to work out what it says."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coming"
+    }
    }
   },
   {
@@ -1037,14 +1078,44 @@
    },
    "length": 6,
    "clue": {
-    "text": "Some glean it: Wittgenstein was Angell 44,62 not such a man",
+    "text": "Some glean it: Wittgenstein was not such a man",
     "enumeration": "6"
    },
    "solution": "NITWIT",
-   "annotationWithheld": {
-    "why": "Held as 'Some glean it: Wittgenstein was Angell 44,62 not such a man': the stray words 'Angell 44,62' ran in from another column",
-    "clue": "Some glean it: Wittgenstein was Angell 44,62 not such a man",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "was not such a man",
+      "at": 28,
+      "note": "the clue defines by denial: such a man is a fool, which the philosopher was not"
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "some means only a part is wanted, so the letters are a run inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "glean it: Wittgenstein",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A few people gather that the philosopher was not a certain type.",
+     "walkthrough": "Ludwig Wittgenstein was a famously brilliant philosopher. His name supplies letters, and it also tells you whom 'such a man' is being contrasted with.",
+     "definitionFit": "Such a man is a stupid person, the reverse of a great Cambridge philosopher."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "glean"
+    }
    }
   },
   {

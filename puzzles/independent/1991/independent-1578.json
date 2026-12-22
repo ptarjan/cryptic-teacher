@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -557,14 +558,62 @@
    },
    "length": 12,
    "clue": {
-    "text": "Old Bill's popped into The Viking's Rest for a bit of a laugh and asking their bodies, too. drink",
+    "text": "Old Bill's popped into The Viking's Rest for a bit of a laugh and a drink",
     "enumeration": "12"
    },
    "solution": "VALPOLICELLA",
-   "annotationWithheld": {
-    "why": "Held as \"Old Bill's popped into The Viking's Rest for a bit of a laugh and asking their bodies, too. drink\": the stray words 'asking their bodies, too.' have run in from a neighbouring column. The wordplay is VALHALLA with HA replaced by POLICE.",
-    "clue": "Old Bill's popped into The Viking's Rest for a bit of a laugh and asking their bodies, too. drink",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a drink",
+      "at": 66
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "popped into",
+       "at": 11,
+       "note": "popped into means one piece goes inside another word"
+      },
+      {
+       "text": "for",
+       "at": 41,
+       "note": "for can mean in exchange for, so one piece takes the place of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The Viking's Rest",
+       "at": 23,
+       "gives": "VALHALLA",
+       "note": "Valhalla is the hall in Norse myth where slain warriors feast after death"
+      },
+      {
+       "words": "a bit of a laugh",
+       "at": 45,
+       "gives": "HA",
+       "note": "ha is a single syllable of laughter, as in 'ha ha'"
+      },
+      {
+       "words": "Old Bill's",
+       "at": 0,
+       "gives": "POLICE",
+       "note": "the Old Bill is British slang for the police"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old fellow drops in at a pub for some fun and refreshment.",
+     "walkthrough": "'The Viking's Rest' is dressed up as a pub name, and 'for' looks like the purpose of the visit when it means 'in place of'.",
+     "definitionFit": "It is a red wine from the Verona region of Italy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Rest"
+    }
    }
   },
   {
