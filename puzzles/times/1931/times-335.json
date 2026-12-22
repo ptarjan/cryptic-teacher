@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -30,15 +31,50 @@
    },
    "length": 8,
    "clue": {
-    "text": "What about The bookmaker may tell you in a suitable voice.",
+    "text": "What about it? The bookmaker may tell you in a suitable voice.",
     "enumeration": "8",
     "countFrom": "grid"
    },
    "solution": "BARITONE",
-   "annotationWithheld": {
-    "why": "What about The bookmaker may tell you in a suitable voice: BAR ONE (bookmaker's phrase) around IT, but no clue word gives IT; the held text looks garbled (an 'it' probably dropped)",
-    "clue": "What about The bookmaker may tell you in a suitable voice.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a suitable voice",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "What about",
+       "at": 0,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The bookmaker may tell you",
+       "at": 15,
+       "gives": "BARONE",
+       "note": "bar one is a bookmaker's cry when quoting odds on all the runners except the favourite"
+      },
+      {
+       "words": "it",
+       "at": 11,
+       "gives": "IT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A racing man answers a query in just the right tone.",
+     "walkthrough": "The bookmaker's phrase 'bar one' means that the odds quoted apply to every horse except one.",
+     "definitionFit": "It is a male singing range between tenor and bass."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "voice"
+    }
    }
   },
   {
@@ -77,7 +113,6 @@
      "definitionFit": "The French loanword means a desk or department, a place of business."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Foreign"
@@ -140,7 +175,6 @@
      "definitionFit": "A noisy commotion or uproar is a disturbance."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -187,7 +221,6 @@
      "definitionFit": "It is a loose garment, a kind of jacket worn by soldiers or schoolgirls."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "cut"
     }
@@ -236,7 +269,6 @@
      "definitionFit": "The adjective refers to birth, an event no one is invited to join."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "talkie"
     }
@@ -278,7 +310,6 @@
      "definitionFit": "Cut-out pictures kept in an album are the bits pasted there, and the word also means minor fights."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "war"
@@ -341,7 +372,6 @@
      "definitionFit": "A quack is a fraud pretending to medical skill, an impostor."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Burn"
     }
@@ -382,7 +412,6 @@
      "definitionFit": "Historically officials gave out alms; later the name went to hospital social workers."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -431,7 +460,6 @@
      "definitionFit": "A parasol or awning guards against the sun's glare, a kind of shelter."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -482,7 +510,6 @@
      "definitionFit": "To chew things over in the mind is to ponder or reflect at length."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -539,7 +566,6 @@
      "definitionFit": "In old slang the word was used for humbug or deceptive talk, a synonym of rubbish."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "back"
     }
@@ -581,7 +607,6 @@
      "definitionFit": "Dazed and weak, as from grog or a blow, so shaky on the legs."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -623,7 +648,6 @@
      "definitionFit": "The adjective means behaving like a kindly relative, the brother of one's parent."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "pawnbroking"
@@ -666,7 +690,6 @@
      "definitionFit": "The midday meal is the one often snatched quickly at a counter."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "counter"
     }
@@ -723,7 +746,6 @@
      "definitionFit": "Handing out in small portions, as charity or rations, is apportioning sparingly."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "50"
     }
@@ -738,15 +760,35 @@
    },
    "length": 9,
    "clue": {
-    "text": "Tom",
+    "text": "Tom's route (anag.).",
     "enumeration": "9",
     "countFrom": "grid"
    },
    "solution": "OUTERMOST",
-   "annotationWithheld": {
-    "why": "Tom (9): the held clue is cut short in the OCR and does not give OUTERMOST",
-    "clue": "Tom",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "anag. is short for anagram, a plain instruction to rearrange the letters given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tom's route",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue offers no definition, as was common in early Times puzzles: the letters are all you get."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -785,7 +827,6 @@
      "definitionFit": "Native Americans were once called Red Indians, so a Red in America is a native."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Red"
@@ -801,15 +842,32 @@
    },
    "length": 5,
    "clue": {
-    "text": "Dressed and weary, gone to sleep.",
+    "text": "Dressed and weary.",
     "enumeration": "5",
     "countFrom": "grid"
    },
    "solution": "TIRED",
-   "annotationWithheld": {
-    "why": "Dressed and weary, gone to sleep: TIRED is a double definition (dressed = attired, weary) but 'gone to sleep' has no job; it appears to be carried over from the 20-across clue in the OCR",
-    "clue": "Dressed and weary, gone to sleep.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dressed",
+      "at": 0,
+      "meaning": "an old verb meaning to clothe or adorn, related to attire"
+     },
+     {
+      "text": "weary",
+      "at": 12,
+      "meaning": "in need of rest or sleep"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first sense is archaic: in the Bible, Jezebel 'painted her face, and tired her head'.",
+     "definitionFit": "The old verb meant to clothe or adorn, as in attire; the everyday adjective means needing rest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dressed"
+    }
    }
   },
   {
@@ -821,15 +879,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "Tom is",
+    "text": "Tom is backward when he helps to make advances.",
     "enumeration": "8",
     "countFrom": "grid"
    },
    "solution": "PROMOTES",
-   "annotationWithheld": {
-    "why": "Tom is (8): the held clue is cut short in the OCR and does not give PROMOTES",
-    "clue": "Tom is",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tom is backward when he helps to make advances",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tom is backward when he helps to make advances",
+       "at": 0,
+       "note": "a verb for helping others to advance, and the name Tom can be seen in it written backwards"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Backward' sounds like shyness in courtship, but it describes how the name is written. Tom gives only the middle letters; the rest must come from 'helps to make advances'.",
+     "definitionFit": "To move someone up in rank is to help them advance, and the name sits reversed in the middle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "advances"
+    }
    }
   },
   {
@@ -868,7 +948,6 @@
      "definitionFit": "It was a flush-decked sailing warship with one tier of guns."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -915,7 +994,6 @@
      "definitionFit": "Birds settle on a perch for the night, so the verb means to rest overnight."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Torso"
     }
@@ -972,7 +1050,6 @@
      "definitionFit": "A dean is the senior member of a body, as is a doyen."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "deans"
     }
@@ -992,10 +1069,31 @@
     "countFrom": "grid"
    },
    "solution": "DOTAGE",
-   "annotationWithheld": {
-    "why": "A Venetian official in the extremes of senility: DOGE gives DO..GE but nothing in the held clue gives the TA inside; looks garbled",
-    "clue": "A Venetian official in the extremes of senility.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A Venetian official in the extremes of senility",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A Venetian official in the extremes of senility",
+       "at": 0,
+       "note": "a word for senility whose first two and last two letters together spell the title of the ruler of old Venice"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Extremes' means the two ends of the word wanted, not of the word 'senility'. The two middle letters are not clued and must come from the meaning.",
+     "definitionFit": "It is the feeble-minded state of old age, and its opening and closing pairs spell DOGE."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "extremes"
+    }
    }
   },
   {
@@ -1034,7 +1132,6 @@
      "definitionFit": "Bars pivoted on a fulcrum are used to lift loads."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "qualities"
@@ -1077,7 +1174,6 @@
      "definitionFit": "At a meeting the person who proposes a motion needs a seconder to back it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "falling"
@@ -1093,15 +1189,35 @@
    },
    "length": 9,
    "clue": {
-    "text": "I hate rock",
+    "text": "I hate rock (anag.).",
     "enumeration": "9",
     "countFrom": "grid"
    },
    "solution": "ARTICHOKE",
-   "annotationWithheld": {
-    "why": "I hate rock (9): ARTICHOKE is an anagram of I HATE ROCK but the held clue has no anagram indicator and no definition; probably cut short in the OCR",
-    "clue": "I hate rock",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "anag. is short for anagram, a plain instruction to rearrange the letters given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I hate rock",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue offers no definition, as was common in early Times puzzles: the letters are all you get."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1141,7 +1257,6 @@
      "definitionFit": "Keats's line equates beauty with what is real and honest, the opposite of falsehood."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1191,7 +1306,6 @@
      "definitionFit": "Metal discs of currency are cash, a form of money."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "reduced"
     }
@@ -1233,7 +1347,6 @@
      "definitionFit": "The word names the military drum call summoning soldiers back, and also inked skin designs."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "signal"
@@ -1276,7 +1389,6 @@
      "definitionFit": "It is a viscous gum from plants used as an adhesive."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "affair"
@@ -1328,7 +1440,6 @@
      "definitionFit": "A close-fitting case, as for a blade, is a scabbard."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1369,7 +1480,6 @@
      "definitionFit": "Mutton-chop sideburns are hair on the face, so they are facial hair, not meat."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "mutton"
