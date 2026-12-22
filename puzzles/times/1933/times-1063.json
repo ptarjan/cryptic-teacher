@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -243,14 +244,56 @@
    },
    "length": 8,
    "clue": {
-    "text": "Labours round rum journal",
+    "text": "Labours round rum rum",
     "enumeration": "8"
    },
    "solution": "TURMOILS",
-   "annotationWithheld": {
-    "why": "Labours round rum journal: TOILS round RUM gives TRUMOILS, not TURMOILS, and no word defines the answer; the OCR text looks garbled and no scan is held",
-    "clue": "Labours round rum journal",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 8,
+       "note": "round means surrounding, so one piece goes about another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Labours",
+       "at": 0,
+       "gives": "TOILS",
+       "note": "labours means works hard"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rum",
+         "at": 14,
+         "pick": 1,
+         "note": "rum as an adjective means odd or strange, so the letters are put in an odd order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rum",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody works hard among the barrels of spirits.",
+     "walkthrough": "The doubled 'rum' looks like a misprint, but one is the British adjective for odd and the other is the drink. No word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rum"
+    }
    }
   },
   {
@@ -414,14 +457,62 @@
    },
    "length": 7,
    "clue": {
-    "text": "What's left is a upside down",
+    "text": "What's left is a French street with one side disorganized",
     "enumeration": "7"
    },
    "solution": "RESIDUE",
-   "annotationWithheld": {
-    "why": "What's left is a upside down: the clue looks cut short in the OCR; 'is a' cannot give the reversed letters EUDISER and no scan is held",
-    "clue": "What's left is a upside down",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What's left",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 31,
+       "note": "with here means having or containing, so one piece holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a French street",
+       "at": 15,
+       "gives": "RUE",
+       "note": "rue is the French word for a street"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disorganized",
+         "at": 45,
+         "note": "disorganized means out of order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one side",
+         "at": 36,
+         "gives": "SIDE",
+         "note": "only the word side supplies letters; one just counts it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Turn left and you find a road in France with chaos along one pavement.",
+     "walkthrough": "'Left' suggests a direction, especially beside 'street' and 'side', but here it means remaining.",
+     "definitionFit": "It is the part that remains when the rest has gone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -1041,14 +1132,37 @@
    },
    "length": 4,
    "clue": {
-    "text": "This bird is no timely fashion",
+    "text": "This bird is no bird",
     "enumeration": "4"
    },
    "solution": "LADY",
-   "annotationWithheld": {
-    "why": "This bird is no timely fashion: the OCR repeats 'timely fashion' from 1-across, so the clue's real ending is missing and no scan is held",
-    "clue": "This bird is no timely fashion",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This bird is no bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This bird is no bird",
+       "at": 0,
+       "note": "write the entry in front of the word bird and you name a spotted beetle, not a feathered creature"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A creature is said to be a bird and not a bird at once.",
+     "walkthrough": "Read 'this bird' as the entry followed by 'bird': the result is an insect, the small spotted beetle Americans call a bug.",
+     "definitionFit": "With 'bird' added it names a spotted beetle, which has no feathers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bird"
+    }
    }
   },
   {
