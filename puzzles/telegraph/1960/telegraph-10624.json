@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -367,14 +368,46 @@
    },
    "length": 3,
    "clue": {
-    "text": "Decapitated fowl is nevertheless a Hanni bird with intelligence, they say!",
+    "text": "Decapitated fowl is nevertheless a bird with intelligence, they say!",
     "enumeration": "3"
    },
    "solution": "OWL",
-   "annotationWithheld": {
-    "why": "Clue held as 'Decapitated fowl is nevertheless a Hanni bird with intelligence, they say!': 'Hanni' is an OCR garble with no recoverable word, leaving 'is nevertheless a Hanni' without a job",
-    "clue": "Decapitated fowl is nevertheless a Hanni bird with intelligence, they say!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bird with intelligence, they say",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Decapitated",
+       "at": 0,
+       "note": "to decapitate is to cut off the head, so the first letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fowl",
+       "at": 12
+      },
+      {
+       "gives": "F"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A headless chicken is still, by all accounts, a clever creature.",
+     "walkthrough": "'They say' only means that the bird is proverbially wise; nothing here depends on sound.",
+     "definitionFit": "This night bird is proverbially wise."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Decapitated"
+    }
    }
   },
   {
@@ -461,14 +494,34 @@
    },
    "length": 8,
    "clue": {
-    "text": "Come, hear the — linnet\" have (Wordsworth)",
+    "text": "\"Come, hear the — linnet\" (Wordsworth)",
     "enumeration": "8"
    },
    "solution": "WOODLAND",
-   "annotationWithheld": {
-    "why": "Clue held as 'Come, hear the — linnet\" have (Wordsworth)': the stray word 'have' is not in Wordsworth's line 'Come, hear the woodland linnet' and has no job; no crop to read the printed clue",
-    "clue": "Come, hear the — linnet\" have (Wordsworth)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Come, hear the — linnet\" (Wordsworth)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Come, hear the — linnet\" (Wordsworth)",
+       "at": 1,
+       "note": "a line of verse with one word left out: the missing word says where the small songbird lives"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line is from Wordsworth's 'The Tables Turned', which urges a friend to leave books for nature: 'How sweet his music!' it goes on.",
+     "definitionFit": "It is the word Wordsworth puts before 'linnet', a small finch, to describe its home among trees."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -920,7 +973,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "He can't see, but if given possession bert of colour is game",
+    "text": "He can't see, but if given possession of colour is game",
     "enumeration": "5,3",
     "separators": [
      {
@@ -930,10 +983,27 @@
     ]
    },
    "solution": "BLINDMAN",
-   "annotationWithheld": {
-    "why": "Clue held as 'He can't see, but if given possession bert of colour is game (5,3)': 'bert' is an OCR garble with no job, and the words it replaced (pointing to buff as a colour) cannot be recovered",
-    "clue": "He can't see, but if given possession bert of colour is game",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He can't see",
+      "at": 0,
+      "meaning": "someone without sight"
+     },
+     {
+      "text": "if given possession of colour is game",
+      "at": 18,
+      "meaning": "add a possessive 's and the colour buff, and the phrase becomes a children's party game"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Buff is a pale yellow-brown. In the party game, a blindfolded player tries to catch the others.",
+     "definitionFit": "He is sightless, and with an apostrophe S and 'buff' he becomes a game played blindfold."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "colour"
+    }
    }
   },
   {

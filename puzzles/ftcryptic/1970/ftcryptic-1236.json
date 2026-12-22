@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1524,14 +1525,43 @@
    },
    "length": 8,
    "clue": {
-    "text": "Do write with accommodation for being sorry",
+    "text": "Do I write with accommodation for being sorry",
     "enumeration": "8"
    },
    "solution": "PENITENT",
-   "annotationWithheld": {
-    "why": "'Do write with accommodation for being sorry' as held: PEN (write) + I + TENT (accommodation), but no word of the clue gives the I. A word such as 'I' was probably lost in the OCR, and there is no scan to show where or what it was.",
-    "clue": "Do write with accommodation for being sorry",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "being sorry",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Do I write",
+       "at": 0,
+       "gives": "PENI",
+       "note": "to write is to pen, and the question form puts the verb before the pronoun: pen, then I"
+      },
+      {
+       "words": "accommodation",
+       "at": 16,
+       "gives": "TENT",
+       "note": "a tent is somewhere to stay when camping"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether to send a letter, and offer a room, by way of apology.",
+     "walkthrough": "The question order matters: 'Do I write' keeps the pronoun after the verb.",
+     "definitionFit": "Someone who feels remorse is sorry for what they have done."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "accommodation"
+    }
    }
   }
  ]

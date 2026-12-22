@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -306,14 +307,56 @@
    },
    "length": 9,
    "clue": {
-    "text": "Trite about one lob to",
+    "text": "Trite about one lob to the fossil",
     "enumeration": "9"
    },
    "solution": "TRILOBITE",
-   "annotationWithheld": {
-    "why": "'Trite about one lob to': the wordplay is sound ('Trite' round I + LOB) but the clue is cut short after 'to', so the words that define TRILOBITE are missing; no page image or reprint found",
-    "clue": "Trite about one lob to",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the fossil",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Trite",
+       "at": 0
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 12,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "lob",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dull remark is made to an old fogey about a high shot at tennis.",
+     "definitionFit": "It is an extinct sea creature with a three-lobed body, familiar from its remains in ancient rock."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -644,7 +687,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Is Paddy in a state of with this dish?",
+    "text": "Is Paddy in a state of agitation with this dish?",
     "enumeration": "5,4",
     "separators": [
      {
@@ -654,10 +697,40 @@
     ]
    },
    "solution": "IRISHSTEW",
-   "annotationWithheld": {
-    "why": "'Is Paddy in a state of with this dish?': a word is missing after 'state of', so the clue is garbled as held and the wordplay for STEW cannot be read; no page image or reprint found",
-    "clue": "Is Paddy in a state of with this dish?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this dish",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Paddy",
+       "at": 3,
+       "gives": "IRISH",
+       "note": "Paddy is an old nickname, now often thought offensive, for someone from Ireland"
+      },
+      {
+       "words": "in a state of agitation",
+       "at": 9,
+       "gives": "STEW",
+       "note": "to be in a state of agitation is to be in a stew"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether a plate of food has upset poor Paddy.",
+     "walkthrough": "The state of agitation is an informal British one: a person who is worried or flustered is 'in a stew'.",
+     "definitionFit": "It is a traditional meal of mutton, potatoes and onions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "state"
+    }
    }
   },
   {
@@ -716,14 +789,65 @@
    },
    "length": 8,
    "clue": {
-    "text": "Feline sat on a broken flew or floated",
+    "text": "Feline sat on a broken nail and flew or floated",
     "enumeration": "8"
    },
    "solution": "CATALINA",
-   "annotationWithheld": {
-    "why": "'Feline sat on a broken flew or floated': CAT + A leaves LINA, an anagram of a word such as 'nail' that is missing after 'broken'; the clue is garbled as held and no page image or reprint was found",
-    "clue": "Feline sat on a broken flew or floated",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flew or floated",
+      "at": 32,
+      "note": "the clue gives what the machine did, in the air and on the water, rather than naming the machine"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "sat on",
+       "at": 7,
+       "note": "in a down entry, sitting on something means being written above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Feline",
+       "at": 0,
+       "gives": "CAT",
+       "note": "a cat is a feline animal"
+      },
+      {
+       "words": "a",
+       "at": 14
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 16,
+         "note": "something broken is in bits, so the letters are put together in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nail",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cat lands on a sharp nail and takes off, perhaps over water.",
+     "walkthrough": "The verbs describe an American flying boat of the Second World War, which could take off from and land on the sea.",
+     "definitionFit": "The aircraft of this name was a flying boat, so it both took to the air and rested on water."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "floated"
+    }
    }
   },
   {
@@ -939,15 +1063,61 @@
    },
    "length": 7,
    "clue": {
-    "text": "Crete is slightly disorganised the ship enters with a",
+    "text": "Crete is slightly disorganised as the ship enters with a torch",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "CRESSET",
-   "annotationWithheld": {
-    "why": "'Crete is slightly disorganised the ship enters with a': the clue is cut short after 'with a', so the words that define CRESSET (a fire basket) are missing; no page image or reprint found",
-    "clue": "Crete is slightly disorganised the ship enters with a",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a torch",
+      "at": 55
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "enters",
+       "at": 43,
+       "note": "to enter is to go in, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "slightly disorganised",
+         "at": 9,
+         "note": "disorganised means out of order, and only slightly, so the letters need a small rearrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Crete",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "the ship",
+       "at": 34,
+       "gives": "SS",
+       "note": "SS stands for steamship, the prefix to many ships' names"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vessel sails into a Greek island by torchlight and finds the place in mild confusion.",
+     "walkthrough": "'Slightly' is accurate: only the last two letters of the island change places.",
+     "definitionFit": "It is an iron basket holding burning oil or pitch, mounted on a pole to give light."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Crete"
+    }
    }
   },
   {
@@ -959,15 +1129,44 @@
    },
    "length": 6,
    "clue": {
-    "text": "Bag the girl to cause a",
+    "text": "Bag the girl to cause a fuss",
     "enumeration": "6",
     "countFrom": "grid"
    },
    "solution": "POTHER",
-   "annotationWithheld": {
-    "why": "'Bag the girl to cause a': POT + HER is sound but the clue is cut short after 'cause a', so the word that defines POTHER is missing; no page image or reprint found",
-    "clue": "Bag the girl to cause a",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cause a fuss",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bag",
+       "at": 0,
+       "gives": "POT",
+       "note": "in shooting, to bag or pot game is to kill it for the table"
+      },
+      {
+       "words": "the girl",
+       "at": 4,
+       "gives": "HER",
+       "note": "her is the pronoun for the girl"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to grab a girl and so stir up trouble.",
+     "walkthrough": "'Bag' looks like seizing or a handbag; it is a shooting term, as in bagging a rabbit for the pot.",
+     "definitionFit": "As a verb, this old word means to make a commotion or to bother."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bag"
+    }
    }
   },
   {

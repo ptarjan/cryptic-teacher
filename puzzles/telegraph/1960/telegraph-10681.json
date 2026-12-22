@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -475,9 +476,9 @@
    },
    "solution": "ACCEDE",
    "annotationWithheld": {
-    "why": "Clue 'Assent (6)' is a bare definition with no wordplay or second reading; the clue as held looks cut short",
+    "why": "The scan confirms the whole clue is 'Assent (6)': a bare definition of ACCEDE with no wordplay or second reading to explain.",
     "clue": "Assent",
-    "recheck": "the page scan is now shown"
+    "answer": "ACCEDE"
    }
   },
   {
@@ -842,10 +843,69 @@
     "enumeration": "7"
    },
    "solution": "COLLEEN",
-   "annotationWithheld": {
-    "why": "Clue 'She was once cut up about going back a few feet (7)' gives no parse for COLLEEN from its words as held; likely garbled by OCR",
-    "clue": "She was once cut up about going back a few feet",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0,
+      "note": "the clue says only that the answer is female"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 20,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "cut up",
+         "at": 13,
+         "note": "something cut up is in pieces, so the letters are put together in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "once",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "going back",
+         "at": 26,
+         "note": "going back means travelling in reverse, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a few feet",
+         "at": 37,
+         "gives": "ELL",
+         "note": "an ell is an old cloth measure of 45 inches, nearly four feet"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman was upset at having to retreat a short distance.",
+     "walkthrough": "'Cut up' suggests distress, but it acts on 'once'. The ell is an old English measure for cloth, 45 inches long.",
+     "definitionFit": "The word is Irish English for a girl, so 'she' fits any of them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "feet"
+    }
    }
   },
   {
@@ -1403,9 +1463,9 @@
    },
    "solution": "SKETCHING",
    "annotationWithheld": {
-    "why": "Clue 'Drawing the interior of a disarranged kitchen (9)' gives no parse: an anagram of KITCHEN leaves S and G that no clue word supplies; likely garbled by OCR",
+    "why": "The scan confirms 'Drawing the interior of a disarranged kitchen (9)' as held. The interior of the answer, KETCHIN, is an anagram of 'kitchen', but no clue word gives the outside letters S and G: they come only from the definition 'Drawing'.",
     "clue": "Drawing the interior of a disarranged kitchen",
-    "recheck": "the page scan is now shown"
+    "answer": "SKETCHING"
    }
   }
  ]
