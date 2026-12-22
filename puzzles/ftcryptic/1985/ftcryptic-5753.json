@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1169,14 +1170,32 @@
    },
    "length": 5,
    "clue": {
-    "text": "Watery snow and hard blow appointed",
+    "text": "Watery snow and hard blow",
     "enumeration": "5"
    },
    "solution": "SLOSH",
-   "annotationWithheld": {
-    "why": "Held as 'Watery snow and hard blow appointed': a double definition (watery snow / hard blow) with a stray word 'appointed' that fits no job and cannot be dropped without the scan",
-    "clue": "Watery snow and hard blow appointed",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Watery snow",
+      "at": 0,
+      "meaning": "half-melted snow lying as a wet mess on the ground"
+     },
+     {
+      "text": "hard blow",
+      "at": 16,
+      "meaning": "British slang for a heavy punch or hit"
+     }
+    ],
+    "explanation": {
+     "surface": "Bad weather brings sleet and a strong wind.",
+     "walkthrough": "After 'snow', 'blow' suggests wind, but it is a punch.",
+     "definitionFit": "It is a variant of slush, the wet mess of a thaw, and slang for a heavy punch."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "blow"
+    }
    }
   },
   {
