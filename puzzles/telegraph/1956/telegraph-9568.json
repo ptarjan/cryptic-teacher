@@ -15,8 +15,60 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-22",
+  "check": "36 entries, 64 crossings, 0 conflicts, agrees with the 32 answers the paper printed",
+  "printed": {
+   "1-across": "CHANGELING",
+   "2-down": "HOOD",
+   "3-down": "NICK",
+   "4-down": "EXACT",
+   "5-down": "INDUS",
+   "6-down": "GROVE",
+   "7-down": "CALIFORNIA",
+   "8-down": "MAGISTRATE",
+   "9-across": "PARA",
+   "10-across": "TOUCHANDGO",
+   "12-across": "TASTE",
+   "14-down": "TOOLATE",
+   "15-across": "MOWER",
+   "15-down": "MECHANICAL",
+   "16-down": "WATERMELON",
+   "17-down": "RURAL",
+   "18-across": "ALOFT",
+   "18-down": "ANGEL",
+   "19-across": "UNKNOWN",
+   "20-across": "CATER",
+   "21-across": "GENOA",
+   "22-across": "AIRBASE",
+   "23-across": "APRIL",
+   "24-across": "LEASE",
+   "25-across": "KNEEL",
+   "25-down": "KETCH",
+   "26-down": "ESSEN",
+   "27-down": "LOIRE",
+   "30-down": "ENOW",
+   "31-across": "TESTIFYING",
+   "32-across": "AVOW",
+   "33-across": "HUNTEDDOWN"
+  },
+  "looked": {
+   "13-down": {
+    "answer": "ALKORAN",
+    "sure": 98,
+    "flag": false
+   },
+   "29-down": {
+    "answer": "DYED",
+    "sure": 93,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +82,41 @@
     "text": "Alter heather for the elf-child",
     "enumeration": "10"
    },
-   "solution": "CHANGELING"
+   "solution": "CHANGELING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "elf-child",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Alter",
+       "at": 0,
+       "gives": "CHANGE",
+       "note": "to alter something is to change it"
+      },
+      {
+       "words": "heather",
+       "at": 6,
+       "gives": "LING",
+       "note": "ling is another name for common heather, a moorland plant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to adjust a sprig of moorland plant to suit a fairy infant.",
+     "walkthrough": "Folklore said that elves stole human babies and left one of their own in the cradle.",
+     "definitionFit": "In folklore this is the child that fairies or elves leave in place of a stolen human baby."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heather"
+    }
+   }
   },
   {
    "number": 2,
@@ -41,9 +127,52 @@
    },
    "length": 4,
    "clue": {
-    "text": "It needs but a wink"
+    "text": "It needs but a wink to deceive"
    },
-   "solution": "HOOD"
+   "solution": "HOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It needs but a wink to deceive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "It needs but",
+       "at": 0,
+       "note": "if only one thing is still needed, the full word is what you have once it is supplied, so take it away again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to deceive",
+       "at": 20,
+       "gives": "HOODWINK",
+       "note": "to hoodwink someone is to trick them"
+      },
+      {
+       "words": "a wink",
+       "at": 13,
+       "gives": "WINK",
+       "note": "the wink is used just as it is spelt"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A flirt can fool somebody with one flutter of an eyelid.",
+     "walkthrough": "The clue says what must be added to the answer, so work backwards from a word for 'deceive'.",
+     "definitionFit": "Add 'wink' to this head covering and you have a verb meaning to trick."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wink"
+    }
+   }
   },
   {
    "number": 3,
@@ -54,9 +183,32 @@
    },
    "length": 4,
    "clue": {
-    "text": "To score it at hazard the luck of the devil"
+    "text": "To score it at hazard one needs the luck of the devil"
    },
-   "solution": "NICK"
+   "solution": "NICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To score it at hazard one needs the luck",
+      "at": 0,
+      "meaning": "hazard is an old dice game, and this is a winning throw in it"
+     },
+     {
+      "text": "the devil",
+      "at": 44,
+      "meaning": "a familiar name for Satan, usually with 'Old' in front"
+     }
+    ],
+    "explanation": {
+     "surface": "A gambler would need outrageous luck to win at dice.",
+     "walkthrough": "Hazard is the old dice game from which craps developed, not simply danger. The devil's name here usually follows 'Old'.",
+     "definitionFit": "It is the name for a winning throw in the dice game, and a nickname for Satan."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hazard"
+    }
+   }
   },
   {
    "number": 4,
@@ -67,10 +219,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "An annulled stats more nor less",
+    "text": "An annulled statute, neither more nor less",
     "enumeration": "5"
    },
-   "solution": "EXACT"
+   "solution": "EXACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "neither more nor less",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An annulled",
+       "at": 0,
+       "gives": "EX",
+       "note": "something annulled is no longer in force, so it is an ex- one"
+      },
+      {
+       "words": "statute",
+       "at": 12,
+       "gives": "ACT",
+       "note": "a statute is an act of parliament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A repealed law is described as exactly that and nothing else.",
+     "definitionFit": "A precise amount is not over or under what is stated."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "statute"
+    }
+   }
   },
   {
    "number": 5,
@@ -81,9 +266,51 @@
    },
    "length": 5,
    "clue": {
-    "text": "Giving this a try is prosperity in India"
+    "text": "Giving this a try is increasing prosperity in India"
    },
-   "solution": "INDUS"
+   "solution": "INDUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in India",
+      "at": 43,
+      "note": "this is a river, and part of its course runs through India"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Giving this",
+       "at": 0,
+       "note": "giving a thing something extra makes a longer word, so take the gift away again to get back to the start"
+      }
+     ],
+     "parts": [
+      {
+       "words": "increasing prosperity",
+       "at": 21,
+       "gives": "INDUSTRY",
+       "note": "industry is what brings a country growing wealth"
+      },
+      {
+       "words": "a try",
+       "at": 12,
+       "gives": "TRY",
+       "note": "the try is used just as it is spelt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Making an attempt at something is making India richer.",
+     "walkthrough": "The clue tells you what the answer becomes when 'try' is added, so work backwards. Most of this river is now in Pakistan.",
+     "definitionFit": "It is a great river that flows partly through Indian territory, and the country's name comes from it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "try"
+    }
+   }
   },
   {
    "number": 6,
@@ -94,10 +321,38 @@
    },
    "length": 5,
    "clue": {
-    "text": "Topping this wood move around",
+    "text": "Topping this wood can make it move around",
     "enumeration": "5"
    },
-   "solution": "GROVE"
+   "solution": "GROVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Topping this wood can make it move around",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Topping this wood can make it move around",
+       "at": 0,
+       "note": "a small wood; topping is cutting off the top, and in a down answer that is the first letter, which leaves a verb meaning wander"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A forester finds that lopping the treetops sets the wood in motion.",
+     "walkthrough": "Remove the first letter and 'rove', to move around, is left. The clue describes what happens to the answer and does not build it.",
+     "definitionFit": "It is a small group of trees, and without its first letter it becomes a verb for wandering."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Topping"
+    }
+   }
   },
   {
    "number": 7,
@@ -108,9 +363,42 @@
    },
    "length": 10,
    "clue": {
-    "text": "The state that might if Carolina reformed"
+    "text": "The state that might be expected if Carolina reformed"
    },
-   "solution": "CALIFORNIA"
+   "solution": "CALIFORNIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The state that might be expected",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reformed",
+       "at": 45,
+       "note": "to re-form something is to shape it again, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "if Carolina",
+       "at": 33
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One wonders what condition Carolina would be in if it mended its ways.",
+     "walkthrough": "Carolina hints at one part of America, but it is only fodder, together with 'if'. The state is on the opposite coast.",
+     "definitionFit": "It is a state of the USA, on the Pacific coast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reformed"
+    }
+   }
   },
   {
    "number": 8,
@@ -121,10 +409,38 @@
    },
    "length": 10,
    "clue": {
-    "text": "He has a fine time drivers",
+    "text": "He has a fine time with erring drivers",
     "enumeration": "10"
    },
-   "solution": "MAGISTRATE"
+   "solution": "MAGISTRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He has a fine time with erring drivers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He has a fine time with erring drivers",
+       "at": 0,
+       "note": "a fine is a money penalty, so this is someone who spends time handing them out to motorists"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man enjoys himself in the company of bad motorists.",
+     "walkthrough": "'A fine time' looks like enjoyment, but the fine is the penalty handed out in court.",
+     "definitionFit": "This is a local justice who imposes penalties on motorists who break the law."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fine"
+    }
+   }
   },
   {
    "number": 9,
@@ -138,7 +454,52 @@
     "text": "Just turn a tap for this sort of rubber",
     "enumeration": "4"
    },
-   "solution": "PARA"
+   "solution": "PARA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this sort of rubber",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Just turn",
+       "at": 0,
+       "note": "to turn something is to send it the other way, so what comes next is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 10
+        },
+        {
+         "words": "tap",
+         "at": 12,
+         "gives": "RAP",
+         "note": "a tap at the door is a light rap"
+        }
+       ]
+      }
+     ]
+    },
+    "spelling": "PARÁ",
+    "explanation": {
+     "surface": "Somebody works a water tap to get hold of a particular kind of rubber.",
+     "walkthrough": "The tap looks like plumbing, perhaps with a rubber washer, but it is a knock. Pará in Brazil gave its name to a rubber.",
+     "definitionFit": "Para rubber is the natural kind that comes from South American trees, named after a Brazilian port."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tap"
+    }
+   }
   },
   {
    "number": 10,
@@ -162,7 +523,31 @@
      }
     ]
    },
-   "solution": "TOUCHANDGO"
+   "solution": "TOUCHANDGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A very close thing",
+      "at": 0,
+      "meaning": "a situation so finely balanced that it could end in success or disaster"
+     },
+     {
+      "text": "in tag",
+      "at": 19,
+      "meaning": "in the playground chase, a player makes contact with another and then runs off"
+     }
+    ],
+    "explanation": {
+     "surface": "Two children in a chasing game finish almost level.",
+     "walkthrough": "The second half describes the playground game literally: the chaser makes contact with someone and runs away.",
+     "definitionFit": "The phrase describes a risky, narrow outcome, and its words also describe how the children's chasing game is played."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "close"
+    }
+   }
   },
   {
    "number": 11,
@@ -175,6 +560,69 @@
    "clue": {
     "text": "If on return you have a bit of the jitters, these are the islands for you",
     "enumeration": "4"
+   },
+   "solution": "FIJI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "these are the islands for you",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "you have",
+       "at": 13,
+       "note": "having one thing along with another puts the two side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "on return",
+         "at": 3,
+         "note": "a return is a journey back, so the letters concerned are taken in the backward direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "If",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "a bit of",
+         "at": 22,
+         "note": "a bit is only a small part, so just some of the letters are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the jitters",
+         "at": 31,
+         "gives": "JI"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nervous homecoming traveller is recommended some calming islands.",
+     "walkthrough": "The bit of 'jitters' is its first two letters, not just the first.",
+     "definitionFit": "These are a group of islands in the South Pacific."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
    }
   },
   {
@@ -189,7 +637,33 @@
     "text": "This certainly affects our decisions when we choose",
     "enumeration": "5"
    },
-   "solution": "TASTE"
+   "solution": "TASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This certainly affects our decisions when we choose",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This certainly affects our decisions when we choose",
+       "at": 0,
+       "note": "what we choose depends on our personal likes and dislikes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remark about what sways people when they make up their minds.",
+     "walkthrough": "There is no wordplay here, only a roundabout description of personal preference.",
+     "definitionFit": "Personal liking or preference guides the choices people make."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -200,8 +674,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "Eastern book that co first two letters with ing its title",
+    "text": "Eastern book that could lose its first two letters without forfeiting its title",
     "enumeration": "7"
+   },
+   "solution": "ALKORAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eastern book that could lose its first two letters without forfeiting its title",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Eastern book that could lose its first two letters without forfeiting its title",
+       "at": 0,
+       "note": "a holy book has an old name that begins with the Arabic word for 'the'; drop those two letters and it is still the book's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A damaged volume from the East can still be identified by its title.",
+     "walkthrough": "The first two letters are the Arabic for 'the', so removing them leaves the usual English name of the same book.",
+     "definitionFit": "It is an old English name for the holy scripture of Islam, with the Arabic article still attached."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -213,7 +714,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "If this, one has something",
+    "text": "If this, one has surely missed something",
     "enumeration": "3,4",
     "separators": [
      {
@@ -222,7 +723,34 @@
      }
     ]
    },
-   "solution": "TOOLATE"
+   "solution": "TOOLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If this, one has surely missed something",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If this, one has surely missed something",
+       "at": 0,
+       "note": "to miss something can be to arrive after it has gone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told that they have overlooked a detail.",
+     "walkthrough": "'Missed something' suggests failing to notice, but here it is a matter of timing, as with a train.",
+     "definitionFit": "Anyone who arrives after the proper time has missed the event or the train."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "missed"
+    }
+   }
   },
   {
    "number": 15,
@@ -236,7 +764,31 @@
     "text": "A maker of grimaces, it seems, that can be cutting",
     "enumeration": "5"
    },
-   "solution": "MOWER"
+   "solution": "MOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A maker of grimaces, it seems",
+      "at": 0,
+      "meaning": "to mow is an old verb meaning to pull faces, as in 'mops and mows', so this is one who does that"
+     },
+     {
+      "text": "that can be cutting",
+      "at": 31,
+      "meaning": "a machine that trims a lawn"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone pulls nasty faces and can also make wounding remarks.",
+     "walkthrough": "'Cutting' suggests hurtful words, but it is grass that gets cut. 'It seems' admits that the face-pulling sense is the setter's own extension.",
+     "definitionFit": "An old verb for pulling faces gives a grimacer, and the garden machine does its cutting on grass."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cutting"
+    }
+   }
   },
   {
    "number": 15,
@@ -247,10 +799,46 @@
    },
    "length": 10,
    "clue": {
-    "text": "Cliche a man applies less action",
+    "text": "Cliché a man applies to thoughtless action",
     "enumeration": "10"
    },
-   "solution": "MECHANICAL"
+   "solution": "MECHANICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "thoughtless action",
+      "at": 24,
+      "note": "the clue names the action, while the answer is the adjective that describes it"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "applies to",
+       "at": 13,
+       "note": "to apply something is to put it to use, so the letters are put to use in making another word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cliché a man",
+       "at": 0,
+       "gives": "CLICHEAMAN",
+       "note": "these are the letters as printed, without the accent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man uses a hackneyed phrase to excuse something inconsiderate.",
+     "walkthrough": "'Thoughtless' looks like 'inconsiderate', but it means done without thinking.",
+     "definitionFit": "Something done without thinking, as if by a machine, is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "thoughtless"
+    }
+   }
   },
   {
    "number": 16,
@@ -261,9 +849,42 @@
    },
    "length": 10,
    "clue": {
-    "text": "Low rate men apply"
+    "text": "Low rate men apply to fruit"
    },
-   "solution": "WATERMELON"
+   "solution": "WATERMELON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fruit",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "apply to",
+       "at": 13,
+       "note": "to apply something is to put it to use, so the letters are put to use in making another word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Low rate men",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Poorly paid workers seek jobs in the fruit trade.",
+     "walkthrough": "'Apply' suggests workers after a job, but it signals the anagram.",
+     "definitionFit": "This large, juicy, green-skinned kind is an example of a fruit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "apply"
+    }
+   }
   },
   {
    "number": 17,
@@ -274,10 +895,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Applies to farming in Russia",
+    "text": "Applies to farming areas, mostly in Russia",
     "enumeration": "5"
    },
-   "solution": "RURAL"
+   "solution": "RURAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Applies to farming areas, mostly in Russia",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Applies to farming areas, mostly in Russia",
+       "at": 0,
+       "note": "a word for the countryside; 'mostly' refers to its spelling, as all but one of its letters name a river and mountains in Russia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something concerns agricultural regions that are largely Russian.",
+     "walkthrough": "'Mostly in Russia' describes the word, not the farms: drop the first letter and the Russian river is left. That letter has no clue of its own.",
+     "definitionFit": "It describes the countryside, where the farming is done."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mostly"
+    }
+   }
   },
   {
    "number": 18,
@@ -291,7 +939,40 @@
     "text": "Up in an attic?",
     "enumeration": "5"
    },
-   "solution": "ALOFT"
+   "solution": "ALOFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "an",
+       "at": 6,
+       "gives": "A",
+       "note": "'an' and 'a' are the same article, and 'a' is the form needed here"
+      },
+      {
+       "words": "attic",
+       "at": 9,
+       "gives": "LOFT",
+       "note": "a loft is an attic, the space under the roof"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has climbed to the space under the roof.",
+     "definitionFit": "Both words mean overhead or high in the air."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Up"
+    }
+   }
   },
   {
    "number": 18,
@@ -302,9 +983,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Was this old coin so cause money flies?"
+    "text": "Was this old coin so named because money flies?"
    },
-   "solution": "ANGEL"
+   "solution": "ANGEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was this old coin so named because money flies?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Was this old coin so named because money flies?",
+       "at": 0,
+       "note": "an old English gold coin shared its name with a winged being"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether a coin's name reflects how fast cash disappears.",
+     "walkthrough": "The coin really got its name from the figure of the archangel Michael stamped on it. 'Money flies' plays on the wings.",
+     "definitionFit": "This was an English gold coin from the fifteenth century on, sharing its name with a winged heavenly being."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flies"
+    }
+   }
   },
   {
    "number": 19,
@@ -318,7 +1027,35 @@
     "text": "Inscription on a dead letter?",
     "enumeration": "7"
    },
-   "solution": "UNKNOWN"
+   "solution": "UNKNOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inscription on a dead letter?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Inscription on a dead letter?",
+       "at": 0,
+       "note": "a dead letter is one the post office cannot deliver, and this is what might be written on it about the addressee"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Words are carved in memory of something that has died.",
+     "walkthrough": "'Inscription' and 'dead' suggest a gravestone, but a dead letter is undeliverable post, sent back because nobody at the address has heard of the addressee.",
+     "definitionFit": "Undeliverable post is marked with this word when nobody at the address recognises the name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dead"
+    }
+   }
   },
   {
    "number": 20,
@@ -332,7 +1069,40 @@
     "text": "React to make provision for",
     "enumeration": "5"
    },
-   "solution": "CATER"
+   "solution": "CATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "provision for",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to make",
+       "at": 6,
+       "note": "to make something is to build it, so the letters are the raw material for a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "React",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone responds by making arrangements for what is needed.",
+     "walkthrough": "'Make provision for' is the natural phrase, but 'to make' is the only anagram signal. That leaves 'provision' as a verb, meaning to supply with food.",
+     "definitionFit": "To provision people is to supply them with food, as a caterer does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "provision"
+    }
+   }
   },
   {
    "number": 21,
@@ -346,7 +1116,40 @@
     "text": "Not a young city, but certainly of no age",
     "enumeration": "5"
    },
-   "solution": "GENOA"
+   "solution": "GENOA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a young city",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "certainly of",
+       "at": 22,
+       "note": "being 'of' something can mean being made from it, so these letters are the material for a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "no age",
+       "at": 35
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient city is said, oddly, to have no age at all.",
+     "walkthrough": "'Of no age' seems to contradict 'not a young city', but it says what letters the name is made of.",
+     "definitionFit": "This Italian port is an ancient city with a history going back well over two thousand years."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "age"
+    }
+   }
   },
   {
    "number": 22,
@@ -366,7 +1169,42 @@
      }
     ]
    },
-   "solution": "AIRBASE"
+   "solution": "AIRBASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one might fly from",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Unsubstantial",
+       "at": 0,
+       "gives": "AIR",
+       "note": "something as unsubstantial as air has nothing solid to it"
+      },
+      {
+       "words": "foundation",
+       "at": 14,
+       "gives": "BASE",
+       "note": "a foundation is the base that something stands on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A building's footings are so flimsy that people want to flee.",
+     "walkthrough": "The surface wants 'fly from' to mean run away from, but here it means take off.",
+     "definitionFit": "Military planes take off from such a station."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fly"
+    }
+   }
   },
   {
    "number": 23,
@@ -380,7 +1218,35 @@
     "text": "This follows a first quarter final",
     "enumeration": "5"
    },
-   "solution": "APRIL"
+   "solution": "APRIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This follows a first quarter final",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This follows a first quarter final",
+       "at": 0,
+       "note": "the year is split into quarters, and this comes straight after the final part of the first one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something comes after the opening quarter-final of a cup competition.",
+     "walkthrough": "'Quarter final' looks like a knockout match. Split it: the first quarter of the year has March as its final month.",
+     "definitionFit": "The year's first quarter ends with March, and this is the next month."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "final"
+    }
+   }
   },
   {
    "number": 24,
@@ -394,7 +1260,34 @@
     "text": "It might put one in possession of a farm, including grazing lands",
     "enumeration": "5"
    },
-   "solution": "LEASE"
+   "solution": "LEASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It might put one in possession of a farm, including grazing lands",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It might put one in possession of a farm, including grazing lands",
+       "at": 0,
+       "note": "a legal agreement can give a tenant the use of a farm; the grazing lands are also there in its spelling, as its first four letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prospective farmer reads about a document that brings a farm with its pastures.",
+     "walkthrough": "'Including grazing lands' is true twice over: the word itself starts with 'leas', which are meadows.",
+     "definitionFit": "A tenant farmer gets the use of land through this kind of contract."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "including"
+    }
+   }
   },
   {
    "number": 25,
@@ -408,7 +1301,35 @@
     "text": "To do so is certainly lowering oneself",
     "enumeration": "5"
    },
-   "solution": "KNEEL"
+   "solution": "KNEEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To do so is certainly lowering oneself",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "To do so is certainly lowering oneself",
+       "at": 0,
+       "note": "lowering oneself usually means losing dignity, but it can be a plain bodily movement downwards"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is warned that an action would be beneath their dignity.",
+     "walkthrough": "'Lowering oneself' suggests disgrace, but it is meant physically.",
+     "definitionFit": "Going down on bended legs brings the body nearer the ground."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lowering"
+    }
+   }
   },
   {
    "number": 25,
@@ -421,7 +1342,34 @@
    "clue": {
     "text": "Vessel etc, amidships"
    },
-   "solution": "KETCH"
+   "solution": "KETCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vessel etc, amidships",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Vessel etc, amidships",
+       "at": 0,
+       "note": "a two-masted sailing boat; amidships means in the middle of a ship, and 'etc' is the middle of this one's spelling"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Part of an inventory lists a boat and other things stowed in the middle.",
+     "walkthrough": "'Etc' is not an afterthought: those three letters stand in the middle of the vessel's name. The outside letters have no clue of their own.",
+     "definitionFit": "This is a kind of two-masted sailing boat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "etc"
+    }
+   }
   },
   {
    "number": 26,
@@ -432,10 +1380,63 @@
    },
    "length": 5,
    "clue": {
-    "text": "Reverse this foreign og a bridge",
+    "text": "Reverse this foreign town if demonstrating a bridge manœuvre",
     "enumeration": "5"
    },
-   "solution": "ESSEN"
+   "solution": "ESSEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this foreign town",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "demonstrating",
+       "at": 29,
+       "note": "the answer needs an extra word beside it to demonstrate the longer one, so take that extra word away"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Reverse",
+         "at": 0,
+         "note": "to reverse is to go backwards, so a word is read from its end to its beginning"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a bridge manœuvre",
+         "at": 43,
+         "gives": "FINESSE",
+         "note": "a finesse is an attempt in the card game bridge to win a trick with a lower card"
+        }
+       ]
+      },
+      {
+       "words": "if",
+       "at": 26,
+       "gives": "IF",
+       "note": "the word 'if' is used just as it is spelt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drivers must back out of a town abroad when showing how to handle a bridge.",
+     "walkthrough": "Bridge is the card game. Put 'if' after the town and read the lot backwards to get the manoeuvre; the parse runs this in the other direction.",
+     "definitionFit": "This is a German industrial city in the Ruhr."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bridge"
+    }
+   }
   },
   {
    "number": 27,
@@ -446,10 +1447,45 @@
    },
    "length": 5,
    "clue": {
-    "text": "Change a kind of river",
+    "text": "Change a kind of window to a river",
     "enumeration": "5"
    },
-   "solution": "LOIRE"
+   "solution": "LOIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a river",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Change",
+       "at": 0,
+       "note": "to change something is to alter it, so the letters are put into a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a kind of window",
+       "at": 7,
+       "gives": "ORIEL",
+       "note": "an oriel is a bay window that projects from an upper storey"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A householder swaps a window for a view of flowing water.",
+     "walkthrough": "The letters to rearrange are not printed: first find the window.",
+     "definitionFit": "This is the longest river in France."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Change"
+    }
+   }
   },
   {
    "number": 28,
@@ -462,6 +1498,55 @@
    "clue": {
     "text": "It may be said to grow from the curtailment of exile",
     "enumeration": "4"
+   },
+   "solution": "ILEX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may be said to grow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 23,
+       "note": "'from' can show what something is made out of, so the letters are the material for a new word"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "the curtailment of",
+         "at": 28,
+         "note": "to curtail is to cut short, so the end is removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "exile",
+         "at": 47
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is said to flourish when a banishment is cut short.",
+     "walkthrough": "'Grow' sounds like increase, but this is a plant: the genus of the holly.",
+     "definitionFit": "It is the botanical name for holly, or for the holm oak, and trees grow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "grow"
+    }
    }
   },
   {
@@ -475,6 +1560,34 @@
    "clue": {
     "text": "Changed colour?",
     "enumeration": "4"
+   },
+   "solution": "DYED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Changed colour?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Changed colour?",
+       "at": 0,
+       "note": "this can be something done on purpose, to cloth or hair, not only a blush or a sudden pallor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody turned pale or blushed.",
+     "walkthrough": "'Changed colour' suggests a blush, but this change is made with a vat or a bottle.",
+     "definitionFit": "Cloth or hair treated with a pigment has been given a new colour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Changed"
+    }
    }
   },
   {
@@ -486,10 +1599,45 @@
    },
    "length": 4,
    "clue": {
-    "text": "Direction at presen able",
+    "text": "Direction at present unseasonable",
     "enumeration": "4"
    },
-   "solution": "ENOW"
+   "solution": "SNOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unseasonable",
+      "at": 21,
+      "note": "the clue gives a describing word for a thing: the puzzle appeared in August, when this weather would be out of season"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Direction",
+       "at": 0,
+       "gives": "S",
+       "note": "S is the abbreviation for south, a compass direction"
+      },
+      {
+       "words": "at present",
+       "at": 10,
+       "gives": "NOW",
+       "note": "at present means now"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice being given just now has come at the wrong time.",
+     "walkthrough": "The definition depends on the date: the puzzle appeared on 21 August 1956.",
+     "definitionFit": "Wintry white weather would be out of season in an English August."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Direction"
+    }
+   }
   },
   {
    "number": 31,
@@ -503,7 +1651,35 @@
     "text": "Such action is often in evidence",
     "enumeration": "10"
    },
-   "solution": "TESTIFYING"
+   "solution": "TESTIFYING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such action is often in evidence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such action is often in evidence",
+       "at": 0,
+       "note": "'in evidence' normally means easily seen, but here evidence is what a witness gives in court"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Behaviour of a certain kind is frequently seen.",
+     "walkthrough": "'In evidence' looks like 'noticeable', but it belongs in the courtroom.",
+     "definitionFit": "A witness in court does this when giving evidence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "evidence"
+    }
+   }
   },
   {
    "number": 32,
@@ -517,7 +1693,34 @@
     "text": "Take a hand in 31 across",
     "enumeration": "4"
    },
-   "solution": "AVOW"
+   "solution": "AVOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take a hand in 31 across",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Take a hand in 31 across",
+       "at": 0,
+       "note": "the other clue concerns what a witness does, and to take a hand in that is to declare something openly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone joins in with an activity named elsewhere in the puzzle.",
+     "walkthrough": "Solve the other clue first. 'Take a hand' looks like cards, but it means take part.",
+     "definitionFit": "To declare something openly, as on oath, is to join in what witnesses do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hand"
+    }
+   }
   },
   {
    "number": 33,
@@ -537,7 +1740,40 @@
      }
     ]
    },
-   "solution": "HUNTEDDOWN"
+   "solution": "HUNTEDDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "by persecution",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "destroyed",
+       "at": 13,
+       "note": "something destroyed is broken to pieces, so the letters no longer stand in their old order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Now dud then",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something once sound is useless now, wrecked by cruel treatment.",
+     "walkthrough": "The definition is loose: 'destroyed' is wanted in sense with 'by persecution', but its job is to signal the anagram.",
+     "definitionFit": "Someone caught by persecution has been pursued relentlessly until captured."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dud"
+    }
+   }
   }
  ]
 }
