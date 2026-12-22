@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -56,7 +57,6 @@
      "definitionFit": "A ship's round side window is a small opening in the hull of a vessel at sea."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -74,10 +74,32 @@
     "enumeration": "6"
    },
    "solution": "PHRASE",
-   "annotationWithheld": {
-    "why": "Clue held as 'E# (anag.)': the fodder is garbled by OCR and no scan is held, so the anagram cannot be shown.",
-    "clue": "E# (anag.)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 4,
+       "note": "anag. is the short form of anagram, an open instruction to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "E#",
+       "at": 0,
+       "gives": "ESHARP",
+       "note": "the musical note, with the sign after the letter read out as the word sharp"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The musical sign must be spelt out as a word before there are enough letters. Nothing in the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -93,10 +115,38 @@
     "enumeration": "6"
    },
    "solution": "RIVERS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Penniless clubs': no parse of these words gives the answer; a word looks misread (perhaps 'banks') and no scan or reprint is held.",
-    "clue": "Penniless clubs",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Penniless",
+       "at": 0,
+       "note": "without a penny: d was the abbreviation for a penny in Britain's money before 1971, and it is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "clubs",
+       "at": 10,
+       "gives": "DRIVERS",
+       "note": "drivers are golf clubs used for long shots from the tee"
+      },
+      {
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some clubs have run out of money.",
+     "walkthrough": "Nothing in the clue defines the answer. The old penny was written 'd', from the Latin denarius, and the clubs are a golfer's."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "clubs"
+    }
    }
   },
   {
@@ -134,7 +184,6 @@
      "definitionFit": "A dip or cavity is a depression in the ground, the literal sense of low spirits' word."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "depression"
@@ -186,7 +235,6 @@
      "definitionFit": "Famous dead statesmen are displayed publicly before burial; living ones may deceive the country, a pun on telling untruths."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -228,7 +276,6 @@
      "definitionFit": "A pauper who asks for alms is the poor chap; the card game name Beggar-my-neighbour supplies the rest."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "game"
@@ -269,7 +316,6 @@
      "definitionFit": "The word means a set of equipment or a carriage with its horses and servants, an outfit."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -315,7 +361,6 @@
      "definitionFit": "Ageing hair loses its colour, unlike red or rusty-coloured hair."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "locks"
@@ -357,7 +402,6 @@
      "definitionFit": "Rosettes are ribbon badges awarded as prizes, found here by wordplay alone."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -397,7 +441,6 @@
      "definitionFit": "A handgun with a rotating cylinder is a weapon a rebel would carry, and it spins."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -438,7 +481,6 @@
      "definitionFit": "Supernumeraries on stage are non-speaking extras."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -478,7 +520,6 @@
      "definitionFit": "To invest a fortress is to encircle it, so encircling is how a siege is made."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "investment"
@@ -520,7 +561,6 @@
      "definitionFit": "The word means a result or conclusion, and literally a shot fired skyward."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -562,7 +602,6 @@
      "definitionFit": "A powerful lamp lighting a stage or stadium is often an arc-lamp; the child links ark and Deluge."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "arc-lamp"
@@ -604,7 +643,6 @@
      "definitionFit": "A mineral column rising from a cave floor grows from water dripping from above."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "dripping"
@@ -620,14 +658,47 @@
    },
    "length": 8,
    "clue": {
-    "text": "King David changed 20.A case of two going by fortune-tellers",
+    "text": "King David changed by fortune-tellers",
     "enumeration": "8"
    },
    "solution": "PALMISTS",
-   "annotationWithheld": {
-    "why": "Clue held as 'King David changed 20.A case of two going by fortune-tellers': text of 20-down has run into it in OCR, and no scan gives the true words.",
-    "clue": "King David changed 20.A case of two going by fortune-tellers",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fortune-tellers",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "move",
+     "indicators": [
+      {
+       "text": "changed",
+       "at": 11,
+       "note": "changed says a word is altered, here by one letter shifting to a different place"
+      }
+     ],
+     "parts": [
+      {
+       "words": "King David",
+       "at": 0,
+       "gives": "PSALMIST",
+       "note": "the biblical King David is the traditional author of the Psalms, so he is called the psalmist"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fortune-tellers have had an effect on a biblical king.",
+     "walkthrough": "King David is 'the psalmist', by tradition the author of the Psalms. Only one letter has to shift.",
+     "definitionFit": "They claim to read a person's future in the lines of the hand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "changed"
+    }
    }
   },
   {
@@ -664,7 +735,6 @@
      "definitionFit": "A sea creature shaped like a five-pointed sign; Pisces is a fish among the stars."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -705,7 +775,6 @@
      "definitionFit": "A calender is a machine of rollers for pressing cloth or paper, found here by wordplay alone."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -745,7 +814,6 @@
      "definitionFit": "A magnet or crowd-puller draws things, and that pulling power is what a drawer has."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "drawer"
@@ -761,14 +829,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "Recreation for, the, private life of Henry Yorkshireman",
+    "text": "Recreation for the Yorkshireman",
     "enumeration": "6"
    },
    "solution": "RIDING",
-   "annotationWithheld": {
-    "why": "Clue held as 'Recreation for, the, private life of Henry Yorkshireman': words from 21-down have run into it in OCR, and no scan gives the true words.",
-    "clue": "Recreation for, the, private life of Henry Yorkshireman",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Recreation for the Yorkshireman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Recreation for the Yorkshireman",
+       "at": 0,
+       "note": "a pastime on horseback shares its name with each of the three old divisions of this northern English county"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man from Yorkshire enjoys his favourite pastime.",
+     "walkthrough": "Yorkshire, in the north of England, was split into North, East and West parts, each called by the same word as the pastime.",
+     "definitionFit": "It is a pastime on horseback, and also the name for a division of Yorkshire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Recreation"
+    }
    }
   },
   {
@@ -806,7 +897,6 @@
      "definitionFit": "Joining or merging things into a single whole, as nuclei combine in a reactor."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "going"
@@ -848,7 +938,6 @@
      "definitionFit": "Henry VIII was a keen player of the royal racket game, with a court at Hampton Court Palace."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -862,14 +951,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "Yes, Mr. E. is in the est chap",
+    "text": "Yes, Mr. E. is in the river",
     "enumeration": "6"
    },
    "solution": "MERSEY",
-   "annotationWithheld": {
-    "why": "Clue held as 'Yes, Mr. E. is in the est chap': the end is garbled by OCR (perhaps 'west'), so the definition cannot be shown, and no scan is held.",
-    "clue": "Yes, Mr. E. is in the est chap",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the river",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Yes, Mr. E.",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone confirms that a certain Mr. E. has gone for a swim.",
+     "walkthrough": "The clue means that these letters can be found in the river's name. It is the river on which Liverpool stands, in north-west England.",
+     "definitionFit": "It flows through Liverpool to the Irish Sea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
    }
   },
   {
@@ -906,7 +1017,6 @@
      "definitionFit": "Elevation above sea level or the ground."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -961,7 +1071,6 @@
      "definitionFit": "A shindy is a commotion or noisy disturbance, a row."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1001,7 +1110,6 @@
      "definitionFit": "Setting fire to something is what a fire-raiser does."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1041,7 +1149,6 @@
      "definitionFit": "The Earth is a globe, and all of us live on its surface."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "face"
@@ -1092,7 +1199,6 @@
      "definitionFit": "Stagings are temporary platforms or scaffolding, found here by wordplay alone."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
