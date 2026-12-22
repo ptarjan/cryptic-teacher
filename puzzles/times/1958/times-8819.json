@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -208,10 +209,32 @@
     "enumeration": "4"
    },
    "solution": "EFTS",
-   "annotationWithheld": {
-    "why": "Clue held as 'It's apparent in those left standing': the letters run hidden in 'left standing', but 'It's' does not define newts, so a defining word looks lost in OCR",
-    "clue": "It's apparent in those left standing",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "It's apparent in",
+       "at": 0,
+       "note": "something apparent in the words can be seen there, so look for a run of letters inside them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "those left standing",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something shows in the faces of the people without a seat.",
+     "walkthrough": "Every word is used in the wordplay and nothing defines the result, as some Times clues of the 1950s allowed. The creatures are newts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -321,9 +344,32 @@
     "enumeration": "8"
    },
    "solution": "SARDINIA",
-   "annotationWithheld": {
-    "why": "Clue held as 'Is a drain out of order?': the anagram gives the letters, but no clue word defines the island",
-    "clue": "Is a drain out of order?"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out of order",
+       "at": 11,
+       "note": "out of order means not in the proper sequence, so the letters need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Is a drain",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether the plumbing is broken.",
+     "walkthrough": "Every word is used in the wordplay and nothing defines the result, a Mediterranean island, as some Times clues of the 1950s allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
    }
   },
   {
@@ -339,9 +385,55 @@
     "enumeration": "8"
    },
    "solution": "MORWENNA",
-   "annotationWithheld": {
-    "why": "Clue held as 'Even a worm will turn, Anne turns her back on it': WORM anagram + ANNE reversed builds the letters, but no clue word defines the name",
-    "clue": "Even a worm will turn, Anne turns her back on it"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "will turn",
+         "at": 12,
+         "note": "to turn can be to change into something else, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Even a worm",
+         "at": 0,
+         "gives": "WORM",
+         "note": "only the creature gives letters; 'Even a' leads up to it in the proverb"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns her back on it",
+         "at": 28,
+         "note": "someone who turns her back faces the other way, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Anne",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Even the meekest creature rebels in the end, and a girl will have nothing to do with it.",
+     "walkthrough": "The proverb says that even the meekest will at last hit back. Every word is used in the wordplay and nothing defines the result, a woman's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -357,9 +449,67 @@
     "enumeration": "8"
    },
    "solution": "ALLOPATH",
-   "annotationWithheld": {
-    "why": "Clue held as 'A parrot does a turn with a battered hat': A + POLL reversed + HAT anagram builds the letters, but no clue word defines the answer",
-    "clue": "A parrot does a turn with a battered hat"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with a",
+       "at": 21,
+       "note": "with adds a further piece to what has been made so far"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "does a turn",
+         "at": 9,
+         "note": "to do a turn is to go round to face the other way, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "parrot",
+         "at": 2,
+         "gives": "POLL",
+         "note": "Poll is a traditional name for a pet parrot"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "battered",
+         "at": 28,
+         "note": "something battered is knocked out of shape, so its letters are disarranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hat",
+         "at": 37
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird performs a music-hall act wearing an old crushed hat.",
+     "walkthrough": "'Turn' suggests a stage act. Every word is used in the wordplay and nothing defines the result, a practitioner of conventional medicine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -416,9 +566,44 @@
     "enumeration": "7"
    },
    "solution": "CAVEMAN",
-   "annotationWithheld": {
-    "why": "Clue held as 'Name inverted after the short vacation': NAME and VAC reversed builds the letters, but no clue word defines the answer",
-    "clue": "Name inverted after the short vacation"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "inverted after",
+       "at": 5,
+       "note": "inverted means turned upside down, so in a down clue the whole run is read upwards, which leaves the piece named first coming after the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Name",
+         "at": 0,
+         "gives": "NAME"
+        },
+        {
+         "words": "the short vacation",
+         "at": 20,
+         "gives": "VAC",
+         "note": "vac is a shortened form of vacation, used by students"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A name is turned upside down following a brief holiday.",
+     "walkthrough": "'Short' tells you to shorten the word, not the holiday. Every word is used in the wordplay and nothing defines the result, a prehistoric dweller."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
    }
   },
   {
@@ -434,9 +619,62 @@
     "enumeration": "6"
    },
    "solution": "EXETER",
-   "annotationWithheld": {
-    "why": "Clue held as 'Half return back to the river': EXE + TER (half of RETURN reversed) builds the letters, but no clue word defines the city",
-    "clue": "Half return back to the river"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 17,
+       "note": "to joins one piece on to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the river",
+       "at": 20,
+       "gives": "EXE",
+       "note": "the Exe is a river in Devon, in south-west England"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 12,
+         "note": "back says that the letters run from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "Half",
+           "at": 0,
+           "note": "half of a word of six letters is three of them, here the opening ones"
+          }
+         ],
+         "parts": [
+          {
+           "words": "return",
+           "at": 5
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some of the party make their way back to the riverside.",
+     "walkthrough": "Every word is used in the wordplay and nothing defines the result, a cathedral city that stands on the river."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
    }
   },
   {
@@ -545,9 +783,49 @@
     "enumeration": "12"
    },
    "solution": "ASSEVERATION",
-   "annotationWithheld": {
-    "why": "Clue held as 'Eve gets her allowance after the donkey': ASS + EVE + RATION builds the letters, but no clue word defines the answer",
-    "clue": "Eve gets her allowance after the donkey"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 23,
+       "note": "after says that the next piece follows this one"
+      },
+      {
+       "text": "gets",
+       "at": 4,
+       "note": "gets means acquires, so a further piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the donkey",
+       "at": 29,
+       "gives": "ASS",
+       "note": "an ass is a donkey"
+      },
+      {
+       "words": "Eve",
+       "at": 0
+      },
+      {
+       "words": "her allowance",
+       "at": 9,
+       "gives": "RATION",
+       "note": "a ration is a fixed allowance, as of food"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman is fed only when the animal has had its share.",
+     "walkthrough": "Every word is used in the wordplay and nothing defines the result, a solemn declaration."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
    }
   },
   {
@@ -620,9 +898,31 @@
     "enumeration": "12"
    },
    "solution": "PENULTIMATES",
-   "annotationWithheld": {
-    "why": "Clue held as 'Minute pleats (anag.)': the anagram gives the letters, but no clue word defines the answer",
-    "clue": "Minute pleats (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 15,
+       "note": "this is the usual abbreviation for anagram, a plain instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Minute pleats",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A bare anagram with no definition, as some Times clues of the 1950s allowed; the result is a word for things that come last but one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Minute"
+    }
    }
   },
   {

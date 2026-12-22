@@ -49,7 +49,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1154,14 +1155,34 @@
    },
    "length": 5,
    "clue": {
-    "text": "From the",
+    "text": "\"From the —— of my memory I'll wipe away all trivial fond records\" (Hamlet).",
     "enumeration": "5"
    },
    "solution": "TABLE",
-   "annotationWithheld": {
-    "why": "Held as 'From the': the clue is cut short after two words, so neither definition nor wordplay for TABLE remains.",
-    "clue": "From the",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"From the —— of my memory I'll wipe away all trivial fond records\" (Hamlet)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"From the —— of my memory I'll wipe away all trivial fond records\" (Hamlet)",
+       "at": 0,
+       "note": "a quotation with one word missing: the prince compares his mind to a surface for writing on, which can be wiped clean"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a fill-in quotation, from the speech after the Ghost leaves in Act 1. The missing word had an old sense, a tablet for writing notes on.",
+     "definitionFit": "Shakespeare means a writing tablet, a surface whose notes can be rubbed out."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1393,7 +1414,7 @@
    },
    "length": 11,
    "clue": {
-    "text": "It's the source of much ill-feeling in ping enterprises.",
+    "text": "It's the source of much ill-feeling in shipping enterprises.",
     "enumeration": "3-8",
     "separators": [
      {
@@ -1403,10 +1424,32 @@
     ]
    },
    "solution": "SEASICKNESS",
-   "annotationWithheld": {
-    "why": "Held as 'It's the source of much ill-feeling in ping enterprises': the start of the word before 'enterprises' is cut off ('-ping', perhaps 'shipping'), so the cryptic definition is incomplete.",
-    "clue": "It's the source of much ill-feeling in ping enterprises.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's the source of much ill-feeling in shipping enterprises",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's the source of much ill-feeling in shipping enterprises",
+       "at": 0,
+       "note": "ill-feeling is taken literally, as feeling ill, and the enterprises are voyages"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Ill-feeling' suggests resentment between rival firms; it is the queasiness of passengers on a rolling deck.",
+     "definitionFit": "Nausea brought on by the motion of a boat makes many passengers feel unwell."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ill-feeling"
+    }
    }
   }
  ]

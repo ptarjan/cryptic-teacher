@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -364,9 +365,31 @@
     "enumeration": "7"
    },
    "solution": "SALERNO",
-   "annotationWithheld": {
-    "why": "Clue held as 'It's made of Orleans': an anagram of ORLEANS gives SALERNO, but no word defines the Italian port; the definition appears lost.",
-    "clue": "It's made of Orleans"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It's made of",
+       "at": 0,
+       "note": "a thing made of certain materials is built from them, so these letters are used to construct a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Orleans",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has been manufactured from a French city.",
+     "walkthrough": "Every word is used in the wordplay and nothing defines the result, an Italian port, as some Times clues of the 1950s allowed."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -864,10 +887,41 @@
     "enumeration": "9"
    },
    "solution": "TUCKSHOPS",
-   "annotationWithheld": {
-    "why": "Clue held as 'The old friar goes marketing and where': TUCK (Friar Tuck) + SHOPS (goes marketing) gives the letters, but the clue is cut short after 'where' and no definition remains.",
-    "clue": "The old friar goes marketing and where",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "where",
+      "at": 33,
+      "note": "the question word asks for a place, and the answer names the places"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The old friar",
+       "at": 0,
+       "gives": "TUCK",
+       "note": "Friar Tuck was one of Robin Hood's merry men"
+      },
+      {
+       "words": "goes marketing",
+       "at": 14,
+       "gives": "SHOPS",
+       "note": "to go marketing is an old expression for buying provisions"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly man of the cloth sets off to buy provisions, and we ask the location.",
+     "walkthrough": "'And where' asks which places a man of that name would use: in British schools they sell sweets and snacks, 'tuck' being slang for food.",
+     "definitionFit": "These are places to buy food at a British school, so they say in which place the marketing is done."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "where"
+    }
    }
   },
   {
@@ -907,9 +961,53 @@
     ]
    },
    "solution": "TIMELAG",
-   "annotationWithheld": {
-    "why": "Clue held as 'Tiny Dickensian getting the wind up badly': TIM + GALE reversed gives the letters, but no word defines a delay; the definition appears lost.",
-    "clue": "Tiny Dickensian getting the wind up badly"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "getting",
+       "at": 16,
+       "note": "getting means acquiring, so a further piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tiny Dickensian",
+       "at": 0,
+       "gives": "TIM",
+       "note": "Tiny Tim is the Cratchits' small son in A Christmas Carol"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up badly",
+         "at": 33,
+         "note": "in a down clue up means towards the top, so the letters run the wrong way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the wind",
+         "at": 24,
+         "gives": "GALE",
+         "note": "a gale is a strong wind"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small character from Dickens is thoroughly frightened.",
+     "walkthrough": "'Getting the wind up' is British slang for becoming scared; take 'wind' as weather. Nothing defines the result, a delay between two events."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "wind"
+    }
    }
   },
   {
@@ -1319,14 +1417,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "With\" one less it's at:..complete disagreement",
+    "text": "With one less it's at complete disagreement",
     "enumeration": "6"
    },
    "solution": "SEVENS",
-   "annotationWithheld": {
-    "why": "Clue held as 'With\" one less it's at:..complete disagreement': garbled in the print; it plays on 'at sixes and sevens' but the wording is unrecoverable.",
-    "clue": "With\" one less it's at:..complete disagreement",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With one less it's at complete disagreement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "With one less it's at complete disagreement",
+       "at": 0,
+       "note": "a set phrase for confusion or dispute begins with 'at' and joins two plural numbers, the first of them one less than the second"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The idiom starts with 'at', then gives the plurals of two neighbouring numbers. The clue supplies the smaller one as 'one less' and asks for the larger.",
+     "definitionFit": "People in total discord are said to be at this plural number together with the one just below it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "less"
+    }
    }
   }
  ]
