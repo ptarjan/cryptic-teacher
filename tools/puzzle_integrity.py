@@ -251,6 +251,7 @@ from fetch_puzzle import (
     is_grid_answer,
     digits_waived,
     symbols_waived,
+    counts_waived,
     grid_alphabet,
     SYMBOL_NAMES,
     held_book_yields,
@@ -728,6 +729,10 @@ def check_length(puzzle, checkable, flags):
                                           f"grid wants {e.get('length')}")))
             continue
 
+        # The paper says its counts are not the lights' (counts_waived): the grid length above holds.
+        if counts_waived(puzzle):
+            continue
+
         # A continuation leg ("See 23") carries no count of its own; its length
         # is stated once, on the leg that holds the clue.
         # A count the paper printed wrong is measured as intended: the row in
@@ -835,7 +840,7 @@ def check_unsolved_counts(puzzle, flags):
     alteration the preamble gives (Azed's specials, the Genius), which no
     unsolved light can be measured against."""
     pid = puzzle.get("id")
-    if series_meta.of(puzzle) not in PER_LIGHT_ENUMERATION:
+    if series_meta.of(puzzle) not in PER_LIGHT_ENUMERATION or counts_waived(puzzle):
         return
     entries = puzzle.get("entries") or []
     group_of = groups.group_of(entries)

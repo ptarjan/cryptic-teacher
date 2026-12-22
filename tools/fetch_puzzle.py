@@ -2083,6 +2083,21 @@ SYMBOLS_STATED = re.compile(
     r"|\b(?:entered|written)\s+as\s+(?:a\s+)?symbols?\b")
 
 
+#: A preamble that says the printed counts are not all the lights': TLS 1626 "Apparent mistakes in
+#: the puzzle are hints", "some enumerations are wrong". Not a misprint in the clues' words.
+COUNTS_STATED = re.compile(
+    r"(?i)\b(?:apparent|deliberate|intentional)\s+(?:mistakes|errors)\b"
+    r"|\b(?:enumerations?|letter[- ]counts?|counts|numbers in brackets|bracketed numbers)\b[^.]{0,60}?"
+    r"\b(?:wrong|incorrect|false|misleading|inaccurate|mistaken)\b"
+    r"|\b(?:wrong|incorrect|false|misleading|inaccurate|mistaken)\s+(?:enumerations?|letter[- ]counts?|counts)\b")
+
+
+def counts_waived(puzzle):
+    """Whether the printed preamble says a clue's count may differ from its light (COUNTS_STATED):
+    the count is then kept as printed and no length check holds it to the grid."""
+    return bool(COUNTS_STATED.search((puzzle or {}).get("preamble") or ""))
+
+
 def symbols_waived(puzzle):
     """digits_waived for printed symbols: `symbols: true` beside the preamble that explains them."""
     p = puzzle or {}

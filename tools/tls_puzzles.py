@@ -20,7 +20,10 @@ split at their printed vertical rules, the right-hand column cut above the
 solution grid, each read by tools/ocr_clues.py's English PP-OCRv5 reader
 ("en5") and parsed by genius_puzzles.parse_text. A puzzle is filed only when
 the grid's lights are the clue list's, every enumeration the length of its
-light (ft_pdf_puzzles.grid_matches); it is filed unsolved, with no answers,
+light (ft_pdf_puzzles.grid_matches), unless the note the page prints before
+"Across" says the puzzle's counts or "mistakes" are deliberate
+(fetch_puzzle.counts_waived): the note is filed as the preamble and the counts
+as printed. It is filed unsolved, with no answers,
 as genius_puzzles.unsolved files one, until timesforthetimes blogs it
 (tools/file_times_puzzles.py). The id and date follow file_times_puzzles':
 tls-<number>, dated by the print issue (a Friday).
@@ -45,7 +48,7 @@ import http_fetch
 import ocr_clues
 import reconstruct_grid as rg
 import series as series_meta
-from fetch_puzzle import puzzle_path, write_puzzle_file
+from fetch_puzzle import counts_waived, puzzle_path, write_puzzle_file
 from groups import entry_id
 
 SERIES = "tls"
@@ -252,8 +255,8 @@ def printed_lines(words):
     return [(min(w[0] for w in r), min(w[1] for w in r), max(w[2] for w in r), max(w[3] for w in r)) for r in rows]
 
 
-def text_of(img, box):
-    """The text READER reads in `box` of the page, row by row, each printed
+def lines_in(img, box):
+    """The words READER reads in `box` of the page, row by row, each printed
     blank (24 down's "__ brillig") put in as ocr_clues.BLANK."""
     crop = img.crop(box)
     words = ocr_clues.read_words(crop, READER)
@@ -261,10 +264,33 @@ def text_of(img, box):
     if words and heights:
         blanks = ocr_clues.blank_strokes(crop, printed_lines(words), words, heights[len(heights) // 2])
         words = ocr_clues.with_blanks(words, blanks)
-    text = ocr_clues.lines_of(words)
+    return ocr_clues.lines_of(words)
+
+
+def tidied(text):
+    """lines_in's rows with this typeface's slips and the OCR's mended, for the clue parser."""
     for rx, to in TIDY:
         text = rx.sub(to, text)
     return clue_text.tidy_ocr_clues(text, scope="column")
+
+
+def text_of(img, box):
+    return tidied(lines_in(img, box))
+
+
+#: The heading over the first clue: the word on a line of its own (or with the first clue's number).
+ACROSS_HEAD = re.compile(r"(?im)^[^\w\n]*across[^\w\n]*(?=$|\d)")
+
+
+def printed_note(text):
+    """The note the page prints before its "Across" heading (1626's), from the columns' untidied
+    rows, or None. Prose only: a sentence of five words or more holding no count, so a speck or a
+    clue run over from another column is no note."""
+    head = ACROSS_HEAD.search(text)
+    note = genius_puzzles.flat(text[:head.start()], kerned=False) if head else ""
+    if len(note.split()) < 5 or note[-1] not in ".!?\"'\u201d\u2019)" or re.search(r"\(\d[\d ,\-\u2013]*\)", note):
+        return None
+    return note
 
 
 def stacked(a, img, gy1):
@@ -360,7 +386,8 @@ def read_image(img, web_date, headline=""):
         title = text_of(img, (0, 0, w, max(gy0 - 2, 10)))
         # The early issues' page has no footer line (its prize text names other dates).
         footer = "" if layout == "top" else text_of(img, (0, foot - 4, w, h))
-    text = "\n".join(text_of(img, tuple(c)) for c in columns)
+    rows = [lines_in(img, tuple(c)) for c in columns]
+    text = "\n".join(tidied(r) for r in rows)
     flat = lost_tens(LOST_NINE.sub(" 9", LOST_ONE.sub(r"\1 1 ", genius_puzzles.flat(text))))
     # A clue opening on "Down"/"Across" ("29 Down at heart ...", 1353's) is not a "29 down" light:
     # a word-joiner keeps the parser from reading the number's direction off it.
@@ -390,7 +417,7 @@ def read_image(img, web_date, headline=""):
         # The print issue is the Friday on or after the web posting.
         day = datetime.date.fromisoformat(web_date[:10])
         out["date"] = (day + datetime.timedelta(days=(4 - day.weekday()) % 7)).isoformat()
-    out["preamble"] = None
+    out["preamble"] = printed_note("\n".join(rows))
     genius_puzzles.see_links(out["clues"])
     grid = genius_puzzles.grid_of_images([img.crop((gx0, gy0, gx1 + 1, gy1 + 1))], out["clues"])
     if not grid:
@@ -406,6 +433,10 @@ def read_image(img, web_date, headline=""):
     for c in out["clues"]:
         if len(c["lights"]) == 1 and c["enumeration"] == "1" and len(lights.get(c["lights"][0], "")) > 1 \
                 and any(c["clue"].endswith(u + " (1)") for u in unread):
+            # Where the note says counts may differ, the light's length is no guide to the print's.
+            if counts_waived(out):
+                raise ValueError(f"the count of {c['lights'][0][0]} {c['lights'][0][1]} went unread, "
+                                 "and the page's note says counts may differ from their lights")
             c["enumeration"] = str(len(lights[c["lights"][0]]))
             c["clue"] = c["clue"][:-3] + f"({c['enumeration']})"
     genius_puzzles.turn_links(out["clues"], set(rg.light_cells(grid)))
@@ -489,6 +520,15 @@ def linked_counts(clues, text, lights):
             c["enumeration"] = joined
 
 
+def grid_fault(page):
+    """None when the page's clue list is its grid's, else why not (fpp.grid_matches); a count may
+    differ from its light only where the page's note announces it."""
+    if not page["clues"]:
+        return "no clues read"
+    forgiven = {c["lights"][0] for c in page["clues"]} if counts_waived(page) else ()
+    return fpp.grid_matches(page["grid"], page["clues"], forgiven)
+
+
 def unsolved(number, page, url):
     """(puzzle, None) or (None, why not): the grid and clues with no answers."""
     entries = fpp.entries_of(page, None, page["grid"])
@@ -497,9 +537,12 @@ def unsolved(number, page, url):
     rec = {"post_id": None, "link": url, "date": None, "series": CATEGORY, "number": number,
            "setter": page["setter"], "entries": entries}
     row = {"grid": page["grid"], "number": number, "how": page["origin"]}
-    puzzle, why = file_blog_puzzles.build(rec, row, SERIES, datetime.date.fromisoformat(page["date"]), page["setter"])
+    puzzle, why = file_blog_puzzles.build(rec, row, SERIES, datetime.date.fromisoformat(page["date"]), page["setter"],
+                                          loose_counts=counts_waived(page))
     if why:
         return None, why
+    if page["preamble"]:
+        puzzle["preamble"] = page["preamble"]
     puzzle["source"] = {"url": url, "gridOrigin": "published"}
     return puzzle, None
 
@@ -560,7 +603,7 @@ def latest(log=print):
     if page["number"] != n:
         log(f"TLS {n} not filed: the image is headed No {page['number']}")
         return 1
-    why = fpp.grid_matches(page["grid"], page["clues"]) if page["clues"] else "no clues read"
+    why = grid_fault(page)
     if why:
         log(f"TLS {n} not filed: {why}")
         return 1
@@ -861,7 +904,7 @@ def backfill(log=print, only=None, retry_failed=False):
             page = read_image(img, row["date"], html.unescape(row["title"]["rendered"]))
             if page["number"] != n:
                 raise ValueError(f"the image is headed No {page['number']}")
-            why = fpp.grid_matches(page["grid"], page["clues"]) if page["clues"] else "no clues read"
+            why = grid_fault(page)
             if why:
                 raise ValueError(why)
             puzzle, why = unsolved(n, page, row["link"])

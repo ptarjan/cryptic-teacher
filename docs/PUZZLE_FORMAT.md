@@ -54,6 +54,8 @@ when the preamble's words say so (`fetch_puzzle.SYMBOLS_STATED`) and the fill ho
 answer differs takes an `alteration` with the `symbol` step (REHASHED to RE#ED), checked against the words each
 symbol stands for.
 
+Where the preamble says the printed counts are deliberately not the lights' (TLS 1626's "Apparent mistakes in the puzzle are hints", "some enumerations are wrong"), each count is filed as printed and no length check holds it to the grid (`fetch_puzzle.counts_waived`); without such words a mismatch is a misread and is refused.
+
 A themed puzzle whose setter's preamble explains digits or numerals in the grid files `digits: true`
 (the preamble waiver): solutions may then hold 0-9 beside A-Z, and the app takes digit keys. It needs the
 preamble, kept verbatim, and a solution with a digit; a preamble alone never waives the letters-only rule,
