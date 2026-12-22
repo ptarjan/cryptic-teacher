@@ -52,7 +52,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -850,14 +851,56 @@
    },
    "length": 7,
    "clue": {
-    "text": "The Pater is upset by \"yards\"",
+    "text": "The Pater is upset by \"Pa\"",
     "enumeration": "7"
    },
    "solution": "PARAPET",
-   "annotationWithheld": {
-    "why": "The Pater is upset by \"yards\": PA plus an anagram of PATER gives too many letters, and 'yards' supplies neither a definition nor the missing pieces; the clue looks garbled",
-    "clue": "The Pater is upset by \"yards\"",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 19,
+       "note": "by means next to, so one piece stands beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pa",
+       "at": 23,
+       "gives": "PA"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is upset",
+         "at": 10,
+         "note": "something upset is thrown into disorder, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The Pater",
+         "at": 0,
+         "gives": "PATER",
+         "note": "only the noun supplies letters; the article is there for the sentence"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A father who prefers the Latin word is annoyed at being called something more familiar.",
+     "walkthrough": "Pater is Latin for father and was public-school slang for one. Nothing in the clue defines the answer, a habit of early Times puzzles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -907,14 +950,54 @@
    },
    "length": 10,
    "clue": {
-    "text": "The French dramatic poet puts the last letter first in like coward",
+    "text": "The French dramatic poet puts the last letter first in date",
     "enumeration": "10"
    },
    "solution": "DERACINATE",
-   "annotationWithheld": {
-    "why": "The French dramatic poet puts the last letter first in like coward: RACINE is the poet, but the text ends with words from 21-down's clue and gives no definition for the answer, so it is cut and garbled",
-    "clue": "The French dramatic poet puts the last letter first in like coward",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 52,
+       "note": "in places one group of letters within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "date",
+       "at": 55
+      },
+      {
+       "op": "cycling",
+       "indicators": [
+        {
+         "text": "puts the last letter first",
+         "at": 25,
+         "note": "the final letter is moved round to the front, and the others keep their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The French dramatic poet",
+         "at": 0,
+         "gives": "RACINE",
+         "note": "Jean Racine was the great seventeenth-century French writer of verse tragedies"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A playwright from France writes his dates with the letters in an odd order.",
+     "walkthrough": "Nothing in the clue defines the answer, a habit of early Times puzzles: it is a verb meaning to pull up by the roots."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "date"
+    }
    }
   },
   {
@@ -982,14 +1065,46 @@
    },
    "length": 6,
    "clue": {
-    "text": "A plump maternal sounding Service",
+    "text": "A plump maternal sounding person",
     "enumeration": "6"
    },
    "solution": "FATIMA",
-   "annotationWithheld": {
-    "why": "A plump maternal sounding Service: FAT gives the start, but no sound of 'maternal' gives IMA and 'Service' does not define the answer, so the clue as held looks garbled",
-    "clue": "A plump maternal sounding Service",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "person",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "FATIMA",
+     "indicators": [
+      {
+       "text": "sounding",
+       "at": 17,
+       "note": "sounding means the words are taken by ear, not by spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A plump maternal",
+       "at": 0,
+       "gives": "FATTYMA",
+       "note": "a plump person is a fatty, and a mother is a ma"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is described as stout and motherly in voice.",
+     "walkthrough": "'Maternal sounding' reads as one description, but 'sounding' covers the plumpness as well.",
+     "definitionFit": "It is a woman's name, best known from the daughter of Muhammad, so it names a person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sounding"
+    }
    }
   },
   {

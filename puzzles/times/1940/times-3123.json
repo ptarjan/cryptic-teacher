@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -170,14 +171,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "The price of beer coal is a herb",
+    "text": "The price of beer is a herb",
     "enumeration": "7"
    },
    "solution": "ALECOST",
-   "annotationWithheld": {
-    "why": "Clue as held: 'The price of beer coal is a herb'. ALE + COST is clear, but 'coal' is a stray word that has strayed in from 7-down and has no job; no scan to confirm the print.",
-    "clue": "The price of beer coal is a herb",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a herb",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "beer",
+       "at": 13,
+       "gives": "ALE",
+       "note": "ale is a kind of beer"
+      },
+      {
+       "words": "The price",
+       "at": 0,
+       "gives": "COST",
+       "note": "the price of something is its cost"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody pays for a drink with a plant.",
+     "walkthrough": "The price of beer is read as two nouns together, with the drink first.",
+     "definitionFit": "It is an aromatic plant of the daisy family, once used to flavour drink, so it is a herb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "price"
+    }
    }
   },
   {
@@ -768,14 +798,50 @@
    },
    "length": 8,
    "clue": {
-    "text": "A rush and a on here in scotland rest in one, as it apparently",
+    "text": "A rush and a rest in one, as it were",
     "enumeration": "8"
    },
    "solution": "OSIERBED",
-   "annotationWithheld": {
-    "why": "Clue as held: 'A rush and a on here in scotland rest in one, as it apparently'. Words of 1-across are mixed into it and its own ending is lost (perhaps 'A rush and a rest in one, as it were'); no scan to confirm.",
-    "clue": "A rush and a on here in scotland rest in one, as it apparently",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 7,
+       "note": "and joins one piece to the next"
+      },
+      {
+       "text": "in one, as it were",
+       "at": 18,
+       "note": "the two pieces are to be written together as a single word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A rush",
+       "at": 0,
+       "gives": "OSIER",
+       "note": "an osier is a waterside willow used, like rushes, in basket-making"
+      },
+      {
+       "words": "a rest",
+       "at": 11,
+       "gives": "BED",
+       "note": "a bed is a place to rest"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody hurries and relaxes at the same time.",
+     "walkthrough": "'Rush' is a waterside plant, not haste; the willow it stands for is not strictly a rush. Nothing separate defines the answer, a place where such willows grow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rush"
+    }
    }
   },
   {
@@ -1108,14 +1174,51 @@
    },
    "length": 5,
    "clue": {
-    "text": "If it's a penny a it's",
+    "text": "If it's a penny it's a plant",
     "enumeration": "5"
    },
    "solution": "ROYAL",
-   "annotationWithheld": {
-    "why": "Clue as held: 'If it's a penny a it's'. The print is scrambled and a word is missing (perhaps 'mint', for pennyroyal and the Royal Mint); no scan to confirm.",
-    "clue": "If it's a penny a it's",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "If it's",
+       "at": 0,
+       "note": "if tells you to imagine a piece added, so that piece has to be taken away again to get back"
+      },
+      {
+       "text": "it's",
+       "at": 16,
+       "pick": 2,
+       "note": "this gives the result of the addition, the longer word you start from"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a plant",
+       "at": 21,
+       "gives": "PENNYROYAL",
+       "note": "pennyroyal is a kind of mint"
+      },
+      {
+       "words": "a penny",
+       "at": 8,
+       "gives": "PENNY",
+       "note": "the coin is spelt out in full"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A coin turns out to be something that grows.",
+     "walkthrough": "The clue says what the answer becomes when a penny is put in front of it. Nothing in the clue defines the answer itself."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "penny"
+    }
    }
   },
   {
@@ -1168,14 +1271,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "\" Is wine responsible bubbles winking at the brim \"?",
+    "text": "\"With beaded bubbles winking at the brim\"?",
     "enumeration": "5"
    },
    "solution": "ABOIL",
-   "annotationWithheld": {
-    "why": "Clue as held: '\" Is wine responsible bubbles winking at the brim \"?'. Words of 11-across have replaced the start of the Keats line ('With beaded bubbles winking at the brim'); no scan to confirm.",
-    "clue": "\" Is wine responsible bubbles winking at the brim \"?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"With beaded bubbles winking at the brim\"?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"With beaded bubbles winking at the brim\"?",
+       "at": 0,
+       "note": "Keats wrote this of a glass of wine, but bubbles also rise to the top of a hot pan"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet admires a sparkling glass of wine.",
+     "walkthrough": "The line is from Keats's Ode to a Nightingale; the question mark suggests a kettle or saucepan instead of a wine glass.",
+     "definitionFit": "Water hot enough to bubble up to the top of the pan is in this state."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bubbles"
+    }
    }
   },
   {
@@ -1242,14 +1368,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Armoured in",
+    "text": "Armoured in 8",
     "enumeration": "5"
    },
    "solution": "SIDES",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Armoured in'. The clue is cut short: a closing word or number is missing (perhaps 'iron' or '8', for IRONSIDES), and what is left does not give SIDES.",
-    "clue": "Armoured in",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Armoured in 8",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Armoured in 8",
+       "at": 0,
+       "note": "8 is the answer at 8 down, a nickname for tough soldiers that puts a metal in front of these letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone or something is wearing protective metal.",
+     "walkthrough": "The figure sends you to 8 down: in that nickname a metal comes first, so whatever follows it is clad in armour.",
+     "definitionFit": "In the soldiers' nickname at 8 down, these flanks are the part covered with metal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "8"
+    }
    }
   },
   {
