@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -539,9 +540,30 @@
     ]
    },
    "solution": "MADASAHATTER",
-   "annotationWithheld": {
-    "why": "Clue held as 'Adam hates art (anag.)' (3,2,1,6): the letters rearrange to the answer, but the clue has no defining word, so it cannot be annotated with a definition.",
-    "clue": "Adam hates art (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 16,
+       "note": "the usual abbreviation for anagram, telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Adam hates art",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue gives letters only, with no definition. The answer is a simile for craziness, linked with Lewis Carroll's tea party."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -795,10 +817,35 @@
     ]
    },
    "solution": "MUDDLEHEADED",
-   "annotationWithheld": {
-    "why": "Clue held as 'and make it adheed, perhaps' (6,6): it begins with a lowercase 'and' and has no definition, so the start of the clue has been cut off in the OCR feed.",
-    "clue": "and make it adheed, perhaps",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reverse",
+     "reading": "MUDDLE + HEADED",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 20,
+       "note": "perhaps admits that this is only one possible result of following the instruction"
+      }
+     ],
+     "parts": [
+      {
+       "words": "and make it adheed",
+       "at": 0,
+       "note": "'adheed' is no word: it is what you get when a word meaning 'having a top' is jumbled, and the entry gives that instruction"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The clue runs on from an earlier one, asking for something to be turned into an odd word.",
+     "walkthrough": "The clue works backwards: the odd word is the result, and the entry is the instruction that would produce it. No word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "adheed"
+    }
    }
   },
   {
@@ -1028,10 +1075,54 @@
     "enumeration": "7"
    },
    "solution": "APPROVE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Change over to a pianissimo' (7): A + PP + ROVE (OVER rearranged) gives the letters, but no word is left to define the answer, so a defining word appears lost in the OCR feed.",
-    "clue": "Change over to a pianissimo",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 12,
+       "note": "to joins one piece on to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 15
+      },
+      {
+       "words": "pianissimo",
+       "at": 17,
+       "gives": "PP",
+       "note": "PP is the musical abbreviation for pianissimo, very soft"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Change",
+         "at": 0,
+         "note": "change tells you to alter the order of the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "over",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician is told to switch to playing very softly.",
+     "walkthrough": "'Change over' reads as one phrase, but only its first word is an instruction. Nothing defines the answer, a verb for giving consent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
    }
   },
   {
