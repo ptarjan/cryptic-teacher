@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1401,10 +1402,41 @@
     "enumeration": "9"
    },
    "solution": "CASTELLAN",
-   "annotationWithheld": {
-    "why": "'Swift girl canned! Where's the governor?': the wordplay puts STELLA (Swift's Stella) in CAN, but 'canned' alone gives both CAN and the container indicator, one word doing two jobs",
-    "clue": "Swift girl canned ! Where's the governor ?",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where's the governor",
+      "at": 20,
+      "note": "the question is part of the surface; the word defined is governor"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "canned",
+       "at": 11,
+       "gives": "CAN",
+       "note": "canned means in a can"
+      },
+      {
+       "words": "Swift girl",
+       "at": 0,
+       "gives": "STELLA",
+       "note": "Stella was the name Jonathan Swift gave to Esther Johnson, in his Journal to Stella"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speedy young woman has been sacked and somebody is looking for the boss.",
+     "walkthrough": "'Swift' looks like an adjective, but its capital also suits the author of Gulliver's Travels.",
+     "definitionFit": "This is the governor or keeper of a castle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Swift"
+    }
    }
   }
  ]
