@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -242,14 +243,36 @@
    },
    "length": 9,
    "clue": {
-    "text": "April 1999 the pit?",
+    "text": "Unable to work, e.g., in the pit?",
     "enumeration": "9"
    },
    "solution": "BEDRIDDEN",
-   "annotationWithheld": {
-    "why": "Clue as held: 'April 1999 the pit? (9)'. 'April 1999' is a stray piece of the page's dateline run into the clue, and the words it replaced before 'the pit?' are lost; no scan exists and a search found no other copy.",
-    "clue": "April 1999 the pit?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unable to work, e.g., in the pit?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unable to work, e.g., in the pit?",
+       "at": 0,
+       "note": "pit suggests a coal mine, but it is also British slang for the place where one sleeps"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A miner off sick is the picture; 'pit' is British slang for a bed, so the invalid is in one pit and cannot work in the other.",
+     "definitionFit": "Someone too ill to get up is stuck in the 'pit', slang for where one sleeps, and cannot go to work."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pit"
+    }
    }
   },
   {
@@ -1243,15 +1266,65 @@
    },
    "length": 7,
    "clue": {
-    "text": "See dog spring over river with tall turned up",
+    "text": "See dog spring over river with tail turned up",
     "enumeration": "7"
    },
    "solution": "SPANIEL",
-   "annotationWithheld": {
-    "why": "Clue as held: 'with tall turned up'. The OCR text may be misread or garbled and no page image exists to read it off, so it cannot be checked; the run's reading would need 'See dog spring over river with tail turned up' (OCR misread: the feed reads 'tall' where the wordplay needs 'tail', the end of the river that is turned up), which is more than a misread and has no scan behind it.",
-    "clue": "See dog spring over river with tall turned up",
-    "answer": "SPANIEL",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "See dog",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 15,
+       "note": "over means above, and in a down entry the piece above comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "spring",
+       "at": 8,
+       "gives": "SPA",
+       "note": "a spa is a mineral spring"
+      },
+      {
+       "op": "move",
+       "indicators": [
+        {
+         "text": "with tail turned up",
+         "at": 26,
+         "note": "the tail is the last letter, and turning it up in a down entry sends it one place higher in the grid"
+        }
+       ],
+       "parts": [
+        {
+         "words": "river",
+         "at": 20,
+         "gives": "NILE",
+         "note": "the Nile is the great river of Egypt"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dog leaps across a stream with its tail in the air.",
+     "walkthrough": "'Spring' looks like the dog's leap, but it is water rising from the ground. 'See' only invites you to picture the animal.",
+     "definitionFit": "It is a breed of gun dog with long drooping ears."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spring"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1035,14 +1036,50 @@
    },
    "length": 4,
    "clue": {
-    "text": "1'I'm twice 17",
+    "text": "I'm twice 17",
     "enumeration": "4"
    },
    "solution": "MIMI",
-   "annotationWithheld": {
-    "why": "1'I'm twice 17: the clue as held is garbled OCR (a stray 1' and a 17 where a reversal indicator such as 'up' is probably meant); no scan or reprint gives the printed words",
-    "clue": "1'I'm twice 17",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "repeat",
+     "indicators": [
+      {
+       "text": "twice",
+       "at": 4,
+       "note": "twice asks for two copies of the same short piece, one after the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "17",
+         "at": 10,
+         "note": "the answer at 17 down means going up, and in a down entry that sends letters up the grid, so they read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I'm",
+         "at": 0,
+         "gives": "IM",
+         "note": "the contraction loses its apostrophe and supplies two letters"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone claims to be a certain number two times over.",
+     "walkthrough": "17 is a cross-reference, not a number: its answer is used as an instruction. The clue gives no meaning; the solver is expected to know the heroine of Puccini's La Bohème."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "17"
+    }
    }
   },
   {

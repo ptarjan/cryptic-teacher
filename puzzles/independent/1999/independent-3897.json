@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -289,14 +290,36 @@
    },
    "length": 12,
    "clue": {
-    "text": "\"This clue's after last night's goalless draw, tween him and a match-winning unsolvable!\"?",
+    "text": "\"This clue's unsolvable!\"?",
     "enumeration": "12"
    },
    "solution": "EXAGGERATION",
-   "annotationWithheld": {
-    "why": "The clue as held has newspaper column text run into it: 'after last night's goalless draw, tween him and a match-winning' is from a football report, leaving only 'This clue's ... unsolvable!'. The original words between are missing and there is no scan to read them from.",
-    "clue": "\"This clue's after last night's goalless draw, tween him and a match-winning unsolvable!\"?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"This clue's unsolvable!\"?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"This clue's unsolvable!\"?",
+       "at": 0,
+       "note": "the quotation marks make it a solver's complaint, and the question mark doubts whether it is strictly true"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue talks about itself: since it can be solved, the outburst must be an example of the answer.",
+     "definitionFit": "To call a hard clue impossible is to overstate the case."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "unsolvable"
+    }
    }
   },
   {
@@ -358,14 +381,84 @@
    },
    "length": 9,
    "clue": {
-    "text": "Hard to advertise eating United and Arsenal are given little Italian wanted, with six minimum of calories when upsetting plump type",
+    "text": "Hard to advertise eating minimum of calories when upsetting plump type",
     "enumeration": "9"
    },
    "solution": "ECTOMORPH",
-   "annotationWithheld": {
-    "why": "The clue as held has newspaper column text run into it: 'United and Arsenal are given little Italian wanted, with six' is from a football report, breaking into 'Hard to advertise eating ... minimum of calories when upsetting plump type'. The definition also looks incomplete, as the answer is a thin type, and there is no scan.",
-    "clue": "Hard to advertise eating United and Arsenal are given little Italian wanted, with six minimum of calories when upsetting plump type",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plump type",
+      "at": 60,
+      "note": "this describes the opposite build; the word wanted is for a lean person"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "when upsetting",
+       "at": 45,
+       "note": "upsetting means overturning, and in a down entry that makes the whole run read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Hard",
+         "at": 0,
+         "gives": "H",
+         "note": "H is the abbreviation for hard, as on pencils"
+        },
+        {
+         "op": "container",
+         "indicators": [
+          {
+           "text": "eating",
+           "at": 18,
+           "note": "eating something takes it inside, so one piece goes within another"
+          }
+         ],
+         "parts": [
+          {
+           "words": "to advertise",
+           "at": 5,
+           "gives": "PROMOTE",
+           "note": "to advertise a product is to promote it"
+          },
+          {
+           "op": "first",
+           "indicators": [
+            {
+             "text": "minimum of",
+             "at": 25,
+             "note": "the minimum of a word is taken as the least part of it, its first letter"
+            }
+           ],
+           "parts": [
+            {
+             "words": "calories",
+             "at": 36
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is difficult to market a low-calorie diet when it offends a fat person.",
+     "walkthrough": "The setter's definition is a slip: a plump type is an endomorph, while this answer is the thin one. The wordplay is sound and settles it.",
+     "definitionFit": "Both name a body build, but the answer is really the lean, slightly built one; 'plump' fits its opposite, the endomorph."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upsetting"
+    }
    }
   },
   {

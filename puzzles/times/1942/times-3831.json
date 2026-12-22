@@ -59,7 +59,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -118,14 +119,56 @@
    },
    "length": 7,
    "clue": {
-    "text": "It makes anag. with us and!",
+    "text": "It makes anag. with us and I",
     "enumeration": "7"
    },
    "solution": "IGUANAS",
-   "annotationWithheld": {
-    "why": "Clue held as 'It makes anag. with us and!' has no definition and the I the anagram needs is missing (presumably 'and I!'), so no honest parse can be given.",
-    "clue": "It makes anag. with us and!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 27
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "It makes",
+         "at": 0,
+         "note": "making something from given materials means building it afresh, so the letters are put in a new order"
+        },
+        {
+         "text": "with",
+         "at": 15,
+         "note": "with says the letters are to be pooled together before they are used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "anag.",
+         "at": 9,
+         "gives": "ANAG",
+         "note": "the abbreviation is itself used as letters here, without its full stop"
+        },
+        {
+         "words": "us",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The clue seems to be a note about how to form an anagram.",
+     "walkthrough": "'Anag.' looks like the signal, but it is part of the material. The clue gives no meaning: the answer is a group of large lizards."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "anag."
+    }
    }
   },
   {
@@ -304,14 +347,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "Coal .",
+    "text": "Coal …",
     "enumeration": "7"
    },
    "solution": "ANDIRON",
-   "annotationWithheld": {
-    "why": "Clue held as 'Coal .' is cut short: the newspaper OCR lost the rest of the clue, so there is nothing to parse for ANDIRON.",
-    "clue": "Coal .",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coal …",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Coal …",
+       "at": 0,
+       "note": "the dots ask the solver to carry on the familiar pairing of coal with another heavy industry, run together as one word"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The dots stand for the answer itself: split in two, it finishes the stock phrase for Britain's old heavy industries.",
+     "definitionFit": "Coal's usual partner is 'and iron'; the word made from that is a metal support for fuel in a hearth."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Coal"
+    }
    }
   },
   {
@@ -1201,9 +1266,34 @@
     "enumeration": "4"
    },
    "solution": "AWLS",
-   "annotationWithheld": {
-    "why": "Clue held as 'The law's very confused' has no definition: 'very confused' rearranges 'law's' into the boring tools, but 'The' is neither wordplay nor definition, so the clue cannot be filed as wordplay-only.",
-    "clue": "The law's very confused"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "very confused",
+       "at": 10,
+       "note": "something very confused is in a muddle, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The law's",
+       "at": 0,
+       "gives": "LAWS",
+       "note": "only the noun counts, with its S and without the article or the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The legal system is in a hopeless muddle.",
+     "walkthrough": "The clue gives no meaning: the answer is a set of pointed tools for piercing leather."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "confused"
+    }
    }
   },
   {
