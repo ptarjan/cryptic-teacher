@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -232,14 +233,31 @@
    },
    "length": 5,
    "clue": {
-    "text": "Labour organisation in britain dating from",
+    "text": "Labour organisation in Britain dating from 1707?",
     "enumeration": "5"
    },
    "solution": "UNION",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Labour organisation in britain dating from (5)'. It is cut short after 'dating from': the year or number (perhaps 1707, also the puzzle's number) is missing, and no scan crop exists.",
-    "clue": "Labour organisation in britain dating from",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Labour organisation",
+      "at": 0,
+      "meaning": "a body of workers that bargains with employers over pay and conditions"
+     },
+     {
+      "text": "in Britain dating from 1707",
+      "at": 20,
+      "meaning": "the joining of the kingdoms of England and Scotland under one parliament in that year"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It looks like a single question about the oldest body of workers, but the second half is constitutional history: the Acts passed in 1707 joined England and Scotland.",
+     "definitionFit": "Workers band together in one, and the kingdoms of England and Scotland were merged into one in 1707."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Labour"
+    }
    }
   },
   {
@@ -390,14 +408,43 @@
    },
    "length": 8,
    "clue": {
-    "text": "Pleads to be among Parisian girls of arson, likened to sabotage?",
+    "text": "Pleads to be among Parisian girls in uniform",
     "enumeration": "8"
    },
    "solution": "ENTREATS",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Pleads to be among Parisian girls of arson, likened to sabotage?'. The words 'of arson, likened to sabotage?' are stray, run in from 9-down; the clue probably ends at 'girls' (ENTRE + ATS), but there is no scan crop to confirm it.",
-    "clue": "Pleads to be among Parisian girls of arson, likened to sabotage?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pleads",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to be among Parisian",
+       "at": 7,
+       "gives": "ENTRE",
+       "note": "Parisian asks for French, and this is the French word for among or between"
+      },
+      {
+       "words": "girls in uniform",
+       "at": 28,
+       "gives": "ATS",
+       "note": "the Auxiliary Territorial Service, the women's branch of the British Army in the Second World War"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody begs to join some French schoolgirls.",
+     "walkthrough": "'Parisian girls' go together on the surface; split them, and only the first is a request for French.",
+     "definitionFit": "To beg someone earnestly is to make a plea to them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Parisian"
+    }
    }
   },
   {

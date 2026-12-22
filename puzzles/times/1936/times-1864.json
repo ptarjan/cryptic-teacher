@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -236,9 +237,53 @@
     "enumeration": "7"
    },
    "solution": "SCHEMES",
-   "annotationWithheld": {
-    "why": "You will find me among the chess pieces: ME put among shuffled CHESS gives the letters, but no clue word defines plans, and 'You will find' is neither wordplay nor definition",
-    "clue": "You will find me among the chess pieces"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "You will find",
+       "at": 0,
+       "note": "this tells the solver where a piece is to be discovered, namely within another"
+      },
+      {
+       "text": "among the",
+       "at": 17,
+       "note": "among means in the middle of, so one piece sits within the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "pieces",
+         "at": 33,
+         "note": "pieces suggests something broken into bits, which are then put together differently"
+        }
+       ],
+       "parts": [
+        {
+         "words": "chess",
+         "at": 27
+        }
+       ]
+      },
+      {
+       "words": "me",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker is standing among the pawns, knights and bishops of a board game.",
+     "walkthrough": "'Chess pieces' belong together on the surface, but the second word tells you to break up the first. No word defines the entry, a habit of the 1930s."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pieces"
+    }
    }
   },
   {
@@ -629,14 +674,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "No relation to a snag fighting cock",
+    "text": "No relation to a fighting cock",
     "enumeration": "8"
    },
    "solution": "RINGDOVE",
-   "annotationWithheld": {
-    "why": "No relation to a snag fighting cock: the 'ring' in the bird's name suggests fighting, but 'a snag' has no job in any parse; the clue appears garbled in the OCR",
-    "clue": "No relation to a snag fighting cock",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No relation to a fighting cock",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No relation to a fighting cock",
+       "at": 0,
+       "note": "the bird's name starts with the place where boxers meet, yet the rest of it is the emblem of peace"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird is said to have no family tie to one bred for cockfights.",
+     "walkthrough": "The first half of the bird's name suggests a boxing arena, and the second half the symbol of peace, so it is no prizefighter.",
+     "definitionFit": "A wild pigeon whose name hints at the boxing arena, though it is a peaceful bird unrelated to gamecocks."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "relation"
+    }
    }
   },
   {
@@ -652,10 +720,32 @@
     "enumeration": "7"
    },
    "solution": "DILATES",
-   "annotationWithheld": {
-    "why": "Upset a lid: shuffling A LID gives only four letters of the seven-letter answer, and nothing else in the clue supplies TES; the clue appears cut short",
-    "clue": "Upset a lid",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Up",
+       "at": 0,
+       "note": "in a down entry, up means the letters climb the grid, so they are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "set a lid",
+       "at": 2
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody knocks over the cover of a pot.",
+     "walkthrough": "The first word has to be cut in two after its second letter: the front is the instruction, the rest is material. No word defines the entry, a habit of the 1930s."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Upset"
+    }
    }
   },
   {
