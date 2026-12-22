@@ -113,6 +113,7 @@ REPRINTS = {
         (("canberra-720523", "canberra-720926"), "the Canberra Times printed one Times puzzle twice, 1972-05 and 1972-09"),
         (("cryptic-25328", "cryptic-26328"), "Pasquale prize, rerun 2011 -> 2014"),
         (("ftcryptic-1823", "ftcryptic-2304"), "the FT printed one puzzle twice, 1972-03-18 and 1973-10-19, each under its own number"),
+        (("ftcryptic-5109", "ftcryptic-5766"), "the FT printed one puzzle twice, 1983-02-28 and 1985-07-11, each under its own number (both pages read by eye)"),
         (("ftcryptic-13761", "ftcryptic-14223"), "Jason rerun, one clue reworded"),
         (("ftcryptic-14853", "ftcryptic-14947"), "Aardvark rerun, one clue reworded"),
         (("ftcryptic-15011", "ftcryptic-15128"), "Dante rerun, one clue reworded"),
