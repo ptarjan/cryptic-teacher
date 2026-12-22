@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -590,9 +591,9 @@
    },
    "solution": "ALTAI",
    "annotationWithheld": {
-    "why": "A 'tail twisted + (5) as held: ALTAI is an anagram of A TAIL, but the OCR has lost the definition (a mountain range), leaving only '+'",
+    "why": "Clue is printed as 'A tail twisted +': ALTAI is an anagram of A TAIL, but the scan shows only a '+' where the definition (mountains) should be, and nothing explains that sign.",
     "clue": "A 'tail twisted +",
-    "recheck": "the page scan is now shown"
+    "answer": "ALTAI"
    }
   },
   {
@@ -1031,10 +1032,39 @@
     "enumeration": "5"
    },
    "solution": "WEDGE",
-   "annotationWithheld": {
-    "why": "The limit goes west (5) as held: W (west) + EDGE (limit) gives WEDGE, but no clue word defines it; the definition seems lost or the clue is incomplete",
-    "clue": "The limit goes west",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "goes",
+       "at": 10,
+       "note": "goes says that one piece travels to join the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "west",
+       "at": 15,
+       "gives": "W"
+      },
+      {
+       "words": "The limit",
+       "at": 0,
+       "gives": "EDGE",
+       "note": "an edge is the limit or border of something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boundary shifts towards the setting sun.",
+     "walkthrough": "The clue gives only the wordplay: no word in it defines the answer, a habit of older Times puzzles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "goes"
+    }
    }
   },
   {

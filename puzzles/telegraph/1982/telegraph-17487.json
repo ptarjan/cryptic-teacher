@@ -50,7 +50,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1401,14 +1402,54 @@
    },
    "length": 9,
    "clue": {
-    "text": "With last word in new men's displayed nice features",
+    "text": "With last word in new men's wear I displayed nice features",
     "enumeration": "9"
    },
    "solution": "AMENITIES",
-   "annotationWithheld": {
-    "why": "Held as 'With last word in new men's displayed nice features' (OCR). 'Nice features' defines AMENITIES and 'last word' gives AMEN, but nothing in 'in new men's displayed' gives the remaining ITIES; the clue is probably misread or missing words.",
-    "clue": "With last word in new men's displayed nice features",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "nice features",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "displayed",
+       "at": 35,
+       "note": "displayed means set out on show, so the pieces are laid out side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "last word",
+       "at": 5,
+       "gives": "AMEN",
+       "note": "amen is the word that ends a prayer"
+      },
+      {
+       "words": "I",
+       "at": 33
+      },
+      {
+       "words": "new men's wear",
+       "at": 18,
+       "gives": "TIES",
+       "note": "ties are traditionally worn by men, and new ones are still that"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man shows off his handsome face in the latest fashions.",
+     "walkthrough": "'The last word in' something means the very latest, but here it is the word that closes a prayer.",
+     "definitionFit": "These are the pleasant or useful things a place offers, such as parks and shops."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "last"
+    }
    }
   }
  ]

@@ -19,6 +19,14 @@
   "model": "opus",
   "date": "2026-12-06",
   "check": "30 entries, 61 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "26-across",
+    "was": "EAST",
+    "now": "EASE",
+    "date": "2026-12-22"
+   }
+  ],
   "looked": {
    "1-across": {
     "answer": "LEVELSANDS",
@@ -49,11 +57,17 @@
     "answer": "TIER",
     "sure": 97,
     "flag": false
+   },
+   "22-across": {
+    "answer": "TOTS",
+    "sure": 96,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -232,14 +246,38 @@
    },
    "length": 15,
    "clue": {
-    "text": "Perhaps it' can be accomplished however?",
+    "text": "Perhaps it can be accomplished sitting, however?",
     "enumeration": "15"
    },
    "solution": "NOTWITHSTANDING",
-   "annotationWithheld": {
-    "why": "Held as \"Perhaps it' can be accomplished however?\": the words that would mean 'not with standing' (something about sitting) are missing from the clue",
-    "clue": "Perhaps it' can be accomplished however?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "however",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "NOT WITH STANDING",
+     "parts": [
+      {
+       "words": "Perhaps it can be accomplished sitting",
+       "at": 0,
+       "note": "something done in a chair is done without being on one's feet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether a job could be done from a chair.",
+     "walkthrough": "The long word is cut into three everyday ones, which describe doing a thing from a chair.",
+     "definitionFit": "Both are adverbs meaning nevertheless, or in spite of that."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "however"
+    }
    }
   },
   {
@@ -251,14 +289,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "Sussex resort comes into the lively pushed, it seems,",
+    "text": "Sussex resort comes into the money — positively pushed, it seems",
     "enumeration": "6"
    },
    "solution": "SHOVED",
-   "annotationWithheld": {
-    "why": "Held as 'Sussex resort comes into the lively pushed, it seems,': HOVE is the resort but the words giving S...D are missing or garbled",
-    "clue": "Sussex resort comes into the lively pushed, it seems,",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "positively pushed, it seems",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "comes into",
+       "at": 14,
+       "note": "coming into something is entering it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the money",
+       "at": 25,
+       "gives": "SD",
+       "note": "s and d were the signs for shillings and pence in Britain's money before 1971"
+      },
+      {
+       "words": "Sussex resort",
+       "at": 0,
+       "gives": "HOVE",
+       "note": "Hove is a seaside town next to Brighton in Sussex, on England's south coast"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaside town inherits a fortune, apparently under some pressure.",
+     "walkthrough": "'Comes into the money' suggests an inheritance; the money is Britain's old shillings and pence, written s and d.",
+     "definitionFit": "To give someone a rough thrust is to push them forcefully, which 'positively' stresses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "money"
+    }
    }
   },
   {
@@ -351,7 +425,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Members of a university put up rather moderate attack of",
+    "text": "Members of a university put up with a rather moderate attack of depression",
     "enumeration": "5,5",
     "separators": [
      {
@@ -361,10 +435,46 @@
     ]
    },
    "solution": "LIGHTBLUES",
-   "annotationWithheld": {
-    "why": "Held as 'Members of a university put up rather moderate attack of': cut short, the last word (depression or the like, giving BLUES) is missing",
-    "clue": "Members of a university put up rather moderate attack of",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Members of a university",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "put up with",
+       "at": 24,
+       "note": "things put up with each other are set up together, so the two pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a rather moderate",
+       "at": 36,
+       "gives": "LIGHT",
+       "note": "light can mean slight or moderate, as in a light wind"
+      },
+      {
+       "words": "attack of depression",
+       "at": 54,
+       "gives": "BLUES",
+       "note": "the blues are a spell of low spirits"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Students endure a mild bout of low spirits.",
+     "walkthrough": "'Put up with' looks like 'endure'. The university is Cambridge, whose sports teams wear pale blue; Oxford's wear dark blue.",
+     "definitionFit": "Sportsmen and women who represent Cambridge are known by the pale colour they wear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "put"
+    }
    }
   },
   {
@@ -653,7 +763,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "When it's very cold outside, as by, changing inside the, home help is suited.",
+    "text": "When it's very cold outside, as by changing inside the home help is suited",
     "enumeration": "4-6",
     "separators": [
      {
@@ -663,10 +773,66 @@
     ]
    },
    "solution": "BABYSITTER",
-   "annotationWithheld": {
-    "why": "Held as \"When it's very cold outside, as by, changing inside the, home help is suited.\": BITTER round an anagram of AS BY is clear, but 'is suited' is garbled and has no job",
-    "clue": "When it's very cold outside, as by, changing inside the, home help is suited.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the home help",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 20,
+       "note": "outside tells you that this piece forms the outer part"
+      },
+      {
+       "text": "inside",
+       "at": 44,
+       "note": "inside tells you that the other piece goes within"
+      },
+      {
+       "text": "is suited",
+       "at": 65,
+       "note": "to be suited is to be clothed, so one piece is wrapped in the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "When it's very cold",
+       "at": 0,
+       "gives": "BITTER",
+       "note": "bitter weather is very cold weather"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "changing",
+         "at": 35,
+         "note": "changing means altering, so letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "as by",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In freezing weather the domestic servant changes indoors and is properly dressed.",
+     "walkthrough": "The home help changing her clothes is a decoy: 'changing' works on the two small words just before it.",
+     "definitionFit": "Someone who minds children in their own house while the parents are out is giving help at home."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "changing"
+    }
    }
   },
   {
@@ -748,7 +914,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "Nail better desks",
+    "text": "Nail better desks together for fun!",
     "enumeration": "4,3,8",
     "separators": [
      {
@@ -762,10 +928,39 @@
     ]
    },
    "solution": "BEERANDSKITTLES",
-   "annotationWithheld": {
-    "why": "Held as 'Nail better desks': the fifteen letters are an anagram of the answer, but the indicator and the definition are missing",
-    "clue": "Nail better desks",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fun",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "together",
+       "at": 18,
+       "note": "putting things together means assembling them, so these letters are assembled into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nail better desks",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Friends do some carpentry on the office furniture for amusement.",
+     "walkthrough": "Skittles is a British pub game like bowling, so the phrase stands for easy pleasures, as in the saying that life is not all like that.",
+     "definitionFit": "The phrase is a British idiom for easy enjoyment, from a drink and a pub game."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Nail"
+    }
    }
   },
   {
@@ -1019,14 +1214,33 @@
    },
    "length": 4,
    "clue": {
-    "text": "Look what the adder does to the",
+    "text": "Look what the adder does to the children!",
     "enumeration": "4"
    },
    "solution": "TOTS",
-   "annotationWithheld": {
-    "why": "Held as 'Look what the adder does to the': cut short, the final word (children or the like, the other definition) is missing",
-    "clue": "Look what the adder does to the",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Look what the adder does to the",
+      "at": 0,
+      "meaning": "this adder is a person doing sums, who adds figures up; 'to the' only leads on to the rest of the clue"
+     },
+     {
+      "text": "children",
+      "at": 32,
+      "meaning": "small youngsters, those of toddler age"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone points in horror as a snake attacks some youngsters.",
+     "walkthrough": "The adder looks like the poisonous snake, but it is a person who adds.",
+     "definitionFit": "Someone adding up a column of figures does this, and the same word names very small youngsters."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "adder"
+    }
    }
   },
   {
@@ -1187,14 +1401,47 @@
    },
    "length": 4,
    "clue": {
-    "text": "Not only their supporters draw",
+    "text": "Not only their supporters draw comfort from Chelsea's exciting football",
     "enumeration": "4"
    },
-   "solution": "EAST",
-   "annotationWithheld": {
-    "why": "Held as 'Not only their supporters draw': cut short, and the answer is a guess from crossings with no parse",
-    "clue": "Not only their supporters draw",
-    "recheck": "the page scan is now shown"
+   "solution": "EASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "comfort",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Not only their supporters draw",
+       "at": 0,
+       "note": "others besides the fans, solvers included, can draw something out of the words that come next"
+      },
+      {
+       "text": "from",
+       "at": 39,
+       "note": "from marks the source, the words out of which the letters are taken"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Chelsea's exciting football",
+       "at": 44
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Neutrals as well as fans are cheered by the way a London club plays.",
+     "walkthrough": "Chelsea is a London football club. 'Draw comfort from' reads as one phrase, but the comfort is what you are looking for.",
+     "definitionFit": "Both nouns mean freedom from pain, worry or hardship, as in a life lived in comfort."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "draw"
+    }
    }
   },
   {

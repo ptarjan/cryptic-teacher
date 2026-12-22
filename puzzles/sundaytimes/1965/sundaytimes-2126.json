@@ -88,7 +88,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -392,14 +393,58 @@
    },
    "length": 8,
    "clue": {
-    "text": "Region where you can see the hun horses? cut down and rigid.",
+    "text": "Region where you can see the huntress herself cut down and rigid",
     "enumeration": "8"
    },
    "solution": "DISTRICT",
-   "annotationWithheld": {
-    "why": "Held as 'Region where you can see the hun horses? cut down and rigid.': 'the hun horses' is garbled OCR; rigid gives STRICT but the source of DI cannot be recovered.",
-    "clue": "Region where you can see the hun horses? cut down and rigid.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Region",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "cut down",
+         "at": 46,
+         "note": "cut down means shortened, so letters are lost from the end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the huntress herself",
+         "at": 25,
+         "gives": "DIANA",
+         "note": "Diana is the Roman goddess of hunting"
+        },
+        {
+         "gives": "ANA"
+        }
+       ]
+      },
+      {
+       "words": "rigid",
+       "at": 59,
+       "gives": "STRICT",
+       "note": "strict and rigid both describe rules that do not bend"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In this area you can watch a sportswoman felled and lying stiff.",
+     "walkthrough": "'Cut down and rigid' sounds like a corpse, but the two descriptions belong to separate pieces.",
+     "definitionFit": "Each is an area of a country or city, often one with its own administration."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rigid"
+    }
    }
   },
   {

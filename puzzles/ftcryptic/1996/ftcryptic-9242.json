@@ -51,7 +51,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1212,14 +1213,51 @@
    },
    "length": 10,
    "clue": {
-    "text": "Dole could make princess bustler, perhaps",
+    "text": "Dole could make princess bustier, perhaps",
     "enumeration": "10"
    },
    "solution": "DISTRIBUTE",
-   "annotationWithheld": {
-    "why": "Held as 'Dole could make princess bustler, perhaps'. 'Dole' defines DISTRIBUTE and DI is the princess, but STRIBUTE cannot be made from 'bustler'; even 'bustier' (a likely misprint) leaves a T unaccounted for.",
-    "clue": "Dole could make princess bustler, perhaps",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dole",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 34,
+       "note": "perhaps suggests one possible version, so the letters may be put another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bustier",
+       "at": 25,
+       "gives": "STRIBUTE",
+       "note": "the setter needs these letters with a second T, which the printed word lacks"
+      },
+      {
+       "words": "princess",
+       "at": 16,
+       "gives": "DI",
+       "note": "Di is the short name of Diana, Princess of Wales"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Unemployment benefit might give a royal lady a fuller figure.",
+     "walkthrough": "The setter slipped: 'bustier' has only one T, and the answer needs two. 'Dole' looks like British unemployment pay, but it is a verb, as in 'dole out'.",
+     "definitionFit": "To dole something out is to hand it round in shares."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Dole"
+    }
    }
   },
   {
