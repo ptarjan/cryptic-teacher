@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -616,14 +617,50 @@
    },
    "length": 10,
    "clue": {
-    "text": "Shelter letting in water",
+    "text": "Shelter letting in water outside? That's ominous",
     "enumeration": "10"
    },
    "solution": "PORTENTOUS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Shelter letting in water' (10): the wordplay POR(TENT)OUS is complete (TENT inside POROUS) but no word is left to define PORTENTOUS, so the clue looks cut short in the OCR and no reprint or scan gives the missing definition.",
-    "clue": "Shelter letting in water",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ominous",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 25,
+       "note": "outside says that this piece goes round the other one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "letting in water",
+       "at": 8,
+       "gives": "POROUS",
+       "note": "something porous lets liquid through"
+      },
+      {
+       "words": "Shelter",
+       "at": 0,
+       "gives": "TENT",
+       "note": "a tent is a portable shelter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Campers find rain coming through their cover, which does not bode well.",
+     "walkthrough": "'Outside' looks like where the rain is, but it places the leaky piece round the other.",
+     "definitionFit": "Both words describe a sign that something bad is on its way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outside"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -140,14 +141,41 @@
    },
    "length": 4,
    "clue": {
-    "text": "Type in forename or title"
+    "text": "Type in forename(s) or title"
    },
    "solution": "SORT",
-   "annotationWithheld": {
-    "why": "Held as 'Type in forename or title': the hidden run needs 'forenames or title' (S + OR + T), and the S is not in the clue as held; no scan or reprint confirms the plural.",
-    "clue": "Type in forename or title",
-    "answer": "SORT",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Type",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in says the answer lies within the letters of the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "forename(s) or title",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone fills in a form on a keyboard, entering either names or a title.",
+     "walkthrough": "'Type' looks like an instruction to use the keyboard, but here it is a noun. The bracketed letter counts as part of the text.",
+     "definitionFit": "Both words mean a kind or category of thing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Type"
+    }
    }
   },
   {
@@ -248,14 +276,47 @@
    },
    "length": 7,
    "clue": {
-    "text": "Burn like car without wife?",
+    "text": "Burn like tar without wife?",
     "enumeration": "7"
    },
    "solution": "CREMATE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Burn like car without wife?': the answer looks like crewmate less W, but no reading of 'like car' gives CREWMATE, so a word seems misread in the OCR.",
-    "clue": "Burn like car without wife?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Burn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 14,
+       "note": "without means lacking, so a letter is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "like tar",
+       "at": 5,
+       "gives": "CREWMATE",
+       "note": "a tar is a sailor, and another sailor in the same ship is a fellow like him"
+      },
+      {
+       "gives": "W"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something burns as fiercely as pitch, and a wife is missing.",
+     "walkthrough": "'Tar' suggests the black sticky stuff that burns; it is the old nickname for a sailor.",
+     "definitionFit": "Disposing of a body by fire means reducing it to ashes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tar"
+    }
    }
   },
   {

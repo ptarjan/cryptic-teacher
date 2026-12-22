@@ -34,7 +34,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1462,14 +1463,65 @@
    },
    "length": 7,
    "clue": {
-    "text": "Fit in most of tense",
+    "text": "Fit in most of tense scene",
     "enumeration": "7"
    },
    "solution": "TABLEAU",
-   "annotationWithheld": {
-    "why": "Held as 'Fit in most of tense (7)': ABLE (fit) in TAU(t) (tense, mostly) gives TABLEAU, but no word is left to define it, so the OCR seems to have lost the definition.",
-    "clue": "Fit in most of tense",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "scene",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 4,
+       "note": "in says that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "most of",
+         "at": 7,
+         "note": "most of a word is all but its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tense",
+         "at": 15,
+         "gives": "TAUT",
+         "note": "taut means stretched tight or tense"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      },
+      {
+       "words": "Fit",
+       "at": 0,
+       "gives": "ABLE",
+       "note": "able means fit or capable, as in able seaman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone slots into nearly all of a nerve-racking episode of a drama.",
+     "walkthrough": "'Tense scene' looks like one phrase; split it. 'Fit in' does the same, with 'Fit' an adjective.",
+     "definitionFit": "It is a picture posed on stage by silent, motionless people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fit"
+    }
    }
   },
   {

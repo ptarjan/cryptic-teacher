@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -653,10 +654,51 @@
     "enumeration": "4"
    },
    "solution": "EXAM",
-   "annotationWithheld": {
-    "why": "'Test returned, marks cut' (4) as held: EXAM reversed is MAXE, and no word for 'marks' cut short gives MAXE; the OCR text seems to misread a word and no source gives the printed clue.",
-    "clue": "Test returned, marks cut",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Test",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returned",
+       "at": 5,
+       "note": "returned means sent back, so the letters it governs are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "marks",
+         "at": 15,
+         "gives": "M",
+         "note": "M is the abbreviation for marks, the old German currency"
+        },
+        {
+         "words": "cut",
+         "at": 21,
+         "gives": "AXE",
+         "note": "to axe something, such as a job or a budget, is to cut it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A school paper has come back to the pupil with a lower score than expected.",
+     "walkthrough": "'Marks' and 'cut' look like a poor score, but they are two separate pieces, and the turnaround covers both together.",
+     "definitionFit": "Both words name a formal assessment of what a candidate knows."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "marks"
+    }
    }
   },
   {
@@ -1197,15 +1239,55 @@
    },
    "length": 7,
    "clue": {
-    "text": "Declare, putting England",
+    "text": "Declare, putting England in — one strikes back",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "AVENGER",
-   "annotationWithheld": {
-    "why": "'Declare, putting England (7)' as held is cut short: AVER around ENG fits, but the clue holds no insertion indicator and no definition, and no source gives the rest.",
-    "clue": "Declare, putting England",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one strikes back",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "putting",
+       "at": 9,
+       "note": "putting something somewhere means placing it, here together with the word that says where"
+      },
+      {
+       "text": "in",
+       "at": 25,
+       "note": "in says that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Declare",
+       "at": 0,
+       "gives": "AVER",
+       "note": "to aver is to state something firmly"
+      },
+      {
+       "words": "England",
+       "at": 17,
+       "gives": "ENG"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricket captain closes the innings and sends England in to bat, and someone hits back.",
+     "walkthrough": "In cricket, to declare is to end your side's innings by choice, which makes 'putting England in' sound like the next move of the match.",
+     "definitionFit": "Someone who takes revenge hits back at whoever did the wrong."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Declare"
+    }
    }
   },
   {

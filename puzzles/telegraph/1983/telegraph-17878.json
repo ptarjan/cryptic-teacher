@@ -93,7 +93,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -724,14 +725,50 @@
    },
    "length": 4,
    "clue": {
-    "text": "Point about which Mr stone is enthusiastic",
+    "text": "Point about which Mr Livingstone is enthusiastic",
     "enumeration": "4"
    },
    "solution": "KEEN",
-   "annotationWithheld": {
-    "why": "Held as 'Point about which Mr stone is enthusiastic': the OCR seems to have lost 'Living' from 'Mr Livingstone' (KEN about E), and no scan is available to confirm the missing letters.",
-    "clue": "Point about which Mr stone is enthusiastic",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "enthusiastic",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about which",
+       "at": 6,
+       "note": "about can mean surrounding, so the first thing named has the next wrapped round it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mr Livingstone",
+       "at": 18,
+       "gives": "KEN",
+       "note": "Ken Livingstone was the Labour politician who led the Greater London Council when this puzzle appeared in 1983"
+      },
+      {
+       "words": "Point",
+       "at": 0,
+       "gives": "E",
+       "note": "a point of the compass, here E for east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician feels strongly about one item in the debate.",
+     "walkthrough": "'About which' looks like the subject of his enthusiasm, but it tells you where he goes.",
+     "definitionFit": "Someone eager is full of interest in what they are doing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {

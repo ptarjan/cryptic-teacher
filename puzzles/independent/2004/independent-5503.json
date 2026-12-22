@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -809,10 +810,72 @@
     "enumeration": "9"
    },
    "solution": "LIBERTINE",
-   "annotationWithheld": {
-    "why": "Clue as held, 'I bed endlessly in succession', has no definition and no parse to LIBERTINE (LINE around BERTI suggests a garbled 'Bertie endlessly'); OCR damage beyond 3 letters",
-    "clue": "I bed endlessly in succession",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I bed endlessly in succession",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in says that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "succession",
+       "at": 19,
+       "gives": "LINE",
+       "note": "a line is a series of people or things following one another"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "I",
+         "at": 0
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "endlessly",
+           "at": 6,
+           "note": "endlessly means without an end, so the last letter goes"
+          }
+         ],
+         "parts": [
+          {
+           "words": "bed",
+           "at": 2,
+           "gives": "BERTH",
+           "note": "a berth is a bed on a ship or train"
+          },
+          {
+           "gives": "H"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A tireless seducer boasts of one conquest after another.",
+     "walkthrough": "The whole clue does both jobs: it is a boast that describes the speaker, and it also spells him out.",
+     "definitionFit": "Someone who takes one lover after another leads a life free of moral restraint."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bed"
+    }
    }
   },
   {

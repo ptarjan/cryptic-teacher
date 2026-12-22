@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -888,15 +889,31 @@
    },
    "length": 4,
    "clue": {
-    "text": "to support the 2 remainder",
+    "text": "… to support the remainder",
     "enumeration": "4"
    },
    "solution": "REST",
-   "annotationWithheld": {
-    "why": "The clue as held, 'to support the 2 remainder', has lost its opening words and has a stray '2': 'remainder' defines REST, but the other definition is cut short and no page image or reprint supplies it",
-    "clue": "to support the 2 remainder",
-    "answer": "REST",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to support",
+      "at": 2,
+      "meaning": "to prop or lean something on a surface, as with a ladder against a wall"
+     },
+     {
+      "text": "remainder",
+      "at": 17,
+      "meaning": "what is left over once part has been taken away"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The dots only tie this clue to the one before it in the paper; they play no part in the answer.",
+     "definitionFit": "You can prop your elbows on a table, and what is left over is all the others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "support"
+    }
    }
   },
   {

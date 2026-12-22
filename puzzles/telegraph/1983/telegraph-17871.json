@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -798,7 +799,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "First man's beer should come 6 from the tap",
+    "text": "First man's beer should come from the tap",
     "enumeration": "5,3",
     "separators": [
      {
@@ -808,10 +809,41 @@
     ]
    },
    "solution": "ADAMSALE",
-   "annotationWithheld": {
-    "why": "Clue held as 'First man's beer should come 6 from the tap': a stray '6' sits inside the definition, and no scan crop is available to read it off",
-    "clue": "First man's beer should come 6 from the tap",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "should come from the tap",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "First man's",
+       "at": 0,
+       "gives": "ADAMS",
+       "note": "in the Bible Adam was the first man, here in the possessive"
+      },
+      {
+       "words": "beer",
+       "at": 12,
+       "gives": "ALE",
+       "note": "ale is a kind of beer"
+      }
+     ]
+    },
+    "spelling": "ADAM'S ALE",
+    "explanation": {
+     "surface": "Whoever is first to the bar ought to be given draught beer.",
+     "walkthrough": "'From the tap' suggests a pub's draught beer, but this tap is over the kitchen sink.",
+     "definitionFit": "It is an old humorous name for water, the only drink available in Eden."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tap"
+    }
    }
   },
   {
@@ -979,14 +1011,51 @@
    },
    "length": 6,
    "clue": {
-    "text": "Gets washed up before the p morning flies",
+    "text": "Gets washed up before the morning flies",
     "enumeration": "6"
    },
    "solution": "JETSAM",
-   "annotationWithheld": {
-    "why": "Clue held as 'Gets washed up before the p morning flies': a stray 'p' sits inside the run 'the morning' (AM), and no scan crop is available to read it off",
-    "clue": "Gets washed up before the p morning flies",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gets washed up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 15,
+       "note": "before puts one piece ahead of the other in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "flies",
+       "at": 34,
+       "gives": "JETS",
+       "note": "jets can be a verb meaning travels by plane"
+      },
+      {
+       "words": "the morning",
+       "at": 22,
+       "gives": "AM",
+       "note": "am, from the Latin ante meridiem, marks the hours of the morning"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone cleans up early, with the insects of the new day still to come.",
+     "walkthrough": "'Morning flies' reads like insects at breakfast, and 'washed up' like a chore at the sink; the washing is done by the sea.",
+     "definitionFit": "Goods thrown overboard from a ship are carried ashore by the tide."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "flies"
+    }
    }
   },
   {
