@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -319,15 +320,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "Let's rag",
+    "text": "Let's rag (anag.)",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "LARGEST",
-   "annotationWithheld": {
-    "why": "Held as 'Let's rag (7)': no definition and no anagram indicator; the clue was probably 'Let's rag (anag.)' with the label lost in OCR, and no reprint was found",
-    "clue": "Let's rag",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "anag. is short for anagram, the setter's plain label for letters to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Let's rag",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Early Times puzzles sometimes gave only an anagram and its label, with no definition."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -548,15 +569,40 @@
    },
    "length": 4,
    "clue": {
-    "text": "Extremes of",
+    "text": "Extremes of 10",
     "enumeration": "4",
     "countFrom": "grid"
    },
    "solution": "SUNG",
-   "annotationWithheld": {
-    "why": "Held as 'Extremes of (4)': the clue is cut short after 'of' and no reprint or search gives the rest",
-    "clue": "Extremes of",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Extremes of",
+       "at": 0,
+       "note": "the extremes are the two ends, so everything between them is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "10",
+       "at": 12,
+       "gives": "SUPERSEDING",
+       "note": "10 stands for the solution at 10 down, itself an anagram clue"
+      },
+      {
+       "gives": "PERSEDI"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The number is a cross-reference to 10 down. Two letters are kept at each end, and no word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {

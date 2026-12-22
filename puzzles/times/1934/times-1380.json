@@ -60,7 +60,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1079,14 +1080,43 @@
    },
    "length": 4,
    "clue": {
-    "text": "Found in a bar",
+    "text": "Found in a barn",
     "enumeration": "4"
    },
    "solution": "BRAN",
-   "annotationWithheld": {
-    "why": "'Found in a bar': nothing in the clue as held gives BRAN; the print may have read 'barn', an anagram of the answer, but no scan shows it and there is no indicator",
-    "clue": "Found in a bar",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Found in a barn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Found in",
+       "at": 0,
+       "note": "what is found in a word can be made from its letters, so they are taken in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "barn",
+       "at": 11
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Something is stored in a farm building.",
+     "walkthrough": "The whole clue does both jobs: it says where the stuff may be kept, and it says whose letters to use.",
+     "definitionFit": "Husks of milled grain, used as animal feed, may well be stored in a farm building."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Found"
+    }
    }
   },
   {
