@@ -179,4 +179,13 @@ done, ref = M.mend_puzzle(p, annotated=True, queued=queued)
 check("an annotation quoting the cut text is refused, not queued", not done and not queued and "annotation" in ref["6d"]
       and p["entries"][0]["clue"]["text"].endswith("Irish poems"))
 
+# a correction row that printed the uncut clue moves with the mend, or goes when the mend is the text first served
+OLD, NEW = "The ones below are of older design. Cuts out certain duties, perhaps.", "The ones below are of older design."
+rows = M.moved_rows("p-1", {"4-down": OLD, "5-down": "Same"}, {"4-down": NEW, "5-down": "Same"},
+                    {"p-1/4-down": ["The", OLD, "why"], "p-1/5-down": ["Sane", "Same", "why"], "p-2/4-down": ["The", OLD, "why"]})
+check("the row of a clue cut here prints the clue as mended, and no other row moves",
+      rows == {"p-1/4-down": ["The", NEW, "why" + M.ROW_CUT]})
+check("a row whose served text the mend gives back is dropped",
+      M.moved_rows("p-1", {"4-down": OLD}, {"4-down": NEW}, {"p-1/4-down": [NEW, OLD, "why"]}) == {"p-1/4-down": None})
+
 raise SystemExit(1 if fails else 0)

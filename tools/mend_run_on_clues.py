@@ -594,6 +594,32 @@ def mend_puzzle(puzzle, annotated=False, skipped=None, queued=None):
     return done, refused
 
 
+def _texts(puzzle):
+    from groups import entry_id
+    return {entry_id(e): e["clue"].get("text") or "" for e in puzzle.get("entries") or ()
+            if isinstance(e.get("clue"), dict)}
+
+
+#: Added to the evidence of a correction row whose printed clue a mend here cut.
+ROW_CUT = "; then another light's whole clue was cut out of that reading (tools/mend_run_on_clues.py)"
+
+
+def moved_rows(pid, before, after, held):
+    """The source_clue_wrong rows of `held` that printed a clue this mend cut, as sharded_table.update takes them:
+    each now prints the clue as mended, or is dropped (None) when that is the text first served. A row left alone
+    would name a clue the file no longer holds (nation-1253 4-down, 22 Dec 2026)."""
+    from validate_committed import clue_words, count_off
+    changed = {}
+    for eid, text in after.items():
+        was, row = before.get(eid), held.get(f"{pid}/{eid}")
+        if was == text or not row or clue_words(count_off(row[1])) != clue_words(count_off(was)):
+            continue
+        served, _, why = row
+        same = clue_words(count_off(served)) == clue_words(count_off(text))
+        changed[f"{pid}/{eid}"] = None if same else [served, text, why + ROW_CUT]
+    return changed
+
+
 def mend_file(path, write=False, annotated=False, queued=None, skipped=None):
     """(done, refused) for the puzzle file at `path`, rewritten when `write` and anything was mended. See
     mend_puzzle for `annotated`, `queued` and `skipped`."""
@@ -601,10 +627,15 @@ def mend_file(path, write=False, annotated=False, queued=None, skipped=None):
     import json_merge
     path = Path(path)
     puzzle = json.loads(path.read_text(encoding="utf-8"))
+    before = _texts(puzzle)
     done, refused = mend_puzzle(puzzle, annotated, skipped, queued)
     if done and write:
         json_merge.save_puzzle(path, puzzle)
         fetch_puzzle.write_shim(path, puzzle)
+        import sharded_table
+        rows = moved_rows(path.stem, before, _texts(puzzle), sharded_table.load("source_clue_wrong"))
+        if rows:
+            sharded_table.update("source_clue_wrong", rows)
     return done, refused
 
 
