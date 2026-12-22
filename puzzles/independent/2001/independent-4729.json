@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -173,14 +174,70 @@
    },
    "length": 8,
    "clue": {
-    "text": "Second drinks set up.",
+    "text": "Second drinks set up, including our bitter kind",
     "enumeration": "8"
    },
    "solution": "SOURPUSS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Second drinks set up. (8)': no definition survives and no parse of these words gives SOURPUSS; the clue looks cut short in the OCR feed",
-    "clue": "Second drinks set up.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bitter kind",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "including",
+       "at": 22,
+       "note": "including means containing, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "set up",
+         "at": 14,
+         "note": "in a down entry, set up means written from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "Second",
+           "at": 0,
+           "gives": "S"
+          },
+          {
+           "words": "drinks",
+           "at": 7,
+           "gives": "SUPS",
+           "note": "sups means drinks in small mouthfuls"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "our",
+       "at": 32
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Another round is bought, and it includes our favourite beer.",
+     "walkthrough": "'Bitter' looks like the British beer, following 'drinks', but it describes a person's temperament.",
+     "definitionFit": "A habitually sullen, grumpy person is of a bitter kind."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "bitter"
+    }
    }
   },
   {
@@ -328,9 +385,9 @@
    },
    "solution": "PHILANDER",
    "annotationWithheld": {
-    "why": "Clue held as 'Toy Greek character, forerunner of Punch? (9)': PHI is the Greek character and 'Toy' the definition, but no sound sense of 'forerunner of Punch' gives LANDER, so the clue may be garbled",
+    "why": "Scan reads the same as held: 'Toy Greek character, forerunner of Punch?'. 'Toy' defines the answer and 'Greek character' gives PHI, but no sense of 'forerunner of Punch' that gives LANDER could be found, in the words or by a web search.",
     "clue": "Toy Greek character, forerunner of Punch?",
-    "recheck": "the page scan is now shown"
+    "answer": "PHILANDER"
    }
   },
   {
@@ -1223,10 +1280,40 @@
     "enumeration": "4"
    },
    "solution": "SPIT",
-   "annotationWithheld": {
-    "why": "Clue held as 'Metal rod with rounded ends (4)': 'Metal rod' defines SPIT but no reading of 'with rounded ends' gives letters or a second sense, so the clue looks garbled in the OCR feed",
-    "clue": "Metal rod with rounded ends",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Metal rod",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "rounded",
+       "at": 15,
+       "note": "rounded can mean turned round, so the letters run the other way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ends",
+       "at": 23,
+       "gives": "TIPS",
+       "note": "tips are the ends of things"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bar of metal has had its ends smoothed off.",
+     "walkthrough": "'Rounded ends' looks like a description of the rod's shape, but 'rounded' is something done to a word for 'ends'.",
+     "definitionFit": "Meat is roasted over a fire on this pointed bar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rounded"
+    }
    }
   },
   {

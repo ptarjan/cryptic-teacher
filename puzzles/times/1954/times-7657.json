@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -238,9 +239,9 @@
    },
    "solution": "PLENTY",
    "annotationWithheld": {
-    "why": "Held as \"Quite enough, though it's a fast -inside\": 'a fast' gives LENT and 'inside' puts it within the answer, but no clue word gives the outer letters P and Y. Either the setter left them unclued or the OCR lost a word at the stray dash; there is no scan, and a web search of the exact text found no other print.",
+    "why": "Scan reads the same as held: 'Quite enough, though it's a fast inside'. 'A fast' gives LENT and 'inside' places it within the answer, but the setter gives no clue word for the outer letters P and Y, so no complete parse exists.",
     "clue": "Quite enough, though it's a fast -inside",
-    "recheck": "the page scan is now shown"
+    "answer": "PLENTY"
    }
   },
   {
@@ -1281,9 +1282,38 @@
     "enumeration": "5"
    },
    "solution": "IONIA",
-   "annotationWithheld": {
-    "why": "Clue held as 'I may be found in Columba's 3 down (5)': I inside IONA (Columba's isle) gives the letters, but no word defines the answer",
-    "clue": "I may be found in Columba's 3 down"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "may be found in",
+       "at": 2,
+       "note": "something found in a place lies within it, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Columba's 3 down",
+       "at": 18,
+       "gives": "IONA",
+       "note": "3 down is the Scottish island where St Columba founded his monastery"
+      },
+      {
+       "words": "I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker may be tracked down at a place linked with St Columba.",
+     "walkthrough": "'I' is only a letter here, not a person. The clue leads to another entry in the grid and gives no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "I"
+    }
    }
   },
   {
