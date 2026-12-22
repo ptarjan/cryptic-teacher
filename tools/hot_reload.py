@@ -23,11 +23,15 @@ CT_RELOAD_GRACE (1200s) caps how long a queue that cannot hand its units over
 left deferred, never a failure).
 """
 import ast
+import hashlib
 import os
 import re
 import subprocess
+import sys
 import threading
 from pathlib import Path
+
+import code_facts
 
 #: The exit status of a queue that ended to be reloaded (EX_TEMPFAIL).
 RELOAD_RC = 75
@@ -54,27 +58,53 @@ def code_changed(paths):
 _SCRIPT = re.compile(r"(?:[\w.-]*/)?(\w+\.(?:py|sh|js))")
 
 
-_SOURCES = {}  # path -> ((mtime_ns, size), {what: answer}): each file version is read, parsed and walked once, however many closures ask
+_SOURCES = {}  # path -> ((mtime_ns, size), {what: answer}): each file version is read once, however many closures ask
 
 
-def _derived(path, what, make):
-    """`make(text, tree)` for the file at `path` (tree: its ast, None for a syntax error or a
-    non-python file), kept until its mtime or size moves; OSError when it cannot be read. The reach
-    of the whole tools/ tree is asked for several times in a run (each reload check, each closure),
-    and parsing and walking every module each time was most of its cost."""
+def _derived(path, what):
+    """What the file at `path` "needs" (_needs_of) or "imports" (_imports_of), kept until its mtime or size moves;
+    OSError when it cannot be read. A .py's two answers are also kept on disk beside its code facts, by its bytes
+    and the code below that reads them: parsing the ~250 modules a queue reaches was 6-9 s of every process that
+    asked (2026-12-22), and most of test_edition_queue.py's CPU."""
     st = path.stat()
     stamp = (st.st_mtime_ns, st.st_size)
     hit = _SOURCES.get(path)
     if hit is None or hit[0] != stamp:
-        hit = _SOURCES[path] = (stamp, {})
-    if what not in hit[1]:
-        text = path.read_text(encoding="utf-8", errors="replace")
+        hit = _SOURCES[path] = (stamp, _read_file(path.name, path.read_bytes()))
+    return hit[1][what]
+
+
+def _read_file(name, data):
+    """{"needs": _needs_of, "imports": _imports_of} of a file called `name` holding `data`."""
+    if not name.endswith(".py"):
+        return {"needs": _needs_of(name, _text(data), None), "imports": []}
+    key = hashlib.sha256(f"{name}\0{_made_by()}\0".encode() + data).hexdigest()
+    at = code_facts._dir() / f"hot-{name[:-3]}.{key[:32]}.z"
+    rec = code_facts._read(at, key)
+    if rec is None:
+        text = _text(data)
         try:
-            tree = ast.parse(text) if path.suffix == ".py" else None
+            tree = ast.parse(text)
         except SyntaxError:
             tree = None
-        hit[1][what] = make(text, tree)
-    return hit[1][what]
+        rec = {"key": key, "needs": sorted(_needs_of(name, text, tree)), "imports": _imports_of(tree)}
+        code_facts._write(at, rec)
+    return {"needs": set(rec["needs"]), "imports": rec["imports"]}
+
+
+def _text(data):
+    return data.decode("utf-8", "replace").replace("\r\n", "\n").replace("\r", "\n")  # as read_text gives it
+
+
+def _made_by():
+    """A digest of the Python running this and of the code that makes a file's two answers."""
+    if not _MADE_BY:
+        made = [sys.version, _SCRIPT.pattern] + [code_facts._digest_code(f.__code__) for f in (_needs_of, _imports_of, _read_file)]
+        _MADE_BY.append(hashlib.sha256("\n".join(made).encode()).hexdigest())
+    return _MADE_BY[0]
+
+
+_MADE_BY = []
 
 
 def _needs_of(name, text, tree):
@@ -119,7 +149,7 @@ def _needs(tools, name, names):
     name in a module-level constant (importlib's FETCH_UNITS); in a .sh the shell scripts it runs or sources (comments dropped; the python a
     wrapper starts is not followed: queue_code's root is the queue); a .js has none."""
     try:
-        return _derived(tools / name, "needs", lambda text, tree: _needs_of(name, text, tree)) & names
+        return _derived(tools / name, "needs") & names
     except OSError:
         return set()
 
@@ -141,13 +171,13 @@ def import_reach(tools, root="edition_queue", exclude=()):
             continue
         seen.add(m)
         try:
-            todo += _derived(path, "imports", _imports_of)
+            todo += _derived(path, "imports")
         except OSError:
             continue
     return seen
 
 
-def _imports_of(text, tree):
+def _imports_of(tree):
     """The stems of every module `tree` imports, a function's lazy imports too."""
     out = []
     for node in ast.walk(tree) if tree is not None else ():

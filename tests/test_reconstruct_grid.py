@@ -276,6 +276,7 @@ if len(sys.argv) > 1 and sys.argv[1] == "2":  # module level: its worker pool pi
     from multiprocessing import Pool
     from pathlib import Path
 
+    import _solved  # CI keeps each search's answer by the solver's code and its arguments
     import reconstruct_grid as R
     from fetch_puzzle import read_puzzle_file, puzzle_files
 
@@ -313,8 +314,8 @@ if len(sys.argv) > 1 and sys.argv[1] == "2":  # module level: its worker pool pi
         """
         published = R.grid_of(puzzle)
         started = time.time()
-        found, info = R.reconstruct(spec, cols=cols, rows=rows, limit=40,
-                                    max_nodes=budget)
+        found, info = _solved.reconstruct(spec, cols=cols, rows=rows, limit=40,
+                                          max_nodes=budget)
         elapsed = time.time() - started
         why = ""
         if published in found:

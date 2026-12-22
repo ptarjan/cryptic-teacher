@@ -3,6 +3,7 @@
 # tar file each instead of an actions/cache glob over puzzles/.
 #
 #   bash tools/cache_tar.sh pack pages|shims TAR   # before Save the ...
+#   bash tools/cache_tar.sh pack heads TAR         # the social cards' first bytes (tools/card_heads.py)
 #   bash tools/cache_tar.sh unpack TAR             # after Restore the ...
 #
 # Why: @actions/glob lists a directory with stack.push(...entries), one
@@ -23,7 +24,8 @@ set -euo pipefail
 cd "${CACHE_TAR_ROOT:-$(dirname "$0")/..}"  # CACHE_TAR_ROOT: tests/test_cache_tar.sh
 case "${1:-}" in
   pack)
-    [ $# -eq 3 ] || { echo "usage: $0 pack pages|shims TAR" >&2; exit 2; }
+    [ $# -eq 3 ] || { echo "usage: $0 pack pages|shims|heads TAR" >&2; exit 2; }
+    [ "$2" != heads ] || exec python3 tools/card_heads.py --keep "$3"
     case "$2" in
       pages)  # every page puzzles/<dir>/index.html and the page cache's keys
         list() {
@@ -37,7 +39,7 @@ case "${1:-}" in
           find puzzles -maxdepth 1 -type f \( -name '*.js' -o -name '*.js.gz' \
             -o -name shims.gz.json -o -name shims.md5.json \) -print0
         } ;;
-      *) echo "$0: pack what? pages or shims, not '$2'" >&2; exit 2 ;;
+      *) echo "$0: pack what? pages, shims or heads, not '$2'" >&2; exit 2 ;;
     esac
     tmp="$3.$$.tmp"
     list | tar --null -cf - -T - | zstd -q -T0 -f -o "$tmp"
@@ -54,5 +56,5 @@ case "${1:-}" in
     rm -f "$2"   # not shipped, and ~200MB of disk
     echo "cache_tar: $n file(s) from $2"
     ;;
-  *) echo "usage: $0 pack pages|shims TAR | unpack TAR" >&2; exit 2 ;;
+  *) echo "usage: $0 pack pages|shims|heads TAR | unpack TAR" >&2; exit 2 ;;
 esac

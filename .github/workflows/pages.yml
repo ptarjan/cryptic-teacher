@@ -434,6 +434,16 @@ jobs:
           CB_PACK: shims
           CB_PATH: .shim-cache.tar
         run: bash tools/cache_bg.sh bg save shims
+      # The cards' first bytes, which the test run reads (tools/card_heads.py), saved with the cards and
+      # under their key: it fetches the 2.2 GB itself when it finds a set without them.
+      - name: Keep the heads of the social cards
+        if: ${{ fromJSON(steps.cards_drawn.outputs.drawn || '0') >= 25 || fromJSON(steps.cards_drawn.outputs.pruned || '0') >= 500 }}
+        env:
+          CB_KEY: og-heads-og-all-${{ github.sha }}
+          CB_GATE: "1"
+          CB_PACK: heads
+          CB_PATH: .card-heads.tar
+        run: bash tools/cache_bg.sh bg save heads
       # Only when this run drew 25 cards or more: the cache is 1.5GB and its upload
       # ~80s of the build slot, while a store lacking fewer costs the next run
       # under 25s of drawing (tests/test_pages_save_bars.py). Or when it deleted

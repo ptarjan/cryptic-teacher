@@ -73,6 +73,18 @@ check("a changed deps() value re-parses that row alone", run(), ([0, 9, 2], ["c-
 key = code_reach.key
 code_reach.key = lambda *a, **k: "other code"
 check("a changed code key re-parses every file", run(), ([0, 9, 2], ["a-1", "b-2", "c-3"]))
+# A store of CI's own names its rows' code beside itself, for the key the workflow saves it under.
+scratch, row_cache.STORE = row_cache.STORE, None
+os.environ[row_cache.STORE_ENV] = str(tmp / "ci" / "judged.sqlite")
+noted = []
+for code_reach.key in (lambda *a, **k: "one code", lambda *a, **k: "other code", lambda *a, **k: "one code"):
+    run()
+    noted.append((tmp / "ci" / "judged.sqlite.key").read_text())
+check("the store's .key is 40 hex digits", [len(k) for k in noted if int(k, 16)], [40, 40, 40])
+check("the .key moves with the code and comes back with it", (noted[0] == noted[2], noted[0] == noted[1]), (True, False))
+del os.environ[row_cache.STORE_ENV]
+row_cache.STORE = scratch
+code_reach.key = lambda *a, **k: "other code"
 code_reach.key = key
 check("back on the first code, its rows are still stored", run(), ([0, 9, 2], []))
 

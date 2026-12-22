@@ -70,7 +70,7 @@ from pathlib import Path
 import _path  # puts tools/ on sys.path
 import grid_verdict
 from light_spec import build_spec
-from reconstruct_grid import reconstruct
+from _solved import reconstruct  # reconstruct_grid's, its answers kept between CI runs
 from groups import entry_id
 
 CONTROL = json.loads(Path("tools/data/penguin5_control.json").read_text())

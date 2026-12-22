@@ -183,12 +183,17 @@ jobs:
           if [ "${#fails[@]}" -gt 0 ]; then
             echo "FAILED: ${#fails[@]}"; printf '  - %s\n' "${fails[@]}"; exit 1
           fi
-      # One save an hour of each store, or when the check's code moves (a save whose key is taken is skipped): a save
+      # One save an hour of each store, or when the code its rows are keyed by moves (row_cache._note_code; a save
+      # whose key is taken is skipped, and the pushes after it then made every row again, 265 s each): a save
       # per commit filled the repo's 10GB of caches and GitHub evicted the deploy's git store (three times on 2026-12-10).
       - name: Name the hour for the cache
         id: hour
         if: ${{ always() }}
-        run: echo "hour=$(date -u +%Y%m%d%H)" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "hour=$(date -u +%Y%m%d%H)" >> "$GITHUB_OUTPUT"
+          for store in judged schema; do
+            echo "$store=$(cat ~/.cache/cryptic-teacher/$store-rows.sqlite.key 2>/dev/null || true)" >> "$GITHUB_OUTPUT"
+          done
       # always(), not !cancelled(): a timeout counts as cancelled, and a cut-off run's partial cache still saves the
       # next run the rows it read. prune_caches.family cuts a key at its hash, so each is one family.
       - name: Save the cross-puzzle facts
@@ -196,21 +201,21 @@ jobs:
         uses: actions/cache/save@v5
         with:
           path: ~/.cache/cryptic-teacher/integrity-rows-*.sqlite*
-          key: integrity-facts-g-${{ hashFiles('tools/puzzle_integrity.py') }}-${{ steps.hour.outputs.hour }}
+          key: integrity-facts-g-${{ hashFiles('tools/puzzle_integrity.py', 'tools/clue_index.py', 'tools/series.py') }}-${{ steps.hour.outputs.hour }}
       - name: Save each puzzle's findings
-        if: ${{ always() && github.event_name == 'push' && github.ref == 'refs/heads/master' }}
+        if: ${{ always() && steps.hour.outputs.judged != '' && github.event_name == 'push' && github.ref == 'refs/heads/master' }}
         uses: actions/cache/save@v5
         with:
           path: ~/.cache/cryptic-teacher/judged-rows.sqlite*
-          key: judged-rows-g-${{ hashFiles('tools/puzzle_integrity.py') }}-${{ steps.hour.outputs.hour }}
+          key: judged-rows-g-${{ steps.hour.outputs.judged }}-${{ steps.hour.outputs.hour }}
       - name: Save the schema verdicts
-        if: ${{ always() && github.event_name == 'push' && github.ref == 'refs/heads/master' }}
+        if: ${{ always() && steps.hour.outputs.schema != '' && github.event_name == 'push' && github.ref == 'refs/heads/master' }}
         uses: actions/cache/save@v5
         with:
           path: ~/.cache/cryptic-teacher/schema-rows.sqlite*
-          key: schema-rows-g-${{ hashFiles('tools/puzzle_schema.py', 'tools/annotation.py', 'tools/data/puzzle.schema.json') }}-${{ steps.hour.outputs.hour }}
-      # The heads of the social cards, for the pages job (tools/card_heads.py says why): made once
-      # for each set of cards the deploy saves. Here because this job is the shortest.
+          key: schema-rows-g-${{ steps.hour.outputs.schema }}-${{ steps.hour.outputs.hour }}
+      # The heads of the social cards, for the pages job (tools/card_heads.py says why). The deploy saves
+      # them with the cards; made here only for a set it saved without them (its bad card, a lost save).
       - name: Find the newest social cards
         id: cards
         uses: actions/cache/restore@v5
@@ -386,7 +391,7 @@ jobs:
           restore rows row-cache $'.git/ct-rows.sqlite*\n~/.cache/cryptic-teacher/code_reach'
           CT_SHIMS_JS_ONLY=1 restore shims puzzle-shims .shim-cache.tar 1
           # A page's key says whether its social card is on disk, and test_og_tags reads the card's
-          # size: the first bytes of each, which the `generated` job keeps (tools/card_heads.py). The
+          # size: the first bytes of each, which the deploy keeps (tools/card_heads.py). The
           # 2.2 GB of cards beside the index filled the memory, and the files it was reading fell out
           # of it: 150 s, not 30. Without the heads (evicted) the cards themselves come.
           restore heads og-heads .card-heads.tar 1
@@ -473,6 +478,10 @@ jobs:
           restore clue clue-index '~/.cache/cryptic-teacher/clue-keys-*.sqlite*'
           restore answers answer-lists $'.git/ct-corpus-answers.*\n.git/ct-filed-answers.*'
           restore formulas formula-passes '~/.cache/cryptic-teacher/formula-passes.json'
+          # What the scripts ask of each tools/ file (tools/code_facts.py), by its bytes: the deploy's store,
+          # restored with the rows, holds only the modules a build reaches, and each queue process parsed the rest.
+          # And the grid solver's answers to the grids the tests give it every time (tests/_solved.py).
+          restore facts test-facts $'~/.cache/cryptic-teacher/code_reach/files\n~/.cache/cryptic-teacher/solved'
           echo "ACTIONS_RUNTIME_TOKEN=" >> "$GITHUB_ENV"
       - *smoke-setup
       - name: Run this shard of the test scripts
@@ -481,9 +490,9 @@ jobs:
           SHARDS: ${{ strategy.job-total }}
         run: |
           # The shims are the index build's to wait for; the scripts beside it read the others.
-          bash tools/cache_bg.sh wait restore rows clue answers formulas
+          bash tools/cache_bg.sh wait restore rows clue answers formulas facts
           touch "$RUNNER_TEMP/restored"
-          export CT_FORMULA_PASSES="$HOME/.cache/cryptic-teacher/formula-passes.json"
+          export CT_FORMULA_PASSES="$HOME/.cache/cryptic-teacher/formula-passes.json" CT_SOLVED="$HOME/.cache/cryptic-teacher/solved"
           # What tests/fast_tier.txt lists runs in fast-tests.yml, and the two readers of
           # the built pages in the smoke and pages jobs.
           fast=$(grep -v '^#' tests/fast_tier.txt | grep . || true)
@@ -515,7 +524,8 @@ jobs:
           newer() { [ -n "$(find "$@" -newer "$RUNNER_TEMP/restored" 2>/dev/null)" ] && echo true || echo false; }
           { echo "hour=$(date -u +%Y%m%d%H)"
             echo "answers=$(newer .git/ct-corpus-answers.pickle .git/ct-filed-answers.pickle)"
-            echo "formulas=$(newer ~/.cache/cryptic-teacher/formula-passes.json)"; } >> "$GITHUB_OUTPUT"
+            echo "formulas=$(newer ~/.cache/cryptic-teacher/formula-passes.json)"
+            echo "facts=$(newer ~/.cache/cryptic-teacher/code_reach/files ~/.cache/cryptic-teacher/solved -type f)"; } >> "$GITHUB_OUTPUT"
       - name: Save the answers the puzzle files hold
         if: ${{ always() && steps.made.outputs.answers == 'true' }}
         uses: actions/cache/save@v5
@@ -530,6 +540,14 @@ jobs:
         with:
           path: ~/.cache/cryptic-teacher/formula-passes.json
           key: formula-passes-${{ steps.made.outputs.hour }}
+      - name: Save what the scripts asked of the code, and the grids they solved
+        if: ${{ always() && steps.made.outputs.facts == 'true' }}
+        uses: actions/cache/save@v5
+        with:
+          path: |
+            ~/.cache/cryptic-teacher/code_reach/files
+            ~/.cache/cryptic-teacher/solved
+          key: test-facts-${{ steps.made.outputs.hour }}
 
   # The single check that means the suite is green, with a result of its own on every run, red or green:
   # the red-CI alarm is cleared by this job succeeding, so skipping it on a green run to save its runner

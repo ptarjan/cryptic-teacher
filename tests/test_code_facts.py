@@ -279,5 +279,25 @@ for (m, r, _), a, b in zip(KEYS, off, on):
 mine = {"code_facts", "plan_saved", "plan_verdicts"}
 check("no key reaches the module that keeps the facts", set(), {k for a in off for k in a if k[0] in mine})
 
+# --- what the queue's reload watcher reads of each file (hot_reload._read_file), kept in the same folder
+import hot_reload
+
+src = {"a.py": b'import os, helper\nX = {"m": "table"}\ndef f():\n    """Runs doc.sh."""\n    import lazy\n    run(["bash", "x/go.sh"])\n',
+       "bad.py": b"def (:\n", "w.sh": b"# old.sh\nbash next.sh\n"}
+code_reach.STORE = tmp / "hot"
+want = {"a.py": ({"os.py", "helper.py", "m.py", "table.py", "go.sh"}, {"os", "helper", "lazy"}), "bad.py": (set(), set()),
+        "w.sh": ({"next.sh"}, set())}
+for when in ("made", "kept"):
+    if when == "kept":
+        hot_reload._needs_of, real = None, hot_reload._needs_of  # a kept answer parses nothing (a .sh has no record)
+    got = {n: hot_reload._read_file(n, b) for n, b in src.items() if when == "made" or n.endswith(".py")}
+    check(f"what each file needs and imports, {when}", {n: want[n] for n in got},
+          {n: (r["needs"], set(r["imports"])) for n, r in got.items()})
+hot_reload._needs_of = real
+check("an edited file is read afresh", {"other.py"}, hot_reload._read_file("a.py", b"import other\n")["needs"])
+for rec in (tmp / "hot" / "files").glob("hot-a.*.z"):
+    rec.write_bytes(rec.read_bytes()[:40])
+check("a cut-off record is made again", want["a.py"][0], hot_reload._read_file("a.py", src["a.py"])["needs"])
+
 print("test_code_facts: " + ("failed" if fails else "all passed"))
 sys.exit(1 if fails else 0)

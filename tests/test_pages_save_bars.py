@@ -23,6 +23,14 @@ def test_no_cache_path_globs_the_puzzle_folder():
         assert not re.search(r"puzzles/.*\*", line), line
 
 
+def test_the_heads_are_saved_with_the_cards_and_under_their_key():
+    cut = lambda name: PAGES[PAGES.index(f"- name: {name}\n"):].split("- name:")[1]
+    heads, cards = cut("Keep the heads of the social cards"), cut("Save the social cards")
+    of = lambda what, step: re.search(what + r": (.+)\n", step).group(1)
+    assert of("if", heads) == of("if", cards)
+    assert of("CB_KEY", heads) == "og-heads-" + of("CB_KEY", cards)
+
+
 def test_the_cards_save_is_gated_on_the_drawn_count():
     step = PAGES[PAGES.index("- name: Save the social cards"):]
     cond = re.search(r"if: \$\{\{ (.*?) \}\}", step).group(1)

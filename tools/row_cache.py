@@ -93,6 +93,16 @@ def _store():
     return Path(out.stdout.strip()) / "ct-rows.sqlite"
 
 
+def _note_code(code):
+    """Beside a store named by STORE_ENV, `<store>.key`: the prefix every row of this map is stored under. The
+    workflow puts it in the name it saves the store as. Named by one source file's hash and the hour, a store
+    whose rows a change elsewhere had voided found its name taken, was not saved, and the next pushes of that
+    hour each made all ~111k rows again: 265 s, five runs of 2026-12-22."""
+    if STORE is None and os.environ.get(STORE_ENV):
+        path = _store()
+        path.with_name(path.name + ".key").write_text(hashlib.sha1(code.encode()).hexdigest())
+
+
 ROWS_TABLE = ("CREATE TABLE IF NOT EXISTS rows(key TEXT PRIMARY KEY, val BLOB, deps BLOB, used INTEGER)"
               " WITHOUT ROWID")
 
@@ -508,6 +518,7 @@ def cached_map(name, fn, paths, roots=(), salt="", deps=None, prepare=None, list
     try:
         conn = _open()
         code = code_for(name, fn.__name__, roots, salt)
+        _note_code(code)
         marks.append(("code key", time.monotonic()))
         if listed is None and is_viewed(name, {fn.__name__, *roots}):
             import puzzle_integrity  # read once, for the rows and for the view digests
