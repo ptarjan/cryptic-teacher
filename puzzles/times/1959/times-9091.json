@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -360,14 +361,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "… cut the seaside saint",
+    "text": "I cut the seaside saint",
     "enumeration": "5"
    },
    "solution": "IVIES",
-   "annotationWithheld": {
-    "why": "Clue held as '… cut the seaside saint' (5) for IVIES: the wordplay (ST IVES cut) gives IVES, and no word defines IVIES; the clue appears cut short.",
-    "clue": "… cut the seaside saint",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "cut",
+       "at": 2,
+       "note": "to cut something is to go into it, so one piece is set inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the seaside saint",
+       "at": 6,
+       "gives": "IVES",
+       "note": "St Ives is a seaside resort in Cornwall, so the saint is Ives"
+      },
+      {
+       "words": "I",
+       "at": 0,
+       "gives": "I",
+       "note": "the letter is taken just as it is printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone snubs a holy person at the coast.",
+     "walkthrough": "'Cut' suggests snubbing an acquaintance, but it means slicing into the word. The clue has no definition: the answer is a plural climbing plant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
    }
   },
   {
@@ -730,10 +761,40 @@
     "enumeration": "4"
    },
    "solution": "ERGO",
-   "annotationWithheld": {
-    "why": "Clue held as 'Hence the section changes' (4) for ERGO: 'Hence' defines ERGO, but no word yields letters that rearrange to ERGO ('section' does not), so the fodder looks misprinted.",
-    "clue": "Hence the section changes",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changes",
+       "at": 18,
+       "note": "something that changes takes a new form, so the letters here take up a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the section",
+       "at": 6,
+       "gives": "GORE",
+       "note": "a gore is a triangular section of cloth let into a skirt or sail"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A department is being altered as a consequence.",
+     "walkthrough": "The word to be rearranged is not printed: the solver first has to think of the dressmaker's name for a section of a skirt.",
+     "definitionFit": "Both are ways of saying 'therefore', one of them borrowed straight from Latin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "section"
+    }
    }
   },
   {
@@ -1017,9 +1078,52 @@
     "enumeration": "7"
    },
    "solution": "SHYSTER",
-   "annotationWithheld": {
-    "why": "Clue held as 'Hush, the oyster has lost nothing' (7) for SHYSTER: SH + (O)YSTER gives the letters, but no word defines SHYSTER.",
-    "clue": "Hush, the oyster has lost nothing"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Hush",
+       "at": 0,
+       "gives": "SH",
+       "note": "sh is a sound made to ask for quiet"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "has lost",
+         "at": 17,
+         "note": "losing something means no longer having it, so a letter is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the oyster",
+         "at": 6,
+         "gives": "OYSTER",
+         "note": "the shellfish is named outright, before any letter goes"
+        },
+        {
+         "words": "nothing",
+         "at": 26,
+         "gives": "O",
+         "note": "nothing is zero, written as the letter O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone whispers that a shellfish is none the worse.",
+     "walkthrough": "'Has lost nothing' sounds as if all is intact, but here 'nothing' is the very thing that goes. No word defines the answer, a dishonest lawyer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {
@@ -1152,9 +1256,59 @@
     "enumeration": "8"
    },
    "solution": "MINATORY",
-   "annotationWithheld": {
-    "why": "Clue held as 'Half a minute, there's a political personage following' (8) for MINATORY: MIN + A + TORY gives the letters, but no word defines MINATORY (threatening).",
-    "clue": "Half a minute, there's a political personage following"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "there's",
+       "at": 15,
+       "note": "there's announces that something else is present, so more pieces are added"
+      },
+      {
+       "text": "following",
+       "at": 45,
+       "note": "following means coming afterwards, so the later pieces go on the end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Half a",
+         "at": 0,
+         "note": "half of a word is three of its six letters, here the opening ones"
+        }
+       ],
+       "parts": [
+        {
+         "words": "minute",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 23
+      },
+      {
+       "words": "political personage",
+       "at": 25,
+       "gives": "TORY",
+       "note": "a Tory is a member of the UK Conservative Party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wait a moment, a politician is on our tail.",
+     "walkthrough": "'Half a minute' is an everyday way of saying 'wait', but here it is an instruction about the word itself. No word defines the answer, which means 'threatening'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "minute"
+    }
    }
   },
   {

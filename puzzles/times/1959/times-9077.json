@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1324,9 +1325,34 @@
     "enumeration": "4"
    },
    "solution": "MIMI",
-   "annotationWithheld": {
-    "why": "Twice the Arabian Nights (4): the clue as held gives MI twice (1001) but no word defining the answer",
-    "clue": "Twice the Arabian Nights"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "repeat",
+     "indicators": [
+      {
+       "text": "Twice",
+       "at": 0,
+       "note": "twice means two times over, so the same letters are written again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Arabian Nights",
+       "at": 6,
+       "gives": "MI",
+       "note": "the stories are also called The Thousand and One Nights, and 1001 in Roman numerals is M then I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has read Scheherazade's tales two times.",
+     "walkthrough": "The book's title matters here only for its number of nights. No word defines the answer, a girl's name best known from Puccini's opera La Bohème."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Nights"
+    }
    }
   },
   {
@@ -1488,10 +1514,40 @@
     "enumeration": "10"
    },
    "solution": "WINDLASSES",
-   "annotationWithheld": {
-    "why": "Tell the girls what fills the sails (10): WIND + LASSES is clear, but no clue word defines a winch; 'Tell' looks like a misread the scan cannot confirm",
-    "clue": "Tell the girls what fills the sails",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Tell",
+       "at": 0,
+       "note": "telling people something means speaking to them, so the thing said comes first and those addressed come after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "what fills the sails",
+       "at": 15,
+       "gives": "WIND",
+       "note": "moving air, or wind, fills a ship's sails"
+      },
+      {
+       "words": "the girls",
+       "at": 5,
+       "gives": "LASSES",
+       "note": "lasses is a northern and Scottish word for girls"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Explain to some young women how a boat is driven along.",
+     "walkthrough": "Picture a sailor calling out one word and then naming the girls it is meant for. No word defines the answer, a set of hauling machines."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tell"
+    }
    }
   }
  ]
