@@ -21,7 +21,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -949,14 +950,56 @@
    },
    "length": 7,
    "clue": {
-    "text": "Badly brought up in",
+    "text": "Badly brought up in a legal system",
     "enumeration": "7"
    },
    "solution": "COLLIDE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Badly brought up in'. ILL reversed (LLI) goes in CODE, but the words for CODE and the whole definition are missing: the clue is cut short.",
-    "clue": "Badly brought up in",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a legal system",
+       "at": 20,
+       "gives": "CODE",
+       "note": "a code is a systematic body of laws, such as the Napoleonic one"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "brought up",
+         "at": 6,
+         "note": "brought up means raised, so in a down entry the letters climb and are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Badly",
+         "at": 0,
+         "gives": "ILL",
+         "note": "ill can be an adverb meaning badly, as in 'ill-treated'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone had a poor childhood under the care of the courts.",
+     "walkthrough": "'Badly brought up' looks like one phrase about poor parenting; split it. No word defines the answer, a habit of early Times puzzles: the wordplay is the whole clue."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "brought"
+    }
    }
   },
   {

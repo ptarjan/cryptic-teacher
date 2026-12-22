@@ -48,7 +48,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -163,14 +164,76 @@
    },
    "length": 9,
    "clue": {
-    "text": "Money in stack, for rum",
+    "text": "Money in Ecuador, endless stack, for rum",
     "enumeration": "9"
    },
    "solution": "ECCENTRIC",
-   "annotationWithheld": {
-    "why": "'Money in stack, for rum' as held: 'rum' defines ECCENTRIC and 'money' can give CENT, but 'stack' gives no word for the remaining letters EC...RIC. A word may be lost or misread in the scan.",
-    "clue": "Money in stack, for rum",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rum",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Ecuador",
+         "at": 9,
+         "gives": "EC",
+         "note": "EC is the international country code for Ecuador"
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "endless",
+           "at": 18,
+           "note": "endless means without its end, so the last letter goes"
+          }
+         ],
+         "parts": [
+          {
+           "words": "stack",
+           "at": 26,
+           "gives": "RICK",
+           "note": "a rick is a stack of hay or straw"
+          },
+          {
+           "gives": "K"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "Money",
+       "at": 0,
+       "gives": "CENT",
+       "note": "a cent is a small coin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in South America has a bottomless pile of cash to spend on drink.",
+     "walkthrough": "'Rum' wants to be the drink; it is the old-fashioned British adjective meaning odd.",
+     "definitionFit": "Both words describe someone or something odd or peculiar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rum"
+    }
    }
   },
   {
