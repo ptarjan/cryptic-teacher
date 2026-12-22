@@ -26225,6 +26225,16 @@ def under_overhang(boxes, gbox, edge, tops):
     return (y, gx0 - 5) if len(over) >= crop_window.CUT else None
 
 
+def lattice_step(words, x, pitch):
+    """(x, n) of the under-grid column a `pitch` on from the one whose numbers stand at `x`: the left edge of the `words` standing
+    there (within 0.12 of the pitch) and how many do, or (x + pitch, 0). LATTICE_STEP: each column is sought from where the last
+    one's own numbers stand: a pitch taken from the first column's to the second's and multiplied out drifts past a column a few
+    px a step (Gale Sunday Times 1931-07-19: numbers at 1793, 2043, 2285, 2539, the pitch from 1780 to 2040 putting the third at
+    2300, outside the bins counted there, and no under-grid column was found)."""
+    at = [w[0] for w in words if abs(w[0] - (x + pitch)) <= 0.12 * pitch]
+    return (min(at), len(at)) if at else (x + pitch, 0)
+
+
 def under_edges(boxes, gbox, c1, width, lattice=False):
     """The edges (x) of the DOWN columns under the grid `gbox` of a Gale Sunday Times 1960-67 page whose first clue column
     numbers stand at `c1`, from the `boxes` (x0, y0, x1, y1, text) of a reading of the window under it, a page `width`
@@ -26252,9 +26262,15 @@ def under_edges(boxes, gbox, c1, width, lattice=False):
         # UNDER_LATTICE: columns of a few clues each (the 1930s: three numbers a column) never reach SUNDAY_UNDER_LINES at one
         # edge, but their numbers stand on one lattice of the first column's pitch: the lines of all the columns count.
         def lattice(b):
-            pitch = b * SUNDAY_UNDER_BIN - c1
-            return sum(lines_at(b * SUNDAY_UNDER_BIN + k * pitch) for k in range(int((hi - b * SUNDAY_UNDER_BIN) // pitch) + 1)) \
-                if pitch > 0 and pitch >= 0.3 * (gx0 - c1) else 0
+            x = b * SUNDAY_UNDER_BIN
+            pitch = x - c1
+            if not (pitch > 0 and pitch >= 0.3 * (gx0 - c1)):
+                return 0
+            total = lines_at(x)
+            while x + pitch < hi + 0.12 * pitch:
+                x, at = lattice_step(words, x, pitch)
+                total += at
+            return total
         bin_ = max(edges, key=lambda b: (lattice(b), -b))
         if lattice(bin_) < SUNDAY_UNDER_LINES:
             return None
@@ -26264,9 +26280,11 @@ def under_edges(boxes, gbox, c1, width, lattice=False):
         return None
 
     def stand(k):
-        """The x of the left edge of the numbers standing on the lattice's k-th column, None when none do."""
-        at = [w[0] for w in words if abs(w[0] - (c2 + k * pitch)) <= 0.12 * pitch]
-        return min(at) if at else None
+        """The x of the left edge of the numbers standing on the lattice's k-th column after c2's, None when none do."""
+        x = c2
+        for _ in range(k):
+            x, at = lattice_step(words, x, pitch)
+        return x if at else None
 
     out = UnderEdges([c2 - 8])
     out.lattice = lattice
