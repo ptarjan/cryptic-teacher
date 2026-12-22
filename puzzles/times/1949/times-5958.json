@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -56,7 +57,6 @@
      "definitionFit": "A ludicrous misuse of a similar-sounding word, as in the quoted line, takes its name from Mrs Malaprop."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true
     }
    }
@@ -91,7 +91,6 @@
      "definitionFit": "To ruin is a synonym of spoil, and Mar is an ancient Scottish earldom."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Spoil"
     }
@@ -132,7 +131,6 @@
      "definitionFit": "The town in Natal, named after a governor's wife, was besieged by Boer forces in the Second Boer War."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "her"
@@ -202,7 +200,6 @@
      "definitionFit": "An omen of coming trouble, like the sign that keeps fishermen ashore with their nets hung up."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -251,7 +248,6 @@
      "definitionFit": "To supervise is to stand above and watch over something, as an archbishop does over a bishop's diocese."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "charge"
     }
@@ -307,7 +303,6 @@
      "definitionFit": "Frank Iredale played Test cricket for Australia against England."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "showing"
     }
@@ -343,7 +338,6 @@
      "definitionFit": "The Mughal rulers were of Mongol stock, and a top-grade playing card was called by the same name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "card"
     }
@@ -383,7 +377,6 @@
      "definitionFit": "The unit of electrical resistance measures how far a conductor opposes the flow of current."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "unserviceable"
     }
@@ -439,7 +432,6 @@
      "definitionFit": "A car out of fuel must be pulled along behind another vehicle."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "absurd"
     }
@@ -480,7 +472,6 @@
      "definitionFit": "The people of an ancient Greek kingdom, whose plea for help Paul answered in the Book of Acts."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "S.O.S."
     }
@@ -520,7 +511,6 @@
      "definitionFit": "The biennial transatlantic golf contest's trophy was donated by Samuel Ryder."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "cup"
     }
@@ -539,9 +529,27 @@
     "enumeration": "9"
    },
    "solution": "ENERGETIC",
-   "annotationWithheld": {
-    "why": "'Greet Nice (anag.).' gives ENERGETIC by anagram but the clue as held has no definition",
-    "clue": "Greet Nice (anag.)."
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "the setter's own label, short for anagram: the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Greet Nice",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -557,10 +565,29 @@
     "enumeration": "7"
    },
    "solution": "CASTERS",
-   "annotationWithheld": {
-    "why": "'Divided legends for old horses': 'old horses' defines CASTERS (cast horses) but no parse of 'Divided legends' gives the letters; the clue appears garbled in OCR",
-    "clue": "Divided legends for old horses",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Divided legends",
+      "at": 0,
+      "meaning": "split the second word in two and it reads 'leg ends': the small wheels found at the feet of furniture"
+     },
+     {
+      "text": "old horses",
+      "at": 20,
+      "meaning": "army horses that were cast, meaning rejected as no longer fit for service"
+     }
+    ],
+    "explanation": {
+     "surface": "Conflicting myths are told about some aged horses.",
+     "walkthrough": "'Legends' has nothing to do with myths: 'Divided' tells you to break the word into 'leg ends'.",
+     "definitionFit": "Small wheels are fixed at the ends of chair legs, and the same word was used for cavalry horses discarded as past work."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "legends"
+    }
    }
   },
   {
@@ -619,7 +646,6 @@
      "definitionFit": "A twisted, rope-like pattern in knitting, so it has to do with needlework."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -637,9 +663,32 @@
     "enumeration": "7"
    },
    "solution": "ALLOWED",
-   "annotationWithheld": {
-    "why": "'Everyone was in debt' gives ALL + OWED but the clue as held has no definition",
-    "clue": "Everyone was in debt"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Everyone",
+       "at": 0,
+       "gives": "ALL",
+       "note": "everyone means the whole number of people"
+      },
+      {
+       "words": "was in debt",
+       "at": 9,
+       "gives": "OWED",
+       "note": "a person in debt had money still to pay to somebody"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Not one person was free of money troubles.",
+     "walkthrough": "The clue offers no definition; the whole of it is wordplay."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -655,9 +704,40 @@
     "enumeration": "5"
    },
    "solution": "LATHE",
-   "annotationWithheld": {
-    "why": "'French article and its translation' gives LA + THE but the clue as held has no definition",
-    "clue": "French article and its translation"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 15,
+       "note": "and joins a second piece on to the first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "French article",
+       "at": 0,
+       "gives": "LA",
+       "note": "la is the feminine definite article in French"
+      },
+      {
+       "words": "its translation",
+       "at": 19,
+       "gives": "THE",
+       "note": "the English word for that French one is the definite article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of French journalism is printed alongside an English version.",
+     "walkthrough": "'Article' suggests something in a newspaper; it is the grammatical kind. There is no definition; the whole clue is wordplay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
    }
   },
   {
@@ -694,7 +774,6 @@
      "definitionFit": "Each of the expressions of approval or assent stands for 'all correct'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "right"
     }
@@ -744,7 +823,6 @@
      "definitionFit": "Ella is a woman's name, so 'she' can stand for it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "overheads"
     }
@@ -784,7 +862,6 @@
      "definitionFit": "Shakespeare's King Richard calls the glory in his face fragile, easily shattered like the glass he then breaks."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -832,7 +909,6 @@
      "definitionFit": "A sudden forward thrust is the heart of any plunge."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "plunge"
     }
@@ -880,7 +956,6 @@
      "definitionFit": "The Etesian winds blow from the north over the Aegean every summer."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "tee's"
     }
@@ -920,7 +995,6 @@
      "definitionFit": "One who admits a novice into a society teaches its secrets, the inside information."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "low-down"
     }
@@ -993,7 +1067,6 @@
      "definitionFit": "The spiny anteater of Australia is often called a hedgehog-like animal."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "calls"
     }
@@ -1012,9 +1085,44 @@
     "enumeration": "3"
    },
    "solution": "INN",
-   "annotationWithheld": {
-    "why": "'Reversed in 26': INN is hidden backwards in TENNIEL, but the clue as held has no definition and the hidden letters come from an answer, not clue words",
-    "clue": "Reversed in 26"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Reversed",
+       "at": 0,
+       "note": "reversed means turned round, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 9,
+         "note": "in says that the letters are to be found inside a longer word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "26",
+         "at": 12,
+         "gives": "TENNIEL",
+         "note": "the number points to the solution at 26 across, the artist who drew the pictures for the Alice books"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "You need the solution at 26 across first. There is no definition; the whole clue is wordplay."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1030,9 +1138,27 @@
     "enumeration": "7"
    },
    "solution": "AILERON",
-   "annotationWithheld": {
-    "why": "'Near oil (anag.)' gives AILERON by anagram but the clue as held has no definition",
-    "clue": "Near oil (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 10,
+       "note": "the setter's own label, short for anagram: the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Near oil",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1070,7 +1196,6 @@
      "definitionFit": "Shakespeare's lost princess is brought up as a shepherd's daughter in Bohemia."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Bohemian"
     }
@@ -1119,7 +1244,6 @@
      "definitionFit": "Pearson is a man's surname, so 'he' stands for a man so named."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "barren"
@@ -1166,7 +1290,6 @@
      "definitionFit": "Putting down the telephone ends a call and frees the line."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "disengaging"
@@ -1182,14 +1305,43 @@
    },
    "length": 4,
    "clue": {
-    "text": "3 O for, an arch !",
+    "text": "O for an arch !",
     "enumeration": "4"
    },
    "solution": "GIVE",
-   "annotationWithheld": {
-    "why": "'3 O for, an arch !' is garbled in OCR and gives no parse for GIVE",
-    "clue": "3 O for, an arch !",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "for",
+       "at": 2,
+       "note": "for here means 'needed to make': the solution lacks this letter, and adding it would complete the longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an arch",
+       "at": 6,
+       "gives": "OGIVE",
+       "note": "an ogive is a pointed arch, as in Gothic churches"
+      },
+      {
+       "words": "O",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sighs with longing for an arch.",
+     "walkthrough": "'O for ...' sounds like a poetic wish, but the O is a letter: put it in front of the solution and you have an arch. There is no definition; the whole clue is wordplay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "O"
+    }
    }
   },
   {
@@ -1226,7 +1378,6 @@
      "definitionFit": "Sir John Tenniel drew the original pictures for Lewis Carroll's Alice books."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "delineator"
     }
@@ -1245,10 +1396,49 @@
     "enumeration": "5"
    },
    "solution": "NIOBE",
-   "annotationWithheld": {
-    "why": "'She isn't quite in order' defines NIOBE as 'She' but no parse of the rest gives the letters; possibly garbled in OCR",
-    "clue": "She isn't quite in order",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "isn't quite",
+         "at": 4,
+         "note": "something that isn't quite as it should be is slightly wrong, so the letters change places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "in",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "words": "order",
+       "at": 19,
+       "gives": "OBE",
+       "note": "the OBE is a British honour, the Order of the British Empire"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman is feeling slightly unwell or behaving a little improperly.",
+     "walkthrough": "'In order' reads as one phrase, meaning as it should be; split it, and the order is a British honour.",
+     "definitionFit": "In Greek myth she was the queen who wept for her slain children until she was turned to stone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
    }
   },
   {
@@ -1260,14 +1450,34 @@
    },
    "length": 5,
    "clue": {
-    "text": ". Motionless",
+    "text": "Motionless",
     "enumeration": "5"
    },
    "solution": "INERT",
-   "annotationWithheld": {
-    "why": "'. Motionless' is a bare definition of INERT with a stray mark before it; the clue appears cut short in OCR",
-    "clue": ". Motionless",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Motionless",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Motionless",
+       "at": 0,
+       "note": "a plain description of something with no power to move or act"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a straight definition with no wordplay at all, something The Times of this period sometimes printed.",
+     "definitionFit": "Something with no power of its own to move simply stays where it is."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1328,7 +1538,6 @@
      "definitionFit": "A bridge bid at the two level in the suit of red hearts is routine, though a person with a second heart would be a freak."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "hand"
@@ -1369,7 +1578,6 @@
      "definitionFit": "Tarka is the river creature at the centre of Henry Williamson's nature novel set in Devon."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1404,7 +1612,6 @@
      "definitionFit": "The written abbreviation for railways, and the initials of the Royal Yacht Squadron at Cowes."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "boats"
     }
@@ -1445,7 +1652,6 @@
      "definitionFit": "A long-handled weeding tool, and the name of Plymouth's seafront promenade."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "gardeners"
@@ -1492,7 +1698,6 @@
      "definitionFit": "Two-pronged steel instruments that ring at an exact pitch when struck, named for their likeness to cutlery."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "table"

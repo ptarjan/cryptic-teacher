@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -173,10 +174,37 @@
     "enumeration": "4"
    },
    "solution": "AMID",
-   "annotationWithheld": {
-    "why": "Pharaoh's topless tomb (4): PYRAMID with PYR removed gives AMID, but no clue word defines AMID (among), so the clue as held is missing its definition",
-    "clue": "Pharaoh's topless tomb",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "topless tomb",
+       "at": 10,
+       "note": "a burial place without its top has lost its upper part, so in a down answer the opening letters go"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pharaoh's",
+       "at": 0,
+       "gives": "PYRAMID",
+       "note": "a Pharaoh's burial monument, such as those at Giza, is a pyramid"
+      },
+      {
+       "gives": "PYR"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Egyptian king's burial place has lost its roof.",
+     "walkthrough": "The clue offers no definition; the whole of it is wordplay. The top taken off is three letters deep, not just one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "topless"
+    }
    }
   },
   {
@@ -891,14 +919,66 @@
    },
    "length": 7,
    "clue": {
-    "text": "Possibility of a gale bc fore the air lift",
+    "text": "Possibility of a gale before the air lift",
     "enumeration": "7"
    },
    "solution": "ALGERIA",
-   "annotationWithheld": {
-    "why": "Possibility of a gale bc fore the air lift (7): GALE + AIR rearranged gives ALGERIA, but no clue word defines the country, so the clue as held (with OCR 'bc fore') lacks its definition",
-    "clue": "Possibility of a gale bc fore the air lift",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 22,
+       "note": "before says that one piece comes ahead of the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Possibility of a",
+         "at": 0,
+         "note": "a possibility of something is one form it might take, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gale",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "lift",
+         "at": 37,
+         "note": "to lift is to raise, so in a down answer the word is written upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the air",
+         "at": 29,
+         "gives": "AIR",
+         "note": "the word is used as it is written, without its article"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Strong winds may blow up before the planes begin flying in supplies.",
+     "walkthrough": "The clue appeared during the Berlin airlift of 1948-49, so 'air lift' reads as one phrase; split it into two words. There is no definition; the whole clue is wordplay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lift"
+    }
    }
   },
   {
@@ -1053,7 +1133,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Not Francis, the Francisater can",
+    "text": "Not Francis, the Franciscan",
     "enumeration": "5,5",
     "separators": [
      {
@@ -1063,10 +1143,33 @@
     ]
    },
    "solution": "ROGERBACON",
-   "annotationWithheld": {
-    "why": "Not Francis, the Francisater can (5,5): the feed garbles 'the Franciscan' beyond a three-letter OCR repair and there is no scan, so the definition cannot be quoted",
-    "clue": "Not Francis, the Francisater can",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not Francis, the Franciscan",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not Francis, the Franciscan",
+       "at": 0,
+       "note": "two famous thinkers share a surname; one is the Elizabethan essayist Francis, and the other was a friar of the Franciscan order"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A friar of St Francis's order is not himself called Francis.",
+     "walkthrough": "'Francis' suggests St Francis of Assisi, who founded the order; it is the essayist and statesman Francis who is being ruled out.",
+     "definitionFit": "He was a thirteenth-century English friar and philosopher, sharing his surname with the later essayist."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Francis"
+    }
    }
   },
   {
@@ -1078,14 +1181,38 @@
    },
    "length": 4,
    "clue": {
-    "text": "Kent. What's yours, Lily ?",
+    "text": "What's yours, Lily ?",
     "enumeration": "4"
    },
    "solution": "ARUM",
-   "annotationWithheld": {
-    "why": "Kent. What's yours, Lily ? (4): 'a rum' answers 'What's yours?' and Lily defines ARUM, but 'Kent.' has no job in any parse, so the clue as held looks garbled",
-    "clue": "Kent. What's yours, Lily ?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lily",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A RUM",
+     "parts": [
+      {
+       "words": "What's yours",
+       "at": 0,
+       "note": "this is what someone buying a round in a pub asks, and one possible reply is to order a tot of dark spirit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody at the bar asks Lily what she would like to drink.",
+     "walkthrough": "'Lily' looks like the name of the woman being offered a drink, but she is a plant.",
+     "definitionFit": "A plant such as the cuckoo pint or the white-flowered one sold by florists, commonly called by this flower name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Lily"
+    }
    }
   },
   {
@@ -1101,10 +1228,45 @@
     "enumeration": "4"
    },
    "solution": "KIEV",
-   "annotationWithheld": {
-    "why": "Urbanization of a Bolshevik at last (4): no parse of the held words gives KIEV, so the clue looks garbled in the feed",
-    "clue": "Urbanization of a Bolshevik at last",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Urbanization of",
+       "at": 0,
+       "note": "urbanization turns something into a town or city, so the letters are converted into the name of one"
+      }
+     ],
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "at last",
+         "at": 28,
+         "note": "at last points to the closing part of the words, here the final four letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a Bolshevik",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Russian revolutionary finally settles down to life in the city.",
+     "walkthrough": "'At last' reads as 'finally', but it says which part of the word to take. There is no separate definition: 'Urbanization' tells you that the result is a city."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Urbanization"
+    }
    }
   },
   {
@@ -1158,9 +1320,27 @@
     "enumeration": "9"
    },
    "solution": "OBSTINATE",
-   "annotationWithheld": {
-    "why": "Beat it, son (anag.) (9): BEAT IT SON rearranged gives OBSTINATE, but the clue as held has no definition",
-    "clue": "Beat it, son (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "the setter's own label, short for anagram: the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Beat it, son",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {

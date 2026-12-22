@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -533,14 +534,33 @@
    },
    "length": 6,
    "clue": {
-    "text": "It makes the sea rough but zed and the land smooth",
+    "text": "It makes the sea rough but the land smooth",
     "enumeration": "6"
    },
    "solution": "ROLLER",
-   "annotationWithheld": {
-    "why": "'It makes the sea rough but zed and the land smooth': the stray words 'zed and' ran in from another column and there is no scan to read the clue from.",
-    "clue": "It makes the sea rough but zed and the land smooth",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It makes the sea rough",
+      "at": 0,
+      "meaning": "a long, heavy wave that swells and breaks on the shore"
+     },
+     {
+      "text": "the land smooth",
+      "at": 27,
+      "meaning": "a heavy cylinder pulled over a lawn or field to flatten it"
+     }
+    ],
+    "explanation": {
+     "surface": "One mysterious force stirs up the ocean yet calms the ground.",
+     "walkthrough": "One word names two different things, and 'It makes' serves both halves: one thing at sea and another on land.",
+     "definitionFit": "A big breaking wave disturbs the water, while the heavy garden or farm cylinder of the same name levels the ground."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "smooth"
+    }
    }
   },
   {
@@ -1018,14 +1038,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "See about a dog and make fitted it safe",
+    "text": "See about a dog and make it safe",
     "enumeration": "6"
    },
    "solution": "SECURE",
-   "annotationWithheld": {
-    "why": "'See about a dog and make fitted it safe': the stray word 'fitted' ran in from another column and there is no scan to read the clue from.",
-    "clue": "See about a dog and make fitted it safe",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make it safe",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 4,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "See",
+       "at": 0,
+       "gives": "SEE",
+       "note": "the word is used just as it is written"
+      },
+      {
+       "words": "a dog",
+       "at": 10,
+       "gives": "CUR",
+       "note": "a cur is a mongrel or bad-tempered dog"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is told to deal with a dog and stop it being a danger.",
+     "walkthrough": "'See about' reads as one phrase, meaning deal with; split it, and 'about' is an instruction.",
+     "definitionFit": "As a verb, to fasten or protect something so that no harm can come to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -1159,14 +1215,43 @@
    },
    "length": 10,
    "clue": {
-    "text": "Strange but not uncereroute, monious",
+    "text": "Strange but not unceremonious",
     "enumeration": "10"
    },
    "solution": "UNFAMILIAR",
-   "annotationWithheld": {
-    "why": "'Strange but not uncereroute, monious': the stray word 'route,' ran into 'unceremonious' from another column and there is no scan to read the clue from.",
-    "clue": "Strange but not uncereroute, monious",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strange",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "not",
+       "at": 12,
+       "gives": "UN",
+       "note": "un- is the prefix meaning not"
+      },
+      {
+       "words": "unceremonious",
+       "at": 16,
+       "gives": "FAMILIAR",
+       "note": "behaviour without ceremony is informal, as between close friends"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone behaves oddly yet still observes the formalities.",
+     "walkthrough": "'Not unceremonious' reads as a double negative meaning formal; take the two words separately.",
+     "definitionFit": "Something strange to you is something you have not met before."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Strange"
+    }
    }
   },
   {
@@ -1178,7 +1263,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Is deep art necessary in its use: use?",
+    "text": "Is deep art necessary in its use?",
     "enumeration": "3,4",
     "separators": [
      {
@@ -1188,10 +1273,39 @@
     ]
    },
    "solution": "REDTAPE",
-   "annotationWithheld": {
-    "why": "'Is deep art necessary in its use: use?': a stray 'use:' ran in, and DEEP ART is an anagram of the answer with no word of the clue to signal it.",
-    "clue": "Is deep art necessary in its use: use?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is deep art necessary in its use?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "necessary in its use",
+       "at": 12,
+       "note": "the letters asked about are needed as material to be used, so they are put to work in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "deep art",
+       "at": 3
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone wonders whether profound artistry is needed to handle a thing.",
+     "walkthrough": "The whole clue does both jobs: 'art' here also has its old sense of cunning, which a person may need to cope with bureaucracy.",
+     "definitionFit": "Excessive official procedure: the question asks whether great cunning is needed by those who work with it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "art"
+    }
    }
   },
   {
