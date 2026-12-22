@@ -13,7 +13,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "Page left blank on a clue a gate refused as a whole (or an ask the VLM could not take), its band asked of the VLM as the second reading since"
-REREAD = "2026-12-31T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-22T00:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 PAGES = frozenset(json.loads((Path(__file__).resolve().parent.parent / "data" / "late_closeup_pages.json").read_text()))
 
 

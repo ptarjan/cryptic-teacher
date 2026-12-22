@@ -14,7 +14,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "Times Jumbo page whose clue numbers the OCR garbled, read again with each number put back where the grid's numbering and the clue's count allow one reading"
-REREAD = "2026-12-31T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-22T00:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 NAMES = Path(__file__).resolve().parent.parent / "data" / "jumbo_number_grid.json"
 
 
