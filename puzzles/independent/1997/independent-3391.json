@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -82,10 +83,28 @@
     "enumeration": "6"
    },
    "solution": "RESIGN",
-   "annotationWithheld": {
-    "why": "Clue as held 'Adapt -or leave' (6): leave fits RESIGN, but no sense of 'Adapt' gives it or a re-sign reading; the clue looks garbled and no other print was found.",
-    "clue": "Adapt -or leave",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Adapt",
+      "at": 0,
+      "meaning": "to adapt oneself to something is to become reconciled to it"
+     },
+     {
+      "text": "leave",
+      "at": 10,
+      "meaning": "to give up a job or post"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is given an ultimatum: change your ways or go.",
+     "walkthrough": "'Adapt' is the looser half: it is the sense used with 'oneself', of coming to accept what cannot be changed.",
+     "definitionFit": "Reconciling oneself to a situation is one sense, and quitting a post is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Adapt"
+    }
    }
   },
   {
@@ -252,10 +271,58 @@
     "enumeration": "6"
    },
    "solution": "SPIGOT",
-   "annotationWithheld": {
-    "why": "Clue as held 'Plug edges round about crack' (6): SPIGOT reads as SPI(GO)T with crack = GO, but no sense of 'edges' gives SPIT; the clue looks misread and no other print was found.",
-    "clue": "Plug edges round about crack",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plug",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 17,
+       "note": "about can mean surrounding, so one piece goes on either side of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "round",
+         "at": 11,
+         "note": "round can mean turned to face the other way, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "edges",
+         "at": 5,
+         "gives": "TIPS",
+         "note": "the edges of things are their tips"
+        }
+       ]
+      },
+      {
+       "words": "crack",
+       "at": 23,
+       "gives": "GO",
+       "note": "a crack at something is an attempt, a go"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to seal the rim of a fissure.",
+     "walkthrough": "'Round about' looks like one phrase, but the two words do separate jobs.",
+     "definitionFit": "A small peg that stops the vent of a cask does the job of a stopper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crack"
+    }
    }
   },
   {
@@ -403,9 +470,9 @@
    },
    "solution": "TATTERED",
    "annotationWithheld": {
-    "why": "Clue as held 'Shabby service? Treated badly' (8): the anagram of TREATED gives seven of the eight letters and no sense of 'service' supplies the extra T; the clue looks misread and no other print was found.",
+    "why": "The scan confirms 'Shabby service? Treated badly' (8). An anagram of TREATED gives only seven of the eight letters of TATTERED, and no sense of 'service' is found that supplies the extra T.",
     "clue": "Shabby service? Treated badly",
-    "recheck": "the page scan is now shown"
+    "answer": "TATTERED"
    }
   },
   {
@@ -1112,11 +1179,46 @@
     "text": "Thin fellow needing spread",
     "enumeration": "6"
    },
-   "solution": "PRAYED",
-   "annotationWithheld": {
-    "why": "Clue as held 'Thin fellow needing spread' (6): no word gives a definition of PRAYED (P + RAYED looks intended), so a word appears misread; no other print was found.",
-    "clue": "Thin fellow needing spread",
-    "recheck": "the page scan is now shown"
+   "solution": "FRAYED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "needing",
+       "at": 12,
+       "note": "needing means having to have something with it, so the next piece is joined on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fellow",
+       "at": 5,
+       "gives": "F"
+      },
+      {
+       "words": "spread",
+       "at": 20,
+       "gives": "RAYED",
+       "note": "to ray is to spread out in lines from a centre"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A skinny chap could do with a good meal.",
+     "walkthrough": "'Thin fellow' looks like one person and 'spread' like a feast; the first word stands alone and the last is a verb.",
+     "definitionFit": "Cloth that is worn at the edges has become threadbare."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spread"
+    }
    }
   },
   {
