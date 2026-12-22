@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1159,14 +1160,65 @@
    },
    "length": 7,
    "clue": {
-    "text": "One of the twelve broken",
+    "text": "One of the twelve broken plates still with a ring in it",
     "enumeration": "7"
    },
    "solution": "APOSTLE",
-   "annotationWithheld": {
-    "why": "The clue as held is 'One of the twelve broken': 'One of the twelve' defines APOSTLE and 'broken' suggests an anagram, but there is no fodder, so the clue seems cut short.",
-    "clue": "One of the twelve broken",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the twelve",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "still with",
+       "at": 32,
+       "note": "keeping something along with it, so one piece holds another"
+      },
+      {
+       "text": "in it",
+       "at": 50,
+       "note": "says that one piece sits inside the other, not beside it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 18,
+         "note": "something broken is in bits and out of order, so letters get rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "plates",
+         "at": 25
+        }
+       ]
+      },
+      {
+       "words": "a ring",
+       "at": 43,
+       "gives": "O",
+       "note": "a ring is a circle, the shape of the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A smashed dinner service of twelve plates, one piece still marked by a ring.",
+     "walkthrough": "'The twelve' looks like a set of crockery, but it is the group of disciples in the New Testament.",
+     "definitionFit": "The twelve are the disciples Jesus chose, and each of them has this title."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plates"
+    }
    }
   },
   {

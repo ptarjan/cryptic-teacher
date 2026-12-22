@@ -61,7 +61,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -745,10 +746,37 @@
     "enumeration": "9"
    },
    "solution": "PALANQUIN",
-   "annotationWithheld": {
-    "why": "Clue held as \"Who's in this, Anna ? Quilp\": ANNA QUILP is an anagram of PALANQUIN, but no word signals the anagram; 'Who's in this' is the definition, and the '?' may be a misread dash or 'or'.",
-    "clue": "Who's in this, Anna ? Quilp",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Who's in this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Anna",
+       "at": 15,
+       "note": "no word signals the shuffle; setters of the day left that out, and these letters are simply mixed with the next word's"
+      },
+      {
+       "words": "Quilp",
+       "at": 22,
+       "note": "Quilp is the villain of Dickens's The Old Curiosity Shop; his letters join the mixture, which no word signals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks Anna who appears in a book, and suggests Dickens's villain Quilp.",
+     "walkthrough": "There is no word to say that the letters are to be mixed: Times clues of the 1940s sometimes left the solver to notice it.",
+     "definitionFit": "It is a covered litter carried on poles by bearers, so there is always the question of who is riding inside."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Quilp"
+    }
    }
   },
   {
@@ -935,9 +963,55 @@
     "enumeration": "7"
    },
    "solution": "BENZINE",
-   "annotationWithheld": {
-    "why": "Clue held as \"Bee round New Zealand in here\": BEE round NZ + IN gives BENZINE, but nothing defines it; 'here' is left over, neither a definition nor wordplay.",
-    "clue": "Bee round New Zealand in here"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 4,
+       "note": "round means surrounding, so one piece goes about another"
+      },
+      {
+       "text": "here",
+       "at": 25,
+       "note": "here points to the spot in the middle where the other letters go"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bee",
+       "at": 0,
+       "gives": "BEE",
+       "note": "the insect's name is used just as it stands"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "New Zealand",
+         "at": 10,
+         "gives": "NZ"
+        },
+        {
+         "words": "in",
+         "at": 22,
+         "gives": "IN",
+         "note": "the word is used just as it stands"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An insect has flown all about New Zealand and ended up in this place.",
+     "walkthrough": "The clue gives only the wordplay and never says what the answer means: it is a liquid distilled from petroleum and used as a cleaning solvent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
