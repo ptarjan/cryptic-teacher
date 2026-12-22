@@ -2,6 +2,7 @@
 """The corpus index, handed from the CI job that built it to jobs of the same run.
 
     handed_index.py pack TAR    # after `fetch_puzzle.py --reindex`: prunes as prune_shims.py does, then packs
+    handed_index.py pack-pruned TAR    # the same where the build has pruned (tools/ci_corpus_index.sh)
     handed_index.py take TAR    # puts it in this checkout, or exits 1 having changed nothing, and says why
 
 tests.yml: the smoke jobs build the index first thing and save TAR in a cache named by the commit, the run and
@@ -90,9 +91,10 @@ def mended(folder, record, here, other, make):
     return mend, [n for n in other if n not in mend]
 
 
-def pack(tar, root=ROOT):
+def pack(tar, root=ROOT, pruned=False):
     folder = root / "puzzles"
-    prune_shims.prune(folder)
+    if not pruned:
+        prune_shims.prune(folder)
     record = json.loads((folder / shim_record.RECORD).read_text(encoding="utf-8"))
     shims = shims_on_disk(folder)
     loose = sorted(n for n, sig in shims.items() if not vouched(record, n, sig))
@@ -151,10 +153,11 @@ def take(tar, root=ROOT, make=written):
 
 
 def main(argv):
-    if len(argv) != 3 or argv[1] not in ("pack", "take"):
+    if len(argv) != 3 or argv[1] not in ("pack", "pack-pruned", "take"):
         sys.exit(__doc__.split("\n\n")[1])
     try:
-        (pack if argv[1] == "pack" else take)(Path(argv[2]).resolve())
+        tar = Path(argv[2]).resolve()
+        take(tar) if argv[1] == "take" else pack(tar, pruned=argv[1] == "pack-pruned")
     except Unfit as err:
         sys.exit(f"handed index: not taken: {err}")
 

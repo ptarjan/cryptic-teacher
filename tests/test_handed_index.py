@@ -165,8 +165,9 @@ def choosing(tmp):
     root = tmp / "choose"
     for name in ("cache_bg.sh", "cache_tar.sh", "bg_job.sh"):
         put(root / "tools" / name, f'echo "{name} $*" >> ran\n')
-    for name in ("build_abbreviations", "fetch_puzzle", "prune_shims"):
-        put(root / "tools" / f"{name}.py", f"print({name!r}, file=open('ran', 'a'))\n")
+    for name in ("build_abbreviations", "fetch_puzzle"):   # the second says what it was told to do beside its writing
+        put(root / "tools" / f"{name}.py",
+            f"import os\nprint({name!r}, *os.environ.get('CT_INDEX_BESIDE', '').split(), file=open('ran', 'a'))\n")
     put(root / "tools/handed_index.py", "import os, sys\nprint('handed', sys.argv[1], file=open('ran', 'a'))\nsys.exit(int(os.environ.get('UNFIT', 0)))\n")
     shutil.copy(REPO / "tools/ci_corpus_index.sh", root / "tools")
 
@@ -181,11 +182,12 @@ def choosing(tmp):
     wait = "cache_bg.sh wait restore handed"
     check("one that came is taken once the shims are there, and nothing is built", ran(CT_INDEX_TAKE=here) == (0, [wait, "shims", "handed take"]))
     check("and a page build beside it is told", ran(CT_INDEX_TAKE=here, CT_INDEX_READY=str(root / "ready"))[0] == 0 and (root / "ready").exists())
-    own = ["build_abbreviations", "fetch_puzzle", "prune_shims"]
+    own = ["build_abbreviations", "fetch_puzzle prune_shims.prune_named"]
     check("one that did not come is built here", ran(CT_INDEX_TAKE=away) == (0, [wait, *own]), ran(CT_INDEX_TAKE=away))
     check("so is one that does not fit", ran(CT_INDEX_TAKE=here, UNFIT="1") == (0, [wait, "shims", "handed take", *own]))
     check("the job that hands it on packs it after the build, beside what follows",
-          ran(CT_INDEX_HAND=here) == (0, [*own, f"bg_job.sh start pack-index python3 tools/handed_index.py pack {here}"]))
+          ran(CT_INDEX_HAND=here) == (0, [*own, f"bg_job.sh start pack-index python3 tools/handed_index.py pack-pruned {here}"]))
+    check("and what the caller wants done beside the writing is", ran(CT_INDEX_BESIDE="a.b")[1] == [own[0], own[1] + " a.b"])
 
 
 with tempfile.TemporaryDirectory() as scratch:

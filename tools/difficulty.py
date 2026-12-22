@@ -210,6 +210,7 @@ import bisect
 import functools
 import gzip
 import hashlib
+import itertools
 import json
 import math
 import random
@@ -771,32 +772,30 @@ def history_of(rows):
     Higher is less familiar. Each is None until HISTORY_FLOOR earlier puzzles
     (earlier defined puzzles, for the pairing) are behind it."""
     rows = sorted((r[0] for r in rows if r[0]), key=lambda r: r[0])
-    seen, paired = {}, {}
-    n_all = n_defined = 0
-    out, i = {}, 0
-    while i < len(rows):
-        j = i
-        while j < len(rows) and rows[j][0] == rows[i][0]:
-            j += 1
-        day_rows = rows[i:j]
-        for _, pid, sols, pairs in day_rows:
+    # Neither count reads the other's, so each has a process: together they were 5 s the index build waited for.
+    pairing = parallel.aside(_novelty, [(day, pid, pairs) for day, pid, _, pairs in rows if pairs],
+                             lambda n, N: -math.log1p(n * PAIRING_SCALE / N))
+    answer = _novelty([(day, pid, sols) for day, pid, sols, _ in rows], lambda n, N: -math.log((n + 1) / (N + 1)))
+    pairing = pairing()
+    return {pid: {"answer_novelty": answer[pid], "pairing_novelty": pairing.get(pid)} for _, pid, *_ in rows}
+
+
+def _novelty(rows, term):
+    """{puzzle id: mean over its keys of term(n, N)}, of (day, puzzle id, keys) rows in day order: n of the N rows of
+    earlier days hold the key. None for a row with no keys, or fewer than HISTORY_FLOOR rows before its day."""
+    seen, before, out = {}, 0, {}
+    for _, day in itertools.groupby(rows, key=lambda r: r[0]):
+        day = list(day)
+        for _, pid, keys in day:
             # fsum: the same whatever order the sets give, so two builds of one corpus rate alike to the last bit.
-            a = [-math.log((seen.get(s, 0) + 1) / (n_all + 1)) for s in sols]
-            p = [-math.log1p(paired.get(k, 0) * PAIRING_SCALE / n_defined) for k in pairs] \
-                if n_defined else []
-            out[pid] = {
-                "answer_novelty": math.fsum(a) / len(a) if a and n_all >= HISTORY_FLOOR else None,
-                "pairing_novelty": math.fsum(p) / len(p) if p and n_defined >= HISTORY_FLOOR else None}
+            out[pid] = math.fsum(term(seen.get(k, 0), before) for k in keys) / len(keys) \
+                if keys and before >= HISTORY_FLOOR else None
         # A day's puzzles are added only after all of them are scored, so no
         # puzzle counts one printed the same day.
-        for _, _, sols, pairs in day_rows:
-            for s in sols:
-                seen[s] = seen.get(s, 0) + 1
-            for k in pairs:
-                paired[k] = paired.get(k, 0) + 1
-            n_all += 1
-            n_defined += bool(pairs)
-        i = j
+        for _, _, keys in day:
+            for k in keys:
+                seen[k] = seen.get(k, 0) + 1
+        before += len(day)
     return out
 
 

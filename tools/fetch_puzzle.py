@@ -3957,15 +3957,15 @@ def reindex():
 SHIMS_WAIT = "CT_SHIMS_WAIT"
 #: A file to make once the index is written, for a page build started beside this run (build_seo_pages.INDEX_WAIT).
 INDEX_READY = "CT_INDEX_READY"
-#: "module.function" to call with the index, in a process of its own, while it is written: the smoke job's
-#: build_seo_pages.write_home. Named by the caller, not here: every queue and scan unit loads what this module may
-#: import, and none of them builds a page.
+#: "module.function"s, spaces between, to call with the index, each in a process of its own, while it is written: CI's
+#: prune_shims.prune_named, and the smoke job's build_seo_pages.write_home. Named by the caller, not here: every queue
+#: and scan unit loads what this module may import, and none of them builds a page.
 INDEX_BESIDE = "CT_INDEX_BESIDE"
 
 
-def _beside(index):
+def _beside(named, index):
     import importlib
-    module, _, name = os.environ[INDEX_BESIDE].rpartition(".")
+    module, _, name = named.rpartition(".")
     getattr(importlib.import_module(module), name)(index)
 
 
@@ -4122,10 +4122,10 @@ def _reindex():
     if not only:
         index["build"] = index_build()
     _phase("tags, reprints, order")
-    beside = parallel.aside(_beside, index) if os.environ.get(INDEX_BESIDE) else None
+    beside = [parallel.aside(_beside, named, index) for named in os.environ.get(INDEX_BESIDE, "").split()]
     write_index(index)
-    if beside:
-        beside()
+    for wait in beside:
+        wait()
     if not only:  # every row made or reused with the shim it hashed: none left unchecked
         (puzzle_paths.PUZZLE_DIR / LAZY_SHIMS).unlink(missing_ok=True)
     if os.environ.get(INDEX_READY):

@@ -61,7 +61,6 @@ abbr=$!
 [ -n "${CT_SHIMS_WAIT:-}" ] || bash tools/cache_tar.sh unpack .shim-cache.tar
 wait "$abbr"
 echo "(shim unpack and abbreviations, side by side: $((SECONDS - t0))s)"
-python3 tools/fetch_puzzle.py --reindex
-python3 tools/prune_shims.py
-if [ -n "${CT_INDEX_HAND:-}" ]; then bash tools/bg_job.sh start pack-index python3 tools/handed_index.py pack "$CT_INDEX_HAND"; fi
+CT_INDEX_BESIDE="prune_shims.prune_named ${CT_INDEX_BESIDE:-}" python3 tools/fetch_puzzle.py --reindex
+if [ -n "${CT_INDEX_HAND:-}" ]; then bash tools/bg_job.sh start pack-index python3 tools/handed_index.py pack-pruned "$CT_INDEX_HAND"; fi
 if [ -n "${stats:-}" ]; then wait "$stats" || true; cat "$RUNNER_TEMP/row-store-stats.log"; fi
