@@ -99,11 +99,27 @@
     "answer": "CHARACTERLESS",
     "sure": 95,
     "flag": false
+   },
+   "1-down": {
+    "answer": "SACK",
+    "sure": 90,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "PRESSGANGS",
+    "sure": 96,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "REALIST",
+    "sure": 95,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -154,14 +170,31 @@
    },
    "length": 4,
    "clue": {
-    "text": "Might prove devastating this Spanish",
+    "text": "Might prove devastating this Spanish drink.",
     "enumeration": "4"
    },
    "solution": "SACK",
-   "annotationWithheld": {
-    "why": "Held as 'Might prove devastating this Spanish': the clue is cut short, the noun after 'Spanish' (probably wine, for SACK) being lost.",
-    "clue": "Might prove devastating this Spanish",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Might prove devastating",
+      "at": 0,
+      "meaning": "the plundering of a captured town, which leaves it in ruins"
+     },
+     {
+      "text": "this Spanish drink",
+      "at": 24,
+      "meaning": "an old name for a dry white wine shipped from Spain, Falstaff's favourite"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one warning about a strong drink; cut it after 'devastating' and each part points to the same word.",
+     "definitionFit": "Plundering a captured town lays it waste, and the same word was Falstaff's name for white wine from Spain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "devastating"
+    }
    }
   },
   {
@@ -386,14 +419,47 @@
    },
    "length": 7,
    "clue": {
-    "text": "Odd, this more watery state of bro neroli, too!",
+    "text": "Odd, this more watery state of broth — in neroli, too!",
     "enumeration": "7"
    },
    "solution": "THINNER",
-   "annotationWithheld": {
-    "why": "Held as 'Odd, this more watery state of bro neroli, too!': 'bro neroli' is garbled text, so only 'more watery' for THINNER can be read.",
-    "clue": "Odd, this more watery state of bro neroli, too!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "more watery",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Odd, this",
+       "at": 0,
+       "note": "calling the phrase odd tells you to look at its letters and not its meaning"
+      },
+      {
+       "text": "state of",
+       "at": 22,
+       "note": "state of points to what is found within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "broth — in neroli, too",
+       "at": 31
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone remarks that the soup has gone strangely weak, and the orange-blossom oil with it.",
+     "walkthrough": "Neroli is an oil made from orange blossom, an unlikely thing to meet in soup: it is there only for its letters. The signal is loose, and the dash hides the join.",
+     "definitionFit": "Soup or paint with water added becomes less thick, so it is more watery than before."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "state"
+    }
    }
   },
   {
@@ -405,7 +471,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Crowds of reporters to augment a",
+    "text": "Crowds of reporters to augment a service?",
     "enumeration": "5-5",
     "separators": [
      {
@@ -415,10 +481,28 @@
     ]
    },
    "solution": "PRESSGANGS",
-   "annotationWithheld": {
-    "why": "Held as 'Crowds of reporters to augment a': the clue is cut short, and the second half pointing to naval recruiting for PRESS-GANGS is missing.",
-    "clue": "Crowds of reporters to augment a",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crowds of reporters",
+      "at": 0,
+      "meaning": "a jocular name for packs of journalists, taking the first half as newspapers"
+     },
+     {
+      "text": "to augment a service?",
+      "at": 20,
+      "meaning": "bands of men once sent out to seize recruits by force for the Navy"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Service' is the Royal Navy, which once made up its crews by seizing men ashore. The first half takes the same words literally, as groups of newspaper people.",
+     "definitionFit": "Journalists collectively are the press, so packs of them fit literally; historically these bands forced men into the Navy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "service"
+    }
    }
   },
   {
@@ -621,14 +705,47 @@
    },
    "length": 10,
    "clue": {
-    "text": "In port secure — yet there's here who's after you.",
+    "text": "In port — secure — yet there's one here who's after you.",
     "enumeration": "10"
    },
    "solution": "PERSECUTOR",
-   "annotationWithheld": {
-    "why": "Held as 'In port secure — yet there's here who's after you': PERSECUTOR is an anagram of 'port secure', but a word is missing after 'there's' and no anagram indicator survives.",
-    "clue": "In port secure — yet there's here who's after you.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one here who's after you",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in says that what you want is to be found among the letters that follow"
+      },
+      {
+       "text": "yet there's",
+       "at": 19,
+       "note": "yet there's says that something different can be made out of the same material"
+      }
+     ],
+     "parts": [
+      {
+       "words": "port — secure",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Safely docked in harbour, you still have somebody on your trail.",
+     "walkthrough": "'Port' and 'secure' look like a safe harbour, but they are the letters to work on. The signal to rearrange them is only implied: something else is there in 'port secure'.",
+     "definitionFit": "Someone who hounds or oppresses you is after you, in the sense of being out to get you."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "port"
+    }
    }
   },
   {
@@ -793,14 +910,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "Not the type to as they aren't.",
+    "text": "Not the type to present things as they aren't.",
     "enumeration": "7"
    },
    "solution": "REALIST",
-   "annotationWithheld": {
-    "why": "Held as 'Not the type to as they aren't': words are missing after 'to' (probably 'see things'), and without them the definition of REALIST cannot be read.",
-    "clue": "Not the type to as they aren't.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the type to present things as they aren't.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the type to present things as they aren't.",
+       "at": 0,
+       "note": "two negatives make a positive: this person shows the world just as it is"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The two negatives cancel out: someone who will not show things as they aren't shows them as they are. It suits a painter or novelist as well as a hard-headed person.",
+     "definitionFit": "An artist or thinker of this kind shows life faithfully, without idealising it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "present"
+    }
    }
   },
   {
@@ -812,14 +950,41 @@
    },
    "length": 8,
    "clue": {
-    "text": "Get led in? Well, it might be",
+    "text": "Get led in? Well, it might be destructive.",
     "enumeration": "8"
    },
    "solution": "DELETING",
-   "annotationWithheld": {
-    "why": "Held as 'Get led in? Well, it might be': DELETING is an anagram of 'get led in', but the clue is cut short and no words left define the answer.",
-    "clue": "Get led in? Well, it might be",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "destructive",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Well, it might be",
+       "at": 12,
+       "note": "it might be says the words before it could turn into something else, so their letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Get led in",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether to be shown inside, and fears that it could do harm.",
+     "definitionFit": "Rubbing out or erasing something destroys it, so the action is a destructive one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "led"
+    }
    }
   },
   {

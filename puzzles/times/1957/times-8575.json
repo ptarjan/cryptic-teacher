@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -842,14 +843,12 @@
    },
    "length": 7,
    "clue": {
-    "text": "See 20",
+    "text": "See 30",
     "enumeration": "7"
    },
    "solution": "ESSENCE",
-   "annotationWithheld": {
-    "why": "Clue held as 'See 20', but 20-down's clue gives SKILLET, not this answer; the clue for ESSENCE is missing or misassigned",
-    "clue": "See 20",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "seeClue": "30-across"
    }
   },
   {
@@ -865,10 +864,38 @@
     "enumeration": "7"
    },
    "solution": "SKILLET",
-   "annotationWithheld": {
-    "why": "Clue held as 'Set about to assassinate' gives S(KILL)ET but has no definition of a pan; the definition is missing from the held clue",
-    "clue": "Set about to assassinate",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 4,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Set",
+       "at": 0
+      },
+      {
+       "words": "to assassinate",
+       "at": 10,
+       "gives": "KILL",
+       "note": "to assassinate someone is to murder them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A conspirator gets down to the business of a political murder.",
+     "walkthrough": "'Set about' reads as one phrase, meaning began; split it. The clue has no definition, as Times clues of the 1950s sometimes did not: the result is a small frying pan."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -1073,10 +1100,30 @@
     "enumeration": "10"
    },
    "solution": "SALUTATION",
-   "annotationWithheld": {
-    "why": "Clue held as 'A stout nail (anag.)' anagrams to the answer but holds no definition; the definition is missing from the held clue",
-    "clue": "A stout nail (anag.)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "(anag.)",
+       "at": 13,
+       "note": "the label is short for anagram, so the letters printed before it are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A stout nail",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Times puzzles of the 1950s often gave bare letters and a label, with no definition. The word to find is a greeting."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1092,10 +1139,45 @@
     "enumeration": "4"
    },
    "solution": "URGE",
-   "annotationWithheld": {
-    "why": "Clue held as 'No issue for the surgeon' gives SURGEON less SON but holds no definition of the answer; the definition is missing from the held clue",
-    "clue": "No issue for the surgeon",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "No",
+       "at": 0,
+       "note": "no says that something is missing, so letters are taken away"
+      },
+      {
+       "text": "for",
+       "at": 9,
+       "note": "for points to the one who goes without, the word that loses the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the surgeon",
+       "at": 13,
+       "gives": "SURGEON",
+       "note": "the word is used as it is printed"
+      },
+      {
+       "words": "issue",
+       "at": 3,
+       "gives": "SON",
+       "note": "issue can mean offspring, here a male child"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A medical man has no children, or no problem to deal with.",
+     "walkthrough": "'Issue' is offspring, not a problem. The letters taken out are not side by side: one leaves the front and two leave the end. No definition is given, as in some Times clues of the 1950s."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "issue"
+    }
    }
   },
   {
@@ -1201,10 +1283,39 @@
     "enumeration": "7"
    },
    "solution": "GALLANT",
-   "annotationWithheld": {
-    "why": "Clue held as 'All either way in a French glove' gives G(ALL)ANT but holds no definition of the answer; the definition is missing from the held clue",
-    "clue": "All either way in a French glove",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "either way in",
+       "at": 4,
+       "note": "in puts one piece inside another, and either way says it works facing forwards or backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a French glove",
+       "at": 18,
+       "gives": "GANT",
+       "note": "gant is the French word for a glove"
+      },
+      {
+       "words": "All",
+       "at": 0,
+       "note": "the word is used as it is printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everything fits into a Parisian's glove whichever way round it goes.",
+     "walkthrough": "'Either way' is exact: put 'all' in forwards after the first letter, or backwards after the second, and the result is the same. No definition is given; the word means brave or chivalrous."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
    }
   },
   {

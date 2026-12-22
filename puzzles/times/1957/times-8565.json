@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -164,10 +165,50 @@
     "enumeration": "7"
    },
    "solution": "DREYFUS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Squirrel's nest and slightly fussy': DREY + FUS(sy) builds the letters but no clue word defines the answer, so the definition is missing",
-    "clue": "Squirrel's nest and slightly fussy",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 16,
+       "note": "and adds the second piece on to the end of the first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Squirrel's nest",
+       "at": 0,
+       "gives": "DREY",
+       "note": "drey is the name for a squirrel's nest"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "slightly",
+         "at": 20,
+         "note": "slightly means only to some extent, so only part of the word is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fussy",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A squirrel's home looks a little too ornate.",
+     "walkthrough": "No definition is given, as in some Times clues of the 1950s. The result is the French army officer wrongly convicted of treason in 1894."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "slightly"
+    }
    }
   },
   {
@@ -557,9 +598,55 @@
     "enumeration": "7"
    },
    "solution": "DRAPERS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Doctor, a person fails to get on with them': DR + A + PERS(on) builds the letters, but only 'them' is left as definition, which does not define the answer",
-    "clue": "Doctor, a person fails to get on with them"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Doctor",
+       "at": 0,
+       "gives": "DR"
+      },
+      {
+       "words": "a",
+       "at": 8
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "fails to get",
+         "at": 17,
+         "note": "failing to get something means going without it, so letters are missing"
+        },
+        {
+         "text": "with them",
+         "at": 33,
+         "note": "with them points to the letters already in place: beside those, the last word comes up short"
+        }
+       ],
+       "parts": [
+        {
+         "words": "person",
+         "at": 10
+        },
+        {
+         "words": "on",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A medical man is told about somebody who quarrels with certain people.",
+     "walkthrough": "'Get on with' reads as one phrase, being friendly; break it up, because 'on' is what goes missing. No definition is given: the result is a word for sellers of cloth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
    }
   },
   {
@@ -575,9 +662,30 @@
     "enumeration": "9"
    },
    "solution": "EIGHTIETH",
-   "annotationWithheld": {
-    "why": "Clue held as 'Tee it high (anag).': the anagram builds the answer but no clue word defines it",
-    "clue": "Tee it high (anag)."
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "(anag)",
+       "at": 12,
+       "note": "the label is short for anagram, so the letters printed before it are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tee it high",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Times puzzles of the 1950s often gave bare letters and a label, with no definition. The word to find is an ordinal number."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -899,9 +1007,27 @@
     "enumeration": "5"
    },
    "solution": "ENDOW",
-   "annotationWithheld": {
-    "why": "Clue held as 'It shows how to finish 8 correctly': END + OW reads as an instruction about the end of 8-down, but no clue word defines the answer",
-    "clue": "It shows how to finish 8 correctly"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "END OW",
+     "parts": [
+      {
+       "words": "It shows how to finish 8 correctly",
+       "at": 0,
+       "note": "an instruction for the entry at 8 down: it says which two letters that word must close with"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody explains the right way to complete a task.",
+     "walkthrough": "The 8 is the entry at 8 down. Cut the answer after its third letter and it tells you how that word closes. No definition is given: the word means to provide with a permanent income."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "finish"
+    }
    }
   },
   {

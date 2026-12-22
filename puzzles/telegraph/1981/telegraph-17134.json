@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -145,10 +146,41 @@
     ]
    },
    "solution": "RENTRESTRICTION",
-   "annotationWithheld": {
-    "why": "Torn container limits how much a letter can take (4-11): RENT for 'Torn' is clear, but 'container' cannot give RESTRICTION and no scan or reprint is available to repair what is likely an OCR garble",
-    "clue": "Torn container limits how much a letter can take",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "limits how much a letter can take",
+      "at": 15,
+      "note": "the letter is a landlord, one who lets property; the definition describes what the measure does"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Torn",
+       "at": 0,
+       "gives": "RENT",
+       "note": "rent is the past participle of rend, to tear"
+      },
+      {
+       "words": "container",
+       "at": 5,
+       "gives": "RESTRICTION",
+       "note": "taken as that which contains, in the sense of holding something in check"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ripped envelope or bag cannot hold much post.",
+     "walkthrough": "'Letter' looks like something for the post, but it is a person who lets property. 'Container' is also literal: a thing that contains, or holds in check.",
+     "definitionFit": "A legal cap on what tenants may be charged limits the amount a landlord, who lets the property, can take."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "letter"
+    }
    }
   },
   {

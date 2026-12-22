@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -110,14 +111,42 @@
    },
    "length": 5,
    "clue": {
-    "text": "Colin got a hundred, and' fifty 'out",
+    "text": "Colin got a hundred and fifty out",
     "enumeration": "5"
    },
    "solution": "CLOUT",
-   "annotationWithheld": {
-    "why": "Clue as held 'Colin got a hundred, and' fifty 'out' (OCR-garbled): C + L + OUT give the letters, but no clue word defines the answer and the scan is unavailable to repair it.",
-    "clue": "Colin got a hundred, and' fifty 'out",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Colin",
+      "at": 0,
+      "note": "Colin is the first name of a shepherd in the poetry of Edmund Spenser, and his surname is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a hundred and fifty",
+       "at": 10,
+       "gives": "CL",
+       "note": "CL is 150 in Roman numerals"
+      },
+      {
+       "words": "out",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A batsman called Colin made a big score before he was dismissed.",
+     "walkthrough": "It sounds like a cricket score, but Colin is the shepherd of Spenser's 'Colin Clouts Come Home Againe', a name the poet used for himself.",
+     "definitionFit": "The shepherd Colin in Spenser's verse, a figure for the poet himself, bears this surname."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -469,10 +498,40 @@
     "enumeration": "6"
    },
    "solution": "THETIS",
-   "annotationWithheld": {
-    "why": "Clue as held 'It's the other way round': THE + 'TIS swapped gives the letters, but no clue word defines the sea nymph, and no scan is available to restore one.",
-    "clue": "It's the other way round",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "other way round",
+       "at": 9,
+       "note": "the other way round says the pieces change places, the later one coming first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the",
+       "at": 5,
+       "gives": "THE",
+       "note": "the word is used as it is printed"
+      },
+      {
+       "words": "It's",
+       "at": 0,
+       "gives": "TIS",
+       "note": "'tis is an old short form of it is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody points out that things are actually the reverse.",
+     "walkthrough": "The two pieces swap places but neither is spelt backwards. No definition is given, as in some Times clues of the 1950s: the result is the sea nymph who was the mother of Achilles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
