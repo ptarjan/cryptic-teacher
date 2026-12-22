@@ -177,6 +177,8 @@ if fitz is not None:
     except scan_crop.NoCrop:
         check("a missing PDF has no crop", True)
     check("nothing was cached for it", not (crops / "clues" / "times-2.png").exists())
+    check("a cut only asked about is not made", scan_crop.gale_crop("times-1", puzzle("times-1"), crops, cut=False)
+          == crops / "clues" / "times-1.png" and not list(crops.rglob("times-1*")))
 
     out = scan_crop.gale_crop("times-1", puzzle("times-1"), crops)
     check("the crop is cached under the clue crops", out == crops / "clues" / "times-1.png" and out.exists())

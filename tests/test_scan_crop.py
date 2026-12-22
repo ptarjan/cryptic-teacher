@@ -50,6 +50,14 @@ def check(what, ok):
     print(("ok   " if ok else "FAIL ") + what)
     fails += not ok
 
+def written():  # every file but the ledger's id index, which is no crop
+    return {p: p.stat().st_mtime_ns for p in tmp.rglob("*") if p.is_file() and "index" not in p.parts}
+unasked = written()
+check("can_crop says yes to a puzzle with a reading", scan_crop.can_crop("times-18826", cache, crops))
+check("and no to one not filed off a scan, or never filed",
+      not scan_crop.can_crop("cryptic-29000", cache, crops) and not scan_crop.can_crop("times-18844", cache, crops))
+check("asking writes nothing: no crop, memo or miss", written() == unasked)
+
 out = scan_crop.crop("times-18826", cache, crops)
 check("the crop is the reading's box", Image.open(out).size == (200, 280))
 before = out.stat().st_mtime_ns
@@ -80,6 +88,7 @@ V.SOURCE_CLUE_WRONG[key] = ("Mournful", "Mournful x", V.SCAN_READ + "the page pr
 reading.rename(reading.with_name("held-aside.json"))
 scan_crop._LISTINGS.clear()
 check("no reading, no crop", "no RapidOCR reading" in (refused("times-18826") or ""))
+check("can_crop agrees", not scan_crop.can_crop("times-18826", cache, crops))
 check("the page leaf is shown instead", scan_crop.page_leaf("times-18826", cache) == d / "leaf_0015.jpg")
 check("a row read off a page with no reading passes", V.scan_read(*key))
 V.SOURCE_CLUE_WRONG[key] = ("Mournful", "Mournful x", "OCR misread: a letter")

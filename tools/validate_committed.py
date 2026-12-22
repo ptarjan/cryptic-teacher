@@ -471,9 +471,7 @@ def scan_read(pid, eid):
     if not why.startswith(SCAN_READ):
         return False
     import scan_crop
-    try:
-        scan_crop.crop(pid)
-    except scan_crop.NoCrop:
+    if not scan_crop.can_crop(pid):  # a yes or no alone: nothing is cut
         try:  # no clue window was read (a Gale page): the cached page itself shows the print
             scan_crop.page_leaf(pid)
         except scan_crop.NoCrop:

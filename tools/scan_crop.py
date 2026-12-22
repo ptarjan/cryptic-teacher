@@ -243,28 +243,40 @@ def clue_box(d, number, crops, wanted=None):
     raise NoCrop(f"no RapidOCR reading of {d.name} No {number} under {crops / 'rapid'}")
 
 
-def crop(pid, cache=None, crops=None):
+def can_crop(pid, cache=None, crops=None):
+    """Whether crop(pid) would give a crop, asked without cutting or writing one. A caller that only
+    needs the yes or no asks here: a cut is ~3 MB of tiles kept under the crops cache."""
+    try:
+        crop(pid, cache, crops, cut=False)
+    except NoCrop:
+        return False
+    return True
+
+
+def crop(pid, cache=None, crops=None, cut=True):
     """The path of `pid`'s clue crop, cut if missing or stale; NoCrop says why
     not. `cache` and `crops` default to the filer's. With no RapidOCR reading to cut
-    by, the Gale page PDF the puzzle's docId names (gale_pdf) is cut instead (gale_crop)."""
+    by, the Gale page PDF the puzzle's docId names (gale_pdf) is cut instead (gale_crop).
+    With `cut` false everything is looked for and nothing is written (can_crop): the
+    path is where the crop would be."""
     cache, crops = cache or filer.CACHE, crops or filer.CROPS
     puzzle = read_puzzle_file(resolve_puzzle(pid))
     if not edition_commit.off_a_scan(puzzle):
         # A page filed by another reader (TLS, Jumbo, Mephisto) still has its Gale page, when its url names one.
         try:
-            return gale_crop(pid, puzzle, crops)
+            return gale_crop(pid, puzzle, crops, cut)
         except NoCrop as why:
             raise NoCrop(f"{pid} was not filed off an archive.org scan ({why})") from None
     try:
-        return _reading_crop(pid, puzzle, cache, crops)
+        return _reading_crop(pid, puzzle, cache, crops, cut)
     except NoCrop as why:
         try:
-            return gale_crop(pid, puzzle, crops)
+            return gale_crop(pid, puzzle, crops, cut)
         except NoCrop as pdf_why:
             raise NoCrop(f"{why}; {pdf_why}") from None
 
 
-def _reading_crop(pid, puzzle, cache, crops):
+def _reading_crop(pid, puzzle, cache, crops, cut):
     """crop()'s cut by the filer's RapidOCR reading."""
     wanted = _wanted(puzzle)
     out = crops / "clues" / f"{pid}.png"
@@ -288,17 +300,19 @@ def _reading_crop(pid, puzzle, cache, crops):
         try:
             d, v = verdict(pid, cache)
         except NoCrop as why:
-            try:
-                memo.parent.mkdir(parents=True, exist_ok=True)
-                missed.write_text(str(why))
+            if cut:
+                try:
+                    memo.parent.mkdir(parents=True, exist_ok=True)
+                    missed.write_text(str(why))
+                except OSError:
+                    pass
+            raise
+        if cut:
+            memo.parent.mkdir(parents=True, exist_ok=True)
+            try:  # kept before the reading is looked for, so a missing reading does not send every rerun back over the ledgers
+                memo.write_text(json.dumps({"edition": str(d.relative_to(cache)), "number": v["number"], "leaf": v["leaf"]}))
             except OSError:
                 pass
-            raise
-        memo.parent.mkdir(parents=True, exist_ok=True)
-        try:  # kept before the reading is looked for, so a missing reading does not send every rerun back over the ledgers
-            memo.write_text(json.dumps({"edition": str(d.relative_to(cache)), "number": v["number"], "leaf": v["leaf"]}))
-        except OSError:
-            pass
         box, reading = clue_box(d, v["number"], crops, wanted)
     boxed = out.with_suffix(".box")  # the window the crop was cut from: a crop of another window is cut again
     try:
@@ -310,6 +324,8 @@ def _reading_crop(pid, puzzle, cache, crops):
     leaf = d / f"leaf_{v['leaf']:04d}.jpg"
     if not leaf.exists():
         raise NoCrop(f"{leaf} is no longer cached")
+    if not cut:
+        return out
     out.parent.mkdir(parents=True, exist_ok=True)
     img = filer.page(d, v["leaf"])
     chosen = box
@@ -582,7 +598,7 @@ def more_tiles(pid, crops=None):
     return sorted(d.glob(f"{pid}.t[0-9]*.png"), key=lambda p: int(p.stem.rsplit(".t", 1)[1]))
 
 
-def gale_crop(pid, puzzle, crops):
+def gale_crop(pid, puzzle, crops, cut=True):
     """The path of the PNG of `pid`'s Gale page PDF (gale_pdf) cut for reading, cached as <crops>/clues/<pid>.png, cut
     again when the PDF is newer or the cutting changed. The window round the crossword grid (grid_window) is cut in
     tiles; a page with no plausible grid is cut whole in tiles, never into a window that may be wrong. Tiles after the
@@ -600,7 +616,9 @@ def gale_crop(pid, puzzle, crops):
     except (OSError, ValueError):
         pass
     try:
-        page = _page(pdf)
+        page = _page(pdf)  # opened whether or not it is cut: a half-copied PDF is no crop
+        if not cut:
+            return out
         region = grid_window(page) or tuple(page.rect)  # no grid found: every part of the page, none guessed
         _tiles(page, region, out)
     except OSError as e:
