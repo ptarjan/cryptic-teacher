@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -231,14 +232,68 @@
    },
    "length": 5,
    "clue": {
-    "text": "Country where gunners have ed city on lake",
+    "text": "Country where gunners have beseiged city on lake",
     "enumeration": "5"
    },
    "solution": "RURAL",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Country where gunners have ed city on lake'. The OCR lost most of the word before 'city' (only 'ed' remains), which is the container indicator for RA round UR, then L. No scan crop and no search result restores it.",
-    "clue": "Country where gunners have ed city on lake",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 41,
+       "note": "on places one piece next to another, joined end to end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "have beseiged",
+         "at": 22,
+         "note": "to besiege a place is to surround it, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gunners",
+         "at": 14,
+         "gives": "RA",
+         "note": "RA is the Royal Artillery, the British army's gunners"
+        },
+        {
+         "words": "city",
+         "at": 36,
+         "gives": "UR",
+         "note": "Ur was a city of ancient Mesopotamia"
+        }
+       ]
+      },
+      {
+       "words": "lake",
+       "at": 44,
+       "gives": "L",
+       "note": "L is the map abbreviation for lake"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In some nation, artillerymen have surrounded a lakeside city.",
+     "walkthrough": "'Country' looks like a nation, but it is the adjective, as in country life. The paper printed 'beseiged' for 'besieged'.",
+     "definitionFit": "As an adjective, as in country lanes, it means belonging to the farmland and villages and not the town."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Country"
+    }
    }
   },
   {
@@ -1377,7 +1432,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Beachwear on politician's something than novel",
+    "text": "Beachwear on politician's something less than novel",
     "enumeration": "5,5",
     "separators": [
      {
@@ -1387,10 +1442,47 @@
     ]
    },
    "solution": "SHORTSTORY",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Beachwear on politician's something than novel'. A comparative before 'than' (less, shorter or similar) was lost in the OCR, so the definition is incomplete. The wordplay is SHORTS + TORY. No scan crop and no search result restores it.",
-    "clue": "Beachwear on politician's something than novel",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "something less than novel",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 10,
+       "note": "on places one piece next to another, joined end to end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Beachwear",
+       "at": 0,
+       "gives": "SHORTS",
+       "note": "shorts are often worn at the seaside"
+      },
+      {
+       "words": "politician",
+       "at": 13,
+       "gives": "TORY",
+       "note": "a Tory is a member of the British Conservative Party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An MP's seaside outfit is not very original.",
+     "walkthrough": "'Novel' looks like the adjective meaning new, but it is the book.",
+     "definitionFit": "Both are works of fiction, and this one has far fewer pages."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "novel"
+    }
    }
   }
  ]

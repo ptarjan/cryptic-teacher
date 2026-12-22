@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -70,14 +71,32 @@
    },
    "length": 4,
    "clue": {
-    "text": "General wear church in church",
+    "text": "General wear in church",
     "enumeration": "4"
    },
    "solution": "COPE",
-   "annotationWithheld": {
-    "why": "Clue held as 'General wear church in church': Sir John Cope (a general) plus a cope as wear in church, but the first 'church' is a stray or a misread word",
-    "clue": "General wear church in church",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "General",
+      "at": 0,
+      "meaning": "Sir John, the general beaten by the Jacobites at Prestonpans in 1745"
+     },
+     {
+      "text": "wear in church",
+      "at": 8,
+      "meaning": "a long cloak that a priest puts on for processions"
+     }
+    ],
+    "explanation": {
+     "surface": "These are the clothes most people put on for a service.",
+     "walkthrough": "'General' looks like an adjective meaning usual, but it is a soldier, remembered in the Scottish song 'Hey, Johnnie'.",
+     "definitionFit": "One is the surname of the commander defeated at Prestonpans, the other a priest's ceremonial cloak."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "General"
+    }
    }
   },
   {
@@ -256,10 +275,47 @@
     "enumeration": "4"
    },
    "solution": "SCOT",
-   "annotationWithheld": {
-    "why": "Clue held as 'He is boarding on a wagon' for SCOT: no reading of 'boarding' or 'wagon' gives the answer, so a word is probably misread",
-    "clue": "He is boarding on a wagon",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 15,
+       "note": "the answer placed on another piece would make a longer word, so that piece must be taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "boarding",
+       "at": 6,
+       "gives": "WAINSCOT",
+       "note": "wainscot is wooden panelling on a wall, made of boards"
+      },
+      {
+       "words": "a wagon",
+       "at": 18,
+       "gives": "WAIN",
+       "note": "a wain is an old farm wagon, as in Constable's painting The Hay Wain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is climbing on to a cart.",
+     "walkthrough": "The clue works backwards: put the man after the old wagon and you get wooden boarding for a wall.",
+     "definitionFit": "The pronoun stands for a man, here one from north of the English border."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "boarding"
+    }
    }
   },
   {

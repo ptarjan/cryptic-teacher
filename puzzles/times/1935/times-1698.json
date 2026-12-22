@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -53,7 +54,6 @@
      "definitionFit": "The idiom describes things kept trim and orderly, as a well-run vessel is."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Hull"
@@ -110,7 +110,6 @@
      "definitionFit": "A fête is a festive day of celebration, a day off for merriment."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "surroundings"
     }
@@ -152,7 +151,6 @@
      "definitionFit": "The small red-flowered weed gives its name to the hero of Orczy's novel."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Novel"
@@ -191,7 +189,6 @@
      "definitionFit": "Rear legs are at the back, and a farmhand was so called."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "backward"
     }
@@ -240,7 +237,6 @@
      "definitionFit": "Probes are searching investigations or instruments for exploring."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -254,14 +250,32 @@
    },
    "length": 5,
    "clue": {
-    "text": "Garments in the to pay a return cricket field",
+    "text": "Garments in the cricket field",
     "enumeration": "5"
    },
    "solution": "SLIPS",
-   "annotationWithheld": {
-    "why": "Held as 'Garments in the to pay a return cricket field': OCR has spliced words of another clue ('to pay a return') into it, and no scan or reprint gives the clean text.",
-    "clue": "Garments in the to pay a return cricket field",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Garments",
+      "at": 0,
+      "meaning": "women's undergarments worn beneath a dress"
+     },
+     {
+      "text": "in the cricket field",
+      "at": 9,
+      "meaning": "the fielders who stand behind the batsman, next to the wicketkeeper, waiting for catches"
+     }
+    ],
+    "explanation": {
+     "surface": "Items of clothing have been left lying on a cricket ground.",
+     "walkthrough": "The second half needs cricket: it is a fielding position close behind the batsman.",
+     "definitionFit": "One sense is underwear worn beneath a dress, the other a group of close catchers in cricket."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "field"
+    }
    }
   },
   {
@@ -273,14 +287,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "Feminine, daily prudent housewife make-up",
+    "text": "Feminine daily make-up",
     "enumeration": "5"
    },
    "solution": "LYDIA",
-   "annotationWithheld": {
-    "why": "Held as 'Feminine, daily prudent housewife make-up': the anagram of 'daily' gives the answer, but 'prudent housewife' belongs to 14-down and has been spliced in by OCR; no scan gives the clean text.",
-    "clue": "Feminine, daily prudent housewife make-up",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feminine",
+      "at": 0,
+      "note": "used loosely here for a woman's first name"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "make-up",
+       "at": 15,
+       "note": "making something up means putting it together, so these letters are assembled in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "daily",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman puts on her cosmetics every day.",
+     "walkthrough": "'Make-up' looks like cosmetics, but it is the instruction to rearrange.",
+     "definitionFit": "It is a girl's name, as in the Lydia Languish of Sheridan's play The Rivals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "make-up"
+    }
    }
   },
   {
@@ -314,7 +357,6 @@
      "definitionFit": "The word means a scheme as a noun and to jut outward as a verb."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "out"
     }
@@ -362,7 +404,6 @@
      "definitionFit": "An agricultural holding that raises sheep earns from their wool."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "clip"
@@ -411,7 +452,6 @@
      "definitionFit": "The pink wading bird of lagoons is a species of bird."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "makes"
     }
@@ -426,14 +466,43 @@
    },
    "length": 6,
    "clue": {
-    "text": "Hall which took in 23It makes prime hash a fellow",
+    "text": "Hall which took in a fellow",
     "enumeration": "6"
    },
    "solution": "HADDON",
-   "annotationWithheld": {
-    "why": "Held as 'Hall which took in 23It makes prime hash a fellow': OCR has merged the text of 23-across into this clue, and no scan or reprint gives the clean wording.",
-    "clue": "Hall which took in 23It makes prime hash a fellow",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hall",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "took",
+       "at": 11,
+       "gives": "HAD",
+       "note": "had can mean tricked, as in 'you've been had'"
+      },
+      {
+       "words": "a fellow",
+       "at": 19,
+       "gives": "DON",
+       "note": "a don is a fellow of an Oxford or Cambridge college"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A college hall gave shelter to a man.",
+     "walkthrough": "'Took in' reads as 'gave shelter to', but it means deceived. The hall is a medieval house in Derbyshire, near Bakewell.",
+     "definitionFit": "It is the name of a famous old manor house in Derbyshire, seat of the Vernon and Manners families."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "took"
+    }
    }
   },
   {
@@ -445,14 +514,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "In his case there is",
+    "text": "In his case there is nothing doing",
     "enumeration": "5"
    },
    "solution": "IDLER",
-   "annotationWithheld": {
-    "why": "Held as 'In his case there is': the clue appears cut short (no defining word or wordplay for the answer remains), and no scan or reprint gives the rest.",
-    "clue": "In his case there is",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In his case there is nothing doing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In his case there is nothing doing",
+       "at": 0,
+       "note": "'nothing doing' is usually a refusal, but here it is literal: the man does no work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's request or lawsuit has no hope of success.",
+     "walkthrough": "'Nothing doing' is a colloquial way to say no; read it word for word instead.",
+     "definitionFit": "A lazy person spends the day without any activity, so nothing is being done."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "doing"
+    }
    }
   },
   {
@@ -497,7 +589,6 @@
      "definitionFit": "Shakespeare's speech divides a lifespan into a sequence of periods, each a stage of a man's life."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "acts"
@@ -549,7 +640,6 @@
      "definitionFit": "The Swedish capital is a city, a place."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "sound"
@@ -592,7 +682,6 @@
      "definitionFit": "Young swans are the birds of the swan-song legend."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -632,7 +721,6 @@
      "definitionFit": "Effects are the consequences or outcomes that something produces."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -680,7 +768,6 @@
      "definitionFit": "A moving staircase carries people between floors."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "moving"
@@ -749,7 +836,6 @@
      "definitionFit": "A mistaken belief is one that people accept although the facts are against it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "about"
     }
@@ -791,7 +877,6 @@
      "definitionFit": "A word formed by rearranging another's letters is what the clue describes."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "course"
@@ -834,7 +919,6 @@
      "definitionFit": "A thin, slow flow of liquid is a small current."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "bed"
@@ -877,7 +961,6 @@
      "definitionFit": "Lucerne is alfalfa, a plant grown for fodder, and also a city in Switzerland."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -919,7 +1002,6 @@
      "definitionFit": "Good Friday, the weekday before Easter, is a bank holiday."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -933,14 +1015,43 @@
    },
    "length": 9,
    "clue": {
-    "text": "It makes prime hash fellow",
+    "text": "It makes prime hash",
     "enumeration": "9"
    },
    "solution": "HAMPSHIRE",
-   "annotationWithheld": {
-    "why": "Held as 'It makes prime hash fellow': the anagram of 'prime hash' gives the answer, but 'fellow' has no job and seems to belong to 11-across, which OCR has merged with this clue; no scan gives the clean text.",
-    "clue": "It makes prime hash fellow",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It",
+      "at": 0,
+      "note": "the setter offers only a pronoun standing for the solution, with no description"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "makes",
+       "at": 3,
+       "note": "makes suggests constructing something, so the letters are built into a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "prime hash",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some ingredient produces a first-class dish of chopped meat.",
+     "walkthrough": "'Hash' tempts as the signal for the jumble, but its letters are needed in the mixture. 'It' gives no more help than that: the solution is an English county.",
+     "definitionFit": "The pronoun simply points at the solution, a county on the south coast of England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hash"
+    }
    }
   },
   {
@@ -979,7 +1090,6 @@
      "definitionFit": "A pivot is a turning movement on a fixed point."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -1021,7 +1131,6 @@
      "definitionFit": "Christoph Willibald Gluck was a German composer of operas such as Orfeo ed Euridice."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "ended"
@@ -1064,7 +1173,6 @@
      "definitionFit": "A narrow opening that takes a coin is the slot of a machine."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "copper"
@@ -1107,7 +1215,6 @@
      "definitionFit": "Going on a journey means moving from one place to another."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "unmoved"
@@ -1169,7 +1276,6 @@
      "definitionFit": "Dilatory means tending to delay, so it describes someone sluggish."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "face"
     }
@@ -1188,10 +1294,40 @@
     "enumeration": "5"
    },
    "solution": "OMITS",
-   "annotationWithheld": {
-    "why": "Held as 'It's on order': no anagram or other parse of these words gives the answer, and no defining word survives, so the clue seems garbled; no scan or reprint gives the rest.",
-    "clue": "It's on order",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 5,
+       "note": "on places one piece next to another, joined end to end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "order",
+       "at": 8,
+       "gives": "OM",
+       "note": "OM is the Order of Merit, a British honour"
+      },
+      {
+       "words": "It's",
+       "at": 0,
+       "gives": "ITS",
+       "note": "the letters are used as printed, without the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has been requested from a shop but has not arrived yet.",
+     "walkthrough": "The clue gives only the wordplay and no separate definition, as Times clues of the 1930s sometimes did. The 'order' is an honour given by the monarch."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
    }
   },
   {
@@ -1230,7 +1366,6 @@
      "definitionFit": "In old usage the word meant a skilled trade, the secret know-how of a guild."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
