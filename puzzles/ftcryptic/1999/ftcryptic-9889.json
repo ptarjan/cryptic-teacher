@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1598,15 +1599,62 @@
    },
    "length": 7,
    "clue": {
-    "text": "Bet, perhaps, \"in the majority bag\", can lead to disappointment",
+    "text": "Bet, perhaps, \"in the bag\", can lead to disappointment",
     "enumeration": "7"
    },
    "solution": "SETBACK",
-   "annotationWithheld": {
-    "why": "Held as: Bet, perhaps, \"in the majority bag\", can lead to disappointment. The stray word 'majority' (it also stands in 23-down) has run into the quoted phrase \"in the bag\". Without it the parse is an anagram of BET in SACK, but no scan exists to confirm the printed wording.",
-    "clue": "Bet, perhaps, \"in the majority bag\", can lead to disappointment",
-    "answer": "SETBACK",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "can lead to disappointment",
+      "at": 28,
+      "note": "describes what a reverse in one's plans may do"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in places one set of letters inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the bag",
+       "at": 18,
+       "gives": "SACK",
+       "note": "a sack is a large bag"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 5,
+         "note": "perhaps suggests one possibility among several, so the letters may fall in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Bet",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gambler thinks a wager is already won, and is let down.",
+     "walkthrough": "The quotation marks make 'in the bag' look like the idiom for a certainty; take the phrase literally, as a container with something in it.",
+     "definitionFit": "A reverse or hitch in one's plans is the sort of thing that leaves people let down."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bag"
+    }
    }
   }
  ]

@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1260,14 +1261,54 @@
    },
    "length": 4,
    "clue": {
-    "text": "Coin found in old French",
+    "text": "Coin found in old French street running west",
     "enumeration": "4"
    },
    "solution": "EURO",
-   "annotationWithheld": {
-    "why": "Clue held as 'Coin found in old French' (4): no wordplay found that gives EURO from these words; likely garbled by OCR, and no reprint located",
-    "clue": "Coin found in old French",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "running west",
+       "at": 32,
+       "note": "in an across answer west is leftwards, so the letters run from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "old",
+         "at": 14,
+         "gives": "O"
+        },
+        {
+         "words": "French street",
+         "at": 18,
+         "gives": "RUE",
+         "note": "rue is the French word for street"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone picks up a coin in an ancient westward street in France.",
+     "walkthrough": "The one direction turns the abbreviation and the street together, so the abbreviation ends up last.",
+     "definitionFit": "The coin is the single currency used in France, Germany and much of the continent since 2002."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "running"
+    }
    }
   },
   {

@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -35,10 +36,73 @@
     "enumeration": "8"
    },
    "solution": "COLUMBUS",
-   "annotationWithheld": {
-    "why": "Clue as held 'Name in file mostly connected with advance westward?' gives COLUM (file = column, mostly) but no clue word supplies BUS; likely OCR loss of a word, not found in any reprint",
-    "clue": "Name in file mostly connected with advance westward?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Name",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "connected with",
+       "at": 20,
+       "note": "connected with means the two parts are joined together"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 13,
+         "note": "mostly means not quite all of it, so the end is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "file",
+         "at": 8,
+         "gives": "COLUMN",
+         "note": "a file of soldiers is a column"
+        },
+        {
+         "gives": "N"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "westward",
+         "at": 43,
+         "note": "in an across answer west is leftwards, so the letters run from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "advance",
+         "at": 35,
+         "gives": "SUB",
+         "note": "a sub is an advance payment of wages, an informal British word"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An official file records somebody linked with a push to the west.",
+     "walkthrough": "The definition alone is thin, but the whole clue helps it: the name belongs to a man famous for his voyage west.",
+     "definitionFit": "It is the surname of the explorer who sailed west across the Atlantic in 1492."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "advance"
+    }
    }
   },
   {
@@ -290,10 +354,56 @@
     "enumeration": "7"
    },
    "solution": "SWADDLE",
-   "annotationWithheld": {
-    "why": "Clue as held 'What's first in load to wrap?' is garbled: no reading gives SWADDLE's letters (only L from 'first in load'); words of the wordplay appear lost in OCR",
-    "clue": "What's first in load to wrap?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wrap",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in places one set of letters inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "load",
+       "at": 16,
+       "gives": "SADDLE",
+       "note": "to saddle someone with something is to load or burden them with it"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first",
+         "at": 7,
+         "note": "first asks for the opening letter only"
+        }
+       ],
+       "parts": [
+        {
+         "words": "What's",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone packing asks which item of the cargo should be covered up before the others.",
+     "walkthrough": "'What's first' looks like a question, but it is an instruction about the word 'What's' itself.",
+     "definitionFit": "To bind a baby tightly in cloth is to wrap it up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "What's"
+    }
    }
   },
   {
@@ -1178,10 +1288,57 @@
     ]
    },
    "solution": "CHACHA",
-   "annotationWithheld": {
-    "why": "Clue as held 'Dance around and around within boundary' gives C/CA twice and HA-HA (a sunken boundary) but no reading puts them together as CHACHA under 'within'; probable OCR garble",
-    "clue": "Dance around and around within boundary",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "around",
+       "at": 6,
+       "gives": "C",
+       "note": "c is the abbreviation for circa, meaning around or about"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "within",
+         "at": 24,
+         "note": "within places one part inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "boundary",
+         "at": 31,
+         "gives": "HAHA",
+         "note": "a ha-ha is a sunken fence or ditch marking the edge of a park or garden"
+        },
+        {
+         "words": "around",
+         "at": 17,
+         "gives": "C",
+         "note": "the same abbreviation for circa is used a second time"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dancers circle round and round without leaving the edge of the floor.",
+     "walkthrough": "Both uses of 'around' look like directions for the dancers or container signals, but each simply gives an abbreviation. A ha-ha is a sunken fence at a country house, hidden so as not to spoil the view.",
+     "definitionFit": "It is a lively Latin American ballroom step from Cuba."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "boundary"
+    }
    }
   },
   {

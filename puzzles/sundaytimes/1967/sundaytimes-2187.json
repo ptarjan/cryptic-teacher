@@ -83,7 +83,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -149,14 +150,60 @@
    },
    "length": 6,
    "clue": {
-    "text": "Disprove by wandering out free, with ing lost.",
+    "text": "Disprove by wandering out free, with nothing lost.",
     "enumeration": "6"
    },
    "solution": "REFUTE",
-   "annotationWithheld": {
-    "why": "Held as 'Disprove by wandering out free, with ing lost.': the word before 'lost' is cut to 'ing' (the anagram of OUT FREE must lose its O, so probably 'nothing'), and there is no scan to restore it",
-    "clue": "Disprove by wandering out free, with ing lost.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disprove",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wandering",
+       "at": 12,
+       "note": "wandering means straying about, so the letters do not stay in their places"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "lost",
+         "at": 45,
+         "note": "something lost is no longer there, so it is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "out free",
+         "at": 22
+        },
+        {
+         "words": "nothing",
+         "at": 37,
+         "gives": "O",
+         "note": "nothing is zero, written as the letter O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone roams at liberty to prove a point, and loses nothing by it.",
+     "walkthrough": "'With nothing lost' sounds as if everything is kept; here the nothing is itself what goes missing.",
+     "definitionFit": "To show by argument or evidence that a claim is false."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {

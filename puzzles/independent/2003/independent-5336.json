@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -193,9 +194,9 @@
    },
    "solution": "DIALMFORMURDER",
    "annotationWithheld": {
-    "why": "Clue as held 'Film race horse set back out of condition' (4,1,3,6): 'Film' defines DIAL M FOR MURDER and 'horse set back' gives MURDER (Red Rum reversed), but no reading of 'race' and 'out of condition' gives DIAL M FOR; the OCR text may be garbled and no scan or reprint was found.",
+    "why": "The page scan prints 'Film race horse set back out of condition' (4,1,3,6), exactly as held. 'Horse set back' gives MURDER (Red Rum reversed), but no reading of 'Film', 'race' and 'out of condition' gives DIAL M FOR: it is an anagram of FILM ROAD, and 'road' is not in the clue.",
     "clue": "Film race horse set back out of condition",
-    "recheck": "the page scan is now shown"
+    "answer": "DIALMFORMURDER"
    }
   },
   {
@@ -842,10 +843,59 @@
     "enumeration": "9"
    },
    "solution": "GRACELAND",
-   "annotationWithheld": {
-    "why": "Clue as held 'Smart chap turned up in palatial home of the King' (9): 'home of the King' defines GRACELAND, Elvis Presley's mansion, but no reading of 'Smart chap turned up' gives its letters; the OCR text may be garbled and no scan or reprint was found.",
-    "clue": "Smart chap turned up in palatial home of the King",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "home of the King",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in places one set of letters inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "palatial",
+       "at": 24,
+       "gives": "GRAND",
+       "note": "grand means splendid, like a palace"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned up",
+         "at": 11,
+         "note": "in a down answer, turned up means read from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Smart chap",
+         "at": 0,
+         "gives": "ALEC",
+         "note": "a smart alec is a know-all, so the name Alec suggests a smart fellow"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-dressed man arrives at a royal palace.",
+     "walkthrough": "'The King' is no monarch but Elvis Presley, the King of rock and roll, and 'palatial' does not belong to the definition.",
+     "definitionFit": "The Memphis mansion belonged to Elvis Presley, nicknamed the King."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "King"
+    }
    }
   },
   {
@@ -990,10 +1040,57 @@
     "enumeration": "9"
    },
    "solution": "AUTOMATON",
-   "annotationWithheld": {
-    "why": "Clue as held 'Robot — there's a money-maker, perhaps, in one' (9): 'Robot' defines AUTOMATON, and the word contains AUTOMAT, a coin-operated machine, but no reading of the clue's words gives the final ON; a word may be missing from the OCR and no scan or reprint was found.",
-    "clue": "Robot — there's a money-maker, perhaps, in one",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Robot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 16,
+       "gives": "A"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 40,
+         "note": "in places one set of letters inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 43,
+         "gives": "UN",
+         "note": "'un is a dialect form of one, as in 'a good 'un'"
+        },
+        {
+         "words": "money-maker, perhaps",
+         "at": 18,
+         "gives": "TOMATO",
+         "note": "Moneymaker is a popular British variety of a red salad fruit, and 'perhaps' marks it as an example"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A profitable device may be concealed within a mechanical man.",
+     "walkthrough": "'Money-maker' suggests a cash machine or a mint, but it is a variety found in British greenhouses.",
+     "definitionFit": "A machine that moves by itself, imitating a person, fits both words."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "money-maker"
+    }
    }
   },
   {

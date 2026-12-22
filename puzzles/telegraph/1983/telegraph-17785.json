@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1306,13 +1307,44 @@
    },
    "length": 4,
    "clue": {
-    "text": "Starting price — it makes you !"
+    "text": "Starting price — it makes you … !"
    },
    "solution": "SPIT",
-   "annotationWithheld": {
-    "why": "Clue held as 'Starting price — it makes you !' with no count and the word after 'you' missing; SP + IT gives the letters but the definition is lost and no search found the full text.",
-    "clue": "Starting price — it makes you !",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "makes you",
+      "at": 20,
+      "note": "the dots after these words are a blank for the answer to fill"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Starting price",
+       "at": 0,
+       "gives": "SP",
+       "note": "SP is the betting abbreviation for starting price, the odds when a race begins"
+      },
+      {
+       "words": "it",
+       "at": 17,
+       "gives": "IT",
+       "note": "the clue's own word, used as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A punter is disgusted by the odds on offer.",
+     "walkthrough": "The dots stand for a missing word, so the answer finishes the sentence. Starting price is a British betting term for the final odds on a horse as the race begins.",
+     "definitionFit": "Something infuriating is said to make you do this, expelling saliva in disgust."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Starting"
+    }
    }
   },
   {

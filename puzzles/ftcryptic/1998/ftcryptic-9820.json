@@ -20,7 +20,8 @@
   "previousOrigin": "model"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1447,14 +1448,50 @@
    },
    "length": 5,
    "clue": {
-    "text": "Fathers display within seconds",
+    "text": "Fathers display anger within seconds",
     "enumeration": "5"
    },
    "solution": "SIRES",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Fathers display within seconds'. SIRES needs S + IRE + S, but 'display' does not mean IRE; a word such as 'anger' or 'displeasure' seems lost or misread in the newspaper scan.",
-    "clue": "Fathers display within seconds",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fathers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "within",
+       "at": 22,
+       "note": "within places one part inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "seconds",
+       "at": 29,
+       "gives": "SS",
+       "note": "S is the abbreviation for second, so the plural gives two of them"
+      },
+      {
+       "words": "anger",
+       "at": 16,
+       "gives": "IRE",
+       "note": "ire is a literary word for anger"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dads lose their tempers almost at once.",
+     "walkthrough": "'Seconds' looks like a very short time, but it is just a pair of abbreviations.",
+     "definitionFit": "It is an old or formal word for male parents, now used mostly of horses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "seconds"
+    }
    }
   },
   {
