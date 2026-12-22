@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1037,14 +1038,74 @@
    },
    "length": 8,
    "clue": {
-    "text": "Salesman burning up main road in reverse? That'll show the RUGBY crawlers!",
+    "text": "Salesman burning up main road in reverse? That'll show the crawlers!",
     "enumeration": "8"
    },
    "solution": "REPTILIA",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Salesman burning up main road in reverse? That'll show the RUGBY crawlers!' The stray word 'RUGBY', a heading run in from another column, sits inside the definition; REP + LIT reversed + AI reversed",
-    "clue": "Salesman burning up main road in reverse? That'll show the RUGBY crawlers!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That'll show the crawlers",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Salesman",
+       "at": 0,
+       "gives": "REP",
+       "note": "a rep, short for representative, sells for a firm"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 17,
+         "note": "in a down answer up means climbing the column, so a piece is read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "burning",
+         "at": 9,
+         "gives": "LIT",
+         "note": "something burning is lit"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "in reverse",
+         "at": 30,
+         "note": "to go in reverse is to travel backwards, so a piece is read from its far end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "main road",
+         "at": 20,
+         "gives": "AI",
+         "note": "the A1 is the main road from London to Edinburgh, its figure 1 written as the letter I"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A travelling rep speeds backwards up the motorway to teach the slowcoaches a lesson.",
+     "walkthrough": "The A1 is Britain's great north road. 'Crawlers' looks like slow drivers, but these ones go on their bellies.",
+     "definitionFit": "This is the zoological class containing snakes and lizards, creatures that creep along the ground."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "crawlers"
+    }
    }
   },
   {
