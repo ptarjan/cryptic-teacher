@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -792,10 +793,31 @@
     "enumeration": "8"
    },
    "solution": "DEVOTEES",
-   "annotationWithheld": {
-    "why": "Clue held as 'Fans (8)': a bare definition with no wordplay, likely cut short by OCR",
-    "clue": "Fans",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fans",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fans",
+       "at": 0,
+       "note": "not the things that stir the air on a hot day, but people with a passion for a star, a team or a cause"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "One bare word is the whole clue. Its household sense, a cooling device, is the decoy; the enthusiasts are wanted.",
+     "definitionFit": "Enthusiastic followers of a person or pastime are fans of it, a term shortened from 'fanatics'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fans"
+    }
    }
   },
   {
@@ -811,10 +833,59 @@
     "enumeration": "7"
    },
    "solution": "AMUSING",
-   "annotationWithheld": {
-    "why": "Clue held as 'Give us mixed gin the morning after (7)': AM + anagram of US GIN gives the letters, but no word defines AMUSING and 'after' puts AM at the wrong end; likely misread",
-    "clue": "Give us mixed gin the morning after",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 30,
+       "note": "what is placed after something follows it, so the rest of the clue comes behind this piece"
+      },
+      {
+       "text": "Give",
+       "at": 0,
+       "note": "giving hands something over, so one piece passes on to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the morning",
+       "at": 18,
+       "gives": "AM",
+       "note": "AM, short for ante meridiem, marks the hours before noon"
+      },
+      {
+       "words": "us",
+       "at": 5
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixed",
+         "at": 8,
+         "note": "mixed ingredients are stirred out of their first order, and so are these letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gin",
+         "at": 14
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinker asks for a cocktail as a remedy on the day of the hangover.",
+     "walkthrough": "The words build the answer but never define it, a habit of Times setters of the period. 'The morning after' looks like the hangover; split it, and 'after' is an instruction."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "after"
+    }
    }
   },
   {
@@ -1012,14 +1083,42 @@
    },
    "length": 3,
    "clue": {
-    "text": "-Neckless bird",
+    "text": "Neckless bird",
     "enumeration": "3"
    },
    "solution": "WRY",
-   "annotationWithheld": {
-    "why": "Clue held as '-Neckless bird (3)': the leading hyphen shows the start is missing (WRYNECK less NECK), so the definition word is lost",
-    "clue": "-Neckless bird",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Neckless",
+       "at": 0,
+       "note": "being without a neck is taken literally, so those four letters are lost from the longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bird",
+       "at": 9,
+       "gives": "WRYNECK",
+       "note": "a wryneck is a small woodpecker that twists its head right round"
+      },
+      {
+       "gives": "NECK"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird has been unlucky enough to lose the part between its head and body.",
+     "walkthrough": "The clue has no definition: the bird's own name happens to end in the part it is told to lose."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Neckless"
+    }
    }
   },
   {

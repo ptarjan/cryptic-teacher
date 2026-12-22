@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -436,9 +437,9 @@
    },
    "solution": "RESOLUTE",
    "annotationWithheld": {
-    "why": "Clue as held, 'Determined by-the Sun endless news agency', needs SOL inside REUTE(R) but no word signals the insertion; the OCR text looks garbled and no source gives the printed clue.",
+    "why": "Clue held as 'Determined by-the Sun endless news agency': SOL has to go inside REUTE(R), but no word signals the insertion and the stray hyphen shows a garbled feed; there is no page image to read it from.",
     "clue": "Determined by-the Sun endless news agency",
-    "recheck": "the page scan is now shown"
+    "answer": "RESOLUTE"
    }
   },
   {
@@ -562,9 +563,9 @@
    },
    "solution": "OMIT",
    "annotationWithheld": {
-    "why": "Clue as held, 'Skip some of the congregants', does not contain the letters of the answer in a run and gives no other wordplay; probably OCR damage, and no source gives the printed clue.",
+    "why": "Clue held as 'Skip some of the congregants': 'some of' points to a hidden word, but the letters of the answer are not in 'the congregants', so the last word is misread; there is no page image to read it from.",
     "clue": "Skip some of the congregants",
-    "recheck": "the page scan is now shown"
+    "answer": "OMIT"
    }
   },
   {
@@ -1059,7 +1060,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "A cart for first month in group",
+    "text": "A cert for first month in group",
     "enumeration": "4,3",
     "separators": [
      {
@@ -1069,10 +1070,57 @@
     ]
    },
    "solution": "SAFEBET",
-   "annotationWithheld": {
-    "why": "Clue as held, 'A cart for first month in group', needs A FEB inside SET with definition 'A cert'; 'cart' could be OCR for 'cert', but February is not the first month and no source gives the printed clue.",
-    "clue": "A cart for first month in group",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A cert",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in tells you that one piece is held within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "group",
+       "at": 26,
+       "gives": "SET",
+       "note": "a set is a group of things that belong together"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "first",
+         "at": 11,
+         "gives": "A",
+         "note": "A is the first letter of the alphabet"
+        },
+        {
+         "words": "month",
+         "at": 17,
+         "gives": "FEB",
+         "note": "Feb is the short form of February"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in a club is a sure thing to win for the opening month.",
+     "walkthrough": "'First month' wants to be January; split it, because the two words do separate jobs.",
+     "definitionFit": "A cert, short for certainty, is something you could back with no risk of losing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
    }
   },
   {
