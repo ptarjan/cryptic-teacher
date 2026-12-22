@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -30,15 +31,53 @@
    },
    "length": 10,
    "clue": {
-    "text": "The boards ship are invaluable the dramatist two words",
+    "text": "The boards on a ship are invaluable to the dramatist.",
     "enumeration": "10",
     "countFrom": "grid"
    },
    "solution": "STAGECRAFT",
-   "annotationWithheld": {
-    "why": "Clue as held 'The boards ship are invaluable the dramatist two words' is garbled OCR: STAGE + CRAFT is plain but the definition words are broken and 'two words' is a stray enumeration note",
-    "clue": "The boards ship are invaluable the dramatist two words",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "invaluable to the dramatist",
+      "at": 25,
+      "note": "a description of the answer, which is itself a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 11,
+       "note": "on can mean adjoining, so one piece is set next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The boards",
+       "at": 0,
+       "gives": "STAGE",
+       "note": "the boards is a theatrical name for the platform actors tread"
+      },
+      {
+       "words": "a ship",
+       "at": 14,
+       "gives": "CRAFT",
+       "note": "a craft is a boat or ship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The planks of a ship's deck are somehow a great help to a playwright.",
+     "walkthrough": "'The boards on a ship' looks like decking; the boards belong to the theatre.",
+     "definitionFit": "Skill in making plays work in the theatre is what a dramatist cannot do without."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "boards"
+    }
    }
   },
   {
@@ -405,15 +444,35 @@
    },
    "length": 10,
    "clue": {
-    "text": "Mule at ford",
+    "text": "Mule at ford (anag.)",
     "enumeration": "10",
     "countFrom": "grid"
    },
    "solution": "FORMULATED",
-   "annotationWithheld": {
-    "why": "Clue as held 'Mule at ford' gives anagram fodder only: the anagram indicator (probably '(anag.)') and any definition are missing from the feed",
-    "clue": "Mule at ford",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 14,
+       "note": "short for anagram, the setter's plain statement that the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mule at ford",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Early Times puzzles often gave just the letters and the label, with no definition at all."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -513,15 +572,38 @@
    },
    "length": 6,
    "clue": {
-    "text": "A useful vessel for 8 low.",
+    "text": "A useful vessel for a tow.",
     "enumeration": "6",
     "countFrom": "grid"
    },
    "solution": "LUGGER",
-   "annotationWithheld": {
-    "why": "Clue as held 'A useful vessel for 8 low' is garbled: '8 low' makes no sense and the wordplay cannot be recovered",
-    "clue": "A useful vessel for 8 low.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A useful vessel for a tow.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A useful vessel for a tow",
+       "at": 0,
+       "note": "to tow is to pull or drag; a small sailing boat has a name that sounds as if pulling were its work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some boat would be handy for pulling another along.",
+     "walkthrough": "The boat is not a tug at all but a small sailing vessel; the joke is that 'lug' means to pull.",
+     "definitionFit": "It is a small sailing boat, and to lug is to drag, so its name suggests towing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tow"
+    }
    }
   },
   {
@@ -819,15 +901,57 @@
    },
    "length": 7,
    "clue": {
-    "text": "She introduces case into the press.",
+    "text": "She introduces ease into the press.",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "PEERESS",
-   "annotationWithheld": {
-    "why": "Clue as held 'She introduces case into the press' cannot give PEERESS: PRESS needs EE inside and 'case' supplies no such letters, so a word is misread",
-    "clue": "She introduces case into the press.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "introduces",
+       "at": 4,
+       "note": "to introduce something is to bring it in, so one piece is inserted in another"
+      },
+      {
+       "text": "into",
+       "at": 20,
+       "note": "into marks where the inserted piece goes, within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the press",
+       "at": 25,
+       "gives": "PRESS",
+       "note": "taken just as printed, without its article"
+      },
+      {
+       "words": "ease",
+       "at": 15,
+       "gives": "EE",
+       "note": "said aloud, ease sounds like E's, more than one of that letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman makes life more comfortable for newspaper reporters.",
+     "walkthrough": "The pun is in 'ease': say it and you hear a plural letter. The definition is only a pronoun, and the lady is a titled one.",
+     "definitionFit": "The pronoun stands for a woman of noble rank, a duchess or countess for instance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ease"
+    }
    }
   },
   {
@@ -980,15 +1104,38 @@
    },
    "length": 7,
    "clue": {
-    "text": "Pass without declaration, perhaps, with one's hand full of din-mends. A S",
+    "text": "Pass without declaration, perhaps with one's hand full of diamonds.",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "SMUGGLE",
-   "annotationWithheld": {
-    "why": "Clue as held ends 'hand full of din-mends. A S', garbled OCR whose wordplay cannot be recovered",
-    "clue": "Pass without declaration, perhaps, with one's hand full of din-mends. A S",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pass without declaration, perhaps with one's hand full of diamonds.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pass without declaration, perhaps with one's hand full of diamonds",
+       "at": 0,
+       "note": "it sounds like a silent bridge player with a long suit, but the pass is through customs and the diamonds are real gems"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bridge player with a long red suit declines to bid.",
+     "walkthrough": "'Pass', 'declaration', 'hand' and 'diamonds' all belong to bridge; they fit a traveller at the customs post just as well.",
+     "definitionFit": "To slip goods such as gems past customs is to carry them through undeclared."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "declaration"
+    }
    }
   },
   {
@@ -1126,14 +1273,38 @@
    },
    "length": 8,
    "clue": {
-    "text": "A vile city; formerly associated",
+    "text": "A vile city, formerly associated with Turkey.",
     "enumeration": "8",
     "countFrom": "grid"
    },
    "solution": "ATROCITY",
-   "annotationWithheld": {
-    "why": "\"A vile city; formerly associated\": A and CITY are visible in ATROCITY, but no word as held gives TRO, and nothing properly defines the noun.",
-    "clue": "A vile city; formerly associated"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A vile city, formerly associated with Turkey.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A vile city, formerly associated with Turkey",
+       "at": 0,
+       "note": "the word ends like the name of a place, but it means an act of savage cruelty, a charge once laid against the Ottoman Empire"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some disreputable town used to belong to the Turks.",
+     "walkthrough": "There is no such town: the last four letters just happen to spell 'city'. British newspapers of the 1870s used the word constantly of Turkish massacres in Bulgaria.",
+     "definitionFit": "It is an act of savage cruelty, as reported of Ottoman troops in Bulgaria in 1876."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "city"
+    }
    }
   },
   {
@@ -1268,15 +1439,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "With Turkey. Brock.",
+    "text": "Brock.",
     "enumeration": "6",
     "countFrom": "grid"
    },
    "solution": "BADGER",
-   "annotationWithheld": {
-    "why": "Clue as held 'With Turkey. Brock.' is a fragment: 'Brock' (badger) is a definition but 'With Turkey' is spill from 28-across and no wordplay remains",
-    "clue": "With Turkey. Brock.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brock.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Brock",
+       "at": 0,
+       "note": "a plain one-word definition: the traditional country name for a black-and-white burrowing animal"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay here. 'Brock' is an old British country name for the animal, still used in children's stories.",
+     "definitionFit": "Brock is the old country name for this striped, burrowing animal."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1373,15 +1564,53 @@
    },
    "length": 10,
    "clue": {
-    "text": "Several are upset, about tin two words",
+    "text": "Several are upset about tin",
     "enumeration": "10",
     "countFrom": "grid"
    },
    "solution": "LATINVERSE",
-   "annotationWithheld": {
-    "why": "Clue as held 'Several are upset, about tin two words' has its wordplay (an anagram of SEVERAL around TIN) but no definition, and 'two words' is a stray enumeration note",
-    "clue": "Several are upset, about tin two words",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 18,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "are upset",
+         "at": 8,
+         "note": "upset means disturbed or knocked over, so the letters are thrown into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Several",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "tin",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A number of people are distressed over some metal.",
+     "walkthrough": "Every word is used in the wordplay and nothing defines the answer, which the Times then allowed. It is poetry such as Virgil's."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   }
  ]
