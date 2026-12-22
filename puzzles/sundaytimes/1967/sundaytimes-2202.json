@@ -54,7 +54,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -116,14 +117,48 @@
    },
    "length": 5,
    "clue": {
-    "text": "Meal not started should suit this it were.",
+    "text": "Meal not started should suit this man if it were.",
     "enumeration": "5"
    },
    "solution": "INNER",
-   "annotationWithheld": {
-    "why": "Held as 'Meal not started should suit this it were.': a word or more is missing before 'it were' (perhaps 'man, as'), and the definition depends on it.",
-    "clue": "Meal not started should suit this it were.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "should suit this man if it were",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not started",
+       "at": 5,
+       "note": "something not started lacks its beginning, so the first letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Meal",
+       "at": 0,
+       "gives": "DINNER",
+       "note": "dinner is the main meal of the day"
+      },
+      {
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A meal that has not begun would be just right for a certain man.",
+     "walkthrough": "'It' is the meal: were it started, it would satisfy the 'man' of a stock phrase for the stomach.",
+     "definitionFit": "The phrase 'the inner man' is a humorous name for the stomach or appetite, which a proper dinner would satisfy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "man"
+    }
    }
   },
   {
@@ -302,17 +337,49 @@
    },
    "length": 13,
    "clue": {
-    "text": "Argument favouring one's swalloved in harmonious fashion.",
-    "enumeration": "13",
-    "asPrinted": [
-     "swalloved"
-    ]
+    "text": "Argument favouring one's share swallowed in harmonious fashion.",
+    "enumeration": "13"
    },
    "solution": "PROPORTIONATE",
-   "annotationWithheld": {
-    "why": "Held as 'Argument favouring one's swalloved in harmonious fashion.': PRO and ATE parse, but the clue word giving PORTION is missing.",
-    "clue": "Argument favouring one's swalloved in harmonious fashion.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in harmonious fashion",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Argument favouring",
+       "at": 0,
+       "gives": "PRO",
+       "note": "a pro is an argument in favour, as in pros and cons"
+      },
+      {
+       "words": "one's share",
+       "at": 19,
+       "gives": "PORTION",
+       "note": "a portion is the share given to one person"
+      },
+      {
+       "words": "swallowed",
+       "at": 31,
+       "gives": "ATE",
+       "note": "ate means swallowed, as food is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's argument for taking a share is accepted without any discord.",
+     "walkthrough": "'Swallowed' looks like a signal to put one piece inside another, but here it only supplies letters.",
+     "definitionFit": "Parts that are in the right relation to one another are in harmony, each matching the others in size or degree."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "swallowed"
+    }
    }
   },
   {

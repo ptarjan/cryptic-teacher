@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -256,14 +257,61 @@
    },
    "length": 6,
    "clue": {
-    "text": "Though giddy, Mary's digested the that it's in Asia Minor.",
+    "text": "Though giddy, Mary's digested the point that it's in Asia Minor.",
     "enumeration": "6"
    },
    "solution": "SMYRNA",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Though giddy, Mary's digested the that it's in Asia Minor.' A word giving N is missing after 'digested the' (perhaps 'note'); no scan crop to read it off.",
-    "clue": "Though giddy, Mary's digested the that it's in Asia Minor.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's in Asia Minor",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "digested",
+       "at": 21,
+       "note": "what has been digested is inside the eater, so one piece is taken into another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Though giddy",
+         "at": 0,
+         "note": "something giddy is whirling and unsteady, so the letters are spun into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Mary's",
+         "at": 14,
+         "gives": "MARYS"
+        }
+       ]
+      },
+      {
+       "words": "the point",
+       "at": 30,
+       "gives": "N",
+       "note": "N is north, one of the points of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mary feels dizzy, yet she has grasped that something lies in Asia Minor.",
+     "walkthrough": "'Digested the point' suggests understanding an argument, but the point is one on a compass. Asia Minor is the old name for the main part of Turkey.",
+     "definitionFit": "This ancient port, now the Turkish city of Izmir, stood on the Aegean coast of Asia Minor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
    }
   },
   {
@@ -923,14 +971,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Endure a difficult Knock down in the gallery?",
+    "text": "Knock down in the alley?",
     "enumeration": "7"
    },
    "solution": "SKITTLE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Endure a difficult Knock down in the gallery?' The words 'Endure a difficult' and 'in the gallery' have run in from 9-across, and the rest of this clue after 'Knock down' is lost.",
-    "clue": "Endure a difficult Knock down in the gallery?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Knock down in the alley?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Knock down in the alley",
+       "at": 0,
+       "note": "not a mugging in a back street: this alley is the long indoor lane where a pub game is played"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is attacked and floored in a dark back street.",
+     "walkthrough": "The alley is a bowling lane, where the aim is to send the pins over with a ball.",
+     "definitionFit": "As a verb it means to bowl over, from the British pub game in which nine wooden pins are toppled by a ball."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "alley"
+    }
    }
   },
   {
