@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -805,11 +806,31 @@
     "enumeration": "7"
    },
    "solution": "SAMOYED",
-   "annotationWithheld": {
-    "why": "'Some day for a dog.' is an anagram of 'Some day' defined by 'a dog', but the clue as held has no word that signals an anagram.",
-    "clue": "Some day for a dog.",
-    "answer": "SAMOYED",
-    "recheck": "Anagrams with no signal word are now accepted for this source and year: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dog",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Some day",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A family looks forward to owning a pet eventually.",
+     "definitionFit": "It is a fluffy white breed from Siberia, once used for pulling sledges."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "day"
+    }
    }
   },
   {
