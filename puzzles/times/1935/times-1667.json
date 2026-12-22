@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -188,9 +189,9 @@
    },
    "solution": "RIPENS",
    "annotationWithheld": {
-    "why": "'Matures' is a bare definition with no wordplay or second reading; the clue as held looks cut short",
+    "why": "'Matures' is printed on the scan exactly as held: a bare synonym with no wordplay and no second reading to explain",
     "clue": "Matures",
-    "recheck": "the page scan is now shown"
+    "answer": "RIPENS"
    }
   },
   {
@@ -206,10 +207,32 @@
     "enumeration": "7"
    },
    "solution": "FANATIC",
-   "annotationWithheld": {
-    "why": "'In fact a great enthusiast': the letters of IN FACT A rearrange to the answer but no word signals the anagram, so the indicator seems lost in the OCR",
-    "clue": "In fact a great enthusiast",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "great enthusiast",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "In fact a",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is being described, quite truthfully, as extremely keen.",
+     "walkthrough": "'In fact' reads as 'truly', but its letters and the 'a' beside it are the raw material. A modern setter would add a word to signal the mixing.",
+     "definitionFit": "Somebody whose zeal for a cause or hobby goes to extremes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fact"
+    }
    }
   },
   {
@@ -225,9 +248,27 @@
     "enumeration": "6"
    },
    "solution": "ARAMIS",
-   "annotationWithheld": {
-    "why": "'What is a male sheep'?': the wordplay A RAM IS gives the answer, but no word defines the musketeer, so the definition seems lost",
-    "clue": "What is a male sheep'?"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A RAM IS",
+     "parts": [
+      {
+       "words": "What is a male sheep",
+       "at": 0,
+       "note": "put as a question, this is answered by a three-word reply naming the uncastrated male of the flock and ending on the verb"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A simple farmyard question, as a teacher might put it to a child.",
+     "walkthrough": "Nothing in the clue defines the answer, which is one of Dumas's Three Musketeers; early Times puzzles allowed that."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -569,10 +610,31 @@
     "enumeration": "4"
    },
    "solution": "DEAR",
-   "annotationWithheld": {
-    "why": "'Brutus dramatically': cut short in the OCR; it alludes to Barrie's play Dear Brutus but no definition or wordplay survives",
-    "clue": "Brutus dramatically",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brutus dramatically",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Brutus dramatically",
+       "at": 0,
+       "note": "think of the theatre: J. M. Barrie's 1917 play has a two-word title, and this name is its second word"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Shakespeare's Julius Caesar is the natural first thought, but the drama is by J. M. Barrie, the author of Peter Pan.",
+     "definitionFit": "Barrie's play title addresses Brutus with this affectionate word, as at the start of a letter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dramatically"
+    }
    }
   },
   {
@@ -584,14 +646,32 @@
    },
    "length": 7,
    "clue": {
-    "text": "Not how Lady whom slip chances Godiva rode",
+    "text": "Not how Lady Godiva rode",
     "enumeration": "7"
    },
    "solution": "INHABIT",
-   "annotationWithheld": {
-    "why": "'Not how Lady whom slip chances Godiva rode': words from the 28-across clue have been spliced into this one in the OCR",
-    "clue": "Not how Lady whom slip chances Godiva rode",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN HABIT",
+     "parts": [
+      {
+       "words": "Not how Lady Godiva rode",
+       "at": 0,
+       "note": "she rode through Coventry naked, so the two words describe the opposite: wearing a horsewoman's riding costume"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reminder that the lady of Coventry legend did not ride in the usual fashion.",
+     "walkthrough": "Legend says Lady Godiva rode naked through Coventry, in the English Midlands. A habit is a woman's riding dress. No word defines the answer, as early Times puzzles allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "how"
+    }
    }
   },
   {
@@ -603,14 +683,45 @@
    },
    "length": 7,
    "clue": {
-    "text": "Give the devil his first due, so to speak",
+    "text": "Give the devil his due, so to speak",
     "enumeration": "7"
    },
    "solution": "IMPIOUS",
-   "annotationWithheld": {
-    "why": "'Give the devil his first due, so to speak': IMP plus IOUS is the wordplay, but no word defines ungodly, so the clue as held seems cut short",
-    "clue": "Give the devil his first due, so to speak",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Give",
+       "at": 0,
+       "note": "to give is to hand something over, so one piece is handed the next and they stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the devil",
+       "at": 5,
+       "gives": "IMP",
+       "note": "an imp is a small devil"
+      },
+      {
+       "words": "his due, so to speak",
+       "at": 15,
+       "gives": "IOUS",
+       "note": "IOUs are written promises to pay, so they record what is due to somebody"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Even a villain should be credited with his good points.",
+     "walkthrough": "The proverb means being fair to someone you dislike; here the debt is a literal one on paper. No word defines the answer, as early Times puzzles allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "due"
+    }
    }
   },
   {
@@ -703,14 +814,43 @@
    },
    "length": 6,
    "clue": {
-    "text": "Frequently to the up to date",
+    "text": "Frequently to the South",
     "enumeration": "6"
    },
    "solution": "SOFTEN",
-   "annotationWithheld": {
-    "why": "'Frequently to the up to date': garbled in the OCR; OFTEN can be seen but the rest of the wordplay and definition are lost",
-    "clue": "Frequently to the up to date",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to the",
+       "at": 11,
+       "note": "to the means up against or joined on to, so one piece is attached to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "South",
+       "at": 18,
+       "gives": "S"
+      },
+      {
+       "words": "Frequently",
+       "at": 0,
+       "gives": "OFTEN",
+       "note": "often means frequently"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone regularly heads for warmer parts.",
+     "walkthrough": "It reads like a travel habit, but the compass point is only an abbreviation. No word defines the answer, as early Times puzzles allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "South"
+    }
    }
   },
   {
@@ -846,10 +986,38 @@
     "enumeration": "6"
    },
    "solution": "MORALE",
-   "annotationWithheld": {
-    "why": "'Spoken in me': garbled or cut short in the OCR; no definition or wordplay for the answer survives",
-    "clue": "Spoken in me",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in places one piece within another, which is split to hold it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "me",
+       "at": 10
+      },
+      {
+       "words": "Spoken",
+       "at": 0,
+       "gives": "ORAL",
+       "note": "oral means spoken, as in an oral examination"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Words are uttered somewhere within the speaker.",
+     "walkthrough": "'Spoken' suggests a word to be heard, but here it is only a word with a synonym. No word defines the answer, as early Times puzzles allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spoken"
+    }
    }
   },
   {
@@ -901,14 +1069,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "A succulent and tain spiniferous growth",
+    "text": "A succulent and spiniferous growth",
     "enumeration": "6"
    },
    "solution": "CACTUS",
-   "annotationWithheld": {
-    "why": "'A succulent and tain spiniferous growth': 'tain' is an OCR fragment and the full clue cannot be recovered",
-    "clue": "A succulent and tain spiniferous growth",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A succulent and spiniferous growth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A succulent and spiniferous growth",
+       "at": 0,
+       "note": "succulent suggests something juicy to eat, but botanists use it of plants that store water, and spiniferous means bearing spines"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Succulent' looks like praise for food; it is the botanical term for a fleshy plant that stores water.",
+     "definitionFit": "This desert plant has fleshy, water-storing stems and is covered in prickles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "succulent"
+    }
    }
   },
   {
@@ -966,10 +1155,33 @@
     "enumeration": "6"
    },
    "solution": "HASTEN",
-   "annotationWithheld": {
-    "why": "'Is not deficient in 10': HAS TEN is the reading, but no word defines hurry, so the clue as held seems cut short",
-    "clue": "Is not deficient in 10",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Is not deficient in",
+       "at": 0,
+       "gives": "HAS",
+       "note": "someone who is not deficient in a thing has it"
+      },
+      {
+       "words": "10",
+       "at": 20,
+       "gives": "TEN",
+       "note": "the number is written out as a word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is said to be up to standard in ten.",
+     "walkthrough": "The number looks like a pointer to clue 10, but it is just a numeral. No word defines the answer, as early Times puzzles allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "10"
+    }
    }
   },
   {
@@ -1075,14 +1287,36 @@
    },
    "length": 4,
    "clue": {
-    "text": "An all-star com",
+    "text": "An all-star combination",
     "enumeration": "4"
    },
    "solution": "LYRA",
-   "annotationWithheld": {
-    "why": "'An all-star com': cut short in the OCR; the constellation's definition and wordplay are lost",
-    "clue": "An all-star com",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An all-star combination",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An all-star combination",
+       "at": 0,
+       "note": "all-star suggests a cast or team of celebrities, but these stars are the ones in the night sky, grouped into a pattern"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The stars are neither actors nor athletes. This small northern group contains the bright star Vega.",
+     "definitionFit": "A constellation is a combination made up entirely of stars, and this one is named after a harp-like instrument."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "all-star"
+    }
    }
   },
   {
@@ -1142,14 +1376,36 @@
    },
    "length": 4,
    "clue": {
-    "text": "A bowler from whom slip-chances were only to be ex",
+    "text": "A bowler from whom slip-chances were only to be expected",
     "enumeration": "4"
    },
-   "solution": "BEEL",
-   "annotationWithheld": {
-    "why": "'A bowler from whom slip-chances were only to be ex': cut short in the OCR, so the cricketer's definition is lost",
-    "clue": "A bowler from whom slip-chances were only to be ex",
-    "recheck": "the page scan is now shown"
+   "solution": "PEEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bowler from whom slip-chances were only to be expected",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A bowler from whom slip-chances were only to be expected",
+       "at": 0,
+       "note": "in cricket a slip-chance is a possible catch near the wicketkeeper, but a slip is also a fall, such as one caused by fruit skin on a pavement"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Bobby Peel bowled for Yorkshire and England in the 1880s and 1890s; his surname is also what people slip on when a banana or orange has been eaten.",
+     "definitionFit": "The cricketer shares his surname with the discarded fruit skin that makes people slip."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "slip-chances"
+    }
    }
   },
   {
@@ -1164,11 +1420,29 @@
     "text": "One entitled to look?",
     "enumeration": "4"
    },
-   "solution": "BEER",
-   "annotationWithheld": {
-    "why": "'One entitled to look?': no parse yields the answer from these words as held; the clue seems garbled",
-    "clue": "One entitled to look?",
-    "recheck": "the page scan is now shown"
+   "solution": "PEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One entitled",
+      "at": 0,
+      "meaning": "somebody who holds a title, such as a duke or an earl"
+     },
+     {
+      "text": "to look",
+      "at": 13,
+      "meaning": "to gaze closely or with difficulty, as through fog"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Entitled to' looks like 'having the right to'; cut the clue after 'entitled' and it means 'holding a title'.",
+     "definitionFit": "A member of the British nobility has a title, and the same word as a verb means to look closely."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "entitled"
+    }
    }
   },
   {
@@ -1227,9 +1501,9 @@
    },
    "solution": "TUTELAR",
    "annotationWithheld": {
-    "why": "'Guardian' is a bare definition with no wordplay or second reading; the clue as held looks cut short",
+    "why": "'Guardian' is printed on the scan exactly as held: a bare synonym with no wordplay and no second reading to explain",
     "clue": "Guardian",
-    "recheck": "the page scan is now shown"
+    "answer": "TUTELAR"
    }
   },
   {
