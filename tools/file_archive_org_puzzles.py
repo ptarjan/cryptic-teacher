@@ -32381,7 +32381,10 @@ _SOLUTION_KEY = []
 #: only a grid every ink box was refused for: those rows are due once as REFUSED_GRID. So is
 #: name_only (a surname cmudict alone lists decodes only where every cell is sure: TROEGER), which
 #: only takes fewer lights: a row read before it reads no more for it.
-_SOLUTION_PINS = {# read_stretched_or_raw names its stretched crop by process: a file name only, the same readings (rows that crashed on it are
+_SOLUTION_PINS = {# read_lattice reads nothing on a lattice whose cells are not near square (cells_square): no grid's, no
+                # letter of a grid's moves.
+                "36450ebc30bf36b0": "432a5818529a9b11",
+                # read_stretched_or_raw names its stretched crop by process: a file name only, the same readings (rows that crashed on it are
                 # due once as stretched_twin).
                 "66e5ab87c9128463": "432a5818529a9b11",
                 # under_quick's test is on_quick_row_or_under's (read_solution reaches it through the Telegraph's title finder): a Quick ACROSS level with
@@ -33499,7 +33502,10 @@ _SOLVED_CODE = []
 #: {_SOLVED_CODE of newer code: the one it stands in for}, for a change that reads the same: the
 #: readings kept under the old one stand. grid_ocr_cache (read_lights' recogniser outputs kept on
 #: disk by their input; outputs compared alike on cached crops, 10-26).
-_SOLVED_PINS = {# read_stretched_or_raw names its stretched crop by process: a file name only, the same readings.
+_SOLVED_PINS = {# read_lattice reads nothing on a lattice whose cells are not near square (cells_square): no grid's, no
+                # letter of a grid's moves.
+                "f114e935bc00343d": "38e723ed4569aa42",
+                # read_stretched_or_raw names its stretched crop by process: a file name only, the same readings.
                 "75e72bc748309717": "38e723ed4569aa42",
                 # read_framed's readStrips: a short grid only (strip_stale, READ_STRIPS).
                 "614b517790d7b389": "7b8626d90cfd4f57",

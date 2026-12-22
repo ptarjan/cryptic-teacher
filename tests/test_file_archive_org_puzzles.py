@@ -8020,6 +8020,20 @@ check("a leader's sure misread spelling no word does not veto another lattice's 
 check("a leader's sure letter spelling another word leaves the light unread",
       None, framed({(2, 0): "B", (2, 1): "E", (2, 2): "G"}))
 tso.glyph, tso.classified, tso.corroborated_reads = real_cells
+# read_lattice(): a lattice whose cells are not near square is no grid's and the recogniser reads nothing on it. A
+# solution picture cut off above fitted 3 rows 2px high in the frame's foot beside columns 80px wide: word images
+# thousands of px wide at the recogniser's height, 4-12 GB a unit.
+real_lights, asked = tso.read_lights, []
+tso.read_lights = lambda *a: asked.append(1) or ({}, {})
+try:
+    flat = tso.read_lattice(np.full((30, 260), 255, np.uint8), [20, 22, 24, 26], [0, 80, 160, 240], grid3)
+finally:
+    tso.read_lights = real_lights
+check("a lattice of flat cells is read by no recogniser and takes no light",
+      ([], {}, 0, True), (asked, flat[0], flat[1]["cellsSure"], "blocks" in flat[1]))
+check("square cells, and uneven rules within twice, can be a grid's; a 2px row beside 80px columns cannot",
+      (True, True, False), (tso.cells_square([0, 80, 160], [0, 80, 160]), tso.cells_square([0, 60, 160], [0, 80, 160]),
+                            tso.cells_square([0, 2, 4], [0, 80, 160])))
 # grid_ocr_cache: read_lights' recogniser outputs are kept on disk by their cells, rendering and
 # model, per crop file: a fresh process (memo cleared) reads the same cells off disk, exactly
 # (float32 probabilities), the recogniser never run; other cells are read. 10-26: every reader

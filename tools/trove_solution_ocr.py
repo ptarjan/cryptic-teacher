@@ -1636,14 +1636,31 @@ def mended_reads(lts, accepted, printeds):
     return out
 
 
+def cells_square(ys, xs):
+    """Whether rules at ys and xs can be a grid's, whose cells are square: no step, rows and columns together, at or under
+    half the median (framings()' test of its ruled patch)."""
+    steps = np.concatenate([np.diff(ys), np.diff(xs)])
+    return bool(steps.min() > 0.5 * np.median(steps))
+
+
 def read_lattice(gray, ys, xs, grid, blocks=None):
     """(accepted, stats, sure letters, {key: whole reads}) for a grid image
     whose rules lie at ys and xs: each light accepted when every cell is read (the
     recogniser's sure letter, or for a cell with a clue number or no sure
     read, matched_letters, whole_reads, and in a grid printing its numbers
     numbered_letters) and the word is known(). `blocks`: its block_agreement rounded to 3
-    places when the caller has it (read_framed's lean fits), else worked out."""
+    places when the caller has it (read_framed's lean fits), else worked out.
+
+    A lattice whose cells are not near square (cells_square) is no grid's and nothing of it is read. framings() fits one
+    in the largest patch of ink, which in a picture cut off above may be the frame's foot alone: 13 rows 1.9 px high beside
+    columns 80 px wide (the Sunday Times's solution to 628, 12-22), a light's word image then up to 22,656 px wide at the
+    recogniser's height, its attention's memory growing with the square of that: 4-12 GB a unit, killed by the kernel."""
     lts = lights(grid)
+    if not cells_square(ys, xs):
+        stats = {"lights": len(lts), "fullReads": 0, "accepted": 0, "cellsRead": 0, "cellsMatched": 0,
+                 "cells": len({rc for c in lts.values() for rc in c}), "cellsSure": 0,
+                 "blocks": blocks if blocks is not None else round(block_agreement(gray, grid, (ys, xs)), 3)}
+        return {}, stats, {}, {}
     numbers = {cells[0]: n for (n, _), cells in lts.items()}
     marked = numbers_printed(gray, ys, xs, numbers, {rc for c in lts.values() for rc in c})
 
