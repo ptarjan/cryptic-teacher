@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1581,14 +1582,55 @@
    },
    "length": 5,
    "clue": {
-    "text": "played backwards-at such a speed?",
+    "text": "Musical work encountered played backwards — at such a speed?",
     "enumeration": "5"
    },
    "solution": "TEMPO",
-   "annotationWithheld": {
-    "why": "Clue held as 'played backwards-at such a speed? (5)', starting lowercase: its opening words are lost, and no search found the full clue.",
-    "clue": "played backwards-at such a speed?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at such a speed?",
+      "at": 44,
+      "note": "the answer names the speed itself, a noun, and 'at such' points to it"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "played backwards",
+       "at": 25,
+       "note": "played backwards means performed from the end to the start, so the run is read the other way"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Musical work",
+         "at": 0,
+         "gives": "OP",
+         "note": "op is short for opus, a musical work"
+        },
+        {
+         "words": "encountered",
+         "at": 13,
+         "gives": "MET",
+         "note": "met means encountered or came across"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finds a piece of music being performed in reverse, and wonders at the pace.",
+     "definitionFit": "It is the Italian term musicians use for the pace at which a piece is performed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "played"
+    }
    }
   },
   {

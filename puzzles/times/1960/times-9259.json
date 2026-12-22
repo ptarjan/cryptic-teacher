@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -35,9 +36,9 @@
    },
    "solution": "GREYHOUNDS",
    "annotationWithheld": {
-    "why": "They give us hydrogen (10): no reading found in which 'hydrogen' leads to GREYHOUNDS; the clue may be cut short or misread in OCR, and no reprint was found",
+    "why": "They give us hydrogen (10): the scan prints exactly this; the letters are an anagram of US HYDROGEN with 'give' as its only signal, and no word defines the racing dogs",
     "clue": "They give us hydrogen",
-    "recheck": "the page scan is now shown"
+    "answer": "GREYHOUNDS"
    }
   },
   {
@@ -650,14 +651,14 @@
    },
    "length": 10,
    "clue": {
-    "text": "In trouble, as almost entirely. I emphasized",
+    "text": "In trouble, as almost entirely I emphasized",
     "enumeration": "10"
    },
    "solution": "DISTRESSED",
    "annotationWithheld": {
-    "why": "In trouble, as almost entirely. I emphasized (10): 'I emphasized' gives I STRESSED but 'as almost entirely' gives no D cleanly; likely OCR damage and no reprint was found",
-    "clue": "In trouble, as almost entirely. I emphasized",
-    "recheck": "the page scan is now shown"
+    "why": "In trouble, as almost entirely I emphasized (10): the scan prints exactly this; I STRESSED gives nine letters, 'almost entirely' admits the shortfall, and no clue word supplies the opening D",
+    "clue": "In trouble, as almost entirely I emphasized",
+    "answer": "DISTRESSED"
    }
   },
   {
@@ -1108,10 +1109,29 @@
     "enumeration": "4"
    },
    "solution": "BEAN",
-   "annotationWithheld": {
-    "why": "Fare from Waverley (4): no link found between Waverley and BEAN; the clue may be cut short or misread in OCR, and no reprint was found",
-    "clue": "Fare from Waverley",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fare",
+      "at": 0,
+      "meaning": "fare can mean food, and this is a common vegetable, often baked and served on toast"
+     },
+     {
+      "text": "from Waverley",
+      "at": 5,
+      "meaning": "in Scott's novel 'Waverley', the Highland robber Donald Lean has this as his middle name"
+     }
+    ],
+    "explanation": {
+     "surface": "A passenger pays for a train ride from Edinburgh's main station.",
+     "walkthrough": "Waverley is Edinburgh's main railway station, so a train ticket comes to mind; it is really Walter Scott's 1814 novel.",
+     "definitionFit": "One is an item of food; the other is part of the name of Scott's Highland outlaw Donald, who shelters the hero in his cave."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Fare"
+    }
    }
   },
   {

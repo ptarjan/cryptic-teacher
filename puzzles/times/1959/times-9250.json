@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -78,14 +79,54 @@
    },
    "length": 9,
    "clue": {
-    "text": "What's wrong about a 'musical instrument ?.",
+    "text": "What's wrong about a musical instrument ?",
     "enumeration": "9"
    },
    "solution": "HAWTHORNS",
-   "annotationWithheld": {
-    "why": "What's wrong about a 'musical instrument ?. (9): wordplay is an anagram of WHAT'S around HORN, but the clue as held has no definition of hawthorns, so it looks cut short by the OCR",
-    "clue": "What's wrong about a 'musical instrument ?.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about means surrounding, so one piece goes on either side of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrong",
+         "at": 7,
+         "note": "wrong means not as it should be, so the letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "What's",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "a musical instrument",
+       "at": 19,
+       "gives": "HORN",
+       "note": "a horn is a brass musical instrument"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks what the fault is with an instrument.",
+     "walkthrough": "Every word is wordplay and nothing defines the answer, a habit of Times puzzles of the time. The answer is a set of spiny hedgerow shrubs with may blossom."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -947,10 +988,40 @@
     "enumeration": "4"
    },
    "solution": "SOPS",
-   "annotationWithheld": {
-    "why": "The sophist fails to make a hit (4): wordplay is SOPHIST less HIT, but no clue word defines sops, so a definition appears lost from the OCR",
-    "clue": "The sophist fails to make a hit",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "fails to make",
+       "at": 12,
+       "note": "failing to make something means ending up without it, so those letters are taken out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The sophist",
+       "at": 0,
+       "gives": "SOPHIST",
+       "note": "the word is used as it stands; a sophist is a clever but misleading reasoner"
+      },
+      {
+       "words": "a hit",
+       "at": 26,
+       "gives": "HIT",
+       "note": "the word is used as it stands, and its letters are scattered in order"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clever arguer does not manage to impress the audience.",
+     "walkthrough": "Every word is wordplay and nothing defines the answer, which means pieces of bread dipped in liquid, or small concessions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hit"
+    }
    }
   },
   {
@@ -1152,10 +1223,38 @@
     "enumeration": "5"
    },
    "solution": "BIGOT",
-   "annotationWithheld": {
-    "why": "Go in a bit (5): wordplay is GO inside BIT, but no clue word defines bigot, so a definition appears lost from the OCR",
-    "clue": "Go in a bit",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 3,
+       "note": "in means within, so one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a bit",
+       "at": 6,
+       "gives": "BIT",
+       "note": "the word is used as it stands, meaning a small piece"
+      },
+      {
+       "words": "Go",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to enter, but only a little way.",
+     "walkthrough": "Every word is wordplay and nothing defines the answer, a person intolerant of other people's opinions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bit"
+    }
    }
   },
   {
@@ -1251,10 +1350,40 @@
     "enumeration": "7"
    },
    "solution": "GOODISH",
-   "annotationWithheld": {
-    "why": "Gosh, I do turn in ! (7): GOSH I DO is rearranged ('turn'), but no clue word defines goodish, so a definition appears lost from the OCR",
-    "clue": "Gosh, I do turn in !",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "turn in",
+       "at": 11,
+       "note": "to turn is to change round, so these letters are given a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gosh",
+       "at": 0
+      },
+      {
+       "words": "I",
+       "at": 6
+      },
+      {
+       "words": "do",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is surprised to admit that they go to bed.",
+     "walkthrough": "'Turn in' looks like going to bed. Every word is wordplay and nothing defines the answer, which means fairly satisfactory."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
