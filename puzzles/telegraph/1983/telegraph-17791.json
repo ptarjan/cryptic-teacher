@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -91,14 +92,32 @@
    },
    "length": 7,
    "clue": {
-    "text": "Run about like one who in skimps his work",
+    "text": "Run about like one who skimps his work",
     "enumeration": "7"
    },
    "solution": "SCAMPER",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Run about like one who in skimps his work', carries a stray 'in' that no parse uses, and no scan crop exists to read the printed clue.",
-    "clue": "Run about like one who in skimps his work",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Run about",
+      "at": 0,
+      "meaning": "to dash around playfully, like a puppy"
+     },
+     {
+      "text": "one who skimps his work",
+      "at": 15,
+      "meaning": "to scamp a job is to do it carelessly and in haste, so this is a person who does that"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is told to dash around in the manner of a slapdash employee.",
+     "walkthrough": "The second half uses the old verb 'scamp', to do a job skimpily, with the ending for a person who does it.",
+     "definitionFit": "The first sense is to dash about quickly; the second is a careless worker, from an old verb for doing a job badly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Run"
+    }
    }
   },
   {
@@ -234,7 +253,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "A novel heir dispensed th sapient simian counsel (4, 2, th 4) to 1",
+    "text": "A novel heir dispensed sapient simian counsel",
     "enumeration": "4,2,4",
     "separators": [
      {
@@ -248,10 +267,38 @@
     ]
    },
    "solution": "HEARNOEVIL",
-   "annotationWithheld": {
-    "why": "Clue as held, 'A novel heir dispensed th sapient simian counsel (4, 2, th 4) to 1', has stray text '(4, 2, th 4) to 1' run into it and no scan crop to read the printed clue.",
-    "clue": "A novel heir dispensed th sapient simian counsel (4, 2, th 4) to 1",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sapient simian counsel",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "dispensed",
+       "at": 13,
+       "note": "dispensed means given out or distributed, so the letters are dealt out in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A novel heir",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unusual inheritor gave out wise advice about monkeys.",
+     "walkthrough": "'Novel' looks like an anagram signal, but it is part of the material. The 'simian' of the definition points to the three wise monkeys.",
+     "definitionFit": "It is the advice of one of the three wise monkeys, the one covering its ears."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "novel"
+    }
    }
   },
   {
@@ -263,14 +310,54 @@
    },
    "length": 7,
    "clue": {
-    "text": "Food? Here's direction on a of place to put it",
+    "text": "Food? Here's direction on a place to put it",
     "enumeration": "7"
    },
    "solution": "EATABLE",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Food? Here's direction on a of place to put it', has a stray 'of' between 'a' and 'place' that no parse uses, and no scan crop exists to read the printed clue.",
-    "clue": "Food? Here's direction on a of place to put it",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 23,
+       "note": "on says one piece rests on top of the rest, which in a down clue means it comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "direction",
+       "at": 13,
+       "gives": "E",
+       "note": "E stands for east, a compass direction"
+      },
+      {
+       "words": "a",
+       "at": 26
+      },
+      {
+       "words": "place to put it",
+       "at": 28,
+       "gives": "TABLE",
+       "note": "a table is where a meal is set down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hungry guest is told where the dishes should be laid.",
+     "walkthrough": "'Direction' seems to mean an instruction to whoever is serving, but it is a compass point.",
+     "definitionFit": "As a noun, usually in the plural, it means something fit to be consumed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "direction"
+    }
    }
   },
   {

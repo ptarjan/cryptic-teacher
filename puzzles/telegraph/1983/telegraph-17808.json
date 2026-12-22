@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -559,10 +560,39 @@
     "enumeration": "6"
    },
    "solution": "RESIST",
-   "annotationWithheld": {
-    "why": "Clue as held reads 'Some ogres I stand against, thus': the only parse hides the answer in 'ogres I st(and)' while 'stand against' is the definition, so 'stand' does two jobs; possibly an OCR garble, not found by search.",
-    "clue": "Some ogres I stand against, thus",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some ogres I stand against, thus",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "some means only a part of what follows is wanted, a run of neighbouring letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ogres I stand against, thus",
+       "at": 5
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A brave soul declares that there are certain monsters they will not give in to.",
+     "walkthrough": "The whole clue does both jobs: a part of its own words spells the answer, and the sentence tells you what the speaker does to the monsters.",
+     "definitionFit": "Standing against ogres is opposing them, refusing to yield."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Some"
+    }
    }
   },
   {

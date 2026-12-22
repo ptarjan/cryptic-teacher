@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1617,14 +1618,62 @@
    },
    "length": 5,
    "clue": {
-    "text": "wife",
+    "text": "Proprietor in place offering quick divorce, upset about wife",
     "enumeration": "5"
    },
    "solution": "OWNER",
-   "annotationWithheld": {
-    "why": "The clue is held only as 'wife (5)' for OWNER: the rest of the clue is cut off, and a search found no other copy.",
-    "clue": "wife",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Proprietor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 50,
+       "note": "about means surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 44,
+         "note": "in a down clue, upset means turned over, so the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "place offering quick divorce",
+         "at": 14,
+         "gives": "RENO",
+         "note": "Reno in Nevada was famous for its fast and easy divorces"
+        }
+       ]
+      },
+      {
+       "words": "wife",
+       "at": 56,
+       "gives": "W",
+       "note": "w is the genealogical abbreviation for wife"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hotel keeper in a city of speedy separations is unhappy over his spouse.",
+     "walkthrough": "Reno became the divorce capital of America because Nevada law let people qualify after only a few weeks' stay.",
+     "definitionFit": "A proprietor is the person a business or property belongs to."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {

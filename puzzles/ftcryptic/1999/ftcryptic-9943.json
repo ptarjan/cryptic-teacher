@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -569,14 +570,66 @@
    },
    "length": 9,
    "clue": {
-    "text": "See chess piece: king suffer-as 13 ing hard loss",
+    "text": "See chess piece: king suffering hard loss",
     "enumeration": "9"
    },
    "solution": "BISHOPRIC",
-   "annotationWithheld": {
-    "why": "Clue held as 'See chess piece: king suffer-as 13 ing hard loss (9)' is garbled OCR; the parse BISHOP + RICHARD less HARD needs 'suffering', more than three characters from what is held, and no scan or reprint was found",
-    "clue": "See chess piece: king suffer-as 13 ing hard loss",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "See",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "chess piece",
+       "at": 4,
+       "gives": "BISHOP",
+       "note": "a bishop is the chess piece that moves diagonally"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "suffering",
+         "at": 22,
+         "note": "suffering means undergoing something, here a removal"
+        },
+        {
+         "text": "loss",
+         "at": 37,
+         "note": "loss says that some letters go missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "king",
+         "at": 17,
+         "gives": "RICHARD",
+         "note": "Richard was the name of three kings of England"
+        },
+        {
+         "words": "hard",
+         "at": 32,
+         "gives": "HARD",
+         "note": "the word is taken out exactly as it is printed"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Look at the board: the most important man is in trouble after a costly exchange.",
+     "walkthrough": "'See' looks like an instruction to look, but it is a noun from the Church. The king is a named one, not the K of chess notation.",
+     "definitionFit": "A see is the diocese or office of a senior churchman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "See"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -360,14 +361,47 @@
    },
    "length": 5,
    "clue": {
-    "text": "What's a all this in aid of and where?",
+    "text": "What's all this in aid of and where?",
     "enumeration": "5"
    },
    "solution": "INDIA",
-   "annotationWithheld": {
-    "why": "What's a all this in aid of and where? INDIA is an anagram of 'in aid', with 'where' defining it, but no word in the clue as held signals an anagram, and the stray 'a' suggests the text is garbled",
-    "clue": "What's a all this in aid of and where?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "where",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "What's all this",
+       "at": 0,
+       "note": "what's all this is the cry of someone faced with a muddle, so the letters need sorting out"
+      },
+      {
+       "text": "of",
+       "at": 23,
+       "note": "of ties the muddle to the letters it is made from"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in aid",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A baffled onlooker asks the purpose of some activity, and its location.",
+     "walkthrough": "'In aid of' reads as one idiom, but only its first two words matter. The definition is very loose: 'where' simply asks for a place.",
+     "definitionFit": "The question asks for a location, and this country in South Asia is one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "aid"
+    }
    }
   },
   {
