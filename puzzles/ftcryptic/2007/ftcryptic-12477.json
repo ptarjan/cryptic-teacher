@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -35,10 +36,57 @@
     "enumeration": "7"
    },
    "solution": "ARAMAIC",
-   "annotationWithheld": {
-    "why": "Held as 'Language of painter, one wearing waterproof (7)': RA + MA(I)C gives only RAMAIC; the leading A needs a word ('a painter') the OCR feed has lost",
-    "clue": "Language of painter, one wearing waterproof",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Language",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "painter",
+       "at": 12,
+       "gives": "ARA",
+       "note": "ARA is an Associate of the Royal Academy, the London art institution"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "wearing",
+         "at": 25,
+         "note": "someone wearing a garment is inside it, so one piece sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "waterproof",
+         "at": 33,
+         "gives": "MAC",
+         "note": "a mac is a British word for a raincoat, short for mackintosh"
+        },
+        {
+         "words": "one",
+         "at": 21,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist in a raincoat has a language of their own.",
+     "walkthrough": "A painter is often just RA, a Royal Academician; here it is the junior rank, an Associate, which supplies one more letter.",
+     "definitionFit": "It is an ancient Semitic tongue, spoken widely in the Near East in biblical times."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wearing"
+    }
    }
   },
   {
@@ -55,9 +103,9 @@
    },
    "solution": "APRICOT",
    "annotationWithheld": {
-    "why": "Held as 'single bed for fruit (7)': the start of the clue is cut off, so the piece giving PRI is missing",
+    "why": "Scan reads \"(4) single bed for fruit (7)\"; the bracketed number is a month, so the parse is APR + I + COT and the clue is sound. Our held text lacks the opening number, and the write gate (interleaved_clues, _COUNT_THEN_WORDS) refuses the corrected text, taking the opening number for a letter count. Hint it once the gate allows a clue that opens on a bracketed number.",
     "clue": "single bed for fruit",
-    "recheck": "the page scan is now shown"
+    "answer": "APRICOT"
    }
   },
   {
@@ -73,10 +121,39 @@
     "enumeration": "9"
    },
    "solution": "AUGMENTOR",
-   "annotationWithheld": {
-    "why": "Held as '(8), one giving added strength to guide (9)': garbled OCR, the wordplay's start is missing",
-    "clue": "(8), one giving added strength to guide",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one giving added strength",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "(8)",
+       "at": 0,
+       "gives": "AUG",
+       "note": "the bracketed figure stands for the eighth month of the year, in its usual short form"
+      },
+      {
+       "words": "guide",
+       "at": 34,
+       "gives": "MENTOR",
+       "note": "a mentor is an experienced adviser who guides someone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A helper lends extra power to a person leading the way.",
+     "walkthrough": "The figure in brackets at the front is part of the wordplay, not a letter count: it is a month by its number.",
+     "definitionFit": "To augment is to increase or boost, so this is a person or thing that does the boosting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "guide"
+    }
    }
   },
   {
@@ -305,10 +382,57 @@
     "text": "(3) — another second letter for lizard on grass"
    },
    "solution": "MARIJUANA",
-   "annotationWithheld": {
-    "why": "Clue as held: '(3) — another second letter for lizard on grass'. IGUANA with a new second letter gives IJUANA, but the opening words that give MAR are missing.",
-    "clue": "(3) — another second letter for lizard on grass",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "grass",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "(3)",
+       "at": 0,
+       "gives": "MAR",
+       "note": "the bracketed figure stands for the third month of the year, in its usual short form"
+      },
+      {
+       "op": "substitution",
+       "indicators": [
+        {
+         "text": "another second letter for",
+         "at": 6,
+         "note": "a different letter is to stand in second place, so the one there is swapped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lizard",
+         "at": 32,
+         "gives": "IGUANA",
+         "note": "an iguana is a large tropical American lizard"
+        },
+        {
+         "gives": "G"
+        },
+        {
+         "gives": "J"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reptile sitting on the lawn is waiting for more post.",
+     "walkthrough": "The figure in brackets is a month by its number. The clue does not say which new letter arrives; the crossing answers and the definition settle it.",
+     "definitionFit": "Both are names for cannabis, one of them slang."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "grass"
+    }
    }
   },
   {
@@ -324,9 +448,9 @@
    },
    "solution": "NOVEL",
    "annotationWithheld": {
-    "why": "Held as 'railway romance': the clue is cut short; the wordplay for NO and the enumeration are missing",
+    "why": "Scan reads \"(11) railway romance (5)\"; the bracketed number is a month, so the parse is NOV + EL and the clue is sound. Our held text lacks the opening number, and the write gate (interleaved_clues, _COUNT_THEN_WORDS) refuses the corrected text, taking the opening number for a letter count. Hint it once the gate allows a clue that opens on a bracketed number.",
     "clue": "railway romance",
-    "recheck": "the page scan is now shown"
+    "answer": "NOVEL"
    }
   },
   {
@@ -343,9 +467,9 @@
    },
    "solution": "OCTOPUS",
    "annotationWithheld": {
-    "why": "Held as 'piece of mollusc (7)': the start of the clue is cut off, so the wordplay is incomplete",
+    "why": "Scan reads \"(10) piece of mollusc (7)\"; the bracketed number is a month, so the parse is OCT + OPUS and the clue is sound. Our held text lacks the opening number, and the write gate (interleaved_clues, _COUNT_THEN_WORDS) refuses the corrected text, taking the opening number for a letter count. Hint it once the gate allows a clue that opens on a bracketed number.",
     "clue": "piece of mollusc",
-    "recheck": "the page scan is now shown"
+    "answer": "OCTOPUS"
    }
   },
   {
@@ -537,9 +661,9 @@
    },
    "solution": "JULEP",
    "annotationWithheld": {
-    "why": "Held as 'record for drink (5)': the start of the clue is cut off, so the wordplay giving JU is missing",
+    "why": "Scan reads \"(7) record for drink (5)\"; the bracketed number is a month, so the parse is JUL + EP and the clue is sound. Our held text lacks the opening number, and the write gate (interleaved_clues, _COUNT_THEN_WORDS) refuses the corrected text, taking the opening number for a letter count. Hint it once the gate allows a clue that opens on a bracketed number.",
     "clue": "record for drink",
-    "recheck": "the page scan is now shown"
+    "answer": "JULEP"
    }
   },
   {
@@ -850,10 +974,42 @@
     "enumeration": "9"
    },
    "solution": "FORETEETH",
-   "annotationWithheld": {
-    "why": "Held as 'Incisors nearly 14th (9)': garbled OCR; no reading of 'nearly 14th' gives the letters, so a word is missing",
-    "clue": "Incisors nearly 14th",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Incisors",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "FORETEETH",
+     "indicators": [
+      {
+       "text": "nearly",
+       "at": 9,
+       "note": "nearly admits that the match is only approximate: what is said comes out almost the same"
+      }
+     ],
+     "parts": [
+      {
+       "words": "14th",
+       "at": 16,
+       "gives": "FOURTEENTH",
+       "note": "14th is written out in full as the ordinal number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's front gnashers have almost reached a placing in a long list.",
+     "walkthrough": "The sound match is loose, as 'nearly' concedes: the spoken ordinal has an N near its end that the answer lacks.",
+     "definitionFit": "They are the cutting ones at the front of the mouth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "14th"
+    }
    }
   },
   {
@@ -870,9 +1026,9 @@
    },
    "solution": "FEBRILE",
    "annotationWithheld": {
-    "why": "Held as 'vex the feverish (7)': the start of the clue is cut off, so the wordplay is incomplete",
+    "why": "Scan reads \"(2) vex the feverish (7)\"; the bracketed number is a month, so the parse is FEB + RILE and the clue is sound. Our held text lacks the opening number, and the write gate (interleaved_clues, _COUNT_THEN_WORDS) refuses the corrected text, taking the opening number for a letter count. Hint it once the gate allows a clue that opens on a bracketed number.",
     "clue": "vex the feverish",
-    "recheck": "the page scan is now shown"
+    "answer": "FEBRILE"
    }
   },
   {
@@ -1027,9 +1183,9 @@
    },
    "solution": "DECOR",
    "annotationWithheld": {
-    "why": "Held as 'alternative scheme for furnishing': the clue is cut short; the wordplay for DEC and the enumeration are missing",
+    "why": "Scan reads \"(12) alternative scheme for furnishing (5)\"; the bracketed number is a month, so the parse is DEC + OR and the clue is sound. Our held text lacks the opening number, and the write gate (interleaved_clues, _COUNT_THEN_WORDS) refuses the corrected text, taking the opening number for a letter count. Hint it once the gate allows a clue that opens on a bracketed number.",
     "clue": "alternative scheme for furnishing",
-    "recheck": "the page scan is now shown"
+    "answer": "DECOR"
    }
   },
   {
@@ -1046,9 +1202,9 @@
    },
    "solution": "JANITRESS",
    "annotationWithheld": {
-    "why": "Held as 'one with lock and key holder (9)': the start of the clue is cut off, so the wordplay is incomplete",
+    "why": "Scan reads \"(1) one with lock and key holder (9)\"; the bracketed number is a month, so the parse is JAN + I + TRESS and the clue is sound. Our held text lacks the opening number, and the write gate (interleaved_clues, _COUNT_THEN_WORDS) refuses the corrected text, taking the opening number for a letter count. Hint it once the gate allows a clue that opens on a bracketed number.",
     "clue": "one with lock and key holder",
-    "recheck": "the page scan is now shown"
+    "answer": "JANITRESS"
    }
   },
   {
@@ -1065,9 +1221,9 @@
    },
    "solution": "JUNTA",
    "annotationWithheld": {
-    "why": "Held as 'volunteers for military government (5)': the start of the clue is cut off; only TA (volunteers) is left, the piece giving JUN is missing",
+    "why": "Scan reads \"(6) volunteers for military government (5)\"; the bracketed number is a month, so the parse is JUN + TA and the clue is sound. Our held text lacks the opening number, and the write gate (interleaved_clues, _COUNT_THEN_WORDS) refuses the corrected text, taking the opening number for a letter count. Hint it once the gate allows a clue that opens on a bracketed number.",
     "clue": "volunteers for military government",
-    "recheck": "the page scan is now shown"
+    "answer": "JUNTA"
    }
   },
   {
@@ -1221,10 +1377,47 @@
     "enumeration": "5"
    },
    "solution": "SEPIA",
-   "annotationWithheld": {
-    "why": "Held as '(9) — I have a photographic tint (5)': garbled OCR, the opening of the clue is lost",
-    "clue": "(9) — I have a photographic tint",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "photographic tint",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "have",
+       "at": 8,
+       "note": "to have something is to hold it alongside, so one piece takes the next beside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "(9)",
+       "at": 0,
+       "gives": "SEP",
+       "note": "the bracketed figure stands for the ninth month of the year, in its usual short form"
+      },
+      {
+       "words": "I",
+       "at": 6
+      },
+      {
+       "words": "a",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone owns a coloured finish for their pictures.",
+     "walkthrough": "The figure in brackets at the front is part of the wordplay, not a letter count: it is a month by its number.",
+     "definitionFit": "It is the reddish-brown tone seen in old prints."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1290,9 +1483,9 @@
    },
    "solution": "MAYORAL",
    "annotationWithheld": {
-    "why": "Held as 'spoken from the town hall?': the clue is cut short, its wordplay and enumeration missing",
+    "why": "Scan reads \"(5) spoken from the town hall? (7)\"; the bracketed number is a month, so the parse is MAY + ORAL and the clue is sound. Our held text lacks the opening number, and the write gate (interleaved_clues, _COUNT_THEN_WORDS) refuses the corrected text, taking the opening number for a letter count. Hint it once the gate allows a clue that opens on a bracketed number.",
     "clue": "spoken from the town hall?",
-    "recheck": "the page scan is now shown"
+    "answer": "MAYORAL"
    }
   }
  ]
