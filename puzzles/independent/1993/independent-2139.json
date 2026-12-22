@@ -48,7 +48,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1049,14 +1050,67 @@
    },
    "length": 6,
    "clue": {
-    "text": "As emperor I am elevated to building",
+    "text": "As emperor I am elevated to king? One and the same!",
     "enumeration": "6"
    },
    "solution": "MIKADO",
-   "annotationWithheld": {
-    "why": "'As emperor I am elevated to building' for a guessed MIKADO: 'I am elevated' gives MI, but nothing in 'to building' accounts for KADO, so the wordplay is missing.",
-    "clue": "As emperor I am elevated to building",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "emperor",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "elevated",
+         "at": 16,
+         "note": "elevated means raised up, so in a down entry the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I am",
+         "at": 11,
+         "gives": "IM",
+         "note": "I am shortens to I'm"
+        }
+       ]
+      },
+      {
+       "words": "king",
+       "at": 28,
+       "gives": "K",
+       "note": "K is the abbreviation for king in chess and cards"
+      },
+      {
+       "words": "One",
+       "at": 34,
+       "gives": "A",
+       "note": "one can be the indefinite article, a"
+      },
+      {
+       "words": "the same",
+       "at": 42,
+       "gives": "DO",
+       "note": "do is the short form of ditto, meaning the same"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ruler boasts of his promotion, insisting that emperor and king are one and the same man.",
+     "walkthrough": "'One and the same' reads as a single idiom; it has to be split into two pieces, the second being the abbreviation for ditto.",
+     "definitionFit": "It is an old title for the ruler of Japan, familiar from Gilbert and Sullivan's comic opera."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "same"
+    }
    }
   },
   {

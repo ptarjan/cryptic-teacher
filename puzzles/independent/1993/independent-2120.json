@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -328,7 +329,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Split in party, note, gets one 24 expelled from the House?",
+    "text": "Split in party, note, gets one expelled from the House?",
     "enumeration": "6,3",
     "separators": [
      {
@@ -338,10 +339,57 @@
     ]
    },
    "solution": "DRIVENOUT",
-   "annotationWithheld": {
-    "why": "Held clue 'Split in party, note, gets one 24 expelled from the House?': RIVEN in DO + UT builds the answer, but 'gets one 24' has no job; 24 across is HALCYON, so the reference looks misprinted.",
-    "clue": "Split in party, note, gets one 24 expelled from the House?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "expelled from the House?",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 6,
+         "note": "in means inside, so one piece is placed within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "party",
+         "at": 9,
+         "gives": "DO",
+         "note": "a do is an informal word for a party"
+        },
+        {
+         "words": "Split",
+         "at": 0,
+         "gives": "RIVEN",
+         "note": "riven means torn apart"
+        }
+       ]
+      },
+      {
+       "words": "note",
+       "at": 16,
+       "gives": "UT",
+       "note": "ut is the old name for the first note of the scale, now doh"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quarrel within a political party, and a memo about it, cost a member their seat in Parliament.",
+     "walkthrough": "'Split in party' looks like a political quarrel and 'note' like a memo; the note is musical, the old name for doh.",
+     "definitionFit": "Someone expelled has been forced to leave, and the House is just one place that could happen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
    }
   },
   {
