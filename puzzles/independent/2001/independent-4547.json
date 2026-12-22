@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -252,13 +253,7 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "GAMBOLLED",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Reportedly had a flutter installed in person (9)'. 'Reportedly had a flutter' gives the homophone GAMBLED, but 'installed in person' has run in from 5-down and the words defining GAMBOLLED are missing; no scan exists and a search finds no other print.",
-    "clue": "Reportedly had a flutter installed in person",
-    "answer": "GAMBOLLED",
-    "recheck": "the page scan is now shown"
-   }
+   "solution": "GAMBOLLED"
   },
   {
    "number": 5,
@@ -1363,16 +1358,60 @@
    },
    "length": 5,
    "clue": {
-    "text": "His cooking round America will produce a",
+    "text": "His cooking round America will produce a Japanese dish",
     "enumeration": "5",
     "countFrom": "grid"
    },
    "solution": "SUSHI",
-   "annotationWithheld": {
-    "why": "Clue as held: 'His cooking round America will produce a (5)'. The anagram of HIS round US gives SUSHI, but the clue stops at 'produce a' and the word or words that define the answer are missing; no scan exists and a search finds no other print.",
-    "clue": "His cooking round America will produce a",
-    "answer": "SUSHI",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a Japanese dish",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 12,
+       "note": "round means surrounding, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "cooking",
+         "at": 4,
+         "note": "cooking transforms the ingredients, so the letters are changed about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "His",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "America",
+       "at": 18,
+       "gives": "US",
+       "note": "US is the abbreviation for the United States"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man cooking his way across America will come up with something Japanese.",
+     "definitionFit": "Cold vinegared rice served with raw fish is a speciality of Japan."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {

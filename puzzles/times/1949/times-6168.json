@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -56,7 +57,6 @@
      "definitionFit": "The Dickens character who preaches about 'Terewth' is the reverend Mr Chadband of Bleak House."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -96,7 +96,6 @@
      "definitionFit": "This volatile liquid was the classic Victorian anaesthetic that made patients lose consciousness."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "pass"
@@ -138,7 +137,6 @@
      "definitionFit": "A blacksmith hammers horseshoes into shape on this iron block, as a cobbler uses a last."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "last"
@@ -180,7 +178,6 @@
      "definitionFit": "Bunker coal is fuel stored in a ship's bunkers, and 'do a bunk' is British slang for running away."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "runs"
@@ -222,7 +219,6 @@
      "definitionFit": "A boxer's broken nose is set crooked, so the face's central feature is visibly changed."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -264,7 +260,6 @@
      "definitionFit": "A man named after the Cambridge college whose name is said 'keys', a word that means answers."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "solutions"
@@ -306,7 +301,6 @@
      "definitionFit": "In French the plural of cat is chats, which is also English for informal talks."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Catty"
@@ -348,7 +342,6 @@
      "definitionFit": "Tennyson's line runs 'the stately ships go on / To their haven under the hill', a harbour."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -394,7 +387,6 @@
      "definitionFit": "A mat is stood on after a bath while still dripping, so only someone willing to stand wet uses it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "stand"
@@ -420,10 +412,52 @@
     ]
    },
    "solution": "LOVENEST",
-   "annotationWithheld": {
-    "why": "Clue held as 'Next to nothing half-scores are mixed': LOVE (nothing) + an anagram of TENS (half-scores), but no word defines LOVE NEST and the anagram is of an unstated synonym; the definition appears to be lost.",
-    "clue": "Next to nothing half-scores are mixed",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Next to",
+       "at": 0,
+       "note": "next to means beside, so the two pieces stand together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nothing",
+       "at": 8,
+       "gives": "LOVE",
+       "note": "love is a score of nothing in tennis"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "are mixed",
+         "at": 28,
+         "note": "mixing things stirs them into a different order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "half-scores",
+         "at": 16,
+         "gives": "TENS",
+         "note": "a score is twenty, so half-scores are tens"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hardly any of the halved scores have been muddled up.",
+     "walkthrough": "'Next to nothing' looks like one phrase meaning hardly anything; split it. No word defines the answer, as was allowed at the time: it is a couple's secret retreat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "half-scores"
+    }
    }
   },
   {
@@ -458,7 +492,6 @@
      "definitionFit": "Robert Smith Surtees was a Victorian novelist of fox-hunting life; Stockton stands on the river Tees."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -473,14 +506,54 @@
    },
    "length": 7,
    "clue": {
-    "text": "The R.A.F. goes from South Africa to 'an unnamed destination",
+    "text": "The R.A.F. goes from South Africa to an unnamed destination",
     "enumeration": "7"
    },
    "solution": "SARAFAN",
-   "annotationWithheld": {
-    "why": "Clue held as 'The R.A.F. goes from South Africa to 'an unnamed destination': SA + RAF + AN gives SARAFAN, but no word defines the Russian dress, so the definition appears lost or garbled.",
-    "clue": "The R.A.F. goes from South Africa to 'an unnamed destination",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "goes from",
+       "at": 11,
+       "note": "what it goes from is the starting point, so that piece comes first"
+      },
+      {
+       "text": "to",
+       "at": 34,
+       "note": "to points onwards to the place reached, which comes last"
+      }
+     ],
+     "parts": [
+      {
+       "words": "South Africa",
+       "at": 21,
+       "gives": "SA"
+      },
+      {
+       "words": "The R.A.F.",
+       "at": 0,
+       "gives": "RAF",
+       "note": "the initials of the Royal Air Force, Britain's air arm"
+      },
+      {
+       "words": "an unnamed destination",
+       "at": 37,
+       "gives": "AN",
+       "note": "the destination is never named, so all we are told of it is the word 'an'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Airmen are flying out of South Africa on a secret mission.",
+     "walkthrough": "No word of the clue defines the answer, as was allowed at the time: it is a long sleeveless dress worn by Russian peasant women."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "destination"
+    }
    }
   },
   {
@@ -496,10 +569,33 @@
     "enumeration": "5"
    },
    "solution": "RIGHT",
-   "annotationWithheld": {
-    "why": "Clue held as 'Guards get away with it': no parse found that gives RIGHT; the clue may be garbled in the OCR.",
-    "clue": "Guards get away with it",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Guards get away with it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Guards get away with it",
+       "at": 0,
+       "note": "these are railway guards, who send a train off with a two-word call ending in 'away'; the clue wants the other word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sentries or soldiers are escaping punishment.",
+     "walkthrough": "On British railways the guard is the official in charge of the train. The guard's traditional call to the driver to set off supplies 'away' and the missing word.",
+     "definitionFit": "A railway guard's call to start the train is 'Right away!', so this word goes with 'away'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Guards"
+    }
    }
   },
   {
@@ -533,7 +629,6 @@
      "definitionFit": "The roller is a jay-like bird, and roller skates carry small wheels called rollers."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "absurd",
      "misdirectedWord": "skates"
@@ -590,7 +685,6 @@
      "definitionFit": "The foundation of an argument is what it fundamentally rests on."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "divide"
     }
@@ -632,7 +726,6 @@
      "definitionFit": "A batsman who hits hard and wildly, with little care for technique."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -672,7 +765,6 @@
      "definitionFit": "The cure of souls is a priest's spiritual charge over his parish, so the gap is the healing word."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -730,7 +822,6 @@
      "definitionFit": "To foil a plan is to thwart it, and a foil is a light, blunt fencing sword."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Defeatist's"
@@ -764,7 +855,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "In which to meet 1 across mon on",
+    "text": "In which to meet 1 across",
     "enumeration": "5,5",
     "separators": [
      {
@@ -774,10 +865,32 @@
     ]
    },
    "solution": "BLEAKHOUSE",
-   "annotationWithheld": {
-    "why": "Clue held as 'In which to meet 1 across mon on': the words 'mon on' are OCR garble of the clue's end, and no print of the full clue was found.",
-    "clue": "In which to meet 1 across mon on",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In which to meet 1 across",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In which to meet 1 across",
+       "at": 0,
+       "note": "the person at 1 across is a character in fiction, so the place to meet him is the novel he appears in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rendezvous is being arranged with somebody.",
+     "walkthrough": "'Meet' suggests a rendezvous at an address, but it is a reader's meeting: find the Dickens novel whose preacher says 'Terewth' for 'truth'.",
+     "definitionFit": "It is the Dickens novel in which the oily preacher quoted at 1 across appears."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "meet"
+    }
    }
   },
   {
@@ -845,7 +958,6 @@
      "definitionFit": "A packet of assorted kinds of biscuit is sold as mixed biscuits."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "drop"
     }
@@ -894,7 +1006,6 @@
      "definitionFit": "The Marquess of Rockingham was a Whig politician who twice led the British government."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "scales"
     }
@@ -935,7 +1046,6 @@
      "definitionFit": "Meal is coarsely ground grain, as in wholemeal flour, and also a full repast."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "whole"
@@ -997,7 +1107,6 @@
      "definitionFit": "Manoel is a Portuguese man's given name, the local form of Emmanuel."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "lion"
     }
@@ -1034,7 +1143,6 @@
      "definitionFit": "A school slate is a stone writing board, and to slate someone is to berate them harshly."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "scold"
     }
@@ -1075,7 +1183,6 @@
      "definitionFit": "Wordsworth's poem 'We Are Seven' gives the number the girl counts, dead siblings included."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1115,7 +1222,6 @@
      "definitionFit": "Lewis Carroll's 'The Hunting of the Snark' follows a crew pursuing this imaginary beast."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Quarry"
@@ -1158,7 +1264,6 @@
      "definitionFit": "Pope's line 'Venus sets ere Mercury can rise' names the evening planet, which sets after sunset."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1212,7 +1317,6 @@
      "definitionFit": "Dick Barton was the special agent hero of a BBC radio crime serial."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "art"
     }
@@ -1269,7 +1373,6 @@
      "definitionFit": "The trunk of the body, without head or limbs, is also a sculptor's term."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "trunk"
     }
@@ -1284,14 +1387,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "Extend Spoil",
+    "text": "Spoil",
     "enumeration": "7"
    },
    "solution": "PLUNDER",
-   "annotationWithheld": {
-    "why": "Clue held as 'Extend Spoil': PLUNDER means spoil, but 'Extend' gives no part of it; the clue appears garbled by OCR.",
-    "clue": "Extend Spoil",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spoil",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Spoil",
+       "at": 0,
+       "note": "not to damage or to pamper, but the older sense of robbing, or the goods taken in war"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The everyday senses, to ruin or to pamper, lead away from the military one, familiar from 'the spoils of war'.",
+     "definitionFit": "Both words can mean to strip a place of its goods by force, or the loot itself."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spoil"
+    }
    }
   },
   {
@@ -1343,7 +1467,6 @@
      "definitionFit": "A juju is a West African object believed to carry magic power, a spell or amulet."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "charming"
     }
@@ -1384,7 +1507,6 @@
      "definitionFit": "Holmes's book 'The Autocrat of the Breakfast-Table' is narrated by a self-appointed ruler of the conversation."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1448,7 +1570,6 @@
      "definitionFit": "Superstition holds that turning money brings luck at the new moon, so the moon's opposite phase is wrong."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "turnover"

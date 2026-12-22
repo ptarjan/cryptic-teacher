@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1025,14 +1026,50 @@
    },
    "length": 8,
    "clue": {
-    "text": "Whisky taking money food which should be used for food",
+    "text": "Whisky taking money which should be used for food",
     "enumeration": "8"
    },
    "solution": "RYEBREAD",
-   "annotationWithheld": {
-    "why": "Held as 'Whisky taking money food which should be used for food': RYE + BREAD is plain, but the first 'food' looks like a stray word run in by the OCR, and no scan crop shows the printed clue.",
-    "clue": "Whisky taking money food which should be used for food",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "which should be used for food",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 7,
+       "note": "taking something means acquiring it, so another piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Whisky",
+       "at": 0,
+       "gives": "RYE",
+       "note": "rye is a whisky distilled from that grain"
+      },
+      {
+       "words": "money",
+       "at": 14,
+       "gives": "BREAD",
+       "note": "bread is slang for money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The housekeeping money is being spent on drink.",
+     "walkthrough": "'Money which should be used for food' reads as one phrase about the housekeeping; cut it after 'money'.",
+     "definitionFit": "A dark loaf made from a cereal flour is something to eat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "money"
+    }
    }
   },
   {
