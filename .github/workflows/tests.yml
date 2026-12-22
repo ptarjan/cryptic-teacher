@@ -5,7 +5,7 @@
 #   smoke       tools/smoke_test.js, but for its checks of the built pages
 #   pages       builds the site's pages, then those checks and tests/test_og_tags.js
 #   test        every other script, four at a time on each runner
-#   tests-passed  the one verdict: branch protection and the CI watcher key on it
+#   tests-passed  red when any of them did not succeed; skipped, with no runner to wait for, when all did
 #
 # No job waits for another's output. Unchanged work is cached, not skipped: the
 # smoke test checks the puzzles with no standing pass (tools/ci_cache.js), the
@@ -48,18 +48,24 @@ on:
 permissions:
   contents: read
 
-# One run and one pending per ref: a burst of pushes is covered by the newest, and
-# a running suite is never cancelled. A superseded pending run shows as cancelled.
+# Two runs and two pending per ref, one of each for odd and for even run numbers. With one, a push that
+# came within three minutes of the last waited for that run to end (111 to 162 s, three pushes of the last
+# fifteen on 21 Dec), though most of its runners were free by then. A burst of pushes is still covered by
+# the newest, and a running suite is never cancelled. A superseded pending run shows as cancelled.
 # Dispatched runs (check.yml starts one per full push) share a group per commit.
 concurrency:
-  group: ${{ github.event_name == 'workflow_dispatch' && format('tests-dispatch-{0}', github.sha) || format('tests-{0}', github.ref) }}
+  group: >-
+    ${{ github.event_name == 'workflow_dispatch' && format('tests-dispatch-{0}', github.sha)
+    || format('tests-{0}-{1}', github.ref, (endsWith(github.run_number, '1') || endsWith(github.run_number, '3')
+    || endsWith(github.run_number, '5') || endsWith(github.run_number, '7') || endsWith(github.run_number, '9'))
+    && 'odd' || 'even') }}
   cancel-in-progress: false
 
 jobs:
   generated:
     name: generated files are current
     runs-on: ubuntu-24.04-arm
-    timeout-minutes: 25
+    timeout-minutes: 40   # one usually; a slow disk with every integrity row to make again took over 25
     defaults:
       run:
         shell: bash .github/offline.sh {0}
@@ -126,9 +132,25 @@ jobs:
           path: ~/.cache/cryptic-teacher/schema-rows.sqlite*
           key: schema-rows-${{ github.sha }}
           restore-keys: schema-rows-
-      - name: Check the committed layout table, prompt reference and puzzle schema
+      # The integrity check's two stores: the cross-puzzle facts, which check.yml reads too, and each
+      # puzzle's own findings.
+      - name: Restore the cross-puzzle facts
+        uses: actions/cache/restore@v5
+        with:
+          path: ~/.cache/cryptic-teacher/integrity-rows-*.sqlite*
+          key: integrity-facts-${{ github.sha }}
+          restore-keys: integrity-facts-
+      - name: Restore each puzzle's findings
+        uses: actions/cache/restore@v5
+        with:
+          path: ~/.cache/cryptic-teacher/judged-rows.sqlite*
+          key: judged-rows-${{ github.sha }}
+          restore-keys: judged-rows-
+      # The integrity check had a runner of its own, 39 s of which half was the checkout and setup; the
+      # others here take 10 s (run 50931916767).
+      - name: Check the committed layout table, prompt reference, puzzle schema and puzzle integrity
         env:
-          CT_CHECK_TIMES: "1"   # each check's phases and seconds, on stderr (puzzle_schema.py, code_checks.py)
+          CT_CHECK_TIMES: "1"   # each check's phases and seconds, on stderr (puzzle_schema.py, code_checks.py, puzzle_integrity.audit)
           CT_ROWS_STORE: ~/.cache/cryptic-teacher/schema-rows.sqlite
           CT_ROW_TIMES: "1"
         run: |
@@ -145,8 +167,12 @@ jobs:
           check schema python3 tools/puzzle_schema.py
           check code python3 tools/code_checks.py
           check prompt prompt
+          # Its rows go in the store restored above; under .git a fresh clone has none, and each run made
+          # all of them (217 s of 229).
+          check integrity env CT_ROWS_STORE="$HOME/.cache/cryptic-teacher/judged-rows.sqlite" \
+            python3 tools/puzzle_integrity.py --quiet
           fails=(); times=()
-          for name in schema code prompt; do
+          for name in schema code prompt integrity; do
             rc=0; wait "${pid[$name]}" || rc=$?
             secs=$(cat "$RUNNER_TEMP/$name.sec" 2>/dev/null || echo "?")
             times+=("$name ${secs}s")
@@ -157,10 +183,26 @@ jobs:
           if [ "${#fails[@]}" -gt 0 ]; then
             echo "FAILED: ${#fails[@]}"; printf '  - %s\n' "${fails[@]}"; exit 1
           fi
+      # One save an hour of each store, or when the check's code moves (a save whose key is taken is skipped): a save
+      # per commit filled the repo's 10GB of caches and GitHub evicted the deploy's git store (three times on 2026-12-10).
       - name: Name the hour for the cache
         id: hour
         if: ${{ always() }}
         run: echo "hour=$(date -u +%Y%m%d%H)" >> "$GITHUB_OUTPUT"
+      # always(), not !cancelled(): a timeout counts as cancelled, and a cut-off run's partial cache still saves the
+      # next run the rows it read. prune_caches.family cuts a key at its hash, so each is one family.
+      - name: Save the cross-puzzle facts
+        if: ${{ always() && github.event_name == 'push' && github.ref == 'refs/heads/master' }}
+        uses: actions/cache/save@v5
+        with:
+          path: ~/.cache/cryptic-teacher/integrity-rows-*.sqlite*
+          key: integrity-facts-g-${{ hashFiles('tools/puzzle_integrity.py') }}-${{ steps.hour.outputs.hour }}
+      - name: Save each puzzle's findings
+        if: ${{ always() && github.event_name == 'push' && github.ref == 'refs/heads/master' }}
+        uses: actions/cache/save@v5
+        with:
+          path: ~/.cache/cryptic-teacher/judged-rows.sqlite*
+          key: judged-rows-g-${{ hashFiles('tools/puzzle_integrity.py') }}-${{ steps.hour.outputs.hour }}
       - name: Save the schema verdicts
         if: ${{ always() && github.event_name == 'push' && github.ref == 'refs/heads/master' }}
         uses: actions/cache/save@v5
@@ -201,67 +243,6 @@ jobs:
         with:
           path: .card-heads.tar
           key: og-heads-${{ steps.cards.outputs.cache-matched-key }}
-
-  # MOVED here from the `generated` job, same command, still blocks (tests-passed
-  # needs it): beside the schema check it shared four cores, both reading every
-  # puzzle file; a runner of its own gives each all four.
-  integrity:
-    name: puzzle integrity
-    runs-on: ubuntu-24.04-arm
-    timeout-minutes: 40   # 7 usually; a slow disk with every row to make again took over 25
-    defaults:
-      run:
-        shell: bash .github/offline.sh {0}
-    steps:
-      - *late-writes
-      - *restore-git
-      - *checkout
-      - uses: ./.github/actions/setup
-      # Two stores: the cross-puzzle facts, which check.yml reads too, and each puzzle's own findings.
-      - name: Restore the cross-puzzle facts
-        uses: actions/cache/restore@v5
-        with:
-          path: ~/.cache/cryptic-teacher/integrity-rows-*.sqlite*
-          key: integrity-facts-${{ github.sha }}
-          restore-keys: integrity-facts-
-      - name: Restore each puzzle's findings
-        uses: actions/cache/restore@v5
-        with:
-          path: ~/.cache/cryptic-teacher/judged-rows.sqlite*
-          key: judged-rows-${{ github.sha }}
-          restore-keys: judged-rows-
-      - name: Check the puzzle files' integrity
-        env:
-          CT_CHECK_TIMES: "1"   # seconds of each phase, on stderr (puzzle_integrity.audit)
-          # The per-puzzle rows (row_cache) live in the cache folder the steps here restore and save; under
-          # .git a fresh clone has none, and each run made all of them (217 s of 229).
-          CT_ROWS_STORE: ~/.cache/cryptic-teacher/judged-rows.sqlite
-          CT_ROW_TIMES: "1"
-        run: |
-          t0=$SECONDS; rc=0
-          python3 tools/puzzle_integrity.py --quiet || rc=$?
-          echo "(puzzle integrity: $((SECONDS - t0))s, exit $rc)"
-          exit "$rc"
-      # One save an hour, or when the check's code moves (a save whose key is taken is skipped): a save per commit
-      # filled the repo's 10GB of caches and GitHub evicted the deploy's git store (three times on 2026-12-10).
-      - name: Name the hour for the cache
-        id: hour
-        if: ${{ always() }}
-        run: echo "hour=$(date -u +%Y%m%d%H)" >> "$GITHUB_OUTPUT"
-      # always(), not !cancelled(): a timeout counts as cancelled, and a cut-off run's partial cache still saves the
-      # next run the rows it read. prune_caches.family cuts a key at its hash, so each is one family.
-      - name: Save the cross-puzzle facts
-        if: ${{ always() && github.event_name == 'push' && github.ref == 'refs/heads/master' }}
-        uses: actions/cache/save@v5
-        with:
-          path: ~/.cache/cryptic-teacher/integrity-rows-*.sqlite*
-          key: integrity-facts-g-${{ hashFiles('tools/puzzle_integrity.py') }}-${{ steps.hour.outputs.hour }}
-      - name: Save each puzzle's findings
-        if: ${{ always() && github.event_name == 'push' && github.ref == 'refs/heads/master' }}
-        uses: actions/cache/save@v5
-        with:
-          path: ~/.cache/cryptic-teacher/judged-rows.sqlite*
-          key: judged-rows-g-${{ hashFiles('tools/puzzle_integrity.py') }}-${{ steps.hour.outputs.hour }}
 
   smoke:
     name: smoke test
@@ -458,8 +439,9 @@ jobs:
     strategy:
       fail-fast: false   # a red shard must not hide a second one
       matrix:
-        # GitHub runs 20 jobs at once: these with this suite's other four, the fast tier's four and a
-        # deploy leave a few for the burn's checks. More shards made the next push's jobs, and the deploy, queue.
+        # GitHub runs 20 jobs at once, over all of the account's repos. A code push asks for these, this
+        # suite's other three, the fast tier's two, the quick run's three and the deploy's two (four more
+        # when it checks every annotation). More shards here would only make some of them queue.
         shard: [0, 1, 2, 3, 4, 5, 6]
     timeout-minutes: 45
     defaults:
@@ -549,14 +531,16 @@ jobs:
           path: ~/.cache/cryptic-teacher/formula-passes.json
           key: formula-passes-${{ steps.made.outputs.hour }}
 
-  # The single check that means the suite is green. It runs even when something it
-  # needs failed, because a skipped job has no conclusion and branch protection would
-  # wait for it forever.
+  # Turns the run red when a job did not succeed, whatever else it ended as: a job that ran out of time
+  # ends as cancelled, which alone would read as a superseded run. When every job succeeded there is
+  # nothing to say: it is skipped, which takes no runner, and the run ends green there and then (it waited
+  # 7 to 22 s for a runner on 21 Dec to print that). A skipped job counts as passed where a check is
+  # required. always(): without it a failed need would skip this too.
   tests-passed:
     name: tests-passed
     runs-on: ubuntu-latest
-    needs: [generated, integrity, smoke, pages, test]
-    if: always()
+    needs: [generated, smoke, pages, test]
+    if: ${{ always() && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped')) }}
     timeout-minutes: 5
     steps:
       - name: Report what the other jobs concluded

@@ -139,6 +139,27 @@ class Wiring(unittest.TestCase):
             self.assertIn(j, needs)
         self.assertIn('.result == "success"', body)
 
+    def test_a_verdict_job_is_skipped_only_when_every_job_succeeded(self):
+        # Skipped, it takes no runner and the run ends green: right when all succeeded, and never else.
+        # The other three results a need can have each start it, past a failed need (always()).
+        workflows = ROOT / ".github/workflows"
+        for name, job in (("tests.yml", "tests-passed"), ("fast-tests.yml", "fast-passed")):
+            text = (workflows / name).read_text(encoding="utf-8")
+            body = text[text.index(f"\n  {job}:\n"):]
+            runs_if = re.search(r"^    if: \$\{\{ (.*) \}\}$", body, re.M).group(1)
+            wanted = " || ".join(f"contains(needs.*.result, '{r}')" for r in ("failure", "cancelled", "skipped"))
+            self.assertEqual(runs_if, f"always() && ({wanted})", name)
+            self.assertIn("|| { echo ", body)
+            self.assertIn("exit 1", body)
+
+    def test_two_pushes_in_a_row_run_side_by_side(self):
+        # Odd and even run numbers are two groups, so the second of two pushes does not wait for the first.
+        text = (ROOT / ".github/workflows/tests.yml").read_text(encoding="utf-8")
+        group = text[text.index("\nconcurrency:\n"):text.index("\njobs:\n")]
+        self.assertEqual(re.findall(r"endsWith\(github\.run_number, '(\d)'\)", group), list("13579"))
+        self.assertIn("&& 'odd' || 'even'", group)
+        self.assertIn("cancel-in-progress: false", group)
+
 
 class PagesPushScope(unittest.TestCase):
     """pages.yml and tests.yml skip the burn paths check.yml runs on; pages.yml ships them on a tick."""
