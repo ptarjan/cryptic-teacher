@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -354,15 +355,54 @@
    },
    "length": 13,
    "clue": {
-    "text": "After beginning to hinder am \"followed by a speech, forty-seventh",
+    "text": "After beginning to hinder I am followed by a speech.",
     "enumeration": "13",
     "countFrom": "grid"
    },
    "solution": "DETERIORATION",
-   "annotationWithheld": {
-    "why": "Clue as held reads 'After beginning to hinder am \"followed by a speech, forty-seventh': DETER + I + ORATION is visible but the definition is garbled by OCR and no reprint was found.",
-    "clue": "After beginning to hinder am \"followed by a speech, forty-seventh",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "after means what is named next is placed later in the answer"
+      },
+      {
+       "text": "am followed by",
+       "at": 28,
+       "note": "being followed by something means that the next piece comes behind"
+      }
+     ],
+     "parts": [
+      {
+       "words": "beginning to hinder",
+       "at": 6,
+       "gives": "DETER",
+       "note": "to hinder someone is to deter them, and 'beginning' says this comes first"
+      },
+      {
+       "words": "I",
+       "at": 26
+      },
+      {
+       "words": "a speech",
+       "at": 43,
+       "gives": "ORATION",
+       "note": "an oration is a formal speech"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heckler starts to interrupt, and then somebody has to listen to an address.",
+     "walkthrough": "It tells a story of interruption at a public meeting, but every word is an instruction for building the answer and none defines it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "beginning"
+    }
    }
   },
   {
@@ -1188,15 +1228,37 @@
    },
    "length": 4,
    "clue": {
-    "text": "She mourned in silence and was dum",
+    "text": "\"She mourned in silence and was —— dum(b).\"",
     "enumeration": "4",
     "countFrom": "grid"
    },
    "solution": "DIDO",
-   "annotationWithheld": {
-    "why": "Clue as held 'She mourned in silence and was dum' is cut short by OCR; the wordplay for DIDO (likely DID O) cannot be confirmed and no reprint was found.",
-    "clue": "She mourned in silence and was dum",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She mourned in silence and was —— dum(b)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She mourned in silence and was —— dum(b)",
+       "at": 1,
+       "note": "an old comic couplet about a deserted queen ends on her name followed by 'dum', punning on Latin gerund endings"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a quotation to complete. The rhyme, credited to the scholar Porson, is about Aeneas leaving the Queen of Carthage; her name and 'dum' run through the Latin gerund endings.",
+     "definitionFit": "She was the Queen of Carthage, abandoned by Aeneas, who grieves in the old Latin-grammar rhyme."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dum"
+    }
    }
   },
   {
@@ -1355,15 +1417,35 @@
    },
    "length": 13,
    "clue": {
-    "text": "A master I'm told",
+    "text": "A master I'm told (anag.).",
     "enumeration": "13",
     "countFrom": "grid"
    },
    "solution": "MELODRAMATIST",
-   "annotationWithheld": {
-    "why": "Clue as held 'A master I'm told' is an anagram of the answer but has no definition or indicator: the rest was cut by OCR and no reprint was found.",
-    "clue": "A master I'm told",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 19,
+       "note": "this is the usual short form of anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A master I'm told",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only letters and a label, with no definition."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]
