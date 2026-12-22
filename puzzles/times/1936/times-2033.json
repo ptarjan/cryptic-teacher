@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -168,14 +169,32 @@
    },
    "length": 6,
    "clue": {
-    "text": "Horse vehicles furmity slow down fast traffic",
+    "text": "Horse vehicles slow down fast traffic",
     "enumeration": "6"
    },
    "solution": "BRAKES",
-   "annotationWithheld": {
-    "why": "Clue held as 'Horse vehicles furmity slow down fast traffic': 'furmity' is OCR garble for words now lost (probably a link such as 'that'), and no scan or reprint gives them.",
-    "clue": "Horse vehicles furmity slow down fast traffic",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horse vehicles",
+      "at": 0,
+      "meaning": "large open carriages once drawn by horses for parties and outings"
+     },
+     {
+      "text": "slow down fast traffic",
+      "at": 15,
+      "meaning": "the devices on a car that check its speed"
+     }
+    ],
+    "explanation": {
+     "surface": "Carts and carriages on the road hold up the faster motor cars behind them.",
+     "walkthrough": "It reads as one complaint about slow carts holding up the road; cut it after 'vehicles' and each half describes the same word. The first sense, a big horse-drawn wagonette, is now rare.",
+     "definitionFit": "One sense is an old horse-drawn wagonette; the other is the pedal-worked gear that checks a car's speed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "down"
+    }
    }
   },
   {
@@ -410,14 +429,56 @@
    },
    "length": 6,
    "clue": {
-    "text": "He gets what's and twenty blackbirds for a rat",
+    "text": "He exchanges four and twenty blackbirds for a rat",
     "enumeration": "6"
    },
    "solution": "PIRATE",
-   "annotationWithheld": {
-    "why": "Clue held as 'He gets what's and twenty blackbirds for a rat': OCR has run in words from 22-across ('He gets what's'); the wordplay wants PIE (four and twenty blackbirds) around RAT, but the containment indicator and the definition are lost and no scan or reprint gives them.",
-    "clue": "He gets what's and twenty blackbirds for a rat",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "exchanges",
+       "at": 3,
+       "note": "an exchange swaps one filling for another, so something new goes inside the dish"
+      },
+      {
+       "text": "for",
+       "at": 40,
+       "note": "this completes the swap, saying that what comes next is the new filling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "four and twenty blackbirds",
+       "at": 13,
+       "gives": "PIE",
+       "note": "in the nursery rhyme 'Sing a Song of Sixpence' they were baked in a pie"
+      },
+      {
+       "words": "a rat",
+       "at": 44,
+       "gives": "RAT",
+       "note": "the rodent itself, spelt out in the clue"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes a poor bargain, swapping a whole flock of birds for one rodent.",
+     "walkthrough": "The nursery rhyme 'Sing a Song of Sixpence' has 'four and twenty blackbirds baked in a pie'. Take that dish and change what it is filled with. The definition is no more than 'He'.",
+     "definitionFit": "The clue says only that the answer is a male person, here a robber of ships at sea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "blackbirds"
+    }
    }
   },
   {

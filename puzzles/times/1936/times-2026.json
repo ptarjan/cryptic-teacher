@@ -61,7 +61,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -156,14 +157,51 @@
    },
    "length": 9,
    "clue": {
-    "text": "Banter at length shakespeare gets one the bird",
+    "text": "Banter at length gets one the bird",
     "enumeration": "9"
    },
    "solution": "CHAFFINCH",
-   "annotationWithheld": {
-    "why": "Banter at length shakespeare gets one the bird: CHAFF (banter) + INCH (length) gives the bird, but 'shakespeare gets one' has no job in any parse, so the clue as held looks garbled by OCR",
-    "clue": "Banter at length shakespeare gets one the bird",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the bird",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 7,
+       "note": "at places one part right next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Banter",
+       "at": 0,
+       "gives": "CHAFF",
+       "note": "chaff is light-hearted teasing"
+      },
+      {
+       "words": "length",
+       "at": 10,
+       "gives": "INCH",
+       "note": "an inch is a unit of length"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A comedian who goes on joking too long is hissed off by the audience.",
+     "walkthrough": "'At length' reads as 'for a long time', and to 'get the bird' is theatre slang for being hissed off the stage. Here the bird is a real one.",
+     "definitionFit": "It is a common British songbird of woods and gardens, the male having a pink breast."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bird"
+    }
    }
   },
   {
