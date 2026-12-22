@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -40,10 +41,40 @@
     ]
    },
    "solution": "CROSSEDSWORDS",
-   "annotationWithheld": {
-    "why": "Held as 'Little Edward's immersed in puzzles (two words)': EDS (Little Edward's) inside CROSSWORDS (puzzles) builds the answer, but no clue word defines it and the '(two words)' note blocks a wordplay-only reading; the definition seems lost to OCR.",
-    "clue": "Little Edward's immersed in puzzles (two words)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "immersed in",
+       "at": 16,
+       "note": "something immersed is plunged into its surroundings, so one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "puzzles",
+       "at": 28,
+       "gives": "CROSSWORDS",
+       "note": "crosswords are puzzles, such as the one being solved"
+      },
+      {
+       "words": "Little Edward's",
+       "at": 0,
+       "gives": "EDS",
+       "note": "Ed is a short form of Edward, and the possessive adds an S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small boy called Edward is absorbed in his puzzles.",
+     "walkthrough": "No word defines the answer: it means fought, or came into conflict, and early Times setters sometimes gave the wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Little"
+    }
    }
   },
   {
@@ -88,7 +119,6 @@
      "definitionFit": "To resound is to ring out with sound, here taken as the sound itself, an echoing din."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -134,7 +164,6 @@
      "definitionFit": "A sinus is a cavity in the bones of the skull, so a hollow space."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "hollow"
     }
@@ -174,7 +203,6 @@
      "definitionFit": "The part of the day between late afternoon and night is a time, and the same word is the act of making level."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "runners"
@@ -212,7 +240,6 @@
      "definitionFit": "One who sticks with things is persistent, and one who sticks up bills is a poster-hanger."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -227,14 +254,34 @@
    },
    "length": 9,
    "clue": {
-    "text": "Try a shove (anag patients.)",
+    "text": "Try a shove (anag.)",
     "enumeration": "9"
    },
    "solution": "OVERHASTY",
-   "annotationWithheld": {
-    "why": "Held as 'Try a shove (anag patients.)': the anagram of TRY A SHOVE is sound, but 'patients.' is an OCR garble of the definition (the 15-down text is also mixed into this line) and no scan or reprint gives the true defining word.",
-    "clue": "Try a shove (anag patients.)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "this is short for anagram, a plain instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Try a shove",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Early Times puzzles often gave only the letters to be mixed, with no definition; the answer means too quick to act."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -271,7 +318,6 @@
      "definitionFit": "To get off a railway carriage at a station is to alight from it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "training"
@@ -326,7 +372,6 @@
      "definitionFit": "The idiom means to state rules dogmatically, as Moses delivered the commandments without breaking anything."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "violent"
     }
@@ -373,7 +418,6 @@
      "definitionFit": "The appliance removes dissolved minerals from the household supply, so nobody has to drink it hard."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "hard"
@@ -414,7 +458,6 @@
      "definitionFit": "The sonnet's speaker says his being away seemed to temper his love, so the missing word means being elsewhere."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -453,7 +496,6 @@
      "definitionFit": "In physics, a body resists any change in its motion, so with nothing pushing it goes nowhere."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "anywhere"
     }
@@ -490,7 +532,6 @@
      "definitionFit": "A cooked fowl's lower leg and a drummer's beater share the same name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -538,7 +579,6 @@
      "definitionFit": "To heave is to hoist something heavy upwards."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "lift"
     }
@@ -584,7 +624,6 @@
      "definitionFit": "Gifts given to a couple on marrying are only received by those who marry."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "single-minded"
@@ -626,7 +665,6 @@
      "definitionFit": "The expression normally means badly picked or unsuitable, but taken literally it describes people picked for being sick, as those admitted to a ward are."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "How"
@@ -682,7 +720,6 @@
      "definitionFit": "The idiom describes someone so smart it annoys or backfires, as defenders say of a showy try."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "stand-off"
@@ -721,7 +758,6 @@
      "definitionFit": "The actor became a peer under this surname, and French uses the same word for the olive tree."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -762,7 +798,6 @@
      "definitionFit": "A variole is a small pit-shaped mark, the kind smallpox leaves on a face."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "countenance"
     }
@@ -777,14 +812,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Used when people out the Indian is to want to drop you a line",
+    "text": "Used when people want to drop you a line",
     "enumeration": "7"
    },
    "solution": "ROCKETS",
-   "annotationWithheld": {
-    "why": "Held as 'Used when people out the Indian is to want to drop you a line': 'out the Indian' comes from 23-down's line and other words are garbled by OCR; the true clue cannot be recovered from any scan or reprint.",
-    "clue": "Used when people out the Indian is to want to drop you a line",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Used when people want to drop you a line",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Used when people want to drop you a line",
+       "at": 0,
+       "note": "the line is a rope, fired across to a ship in distress by rescuers on shore"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Friends would like to send you a short letter.",
+     "walkthrough": "'Drop you a line' normally means write you a letter; here the line is a rescue rope for a stranded ship.",
+     "definitionFit": "Coastguards fired these projectiles to carry a lifeline over a wrecked ship."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "line"
+    }
    }
   },
   {
@@ -831,7 +889,6 @@
      "definitionFit": "Abusive means insulting, which the wordplay builds without defining."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "bus"
     }
@@ -879,7 +936,6 @@
      "definitionFit": "Erith is a riverside town on the Thames in south-east London, an example of a town."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -920,7 +976,6 @@
      "definitionFit": "Rectitude is moral correctness, which the bare anagram builds without defining."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -938,10 +993,52 @@
     "enumeration": "5"
    },
    "solution": "INTER",
-   "annotationWithheld": {
-    "why": "Held as '11, perhaps, without the Indian Army' with answer INTER: 11 is INERTIA, and removing IA gives INERT, not INTER; the held answer looks garbled but differs by more than a misprint, so it cannot be corrected.",
-    "clue": "11, perhaps, without the Indian Army",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 4,
+       "note": "perhaps suggests that things might be otherwise, so the letters may be arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 13,
+         "note": "without means lacking, so some letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "11",
+         "at": 0,
+         "gives": "INERTIA",
+         "note": "the number points to 11 across, whose solution is inertia"
+        },
+        {
+         "words": "the Indian Army",
+         "at": 21,
+         "gives": "IA",
+         "note": "IA is the abbreviation for Indian Army"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Eleven of something might have to manage with no Indian troops.",
+     "walkthrough": "'11' is a clue number, not a team. No word defines the answer, which means to bury."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "11"
+    }
    }
   },
   {
@@ -990,7 +1087,6 @@
      "definitionFit": "Ludovico Ariosto wrote the epic Orlando Furioso, an example of a poet."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1008,10 +1104,55 @@
     "enumeration": "7"
    },
    "solution": "ENTWINE",
-   "annotationWithheld": {
-    "why": "Held as 'Take a drink at the end of Lent': ENT (Lent's last three letters) + WINE gives the answer, but no clue word defines it and 'Take' fits no part of the wordplay; the definition seems lost and no scan or reprint gives it.",
-    "clue": "Take a drink at the end of Lent",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Take",
+       "at": 0,
+       "note": "take tells the solver to pick up another piece and add it"
+      },
+      {
+       "text": "at",
+       "at": 13,
+       "note": "at a place means beside it, so the pieces are set next to each other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "the end of",
+         "at": 16,
+         "note": "the end of a word is its closing stretch, here all but the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lent",
+         "at": 27
+        }
+       ]
+      },
+      {
+       "words": "a drink",
+       "at": 5,
+       "gives": "WINE",
+       "note": "wine is an alcoholic drink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who gave up alcohol for the fast may have a glass at Easter.",
+     "walkthrough": "No word defines the answer, which means to twist together. 'The end' covers three letters, which is loose."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "end"
+    }
    }
   },
   {
@@ -1054,7 +1195,6 @@
      "definitionFit": "Edinburgh's main shopping thoroughfare is named after royal princes, a road through Scotland's capital."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "royal"
     }
