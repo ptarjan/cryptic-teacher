@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -326,14 +327,55 @@
    },
    "length": 5,
    "clue": {
-    "text": "On the -north-east this, gas makes an old battlefield",
+    "text": "On the north-east this gas makes an old battlefield",
     "enumeration": "5"
    },
    "solution": "ARGON",
-   "annotationWithheld": {
-    "why": "Held as 'On the -north-east this, gas makes an old battlefield': ARGON needs NNE to make ARGONNE, so a 'north' before the stray hyphen seems lost in OCR; no scan to confirm it.",
-    "clue": "On the -north-east this, gas makes an old battlefield",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this gas",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "On",
+       "at": 0,
+       "note": "on signals that a piece is attached to what we want, so it must come off again"
+      },
+      {
+       "text": "makes",
+       "at": 27,
+       "note": "makes gives the result once the extra piece has been attached, so work back from that result"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an old battlefield",
+       "at": 33,
+       "gives": "ARGONNE",
+       "note": "the Argonne in north-east France was fought over in the First World War"
+      },
+      {
+       "words": "the north-east",
+       "at": 3,
+       "gives": "NE",
+       "note": "NE is the compass abbreviation for north-east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Poison gas drifting over the north-east turns the area into a battlefield.",
+     "walkthrough": "The clue runs backwards: it tells you what the solution becomes when a compass point is added, so take that point off the battlefield.",
+     "definitionFit": "It is one of the inert gases, making up about one per cent of the air."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "makes"
+    }
    }
   },
   {
@@ -386,7 +428,7 @@
    },
    "length": 14,
    "clue": {
-    "text": "There's some \u0000across the in such talk",
+    "text": "There's some force in such talk",
     "enumeration": "6,8",
     "separators": [
      {
@@ -396,10 +438,33 @@
     ]
    },
    "solution": "STRONGLANGUAGE",
-   "annotationWithheld": {
-    "why": "Held as 'There's some \u0000across the in such talk': words are lost in OCR around 'across the in', and no scan gives them.",
-    "clue": "There's some \u0000across the in such talk",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There's some force in such talk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There's some force in such talk",
+       "at": 0,
+       "note": "force suggests a persuasive argument, but think of forceful words of the kind that offend"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody concedes that an argument they have heard is fairly persuasive.",
+     "walkthrough": "'There's some force in' is what we say of a good argument; here the force is that of swearing.",
+     "definitionFit": "It is a polite name for swearing, talk that is forceful in its choice of words."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "force"
+    }
    }
   },
   {

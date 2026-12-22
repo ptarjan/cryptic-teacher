@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -81,10 +82,54 @@
     "enumeration": "6"
    },
    "solution": "OPAQUE",
-   "annotationWithheld": {
-    "why": "Clue as held 'A queue beginning after work' gives OP + A + QUE but no word defines the answer (obscure, not transparent); the definition seems lost in the newspaper OCR",
-    "clue": "A queue beginning after work",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 18,
+       "note": "after tells you that what is printed first in the clue comes later in the solution"
+      }
+     ],
+     "parts": [
+      {
+       "words": "work",
+       "at": 24,
+       "gives": "OP",
+       "note": "op. is short for opus, a work, especially in music"
+      },
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "beginning",
+         "at": 8,
+         "note": "beginning asks for only the opening part of a word, here more than a single letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "queue",
+         "at": 2
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People line up at the end of the working day.",
+     "walkthrough": "Nothing in the clue defines the word, which means 'not letting light through'. 'Beginning' covers three letters here, which is loose by modern standards."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "beginning"
+    }
    }
   },
   {
@@ -100,9 +145,32 @@
     "enumeration": "9"
    },
    "solution": "SCHOLIAST",
-   "annotationWithheld": {
-    "why": "Clue as held 'Lochs as it might have been' is an anagram of LOCHS AS IT with no word defining the answer (an ancient commentator); no definition to annotate",
-    "clue": "Lochs as it might have been"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might have been",
+       "at": 12,
+       "note": "might have been suggests another possible form, so the letters take a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lochs as it",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody imagines how the Scottish lakes could have turned out.",
+     "walkthrough": "Nothing in the clue defines the word, which is an ancient commentator on classical texts. 'As it' belongs to the letters, not to the instruction."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "as"
+    }
    }
   },
   {
@@ -407,9 +475,43 @@
     "enumeration": "6"
    },
    "solution": "LOUDLY",
-   "annotationWithheld": {
-    "why": "Clue as held 'See, duly changed' gives LO + an anagram of DULY but no word defines the answer (noisily); definition apparently lost",
-    "clue": "See, duly changed"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "See",
+       "at": 0,
+       "gives": "LO",
+       "note": "lo is an old word meaning look or see"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "changed",
+         "at": 10,
+         "note": "changed means altered, so the letters are put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "duly",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody points out that an alteration has been made as expected.",
+     "walkthrough": "Nothing in the clue defines the word, which means 'noisily'; the wordplay is all you get."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "See"
+    }
    }
   },
   {
@@ -943,9 +1045,30 @@
     "enumeration": "14"
    },
    "solution": "ROSICRUCIANISM",
-   "annotationWithheld": {
-    "why": "Clue as held 'Maoris in circus (anag.)' is a bare anagram instruction with no word defining the answer (the doctrine of a mystical brotherhood); no definition to annotate",
-    "clue": "Maoris in circus (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 18,
+       "note": "anag. is the printed abbreviation telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Maoris in circus",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a bare anagram with no definition. The solution is the teaching of a secret mystical brotherhood of the seventeenth century."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -715,9 +716,32 @@
     "enumeration": "9"
    },
    "solution": "TOSCANINI",
-   "annotationWithheld": {
-    "why": "'Inaction's disguise' gives TOSCANINI as an anagram of INACTIONS, but no clue word defines the conductor",
-    "clue": "Inaction's disguise"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disguise",
+       "at": 11,
+       "note": "a disguise changes how something looks, so the letters appear in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Inaction's",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Doing nothing is being passed off as something else.",
+     "walkthrough": "Nothing in the clue defines the name, that of a famous Italian conductor. The S after the apostrophe is needed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disguise"
+    }
    }
   },
   {
@@ -828,10 +852,32 @@
     "enumeration": "8"
    },
    "solution": "PERSISTS",
-   "annotationWithheld": {
-    "why": "'Its press is pied' gives PERSISTS as an anagram of ITS PRESS (pied = jumbled type), but no clue word defines the answer",
-    "clue": "Its press is pied",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is pied",
+       "at": 10,
+       "note": "printers call type pied when it has been spilled into confusion, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Its press",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A printing works has got its type into a muddle.",
+     "walkthrough": "'Pied' is a printer's word for jumbled type. Nothing in the clue defines the word, which means 'keeps on'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pied"
+    }
    }
   },
   {
@@ -847,9 +893,40 @@
     "enumeration": "6"
    },
    "solution": "BLEACH",
-   "annotationWithheld": {
-    "why": "'A composer divided by the French' gives LE inside BACH, B(LE)ACH, but no clue word defines BLEACH",
-    "clue": "A composer divided by the French"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "divided by",
+       "at": 11,
+       "note": "divided by means split by, so one piece is cut open to take another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A composer",
+       "at": 0,
+       "gives": "BACH",
+       "note": "Johann Sebastian Bach was a German composer"
+      },
+      {
+       "words": "the French",
+       "at": 22,
+       "gives": "LE",
+       "note": "le is a French word for the"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician's reputation splits opinion in France.",
+     "walkthrough": "'The French' looks like a nation, but it is the French word for 'the'. Nothing in the clue defines the word, which means 'whiten'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {
@@ -946,9 +1023,58 @@
     "enumeration": "5"
    },
    "solution": "AXIOM",
-   "annotationWithheld": {
-    "why": "'Ten to ten in the morning' gives A(X+IO)M, X and IO joined inside AM, but no clue word defines AXIOM",
-    "clue": "Ten to ten in the morning"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the morning",
+       "at": 14,
+       "gives": "AM",
+       "note": "a.m. marks the hours before noon"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "to",
+         "at": 4,
+         "note": "to sets one piece up against the next"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ten",
+         "at": 0,
+         "gives": "X",
+         "note": "X is the Roman numeral for ten"
+        },
+        {
+         "words": "ten",
+         "at": 7,
+         "gives": "IO",
+         "note": "the figures 1 and 0 look like the letters I and O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The clock says 9.50 before noon.",
+     "walkthrough": "It looks like a time, but the two tens are written in different ways, one Roman and one in figures. Nothing defines the word, which is a self-evident truth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "to"
+    }
    }
   },
   {
@@ -1051,9 +1177,32 @@
     "enumeration": "5"
    },
    "solution": "ERATO",
-   "annotationWithheld": {
-    "why": "'It can always be found in the power atomic engines generate' hides ERATO in 'powER ATOmic', but no clue word defines the Muse",
-    "clue": "It can always be found in the power atomic engines generate"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "It can always be found in",
+       "at": 0,
+       "note": "found in says that the solution is sitting inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the power atomic engines generate",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nuclear-powered machinery reliably supplies some unnamed quality.",
+     "walkthrough": "Nothing in the clue defines the name, that of the Greek Muse of love poetry. The long scientific phrase is only there to carry the letters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "found"
+    }
    }
   },
   {
