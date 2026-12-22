@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -615,14 +616,32 @@
    },
    "length": 4,
    "clue": {
-    "text": "Capture scene on graph film",
+    "text": "Capture scene on cinematograph film",
     "enumeration": "4"
    },
    "solution": "TAKE",
-   "annotationWithheld": {
-    "why": "Held as 'Capture scene on graph film': 'graph' is stray OCR or a word is cut ('photographic'?), and the double definition (capture / scene on film) leaves it without a job; no scan or reprint found.",
-    "clue": "Capture scene on graph film",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Capture",
+      "at": 0,
+      "meaning": "to seize something, as a chess player does with an opposing piece"
+     },
+     {
+      "text": "scene on cinematograph film",
+      "at": 8,
+      "meaning": "one continuous stretch of action shot by a film camera without stopping"
+     }
+    ],
+    "explanation": {
+     "surface": "A film-maker is told to shoot a scene with a cine camera.",
+     "walkthrough": "'Capture' runs on as if it meant 'record on film'; cut the clue after it and each part stands alone.",
+     "definitionFit": "To capture something is to seize it, and each attempt at shooting a film scene is numbered on the clapperboard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Capture"
+    }
    }
   },
   {
@@ -757,14 +776,50 @@
    },
    "length": 5,
    "clue": {
-    "text": "Unfairly refer to point conversation in conversation",
+    "text": "Unfairly refer to point in conversation",
     "enumeration": "5"
    },
    "solution": "CHEAT",
-   "annotationWithheld": {
-    "why": "Held as 'Unfairly refer to point conversation in conversation': garbled, 'conversation' is doubled. The wordplay is E (point) in CHAT (conversation), but the words that should define CHEAT are uncertain; no scan or reprint found.",
-    "clue": "Unfairly refer to point conversation in conversation",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unfairly refer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "conversation",
+       "at": 27,
+       "gives": "CHAT",
+       "note": "a conversation is an informal chat"
+      },
+      {
+       "words": "point",
+       "at": 18,
+       "gives": "E",
+       "note": "E is east, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes an unjust mention of a remark during a talk.",
+     "walkthrough": "'Refer to' reads as 'mention', but the definition uses it in the sense of consulting something, such as notes in an exam.",
+     "definitionFit": "Someone who consults notes when that is forbidden, as in an exam, is breaking the rules."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
    }
   },
   {

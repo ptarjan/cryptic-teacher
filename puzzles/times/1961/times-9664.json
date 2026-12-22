@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -82,14 +83,50 @@
    },
    "length": 7,
    "clue": {
-    "text": ".Territorial Arimy canteen and materially for the striped",
+    "text": "Territorial Army canteen and materially for the striped",
     "enumeration": "7"
    },
    "solution": "TABARET",
-   "annotationWithheld": {
-    "why": "'.Territorial Arimy canteen and materially for the striped' is OCR-garbled: TA (Territorial Army) and BAR (canteen) are clear, but nothing legible gives the final ET, and the definition is broken",
-    "clue": ".Territorial Arimy canteen and materially for the striped",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "materially for the striped",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Territorial Army",
+       "at": 0,
+       "gives": "TA",
+       "note": "TA is the abbreviation for the Territorial Army, Britain's volunteer reserve"
+      },
+      {
+       "words": "canteen",
+       "at": 17,
+       "gives": "BAR",
+       "note": "a canteen on a military base can be a bar serving drinks"
+      },
+      {
+       "words": "and",
+       "at": 25,
+       "gives": "ET",
+       "note": "et is the Latin and French word for and"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Reserve soldiers' refreshments are chiefly meant for those who wear sergeants' stripes.",
+     "walkthrough": "'The striped' look like sergeants with their chevrons, but 'materially' is a pun on cloth.",
+     "definitionFit": "It is a silk upholstery fabric with stripes of satin and watered silk."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "materially"
+    }
    }
   },
   {
@@ -1174,9 +1211,9 @@
    },
    "solution": "SNAP",
    "annotationWithheld": {
-    "why": "'Dickensian irritabl without his jacket' is OCR-damaged ('irritabl'), and no parse found gives SNAP from it: the Dickensian character and the jacket removal are unclear",
+    "why": "The page itself prints 'Dickensian irritabl without his jacket', with 'irritabl' cut short. No Dickens character or word for irritable has been found that loses a jacket to give the answer, so there is no sound parse.",
     "clue": "Dickensian irritabl without his jacket",
-    "recheck": "the page scan is now shown"
+    "answer": "SNAP"
    }
   },
   {
@@ -1192,10 +1229,43 @@
     "enumeration": "4"
    },
    "solution": "AGRA",
-   "annotationWithheld": {
-    "why": "'A horse painter of repute in India': A and RA (painter of repute) are clear, but 'horse' does not give the needed G; the clue may be misread and no print confirms it",
-    "clue": "A horse painter of repute in India",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in India",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "horse",
+       "at": 2,
+       "gives": "G",
+       "note": "gee is a child's word for a horse, and it is also how the letter G is said"
+      },
+      {
+       "words": "painter of repute",
+       "at": 8,
+       "gives": "RA",
+       "note": "an RA is a Royal Academician, a member of the Royal Academy of Arts in London"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-regarded artist who specialises in horses is working in India.",
+     "walkthrough": "'Horse painter' reads as one job, but the horse and the painter are separate pieces.",
+     "definitionFit": "The city of the Taj Mahal stands on the Yamuna river in Uttar Pradesh."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "painter"
+    }
    }
   },
   {

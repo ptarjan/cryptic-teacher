@@ -59,7 +59,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1320,14 +1321,43 @@
    },
    "length": 6,
    "clue": {
-    "text": "Runs out of gas, the Span fuel ish fuel",
+    "text": "Runs out of gas, the Spanish fuel",
     "enumeration": "6"
    },
    "solution": "DIESEL",
-   "annotationWithheld": {
-    "why": "Held as 'Runs out of gas, the Span fuel ish fuel': a stray extra 'fuel' splits 'Spanish'; no scan to confirm 'Runs out of gas, the Spanish fuel' (DIES + EL)",
-    "clue": "Runs out of gas, the Span fuel ish fuel",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fuel",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Runs out of gas",
+       "at": 0,
+       "gives": "DIES",
+       "note": "an engine that runs out of gas stops working, or dies"
+      },
+      {
+       "words": "the Spanish",
+       "at": 17,
+       "gives": "EL",
+       "note": "el is a Spanish word for the"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver's tank is empty, and it was Spanish petrol that had been in it.",
+     "walkthrough": "'Spanish' seems to describe the fuel, but it belongs with 'the'.",
+     "definitionFit": "Many lorries, trains and cars burn this heavy oil in their engines."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spanish"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -982,10 +983,51 @@
     "enumeration": "5"
    },
    "solution": "YOKES",
-   "annotationWithheld": {
-    "why": "'Means of slavery still approved when approval is absent' should build YOKES, but no reading of 'still approved when approval is absent' gives those letters; the wording seems corrupted",
-    "clue": "Means of slavery still approved when approval is absent",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Means of slavery",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "when",
+       "at": 32,
+       "note": "when introduces a condition: what is described holds only after one piece has gone, so that piece must first be inside"
+      },
+      {
+       "text": "is absent",
+       "at": 46,
+       "note": "is absent tells you what would remain if the other piece were taken out of the middle"
+      }
+     ],
+     "parts": [
+      {
+       "words": "still approved",
+       "at": 17,
+       "gives": "YES",
+       "note": "yes is a word that signals approval"
+      },
+      {
+       "words": "approval",
+       "at": 37,
+       "gives": "OK",
+       "note": "an OK is an expression of approval"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A device for enslaving people keeps its official blessing even after consent is withdrawn.",
+     "walkthrough": "The clue works backwards: it describes the answer with a piece missing. Take OK away and what is left still says that something is approved.",
+     "definitionFit": "Wooden collars that harness oxen came to stand for bondage and oppression."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "absent"
+    }
    }
   },
   {

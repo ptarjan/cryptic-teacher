@@ -54,11 +54,22 @@
     "answer": "PRECURSOR",
     "sure": 97,
     "flag": false
+   },
+   "5-across": {
+    "answer": "SPEECH",
+    "sure": 99,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "TRIPOD",
+    "sure": 88,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -341,14 +352,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "He would drown the stage in cleave: the general ear with (Hamlet):",
+    "text": "\"He would drown the stage in tears, And cleave the general ear with horrid ——\" (Hamlet).",
     "enumeration": "6"
    },
    "solution": "SPEECH",
-   "annotationWithheld": {
-    "why": "A Hamlet quotation held garbled, 'the stage in cleave: the general ear with': several words ('tears', 'and', 'horrid') and the blank are missing.",
-    "clue": "He would drown the stage in cleave: the general ear with (Hamlet):",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He would drown the stage in tears, And cleave the general ear with horrid",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He would drown the stage in tears, And cleave the general ear with horrid",
+       "at": 1,
+       "note": "a line of Shakespeare with its last word left out: whatever splits the audience's ears must be something spoken"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor weeps floods on stage and assaults the ears of the audience.",
+     "walkthrough": "This is a quotation to complete. Hamlet, in the soliloquy 'O, what a rogue and peasant slave am I', imagines how the Player would act with real cause for grief.",
+     "definitionFit": "It is the missing word of Hamlet's line about the Player, whose words would split every listener's ears."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -408,14 +440,60 @@
    },
    "length": 8,
    "clue": {
-    "text": "Way-out, new-fangled clip that clear?",
+    "text": "Way-out, new-fangled clip inserted. Is that clear?",
     "enumeration": "8"
    },
    "solution": "EXPLICIT",
-   "annotationWithheld": {
-    "why": "Held as 'Way-out, new-fangled clip that clear?': words are missing before 'that', so nothing signals putting the anagram of 'clip' inside EXIT.",
-    "clue": "Way-out, new-fangled clip that clear?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "clear",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inserted",
+       "at": 26,
+       "note": "inserted means put in, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Way-out",
+       "at": 0,
+       "gives": "EXIT",
+       "note": "a way out is an exit"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new-fangled",
+         "at": 9,
+         "note": "new-fangled means newly made in an unfamiliar form, so letters are given a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "clip",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An outlandish modern fastener has been put in, and somebody asks whether you have understood.",
+     "walkthrough": "'Way-out' looks like slang for eccentric; read it literally, as a door.",
+     "definitionFit": "Instructions stated clearly and in full leave nothing merely implied."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Way-out"
+    }
    }
   },
   {
@@ -427,14 +505,42 @@
    },
    "length": 8,
    "clue": {
-    "text": "Any pleasure-seeker has somehow.",
+    "text": "Any pleasure-seeker has done this somehow.",
     "enumeration": "8"
    },
    "solution": "HEDONIST",
-   "annotationWithheld": {
-    "why": "Held as 'Any pleasure-seeker has somehow.': the anagram fodder between 'has' and 'somehow' is missing.",
-    "clue": "Any pleasure-seeker has somehow.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Any pleasure-seeker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "somehow",
+       "at": 34,
+       "note": "somehow means in one way or another, so letters are arranged in some other way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "done this",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everybody out for a good time has managed to do a certain thing.",
+     "walkthrough": "'Done this' reads as a hint at some naughty pastime, but the two words are only raw material.",
+     "definitionFit": "Such a person lives for enjoyment, holding it to be the chief good in life."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "this"
+    }
    }
   },
   {
@@ -446,14 +552,43 @@
    },
    "length": 8,
    "clue": {
-    "text": "Artificial seaside confection dearly by the Irish…",
+    "text": "Artificial seaside confection dearly loved by the Irish.",
     "enumeration": "8"
    },
    "solution": "SHAMROCK",
-   "annotationWithheld": {
-    "why": "Held as 'Artificial seaside confection dearly by the Irish': the verb between 'dearly' and 'by' (probably 'loved') is missing, so the definition is broken.",
-    "clue": "Artificial seaside confection dearly by the Irish…",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dearly loved by the Irish",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Artificial",
+       "at": 0,
+       "gives": "SHAM",
+       "note": "sham means fake or artificial"
+      },
+      {
+       "words": "seaside confection",
+       "at": 11,
+       "gives": "ROCK",
+       "note": "rock is a hard stick of sugar candy sold at British seaside resorts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Irish have a great fondness for a synthetic sweet sold at the beach.",
+     "walkthrough": "Seaside rock is a British holiday souvenir, a stick of candy with the resort's name running through it.",
+     "definitionFit": "The three-leaved clover is the national emblem of Ireland, worn on St Patrick's Day."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "confection"
+    }
    }
   },
   {
@@ -465,14 +600,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "Naturally suited to the three legged",
+    "text": "Naturally suited to the three-legged race?",
     "enumeration": "6"
    },
    "solution": "TRIPOD",
-   "annotationWithheld": {
-    "why": "Held as 'Naturally suited to the three legged': the clue is cut short after 'legged' (probably 'race'), leaving no noun for the pun.",
-    "clue": "Naturally suited to the three legged",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Naturally suited to the three-legged race",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Naturally suited to the three-legged race",
+       "at": 0,
+       "note": "in the race two runners each have a leg tied to the other's, but something built with three legs would need no tying"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has a gift for the sports-day event run by pairs tied together at the ankle.",
+     "walkthrough": "In a three-legged race two partners run with their inside legs tied together; the answer has the right number of legs already.",
+     "definitionFit": "A camera's stand has exactly three legs, so it would need no partner."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "race"
+    }
    }
   },
   {

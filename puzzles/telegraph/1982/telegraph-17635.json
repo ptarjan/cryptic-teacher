@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -507,9 +508,9 @@
    },
    "solution": "ROC",
    "annotationWithheld": {
-    "why": "Clue 'Fabled flier returned incorrigible': the parse reads 'incorrigible' as 'in corrigible' (in = hidden indicator, COR reversed), and one printed word cannot be split into two in the held clue, so 'in' would do two jobs inside one word",
+    "why": "The page prints 'Fabled flier returned incorrigible', as held. The answer is COR backwards from inside 'incorrigible', but only the 'in' of that same word could signal the extraction, so one printed word would be both indicator and text.",
     "clue": "Fabled flier returned corrigible",
-    "recheck": "the page scan is now shown"
+    "answer": "ROC"
    }
   },
   {
@@ -935,14 +936,50 @@
    },
    "length": 3,
    "clue": {
-    "text": "… this one takes 50 in C exile",
+    "text": "… this one takes 501 in exile",
     "enumeration": "3"
    },
    "solution": "IDI",
-   "annotationWithheld": {
-    "why": "Clue as held, '… this one takes 50 in C exile', is garbled OCR: no parse of '50 in C' gives IDI (possibly 'takes 501', DI, after I), and no scan is available",
-    "clue": "… this one takes 50 in C exile",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "exile",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 11,
+       "note": "takes means picks up, so one piece has the next attached to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "this one",
+       "at": 2,
+       "gives": "I",
+       "note": "one is I as a Roman numeral, so this one is a single I"
+      },
+      {
+       "words": "501",
+       "at": 17,
+       "gives": "DI",
+       "note": "500 is D and 1 is I in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody living abroad in banishment accepts five hundred and one of something.",
+     "walkthrough": "The leader meant is Amin of Uganda, overthrown in 1979 and living in Saudi Arabia when this puzzle appeared in 1982.",
+     "definitionFit": "Amin, the deposed Ugandan dictator, was living abroad after being driven from power."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "takes"
+    }
    }
   },
   {
