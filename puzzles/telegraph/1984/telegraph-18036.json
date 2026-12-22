@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -307,10 +308,46 @@
     "enumeration": "7"
    },
    "solution": "NANDINE",
-   "annotationWithheld": {
-    "why": "'Kind of civet found in West Africa and in 9' (7): 'and in 9' gives no wordplay for NANDINE as held; the clue looks garbled by OCR and no source gives its text",
-    "clue": "Kind of civet found in West Africa and in 9",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of civet found in West Africa",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 39,
+       "pick": 2,
+       "note": "in says that one part sits inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "9",
+       "at": 42,
+       "gives": "NINE",
+       "note": "the figure is spelt out as a word"
+      },
+      {
+       "words": "and",
+       "at": 35,
+       "gives": "AND"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wild cat-like animal is spotted in a region and in another numbered place.",
+     "walkthrough": "'9' looks like a pointer to another clue, but it is only the number, written as a word. A civet is a small, spotted, cat-like mammal.",
+     "definitionFit": "This is the African palm civet, a small spotted tree-dweller of the forests."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "9"
+    }
    }
   },
   {
@@ -1228,10 +1265,28 @@
     "enumeration": "8"
    },
    "solution": "SCORPION",
-   "annotationWithheld": {
-    "why": "'Highlights a creature with a sting in its tail' (8): 'a creature with a sting in its tail' defines SCORPION, but 'Highlights' does no job in any parse; the clue looks garbled by OCR",
-    "clue": "Highlights a creature with a sting in its tail",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Highlights",
+      "at": 0,
+      "meaning": "read it as high lights: the stars overhead that make up a sign of the zodiac"
+     },
+     {
+      "text": "a creature with a sting in its tail",
+      "at": 11,
+      "meaning": "an eight-legged desert animal that strikes with its curved tail"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Highlights' looks like a verb or the best bits of a match; split it into 'high lights' and it is a group of stars.",
+     "definitionFit": "The constellation is a pattern of lights high in the sky, named after the venomous arachnid with the barbed tail."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Highlights"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -306,14 +307,61 @@
    },
    "length": 7,
    "clue": {
-    "text": "Crazy boy seen around",
+    "text": "Crazy boy seen around one state capital",
     "enumeration": "7"
    },
    "solution": "MADISON",
-   "annotationWithheld": {
-    "why": "Clue held as 'Crazy boy seen around (7)': MAD + SON around I gives the letters, but no clue word supplies I ('seen' does not) and nothing defines the answer, so the clue looks cut short or misread by OCR; no scan or search gives the rest.",
-    "clue": "Crazy boy seen around",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "state capital",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "seen around",
+       "at": 10,
+       "note": "seen around means appearing on both sides, so these letters surround another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Crazy",
+         "at": 0,
+         "gives": "MAD",
+         "note": "mad means crazy"
+        },
+        {
+         "words": "boy",
+         "at": 6,
+         "gives": "SON",
+         "note": "a son is a male child"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 22,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wild lad has been spotted wandering in an American city.",
+     "walkthrough": "'One state capital' reads as a single phrase; split it after 'one'.",
+     "definitionFit": "It is the seat of government of Wisconsin in the United States."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
    }
   },
   {

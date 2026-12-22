@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -375,10 +376,47 @@
     ]
    },
    "solution": "CLOSEUP",
-   "annotationWithheld": {
-    "why": "Shot almost on target? go out in tournament (5-2): CLOSE (almost on target) fits, but nothing in 'go out in tournament' gives UP; likely OCR loss or a misprint",
-    "clue": "Shot almost on target? go out in tournament",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shot almost on target?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 30,
+       "note": "in says that one part sits inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tournament",
+       "at": 33,
+       "gives": "CUP",
+       "note": "a cup is a knockout competition named after its trophy"
+      },
+      {
+       "words": "go out",
+       "at": 23,
+       "gives": "LOSE",
+       "note": "to go out of a knockout competition is to lose"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A team is eliminated from a competition after a near miss at goal.",
+     "walkthrough": "CLOSE looks like 'almost on target', but that leaves two letters unexplained. The question mark flags a camera shot, not one at goal.",
+     "definitionFit": "The camera is so near its subject that it has practically reached what it is aimed at."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Shot"
+    }
    }
   },
   {

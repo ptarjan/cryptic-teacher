@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -456,14 +457,51 @@
    },
    "length": 6,
    "clue": {
-    "text": "The royal shilling, I take it, is io when changed",
+    "text": "The royal shilling, I take it, is £10 when changed",
     "enumeration": "6"
    },
    "solution": "ENLIST",
-   "annotationWithheld": {
-    "why": "The royal shilling, I take it, is io when changed (6): 'io' is garbled and the anagram fodder for ENLIST is missing",
-    "clue": "The royal shilling, I take it, is io when changed",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The royal shilling, I take it",
+      "at": 0,
+      "note": "a recruit to the British forces was given the king's shilling, and taking it sealed the bargain"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "when changed",
+       "at": 38,
+       "note": "changed means altered, so the letters are put into a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is",
+       "at": 31,
+       "gives": "IS"
+      },
+      {
+       "words": "£10",
+       "at": 34,
+       "gives": "LTEN",
+       "note": "the pound sign is an ornate L, and the number after it is spelt out as a word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone assumes a regal coin is worth ten pounds after conversion.",
+     "walkthrough": "To 'take the King's shilling' was to join the British army or navy; 'I take it' looks like 'I suppose' but is meant literally.",
+     "definitionFit": "Accepting the monarch's coin was how a man signed up as a soldier or sailor."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "take"
+    }
    }
   },
   {

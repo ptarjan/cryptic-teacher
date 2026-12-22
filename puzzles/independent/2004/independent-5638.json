@@ -44,7 +44,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -828,14 +829,37 @@
    },
    "length": 10,
    "clue": {
-    "text": "torn generator?",
+    "text": "How'd you end up with a torn generator?",
     "enumeration": "10"
    },
    "solution": "ALTERNATOR",
-   "annotationWithheld": {
-    "why": "Clue held as 'torn generator?', starting in lower case: its opening word is missing. ALTER + anagram NATOR needs an A that the held words do not supply.",
-    "clue": "torn generator?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "generator",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "reverse",
+     "reading": "ALTER + NATOR",
+     "parts": [
+      {
+       "words": "How'd you end up with a torn",
+       "at": 0,
+       "note": "it asks for an instruction: the last two words are what results when a jumble of their letters is changed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders how a piece of electrical equipment got ripped.",
+     "walkthrough": "The clue runs backwards: the answer is itself an anagram instruction whose result is the words 'a torn'.",
+     "definitionFit": "It is the machine in a car that turns motion into electric current."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "torn"
+    }
    }
   },
   {

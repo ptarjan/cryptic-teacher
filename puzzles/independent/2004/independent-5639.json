@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -692,14 +693,60 @@
    },
    "length": 9,
    "clue": {
-    "text": "Musical piece for a brass",
+    "text": "Musical piece for a Donna composed without brass",
     "enumeration": "9"
    },
    "solution": "ANDANTINO",
-   "annotationWithheld": {
-    "why": "Musical piece for a brass (9) as held: no parse gives ANDANTINO from 'for a brass'; the clue may be cut short or misread, and searches found no other text",
-    "clue": "Musical piece for a brass",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Musical piece",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 35,
+       "note": "without in its old sense of outside, as opposed to within, so one part surrounds the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "composed",
+         "at": 26,
+         "note": "composed means put together, so the letters are arranged in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a Donna",
+         "at": 18
+        }
+       ]
+      },
+      {
+       "words": "brass",
+       "at": 43,
+       "gives": "TIN",
+       "note": "brass and tin are both slang words for money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A work written for a lady singer with no trumpets or trombones in it.",
+     "walkthrough": "'Without brass' sounds like a missing orchestral section; here 'without' means outside, and the brass is cash.",
+     "definitionFit": "It is a movement played at a moderately slow tempo, or a short work in that tempo."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
