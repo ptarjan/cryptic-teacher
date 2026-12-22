@@ -755,7 +755,7 @@ jobs:
           python3 tools/drop_superseded.py "$REPO" "$RUN_ID" "$ATTEMPT" --watch &
           watcher=$!
           trap 'kill "$watcher" 2>/dev/null || true' EXIT
-          python3 tools/validate_annotations.py --shard ${{ matrix.shard }}/8--drift-out "$RUNNER_TEMP/drift.${{ matrix.shard }}.json"
+          python3 tools/validate_annotations.py --shard ${{ matrix.shard }}/8 --drift-out "$RUNNER_TEMP/drift.${{ matrix.shard }}.json"
       - name: Keep what the shard flagged
         uses: actions/upload-artifact@v6
         with:

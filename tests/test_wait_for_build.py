@@ -58,3 +58,10 @@ def test_the_deploy_steps_run_only_on_a_passed_check():
         at = PAGES.index(f"      - name: {name}\n")
         assert "if: ${{ steps.checked.outputs.ready == 'true' }}" in PAGES[at:at + 250]
     assert PAGES.index("- name: Wait for the annotation check\n") < PAGES.index("- name: Deploy to Pages\n")
+
+
+if __name__ == "__main__":   # CI runs this file as a script, not by pytest: without this no test in it ran
+    for name, test in sorted(globals().items()):
+        if name.startswith("test_"):
+            test()
+    print("ok")

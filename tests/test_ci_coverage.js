@@ -1,9 +1,10 @@
 /* Every test in tests/ runs in tests.yml, exactly once, and the newest commit
    on every branch is always tested.
 
-   tests.yml has one workflow-level group per ref with cancel-in-progress
-   false: a burst of code pushes is one running suite and one pending, and a
-   newer pending run replaces an older one. A running suite is never cancelled.
+   tests.yml has two workflow-level groups per ref, for odd and even run
+   numbers, with cancel-in-progress false: a burst of code pushes is at most two
+   running suites and two pending, and a newer pending run replaces an older one
+   of its group, never the newest of all. A running suite is never cancelled.
    Puzzle-only pushes do not start it (paths-ignore); check.yml dispatches it
    when it has to.
 
@@ -49,12 +50,16 @@ assert(workflows.includes("tests.yml") && workflows.includes("pages.yml"),
 const grouped = (f) => /^\s*concurrency\s*:/m.test(undecorated(read(f)));
 
 /* --- the test workflow never cancels a RUNNING suite ---
-   One workflow-level group per ref, cancel-in-progress false: a burst of code
-   pushes is one running and one pending, and a newer pending run replaces an
+   Two workflow-level groups per ref (odd and even run numbers), cancel-in-progress
+   false: each has one running and one pending, and a newer pending run replaces an
    older one (it shows cancelled; the newer run tests the newer code). */
 const testsBody = undecorated(read("tests.yml"));
-assert(/^concurrency:\s*\n\s+group:\s*\$\{\{[^\n]*format\('tests-\{0\}', github\.ref\)\s*\}\}\s*\n\s+cancel-in-progress:\s*false\s*$/m.test(testsBody),
-  "tests.yml has one workflow-level group per ref and says cancel-in-progress: false");
+const odd = ["1", "3", "5", "7", "9"].map((d) => `endsWith(github.run_number, '${d}')`).join(" || ");
+const group = "${{ github.event_name == 'workflow_dispatch' && format('tests-dispatch-{0}', github.sha) || " +
+  `format('tests-{0}-{1}', github.ref, (${odd}) && 'odd' || 'even') }}`;
+const said = testsBody.match(/^concurrency:\s*\n\s+group:\s*>-\n([\s\S]*?)\n\s+cancel-in-progress:\s*false\s*$/m);
+assert(said && said[1].trim().split(/\s+/).join(" ") === group,
+  "tests.yml has two workflow-level groups per ref, by odd and even run number, and says cancel-in-progress: false");
 assert(!/cancel-in-progress:\s*true/.test(testsBody),
   "no group cancels a running suite, so pushes cannot starve it");
 /* --- and the deploy is in a group, so a check living there can still be cancelled --- */

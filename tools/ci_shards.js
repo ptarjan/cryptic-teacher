@@ -109,7 +109,7 @@ const COST = {
   "tests/test_touching_grid.py": 6,
   "tests/test_worker_resume.sh": 6,
 };
-const DEFAULT_COST = 2;
+const DEFAULT_COST = 0.7;   // the mean of the 411 scripts with no row on run 50934315167's Arm shards (at 2, shards with many of them ended early)
 
 // The scripts whose slices (tests/_slices.py, .js, .sh) are dealt out one by one, as
 // "<script> <i>/<n>": side by side on one runner the queue's five were 160 s of a shard, each
@@ -142,7 +142,7 @@ function lateSet() {
 // unpacking the shims and building it took each of ten runners about a minute of its cores and disk,
 // beside the scripts, for a fifth of the scripts' work.
 const LATE_SHARDS = 3;
-const INDEX_COST = 60;   // script seconds the index build costs a shard
+const INDEX_COST = 40;   // script seconds the index build costs a shard (16 of its own, at four at a time, less the 6 every shard has)
 
 // The scripts that drive a real Chrome (tools/mobile_browser.js). The Arm runners have none, so these
 // go to shard 0, the one tests.yml keeps on an x64 runner; its scripts take SLOW times as long, four at a time on either.
