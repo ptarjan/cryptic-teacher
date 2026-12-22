@@ -19,6 +19,14 @@
   "model": "opus",
   "date": "2026-12-06",
   "check": "28 entries, 56 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "20-down",
+    "was": "ELIDED",
+    "now": "BLADED",
+    "date": "2026-12-22"
+   }
+  ],
   "looked": {
    "1-down": {
     "answer": "DOTIME",
@@ -74,11 +82,17 @@
     "answer": "CONSIDERABLE",
     "sure": 98,
     "flag": false
+   },
+   "11-down": {
+    "answer": "HARDYANNUALS",
+    "sure": 98,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -428,7 +442,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Lay a charge against one hundred for hire vehicles.",
+    "text": "Lay a charge against one hundred seamen for hire vehicles.",
     "enumeration": "4-4",
     "separators": [
      {
@@ -438,10 +452,51 @@
     ]
    },
    "solution": "TAXICABS",
-   "annotationWithheld": {
-    "why": "Held as 'Lay a charge against one hundred for hire vehicles': TAX + I + C are there, but the word giving ABS (probably 'sailors') is missing after 'hundred'.",
-    "clue": "Lay a charge against one hundred for hire vehicles.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hire vehicles",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Lay a charge against",
+       "at": 0,
+       "gives": "TAX",
+       "note": "to tax someone is to accuse them, or to make them pay"
+      },
+      {
+       "words": "one",
+       "at": 21,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "hundred",
+       "at": 25,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred"
+      },
+      {
+       "words": "seamen",
+       "at": 33,
+       "gives": "ABS",
+       "note": "an AB is an able-bodied seaman, so several are ABs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hundred sailors are accused of something to do with rented transport.",
+     "walkthrough": "'One hundred' looks like a single number, but each word gives its own Roman numeral.",
+     "definitionFit": "They carry passengers for a fare, so they are cars hired by the journey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "charge"
+    }
    }
   },
   {
@@ -558,7 +613,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "They come out each year, but the Wessex novelist's pen.\"",
+    "text": "They come out each year, but not from the Wessex novelist's pen.",
     "enumeration": "5,7",
     "separators": [
      {
@@ -568,10 +623,33 @@
     ]
    },
    "solution": "HARDYANNUALS",
-   "annotationWithheld": {
-    "why": "Held as 'They come out each year, but the Wessex novelist's pen': words are missing after 'but' (probably 'not from'), so the clue's sense is broken.",
-    "clue": "They come out each year, but the Wessex novelist's pen.\"",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They come out each year, but not from the Wessex novelist's pen.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They come out each year, but not from the Wessex novelist's pen.",
+       "at": 0,
+       "note": "to come out can mean to be published or to flower, and the novelist's surname is also a word for tough"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some yearly books appear that a famous author did not write.",
+     "walkthrough": "The Wessex novelist is Thomas, author of Tess of the d'Urbervilles. Yearly books by him would share a name with plants that can survive frost.",
+     "definitionFit": "They are garden plants that flower in a single year and are tough enough to be sown outdoors."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "come"
+    }
    }
   },
   {
@@ -986,14 +1064,51 @@
    },
    "length": 6,
    "clue": {
-    "text": "ing, perhaps?",
+    "text": "Sharp young fellow just dreaming, perhaps?",
     "enumeration": "6"
    },
-   "solution": "ELIDED",
-   "annotationWithheld": {
-    "why": "Held as 'ing, perhaps? (6)': nearly the whole clue is missing, so ELIDED is only a fit to the crossing letters.",
-    "clue": "ing, perhaps?",
-    "recheck": "the page scan is now shown"
+   "solution": "BLADED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sharp",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "just",
+       "at": 19,
+       "note": "just says where someone is at this very moment, so one piece lies inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dreaming, perhaps",
+       "at": 24,
+       "gives": "BED",
+       "note": "a person who is dreaming is probably in bed"
+      },
+      {
+       "words": "young fellow",
+       "at": 6,
+       "gives": "LAD",
+       "note": "a lad is a boy or young man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A smart youth is lost in a daydream.",
+     "walkthrough": "'Sharp young fellow' reads as one bright youth, but 'Sharp' stands alone. The rest pictures where he is if he is dreaming.",
+     "definitionFit": "Something fitted with a cutting edge, such as a knife or a skate, is sharp."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Sharp"
+    }
    }
   },
   {
@@ -1182,14 +1297,59 @@
    },
    "length": 8,
    "clue": {
-    "text": "I cut into the male enclosure for with a few others.",
+    "text": "I cut into the male enclosure for a pipe with a few others.",
     "enumeration": "8"
    },
    "solution": "MANIFOLD",
-   "annotationWithheld": {
-    "why": "Held as 'I cut into the male enclosure for with a few others (8)': I in MAN FOLD is clear, but words are missing after 'for' and the definition cannot be read.",
-    "clue": "I cut into the male enclosure for with a few others.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a pipe with a few others",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "cut into",
+       "at": 2,
+       "note": "to cut into something is to break into the middle of it, so one piece goes inside the rest"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "the male",
+         "at": 11,
+         "gives": "MAN",
+         "note": "a man is a male person"
+        },
+        {
+         "words": "enclosure",
+         "at": 20,
+         "gives": "FOLD",
+         "note": "a fold is a pen for sheep"
+        }
+       ]
+      },
+      {
+       "words": "I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone barges into a men-only area to share a smoke with friends.",
+     "walkthrough": "The pipe is not for tobacco: it is the branching kind found on an engine.",
+     "definitionFit": "In an engine it is a main tube with several branches leading off it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "pipe"
+    }
    }
   },
   {

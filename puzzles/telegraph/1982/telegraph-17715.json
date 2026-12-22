@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -194,14 +195,65 @@
    },
    "length": 7,
    "clue": {
-    "text": "Disorder diagnosed by public health authority",
+    "text": "Disorder diagnosed by public health authority initially in Asia",
     "enumeration": "7"
    },
    "solution": "APHASIA",
-   "annotationWithheld": {
-    "why": "Disorder diagnosed by public health authority (7): no parse of these words builds APHASIA (A + PHA leaves SIA unexplained); likely OCR loss or a missing word",
-    "clue": "Disorder diagnosed by public health authority",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disorder diagnosed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 56,
+       "note": "in is literal here: one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Asia",
+       "at": 59
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 46,
+         "note": "initially means at the start, so only the opening letter of each word is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "public",
+         "at": 22
+        },
+        {
+         "words": "health",
+         "at": 29
+        },
+        {
+         "words": "authority",
+         "at": 36
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Officials in the East identify an illness.",
+     "definitionFit": "It is a medical condition, usually caused by brain damage, in which the power of speech is lost."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "initially"
+    }
    }
   },
   {

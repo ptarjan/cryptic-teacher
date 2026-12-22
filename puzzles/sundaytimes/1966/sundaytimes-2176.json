@@ -83,7 +83,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1197,14 +1198,72 @@
    },
    "length": 9,
    "clue": {
-    "text": "In brief, swallowed a slice sandwich, as it were?",
+    "text": "In brief, swallowed a slice of pork — in sandwich, as it were?",
     "enumeration": "9"
    },
    "solution": "INTERPOSE",
-   "annotationWithheld": {
-    "why": "Held as 'In brief, swallowed a slice sandwich, as it were?': IN + TERSE round PO fits, but the words giving PO (perhaps 'slice of pork') are missing after 'slice'.",
-    "clue": "In brief, swallowed a slice sandwich, as it were?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in sandwich, as it were?",
+      "at": 38,
+      "note": "read it as a verb phrase turned about: to sandwich in"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "In",
+       "at": 0
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "swallowed",
+         "at": 10,
+         "note": "swallowed means took in, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "brief",
+         "at": 3,
+         "gives": "TERSE",
+         "note": "terse means brief, using few words"
+        },
+        {
+         "op": "hidden",
+         "indicators": [
+          {
+           "text": "a slice of",
+           "at": 20,
+           "note": "a slice of something is only a portion of it, so just some of the letters are used"
+          }
+         ],
+         "parts": [
+          {
+           "words": "pork",
+           "at": 31,
+           "gives": "PO"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quick snack: someone bolts a bit of pork from a sandwich.",
+     "walkthrough": "The definition is loose in its word order: 'in sandwich' stands for 'sandwich in', to put something between two others.",
+     "definitionFit": "To place something between two other things is to sandwich it in."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "brief"
+    }
    }
   },
   {
@@ -1216,14 +1275,42 @@
    },
    "length": 5,
    "clue": {
-    "text": "Looking far from good among entries!",
+    "text": "Looking far from good among the cash entries!",
     "enumeration": "5"
    },
    "solution": "ASHEN",
-   "annotationWithheld": {
-    "why": "Held as 'Looking far from good among entries!': 'Looking far from good' defines ASHEN, but 'entries' gives nothing and is probably a misreading of 'embers', too many letters off to repair.",
-    "clue": "Looking far from good among entries!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Looking far from good",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 22,
+       "note": "among means in the midst of, so the letters sit in a run within a longer stretch"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the cash entries",
+       "at": 28,
+       "gives": "ASHEN"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An accountant finds the figures in the cash book worrying.",
+     "definitionFit": "A face drained of colour, grey from illness or shock, looks anything but well."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "good"
+    }
    }
   },
   {

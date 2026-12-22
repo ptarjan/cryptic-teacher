@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -745,14 +746,55 @@
    },
    "length": 8,
    "clue": {
-    "text": "European and wearing sporran Can? At least two thirds of it",
+    "text": "European and wearing sporran? At least two-thirds of it",
     "enumeration": "8"
    },
    "solution": "ANDORRAN",
-   "annotationWithheld": {
-    "why": "Clue as held 'European and wearing sporran Can? At least two thirds of it': AND + (sp)ORRAN, but the word 'Can?' has no job and appears stray or garbled in the OCR",
-    "clue": "European and wearing sporran Can? At least two thirds of it",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "European",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "and wearing",
+       "at": 9,
+       "gives": "AND",
+       "note": "the word 'and' is used as it stands; 'wearing' only joins it to what comes next"
+      },
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "At least two-thirds of it",
+         "at": 30,
+         "note": "this asks for most of a word but not all of it, here five letters out of seven"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sporran",
+         "at": 21,
+         "gives": "ORRAN"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man from the Continent is dressed in most of a Highland outfit.",
+     "walkthrough": "A sporran is the pouch worn in front of a kilt. 'It' points back to that word, and five of its seven letters is a little over two-thirds.",
+     "definitionFit": "It means a native of the tiny state in the Pyrenees between France and Spain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "wearing"
+    }
    }
   },
   {

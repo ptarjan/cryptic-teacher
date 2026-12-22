@@ -44,7 +44,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -793,14 +794,59 @@
    },
    "length": 10,
    "clue": {
-    "text": "Guess I'm to be found in",
+    "text": "Guess I'm to be found in English rail terminal",
     "enumeration": "10"
    },
    "solution": "ESTIMATION",
-   "annotationWithheld": {
-    "why": "Held as \"Guess I'm to be found in\" (10): definition Guess and IM inside something, but the words giving E-STATION (perhaps 'European station') appear to be cut off the end.",
-    "clue": "Guess I'm to be found in",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Guess",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "English",
+       "at": 25,
+       "gives": "E"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "to be found in",
+         "at": 10,
+         "note": "to be found in something is to lie within it, so one piece goes inside the rest"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rail terminal",
+         "at": 33,
+         "gives": "STATION",
+         "note": "a station is where trains stop, and a terminal is one at the end of a line"
+        },
+        {
+         "words": "I'm",
+         "at": 6,
+         "gives": "IM"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller invites us to work out which railway building they are in.",
+     "walkthrough": "'Guess' looks like an order to the solver, but it is a noun.",
+     "definitionFit": "A guess is a rough judgement of a quantity or value, made without exact measurement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Guess"
+    }
    }
   },
   {

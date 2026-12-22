@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -990,14 +991,59 @@
    },
    "length": 8,
    "clue": {
-    "text": "I'm having a tantrum and develop a skin complaint",
+    "text": "I'm having a tantrum and I develop a skin complaint",
     "enumeration": "8"
    },
    "solution": "IMPETIGO",
-   "annotationWithheld": {
-    "why": "I'm having a tantrum and develop a skin complaint (8): IM + PET + GO leaves the I of IMPETIGO unaccounted for between PET and GO; no clue word gives it in that place, so the clue as held looks cut short",
-    "clue": "I'm having a tantrum and develop a skin complaint",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a skin complaint",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "having",
+       "at": 4,
+       "note": "having means possessing, so the first piece has the next one attached to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I'm",
+       "at": 0,
+       "gives": "IM"
+      },
+      {
+       "words": "a tantrum",
+       "at": 11,
+       "gives": "PET",
+       "note": "a pet is a fit of sulky bad temper"
+      },
+      {
+       "words": "I",
+       "at": 25
+      },
+      {
+       "words": "develop",
+       "at": 27,
+       "gives": "GO",
+       "note": "go can mean become, as in to go or develop bald"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's fit of temper brings them out in a rash.",
+     "walkthrough": "'Develop a skin complaint' reads as one phrase; split it after the verb.",
+     "definitionFit": "It is a contagious infection that produces sores and yellow crusts on the skin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "develop"
+    }
    }
   },
   {
