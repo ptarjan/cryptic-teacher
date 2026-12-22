@@ -516,6 +516,12 @@ jobs:
     steps:
       - *late-writes
       - *early-pip
+      # A fresh runner has read none of its image's Chrome, and two scripts started it so: 16 to 22 s each of paging
+      # it in, where one read from end to end takes 5 (tools/mobile_browser.js, readAhead).
+      - name: Have the browser in memory
+        if: ${{ matrix.shard == 0 }}
+        shell: bash
+        run: nohup bash -c 'cat /opt/google/chrome/* > /dev/null 2>&1 || true' > /dev/null 2>&1 < /dev/null &
       - *restore-git
       - *fetch
       # The deploy's stores, restored beside the setup as the smoke job does it: the index's two, the

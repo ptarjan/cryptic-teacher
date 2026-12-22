@@ -14,7 +14,7 @@ two restores may bring different ones (a deploy can save between them), so a shi
 tools/shim_record.py's record vouches for it by size and time, and `take` holds every other shim of the index
 to that record. One whose size or time is another's is judged by its bytes: the same hash is the same shim, saved by
 another deploy. One that is missing, or older than its puzzle, is written here as the build would, and has to
-come out with the build's hash. Any that does not refuses the whole index (as more than REMAKE_MAX of them do, unread).
+come out with the build's hash. Any that does not refuses the whole index (as more than REMAKE_MAX to write do, unwritten).
 
 tools/light_index.py packs one built where there are no shims (pack_light): its TAR has each shim's hash and no record,
 so `take` holds this checkout's shims, by its own record of them, to those hashes. It has index.html as well, as
@@ -42,7 +42,9 @@ WHOLE = (*BUILT, f"puzzles/{shim_record.RECORD}")
 HOME = "CT_INDEX_HOME"
 
 
-#: More shims than this to hash or write means a restore that brought next to nothing: a build of its own is as quick.
+#: More shims than this to write means a restore that brought next to nothing: a build of its own is as quick. Reading
+#: one to hash it is a fiftieth of that, so there is no most of those: a deploy that has just written 5,222 shims saves
+#: them without a record of any (shim_record.RACY_NS), and every job of the next push refused its index (51172664653).
 REMAKE_MAX = 2000
 
 
@@ -93,10 +95,11 @@ def mended(folder, record, here, other, make):
             return hashlib.md5(data).hexdigest()[:8] == known
         return isinstance(known, list) and len(data) == known[1] and hashlib.md5(data).hexdigest()[:8] == known[0]
 
-    if len(other) > REMAKE_MAX:
-        return {}, other
     mend = {n: None for n in other if n in here and same(n, (folder / n).read_bytes())}
-    if left := [n for n in other if n not in mend]:
+    left = [n for n in other if n not in mend]
+    if len(left) > REMAKE_MAX:
+        return {}, left
+    if left:
         mend.update((n, text) for n, text in make(left).items() if same(n, text.encode("utf-8")))
     return mend, [n for n in other if n not in mend]
 
