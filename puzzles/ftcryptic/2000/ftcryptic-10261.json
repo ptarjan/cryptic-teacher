@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1375,14 +1376,57 @@
    },
    "length": 5,
    "clue": {
-    "text": "Wonderful magazine subscribe centrally",
+    "text": "Wonderful magazine — I subscribe centrally",
     "enumeration": "5"
    },
    "solution": "MAGIC",
-   "annotationWithheld": {
-    "why": "Clue held as 'Wonderful magazine subscribe centrally (5)': MAG gives three letters, but the middle of 'subscribe' is C, not IC; the word that supplies IC is likely an OCR misread and no print was found.",
-    "clue": "Wonderful magazine subscribe centrally",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wonderful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "magazine",
+       "at": 10,
+       "gives": "MAG"
+      },
+      {
+       "words": "I",
+       "at": 21,
+       "gives": "I"
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "centrally",
+         "at": 33,
+         "note": "centrally points to the letter at the very centre of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "subscribe",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reader praises a splendid periodical and pays for it through a head office.",
+     "walkthrough": "'I subscribe' reads as one statement by a loyal reader; split it, and 'I' stands alone.",
+     "definitionFit": "Both are used informally as praise for something excellent, as in 'we had a wonderful time'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "subscribe"
+    }
    }
   },
   {

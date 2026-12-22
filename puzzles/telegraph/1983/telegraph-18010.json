@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -304,14 +305,43 @@
    },
    "length": 8,
    "clue": {
-    "text": "The influence of alcohol, but discharged?",
+    "text": "A silly fellow under the influence of alcohol, but discharged?",
     "enumeration": "8"
    },
    "solution": "ASSOILED",
-   "annotationWithheld": {
-    "why": "Held as 'The influence of alcohol, but discharged?': OILED (under the influence of alcohol) needs 'under', and nothing gives ASS or AS + S, so words are missing from the start of the clue.",
-    "clue": "The influence of alcohol, but discharged?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "discharged",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A silly fellow",
+       "at": 0,
+       "gives": "ASS",
+       "note": "an ass is a foolish person"
+      },
+      {
+       "words": "under the influence of alcohol",
+       "at": 15,
+       "gives": "OILED",
+       "note": "oiled, or well oiled, is slang for drunk"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drunken fool has been let go, perhaps by the police or a court.",
+     "walkthrough": "The 'discharged' here is the old legal and church sense, released from guilt or blame.",
+     "definitionFit": "An archaic verb for absolving or acquitting someone, so the person has been released from a charge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "discharged"
+    }
    }
   },
   {
@@ -1387,14 +1417,61 @@
    },
    "length": 8,
    "clue": {
-    "text": "Young Edward holding a fast with",
+    "text": "Young Edward holding a fast with 20?",
     "enumeration": "8"
    },
    "solution": "TALENTED",
-   "annotationWithheld": {
-    "why": "Held as 'Young Edward holding a fast with': TED round A LENT gives the answer, but the clue is cut short after 'with' and the definition is missing.",
-    "clue": "Young Edward holding a fast with",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with 20?",
+      "at": 28,
+      "note": "20 points to the solution at 20 down, clued there as gifts, so this describes someone who has them"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 13,
+       "note": "holding means having something in one's grasp, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Young Edward",
+       "at": 0,
+       "gives": "TED",
+       "note": "Ted is a familiar form of the name Edward"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 21,
+         "gives": "A"
+        },
+        {
+         "words": "fast",
+         "at": 23,
+         "gives": "LENT",
+         "note": "Lent is the period of fasting before Easter"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boy named Edward keeps a fast in the company of twenty others.",
+     "walkthrough": "The number is a cross-reference to 20 down, not a quantity.",
+     "definitionFit": "Someone with natural gifts has special ability, which is what the entry at 20 down provides."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fast"
+    }
    }
   }
  ]
