@@ -47,10 +47,18 @@
    "26-across": "SHARE",
    "27-across": "NORTHPOLE",
    "28-across": "THUNDERSTROKE"
+  },
+  "looked": {
+   "18-down": {
+    "answer": "PREACHER",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -95,7 +103,6 @@
      "definitionFit": "A household appliance that sucks dust off floors takes part in every literal dust-up."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "dust-up"
@@ -115,10 +122,57 @@
     "enumeration": "5"
    },
    "solution": "AMPLE",
-   "annotationWithheld": {
-    "why": "'Time's up, pass the drink round (5)' as held has no word defining AMPLE; the wordplay (PM up inside ALE) leaves the definition missing from the OCR text",
-    "clue": "Time's up, pass the drink round",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "pass",
+       "at": 11,
+       "note": "an instruction to send something along, here sending one piece about another"
+      },
+      {
+       "text": "round",
+       "at": 26,
+       "note": "round can mean on every side of, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the drink",
+       "at": 16,
+       "gives": "ALE",
+       "note": "ale is a beer"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 7,
+         "note": "in a down clue, up means the letters climb the grid and so run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Time's",
+         "at": 0,
+         "gives": "PM",
+         "note": "PM marks a time after noon"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Closing time is near in the pub, and one last bottle goes from hand to hand.",
+     "walkthrough": "No word here defines the answer: the whole clue is wordplay, as some Times clues of the 1930s were."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -158,7 +212,6 @@
      "definitionFit": "Dreamers of ideal societies, named after Thomas More's imaginary perfect island."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -195,7 +248,6 @@
      "definitionFit": "French uses this word for hand, and in English poetry and history it names the high seas."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "hand"
@@ -234,7 +286,6 @@
      "definitionFit": "The rank is a junior commissioned officer; British speech makes it sound like a tenant who has left."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "departed"
@@ -282,7 +333,6 @@
      "definitionFit": "A long-haired goat breed, and goats are animals that butt."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "butter"
@@ -323,7 +373,6 @@
      "definitionFit": "The farthest point or end of anything is its outermost limit."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -369,7 +418,6 @@
      "definitionFit": "A simplified trade language developed between Chinese merchants and English speakers in the treaty ports."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "Celestial"
     }
@@ -415,7 +463,6 @@
      "definitionFit": "Señoras are women of Spain, and the phrase is also the title of a well-known sea song."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -455,7 +502,6 @@
      "definitionFit": "Performing or speaking off the cuff means acting without any rehearsal."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "prepared"
@@ -493,7 +539,6 @@
      "definitionFit": "An outfit is a get-up, and rising from bed is the day's first act."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -532,7 +577,6 @@
      "definitionFit": "The Celtic language of Scotland and Ireland, the source of many personal names."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -546,14 +590,36 @@
    },
    "length": 8,
    "clue": {
-    "text": "He might have been",
+    "text": "He might have been caviare",
     "enumeration": "8"
    },
    "solution": "STURGEON",
-   "annotationWithheld": {
-    "why": "'He might have been (8)' as held is cut short: the clue for STURGEON evidently continued (surgeon with T added) but the OCR text gives no more",
-    "clue": "He might have been",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He might have been caviare",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He might have been caviare",
+       "at": 0,
+       "note": "the salted eggs of one large fish are the delicacy, so this male began life as roe that escaped the tin"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Caviare sounds like a man's lost dinner; it is what this fish would have become if his egg had been harvested.",
+     "definitionFit": "Caviare is the roe of this fish, so any living one was once an egg that could have been eaten."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "He"
+    }
    }
   },
   {
@@ -599,7 +665,6 @@
      "definitionFit": "Loyalty owed to a sovereign or cause is fidelity of that kind."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -646,7 +711,6 @@
      "definitionFit": "The unoccupied strip between opposing trenches in the First World War lay between the armies."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "intervened"
@@ -688,7 +752,6 @@
      "definitionFit": "A horse-drawn carriage that carried letters and passengers on scheduled routes."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "tuition"
@@ -708,10 +771,27 @@
     "enumeration": "4"
    },
    "solution": "BIAS",
-   "annotationWithheld": {
-    "why": "'A bay on a bowl (4)' as held: BIAS is the lean on a bowl, but 'bay' gives no sense and is likely an OCR misread that cannot be confirmed",
-    "clue": "A bay on a bowl",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bay",
+      "at": 0,
+      "meaning": "an inlet on the south China coast near Hong Kong, notorious for pirates in the 1930s"
+     },
+     {
+      "text": "on a bowl",
+      "at": 6,
+      "meaning": "the lopsided weighting that makes a wood curve in the game of bowls"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The bay is now called Daya Bay; readers of 1934 knew its old name from newspaper reports of piracy.",
+     "definitionFit": "One is a Chinese inlet's old name; the other is the uneven weight put on a wood in lawn bowls."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bowl"
+    }
    }
   },
   {
@@ -723,14 +803,35 @@
    },
    "length": 8,
    "clue": {
-    "text": "He usually follows give a groan the text",
+    "text": "He usually follows the text",
     "enumeration": "8"
    },
    "solution": "PREACHER",
-   "annotationWithheld": {
-    "why": "'He usually follows give a groan the text (8)' as held has 'give a groan' carried over from 6-down by the OCR; the original clue cannot be recovered",
-    "clue": "He usually follows give a groan the text",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He usually follows the text",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He usually follows the text",
+       "at": 0,
+       "note": "the text is a verse of Scripture read out first, and this man's address comes after it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It suggests a careful reader with a finger on the page; the text is a Bible verse, announced before the sermon begins.",
+     "definitionFit": "A clergyman announces a verse of Scripture and then delivers a sermon on it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "follows"
+    }
    }
   },
   {
@@ -777,7 +878,6 @@
      "definitionFit": "A man's first name of Gaelic origin."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "back"
@@ -793,14 +893,44 @@
    },
    "length": 10,
    "clue": {
-    "text": "A kingly copper is a dust up two Herb",
+    "text": "A kingly copper is Herb",
     "enumeration": "10"
    },
    "solution": "PENNYROYAL",
-   "annotationWithheld": {
-    "why": "'A kingly copper is a dust up two Herb (10)' as held has 'is a dust up two' carried over from 1-across by the OCR; more than a few letters would need removing",
-    "clue": "A kingly copper is a dust up two Herb",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Herb",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "copper",
+       "at": 9,
+       "gives": "PENNY",
+       "note": "a penny was a copper coin, and copper is an informal name for one"
+      },
+      {
+       "words": "kingly",
+       "at": 2,
+       "gives": "ROYAL",
+       "note": "kingly means royal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A policeman with a majestic manner turns out to be a man called Herb.",
+     "walkthrough": "The capital on 'Herb' suggests a man's name, and 'copper' a policeman; one is a plant and the other a coin.",
+     "definitionFit": "It is a kind of mint, once used in medicine and to drive away fleas."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "copper"
+    }
    }
   },
   {
@@ -837,7 +967,6 @@
      "definitionFit": "The archaic verb means to behave or bear oneself, as in demeaning oneself well."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -876,7 +1005,6 @@
      "definitionFit": "In Greek mythology she is the Fate who measures out the length of life's thread."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -890,14 +1018,44 @@
    },
    "length": 6,
    "clue": {
-    "text": "Bolted, followed by first thing in the detectives",
+    "text": "Bolted, followed by detectives",
     "enumeration": "6"
    },
    "solution": "RANCID",
-   "annotationWithheld": {
-    "why": "'Bolted, followed by first thing in the detectives (6)' as held has 'first thing in' carried over from 11-across by the OCR and no definition of RANCID",
-    "clue": "Bolted, followed by first thing in the detectives",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "followed by",
+       "at": 8,
+       "note": "followed by says that the next piece comes straight after the one before"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bolted",
+       "at": 0,
+       "gives": "RAN",
+       "note": "bolted means ran away"
+      },
+      {
+       "words": "detectives",
+       "at": 20,
+       "gives": "CID",
+       "note": "the CID is the Criminal Investigation Department, the detective branch of the British police"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crook has fled with plain-clothes police on his heels.",
+     "walkthrough": "No word here defines the answer: the clue is all wordplay, as some Times clues of the 1930s were."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bolted"
+    }
    }
   },
   {
@@ -949,7 +1107,6 @@
      "definitionFit": "A low hoarse call, like a frog's or raven's, is rough-voiced."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Wood"
     }
@@ -992,7 +1149,6 @@
      "definitionFit": "Weapons are the province of the war god, whose name is an anagram of them."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1010,10 +1166,31 @@
     "enumeration": "5"
    },
    "solution": "SHARE",
-   "annotationWithheld": {
-    "why": "'This and itself alike (5)' as held gives no sense for SHARE; it looks garbled (perhaps S plus HARE) and the original wording cannot be recovered",
-    "clue": "This and itself alike",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This and itself alike",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This and itself alike",
+       "at": 0,
+       "note": "a stock saying about dividing things equally runs: a word, 'and', the same word again, 'alike'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Put the missing word in place of both 'This' and 'itself' and a familiar saying about equal portions appears.",
+     "definitionFit": "The proverbial phrase for fair division repeats this word on both sides of 'and', then ends in 'alike'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "itself"
+    }
    }
   },
   {
@@ -1057,7 +1234,6 @@
      "definitionFit": "The northernmost point of the Earth's axis, with the entire planet between it and its southern counterpart."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "difference"
@@ -1099,7 +1275,6 @@
      "definitionFit": "A thunderclap accompanied by a lightning strike is both deafening and bright."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "flashy"

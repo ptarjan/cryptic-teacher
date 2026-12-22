@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -940,9 +941,9 @@
    },
    "solution": "REVERE",
    "annotationWithheld": {
-    "why": "Clue held as 'About about about about about a letter': garbled OCR; no parse of the five 'about's gives the letters without a word doing two jobs, and no reprint was found",
+    "why": "The scan prints 'About about about about about a letter', as held. RE at each end can be 'about', but no reading of the five words accounts for the middle V and E without a word doing two jobs, and nothing defines the answer.",
     "clue": "About about about about about a letter",
-    "recheck": "the page scan is now shown"
+    "answer": "REVERE"
    }
   },
   {
@@ -1000,7 +1001,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Foreign travel (two a) song",
+    "text": "Foreign travel (two words)",
     "enumeration": "2,5",
     "separators": [
      {
@@ -1010,10 +1011,32 @@
     ]
    },
    "solution": "ENROUTE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Foreign travel (two a) song (2,5)': garbled OCR, apparently 'Foreign travel (two words)' with stray text from 22-across; cannot be quoted as printed",
-    "clue": "Foreign travel (two a) song",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foreign travel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Foreign travel",
+       "at": 0,
+       "note": "the travel is put in a foreign tongue: a French phrase, used in English too, for being on the way"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It looks like a holiday overseas; it is the wording that is foreign, not the journey.",
+     "definitionFit": "The phrase is French and describes someone who is on the way somewhere."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Foreign"
+    }
    }
   },
   {
@@ -1063,14 +1086,48 @@
    },
    "length": 8,
    "clue": {
-    "text": "Annoyance that hurley's makes one run round a bit.",
+    "text": "Annoyance that makes one run round a bit.",
     "enumeration": "8"
    },
    "solution": "FLEABITE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Annoyance that hurley's makes one run round a bit.': 'hurley's' is OCR garble (perhaps 'nearly'), and no reprint or scan gives the true words",
-    "clue": "Annoyance that hurley's makes one run round a bit.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Annoyance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 29,
+       "note": "round can mean on both sides of, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "run",
+       "at": 25,
+       "gives": "FLEE",
+       "note": "to run from danger is to flee"
+      },
+      {
+       "words": "a bit",
+       "at": 35
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something so irritating sends a person jogging about for a while.",
+     "walkthrough": "'Run round' reads as one action; split it, and 'run' is a word for escaping while 'round' does a separate job.",
+     "definitionFit": "Figuratively the word means a trifling irritation, like the nip of a tiny insect."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
