@@ -64,7 +64,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -242,16 +243,38 @@
    },
    "length": 4,
    "clue": {
-    "text": "Of course, 1 down is merely this in the daytime. The four hundred.",
+    "text": "Of course, 1 down is merely this in the daytime",
     "enumeration": "4",
     "countFrom": "grid"
    },
    "solution": "SHIP",
-   "annotationWithheld": {
-    "why": "The clue as held ends with the stray words 'The four hundred', which have no part in the reading of SHIP (what the lightship at 1 down is by day) and look run in from elsewhere; there is no scan to check them.",
-    "clue": "Of course, 1 down is merely this in the daytime. The four hundred.",
-    "answer": "SHIP",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Of course, 1 down is merely this in the daytime",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Of course, 1 down is merely this in the daytime",
+       "at": 0,
+       "note": "the thing at 1 down is a moored vessel that carries a warning lamp, which is not lit by day"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something loses its special character once the sun is up.",
+     "walkthrough": "Work out 1 down first, whose clue has it 'shining on the sands'. By day its lamp is off, so only the second part of its name still applies.",
+     "definitionFit": "With its lamp off in daylight, the thing at 1 down is just an ordinary sea-going vessel."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "merely"
+    }
    }
   },
   {
@@ -490,15 +513,32 @@
    },
    "length": 7,
    "clue": {
-    "text": "Late rig",
+    "text": "Lace rig (anag.)",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "GLACIER",
-   "annotationWithheld": {
-    "why": "The clue as held is only 'Late rig': T stands where the answer needs C ('Lace rig' is an anagram of it), and no anagram indicator or definition is printed. There is no scan to show a lost '(anag.)' label.",
-    "clue": "Late rig",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 10,
+       "note": "the setter's printed label, short for anagram, telling you to rearrange the letters given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lace rig",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -595,15 +635,50 @@
    },
    "length": 4,
    "clue": {
-    "text": "Add wood for a turn. which is no- Dickens character, tortiously liable to 11 whose Christian split name was this.",
+    "text": "Add wood for a Dickens character",
     "enumeration": "4",
     "countFrom": "grid"
    },
    "solution": "TROT",
-   "annotationWithheld": {
-    "why": "The clue as held has words of 11-across and 25-across run into it ('turn. which is no-', 'tortiously liable to', 'split', 'whose Christian name was this'), and there is no scan to read the true clue from.",
-    "clue": "Add wood for a turn. which is no- Dickens character, tortiously liable to 11 whose Christian split name was this.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Add",
+       "at": 0,
+       "note": "add says the wanted word needs a further piece to complete a longer one, so here that piece is taken off"
+      },
+      {
+       "text": "for",
+       "at": 9,
+       "note": "for says what the completed word will be once the extra piece is joined on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a Dickens character",
+       "at": 13,
+       "gives": "TROTWOOD",
+       "note": "Miss Trotwood is David's great-aunt in the novel David Copperfield"
+      },
+      {
+       "words": "wood",
+       "at": 4,
+       "gives": "WOOD",
+       "note": "these four letters are the clue's own word, the end of the surname"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A novelist's creation is to be supplied with some timber.",
+     "walkthrough": "The clue works backwards, telling you what to join to the answer to get the surname. The sentence runs on into 11 across."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wood"
+    }
    }
   },
   {
@@ -615,13 +690,34 @@
    },
    "length": 5,
    "clue": {
-    "text": "whose Christian name was this."
+    "text": "whose Christian name was this"
    },
    "solution": "BETSY",
-   "annotationWithheld": {
-    "why": "The clue as held, 'whose Christian name was this.', is only the tail of a sentence begun in 10-across, which is itself garbled, so the person it refers to is missing. There is no scan.",
-    "clue": "whose Christian name was this.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "whose Christian name was this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "whose Christian name was this",
+       "at": 0,
+       "note": "the forename of the Dickens character whose surname is needed at 10 across"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is asked what a person was called.",
+     "walkthrough": "The sentence begins at 10 across, 'Add wood for a Dickens character'. She is David's formidable great-aunt in David Copperfield; Dickens himself usually has an extra E in her forename.",
+     "definitionFit": "It is the first name of David Copperfield's great-aunt, Miss Trotwood."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -962,15 +1058,38 @@
    },
    "length": 7,
    "clue": {
-    "text": "The body which",
+    "text": "The body which 25 should look after",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "POLITIC",
-   "annotationWithheld": {
-    "why": "The clue as held, 'The body which', is cut short: the rest of the sentence is missing, and there is no scan to read it from.",
-    "clue": "The body which",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The body which 25 should look after",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The body which 25 should look after",
+       "at": 0,
+       "note": "the adjective that follows 'body' in a set phrase for the people of a state as a whole"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone at number twenty-five has a corpse or a patient to care for.",
+     "walkthrough": "The number points to 25 across, taken here as the senior ministers of a government. The 'body' is the nation, in a set phrase where this adjective comes second.",
+     "definitionFit": "Placed after 'body' it names the nation as an organised whole, which government ministers should care for."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "body"
+    }
    }
   },
   {
@@ -1103,16 +1222,35 @@
    },
    "length": 4,
    "clue": {
-    "text": "Stain, a speaking like",
+    "text": "Stain",
     "enumeration": "4",
     "countFrom": "grid"
    },
    "solution": "BLUR",
-   "annotationWithheld": {
-    "why": "The clue as held, 'Stain, a speaking like', breaks off after 'like': 'Stain' can define BLUR, but the rest of the clue is missing and there is no scan to read it from.",
-    "clue": "Stain, a speaking like",
-    "answer": "BLUR",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stain",
+       "at": 0,
+       "note": "a smear or smudge that spoils a clean surface"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight definition with no wordplay. The usual sense today is an indistinct image, but the older one is a smear of ink.",
+     "definitionFit": "In its older sense it is a smear or blot, as of ink."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1256,15 +1394,32 @@
    },
    "length": 7,
    "clue": {
-    "text": "Pets lie",
+    "text": "Pets lie (anag.)",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "EPISTLE",
-   "annotationWithheld": {
-    "why": "The clue as held is only 'Pets lie', an exact anagram of the answer with no anagram indicator and no definition printed. A '(anag.)' label has probably been lost, and there is no scan to show it.",
-    "clue": "Pets lie",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 10,
+       "note": "the setter's printed label, short for anagram, telling you to rearrange the letters given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pets lie",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
