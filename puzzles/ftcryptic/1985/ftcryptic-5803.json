@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1049,14 +1050,53 @@
    },
    "length": 9,
    "clue": {
-    "text": "Permit and green form gets man on 'plane, for instance been",
+    "text": "Permit and green form gets man on 'plane, for instance",
     "enumeration": "9"
    },
    "solution": "PASSENGER",
-   "annotationWithheld": {
-    "why": "Held as \"Permit and green form gets man on 'plane, for instance been\": the final 'been' has no job (stray OCR from a neighbouring line); without it the clue is PASS + anagram of GREEN, but there is no scan to confirm the printed wording.",
-    "clue": "Permit and green form gets man on 'plane, for instance been",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "man on 'plane, for instance",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Permit",
+       "at": 0,
+       "gives": "PASS",
+       "note": "a pass is a document that lets someone in"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "form",
+         "at": 17,
+         "note": "to form is to shape, so these letters are put into a new shape"
+        }
+       ],
+       "parts": [
+        {
+         "words": "green",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller fills in the right coloured paperwork to get someone aboard an aircraft.",
+     "walkthrough": "'Green form' looks like a piece of official paperwork, but 'green' is only letters and 'form' says to reshape them.",
+     "definitionFit": "A traveller on an aircraft is one example of someone being carried."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "form"
+    }
    }
   },
   {

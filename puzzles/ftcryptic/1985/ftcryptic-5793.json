@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1278,14 +1279,64 @@
    },
    "length": 5,
    "clue": {
-    "text": "Sense of anxiety possibly Bag the third mate",
+    "text": "Sense of anxiety possibly nags the third mate",
     "enumeration": "5"
    },
    "solution": "ANGST",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Sense of anxiety possibly Bag the third mate', is garbled by OCR; no parse of 'possibly Bag the third mate' gives ANGST and no source gives the true wording.",
-    "clue": "Sense of anxiety possibly Bag the third mate",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sense of anxiety",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "possibly",
+         "at": 17,
+         "note": "possibly suggests that the letters may be arranged in another way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nags",
+         "at": 26
+        }
+       ]
+      },
+      {
+       "op": "nth",
+       "n": 3,
+       "indicators": [
+        {
+         "text": "the third",
+         "at": 31,
+         "note": "the third tells the solver to take the letter in that position"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mate",
+         "at": 41
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A feeling of unease seems to be troubling one of the ship's officers.",
+     "walkthrough": "'Third mate' is a ship's officer on the surface; here it points to a letter's position in the word 'mate'.",
+     "definitionFit": "It is a feeling of dread or unease, borrowed from German."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "third"
+    }
    }
   },
   {

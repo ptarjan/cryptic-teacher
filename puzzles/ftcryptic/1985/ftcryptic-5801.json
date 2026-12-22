@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1546,11 +1547,56 @@
     "enumeration": "8"
    },
    "solution": "VESTIARY",
-   "annotationWithheld": {
-    "why": "The clue as held reads 'Cloakroom in which change SARGENT includes knotting ties'. SARGENT is a stray word run in from elsewhere on the page: VARY (change) round an anagram of 'ties' gives the answer without it, and there is no scan to confirm the printed text.",
-    "clue": "Cloakroom in which change SARGENT includes knotting ties",
-    "answer": "VESTIARY",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cloakroom",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 34,
+       "note": "includes means contains, so one piece holds another within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "change",
+       "at": 19,
+       "gives": "VARY",
+       "note": "to vary is to change"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "knotting",
+         "at": 43,
+         "note": "knotting tangles things up, so the letters are twisted into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ties",
+         "at": 52
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People getting dressed in a cloakroom are busy doing up their neckwear.",
+     "walkthrough": "'Change' suggests changing clothes and 'ties' suggests neckwear, both at home in a cloakroom, but neither has to do with dress.",
+     "definitionFit": "It is a room, especially in a church, where robes and outer garments are kept."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ties"
+    }
    }
   }
  ]
