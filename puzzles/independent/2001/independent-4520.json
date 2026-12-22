@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -273,13 +274,54 @@
    },
    "length": 5,
    "clue": {
-    "text": "Scientist in vehicle I had"
+    "text": "Scientist in vehicle I had overturned"
    },
    "solution": "DIRAC",
-   "annotationWithheld": {
-    "why": "Clue as held reads only 'Scientist in vehicle I had' with no count; it copies the start of 5-down, so the OCR lost the real clue (DIRAC seems to be CAR reversed around I'D, but the reversal word is missing)",
-    "clue": "Scientist in vehicle I had",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scientist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "overturned",
+       "at": 27,
+       "note": "overturned means flipped over, so in a down entry the letters run upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "vehicle",
+         "at": 13,
+         "gives": "CAR",
+         "note": "a car is a common road vehicle"
+        },
+        {
+         "words": "I had",
+         "at": 21,
+         "gives": "ID",
+         "note": "I'd is the short form of I had"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A researcher was in a car crash that left the car on its roof.",
+     "walkthrough": "'I had overturned' reads as one verb, but 'I had' and 'overturned' do separate jobs.",
+     "definitionFit": "Paul, the English physicist, shared the 1933 Nobel Prize for his work on quantum theory."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "had"
+    }
    }
   },
   {
@@ -1218,7 +1260,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "Notes marriage this is set up?",
+    "text": "Notes marriage collapsing? Not right — if this is set up?",
     "enumeration": "6,1,5",
     "separators": [
      {
@@ -1232,10 +1274,53 @@
     ]
    },
    "solution": "MENAGEATROIS",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Notes marriage this is set up?', has no count and its letters NOTES MARRIAGE hold one R too many for an anagram; a word (perhaps one removing R) is lost in OCR",
-    "clue": "Notes marriage this is set up?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "if this is set up",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "collapsing",
+       "at": 15,
+       "note": "something collapsing falls to pieces, so the letters end up in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Not",
+         "at": 27,
+         "note": "not says that something is to be left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Notes marriage",
+         "at": 0
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An observer sees a couple's marriage breaking down once a certain arrangement begins.",
+     "walkthrough": "The whole clue adds to the definition: a marriage might well collapse if such a household were set up.",
+     "definitionFit": "It is a household of three lovers, an arrangement a couple might set up at some risk to their marriage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Notes"
+    }
    }
   },
   {
@@ -1306,10 +1391,38 @@
     "enumeration": "4"
    },
    "solution": "LIMB",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Member left with some memory?', gives L but no fair piece for IMB; a word (likely 1 or I before MB) seems lost in OCR",
-    "clue": "Member left with some memory?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Member",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "left",
+       "at": 7,
+       "gives": "L"
+      },
+      {
+       "words": "some memory",
+       "at": 17,
+       "gives": "IMB",
+       "note": "1 MB is one megabyte of computer memory, with the figure one written as the letter I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One of the group departed but can still recall a little.",
+     "walkthrough": "'Memory' is the computer kind, and the question mark admits that the figure 1 is standing in for a letter.",
+     "definitionFit": "An arm or a leg is a member of the body."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "memory"
+    }
    }
   },
   {
