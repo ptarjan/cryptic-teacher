@@ -65,13 +65,15 @@ const { BACKLOG, CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, a
 // renders is worse than no data. Drive the real UI to a clue that has each.
 {
   const puzzles = global.window.CRYPTIC_PUZZLES;
+  // A clue flagged for redo (a.redo) has no blocks rung or step-by-step until it
+  // is rewritten, so no check that reads either may pick it.
   const findClue = (field) => {
     const has = typeof field === "function" ? field
       : (a) => (Array.isArray(a[field]) ? a[field].length : a[field]);
     for (const id of Object.keys(puzzles).sort().reverse()) {
       for (const e of puzzles[id].entries || []) {
         const a = e.annotation;
-        if (a && has(a)) return { id, e };
+        if (a && !a.redo && has(a)) return { id, e };
       }
     }
     return null;
@@ -118,7 +120,7 @@ const { BACKLOG, CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, a
   };
   let seam = null;
   for (const id of Object.keys(puzzles).sort().reverse()) {
-    const e = (puzzles[id].entries || []).find((x) => x.annotation && seamLink(x.annotation, x));
+    const e = (puzzles[id].entries || []).find((x) => x.annotation && !x.annotation.redo && seamLink(x.annotation, x));
     if (e) { seam = { id, e }; break; }
   }
   if (seam) {
@@ -933,7 +935,7 @@ const { BACKLOG, CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, a
         // to mark
         // and not an &lit, whose fit line is one sentence about the whole clue
         // rather than a highlighted definition joined to the answer
-        if (a && !(a.type || []).includes("and_lit")
+        if (a && !a.redo && !(a.type || []).includes("and_lit")
           && (a.indicators || []).some((s) => clueText(e).includes(s.text))) return { id, e };
       }
     }

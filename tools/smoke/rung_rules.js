@@ -497,7 +497,7 @@ const { APP_BLOCKS, ARMED, CLUE_TYPES, ROOT, assert, clueText, confirmArmed, def
   for (const id of Object.keys(puzzles).sort()) {
     for (const e of puzzles[id].entries || []) {
       const a = e.annotation;
-      if (!a || !(a.indicators || []).length) continue;
+      if (!a || a.redo || !(a.indicators || []).length) continue;
       if (!defTexts(a).length || !(a.blocks || []).some((b) => b.clueFragment && b.gives)) continue;
       // Naming both halves of a double definition drops its type rung (app-teach.js
       // ladderFor), so such a clue has none left to skip.
