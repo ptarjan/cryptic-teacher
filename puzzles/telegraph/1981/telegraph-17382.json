@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1344,14 +1345,53 @@
    },
    "length": 4,
    "clue": {
-    "text": "Ruin built up by some good I nursing",
+    "text": "Ruin built up by some good nursing",
     "enumeration": "4"
    },
    "solution": "UNDO",
-   "annotationWithheld": {
-    "why": "Clue held as 'Ruin built up by some good I nursing': the reversed hidden UNDO (ODNU in 'goOD NUrsing') needs the stray 'I' gone, which neither printedClue nor setterError can express as a deletion; no scan to confirm.",
-    "clue": "Ruin built up by some good I nursing",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ruin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "built up",
+       "at": 5,
+       "note": "in a down answer, something built up rises from the bottom, so it is read upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "by some",
+         "at": 14,
+         "note": "some means only a part, so just a run of the letters is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "good nursing",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wrecked person or place is restored through devoted care.",
+     "definitionFit": "To ruin someone's work or hopes is to bring them to nothing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ruin"
+    }
    }
   },
   {

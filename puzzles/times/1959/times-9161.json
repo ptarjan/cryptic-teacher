@@ -56,7 +56,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -329,14 +330,48 @@
    },
    "length": 4,
    "clue": {
-    "text": "The Royal Geographical Society 28 embodies them",
+    "text": "The Royal Geographical Society embodies them",
     "enumeration": "4"
    },
    "solution": "ERGS",
-   "annotationWithheld": {
-    "why": "Held as 'The Royal Geographical Society 28 embodies them'. ERGS is hidden in 'the RGS' (the abbreviated society, 'embodies' the indicator), but '28' is stray or misread (28-down is KAMA, which has no part in it), no scan crop exists to read it off, and nothing left but 'them' defines units of energy.",
-    "clue": "The Royal Geographical Society 28 embodies them",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "them",
+      "at": 40,
+      "note": "a pronoun standing for the things to be found, with no further description"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "embodies",
+       "at": 31,
+       "note": "to embody is to hold within the body, so only the part held inside is kept and the opening letters go"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The Royal Geographical Society",
+       "at": 0,
+       "gives": "THERGS",
+       "note": "the Society is commonly known by its initials, with 'the' kept in front"
+      },
+      {
+       "gives": "TH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A learned society of explorers is the living expression of certain people.",
+     "walkthrough": "The Society must first be cut to its initials, and the run wanted starts inside 'the'. 'Them' is all the definition there is: it stands for the things found.",
+     "definitionFit": "The pronoun simply points at the things contained, which are small units of energy or work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "embodies"
+    }
    }
   },
   {

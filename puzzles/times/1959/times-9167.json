@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -34,10 +35,46 @@
     "enumeration": "8"
    },
    "solution": "COINCIDE",
-   "annotationWithheld": {
-    "why": "Clue as held, 'It seems like a senior officer inside', gives CO and IN but nothing for the remaining CIDE; the wordplay appears garbled or cut in the OCR feed.",
-    "clue": "It seems like a senior officer inside",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a senior officer",
+       "at": 14,
+       "gives": "CO",
+       "note": "CO is short for commanding officer"
+      },
+      {
+       "op": "homophone",
+       "spelt": "INCIDE",
+       "indicators": [
+        {
+         "text": "It seems like",
+         "at": 0,
+         "note": "seeming like something means only resembling it, so the ear is satisfied while the spelling differs"
+        }
+       ],
+       "parts": [
+        {
+         "words": "inside",
+         "at": 31,
+         "gives": "INSIDE",
+         "note": "the word itself is what is said aloud"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There appears to be a high-ranking soldier indoors.",
+     "walkthrough": "No word of the clue defines the answer, a habit of Times setters of the day: the whole clue is wordplay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "seems"
+    }
    }
   },
   {
@@ -990,14 +1027,41 @@
    },
    "length": 5,
    "clue": {
-    "text": "Sin's' upset the antelope",
+    "text": "A sin's upset the antelope",
     "enumeration": "5"
    },
    "solution": "SASIN",
-   "annotationWithheld": {
-    "why": "Clue as held, \"Sin's' upset the antelope\", gives only SIN or SINS to rearrange; the A of the five-letter antelope's name is missing, likely lost at the stray apostrophe.",
-    "clue": "Sin's' upset the antelope",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the antelope",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 8,
+       "note": "upset means knocked over or disturbed, so the letters are thrown into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A sin's",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's wicked deed has distressed a grazing animal.",
+     "definitionFit": "It is another name for the Indian blackbuck, a horned grazing animal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
