@@ -48,7 +48,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1035,14 +1036,54 @@
    },
    "length": 9,
    "clue": {
-    "text": "A child's horse small boy eon consumed during mass",
+    "text": "A child's horse small boy consumed during mass",
     "enumeration": "9"
    },
    "solution": "AGGREGATE",
-   "annotationWithheld": {
-    "why": "Held as 'A child's horse small boy eon consumed during mass': A + GG + REG + ATE gives the answer, but 'eon' is an OCR garble that has no job and no scan crop shows what was printed.",
-    "clue": "A child's horse small boy eon consumed during mass",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mass",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "child's horse",
+       "at": 2,
+       "gives": "GG",
+       "note": "gee-gee is a child's word for a horse, written GG"
+      },
+      {
+       "words": "small boy",
+       "at": 16,
+       "gives": "REG",
+       "note": "Reg is the short form of the name Reginald"
+      },
+      {
+       "words": "consumed",
+       "at": 26,
+       "gives": "ATE",
+       "note": "ate means consumed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little boy is swallowed along with his toy horse in the middle of a church service.",
+     "walkthrough": "'Mass' suggests a church service, but here it is a quantity. 'Small' says that the boy's name is in its short form.",
+     "definitionFit": "Both words can mean a total or whole formed by gathering many separate things together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "mass"
+    }
    }
   },
   {

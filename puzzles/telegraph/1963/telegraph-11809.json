@@ -19,6 +19,14 @@
   "model": "opus",
   "date": "2026-12-10",
   "check": "32 entries, 60 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "12-across",
+    "was": "PIECE",
+    "now": "MINCH",
+    "date": "2026-12-22"
+   }
+  ],
   "looked": {
    "1-across": {
     "answer": "SUSPENSEACCOUNT",
@@ -93,7 +101,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -623,14 +632,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Scoundrel",
+    "text": "83 ft 4 in channel in the Hebrides",
     "enumeration": "5"
    },
-   "solution": "PIECE",
-   "annotationWithheld": {
-    "why": "The clue as held is the single word 'Scoundrel', plainly cut short: the crossings give ?I?C?, no such word means scoundrel, and the rest of the clue is missing.",
-    "clue": "Scoundrel",
-    "recheck": "the page scan is now shown"
+   "solution": "MINCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "channel in the Hebrides",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "M INCH",
+     "parts": [
+      {
+       "words": "83 ft 4 in",
+       "at": 0,
+       "note": "this length is exactly one thousand of the smallest imperial unit named, and the Roman numeral for a thousand is M"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A narrow strip of water off Scotland has been measured to the nearest unit.",
+     "walkthrough": "The measurement looks like the channel's width. Work it out instead: 83 feet is 996 inches, and four more make a round number.",
+     "definitionFit": "It is the strait off north-west Scotland that separates the Outer Hebrides from the mainland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {

@@ -76,7 +76,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -350,14 +351,50 @@
    },
    "length": 8,
    "clue": {
-    "text": "Having the right to an appellation of rank in the hush?'",
+    "text": "Having the right to an appellation of rank in the finish?",
     "enumeration": "8"
    },
    "solution": "ENTITLED",
-   "annotationWithheld": {
-    "why": "Having the right to an appellation of rank in the hush?' TITLE goes in END, so 'hush' must be an OCR misread of a word for END (probably 'finish'); no scan to read it from.",
-    "clue": "Having the right to an appellation of rank in the hush?'",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having the right to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 43,
+       "note": "in says that one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the finish",
+       "at": 46,
+       "gives": "END",
+       "note": "the end is the finish"
+      },
+      {
+       "words": "an appellation of rank",
+       "at": 20,
+       "gives": "TITLE",
+       "note": "a title such as Sir or Lord is a name that shows rank"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone will be allowed to call himself a lord when all is over.",
+     "walkthrough": "'Having the right to an appellation of rank' reads as one phrase; cut it after 'to'.",
+     "definitionFit": "Someone with a rightful claim to something is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "finish"
+    }
    }
   },
   {
