@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -454,13 +455,47 @@
    },
    "length": 5,
    "clue": {
-    "text": "The clothes of a famous."
+    "text": "The clothes of a famous Republican."
    },
    "solution": "ROBES",
-   "annotationWithheld": {
-    "why": "Clue held as 'The clothes of a famous.' is cut short: the word after 'famous' (which must supply or point to the rest of the wordplay) is missing, and no scan or reprint is available.",
-    "clue": "The clothes of a famous.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The clothes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 12,
+       "note": "of means belonging to, so only a portion of the name is wanted and the rest goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a famous Republican",
+       "at": 15,
+       "gives": "ROBESPIERRE",
+       "note": "the French Revolutionary leader of the Terror, guillotined in 1794"
+      },
+      {
+       "gives": "PIERRE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "What a well-known politician wore.",
+     "walkthrough": "'Republican' suggests an American politician; this one was French. His surname falls neatly into a word for garments and the French form of Peter.",
+     "definitionFit": "Long, loose garments, especially ceremonial ones, are a form of dress."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Republican"
+    }
    }
   },
   {
@@ -512,13 +547,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "C visited Egypt."
+    "text": "Ten visited Egypt."
    },
    "solution": "PLAGUES",
-   "annotationWithheld": {
-    "why": "Clue held as 'C visited Egypt.' reads as OCR damage: the sense (the ten plagues) needs 'X', the Roman ten, and the check will not take a one-letter repair here, so no honest parse of the clue as held exists.",
-    "clue": "C visited Egypt.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ten visited Egypt.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ten visited Egypt",
+       "at": 0,
+       "note": "the ten are not tourists but the disasters of the Book of Exodus, from blood and frogs to the death of the firstborn"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A party of ten people went on a trip to Egypt.",
+     "walkthrough": "'Visited' sounds like tourism, but it has its Biblical sense of being sent as a punishment.",
+     "definitionFit": "In Exodus ten calamities were sent upon Pharaoh's people before he let the Israelites go."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "visited"
+    }
    }
   },
   {
@@ -1452,10 +1510,44 @@
     "text": "The part of 17 which is not seen."
    },
    "solution": "EVENT",
-   "annotationWithheld": {
-    "why": "Clue held as 'The part of 17 which is not seen.' does not fit the answer: 17-across is EARACHE, which has no unseen part giving this word, so the cross-reference is misnumbered or misread and no scan is available.",
-    "clue": "The part of 17 which is not seen.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "The part of",
+       "at": 0,
+       "note": "only a portion of a longer word is wanted, so some of it goes"
+      },
+      {
+       "text": "which is not",
+       "at": 15,
+       "note": "not rules something out, so those letters are left behind"
+      }
+     ],
+     "parts": [
+      {
+       "words": "17",
+       "at": 12,
+       "gives": "SEVENTEEN",
+       "note": "the number written out as a word, not a reference to another clue"
+      },
+      {
+       "words": "seen",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something in another answer is out of sight.",
+     "walkthrough": "17 looks like a cross-reference to 17 across, which leads nowhere; spell the number out instead. 'Not seen' is literal: strike out those letters. Nothing defines the answer, a happening."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "17"
+    }
    }
   },
   {

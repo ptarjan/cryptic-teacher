@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -34,9 +35,9 @@
    },
    "solution": "CHARLES",
    "annotationWithheld": {
-    "why": "Clue held as 'Writer who could make children's cakes.' with no count; the wordplay for CHARLES is cut short or garbled and no reprint was found",
+    "why": "Scan reads '1 and 4 Writer who could make children's cakes.': one clue for both lights, an anagram of CHILDREN'S CAKES giving CHARLES DICKENS. The file holds 1-across and 4-across as separate entries with no group, so the 14-letter anagram cannot be filed on this 7-letter light until they are linked.",
     "clue": "Writer who could make children's cakes.",
-    "recheck": "the page scan is now shown"
+    "answer": "CHARLES"
    }
   },
   {
@@ -172,9 +173,9 @@
    },
    "solution": "DICKENS",
    "annotationWithheld": {
-    "why": "Clue held as 'Writer who 4 make chit (7)': garbled OCR, no wordplay for DICKENS can be read from it",
+    "why": "The page prints no separate clue for 4: it is the second half of '1 and 4 Writer who could make children's cakes.' (anagram of CHILDREN'S CAKES = CHARLES DICKENS). It needs linking to 1-across as one group; the text held here is garbled OCR of that clue.",
     "clue": "Writer who 4 make chit",
-    "recheck": "the page scan is now shown"
+    "answer": "DICKENS"
    }
   },
   {
@@ -186,15 +187,33 @@
    },
    "length": 6,
    "clue": {
-    "text": "I admit old age. Kilmarnock.",
+    "text": "I admit old age.",
     "enumeration": "6",
     "countFrom": "grid"
    },
    "solution": "IMAGED",
-   "annotationWithheld": {
-    "why": "Clue held as 'I admit old age. Kilmarnock. (6)': garbled; 'Kilmarnock' has leaked from the next clue and I'M AGED gives no definition for IMAGED",
-    "clue": "I admit old age. Kilmarnock.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IM AGED",
+     "parts": [
+      {
+       "words": "I admit old age",
+       "at": 0,
+       "note": "what a person might say, in two short words, when confessing to being elderly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone owns up to being elderly.",
+     "walkthrough": "The clue gives only the confession; nothing in it defines the single word it makes when run together, which means pictured."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "admit"
+    }
    }
   },
   {
@@ -209,10 +228,33 @@
     "text": "Outlying parts of Kilmarnock."
    },
    "solution": "KICK",
-   "annotationWithheld": {
-    "why": "Clue held as 'Outlying parts of Kilmarnock.': KI and CK are the ends of Kilmarnock but no definition of KICK survives, the clue is cut short",
-    "clue": "Outlying parts of Kilmarnock.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "outer",
+     "indicators": [
+      {
+       "text": "Outlying parts of",
+       "at": 0,
+       "note": "outlying parts are those furthest from the centre, so only the extremes of a word are kept"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Kilmarnock",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The suburbs of a Scottish town.",
+     "walkthrough": "Kilmarnock is a town in south-west Scotland, but only its spelling matters: two letters from each extreme. Nothing in the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Outlying"
+    }
    }
   },
   {
@@ -554,10 +596,43 @@
     "countFrom": "grid"
    },
    "solution": "ENARMED",
-   "annotationWithheld": {
-    "why": "Clue held as 'Ram concealed in a disordered garden.': no parse gives ENARMED (RAM inside a rearranged GARDEN gives too many letters and the wrong ones); the clue looks misplaced or garbled",
-    "clue": "Ram concealed in a disordered garden.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "concealed in",
+       "at": 4,
+       "note": "to be concealed in a crowd is to be lost among it, so these letters are mingled with the rest"
+      },
+      {
+       "text": "a disordered",
+       "at": 17,
+       "note": "something disordered is out of its proper sequence, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ram",
+       "at": 0
+      },
+      {
+       "words": "garden",
+       "at": 30,
+       "gives": "EDEN",
+       "note": "Eden is the garden of Genesis, where Adam and Eve lived"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A male sheep hides in an untidy plot.",
+     "walkthrough": "'Garden' looks like letters to rearrange, but it stands for the Biblical one. Nothing here defines the answer, an old heraldic word for having arms or horns of a stated colour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "garden"
+    }
    }
   },
   {
@@ -1054,9 +1129,56 @@
     "countFrom": "grid"
    },
    "solution": "CAJOLED",
-   "annotationWithheld": {
-    "why": "Clue held as 'An old prophet turns tail when a cad comes round.': the wordplay CA(JO-LE)D is complete but no word defines CAJOLED, so a definition seems lost from the feed",
-    "clue": "An old prophet turns tail when a cad comes round."
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "comes round",
+       "at": 37,
+       "note": "to come round something is to surround it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a cad",
+       "at": 31,
+       "gives": "CAD",
+       "note": "the plain word cad, a man who behaves dishonourably"
+      },
+      {
+       "op": "move",
+       "indicators": [
+        {
+         "text": "turns tail when",
+         "at": 15,
+         "note": "to turn tail is to swing the rear about, so the last two letters change places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "An old prophet",
+         "at": 0,
+         "gives": "JOEL",
+         "note": "Joel is one of the minor prophets of the Old Testament"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An aged seer runs away when a scoundrel visits.",
+     "walkthrough": "Only the tail of the prophet's name turns about, not the whole of it. The clue has no definition of the answer, which means coaxed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tail"
+    }
    }
   },
   {
@@ -1151,10 +1273,50 @@
     "countFrom": "grid"
    },
    "solution": "EDOM",
-   "annotationWithheld": {
-    "why": "Clue held as 'Modern reverse, to the Navy.': EDOM is MODE reversed and MODE + RN gives 'Modern', but no word defines EDOM and the clue's logic is cut short",
-    "clue": "Modern reverse, to the Navy.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "reverse",
+       "at": 7,
+       "note": "to reverse is to go backwards, so the letters are read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "to",
+         "at": 16,
+         "note": "what is wanted has something attached to it, so that attachment must come off first"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Modern",
+         "at": 0
+        },
+        {
+         "words": "the Navy",
+         "at": 19,
+         "gives": "RN",
+         "note": "RN is the abbreviation for the Royal Navy"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A recent setback for the fleet.",
+     "walkthrough": "The clue says what the answer does: turned about and joined to the Navy it makes 'Modern', so the solver works back from that word. Nothing defines the answer, a land in the Bible."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reverse"
+    }
    }
   },
   {
@@ -1292,15 +1454,33 @@
    },
    "length": 7,
    "clue": {
-    "text": "Enlarged baby whose part in 27is told by",
+    "text": "Enlarged baby whose part in 27 is told by 4.",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "BARNABY",
-   "annotationWithheld": {
-    "why": "Clue held as 'Enlarged baby whose part in 27is told by (7)': garbled and cut short (the referenced author is missing); BA(RNA)BY cannot be confirmed from it",
-    "clue": "Enlarged baby whose part in 27is told by",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Enlarged baby",
+      "at": 0,
+      "meaning": "a description of the name itself: it is the word 'baby' made longer by three letters put in its middle"
+     },
+     {
+      "text": "whose part in 27 is told by 4",
+      "at": 14,
+      "meaning": "27 across and 4 across are other answers here: an outbreak of 1780 and a novelist who wrote about it"
+     }
+    ],
+    "explanation": {
+     "surface": "An overgrown infant takes part in something another person describes.",
+     "walkthrough": "No clue word supplies the three extra letters, so the name comes from knowing the title character of an 1841 historical novel; the first half then confirms its spelling.",
+     "definitionFit": "The first half describes how the name is spelt; the second points to the simple-minded young man, surname Rudge, who is swept into the London mob."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Enlarged"
+    }
    }
   }
  ]

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -30,13 +31,33 @@
    },
    "length": 10,
    "clue": {
-    "text": "Poets' lyres"
+    "text": "Poets' lyres (anag.)."
    },
    "solution": "PROSELYTES",
-   "annotationWithheld": {
-    "why": "Clue held as 'Poets' lyres': the letters are an anagram of the answer, but the anagram indicator and definition are cut off in the OCR feed.",
-    "clue": "Poets' lyres",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 14,
+       "note": "short for anagram: the setter says outright that the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Poets' lyres",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only letters and a label; nothing defines the answer, a word for converts to a religion."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -467,10 +488,33 @@
     "text": "Backward."
    },
    "solution": "DRAW",
-   "annotationWithheld": {
-    "why": "Clue held as 'Backward.': only a fragment survives (likely the reversal of WARD); the definition and the rest of the wordplay are cut off in the OCR feed.",
-    "clue": "Backward.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Back",
+       "at": 0,
+       "note": "going back means read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ward",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is slow or shy.",
+     "walkthrough": "The one word has to be cut in two, so that its first half gives an instruction about its second. Nothing defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Backward"
+    }
    }
   },
   {
@@ -607,13 +651,45 @@
    },
    "length": 10,
    "clue": {
-    "text": "Made in haste, is"
+    "text": "Made in haste, is more than improved."
    },
    "solution": "IMPROVISED",
-   "annotationWithheld": {
-    "why": "Clue held as 'Made in haste, is': the clue is cut off after 'is', so the rest of the wordplay (likely IS inside IMPROVED) is missing in the OCR feed.",
-    "clue": "Made in haste, is",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Made in haste",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "more than",
+       "at": 18,
+       "note": "to be more than a word is to be that word with something extra put in"
+      }
+     ],
+     "parts": [
+      {
+       "words": "improved",
+       "at": 28
+      },
+      {
+       "words": "is",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rushed job turns out better than expected.",
+     "walkthrough": "'Is' looks like a mere link between the two halves, but it supplies the extra letters that make the word 'more than improved'.",
+     "definitionFit": "Something put together on the spur of the moment, without preparation, is produced in a hurry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "is"
+    }
    }
   },
   {
@@ -778,9 +854,40 @@
     "text": "This, then, is made of clay."
    },
    "solution": "EAR",
-   "annotationWithheld": {
-    "why": "Clue held as 'This, then, is made of clay.': the answer plus TH of 'then' makes EARTH (clay), so 'This' is both the definition and a piece of the wordplay; the clue as held gives no separate definition.",
-    "clue": "This, then, is made of clay."
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "This",
+       "at": 0,
+       "note": "this stands for the word being sought, which becomes a longer one when something is set behind it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is made of clay",
+       "at": 12,
+       "gives": "EARTHEN",
+       "note": "earthen describes pots and floors made of baked clay"
+      },
+      {
+       "words": "then",
+       "at": 6,
+       "note": "the word itself, taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A conclusion is drawn about what a pot is made from.",
+     "walkthrough": "'This, then' is literal: write the answer, follow it with 'then', and the result describes something made of clay. The answer itself is never defined."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "then"
+    }
    }
   },
   {
@@ -894,10 +1001,33 @@
     "text": "The clue's no cue."
    },
    "solution": "OUNCE",
-   "annotationWithheld": {
-    "why": "Clue held as 'The clue's no cue.': NO CUE rearranges to the answer but there is no anagram indicator or definition; the clue looks garbled in the OCR feed.",
-    "clue": "The clue's no cue.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "The clue's",
+       "at": 0,
+       "note": "the setter announces that the clue is nothing but these letters, to be made into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "no cue",
+       "at": 11,
+       "note": "the two words are taken as written, five letters in all"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The hint offers no prompt at all.",
+     "walkthrough": "The setter gives no plainer signal of the shuffle than calling these words the clue. Nothing defines the answer, a small weight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cue"
+    }
    }
   },
   {

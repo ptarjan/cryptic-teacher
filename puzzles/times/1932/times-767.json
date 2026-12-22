@@ -59,7 +59,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1024,15 +1025,54 @@
    },
    "length": 6,
    "clue": {
-    "text": "Almost an Anzac is",
+    "text": "Almost an Anzac is canonized.",
     "enumeration": "6",
     "countFrom": "grid"
    },
    "solution": "STANZA",
-   "annotationWithheld": {
-    "why": "The clue as held, 'Almost an Anzac is', is cut short: it has no closing full stop and no words defining STANZA, and ST + ANZA(c) leaves 'an' and 'is' unexplained. No scan exists to supply the rest.",
-    "clue": "Almost an Anzac is",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "is canonized",
+       "at": 16,
+       "gives": "ST",
+       "note": "a canonized person is a saint, and St is the abbreviation put before the name"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Almost",
+         "at": 0,
+         "note": "almost means not quite all, so the word stops one letter short"
+        }
+       ],
+       "parts": [
+        {
+         "words": "an Anzac",
+         "at": 7,
+         "gives": "ANZAC",
+         "note": "a soldier of the Australian and New Zealand Army Corps in the First World War"
+        },
+        {
+         "gives": "C"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier from Australia or New Zealand is nearly made a saint.",
+     "walkthrough": "The title goes before the name, as it does for any saint. Nothing in the clue defines the answer, a group of lines in a poem."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "canonized"
+    }
    }
   },
   {
