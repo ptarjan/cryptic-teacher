@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1290,10 +1291,27 @@
     "enumeration": "3"
    },
    "solution": "SET",
-   "annotationWithheld": {
-    "why": "Clue 'Fixed payment?' (3): 'Fixed' gives SET, but no sense of SET means payment and no wordplay accounts for 'payment'; likely an OCR or print fault that the scan does not resolve.",
-    "clue": "Fixed payment?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fixed",
+      "at": 0,
+      "meaning": "established or settled in advance, like a menu at one price"
+     },
+     {
+      "text": "payment?",
+      "at": 6,
+      "meaning": "the initials of Selective Employment Tax, a levy British employers paid from 1966"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Solvers in July 1967 knew the levy well: Selective Employment Tax was a British charge on employers, often in that day's financial news.",
+     "definitionFit": "One sense is settled or established; the other is the abbreviated name of a 1960s British tax on employers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "payment"
+    }
    }
   },
   {
