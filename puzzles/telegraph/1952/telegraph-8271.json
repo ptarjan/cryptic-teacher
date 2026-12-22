@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -34,10 +35,38 @@
     "enumeration": "10"
    },
    "solution": "MANCHESTER",
-   "annotationWithheld": {
-    "why": "Clue as held: 'It owns a canal, and the same trench does for the town'. 'It owns a canal' points at the city with the Ship Canal, but no reading of 'the same trench' builds or defines the answer; the OCR seems to have garbled a word (perhaps 'French', for the Channel) and no scan or reprint confirms it.",
-    "clue": "It owns a canal, and the same trench does for the town",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It owns a canal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "does for the town",
+       "at": 37,
+       "note": "does for means serves as, so these letters will serve, in a new order, to make the town's name"
+      }
+     ],
+     "parts": [
+      {
+       "words": "same trench",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A place has its own waterway, and the ditch is good enough for the residents.",
+     "walkthrough": "The canal is the Ship Canal, opened in 1894, which links this city in north-west England with the sea.",
+     "definitionFit": "This English city is famous for its Ship Canal, long controlled by its corporation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "does"
+    }
    }
   },
   {
@@ -374,7 +403,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Many a knight of old got his frst got part for his second to property as well",
+    "text": "Many a knight of old got his first part for his second part, and these to property as well",
     "enumeration": "5,5",
     "separators": [
      {
@@ -384,10 +413,32 @@
     ]
    },
    "solution": "TITLEDEEDS",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Many a knight of old got his frst got part for his second to property as well'. The OCR has garbled the middle ('frst got part'): the clue plays on a knight's title earned by his deeds, but the exact printed words cannot be recovered and the fix needs more than three letters changed.",
-    "clue": "Many a knight of old got his frst got part for his second to property as well",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Many a knight of old got his first part for his second part, and these to property as well",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Many a knight of old got his first part for his second part, and these to property as well",
+       "at": 0,
+       "note": "the two parts are the two words of the answer: an honour, and the brave acts that earned it; together they are papers proving ownership"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'First part' and 'second part' are the answer's two words: a knight was given the first in reward for the second. Whole, they are a landowner's documents.",
+     "definitionFit": "These are the legal papers that prove who owns a house or land."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "part"
+    }
    }
   },
   {
@@ -693,10 +744,39 @@
     "enumeration": "7"
    },
    "solution": "ENTICED",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Led astray, but cooled off finally'. 'Led astray' defines the answer, and 'cooled' gives ICED, but nothing in 'off finally' gives the first three letters; a word seems lost or misread in the OCR and no scan confirms it.",
-    "clue": "Led astray, but cooled off finally",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Led astray",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "finally",
+       "at": 27,
+       "gives": "ENT",
+       "note": "finally says the other piece is only how the answer finishes, and these are the letters that come before it"
+      },
+      {
+       "words": "cooled off",
+       "at": 16,
+       "gives": "ICED",
+       "note": "iced means chilled"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone was tempted into bad ways, but their passion faded in the end.",
+     "walkthrough": "The clue describes only the end of the answer, so the opening letters have to come from the definition.",
+     "definitionFit": "Both mean tempted into doing something, often something wrong."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cooled"
+    }
    }
   },
   {

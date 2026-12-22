@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -426,7 +427,7 @@
    },
    "length": 5,
    "clue": {
-    "text": "In this age a party can clem extemporise",
+    "text": "In this age a party can extemporise",
     "enumeration": "2,3",
     "separators": [
      {
@@ -436,10 +437,39 @@
     ]
    },
    "solution": "ADLIB",
-   "annotationWithheld": {
-    "why": "Clue as held 'In this age a party can clem extemporise' has a stray word 'clem' run into it (dropping it changes over 3 letters) and there is no scan crop to read it off",
-    "clue": "In this age a party can clem extemporise",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "extemporise",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "In this age",
+       "at": 0,
+       "gives": "AD",
+       "note": "AD, Anno Domini, marks the years of the present era"
+      },
+      {
+       "words": "a party",
+       "at": 12,
+       "gives": "LIB",
+       "note": "Lib is short for Liberal, a British political party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "These days a political party is able to make things up as it goes along.",
+     "walkthrough": "'In this age' suggests 'nowadays', but it means the era counted from the birth of Christ.",
+     "definitionFit": "Both mean to speak or perform without preparation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "age"
+    }
    }
   },
   {
@@ -940,14 +970,62 @@
    },
    "length": 8,
    "clue": {
-    "text": "Stand still with a horse upset Additions in cor dition",
+    "text": "Stand still with a horse upset in condition",
     "enumeration": "8"
    },
    "solution": "STAGNATE",
-   "annotationWithheld": {
-    "why": "Clue as held 'Stand still with a horse upset Additions in cor dition' has the stray word 'Additions' run into it and 'condition' garbled; dropping it changes over 3 letters and there is no scan crop",
-    "clue": "Stand still with a horse upset Additions in cor dition",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stand still",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "condition",
+       "at": 34,
+       "gives": "STATE",
+       "note": "a state is a condition"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 25,
+         "note": "upset means thrown into disorder, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a horse",
+         "at": 17,
+         "gives": "NAG",
+         "note": "a nag is a horse, often a worn-out one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told not to move beside a distressed horse that is in good shape.",
+     "walkthrough": "'Upset' here disturbs the letters instead of simply turning them round: a straight reversal would not fit.",
+     "definitionFit": "Water that does not flow, or a career that makes no progress, does this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "condition"
+    }
    }
   },
   {

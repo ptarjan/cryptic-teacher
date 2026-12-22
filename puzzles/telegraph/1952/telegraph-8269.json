@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -186,14 +187,50 @@
    },
    "length": 4,
    "clue": {
-    "text": "Sing about this wine? How territ it would be!",
+    "text": "Sing about this wine? How terrible it would be!",
     "enumeration": "4"
    },
    "solution": "HOCK",
-   "annotationWithheld": {
-    "why": "Clue held as 'Sing about this wine? How territ it would be!': 'territ' is garbled and no wordplay for HOCK can be read from it",
-    "clue": "Sing about this wine? How territ it would be!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this wine",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 5,
+       "note": "about means around: the letters named stand on both sides of what is wanted, so they come away from the outside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "How terrible it would be",
+       "at": 22,
+       "gives": "SHOCKING",
+       "note": "shocking means terrible"
+      },
+      {
+       "words": "Sing",
+       "at": 0,
+       "gives": "SING",
+       "note": "these letters are used just as they are printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone considers giving a song in praise of a wine and dreads the result.",
+     "walkthrough": "The clue says what the answer becomes with 'sing' placed around it: a word for 'terrible'.",
+     "definitionFit": "It is the British name for a white wine from the Rhine in Germany."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sing"
+    }
    }
   },
   {
@@ -423,9 +460,9 @@
    },
    "solution": "SMALLOFTHEBACK",
    "annotationWithheld": {
-    "why": "Clue held as '\"Folk blame chats\" (but it's DO easy to get at)': the letters of 'Folk blame chats' rearrange to the answer, but the clue holds no anagram indicator and 'DO' is garbled",
+    "why": "The scan prints '\"Folk blame chats\" (but it's not easy to get at)'. 'Folk blame chats' has exactly the letters of the answer, but the clue prints no word that signals an anagram.",
     "clue": "\"Folk blame chats\" (but it's DO easy to get at)",
-    "recheck": "the page scan is now shown"
+    "answer": "SMALLOFTHEBACK"
    }
   },
   {
@@ -657,14 +694,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "From whom some men their views",
+    "text": "From whom some men may get their views",
     "enumeration": "5"
    },
    "solution": "WIVES",
-   "annotationWithheld": {
-    "why": "Clue held as 'From whom some men their views': a verb is missing and 'views' rearranges to the answer with no anagram indicator",
-    "clue": "From whom some men their views",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "From whom some men may get their views",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may get",
+       "at": 19,
+       "note": "may get says that one thing can be obtained from another, so the letters can be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "views",
+       "at": 33
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Certain husbands borrow their opinions instead of forming their own.",
+     "walkthrough": "The whole clue is both the definition and the wordplay: a married man may take his opinions from her, and the word itself can be made from 'views'.",
+     "definitionFit": "A married man may pick up his opinions from the woman he married."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "get"
+    }
    }
   },
   {
@@ -764,9 +831,9 @@
    },
    "solution": "NEEDLESS",
    "annotationWithheld": {
-    "why": "Clue held as 'It is unnecessary here to send ee': the end 'to send ee' is garbled and no wordplay can be read",
+    "why": "The scan prints 'It is unnecessary here to send eels'. 'Send eels' has exactly the letters of the answer and 'unnecessary' defines it, but the clue prints no word that signals an anagram.",
     "clue": "It is unnecessary here to send ee",
-    "recheck": "the page scan is now shown"
+    "answer": "NEEDLESS"
    }
   },
   {
@@ -951,9 +1018,9 @@
    },
    "solution": "FACET",
    "annotationWithheld": {
-    "why": "Clue held as 'This makes acknowledgements debts merely comic': garbled, words missing, no wordplay for FACET can be read",
+    "why": "The scan prints 'This makes acknowledgements of debts merely comic'. Adding IOUS to the answer gives FACETIOUS, 'comic', but no word in the clue defines the answer itself.",
     "clue": "This makes acknowledgements debts merely comic",
-    "recheck": "the page scan is now shown"
+    "answer": "FACET"
    }
   },
   {
