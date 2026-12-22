@@ -46,7 +46,7 @@ def column(printed):
             if e["direction"] == way:
                 count = printed.get((e["number"], way), str(e["length"]))
                 out.append(f"{e['number']} Plain words about the {word} ({count})")
-    return "\\n".join(out)
+    return "\n".join(out)
 
 
 def run(text):
