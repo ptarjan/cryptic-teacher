@@ -17,6 +17,8 @@
 // with six or eight scripts at a time: medians over the six pushes 412bf104e67 to 24d72f2eb00, because one runner in
 // three is a third quicker than the rest (the same slice took 38 s on one and 69 on another).
 const COST = {
+  "tests/test_file_archive_org_puzzles.py 1/3": 56,
+  "tests/test_file_archive_org_puzzles.py 0/3": 47,
   "tests/test_edition_queue.py 3/8": 46,
   "tests/test_file_trove_puzzles.sh 0/3": 46,
   "tests/test_letter_facts.sh": 44,
@@ -24,6 +26,7 @@ const COST = {
   "tests/test_edition_queue.py 0/8": 42,
   "tests/test_edition_queue.py 4/8": 42,
   "tests/test_edition_queue.py 5/8": 42,
+  "tests/test_file_archive_org_puzzles.py 2/3": 42,
   "tests/test_durable.sh": 40,
   "tests/test_edition_queue.py 2/8": 40,
   "tests/test_scan_queue.py": 40,
@@ -32,9 +35,6 @@ const COST = {
   "tests/test_light_index.py": 37,
   "tests/test_corpus_queue.py": 36,
   "tests/test_edition_queue.py 1/8": 36,
-  "tests/test_file_archive_org_puzzles.py 0/3": 36,
-  "tests/test_file_archive_org_puzzles.py 1/3": 36,
-  "tests/test_file_archive_org_puzzles.py 2/3": 36,
   "tests/test_source_answer_wrong.py": 36,
   "tests/test_code_facts.py": 34,
   "tests/test_no_media_scans.py": 34,
