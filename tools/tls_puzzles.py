@@ -52,7 +52,7 @@ SERIES = "tls"
 CATEGORY = "TLS Crossword"
 CACHE = downloads.ROOT / "tls"
 GENERATOR = "tools/tls_puzzles.py"
-LISTING = ("https://www.the-tls.com/wp-json/wp/v2/tls_articles?article_category=95&per_page=3"
+LISTING = ("https://www.the-tls.com/wp-json/wp/v2/tls_articles?article_category=95&per_page=10"
            "&_fields=id,date,link,title,content")
 TITLE = re.compile(r"Crossword\s+(\d{3,5})\b")
 #: The article's one picture, whatever its file is called: 1621 was "Crossword-1621.png",
@@ -524,12 +524,21 @@ def latest(log=print):
     if not rows:
         log("the TLS crossword listing is empty")
         return 1
-    row = rows[0]
-    m = TITLE.search(html.unescape(row["title"]["rendered"]))
-    if not m:
-        log(f"no crossword number in the newest title {row['title']['rendered']!r}")
+    # A quiz or other holiday special can head the crossword category ("The TLS Winter Quiz 2026"): the
+    # newest crossword is the first numbered title.
+    row, n, others = None, None, []
+    for each in rows:
+        title = html.unescape(each["title"]["rendered"])
+        m = TITLE.search(title)
+        if m:
+            row, n = each, int(m.group(1))
+            break
+        others.append(title)
+    if others:
+        log(f"not a numbered crossword, passed over: {others}")
+    if row is None:
+        log("no crossword number in any title listed")
         return 1
-    n = int(m.group(1))
     if puzzle_path(SERIES, n).exists():
         log(f"up-to-date {series_meta.puzzle_id(SERIES, n)}")
         return 3
