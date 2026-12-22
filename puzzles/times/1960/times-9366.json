@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -169,14 +170,59 @@
    },
    "length": 6,
    "clue": {
-    "text": "Bella shoplift ? No, she's gone 'soft in the head",
+    "text": "Bella shoplift ? No, she's gone soft in the head",
     "enumeration": "6"
    },
    "solution": "PILFER",
-   "annotationWithheld": {
-    "why": "Bella shoplift ? No, she's gone 'soft in the head (6): the shoplift sense of PILFER is clear, but no reading of 'Bella' and 'soft in the head' builds the letters; the OCR text looks garbled",
-    "clue": "Bella shoplift ? No, she's gone 'soft in the head",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shoplift",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "No, she's gone",
+       "at": 17,
+       "note": "being gone means something has left, so one letter gives up its place to another"
+      },
+      {
+       "text": "in the head",
+       "at": 37,
+       "note": "the head of a word is its first letter, so that is where the change happens"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bella",
+       "at": 0,
+       "gives": "WILFER",
+       "note": "Bella Wilfer is the heroine of Dickens's Our Mutual Friend, known here by her surname"
+      },
+      {
+       "gives": "W"
+      },
+      {
+       "words": "soft",
+       "at": 32,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning soft"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether Bella steals from shops, and hears that she has merely lost her wits.",
+     "walkthrough": "Bella is a character in Dickens's Our Mutual Friend, and the solver has to supply her surname. 'Soft in the head' looks like an insult but is a literal instruction.",
+     "definitionFit": "To shoplift is to steal small things on the sly, which is petty thieving."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "soft"
+    }
    }
   },
   {

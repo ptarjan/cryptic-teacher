@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -331,10 +332,47 @@
     "enumeration": "4"
    },
    "solution": "NARK",
-   "annotationWithheld": {
-    "why": "Clue held as 'La, he's in Scotland': no parse gives the answer from these words, and the clue looks cut short (perhaps 'Scotland Yard'); no scan or reprint gives the rest.",
-    "clue": "La, he's in Scotland",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he",
+      "at": 4,
+      "note": "'he' stands for a man, here a police informer"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "'s",
+       "at": 6,
+       "note": "short for 'is': the two parts together are the place, so one part is what remains without the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in Scotland",
+       "at": 9,
+       "gives": "LANARK",
+       "note": "Lanark is a town in Scotland, south-east of Glasgow"
+      },
+      {
+       "words": "La",
+       "at": 0,
+       "gives": "LA",
+       "note": "these two letters are the start of the Scottish town"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone exclaims that a man has turned up north of the border.",
+     "walkthrough": "The clue is a small sum: 'La' and 'he' together make somewhere in Scotland. Find the town, take away its opening, and what is left is a man who informs to the police.",
+     "definitionFit": "British slang for a police informer, so he is a person the pronoun can stand for."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "La"
+    }
    }
   },
   {
@@ -560,10 +598,38 @@
     "enumeration": "5"
    },
    "solution": "RISCA",
-   "annotationWithheld": {
-    "why": "Clue held as 'Connect with Monmouthshire in making a Paris call': Risca is a Monmouthshire town, but no reading of 'making a Paris call' gives its letters, and no scan or reprint shows the clue otherwise.",
-    "clue": "Connect with Monmouthshire in making a Paris call .",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Connect with Monmouthshire",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in making",
+       "at": 27,
+       "note": "what goes into the making of something is found inside it, so look within the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a Paris call",
+       "at": 37
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is on the telephone to Monmouthshire while ringing Paris.",
+     "walkthrough": "'Connect' sounds like a telephone operator's word; it only says that the place belongs with Monmouthshire, a county in south-east Wales.",
+     "definitionFit": "A small town in the Ebbw valley, historically in the Welsh county of Monmouthshire, so it is connected with that county."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Connect"
+    }
    }
   },
   {
@@ -1186,14 +1252,37 @@
    },
    "length": 4,
    "clue": {
-    "text": "She was before'Eve",
+    "text": "She was before Eve",
     "enumeration": "4"
    },
-   "solution": "PAWN",
-   "annotationWithheld": {
-    "why": "Clue held as 'She was before Eve': no reading gives the answer from these words, and it may be garbled in the feed; no scan or reprint gives the clue otherwise.",
-    "clue": "She was before'Eve",
-    "recheck": "the page scan is now shown"
+   "solution": "DAWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She was before Eve",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She was before Eve",
+       "at": 0,
+       "note": "'Eve' is the evening as well as the first woman, and 'She' is a girl whose name is also an early part of the day"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman existed earlier than the first woman in the Bible.",
+     "walkthrough": "The capital in 'Eve' points to the Garden of Eden; read it as evening and look for a girl's name that comes earlier in the day.",
+     "definitionFit": "It is daybreak, which comes earlier than evening, and also a girl's name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Eve"
+    }
    }
   },
   {

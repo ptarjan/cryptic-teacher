@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -762,9 +763,9 @@
    },
    "solution": "SHARKS",
    "annotationWithheld": {
-    "why": "'What's in the steam-ship ? Just listen !' gives HARK inside SS, but no clue word defines the fish: the definition is missing",
+    "why": "The page prints 'What's in the steam-ship ? Just listen ! (6)', as held. HARK inside SS uses the whole clue, and no word defines SHARKS.",
     "clue": "What's in the steam-ship ?Just listen !",
-    "recheck": "the page scan is now shown"
+    "answer": "SHARKS"
    }
   },
   {
@@ -780,10 +781,29 @@
     "enumeration": "6"
    },
    "solution": "ALIGHT",
-   "annotationWithheld": {
-    "why": "'Burning, one could it without it' is garbled: a word is missing after 'could', so the second half cannot be read",
-    "clue": "Burning, one could it without it",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Burning",
+      "at": 0,
+      "meaning": "on fire, as a lit candle is"
+     },
+     {
+      "text": "one could it without it",
+      "at": 9,
+      "meaning": "the first 'it' is a verb, to get down from a horse or a bus; the second is the state of being on fire"
+     }
+    ],
+    "explanation": {
+     "surface": "Something in flames may or may not be needed.",
+     "walkthrough": "The clue prints no verb after 'could' on purpose: the first 'it' stands for the answer itself, used as a verb.",
+     "definitionFit": "Something on fire is described by the word, and a passenger could get down from a bus without being on fire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "it"
+    }
    }
   },
   {
