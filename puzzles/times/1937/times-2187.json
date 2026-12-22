@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -85,14 +86,36 @@
    },
    "length": 9,
    "clue": {
-    "text": "Should it come opera before or after the entrée?",
+    "text": "Should it come before or after the entrée?",
     "enumeration": "9"
    },
    "solution": "JELLYFISH",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Should it come opera before or after the entrée?', carries a stray word 'opera' (OCR garble from a neighbouring clue) that no parse can use; no scan or reprint to repair it",
-    "clue": "Should it come opera before or after the entrée?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Should it come before or after the entrée?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Should it come before or after the entrée?",
+       "at": 0,
+       "note": "one half of the name suggests a sweet course, the other a course served early in the meal"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In a formal dinner one half of the name would be served before the entrée and the other half after it, so its place on the menu is a puzzle.",
+     "definitionFit": "This sea creature's name joins a pudding with a course that is served before the meat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "entrée"
+    }
    }
   },
   {
@@ -187,14 +210,45 @@
    },
    "length": 7,
    "clue": {
-    "text": "The only gets his tail up when times he's in the cart",
+    "text": "The tumbler gets his tail up when he's in the cart",
     "enumeration": "7"
    },
    "solution": "TUMBREL",
-   "annotationWithheld": {
-    "why": "Clue as held, 'The only gets his tail up when times he's in the cart', is garbled by OCR (words missing, 'times' stray); no scan or reprint gives the original text",
-    "clue": "The only gets his tail up when times he's in the cart",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the cart",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "gets his tail up when he's in",
+       "at": 12,
+       "note": "a tail is the end part, and getting it up means that this last stretch is read backwards, upwards in a down entry"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tumbler",
+       "at": 4,
+       "gives": "TUMBLER",
+       "note": "the word itself is used; only its closing letters are disturbed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An acrobat, or a tumbler pigeon, becomes cheerful when riding in a cart.",
+     "walkthrough": "'Gets his tail up' looks like cheering up, but only the last three letters turn. The cart is the kind that took victims to the guillotine.",
+     "definitionFit": "It is a farm cart that tips, remembered for carrying prisoners to the guillotine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tail"
+    }
    }
   },
   {
@@ -287,7 +341,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "Its spirit was only revealed in times of in (the cart)",
+    "text": "Its spirit was only revealed in times of friction (two words)",
     "enumeration": "8,4",
     "separators": [
      {
@@ -297,10 +351,33 @@
     ]
    },
    "solution": "ALADDINSLAMP",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Its spirit was only revealed in times of in (the cart)', is garbled by OCR (fragments of other clues spliced in); no scan or reprint gives the original text",
-    "clue": "Its spirit was only revealed in times of in (the cart)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its spirit was only revealed in times of friction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its spirit was only revealed in times of friction",
+       "at": 0,
+       "note": "the spirit is a genie, and the friction is somebody rubbing the thing"
+      }
+     ]
+    },
+    "spelling": "ALADDIN'S LAMP",
+    "explanation": {
+     "walkthrough": "It sounds like courage shown during a quarrel, but the spirit is a genie from the Arabian Nights and friction is simple rubbing.",
+     "definitionFit": "In the tale from the Arabian Nights, a genie appears whenever this object is rubbed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "friction"
+    }
    }
   },
   {
@@ -488,9 +565,45 @@
     "enumeration": "5"
    },
    "solution": "AREAS",
-   "annotationWithheld": {
-    "why": "Clue as held, 'There's a reason for their getting on', hides the letters in 'a reason' but no clue word fairly defines the answer (regions); the parse cannot be confirmed",
-    "clue": "There's a reason for their getting on"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "There's",
+       "at": 0,
+       "note": "'there is' announces the longer string that results when the missing bit is supplied"
+      },
+      {
+       "text": "for their getting",
+       "at": 17,
+       "note": "they would be 'getting' the extra bit to reach the longer string, so that bit has to come off here"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a reason",
+       "at": 8,
+       "note": "these two words are taken as one run of letters"
+      },
+      {
+       "words": "on",
+       "at": 35,
+       "gives": "ON",
+       "note": "the word as it stands, the bit that is gained"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people have done well in life, and it can be explained.",
+     "walkthrough": "Read it literally: if 'they' get 'on', the result is 'a reason'. Nothing in the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "getting"
+    }
    }
   },
   {
@@ -682,14 +795,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "Toy for a child with plenty of push antagonistic to the and go",
+    "text": "Toy for a child with plenty of push and go",
     "enumeration": "7"
    },
    "solution": "SCOOTER",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Toy for a child with plenty of push antagonistic to the and go', is garbled by OCR (words lost after 'the'); no scan or reprint gives the original text",
-    "clue": "Toy for a child with plenty of push antagonistic to the and go",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Toy for a child with plenty of push and go",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Toy for a child with plenty of push and go",
+       "at": 0,
+       "note": "'push and go' usually means energy; here one foot pushes on the ground and the toy goes"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Push and go' is an idiom for energy and drive, but it also describes exactly how the toy is ridden.",
+     "definitionFit": "It is a two-wheeled plaything that a child rides by pushing one foot against the ground."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "push"
+    }
    }
   },
   {
@@ -701,14 +836,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "Paying it a that unpacks it is a matter of policy",
+    "text": "Paying it is a matter of policy",
     "enumeration": "7"
    },
    "solution": "PREMIUM",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Paying it a that unpacks it is a matter of policy', is garbled by OCR (a fragment of 1 across spliced in); no scan or reprint gives the original text",
-    "clue": "Paying it a that unpacks it is a matter of policy",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Paying it is a matter of policy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Paying it is a matter of policy",
+       "at": 0,
+       "note": "the policy is an insurance document, not a course of action"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'A matter of policy' sounds like a decision made on principle, but the policy is one bought from an insurance company.",
+     "definitionFit": "It is the regular sum paid to an insurer to keep a policy in force."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "policy"
+    }
    }
   },
   {
@@ -767,14 +924,34 @@
    },
    "length": 5,
    "clue": {
-    "text": "\"You jig, you — and you lisp, and name God's creatures\" (Shake anag)",
+    "text": "\"You jig, you —, and you lisp, and nick-name God's creatures\" (Shakespeare)",
     "enumeration": "5"
    },
    "solution": "AMBLE",
-   "annotationWithheld": {
-    "why": "Clue as held, a Hamlet quotation followed by '(Shake anag)', is garbled by OCR; the word 'nickname' and the source are cut, so the clue as held is not sound",
-    "clue": "\"You jig, you — and you lisp, and name God's creatures\" (Shake anag)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"You jig, you —, and you lisp, and nick-name God's creatures\" (Shakespeare)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"You jig, you —, and you lisp, and nick-name God's creatures\" (Shakespeare)",
+       "at": 0,
+       "note": "Hamlet scolds Ophelia for women's affected ways; the gap is a verb for a way of walking"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A quotation to complete, from the scene in Hamlet where he tells Ophelia to go to a nunnery.",
+     "definitionFit": "Hamlet complains of an affected, leisurely way of walking, listed between dancing and lisping."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
