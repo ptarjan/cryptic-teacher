@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -234,10 +235,38 @@
     "enumeration": "8"
    },
    "solution": "REPASSED",
-   "annotationWithheld": {
-    "why": "'Faded in red (8)': PASSE inside RED gives the letters, but no word is left to define REPASSED; the OCR clue seems cut short.",
-    "clue": "Faded in red",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in says that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "red",
+       "at": 9
+      },
+      {
+       "words": "Faded",
+       "at": 0,
+       "gives": "PASSE",
+       "note": "passé, borrowed from French, means past its best or out of date"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something red has lost its colour.",
+     "walkthrough": "No word defines the answer, which means 'went by again'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Faded"
+    }
    }
   },
   {
@@ -771,10 +800,55 @@
     "enumeration": "8"
    },
    "solution": "FLORISTS",
-   "annotationWithheld": {
-    "why": "'There is much of tradition in their closed hands (8)': LOR(e) inside FISTS gives the letters, but no word defines FLORISTS; the OCR clue seems cut or garbled.",
-    "clue": "There is much of tradition in their closed hands",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "note": "in says that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "their closed hands",
+       "at": 30,
+       "gives": "FISTS",
+       "note": "hands clenched shut are fists"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "There is much of",
+         "at": 0,
+         "note": "much of a thing is most of it but not all, so the last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tradition",
+         "at": 17,
+         "gives": "LORE",
+         "note": "lore is the body of knowledge and custom handed down through generations"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people keep a tight hold on old customs.",
+     "walkthrough": "No word defines the answer, the people who sell bouquets."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "closed"
+    }
    }
   },
   {

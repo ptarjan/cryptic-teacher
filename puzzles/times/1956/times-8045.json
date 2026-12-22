@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -694,14 +695,55 @@
    },
    "length": 9,
    "clue": {
-    "text": "United. Nations Organization very quietly performs in disguise",
+    "text": "United Nations Organization very quietly performs in disguise",
     "enumeration": "9"
    },
    "solution": "UNOPPOSED",
-   "annotationWithheld": {
-    "why": "Clue as held, 'United. Nations Organization very quietly performs in disguise', gives UNO + PP + an anagram of DOES but no word is left to define the answer; the definition appears lost in OCR",
-    "clue": "United. Nations Organization very quietly performs in disguise",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "United Nations Organization",
+       "at": 0,
+       "gives": "UNO",
+       "note": "UNO was the usual abbreviation for the United Nations in the 1950s"
+      },
+      {
+       "words": "very quietly",
+       "at": 28,
+       "gives": "PP",
+       "note": "pp, for pianissimo, is the musical instruction to play very softly"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "in disguise",
+         "at": 50,
+         "note": "a disguise changes how something looks, so the letters take on a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "performs",
+         "at": 41,
+         "gives": "DOES",
+         "note": "to perform an act is to do it, so she performs means she does"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The UN acts secretly, under cover and without a sound.",
+     "walkthrough": "No word defines the answer, which describes a candidate with no rival. The letters to rearrange are not printed: 'performs' needs a synonym first."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "performs"
+    }
    }
   },
   {

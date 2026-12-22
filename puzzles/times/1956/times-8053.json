@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -312,10 +313,33 @@
     "enumeration": "4"
    },
    "solution": "NASH",
-   "annotationWithheld": {
-    "why": "'Part of Diana's hunting robe' hides NASH, but 'robe' does not define NASH; the definition (perhaps 'beau', for Beau Nash) appears misread and no print confirms it",
-    "clue": "Part of Diana's hunting robe",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Part of",
+       "at": 0,
+       "note": "part of says that only a section of the words that follow is wanted, a run of letters in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Diana's hunting robe",
+       "at": 8,
+       "gives": "NASH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of the goddess Diana's costume for the chase.",
+     "walkthrough": "No word defines the answer: 'robe' looks like a definition but is only the end of the phrase being searched. Beau Nash ran fashionable society in eighteenth-century Bath."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "robe"
+    }
    }
   },
   {
@@ -1074,13 +1098,54 @@
    },
    "length": 6,
    "clue": {
-    "text": "Sum up: before the end of the verdict",
+    "text": "Sum up before the end of the verdict",
     "enumeration": "6"
    },
    "solution": "ADDICT",
-   "annotationWithheld": {
-    "why": "'Sum up: before the end of the verdict' gives ADD + ICT, but no clue word defines ADDICT, and no reprint shows the missing definition",
-    "clue": "Sum up: before the end of the verdict"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 7,
+       "note": "before says that the piece just named goes ahead of the next one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sum up",
+       "at": 0,
+       "gives": "ADD",
+       "note": "to find a total, figures are put together"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "the end of",
+         "at": 14,
+         "note": "the end is the closing part of something, here a run of several letters rather than only the final one"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the verdict",
+         "at": 25
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A judge should review the case while the jury is still deciding.",
+     "walkthrough": "No word defines the answer, a person hooked on a drug. 'Sum up' suggests a judge addressing a jury, but it is plain arithmetic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sum"
+    }
    }
   },
   {
@@ -1138,9 +1203,52 @@
     "enumeration": "4"
    },
    "solution": "KNIT",
-   "annotationWithheld": {
-    "why": "'A tinker returns here without hesitation': TINKER less ER, reversed, gives KNIT, but no clue word defines KNIT",
-    "clue": "A tinker returns here without hesitation"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returns here",
+       "at": 9,
+       "note": "to return is to come back, so the letters are read in the opposite direction"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 22,
+         "note": "without means lacking, so some letters have to be taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A tinker",
+         "at": 0,
+         "gives": "TINKER",
+         "note": "the travelling mender of pots, spelt as printed, with the article adding no letter"
+        },
+        {
+         "words": "hesitation",
+         "at": 30,
+         "gives": "ER",
+         "note": "er is the sound of a speaker pausing for thought"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mender of pots comes straight back to this place.",
+     "walkthrough": "No word defines the answer, which means made with wool and needles. The pause is taken away first, and what is left is then turned round."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hesitation"
+    }
    }
   },
   {

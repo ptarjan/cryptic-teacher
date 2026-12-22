@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -34,10 +35,34 @@
     "enumeration": "6"
    },
    "solution": "GIBLET",
-   "annotationWithheld": {
-    "why": "'Someone is paying rent for the Rock' gives GIB (the Rock, Gibraltar) + LET (paying rent for), but no clue word defines a giblet; the definition seems lost in the OCR feed",
-    "clue": "Someone is paying rent for the Rock",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the Rock",
+       "at": 27,
+       "gives": "GIB",
+       "note": "the Rock is Gibraltar, and this is its familiar short name"
+      },
+      {
+       "words": "Someone is paying rent for",
+       "at": 0,
+       "gives": "LET",
+       "note": "a property that a tenant pays for has been leased out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tenant is handing over money to lease Gibraltar.",
+     "walkthrough": "No word defines the answer, a piece of a fowl's edible innards. The Rock is Gibraltar, the British territory at the southern tip of Spain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Rock"
+    }
    }
   },
   {
@@ -1142,14 +1167,42 @@
    },
    "length": 5,
    "clue": {
-    "text": "Met Oscar 'emerging from the sea in France",
+    "text": "Met Oscar emerging from the sea in France",
     "enumeration": "5"
    },
    "solution": "TOSCA",
-   "annotationWithheld": {
-    "why": "Held as \"Met Oscar 'emerging from the sea in France\": TOSCA is hidden in 'Met Oscar', but nothing in 'the sea in France' defines the opera, so the clue looks garbled in the OCR feed",
-    "clue": "Met Oscar 'emerging from the sea in France",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "emerging from",
+       "at": 10,
+       "note": "emerging from means coming out of something, so what surrounds and separates is stripped away to leave the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Met Oscar",
+       "at": 0
+      },
+      {
+       "words": "the sea in France",
+       "at": 24,
+       "gives": "MER",
+       "note": "mer is the French word for sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody ran into Oscar as he came out of the water on a French beach.",
+     "walkthrough": "No word defines the answer, an opera by Puccini. The letters to remove are not next to each other: two stand at the front and one at the back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Met"
+    }
    }
   },
   {
