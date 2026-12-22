@@ -1,6 +1,8 @@
 # A measurement on a runner, by hand: runs the shell script given to it in a checkout with
 # the deploy's git store, and judges and saves nothing. For timing a step, or trying one before it
 # goes into tests.yml (tools/ci_lab.sh sends the script).
+# The script has the network, which the test jobs do not (.github/offline.sh): an index built here takes the live
+# site's news stamps, and tests/test_push_hold.js is red for that alone.
 # Only someone who can push here can start it, and its token can only read.
 name: CI lab
 
