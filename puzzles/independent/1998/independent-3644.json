@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -926,10 +927,33 @@
     "enumeration": "7"
    },
    "solution": "OUTRAGE",
-   "annotationWithheld": {
-    "why": "Clue as held 'Could be gear's a shocker' (7): GEAR's anagram gives RAGE, but nothing in the clue supplies OUT, so the clue looks garbled; no scan or reprint found.",
-    "clue": "Could be gear's a shocker",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a shocker",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "reverse",
+     "reading": "OUT + RAGE",
+     "parts": [
+      {
+       "words": "Could be gear",
+       "at": 0,
+       "note": "work backwards: these words describe what you would get by following an instruction to scramble RAGE, with OUT as the signal to do it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some piece of equipment or clothing may turn out to be a real horror.",
+     "walkthrough": "The answer is itself a little cryptic clue: its first three letters tell you to disturb the remaining four, and 'gear' is a possible result.",
+     "definitionFit": "Something that shocks and scandalises people, such as an atrocity, is both of these."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gear"
+    }
    }
   },
   {
@@ -1182,7 +1206,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Showing disapproval of get dry gin mixed",
+    "text": "Showing disapproval of Archbishop taking time to get dry gin mixed",
     "enumeration": "3-7",
     "separators": [
      {
@@ -1192,10 +1216,79 @@
     ]
    },
    "solution": "TUTTUTTING",
-   "annotationWithheld": {
-    "why": "Clue as held 'Showing disapproval of get dry gin mixed' (3-7): the letters of GET DRY GIN cannot be rearranged to give TUT-TUTTING and no other parse reaches it; the clue looks garbled by OCR and no reprint was found.",
-    "clue": "Showing disapproval of get dry gin mixed",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Showing disapproval of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to get",
+       "at": 46,
+       "note": "getting something means acquiring it, so more letters are added on at the end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "taking",
+         "at": 34,
+         "note": "taking something in means holding it, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Archbishop",
+         "at": 23,
+         "gives": "TUTU",
+         "note": "Desmond Tutu was the Anglican Archbishop of Cape Town"
+        },
+        {
+         "words": "time",
+         "at": 41,
+         "gives": "T"
+        }
+       ]
+      },
+      {
+       "words": "dry",
+       "at": 53,
+       "gives": "TT",
+       "note": "TT is short for teetotal, never drinking alcohol"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixed",
+         "at": 61,
+         "note": "mixed means stirred up, so the letters change their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gin",
+         "at": 57
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone frowns on a senior churchman who finds a moment to have a stiff drink blended.",
+     "walkthrough": "'Dry gin' is a drink on the surface; split it, and 'dry' describes a person who would refuse one.",
+     "definitionFit": "Clicking the tongue at someone is a way of expressing that you think they have behaved badly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dry"
+    }
    }
   },
   {
@@ -1218,9 +1311,9 @@
    },
    "solution": "USEUP",
    "annotationWithheld": {
-    "why": "Clue as held 'Finish off English-speaking Union?' (3,2): 'Finish off' defines it, but no reading of 'English-speaking Union?' builds USEUP; the clue looks garbled and no reprint was found.",
+    "why": "The scan prints exactly 'Finish off English-speaking Union? (3,2)'. 'Finish off' defines the answer, but 'English-speaking Union?' does not account for its letters: 'Union' can give US and 'English' E, but in the wrong order and with nothing sound for the last two letters.",
     "clue": "Finish off English-speaking Union?",
-    "recheck": "the page scan is now shown"
+    "answer": "USEUP"
    }
   },
   {

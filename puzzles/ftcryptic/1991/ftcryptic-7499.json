@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -379,10 +380,58 @@
     "enumeration": "5"
    },
    "solution": "SHRUB",
-   "annotationWithheld": {
-    "why": "Plant vehicle goes back round holiday route: SUB (bus going back) round HR, but nothing in 'holiday route' gives HR; likely an OCR or print error",
-    "clue": "Plant vehicle goes back round holiday route",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 24,
+       "note": "round means surrounding, so one piece goes outside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "goes back",
+         "at": 14,
+         "note": "going back means travelling the other way, so the word is read from its far end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "vehicle",
+         "at": 6,
+         "gives": "BUS",
+         "note": "a bus is a public road vehicle"
+        }
+       ]
+      },
+      {
+       "words": "holiday route",
+       "at": 30,
+       "gives": "HR",
+       "note": "HR stands for holiday route, as marked on British road signs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some factory lorry heads home along the roads that tourists take.",
+     "walkthrough": "'Plant vehicle' suggests a digger or a works lorry; split it, and the plant grows in a garden.",
+     "definitionFit": "A woody bush is one kind of plant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Plant"
+    }
    }
   },
   {

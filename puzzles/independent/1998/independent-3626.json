@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1195,10 +1196,51 @@
     "enumeration": "5"
    },
    "solution": "TASTE",
-   "annotationWithheld": {
-    "why": "'Discrimination set square in gallery' (5), TASTE: TATE (gallery) needs S inside, and no clue word gives S as printed; the OCR has likely garbled the clue and no source gives the original",
-    "clue": "Discrimination set square in gallery",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Discrimination",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "set",
+       "at": 15,
+       "note": "to set something is to put it in place, here within something else"
+      },
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in says that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gallery",
+       "at": 29,
+       "gives": "TATE",
+       "note": "the Tate is a London art gallery"
+      },
+      {
+       "words": "square",
+       "at": 19,
+       "gives": "S",
+       "note": "S is an abbreviation for square, as in RMS, root mean square"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Unfair treatment is laid out fairly and squarely in an art gallery.",
+     "walkthrough": "'Set square' is a drawing instrument on the surface; split it, and 'set' only says where the other word's letter goes.",
+     "definitionFit": "Someone of discrimination judges finely what is good and what is not, in art or in food."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Discrimination"
+    }
    }
   },
   {
