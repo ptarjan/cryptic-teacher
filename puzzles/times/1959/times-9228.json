@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -391,10 +392,32 @@
     "enumeration": "5"
    },
    "solution": "EARLY",
-   "annotationWithheld": {
-    "why": "Clue as held, 'A lyre requires tuning', anagrams A LYRE to EARLY but has no defining word for EARLY; a definition appears lost in OCR.",
-    "clue": "A lyre requires tuning",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "requires tuning",
+       "at": 7,
+       "note": "tuning is adjustment, so the letters need to be put into a different arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A lyre",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient stringed instrument has gone out of tune.",
+     "walkthrough": "The clue has no definition: every word is wordplay. The word to find means before the expected time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tuning"
+    }
    }
   },
   {
@@ -1264,10 +1287,41 @@
     "enumeration": "7"
    },
    "solution": "MASSAGE",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Moke intrudes upon a wise man', gives ASS inside MAGE but has no defining word for MASSAGE; a definition appears lost in OCR.",
-    "clue": "Moke intrudes upon a wise man",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "intrudes upon",
+       "at": 5,
+       "note": "to intrude is to push in, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a wise man",
+       "at": 19,
+       "gives": "MAGE",
+       "note": "a mage is a magician or a man of learning"
+      },
+      {
+       "words": "Moke",
+       "at": 0,
+       "gives": "ASS",
+       "note": "moke is British slang for a donkey, that is, an ass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A donkey barges in on a sage.",
+     "walkthrough": "The clue has no definition: every word is wordplay. The word to find is a treatment for tired muscles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Moke"
+    }
    }
   },
   {
@@ -1326,14 +1380,56 @@
    },
    "length": 8,
    "clue": {
-    "text": "Everyone takes, a turn 'in the cricket ground",
+    "text": "Everyone takes a turn in the cricket ground",
     "enumeration": "8"
    },
    "solution": "LOLLARDS",
-   "annotationWithheld": {
-    "why": "Clue as held, \"Everyone takes, a turn 'in the cricket ground\", gives ALL reversed inside LORDS but has no defining word for LOLLARDS; punctuation garbled and a definition appears lost in OCR.",
-    "clue": "Everyone takes, a turn 'in the cricket ground",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the cricket ground",
+       "at": 25,
+       "gives": "LORDS",
+       "note": "Lord's, in London, is the most famous cricket ground in England; its apostrophe is dropped"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "takes a turn",
+         "at": 9,
+         "note": "to take a turn is to turn round, so the piece reads backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Everyone",
+         "at": 0,
+         "gives": "ALL",
+         "note": "everyone means all of the people"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "All the spectators have a go at batting on the pitch.",
+     "walkthrough": "The clue has no definition: every word is wordplay. The word to find names the followers of the medieval reformer John Wyclif."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
    }
   },
   {

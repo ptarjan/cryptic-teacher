@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1153,10 +1154,70 @@
     "enumeration": "6"
    },
    "solution": "ERASER",
-   "annotationWithheld": {
-    "why": "Clue 'Game over as bridge player finally secures a rubber' reads ER+AS+E+R, but no standard sense makes 'Game' give RE to reverse; the clue may be misread (OCR) and no reprint or blog was found.",
-    "clue": "Game over as bridge player finally secures a rubber",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rubber",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "secures",
+       "at": 35,
+       "note": "to secure something is to hold it fast, so one piece is kept inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 27,
+         "note": "finally points to what comes at the end, so take the closing letter of each word in the run"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Game",
+         "at": 0
+        },
+        {
+         "words": "over",
+         "at": 5
+        },
+        {
+         "words": "as",
+         "at": 10
+        },
+        {
+         "words": "bridge",
+         "at": 13
+        },
+        {
+         "words": "player",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 43
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bridge partnership clinches the last game it needs to win the rubber.",
+     "walkthrough": "'Finally' looks back over all five words before it, not just 'player'. In bridge a rubber is the best of three games, which is why the surface runs so smoothly.",
+     "definitionFit": "In British English a rubber is the small block used for removing pencil marks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rubber"
+    }
    }
   },
   {

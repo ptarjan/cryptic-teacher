@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -578,14 +579,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "Little fellow has to cut",
+    "text": "Little fellow has to cut down going round the pub",
     "enumeration": "6"
    },
    "solution": "MINNOW",
-   "annotationWithheld": {
-    "why": "'Little fellow has to cut' as held: MOW (cut) holding INN would give MINNOW, but no word supplies INN, so the clue seems cut short or misread",
-    "clue": "Little fellow has to cut",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Little fellow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "going round",
+       "at": 30,
+       "note": "going round means surrounding, so one piece encloses the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to cut down",
+       "at": 18,
+       "gives": "MOW",
+       "note": "to mow is to cut down grass or corn"
+      },
+      {
+       "words": "the pub",
+       "at": 42,
+       "gives": "INN",
+       "note": "an inn is a pub"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small chap must drink less on his tour of the local bars.",
+     "walkthrough": "'Cut down' suggests drinking less, but here it is what a scythe does. The definition is loose: the little fellow is a fish.",
+     "definitionFit": "The word names a tiny freshwater fish, and by extension any small or insignificant person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fellow"
+    }
    }
   },
   {

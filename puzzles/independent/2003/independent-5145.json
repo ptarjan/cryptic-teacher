@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -509,15 +510,65 @@
    },
    "length": 5,
    "clue": {
-    "text": "Apply in message to get hesitation",
+    "text": "Apply in message to get time off without hesitation",
     "enumeration": "5"
    },
    "solution": "EXERT",
-   "annotationWithheld": {
-    "why": "Apply in message to get hesitation (5): ER inside TEXT (message) gives TEXERT, one T too many for EXERT, and no word of the clue as held removes the first T; probably a word was lost or misread in OCR, no scan exists and a web search found no other print",
-    "clue": "Apply in message to get hesitation",
-    "answer": "EXERT",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Apply",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 33,
+       "note": "without has the old sense of outside, so one piece stands outside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "off",
+         "at": 29,
+         "note": "off means removed, so something is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "message",
+         "at": 9,
+         "gives": "TEXT",
+         "note": "a text is a message sent by phone"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      },
+      {
+       "words": "hesitation",
+       "at": 41,
+       "gives": "ER",
+       "note": "er is the sound of a speaker hesitating"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Staff should send a message to request leave, and not dither about it.",
+     "walkthrough": "'Without' does not mean lacking here: it is the opposite of 'within', as in 'without the city walls'.",
+     "definitionFit": "Both mean to bring effort or influence to bear, as in putting pressure on someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
