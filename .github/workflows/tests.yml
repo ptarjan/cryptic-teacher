@@ -502,7 +502,6 @@ jobs:
         env:
           SHA: ${{ github.sha }}
           SHARD: ${{ matrix.shard }}
-          SHARDS: ${{ strategy.job-total }}
           CB_PATH: |-   # of the facts; each other restore names its own
             ~/.cache/cryptic-teacher/code_reach/files
             ~/.cache/cryptic-teacher/solved
@@ -519,12 +518,13 @@ jobs:
           # What the scripts ask of each tools/ file (tools/code_facts.py), by its bytes: the deploy's store,
           # restored with the rows, holds only the modules a build reaches, and each queue process parsed the rest.
           # And the grid solver's answers to the grids the tests give it every time (tests/_solved.py).
-          # Each shard saves its own and reads them all (a few MB each, one after the other: they share files):
-          # a script dealt to another shard finds the answers it left on the last one. Every answer is named by
-          # all it depends on, so one it cannot use is only not found.
+          # Each shard saves all it holds, what it restored and its own news, so the newest save of any shard
+          # has nearly all there is, and the shard's own last one the rest of what its scripts ask. (All nine,
+          # one after the other, took 4-11 s of every shard's start.) Not side by side: they share files.
+          # Every answer is named by all it depends on, so one it cannot use is only not found.
           bash tools/bg_job.sh start restore-facts bash -c '
-            for ((s = 0; s < SHARDS; s++)); do
-              CB_KEY="test-facts-$s-$SHA" CB_RESTORE_KEYS="test-facts-$s-" bash tools/cache_bg.sh run restore "facts$s" ||
+            for s in "$SHARD-" ""; do
+              CB_KEY="test-facts-$s$SHA" CB_RESTORE_KEYS="test-facts-$s" bash tools/cache_bg.sh run restore "facts$s" ||
                 echo "::warning title=Cache restore failed::facts$s: carrying on without"
             done'
           echo "ACTIONS_RUNTIME_TOKEN=" >> "$GITHUB_ENV"

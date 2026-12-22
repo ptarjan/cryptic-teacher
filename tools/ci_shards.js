@@ -191,9 +191,10 @@ function lateSet() {
 // unpacking the shims and building it took each of ten runners about a minute of its cores and disk,
 // beside the scripts, for a fifth of the scripts' work.
 const LATE_SHARDS = 3;
-// Script seconds the index build costs a shard, its waiting too: the shard's step times four, less its scripts
-// (medians over the same five runs: 71 on the ten Arm shards, 131 on shard 0's x64).
-const INDEX_COST = [131, 71];
+// Script seconds the index build costs a shard, its waiting too: 5.8 script seconds go by in each second of a
+// shard that builds none (six at a time), so this is its seconds times that, less its scripts' (run
+// 51108021755: 156 and 112 on the two Arm shards, 180 on shard 0's x64).
+const INDEX_COST = [180, 134];
 
 // The scripts that drive a real Chrome (tools/mobile_browser.js). The Arm runners have none, so these
 // go to shard 0, the one tests.yml keeps on an x64 runner; its scripts take SLOW times as long, four at a time on either.
