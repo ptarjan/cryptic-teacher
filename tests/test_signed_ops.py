@@ -45,7 +45,7 @@ class SignedOps(unittest.TestCase):
         self.assertEqual(V.unindicated_ops(bare("no word signals the shuffle", gives="MYRIAD")), 1)
         inside = {"op": "charade", "parts": [said, {"words": "king", "gives": "R"}]}
         self.assertEqual(V.unindicated_ops(inside), 1)
-        for date, want in (("1952-01-01", 0), ("1959-12-31", 0), ("1960-01-01", 1), (None, 1)):
+        for date, want in (("1952-01-01", 0), ("1969-12-31", 0), ("1970-01-01", 1), (None, 1)):
             errors = []
             style = style_profile.of({"id": "times-1", "date": date})
             style_profile.emit(style, "anagram.unsignalled", errors, [], ops.check_unsignalled_anagram,

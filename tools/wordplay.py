@@ -27,7 +27,8 @@ Grammar
                           exceptions, each said in the leaf's note: a word that itself
                           means "in X" ("tinned" is in a CAN) is a bare ins([tinned]CAN, x),
                           note "tinned means in a can" ('in', then the letters the leaf
-                          gives: [shipped]SS is "shipped means in an SS"); and in Times puzzles to 1959 only,
+                          gives: [shipped]SS is "shipped means in an SS"); and, only in these sources and years
+                          UNSIGNALLED_SPANS
                           where every other clue word is the definition or a link, a bare
                           ana([the fodder]) for the whole answer, note "no word signals the
                           shuffle; setters of the day left that out" ("Dry aim of many" MYRIAD).

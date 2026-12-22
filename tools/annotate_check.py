@@ -497,6 +497,8 @@ def write_view(path):
     refused = {f: style_profile.NO_DEFINITION_WAYS_OUT[f] for f in style_profile.CLUE_FLAGS if f not in allowed}
     if refused:
         view["flagsRefused"] = refused
+    if style_profile.of(puzzle).level("anagram.unsignalled") != "error":
+        view["unsignalledAnagrams"] = style_profile.UNSIGNALLED_VIEW    # annotate_prompt.md: no key, not allowed
     started = current_view(path)
     only = None if started is not None and "annotateOnly" not in started else \
         to_write(puzzle, (started or {}).get("annotateOnly"))

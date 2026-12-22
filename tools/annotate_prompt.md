@@ -113,9 +113,9 @@ that is your `surface`, your `joke`. A patch (Working here) names its fields.
   and `del` names its own word (a container's "in", "outside", "circling"; a hidden word's
   "in" or its "'s" for "has"), so write `ins<in>`, not a bare `ins`. `ana`, `rev` and `sound` need
   theirs as much: a bare one is refused (noIndicator), and an old clue may print none ("Daily woman"
-  for LYDIA). Look for the word before the first check; where the clue truly has none, a Times puzzle to
-  1959 files the bare `ana` with a note that says so (the grammar, at "Every op but +"), and any
-  other clue is `withheld`, in the first write. Copy clue words
+  for LYDIA). Look for the word before the first check; where the clue truly has none, a puzzle whose
+  file has `unsignalledAnagrams` files the bare `ana` with a note that says so (the grammar, at "Every
+  op but +"), and any other clue is `withheld`, in the first write. Copy clue words
   exactly (never the letters a piece gives, `[10]IO`: quote the clue's own words, `[To]IO`,
   and put a scan misprint in `printedClue`); `[in#2]` is the second "in". One phrase giving two pieces is quoted twice:
   `[Two bitters]COLD + [Two bitters#2]RAW`; bare letters are only the preamble's (or a
@@ -461,7 +461,9 @@ Generated from tools/wordplay.py, the parser `wp` must satisfy; do not read it t
                           exceptions, each said in the leaf's note: a word that itself
                           means "in X" ("tinned" is in a CAN) is a bare ins([tinned]CAN, x),
                           note "tinned means in a can" ('in', then the letters the leaf
-                          gives: [shipped]SS is "shipped means in an SS"); and in Times puzzles to 1959 only,
+                          gives: [shipped]SS is "shipped means in an SS"); and, only in these sources and years
+                          (Financial Times 1966-1971; Listener 1940-1950; Nation 1944-1959; Sunday
+                          Times 1948-1959; Times 1930-1959; Times 1960-1969),
                           where every other clue word is the definition or a link, a bare
                           ana([the fodder]) for the whole answer, note "no word signals the
                           shuffle; setters of the day left that out" ("Dry aim of many" MYRIAD).

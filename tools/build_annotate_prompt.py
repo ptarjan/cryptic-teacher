@@ -24,6 +24,7 @@ import sys
 from pathlib import Path
 import annotate_rows
 import annotation
+import style_profile
 import wordplay
 from fetch_puzzle import read_puzzle_file, resolve_puzzle
 from groups import entry_id
@@ -46,7 +47,13 @@ def grammar():
     import textwrap
     doc = wordplay.__doc__
     body = doc.split("Grammar\n-------\n", 1)[1].split("\nUnchecked nodes", 1)[0]
-    return textwrap.dedent(body).rstrip("\n").splitlines()
+    lines = textwrap.dedent(body).rstrip("\n").splitlines()
+    # The sources that may file an anagram with no signal are the style profiles', never typed here.
+    at = next(i for i, line in enumerate(lines) if line.strip() == "UNSIGNALLED_SPANS")
+    indent = lines[at][:-len(lines[at].lstrip())]
+    lines[at:at + 1] = textwrap.wrap(f"({style_profile.unsignalled_spans()}),", 100,
+                                     initial_indent=indent, subsequent_indent=indent)
+    return lines
 
 
 def examples():

@@ -13,6 +13,7 @@ from pathlib import Path
 
 import _path  # puts tools/ on sys.path
 import annotation
+import build_annotate_prompt
 import series as series_meta
 import shape_queue
 import style_profile as S
@@ -291,6 +292,24 @@ check("a refused flag on a queued clue is a warning, not an error", e == [] and 
 # Step 4 (docs 4.7): the authored-only gates reach published puzzles ----------------------------
 check("link.vocabulary is an error for every source (published clues go through the linkVocab shape rule)",
       times("1990-01-01").level("link.vocabulary") == "error" and S.of({"id": "azed-1"}).level("link.vocabulary") == "error")
+# Unsignalled anagrams: the Sunday Times span, and the prompt naming exactly the profiles' sources and years.
+def unsignalled(series, date):
+    return S.of({"id": f"{series}-1", "date": date}).level("anagram.unsignalled")
+
+
+check("Sunday Times 1948-1959 may file an unsignalled anagram",
+      [unsignalled("sundaytimes", d) for d in ("1948-01-01", "1952-11-09", "1959-12-31")] == ["allow"] * 3)
+check("Sunday Times just outside the span is refused",
+      [unsignalled("sundaytimes", d) for d in ("1947-12-31", "1960-01-01")] == ["error"] * 2)
+spans = [b["label"] for b in BANDS if "anagram.unsignalled" in (b.get("relax") or {})]
+check("each allowing band's label gives its own years", all(
+    b["label"].endswith(f"{b['from'][:4]}-{b['to'][:4]}") for b in BANDS if b["label"] in spans))
+grammar = " ".join(line.strip() for line in build_annotate_prompt.grammar())
+check("the prompt's grammar names exactly the profiles' sources and years",
+      f"({S.unsignalled_spans()})," in grammar and sorted(S.unsignalled_spans().split("; ")) == sorted(spans))
+check("annotate_prompt.md carries that grammar",
+      "\n".join(build_annotate_prompt.grammar()) in build_annotate_prompt.PROMPT.read_text(encoding="utf-8"))
+
 check("the anagram adjacency rules are shape rules no source relaxes",
       all(S.of({"id": f"{s}-1", "date": "2000-01-01", "preamble": "x"}).level(r) == "error"
           for s in ("times", "azed", "genius", "listener", "mephisto", "cryptic", "telegraph")

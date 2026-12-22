@@ -29,6 +29,10 @@ import series as series_meta
 
 DATA = Path(__file__).resolve().parent / "data" / "style_profiles.json"
 
+#: What the run's view of a puzzle says where its profile relaxes anagram.unsignalled.
+UNSIGNALLED_VIEW = ("this source's setters printed some whole-answer anagrams with no signal word: where a clue "
+                    "truly has none, file the bare ana() with its note (the grammar, at 'Every op but +')")
+
 #: Per-clue flags a profile may allow or refuse (a subset of annotation.MODEL_PASS). definedByPreamble is
 #: none of them: the puzzle's own preamble allows it, clue by clue (preamble_grants).
 CLUE_FLAGS = ("wordplayOnly",)
@@ -156,6 +160,13 @@ def resolve(series, date, preamble):
     return Profile(ids=tuple(b["id"] for b in hit), relax=tuple(sorted(relax.items())), flags=flags,
                    describe=tuple(d for b in hit for d in ([b["describe"]] if b.get("describe") else [])),
                    labels=tuple(b["label"] for b in hit if b.get("label")))
+
+
+def unsignalled_spans():
+    """The sources and years whose setters printed anagrams with no signal, as the annotate prompt names them:
+    the labels of the bands that relax anagram.unsignalled."""
+    return "; ".join(b["label"] for b in sorted(bands(), key=lambda b: (b.get("series"), b.get("from") or ""))
+                     if "anagram.unsignalled" in (b.get("relax") or {}))
 
 
 def series_of_id(pid):

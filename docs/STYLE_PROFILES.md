@@ -268,6 +268,7 @@ Sources: `.failed_inputs.json` (1,276 annotate rows), `~/.cache/annotate_cost_le
 | Times 1930-1949 | no separate definition (wordplay-only clue) | wpOnly 11.6% / 10.6% vs 0.0% from 1950 |
 | Times 1930-1959 (end uncertain: 1960s residual 0.1%) | "(anag.)" label stands for the indicator | label 3.6 / 3.1 / 2.1% then 0.1% |
 | Times 1930-1959 | a whole-answer anagram with no signal ("Dry aim of many" MYRIAD); `anagram.unsignalled`, filed bare with a fodder note that says so | some 3,100 withheld clues give this as the reason (text match on the reasons, 12-22, approximate); stored hints showed none only because the check refused them |
+| Times 1960-1969, Sunday Times 1948-1959, Financial Times 1966-1971, Nation 1944-1959, Listener 1940-1950 | the same unsignalled anagram; `anagram.unsignalled` | 2.4a |
 | Listener 1930s, Telegraph 1940s | same label | 2.2%, 1.8% (small n; annotation sparse) |
 | Genius (all); Listener and Azed puzzles WITH a preamble | indicators removed or replaced by the device; definition may be the preamble's | noInd 3-13%, defPre 6-7%; every sampled noIndicator clue was a device clue |
 | Azed, Listener, Mephisto (all eras) | enumeration counts letters, not words | code comment: Mephisto hyphens in 2 of 15,459; `answer_marks` |
@@ -279,6 +280,27 @@ Telegraph 1940s has 15 annotated clues; Everyman 1940s 30. Eras for those stay s
 phase 2's full-corpus run says otherwise. Guardian/Araucaria is NOT a separate band: the
 evidence is per puzzle (his preamble puzzles), and cryptic-24355/26014 are the two stored
 refusals; his ordinary puzzles meet every convention.
+
+### 2.4a Unsignalled anagrams by source and year (12-22)
+
+Every puzzle before 1985. "No signal" is a clue withheld with a reason saying no word signals its
+anagram, whose words also make the whole answer. The share is no signal / (no signal + annotated
+anagrams with an indicator), so it reads low where the checker already allowed the bare form (Times
+to 1959). A band needs a share of about 5% or more and hand-read cases.
+
+| Source | Share by span | Read by hand | Allowed |
+|---|---|---|---|
+| Times | 1955-59 8-10%, 1960-64 10-14%, 1965-69 5-8%, 1970 2%, 1971-84 under 1% | 45 (1960-69) | 1930-1969 |
+| Sunday Times | 1930-47 1 of 31, 1948-58 8-41%, 1959 8%, 1960 5%, 1961-84 0-3% | 70 | 1948-1959 |
+| Financial Times | 1966-69 11-19%, 1970-71 6-9%, 1972-78 0-4% | 42 | 1966-1971 |
+| Nation | 1944-49 17-50%, 1952-59 0-38% (small samples), 1960-78 0-4% | 22 | 1944-1959 |
+| Listener | 1930-39 none, 1940-50 0-38%, 1952-59 1 of 41, 1960-84 none | 27 | 1940-1950 |
+| Telegraph | 4% 1945-49, under 2% most other years | 15 | no: rare |
+| Book, Canberra, Guardian, Sunday Telegraph | about 2% or less | 24 (book, Canberra, Guardian) | no: rare |
+| Azed, Mephisto, TLS, Everyman | none, or almost none | 0 | no |
+
+No hand-read case had a separate signal word. Page crops checked: sundaytimes-1453, 1652, 1753,
+times-12066, ftcryptic-373, ftcryptic-1467, listener-1039: each clue reads as held.
 
 ## 3. Profile design
 
