@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -430,10 +431,52 @@
     "enumeration": "5"
    },
    "solution": "NAVAL",
-   "annotationWithheld": {
-    "why": "One has to look up name of the drink? (5): NAVAL is LAV + A + N reversed, but no clue word gives LAV ('to' and 'has' cannot), so the clue as held looks garbled",
-    "clue": "One has to look up name of the drink?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of the drink",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "has to look up",
+         "at": 4,
+         "note": "in a down clue, looking up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "One",
+         "at": 0,
+         "gives": "AN",
+         "note": "an is the indefinite article, meaning one"
+        }
+       ]
+      },
+      {
+       "words": "name",
+       "at": 19,
+       "gives": "VAL",
+       "note": "Val is a first name, short for Valerie or Valentine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody must consult a book to find out what a tipple is called.",
+     "walkthrough": "'Look up' suggests a reference book and 'drink' a glass of something; here one is a direction and the other is slang for the sea.",
+     "definitionFit": "The drink is slang for the sea, so something of the drink has to do with ships and seafaring."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drink"
+    }
    }
   },
   {

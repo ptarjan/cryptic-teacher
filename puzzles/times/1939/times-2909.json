@@ -42,6 +42,14 @@
    "25-across": "MAORI",
    "26-across": "ADIPOSETISSUE"
   },
+  "corrected": [
+   {
+    "entry": "20-down",
+    "was": "ANDREI",
+    "now": "SNORRI",
+    "date": "2026-12-22"
+   }
+  ],
   "looked": {
    "1-across": {
     "answer": "GOASYOUPLEASE",
@@ -61,7 +69,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -282,13 +291,33 @@
    },
    "length": 9,
    "clue": {
-    "text": "Abounding:"
+    "text": "Abounding"
    },
    "solution": "UNSTINTED",
-   "annotationWithheld": {
-    "why": "The clue as held is 'Abounding:' with a trailing colon and no letter count: it appears cut short in the scan, and the rest is not available.",
-    "clue": "Abounding:",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Abounding",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Abounding",
+       "at": 0,
+       "note": "the clue is a plain definition with no wordplay: something abounding is there in plenty, with nothing held back"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight definition, as Times puzzles of the 1930s often gave.",
+     "definitionFit": "What is given freely and without limit is plentiful, so it abounds."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -924,14 +953,48 @@
    },
    "length": 6,
    "clue": {
-    "text": "The arranges like a whiting",
+    "text": "The historian arranges Norris like a whiting",
     "enumeration": "6"
    },
-   "solution": "ANDREI",
-   "annotationWithheld": {
-    "why": "'The arranges like a whiting' is garbled by the scan ('The arranges' is not English), and no parse gives an answer fitting ?N?R?I; the filled answer is a guess.",
-    "clue": "The arranges like a whiting",
-    "recheck": "the page scan is now shown"
+   "solution": "SNORRI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The historian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cycling",
+     "indicators": [
+      {
+       "text": "arranges",
+       "at": 14,
+       "note": "to arrange something is to set it in a different order, here by shifting its end"
+      },
+      {
+       "text": "like a whiting",
+       "at": 30,
+       "note": "cooks traditionally served this fish curled round with its tail in its mouth, so the last letter comes round to the front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Norris",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scholar sets out a person called Norris on the plate as if serving fish.",
+     "walkthrough": "The whiting with its tail in its mouth is an old kitchen custom, mentioned in Alice in Wonderland; the tail of 'Norris' joins its head.",
+     "definitionFit": "The medieval Icelander Sturluson wrote Heimskringla, a history of the Norse kings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "whiting"
+    }
    }
   },
   {
