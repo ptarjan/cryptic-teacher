@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -329,10 +330,30 @@
     "enumeration": "7"
    },
    "solution": "REDUCED",
-   "annotationWithheld": {
-    "why": "Clue held only as 'Lessened' (7): a bare synonym with no wordplay or cryptic turn, so the OCR feed has most likely cut the clue short, and no reprint was found.",
-    "clue": "Lessened",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lessened",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lessened",
+       "at": 0,
+       "note": "to lessen is to make something smaller in size, amount or degree"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain synonym with no wordplay, as some Times clues of the 1940s were.",
+     "definitionFit": "Cut down or made smaller, as a price is in a sale."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1138,11 +1159,33 @@
     "text": "Found in the works of Marie Corelli",
     "enumeration": "4"
    },
-   "solution": "BREL",
-   "annotationWithheld": {
-    "why": "Clue 'Found in the works of Marie Corelli' (4) with answer BREL: the letters are not hidden in the clue and BREL is no word, so the clue or answer is garbled in the OCR feed and no reprint was found.",
-    "clue": "Found in the works of Marie Corelli",
-    "recheck": "the page scan is now shown"
+   "solution": "OREL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Found in the works of",
+       "at": 0,
+       "note": "something found in the works is inside the mechanism, so look within the letters that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Marie Corelli",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something turns up in the novels of a best-selling Victorian author.",
+     "walkthrough": "Marie Corelli was a hugely popular novelist, but only the letters of the name matter. There is no definition: the entry is a Russian city south of Moscow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "works"
+    }
    }
   },
   {

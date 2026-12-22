@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1046,10 +1047,58 @@
     "enumeration": "5"
    },
    "solution": "EGYPT",
-   "annotationWithheld": {
-    "why": "Clue as held 'Some skiing holiday finally has little point here!' (5) for EGYPT: no parse found supplies the opening E; 'Some' gives no letters as printed, so the OCR is likely garbled",
-    "clue": "Some skiing holiday finally has little point here!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "here",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 20,
+         "note": "finally means at the end, so each word before it gives up its closing letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Some",
+         "at": 0
+        },
+        {
+         "words": "skiing",
+         "at": 5
+        },
+        {
+         "words": "holiday",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "words": "little point",
+       "at": 32,
+       "gives": "PT",
+       "note": "pt is the abbreviation, or little form, of point"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A skiing holiday in this place turns out to be rather futile.",
+     "walkthrough": "'Here' is all the definition there is; the rest of the sentence helps it, since this is a hot desert country where skis would be of no use.",
+     "definitionFit": "A desert land on the Nile, where a skiing trip would be futile."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "point"
+    }
    }
   },
   {
@@ -1559,14 +1608,49 @@
    },
    "length": 6,
    "clue": {
-    "text": "going round Northern French town",
+    "text": "4 going round Northern French town",
     "enumeration": "6"
    },
    "solution": "CANNES",
-   "annotationWithheld": {
-    "why": "Clue as held 'going round Northern French town' (6) for CANNES is cut short: the wordplay needs a word for CANES (likely the cross-reference '4') before 'going round', which the feed drops",
-    "clue": "going round Northern French town",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French town",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "going round",
+       "at": 2,
+       "note": "going round something means surrounding it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "4",
+       "at": 0,
+       "gives": "CANES",
+       "note": "the number points to 4 down, whose answer is a word for sticks"
+      },
+      {
+       "words": "Northern",
+       "at": 14,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Four people tour a town in the north of France.",
+     "walkthrough": "The number is a cross-reference to 4 down. The town is in fact on the south coast, so 'Northern' is not part of the definition.",
+     "definitionFit": "A Riviera resort famous for its annual film festival."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "4"
+    }
    }
   },
   {

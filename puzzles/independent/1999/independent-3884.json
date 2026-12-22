@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -384,15 +385,63 @@
    },
    "length": 7,
    "clue": {
-    "text": "Middle Eastern country held up Christmas, in-",
+    "text": "Middle Eastern country held up Christmas, introducing prohibition",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "LEBANON",
-   "annotationWithheld": {
-    "why": "Clue held as 'Middle Eastern country held up Christmas, in-': cut off at the hyphen, so the words for BAN inside NOEL reversed are missing.",
-    "clue": "Middle Eastern country held up Christmas, in-",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Middle Eastern country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "introducing",
+       "at": 42,
+       "note": "to introduce is to bring something in, so one piece takes another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "held up",
+         "at": 23,
+         "note": "in a down clue something held up is lifted, so it is written from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Christmas",
+         "at": 31,
+         "gives": "NOEL",
+         "note": "Noel is another name for Christmas"
+        }
+       ]
+      },
+      {
+       "words": "prohibition",
+       "at": 54,
+       "gives": "BAN",
+       "note": "a ban is an official prohibition"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A country in the Middle East delays its Christmas festivities by outlawing something.",
+     "walkthrough": "'Held up' suggests a delay, but in a down clue it describes the direction of writing.",
+     "definitionFit": "Beirut is the capital of this state on the eastern Mediterranean."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "held"
+    }
    }
   },
   {

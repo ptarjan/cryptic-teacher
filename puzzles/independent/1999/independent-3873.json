@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -278,13 +279,58 @@
    },
    "length": 7,
    "clue": {
-    "text": "Role playing will be in English in the near"
+    "text": "Role playing will be in English in the near future"
    },
    "solution": "ERELONG",
-   "annotationWithheld": {
-    "why": "'Role playing will be in English in the near' for ERELONG: the clue is cut short, ending at 'near' with no count; the definition presumably ends 'future', but no scan, search or reprint gives the rest.",
-    "clue": "Role playing will be in English in the near",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the near future",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "will be in",
+       "at": 13,
+       "note": "being in something means sitting inside it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "English",
+       "at": 24,
+       "gives": "ENG"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "playing",
+         "at": 5,
+         "note": "playing suggests moving about freely, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Role",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor's next part will soon be performed in English.",
+     "walkthrough": "'Role playing' looks like a single activity; split it, and only the first word supplies letters.",
+     "definitionFit": "An old poetic adverb for soon, or before much time has passed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "playing"
+    }
    }
   },
   {
@@ -801,9 +847,9 @@
    },
    "solution": "CRINGED",
    "annotationWithheld": {
-    "why": "'With castle surrounded, behaved obsequiously (7)' for CRINGED: C (with) + RINGED (surrounded) leaves 'castle' with no job, and no reading puts the castle's R into the letters; likely an OCR or setter slip that no print found repairs.",
+    "why": "The scan prints 'With castle surrounded, behaved obsequiously (7)', the same as held. C (with) + RINGED (surrounded) leaves 'castle' with no job, and C is not a recognised abbreviation for castle, so no sound parse accounts for every word.",
     "clue": "With castle surrounded, behaved obsequiously",
-    "recheck": "the page scan is now shown"
+    "answer": "CRINGED"
    }
   },
   {
