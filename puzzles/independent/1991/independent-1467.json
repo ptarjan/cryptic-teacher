@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1415,14 +1416,59 @@
    },
    "length": 5,
    "clue": {
-    "text": "This is clueless ( put something on paper withdrawing it quickly)",
+    "text": "This is clueless (I put something on paper withdrawing it quickly)",
     "enumeration": "5"
    },
    "solution": "INEPT",
-   "annotationWithheld": {
-    "why": "Clue held as 'This is clueless ( put something on paper withdrawing it quickly)': PEN reversed inside IT gives the answer, but no word signals the containment and 'quickly' has no job, so the print looks garbled.",
-    "clue": "This is clueless ( put something on paper withdrawing it quickly)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "clueless",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 18
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "withdrawing",
+         "at": 43,
+         "note": "withdrawing means pulling back, so the piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "put something on paper",
+         "at": 20,
+         "gives": "PEN",
+         "note": "to pen is to write something down"
+        }
+       ]
+      },
+      {
+       "words": "it quickly",
+       "at": 55,
+       "gives": "T",
+       "note": "said quickly, it shrinks to 't, as in 'twas and 'tis"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The writer jots something down, then hastily takes it back, leaving no clue.",
+     "walkthrough": "'Withdrawing it quickly' looks like one action, but the last two words are a piece of their own: 'it' clipped short, as in ''twas'.",
+     "definitionFit": "Someone clueless is hopelessly lacking in skill or competence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quickly"
+    }
    }
   },
   {
