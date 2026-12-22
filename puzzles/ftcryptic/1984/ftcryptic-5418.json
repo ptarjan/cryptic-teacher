@@ -78,7 +78,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1328,14 +1329,49 @@
    },
    "length": 5,
    "clue": {
-    "text": "Boy takes in Irish or",
+    "text": "Boy takes in Irish or Scottish landowner",
     "enumeration": "5"
    },
    "solution": "LAIRD",
-   "annotationWithheld": {
-    "why": "'Boy takes in Irish or' gives LAD round IR for LAIRD, but the clue as held is cut short or garbled: it ends on 'or' and no word defines the answer.",
-    "clue": "Boy takes in Irish or",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scottish landowner",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "takes in",
+       "at": 4,
+       "note": "to take something in is to absorb it, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Boy",
+       "at": 0,
+       "gives": "LAD",
+       "note": "a lad is a boy"
+      },
+      {
+       "words": "Irish",
+       "at": 13,
+       "gives": "IR"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boy gives a home to a landowner, who may be from Ireland or Scotland.",
+     "walkthrough": "'Irish or Scottish' reads as one choice of nationality, but the wordplay stops at 'Irish' and the definition starts at 'Scottish'.",
+     "definitionFit": "It is the title used in Scotland for the owner of an estate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Irish"
+    }
    }
   },
   {
