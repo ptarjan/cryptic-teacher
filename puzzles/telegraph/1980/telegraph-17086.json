@@ -19,7 +19,8 @@
   "previousOrigin": "model"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1070,14 +1071,44 @@
    },
    "length": 6,
    "clue": {
-    "text": "Heavenly hostel? Not much 0 there!",
+    "text": "Heavenly hostel? Not much flesh there!",
     "enumeration": "6"
    },
    "solution": "SKINNY",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Heavenly hostel? Not much 0 there!' The '0' is an OCR misread of an unknown word in the definition, and no printed word signals INN going inside SKY.",
-    "clue": "Heavenly hostel? Not much 0 there!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not much flesh there!",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "Heavenly",
+       "at": 0,
+       "gives": "SKY",
+       "note": "heavenly means in the sky, so the other piece goes inside that word"
+      },
+      {
+       "words": "hostel",
+       "at": 9,
+       "gives": "INN",
+       "note": "an inn is a hostel, a place giving travellers lodging"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A guesthouse in paradise serves very little meat.",
+     "walkthrough": "'Heavenly' does two things at once in plain sense: it names the place and says the hostel is in it.",
+     "definitionFit": "A very thin person has hardly any meat on their bones."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "Heavenly"
+    }
    }
   },
   {

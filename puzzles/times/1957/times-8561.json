@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -563,10 +564,40 @@
     "enumeration": "8"
    },
    "solution": "EPIDEMIC",
-   "annotationWithheld": {
-    "why": "'It's half revealed in a poem': DEMI (half) in EPIC (poem) gives the letters, but no clue word as held defines the answer ('It's' cannot mean widespread disease), so a defining word appears misread",
-    "clue": "It's half revealed in a poem",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "revealed in",
+       "at": 10,
+       "note": "what is revealed in something is seen inside it, so one piece sits within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a poem",
+       "at": 22,
+       "gives": "EPIC",
+       "note": "an epic is a long narrative poem about heroes"
+      },
+      {
+       "words": "It's half",
+       "at": 0,
+       "gives": "DEMI",
+       "note": "demi is a prefix meaning half, as in demigod"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Part of something comes to light in a piece of verse.",
+     "walkthrough": "Clues of this period could give the wordplay alone: no word here means a widespread outbreak of disease."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "revealed"
+    }
    }
   },
   {
@@ -890,10 +921,41 @@
     "enumeration": "7"
    },
    "solution": "TONSURE",
-   "annotationWithheld": {
-    "why": "'Ten's weight is certain': TON (weight) + SURE (certain) gives the letters, but 'Ten's' as held cannot define a shaved crown, so the defining word appears misread",
-    "clue": "Ten's weight is certain",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is",
+       "at": 13,
+       "note": "is sets the two pieces side by side, one leading straight on to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ten's weight",
+       "at": 0,
+       "gives": "TON",
+       "note": "Ten points to the answer at 10 across, whose people have a heavy unit of weight in their name"
+      },
+      {
+       "words": "certain",
+       "at": 16,
+       "gives": "SURE",
+       "note": "certain means sure, free from doubt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody knows for a fact how heavy ten is.",
+     "walkthrough": "'Ten' is a cross-reference written out as a word, not a number to weigh. Clues of this period could give the wordplay alone, so nothing here means a monk's shaven crown."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Ten's"
+    }
    }
   },
   {

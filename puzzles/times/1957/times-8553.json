@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -357,14 +358,42 @@
    },
    "length": 5,
    "clue": {
-    "text": "Something's\" been dropped in the stocking shop",
+    "text": "Something's been dropped in the stocking shop",
     "enumeration": "5"
    },
    "solution": "OSIER",
-   "annotationWithheld": {
-    "why": "Clue as held reads 'Something's\" been dropped in the stocking shop': the wordplay is HOSIER less H, but no word defines a willow, so the definition is missing or garbled in the OCR.",
-    "clue": "Something's\" been dropped in the stocking shop",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Something's been dropped in",
+       "at": 0,
+       "note": "dropping something means losing it, so a letter falls out of the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the stocking shop",
+       "at": 28,
+       "gives": "HOSIER",
+       "note": "a hosier sells socks and stockings"
+      },
+      {
+       "gives": "H"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody lets an article fall while buying hosiery.",
+     "walkthrough": "The letter lost is an aitch, the one Cockneys are said to drop. Clues of this period could give the wordplay alone, so nothing here means a willow used for baskets."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dropped"
+    }
    }
   },
   {
@@ -460,10 +489,40 @@
     "enumeration": "5"
    },
    "solution": "AVENS",
-   "annotationWithheld": {
-    "why": "Clue as held reads 'Salute to national service': AVE + NS gives the letters, but no word defines the flower, so the definition is missing from the clue as held.",
-    "clue": "Salute to national service",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 7,
+       "note": "to sets one piece against the next, side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Salute",
+       "at": 0,
+       "gives": "AVE",
+       "note": "ave is the Latin word of greeting, hail"
+      },
+      {
+       "words": "national service",
+       "at": 10,
+       "gives": "NS",
+       "note": "NS is the abbreviation for national service, compulsory time in the British armed forces"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Conscripts are honoured with a military gesture.",
+     "walkthrough": "Clues of this period could give the wordplay alone, so no word here means the wild flower of the rose family."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Salute"
+    }
    }
   },
   {
@@ -748,9 +807,32 @@
     "enumeration": "4"
    },
    "solution": "STOA",
-   "annotationWithheld": {
-    "why": "Clue as held reads 'This is included in every chairman's toast': the letters run hidden in 'chairman's toast', but only 'This' stands for a portico, so no word defines the answer.",
-    "clue": "This is included in every chairman's toast"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "This is included in",
+       "at": 0,
+       "note": "the phrase says the thing sought lies inside the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "every chairman's toast",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Whoever presides at a dinner always mentions one thing when raising a glass.",
+     "walkthrough": "Clues of this period could give the wordplay alone, so no word here means a portico of ancient Greece."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "toast"
+    }
    }
   },
   {

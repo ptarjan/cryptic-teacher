@@ -128,7 +128,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -412,14 +413,42 @@
    },
    "length": 5,
    "clue": {
-    "text": "A musical composition in this is in only.",
+    "text": "A musical composition in this is in one time only.",
     "enumeration": "5"
    },
    "solution": "NONET",
-   "annotationWithheld": {
-    "why": "Held as 'A musical composition in this is in only.': a word or figure is missing after 'is in' (perhaps 'nine parts'), so the clue as held is not a sentence and cannot be parsed.",
-    "clue": "A musical composition in this is in only.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A musical composition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in this is",
+       "at": 22,
+       "note": "the phrase says the thing sought lies inside the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in one time only",
+       "at": 33
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of music keeps the same beat from start to finish.",
+     "walkthrough": "'In one time' suggests a piece whose rhythm never changes, but those words are only there for their letters.",
+     "definitionFit": "It is a work written for nine players or singers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "time"
+    }
    }
   },
   {
