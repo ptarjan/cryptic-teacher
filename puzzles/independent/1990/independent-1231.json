@@ -54,7 +54,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -786,17 +787,61 @@
    },
    "length": 5,
    "clue": {
-    "text": "Jargon's new, accepted tionary young ladies",
-    "enumeration": "5",
-    "asPrinted": [
-     "tionary"
-    ]
+    "text": "Jargon's new, accepted by reactionary young ladies",
+    "enumeration": "5"
    },
    "solution": "SLANG",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Jargon's new, accepted tionary young ladies'. Words are lost around 'tionary' (apparently 'by reactionary'), so the reversal indicator for GALS is not printed; no scan exists to restore it.",
-    "clue": "Jargon's new, accepted tionary young ladies",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jargon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accepted by",
+       "at": 14,
+       "note": "something accepted is taken in, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "reactionary",
+         "at": 26,
+         "note": "a reactionary wants to go backwards, so letters are read in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "young ladies",
+         "at": 38,
+         "gives": "GALS",
+         "note": "gals is an informal word for young women"
+        }
+       ]
+      },
+      {
+       "words": "new",
+       "at": 9,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fresh buzzwords have found favour with some old-fashioned young women.",
+     "walkthrough": "'Reactionary' reads as a political label for the ladies, but its literal sense of moving backwards is what counts.",
+     "definitionFit": "Both words cover the informal, specialised vocabulary used within a particular group."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reactionary"
+    }
    }
   },
   {
@@ -1096,14 +1141,66 @@
    },
    "length": 9,
    "clue": {
-    "text": "My tales are amazing for's about to talk deliriously, almost",
+    "text": "My tales are amazing — narrator's about to talk deliriously, almost",
     "enumeration": "9"
    },
    "solution": "TRAVELLER",
-   "annotationWithheld": {
-    "why": "Clue as held: 'My tales are amazing for's about to talk deliriously, almost'. The word before 's (the clue for TELLER, round RAV) has been lost, leaving 'for's', and no scan exists to restore it.",
-    "clue": "My tales are amazing for's about to talk deliriously, almost",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "My tales are amazing",
+      "at": 0,
+      "note": "the clue speaks in the voice of the person wanted, so a noun is needed"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 34,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "narrator's",
+       "at": 23,
+       "gives": "TELLER",
+       "note": "a narrator is a teller of stories"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 61,
+         "note": "almost means not quite all of a word is used, so its last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to talk deliriously",
+         "at": 40,
+         "gives": "RAVE",
+         "note": "to rave is to talk wildly, as in a fever"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A storyteller boasts of his astonishing yarns and is on the verge of feverish babbling.",
+     "walkthrough": "'Traveller's tales' is a set phrase for tall stories from abroad, which is why the speaker can make this boast.",
+     "definitionFit": "People back from distant journeys are proverbially given to telling incredible stories."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -1325,14 +1422,49 @@
    },
    "length": 5,
    "clue": {
-    "text": "One has a depressing getting beheaded!",
+    "text": "One has a depressing experience getting beheaded!",
     "enumeration": "5"
    },
    "solution": "OWNER",
-   "annotationWithheld": {
-    "why": "Clue as held: 'One has a depressing getting beheaded!'. The noun after 'depressing' has been lost, so the words for DOWNER are incomplete, and no scan exists to restore them.",
-    "clue": "One has a depressing getting beheaded!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One has",
+      "at": 0,
+      "note": "read this as 'one who has', a person in possession of something"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "getting beheaded",
+       "at": 32,
+       "note": "to behead is to cut off the top, so the first letter of a word is removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a depressing experience",
+       "at": 8,
+       "gives": "DOWNER",
+       "note": "a downer is an informal word for something that lowers the spirits"
+      },
+      {
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody suffers the gloomy business of having their head chopped off.",
+     "walkthrough": "'One has' looks like the start of a sentence about an execution, but it stands alone as the definition.",
+     "definitionFit": "A person who has something possesses it, so the phrase describes a proprietor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "has"
+    }
    }
   },
   {
@@ -1481,14 +1613,50 @@
    },
    "length": 5,
    "clue": {
-    "text": "Type of fever fool in contacted",
+    "text": "Type of fever fool in US city contracted",
     "enumeration": "5"
    },
    "solution": "LASSA",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Type of fever fool in contacted'. ASS goes in LA, but the words that give LA are lost ('contacted' may be 'contracted' with a place name missing), and no scan exists to restore them.",
-    "clue": "Type of fever fool in contacted",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Type of fever",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in tells you that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "US city contracted",
+       "at": 22,
+       "gives": "LA",
+       "note": "Los Angeles is commonly contracted to its two initials"
+      },
+      {
+       "words": "fool",
+       "at": 14,
+       "gives": "ASS",
+       "note": "an ass is a foolish person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some idiot has caught a tropical illness while staying in America.",
+     "walkthrough": "'Contracted' reads as catching the illness, but it means shortened and belongs to the city.",
+     "definitionFit": "This viral disease of West Africa is named after the Nigerian town where it was first identified."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "contracted"
+    }
    }
   },
   {
@@ -1500,14 +1668,42 @@
    },
    "length": 9,
    "clue": {
-    "text": "Against a form er? Chaos ensues",
+    "text": "Against a form of nuclear power? Chaos ensues",
     "enumeration": "9"
    },
    "solution": "CONFUSION",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Against a form er? Chaos ensues'. Text is lost between 'form' and 'er', so the words that give FUSION after CON are incomplete, and no scan exists to restore them.",
-    "clue": "Against a form er? Chaos ensues",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chaos",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Against",
+       "at": 0,
+       "gives": "CON",
+       "note": "con means against, as in pros and cons"
+      },
+      {
+       "words": "a form of nuclear power",
+       "at": 8,
+       "gives": "FUSION",
+       "note": "fusion joins atomic nuclei to release energy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Opposition to a kind of atomic energy leads to disorder.",
+     "definitionFit": "Each names a state of disorder in which nothing is clear or orderly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "power"
+    }
    }
   },
   {

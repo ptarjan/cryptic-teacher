@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -71,7 +72,6 @@
      "definitionFit": "A loose pointer to the profession: this is a case handed straight to a barrister by the prisoner in court."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Bar"
     }
@@ -108,7 +108,6 @@
      "definitionFit": "Seedy bars are one sense; the other is the wealthy man of the biblical parable, standing for his class."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -144,7 +143,6 @@
      "definitionFit": "One sense is furnished with serving surfaces, a coinage; the other is the ordinary verb for resisted."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -185,7 +183,6 @@
      "definitionFit": "A pun on word division: split in two, it is a shout urging the players at the wicket to continue."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -232,7 +229,6 @@
      "definitionFit": "A pun on a nickname: the Duke was called after a metal, and this rock is what the metal is smelted from."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Wellington"
@@ -248,14 +244,31 @@
    },
    "length": 7,
    "clue": {
-    "text": "The rich pears to come to grief",
+    "text": "The originator appears to come to grief",
     "enumeration": "7"
    },
    "solution": "FOUNDER",
-   "annotationWithheld": {
-    "why": "Held as 'The rich pears to come to grief', garbled by OCR. The page scan (leaf 0, 4 April 1935) prints 'The originator appears to come to grief', a double definition, but scan_crop has no reading to show it.",
-    "clue": "The rich pears to come to grief",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The originator",
+      "at": 0,
+      "meaning": "the person who sets something up, such as a school or a company"
+     },
+     {
+      "text": "come to grief",
+      "at": 26,
+      "meaning": "to fail or be wrecked, as a ship does when it fills and sinks"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue reads as one unlucky inventor's story; cut it in two and a noun and a verb share one spelling.",
+     "definitionFit": "One sense is a person who establishes an institution; the other is a verb meaning to sink or collapse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "grief"
+    }
    }
   },
   {
@@ -292,7 +305,6 @@
      "definitionFit": "A straight synonym: both are nouns for the act of leaving."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -333,7 +345,6 @@
      "walkthrough": "The clue reads as an order, so no part of it is a separate definition."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -372,7 +383,6 @@
      "definitionFit": "A straight synonym: both are nouns for a stupid person."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -418,7 +428,6 @@
      "definitionFit": "The total paid by spectators for admission to a sports ground, with the French word taken as 'entry'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "entrée"
@@ -478,7 +487,6 @@
      "definitionFit": "A literal reading of an idiom: this craftsman manufactures artificial replacements for patients."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "making"
@@ -520,7 +528,6 @@
      "definitionFit": "A timber used for fine panelling, apt for cloth merchants because its name starts with a glossy fabric."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -553,14 +560,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "Decay in an the trance has a stifling rocks",
+    "text": "Decay in an entrance has a stifling effect",
     "enumeration": "7"
    },
    "solution": "GAROTTE",
-   "annotationWithheld": {
-    "why": "Held as 'Decay in an the trance has a stifling rocks', garbled by OCR. The page scan (leaf 0, 4 April 1935) prints 'Decay in an entrance has a stifling effect' (ROT in GATE), but scan_crop has no reading to show it.",
-    "clue": "Decay in an the trance has a stifling rocks",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "has a stifling effect",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in tells you that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an entrance",
+       "at": 9,
+       "gives": "GATE",
+       "note": "a gate is a way in"
+      },
+      {
+       "words": "Decay",
+       "at": 0,
+       "gives": "ROT",
+       "note": "rot is decay"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is mouldering in a doorway and the smell makes it hard to breathe.",
+     "walkthrough": "'Stifling' suggests bad air in the doorway, but it is meant literally: stopping someone's breath.",
+     "definitionFit": "To strangle someone with a cord or wire is to stifle them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stifling"
+    }
    }
   },
   {
@@ -572,14 +615,36 @@
    },
    "length": 9,
    "clue": {
-    "text": "They might be bags of raiment words",
+    "text": "They might be bags for raiment",
     "enumeration": "9"
    },
    "solution": "GEARCASES",
-   "annotationWithheld": {
-    "why": "Held as 'They might be bags of raiment words', garbled by OCR. The page scan (leaf 0, 4 April 1935) prints 'They might be bags for raiment', running on into 14 down, but scan_crop has no reading to show it.",
-    "clue": "They might be bags of raiment words",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They might be bags for raiment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They might be bags for raiment",
+       "at": 0,
+       "note": "the two halves of a motoring word are taken in other senses, one as clothing and the other as luggage"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "They are really housings for the toothed wheels of a machine. 'Might be' admits that the luggage reading is only a play on the word.",
+     "definitionFit": "These metal housings for a car's cogs sound like luggage for clothes, since clothes are also called gear."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bags"
+    }
    }
   },
   {
@@ -617,7 +682,6 @@
      "definitionFit": "An example of what could carry bags: three-wheeled pedal vehicles, used for deliveries in the 1930s."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -695,7 +759,6 @@
      "definitionFit": "The chief servant who runs a large household."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -742,7 +805,6 @@
      "definitionFit": "A loose description: an egg that does this goes rotten, and a brain that does it becomes muddled."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -782,7 +844,6 @@
      "definitionFit": "A painful swelling beside the teeth, whose name misleadingly suggests a chewed sweet."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -797,14 +858,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "It's a pleasure to departure destroy this gloomy en",
+    "text": "It's a pleasure to destroy this gloomy person",
     "enumeration": "7"
    },
    "solution": "KILLJOY",
-   "annotationWithheld": {
-    "why": "Held as 'It's a pleasure to departure destroy this gloomy en', garbled by OCR. The page scan (leaf 0, 4 April 1935) prints 'It's a pleasure to destroy this gloomy person' (KILL + JOY), but scan_crop has no reading to show it.",
-    "clue": "It's a pleasure to departure destroy this gloomy en",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this gloomy person",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 16,
+       "note": "to brings one piece up to the next, so the verb is set against the noun"
+      }
+     ],
+     "parts": [
+      {
+       "words": "destroy",
+       "at": 19,
+       "gives": "KILL",
+       "note": "to kill something is to destroy it"
+      },
+      {
+       "words": "a pleasure",
+       "at": 5,
+       "gives": "JOY",
+       "note": "a joy is a pleasure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone would be delighted to do away with a miserable individual.",
+     "walkthrough": "The surface makes the gloomy person the victim; in fact that person is the one who does the destroying, of other people's fun.",
+     "definitionFit": "Someone who spoils the enjoyment of others by being glum is called this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "destroy"
+    }
    }
   },
   {
@@ -842,7 +939,6 @@
      "definitionFit": "A pun on 'relative': the word names a male member of one's family."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "relative"
@@ -880,7 +976,6 @@
      "definitionFit": "A stubby clay smoking implement in one sense; in the other, the first half of a clipper's name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "pipe"
     }
@@ -917,7 +1012,6 @@
      "definitionFit": "One sense is an old contraction in the future tense; the other is a diagonally ribbed cloth."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Futuristic"
@@ -955,7 +1049,6 @@
      "definitionFit": "Having well-kept nails is one sense; the other is a physician's boast about a patient restored to health."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "handiwork"
@@ -1014,7 +1107,6 @@
      "definitionFit": "A straight synonym: both name great alarm, and both can be nouns or verbs."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1063,7 +1155,6 @@
      "definitionFit": "A bare pointer to a location: a housekeeper's store in a large house."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "yet"
     }
@@ -1100,7 +1191,6 @@
      "definitionFit": "The name of a First World War destroyer in one sense; penniless in the other."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "rocks"
     }
