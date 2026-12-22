@@ -25,7 +25,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -490,10 +491,32 @@
     "enumeration": "7"
    },
    "solution": "INMATES",
-   "annotationWithheld": {
-    "why": "For residents, it's mean: the answer is an anagram of IT'S MEAN, but no clue word signals the rearrangement, so the parse cannot name an indicator.",
-    "clue": "For residents, it's mean",
-    "recheck": "Anagrams with no signal word are now accepted for this source and year: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "residents",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "it's mean",
+       "at": 15,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The people who live here think something is stingy.",
+     "walkthrough": "'Mean' invites a hunt for a word meaning stingy or average, but it is only there for its letters. Nothing in the clue announces the shuffle.",
+     "definitionFit": "Those living in an institution, such as a prison or hospital, are its residents."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mean"
+    }
    }
   },
   {

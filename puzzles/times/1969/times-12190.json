@@ -54,7 +54,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1427,10 +1428,32 @@
     "enumeration": "8"
    },
    "solution": "STATEDLY",
-   "annotationWithheld": {
-    "why": "'Test lady regularly': an anagram of TEST LADY defined by 'regularly', with no anagram indicator printed (scan confirms the clue is complete); 'regularly' would have to be definition and indicator at once",
-    "clue": "Test lady regularly",
-    "recheck": "Anagrams with no signal word are now accepted for this source and year: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "regularly",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Test lady",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman should be examined at fixed intervals.",
+     "walkthrough": "'Regularly' often tells you to take alternate letters, but here it is the definition. Nothing in the clue announces the shuffle.",
+     "definitionFit": "In an old use the adverb means at stated times, that is, at fixed and recurring intervals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "regularly"
+    }
    }
   }
  ]

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1556,10 +1557,48 @@
     "enumeration": "7"
    },
    "solution": "TRENTON",
-   "annotationWithheld": {
-    "why": "Clue 'Encamped monarch on location in New Jersey': R in TENT + ON, but 'Encamped' alone must give both the letters TENT and the container.",
-    "clue": "Encamped monarch on location in New Jersey",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "location in New Jersey",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "parts": [
+        {
+         "words": "Encamped",
+         "at": 0,
+         "gives": "TENT",
+         "note": "encamped means in a TENT"
+        },
+        {
+         "words": "monarch",
+         "at": 9,
+         "gives": "R",
+         "note": "R stands for Rex or Regina, Latin for king or queen"
+        }
+       ]
+      },
+      {
+       "words": "on",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A king or queen has pitched camp at a site in America.",
+     "walkthrough": "'Encamped' does its work as a whole phrase in one word: it says where the monarch is, so no separate container signal is needed.",
+     "definitionFit": "It is the state capital of New Jersey, so a place to be found there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Encamped"
+    }
    }
   },
   {

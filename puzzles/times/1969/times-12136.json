@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -956,10 +957,31 @@
     ]
    },
    "solution": "RULEOUT",
-   "annotationWithheld": {
-    "why": "Disallow our lute (4,3): the answer rearranges the letters of 'our lute', yet no clue word signals that shuffle; 'Disallow' is the definition, leaving nothing to act as the anagram signal.",
-    "clue": "Disallow our lute",
-    "recheck": "Anagrams with no signal word are now accepted for this source and year: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disallow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "our lute",
+       "at": 9,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The instrument is there only for its letters. Nothing in the clue announces the shuffle.",
+     "definitionFit": "To disallow something is to forbid it or exclude it from consideration."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lute"
+    }
    }
   },
   {

@@ -57,7 +57,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -381,10 +382,40 @@
     "enumeration": "4"
    },
    "solution": "CAIN",
-   "annotationWithheld": {
-    "why": "'A marked man, one gaoled' = CAIN: I (one) in CAN, but 'gaoled' has to be both the prison CAN and the container indicator, so one word does two jobs.",
-    "clue": "A marked man, one gaoled",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A marked man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "gaoled",
+       "at": 18,
+       "gives": "CAN",
+       "note": "gaoled means in a CAN, slang for a prison"
+      },
+      {
+       "words": "one",
+       "at": 14,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person whom enemies are hunting has been locked up.",
+     "walkthrough": "A 'marked man' is usually one being hunted, but here the mark is real: in Genesis, God put one on Adam's eldest son after he killed his brother Abel.",
+     "definitionFit": "In the Bible, God set a mark on the first murderer so that nobody would kill him."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "marked"
+    }
    }
   },
   {
