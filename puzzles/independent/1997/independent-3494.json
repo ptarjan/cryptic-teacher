@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1259,15 +1260,56 @@
    },
    "length": 5,
    "clue": {
-    "text": "Non-clerics accepting a",
+    "text": "Non-clerics accepting a kiss would show permissiveness",
     "enumeration": "5",
     "countFrom": "grid"
    },
    "solution": "LAITY",
-   "annotationWithheld": {
-    "why": "'Non-clerics accepting a (5)': the clue is cut short after 'a'; the likely wordplay is LAY round IT, but no clue word gives IT and no source restores the rest",
-    "clue": "Non-clerics accepting a",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Non-clerics",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "accepting",
+       "at": 12,
+       "note": "accepting means taking in: this is what the answer would do to reach a longer word, so the solver takes that piece out again"
+      },
+      {
+       "text": "would show",
+       "at": 29,
+       "note": "would show points to the longer word that results, from which the solver works back"
+      }
+     ],
+     "parts": [
+      {
+       "words": "permissiveness",
+       "at": 40,
+       "gives": "LAXITY",
+       "note": "laxity is slackness, being too permissive"
+      },
+      {
+       "words": "a kiss",
+       "at": 22,
+       "gives": "X",
+       "note": "an X at the end of a letter stands for a kiss"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Churchgoers who allow someone to peck them are being too free and easy.",
+     "walkthrough": "The clue works backwards: it tells you what the answer would become if it took in a kiss.",
+     "definitionFit": "They are the ordinary members of a church, those who are not ordained."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "kiss"
+    }
    }
   },
   {

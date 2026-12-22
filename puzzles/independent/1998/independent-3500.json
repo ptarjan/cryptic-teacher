@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -549,14 +550,61 @@
    },
    "length": 8,
    "clue": {
-    "text": "Certainly suppressing ness",
+    "text": "Certainly suppressing drink law could cause illness",
     "enumeration": "8"
    },
    "solution": "APOPLEXY",
-   "annotationWithheld": {
-    "why": "Clue held as 'Certainly suppressing ness (8)' is garbled by OCR: only AY (certainly) is recognisable and nothing gives POPLEX or a definition; no scan or search source found.",
-    "clue": "Certainly suppressing ness",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "illness",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "suppressing",
+       "at": 10,
+       "note": "suppressing means holding something in, so one part keeps the rest inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Certainly",
+       "at": 0,
+       "gives": "AY",
+       "note": "ay (or aye) is an old word for yes, certainly"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "drink",
+         "at": 22,
+         "gives": "POP",
+         "note": "pop is a fizzy soft drink"
+        },
+        {
+         "words": "law",
+         "at": 28,
+         "gives": "LEX",
+         "note": "lex is the Latin word for law, still used in legal phrases"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ban on alcohol is making people unwell.",
+     "walkthrough": "'Drink law' reads as one thing, a licensing act; split it, and each word gives its own piece.",
+     "definitionFit": "An old medical name for a stroke, so it is a kind of illness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drink"
+    }
    }
   },
   {
@@ -710,23 +758,70 @@
    },
    "length": 8,
    "clue": {
-    "text": "Graduate takes time apitems",
+    "text": "Graduate takes time applying maths to household items",
     "enumeration": "4,4",
     "separators": [
      {
       "at": 4,
       "mark": ","
      }
-    ],
-    "asPrinted": [
-     "apitems"
     ]
    },
    "solution": "BATHMATS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Graduate takes time apitems (4,4)' is garbled by OCR: 'apitems' is not a word and the end of the wordplay and the definition are lost; BA + T is visible but nothing gives HMATS; no scan or search source found.",
-    "clue": "Graduate takes time apitems",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "household items",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 9,
+       "note": "taking something means having it alongside, so the next piece is joined on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Graduate",
+       "at": 0,
+       "gives": "BA",
+       "note": "a BA is a Bachelor of Arts, someone with a degree"
+      },
+      {
+       "words": "time",
+       "at": 15,
+       "gives": "T"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "applying",
+         "at": 20,
+         "note": "applying something means putting it to use, so the letters are worked into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "maths",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with a degree spends a while using sums on things about the home.",
+     "definitionFit": "They are the absorbent floor coverings you step on to when leaving the tub, found in most homes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "applying"
+    }
    }
   },
   {
