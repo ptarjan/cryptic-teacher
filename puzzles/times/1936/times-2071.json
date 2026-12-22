@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -30,14 +31,44 @@
    },
    "length": 6,
    "clue": {
-    "text": "What a soft job homer might be lacking in",
+    "text": "What a soft job might be lacking in",
     "enumeration": "6"
    },
    "solution": "SECURE",
-   "annotationWithheld": {
-    "why": "Held as 'What a soft job homer might be lacking in': SINECURE less IN gives the letters, but 'homer' is an intrusion from 17-across and the defining words are lost in the OCR",
-    "clue": "What a soft job homer might be lacking in",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "might be lacking",
+       "at": 16,
+       "note": "lacking means being without, so some letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "What a soft job",
+       "at": 0,
+       "gives": "SINECURE",
+       "note": "a sinecure is a paid post with little or no work"
+      },
+      {
+       "words": "in",
+       "at": 33,
+       "gives": "IN",
+       "note": "the word in is used as its own letters, the ones to go"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders what the drawback of an easy post could be.",
+     "walkthrough": "Nothing here defines the answer, a habit of early Times puzzles. 'In' looks like part of 'lacking in', but it is what is lacking."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -49,14 +80,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "Sorry, according to",
+    "text": "Sorry, according to Omar",
     "enumeration": "6"
    },
    "solution": "SCHEME",
-   "annotationWithheld": {
-    "why": "Held as 'Sorry, according to': garbled OCR with no wordplay or definition that gives SCHEME",
-    "clue": "Sorry, according to",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sorry, according to Omar",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sorry, according to Omar",
+       "at": 0,
+       "note": "Omar is the Persian poet Omar Khayyam; in FitzGerald's English version he applies the adjective sorry to the way the world is arranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Omar reports that somebody has apologised.",
+     "walkthrough": "A quotation is needed. FitzGerald's 'Rubaiyat of Omar Khayyam' wishes to grasp 'this sorry ... of Things entire' and remould it: fill the gap.",
+     "definitionFit": "The Rubaiyat of Omar Khayyam speaks of 'this sorry Scheme of Things entire', so a scheme is what Omar called sorry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sorry"
+    }
    }
   },
   {
@@ -126,14 +179,61 @@
    },
    "length": 6,
    "clue": {
-    "text": "Part of the cargo wrong headed on a steam yacht beast is another ship",
+    "text": "Part of the cargo on a steam yacht is another ship",
     "enumeration": "6"
    },
    "solution": "ARGOSY",
-   "annotationWithheld": {
-    "why": "Held as a merge of two clues ('Part of the cargo ... on a steam yacht ... is another ship' with 'wrong headed ... beast' from 20-across); the true wording is lost",
-    "clue": "Part of the cargo wrong headed on a steam yacht beast is another ship",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "another ship",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 18,
+       "note": "on places one piece next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "Part of",
+         "at": 0,
+         "note": "part of means that only some of the letters that follow are wanted, in one run"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the cargo",
+         "at": 8,
+         "gives": "ARGO"
+        }
+       ]
+      },
+      {
+       "words": "a steam yacht",
+       "at": 21,
+       "gives": "SY",
+       "note": "SY is the abbreviation for steam yacht, used before a vessel's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A yacht is carrying a second vessel in its hold.",
+     "walkthrough": "'Another' is there because the clue has already mentioned one vessel, the yacht.",
+     "definitionFit": "An argosy was a large merchant ship, especially one from Venice or Ragusa."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Part"
+    }
    }
   },
   {
@@ -430,7 +530,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Not the principal more page (two words)",
+    "text": "Not the principal page (two words)",
     "enumeration": "4,5",
     "separators": [
      {
@@ -440,10 +540,33 @@
     ]
    },
    "solution": "MAINSHEET",
-   "annotationWithheld": {
-    "why": "Held as 'Not the principal more page': garbled OCR, part merged with 24-across, with no readable wordplay for MAINSHEET",
-    "clue": "Not the principal more page (two words)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the principal page",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the principal page",
+       "at": 0,
+       "note": "the two words of the answer look as if they mean the chief leaf of a newspaper, but the clue warns that they do not: the thing belongs on a sailing boat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is reading a less important part of the newspaper.",
+     "walkthrough": "The clue says what the answer is not. On a boat, a 'sheet' is a rope that controls a sail.",
+     "definitionFit": "A main sheet sounds like a chief page, but it is the rope that controls the mainsail."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "page"
+    }
    }
   },
   {
@@ -643,10 +766,27 @@
     "enumeration": "6"
    },
    "solution": "MORSEL",
-   "annotationWithheld": {
-    "why": "Held as 'Code letter': MORSE + L gives the letters, but the defining words for a small bite are missing and 'letter' alone does not fix L",
-    "clue": "Code letter",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "MORSE L",
+     "parts": [
+      {
+       "words": "Code letter",
+       "at": 0,
+       "note": "a code letter could be one letter of the alphabet as sent in dots and dashes; the clue leaves the crossings to show which"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spy has written a message in cipher.",
+     "walkthrough": "Nothing here defines the answer, a habit of early Times puzzles, and the clue is loose, as any of the 26 letters could be sent in code."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
    }
   },
   {
@@ -832,14 +972,50 @@
    },
    "length": 9,
    "clue": {
-    "text": "Not the principal breathe in more page two words than one direction",
+    "text": "These people breathe in more than one direction",
     "enumeration": "9"
    },
    "solution": "SINHALESE",
-   "annotationWithheld": {
-    "why": "Held as a merge of several clues ('Not the principal breathe in more page two words than one direction'); the wording for SINHALESE is lost",
-    "clue": "Not the principal breathe in more page two words than one direction",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These people",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "more than one direction",
+       "at": 24,
+       "gives": "S",
+       "note": "two compass directions are needed, and the first is S for south"
+      },
+      {
+       "words": "breathe in",
+       "at": 13,
+       "gives": "INHALE",
+       "note": "to inhale is to breathe in"
+      },
+      {
+       "words": "more than one direction",
+       "at": 24,
+       "gives": "SE",
+       "note": "the second compass direction is SE for south-east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people have an odd way of drawing breath from several sides.",
+     "walkthrough": "'In' belongs with 'breathe', not with 'more than one direction'. The directions are on the compass, one at each end.",
+     "definitionFit": "The Sinhalese are the largest ethnic group of Sri Lanka, called Ceylon when the clue appeared."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "direction"
+    }
    }
   },
   {
@@ -851,14 +1027,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Sartorial dog'star",
+    "text": "Sartorial dog's-ear",
     "enumeration": "5"
    },
    "solution": "LAPEL",
-   "annotationWithheld": {
-    "why": "Held as 'Sartorial dog'star': garbled OCR, perhaps 'dog's ear', a change beyond the OCR limit and unconfirmed",
-    "clue": "Sartorial dog'star",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sartorial dog's-ear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sartorial dog's-ear",
+       "at": 0,
+       "note": "a dog's-ear is the turned-down corner of a page; sartorial moves that fold from a book to a tailor's work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pet seems to have an elegantly dressed ear.",
+     "walkthrough": "A 'dog's-ear' is a folded page corner; 'sartorial' says to look for a similar fold on clothing.",
+     "definitionFit": "A lapel is the part of a coat front that is folded back, as the corner of a dog-eared page is."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dog's-ear"
+    }
    }
   },
   {
@@ -925,10 +1124,52 @@
     "enumeration": "6"
    },
    "solution": "PASSIM",
-   "annotationWithheld": {
-    "why": "Held as 'and she returns to her parent': the opening of the clue and its definition are cut off; MISS + PA reversed gives the letters",
-    "clue": "and she returns to her parent",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 16,
+       "note": "to brings one piece up against the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "her parent",
+       "at": 19,
+       "gives": "PA",
+       "note": "pa is an informal word for father, one parent"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returns",
+         "at": 8,
+         "note": "returns means goes back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "and she",
+         "at": 0,
+         "gives": "MISS",
+         "note": "she is the girl mentioned in the clue printed just before this one, and a miss is a girl"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A daughter goes back home to her family.",
+     "walkthrough": "The clue runs on from the one before it, 'He cuts a girl', which is why it opens with 'and'. Nothing here defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "returns"
+    }
    }
   }
  ]
