@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1428,14 +1429,58 @@
    },
    "length": 4,
    "clue": {
-    "text": "Building is housing me when COURT erected",
+    "text": "Building is housing me when erected",
     "enumeration": "4"
    },
    "solution": "SEMI",
-   "annotationWithheld": {
-    "why": "Held as 'Building is housing me when COURT erected': the capitalised COURT looks like stray OCR text from elsewhere on the page. IS around ME reversed gives SEMI without it, but no scan or reprint was found to confirm the printed wording.",
-    "clue": "Building is housing me when COURT erected",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Building",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "when erected",
+       "at": 23,
+       "note": "something erected is stood upright, so in a down clue the letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "housing",
+         "at": 12,
+         "note": "housing something means giving it a place inside, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is",
+         "at": 9
+        },
+        {
+         "words": "me",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker will live in a block once it has been put up.",
+     "walkthrough": "'Building is housing me' reads as one statement about somewhere to live, but the first word stands alone. The British word is short for a semi-detached house, one joined to a neighbour on one side.",
+     "definitionFit": "It is the everyday British short form for a semi-detached house, which is a kind of building."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "housing"
+    }
    }
   },
   {
