@@ -1781,8 +1781,12 @@ def check_new_interleaved(old, new, flags):
     for lid, why in found.items():
         if was.get(lid) != texts[lid] and not (why.startswith("holds a clue number inside its text")
                                                and printed_reference(new.get("id"), lid, texts)):
-            flags.append(("SHAPE", new.get("id"), Finding(f"{lid}: clue {why}; file the clue blank for the re-read", [lid],
-                          {lid: f"{texts[lid]!r}: {why}"})))
+            # The words may be the OTHER clue's strays, held as they are: a run corrects both in one submission.
+            held = [o for o in texts if o != lid and f" {o}'s clue" in why and was.get(o) == texts[o]]
+            hint = "".join(f" (or, if the scan shows those words are not {o}'s own, give {o} its `printedClue` "
+                           f"in the same file, which puts it in this run's clues)" for o in held)
+            flags.append(("SHAPE", new.get("id"), Finding(f"{lid}: clue {why}; file the clue blank for the re-read{hint}",
+                          [lid], {lid: f"{texts[lid]!r}: {why}"})))
 
 
 def check_new_spliced(old, new, flags):

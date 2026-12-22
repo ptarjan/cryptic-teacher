@@ -1214,8 +1214,28 @@ def file_rows(path, pending, data=DATA, page_get=None):
         sharded_table.update(name, rows, data)
     if fixes:
         fetch_puzzle.write_puzzle_file(path, puzzle)
+    take_into_scope(path, puzzle, ann, [eid for field, eid, _ in wants if field == "printedClue"])
     write_pending(pending, ann)
     return [f"{field} {eid}" for field, eid, _ in wants], None
+
+
+def take_into_scope(path, puzzle, ann, corrected):
+    """A clue the run corrects outside its annotateOnly (stray words another clue's correction
+    needs out of it: times-1264 19-across) is no rewrite of a hint. Its entry, emptied by the
+    filing, leaves `ann`; with no hint on file it is due for one under its new words, so it
+    joins annotateOnly."""
+    view = apply_annotations.current_view(path)
+    only = apply_annotations.annotate_only(path)
+    if only is None:
+        return
+    hinted = {entry_id(e) for e in puzzle["entries"] if e.get("annotation")}
+    outside = [eid for eid in corrected if eid not in only]
+    for eid in outside:
+        if ann.get(eid) == {}:
+            del ann[eid]
+    if due := [eid for eid in outside if eid not in hinted]:
+        view["annotateOnly"] = only + due
+        apply_annotations.view_path(path).write_text(json.dumps(view, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 def mend_stale_definition_offsets(path):
