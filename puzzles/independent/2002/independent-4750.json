@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1079,15 +1080,55 @@
    },
    "length": 6,
    "clue": {
-    "text": "rather peculiar",
+    "text": "Rejected party cuisine as rather peculiar",
     "enumeration": "6"
    },
    "solution": "ODDISH",
-   "annotationWithheld": {
-    "why": "The clue is held as 'rather peculiar (6)', starting in lower case: its opening words, which held the wordplay for ODDISH, are missing. No scan exists and a web search did not find the full text.",
-    "clue": "rather peculiar",
-    "answer": "ODDISH",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rather peculiar",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Rejected",
+         "at": 0,
+         "note": "rejected means sent back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "party",
+         "at": 9,
+         "gives": "DO",
+         "note": "a do is an informal word for a party"
+        }
+       ]
+      },
+      {
+       "words": "cuisine",
+       "at": 15,
+       "gives": "DISH",
+       "note": "a dish is an item of cooking, used here for cuisine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody turned down the food at a party because it seemed a bit strange.",
+     "walkthrough": "'Party cuisine' reads as one thing, buffet food; split it, and only the party is turned round.",
+     "definitionFit": "The ending -ish softens an adjective, so this is somewhat strange, not completely so."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "party"
+    }
    }
   },
   {
@@ -1160,7 +1201,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "by implication?",
+    "text": "Hairstyle of fewer sailors, by implication?",
     "enumeration": "4-3",
     "separators": [
      {
@@ -1170,11 +1211,29 @@
     ]
    },
    "solution": "CREWCUT",
-   "annotationWithheld": {
-    "why": "The clue is held as 'by implication? (4-3)', starting in lower case: its opening words, which should lead to CREW-CUT, are missing. No scan exists and a web search did not find the full text.",
-    "clue": "by implication?",
-    "answer": "CREWCUT",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hairstyle",
+      "at": 0,
+      "meaning": "a very short style for the head, popular with American servicemen"
+     },
+     {
+      "text": "fewer sailors, by implication",
+      "at": 13,
+      "meaning": "if a ship's company has been reduced, there are fewer people aboard"
+     }
+    ],
+    "explanation": {
+     "surface": "A particular way of wearing the hair is found on fewer and fewer seamen.",
+     "walkthrough": "'By implication' tells you to take the hairstyle's name literally, as a reduction in a ship's company.",
+     "definitionFit": "It is a closely cropped style, and its name could also describe a reduction in a ship's staff."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fewer"
+    }
    }
   },
   {

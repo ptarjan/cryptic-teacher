@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -217,9 +218,50 @@
     "enumeration": "9"
    },
    "solution": "APOLOGISE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Age is confused about a game': AGE IS rearranged after A POLO gives the letters, but no word defines the answer (to say sorry); the clue as held has no definition.",
-    "clue": "Age is confused about a game"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 16,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confused",
+         "at": 7,
+         "note": "confused means muddled, so these letters are put into a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Age is",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "a game",
+       "at": 22,
+       "gives": "POLO",
+       "note": "polo is a game played on horseback with mallets"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old person cannot quite follow a match.",
+     "walkthrough": "Nothing here defines the answer, which means to say sorry: Times clues of the period could be wordplay alone. 'About' looks like 'concerning'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -235,10 +277,35 @@
     "enumeration": "5"
    },
    "solution": "OASIS",
-   "annotationWithheld": {
-    "why": "Clue held as 'O a little sister ?': O + A + SIS gives the letters, but nothing defines a desert watering place; the clue as held looks cut short.",
-    "clue": "O a little sister ?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "O",
+       "at": 0
+      },
+      {
+       "words": "a",
+       "at": 2
+      },
+      {
+       "words": "little sister",
+       "at": 4,
+       "gives": "SIS",
+       "note": "sis is a short form of sister, so it is a little one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody calls out to a younger girl in the family.",
+     "walkthrough": "Nothing here defines the answer, a watering place in the desert: Times clues of the period could be wordplay alone. The sister is 'little' because the word is shortened."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "little"
+    }
    }
   },
   {
@@ -300,9 +367,30 @@
     "enumeration": "9"
    },
    "solution": "FREDERICA",
-   "annotationWithheld": {
-    "why": "Clue held as 'Raced fire (anag.)': the anagram of RACED FIRE gives the name, but no word defines it; the clue as held has no definition.",
-    "clue": "Raced fire (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "anag. is the setter's plain abbreviation telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Raced fire",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue gives only the letters and the label; nothing in it says that the answer is a woman's name. Times puzzles of the period printed such clues."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -853,9 +941,9 @@
    },
    "solution": "ENACT",
    "annotationWithheld": {
-    "why": "Clue held as 'Establish': a bare definition with no wordplay or second sense; the clue as held seems cut short.",
+    "why": "The scan prints the clue as the single word 'Establish (5)', the same as our text: it is a plain one-word synonym with no wordplay, no second sense and no cryptic reading, so there is no mechanism to hint.",
     "clue": "Establish",
-    "recheck": "the page scan is now shown"
+    "answer": "ENACT"
    }
   },
   {
@@ -913,10 +1001,31 @@
     "enumeration": "5"
    },
    "solution": "LOCAL",
-   "annotationWithheld": {
-    "why": "Clue held as 'On the spot': a bare definition with no wordplay or second sense; the clue as held seems cut short.",
-    "clue": "On the spot",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "On the spot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "On the spot",
+       "at": 0,
+       "note": "looks like the idiom for being in a fix, but means belonging to the very place in question"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'On the spot' usually means in difficulty or at once; here it is taken literally, as being in the particular place.",
+     "definitionFit": "Something that belongs to a particular neighbourhood is right there in that place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spot"
+    }
    }
   },
   {

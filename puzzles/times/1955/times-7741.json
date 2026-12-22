@@ -52,7 +52,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -352,10 +353,38 @@
     "enumeration": "7"
    },
    "solution": "CHARIOT",
-   "annotationWithheld": {
-    "why": "'Talk about Rio! (7)': CHAT round RIO gives CHARIOT, but no clue word defines the answer, so the definition seems lost in the OCR or the clue is cut short",
-    "clue": "Talk about Rio!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 5,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Talk",
+       "at": 0,
+       "gives": "CHAT",
+       "note": "to chat is to talk informally"
+      },
+      {
+       "words": "Rio",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody wants a conversation on the subject of a Brazilian city.",
+     "walkthrough": "Nothing here defines the answer, an ancient horse-drawn vehicle: Times clues of the period could be wordplay alone. 'About' looks like 'concerning'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -371,10 +400,51 @@
     "enumeration": "8"
    },
    "solution": "LEGATION",
-   "annotationWithheld": {
-    "why": "'There's a lion about gate-crashing (8)': an anagram of GATE inside LION gives LEGATION, but no clue word defines the answer, so the clue seems cut short or garbled",
-    "clue": "There's a lion about gate-crashing",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 15,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "There's a lion",
+       "at": 0,
+       "gives": "LION",
+       "note": "only the animal supplies letters; the opening words just announce it"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "crashing",
+         "at": 26,
+         "note": "crashing suggests a violent smash, so the letters are broken up and rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gate",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A big cat is on the loose, getting into parties without an invitation.",
+     "walkthrough": "Nothing here defines the answer, a diplomatic mission: Times clues of the period could be wordplay alone. 'Gate-crashing' has to be split at its hyphen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "gate-crashing"
+    }
    }
   },
   {
@@ -390,10 +460,43 @@
     "enumeration": "8"
    },
    "solution": "SATIRIST",
-   "annotationWithheld": {
-    "why": "'Damaged stair, is it old-fashioned ? (8)': STAIR IS rearranged plus T gives SATIRIST, but no clue word defines the answer, so the clue seems cut short or garbled",
-    "clue": "Damaged stair, is it old-fashioned ?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Damaged",
+         "at": 0,
+         "note": "something damaged is no longer in proper order, so these letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "stair",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "is it old-fashioned",
+       "at": 15,
+       "gives": "IST",
+       "note": "is't is an old-fashioned shortening of 'is it', common in Shakespeare"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody looks at a broken step and wonders whether it is an antique.",
+     "walkthrough": "Nothing here defines the answer, a mocking writer: Times clues of the period could be wordplay alone. 'Old-fashioned' describes the words 'is it', not the stair."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "old-fashioned"
+    }
    }
   },
   {
@@ -1025,10 +1128,53 @@
     "enumeration": "6"
    },
    "solution": "CADDIS",
-   "annotationWithheld": {
-    "why": "'Thus reverse about putting two and two together (6)': SIC reversed round ADD gives CADDIS, but no clue word defines the answer, so the clue seems cut short or garbled",
-    "clue": "Thus reverse about putting two and two together",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "reverse",
+         "at": 5,
+         "note": "reverse means turn round, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Thus",
+         "at": 0,
+         "gives": "SIC",
+         "note": "sic is the Latin word for thus, printed after an odd quotation"
+        }
+       ]
+      },
+      {
+       "words": "putting two and two together",
+       "at": 19,
+       "gives": "ADD",
+       "note": "to add is to do a sum such as two plus two"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is told to change their mind about working out what is going on.",
+     "walkthrough": "Nothing here defines the answer, a fly whose larva anglers use as bait: Times clues of the period could be wordplay alone. 'Putting two and two together' is meant as arithmetic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "putting"
+    }
    }
   },
   {
@@ -1150,10 +1296,32 @@
     "enumeration": "4"
    },
    "solution": "ORAL",
-   "annotationWithheld": {
-    "why": "'It does get in for all that (4)': ORAL lies in 'for all', but no clue word plainly defines the answer, so the clue seems garbled or cut short",
-    "clue": "It does get in for all that",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "It does get in",
+       "at": 0,
+       "note": "says that what you want has got inside the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "for all that",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something manages to gain entry in spite of everything.",
+     "walkthrough": "Nothing here defines the answer, which means spoken: Times clues of the period could be wordplay alone. 'For all that' looks like 'nevertheless', but the letters are in it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "for"
+    }
    }
   },
   {

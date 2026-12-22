@@ -109,11 +109,17 @@
     "answer": "TRICARS",
     "sure": 94,
     "flag": false
+   },
+   "5-down": {
+    "answer": "GOLDLEAF",
+    "sure": 96,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -300,7 +306,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Fine metal — on display in the",
+    "text": "Fine metal — on display in the autumn?",
     "enumeration": "4-4",
     "separators": [
      {
@@ -310,10 +316,29 @@
     ]
    },
    "solution": "GOLDLEAF",
-   "annotationWithheld": {
-    "why": "Held as 'Fine metal — on display in the': the clue is cut short after 'in the', so the second half that leads to GOLD LEAF is missing.",
-    "clue": "Fine metal — on display in the",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fine metal",
+      "at": 0,
+      "meaning": "fine here means very thin: precious metal beaten into sheets for decorating frames and books"
+     },
+     {
+      "text": "on display in the autumn",
+      "at": 13,
+      "meaning": "what a tree shows when its foliage turns yellow late in the year"
+     }
+    ],
+    "explanation": {
+     "surface": "A gallery is showing a choice piece of metalwork for the season.",
+     "walkthrough": "'Fine' suggests high quality, but the sheet is fine because it is beaten so thin. The second half takes the same two words as a description of autumn foliage.",
+     "definitionFit": "Gilders use very thin sheets of the precious metal, and yellowed foliage is what trees show in autumn."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Fine"
+    }
    }
   },
   {
@@ -767,14 +792,50 @@
    },
    "length": 9,
    "clue": {
-    "text": "Such 4 8 in the underworld one can't credit it!",
+    "text": "Such confidence in the underworld — one can't credit it!",
     "enumeration": "9"
    },
    "solution": "DISBELIEF",
-   "annotationWithheld": {
-    "why": "Held as 'Such 4 8 in the underworld one can't credit it!': '4 8' is OCR garble for the words that give BELIEF after DIS (underworld), and they are not recoverable.",
-    "clue": "Such 4 8 in the underworld one can't credit it!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one can't credit it",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in places one piece at the other's location, so the two stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the underworld",
+       "at": 19,
+       "gives": "DIS",
+       "note": "Dis is a Roman name for the god of the dead and for his realm"
+      },
+      {
+       "words": "Such confidence",
+       "at": 0,
+       "gives": "BELIEF",
+       "note": "confidence in something is faith or trust in it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Criminals trust one another to a degree that nobody would believe.",
+     "walkthrough": "'Underworld' suggests gangland, but it is the realm of the dead in Roman myth.",
+     "definitionFit": "If you cannot credit something, you refuse to accept that it is true."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "underworld"
+    }
    }
   },
   {
