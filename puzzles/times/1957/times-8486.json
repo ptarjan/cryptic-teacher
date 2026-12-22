@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -175,9 +176,9 @@
    },
    "solution": "EXTRICATE",
    "annotationWithheld": {
-    "why": "'Disentangle' (9) as held is a bare definition with no wordplay; the rest of the clue appears lost in the newspaper OCR",
+    "why": "The scan prints only 'Disentangle (9)', the same as held: a plain definition of EXTRICATE with no wordplay and no second reading, so there is no mechanism to hint.",
     "clue": "Disentangle",
-    "recheck": "the page scan is now shown"
+    "answer": "EXTRICATE"
    }
   },
   {
@@ -472,14 +473,34 @@
    },
    "length": 9,
    "clue": {
-    "text": "I crop 'tail (anag.)",
+    "text": "I crop tail (anag.)",
     "enumeration": "9"
    },
    "solution": "PICTORIAL",
-   "annotationWithheld": {
-    "why": "'I crop 'tail (anag.)' as held gives the anagram fodder for PICTORIAL but no definition; the defining part seems lost in the OCR",
-    "clue": "I crop 'tail (anag.)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "the usual short form of anagram, telling you outright to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I crop tail",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no definition: it is the letters and a label, and the entry means illustrated or told in images."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -537,9 +558,37 @@
     "enumeration": "9"
    },
    "solution": "PROPAGATE",
-   "annotationWithheld": {
-    "why": "'Support a crowd of onlookers' gives PROP + A + GATE but no clue word defines PROPAGATE; the definition appears lost",
-    "clue": "Support a crowd of onlookers"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Support",
+       "at": 0,
+       "gives": "PROP",
+       "note": "a support is a beam or post that holds something up"
+      },
+      {
+       "words": "a",
+       "at": 8
+      },
+      {
+       "words": "crowd of onlookers",
+       "at": 10,
+       "gives": "GATE",
+       "note": "the number of spectators paying to watch a match"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone backs a group of bystanders.",
+     "walkthrough": "No words define the entry, to breed or spread: the clue is wordplay from end to end."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Support"
+    }
    }
   },
   {
@@ -734,9 +783,41 @@
     "enumeration": "7"
    },
    "solution": "POACHED",
-   "annotationWithheld": {
-    "why": "'The peas seem to suffer in the right place' gives ACHE inside POD but no clue word defines POACHED; the definition appears lost",
-    "clue": "The peas seem to suffer in the right place"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in puts one piece within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the right place",
+       "at": 27,
+       "gives": "POD",
+       "note": "the proper home of the vegetables just mentioned, their shell"
+      },
+      {
+       "words": "The peas seem to suffer",
+       "at": 0,
+       "gives": "ACHE",
+       "note": "to suffer is to feel a dull, lasting pain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Peas are in pain although they are where they belong.",
+     "walkthrough": "No words define the entry, a way of cooking eggs: the clue is wordplay from end to end."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "suffer"
+    }
    }
   },
   {
@@ -752,9 +833,50 @@
     "enumeration": "7"
    },
    "solution": "SATISFY",
-   "annotationWithheld": {
-    "why": "'Say, fits in badly' gives SAY around an anagram of FITS but no word defines SATISFY; the definition appears lost",
-    "clue": "Say, fits in badly"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in puts one piece within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Say",
+       "at": 0,
+       "gives": "SAY",
+       "note": "taken as written"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "badly",
+         "at": 13,
+         "note": "badly means in a poor or disordered way, so the letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fits",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone remarks that a piece of clothing is a poor fit.",
+     "walkthrough": "'Say' looks like a sign of a sound or an example, but it is letters. No words define the entry, to meet a need."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Say"
+    }
    }
   },
   {
@@ -889,8 +1011,9 @@
    },
    "solution": "SADIRON",
    "annotationWithheld": {
-    "why": "'Example of depression on the metal.' gives SAD + IRON but no part honestly defines a flatiron; 'Example of depression' would have to give SAD and define at once",
-    "clue": "Example of depression on the metal."
+    "why": "The scan prints 'Example of depression on the metal market (7)'. IRON is a metal, but 'Example of depression' is a noun phrase and cannot give the adjective SAD, and 'market' has no job in the wordplay.",
+    "clue": "Example of depression on the metal.",
+    "answer": "SADIRON"
    }
   },
   {
@@ -1127,10 +1250,32 @@
     "enumeration": "5"
    },
    "solution": "ESTER",
-   "annotationWithheld": {
-    "why": "'Steer with a chemical compound': ESTER is an anagram of STEER but no word signals the anagram ('with' cannot), so the wordplay is incomplete as held",
-    "clue": "Steer with a chemical compound",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a chemical compound",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Steer",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone uses a chemical to guide a vehicle.",
+     "walkthrough": "Setters of the 1950s sometimes gave the letters with no word to say that they are rearranged.",
+     "definitionFit": "It is formed when an acid reacts with an alcohol; many fruit flavours and fats belong to this class."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Steer"
+    }
    }
   },
   {

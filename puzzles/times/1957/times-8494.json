@@ -54,7 +54,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -895,14 +896,61 @@
    },
    "length": 11,
    "clue": {
-    "text": "Get, no distance in Russia before the weather breaks",
+    "text": "Get no distance in Russia before the weather breaks",
     "enumeration": "11"
    },
    "solution": "OVERSTRAINS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Get, no distance in Russia before the weather breaks': wordplay O + VERST + RAINS builds the answer, but 'Get' cannot define it, so a defining word looks lost or misread in the OCR.",
-    "clue": "Get, no distance in Russia before the weather breaks",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "breaks",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Get",
+       "at": 0,
+       "note": "Get tells you to pick up the next piece and join it on"
+      },
+      {
+       "text": "before",
+       "at": 26,
+       "note": "before puts one piece ahead of the next in a run"
+      }
+     ],
+     "parts": [
+      {
+       "words": "no",
+       "at": 4,
+       "gives": "O",
+       "note": "no is nothing, written as the figure nought"
+      },
+      {
+       "words": "distance in Russia",
+       "at": 7,
+       "gives": "VERST",
+       "note": "a verst is an old Russian measure of length, about two thirds of a mile"
+      },
+      {
+       "words": "the weather",
+       "at": 33,
+       "gives": "RAINS",
+       "note": "wet weather, as in the tropical season of downpours"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller in Russia makes no headway before the weather turns.",
+     "walkthrough": "'The weather breaks' reads as one phrase; split it, because 'breaks' is the definition.",
+     "definitionFit": "Someone who pushes a muscle or a machine too far damages it, so it gives way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "breaks"
+    }
    }
   },
   {
@@ -1204,14 +1252,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "To this is an anagram of 23",
+    "text": "Lo this is an anagram of 23",
     "enumeration": "5"
    },
    "solution": "NIGER",
-   "annotationWithheld": {
-    "why": "Clue held as 'To this is an anagram of 23': the answer's letters fall two short of an anagram of the answer to 23 (the missing pair is L and O), and no clue word supplies them, so a word appears lost in the OCR.",
-    "clue": "To this is an anagram of 23",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "this is an anagram of",
+       "at": 3,
+       "note": "the unknown word joined to the word beside it can be rearranged into something else in the clue"
+      }
+     ],
+     "parts": [
+      {
+       "words": "23",
+       "at": 25,
+       "gives": "GONERIL",
+       "note": "the entry at 23 across, King Lear's cruel eldest daughter"
+      },
+      {
+       "words": "Lo",
+       "at": 0,
+       "note": "taken as written, the two letters that go in with the unknown word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The solver is told to behold an anagram of another entry.",
+     "walkthrough": "'Lo' looks like a cry of 'behold!', but its two letters count: with the unknown word they make up the entry at 23."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lo"
+    }
    }
   },
   {

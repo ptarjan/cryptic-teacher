@@ -46,10 +46,18 @@
    "24-across": "ARIGHT",
    "25-across": "SPACEMAN",
    "26-across": "YELLED"
+  },
+  "looked": {
+   "27-across": {
+    "answer": "SCULLERY",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -620,14 +628,42 @@
    },
    "length": 9,
    "clue": {
-    "text": "To scare is one way to effect social sion.",
+    "text": "To scare is one way to effect social exclusion",
     "enumeration": "9"
    },
    "solution": "OSTRACISE",
-   "annotationWithheld": {
-    "why": "Held as 'To scare is one way to effect social sion.': the definition is cut ('sion' is probably the end of 'exclusion'), and no scan gives the rest.",
-    "clue": "To scare is one way to effect social sion.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "effect social exclusion",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "one way",
+       "at": 12,
+       "note": "one way means one possible arrangement of the letters among many"
+      }
+     ],
+     "parts": [
+      {
+       "words": "To scare is",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Frightening people is a method of keeping them out of society.",
+     "walkthrough": "'Is' looks like the link between two halves, but it is needed in the mixture.",
+     "definitionFit": "To shut somebody out of a group, as the Greeks did when they voted a citizen into exile."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "is"
+    }
    }
   },
   {
@@ -1171,14 +1207,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "Not where the kitchen staff go for or is it?",
+    "text": "Not where the kitchen staff go for a row — or is it?",
     "enumeration": "8"
    },
    "solution": "SCULLERY",
-   "annotationWithheld": {
-    "why": "Held as 'Not where the kitchen staff go for or is it?': words are missing after 'go for' (probably 'a row', punning on sculling), and no scan gives them.",
-    "clue": "Not where the kitchen staff go for or is it?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not where the kitchen staff go for a row — or is it?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not where the kitchen staff go for a row — or is it?",
+       "at": 0,
+       "note": "a row can be a quarrel or a trip with oars; the room for washing dishes has a name that suggests light racing boats"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Kitchen staff wonder where to go boating, or perhaps to quarrel.",
+     "walkthrough": "A scull is a light oar or a racing boat, so the name of this back kitchen sounds like a place for rowing.",
+     "definitionFit": "It is the room beside a kitchen where dishes are washed, and its name hints at boating."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "row"
+    }
    }
   }
  ]
