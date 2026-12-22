@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -557,14 +558,68 @@
    },
    "length": 9,
    "clue": {
-    "text": "Army command canvas observed in a fashion",
+    "text": "Army command canvas I observed in a fashion",
     "enumeration": "9"
    },
    "solution": "ATTENTION",
-   "annotationWithheld": {
-    "why": "Army command canvas observed in a fashion: TENT (canvas) plus an anagram of IN A with T and O makes the answer, but no word as held gives TO; 'observed' supplies no letters, so a word is likely misread",
-    "clue": "Army command canvas observed in a fashion",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Army command",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 34
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "observed in",
+         "at": 22,
+         "note": "one thing seen in another sits within it, so this signals a container"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fashion",
+         "at": 36,
+         "gives": "TON",
+         "note": "ton is a dated word, from French, for the fashionable style"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "canvas",
+           "at": 13,
+           "gives": "TENT",
+           "note": "canvas stands for the shelter made of it, as in sleeping under canvas"
+          },
+          {
+           "words": "I",
+           "at": 20
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone notices the canvas used by a military headquarters being treated in a certain way.",
+     "walkthrough": "An 'army command' here is an order shouted on parade, not a headquarters.",
+     "definitionFit": "It is the order that brings soldiers on parade upright with heels together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "command"
+    }
    }
   },
   {

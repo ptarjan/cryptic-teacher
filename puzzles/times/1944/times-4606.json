@@ -59,7 +59,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1152,14 +1153,50 @@
    },
    "length": 4,
    "clue": {
-    "text": "Thomas who was",
+    "text": "It might have been little Thomas who was",
     "enumeration": "4"
    },
    "solution": "SHOT",
-   "annotationWithheld": {
-    "why": "Held as 'Thomas who was' (4) for SHOT. Thomas may be abbreviated THOS, whose letters make SHOT, but no word signals an anagram and nothing defines the answer; the clue looks cut short.",
-    "clue": "Thomas who was",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It might have been little Thomas who was",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It might have been",
+       "at": 0,
+       "note": "saying what something might have been invites you to rearrange it into another form"
+      },
+      {
+       "text": "who was",
+       "at": 33,
+       "note": "this completes the supposition about what the letters could have turned into"
+      }
+     ],
+     "parts": [
+      {
+       "words": "little Thomas",
+       "at": 19,
+       "gives": "THOS",
+       "note": "Thos is the old written short form of the name Thomas"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone wonders whether a small boy called Thomas was the victim.",
+     "walkthrough": "The sentence stops just before its last word: the answer finishes it, and the short form of the name supplies the letters.",
+     "definitionFit": "The unfinished sentence wants a past participle to say what befell the boy, and a gun wound supplies it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "little"
+    }
    }
   },
   {

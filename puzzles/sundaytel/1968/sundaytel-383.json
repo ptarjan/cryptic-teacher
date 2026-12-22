@@ -50,7 +50,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -556,14 +557,42 @@
    },
    "length": 4,
    "clue": {
-    "text": "Across for A ruler Spain casually engaged",
+    "text": "A ruler Spain casually engaged",
     "enumeration": "4"
    },
    "solution": "INCA",
-   "annotationWithheld": {
-    "why": "Held as 'Across for A ruler Spain casually engaged': 'Across for' is stray OCR from 11 across; the rest is a hidden word (spaIN CAsually), but no scan confirms the printed clue",
-    "clue": "Across for A ruler Spain casually engaged",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A ruler",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "engaged",
+       "at": 23,
+       "note": "engaged can mean held or occupied, so the letters are held within the neighbouring words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Spain casually",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch takes on Spain in an offhand way.",
+     "walkthrough": "The surface points to a European war, but the ruler belonged to Peru, whose empire Spain destroyed.",
+     "definitionFit": "The title was borne by the emperors of Peru before the Spanish conquest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "engaged"
+    }
    }
   },
   {
@@ -694,7 +723,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Unused sed — fatally, indeed",
+    "text": "Most amused — fatally, indeed",
     "enumeration": "7,2,5",
     "separators": [
      {
@@ -708,10 +737,29 @@
     "15-across",
     "17-across"
    ],
-   "annotationWithheld": {
-    "why": "Held as 'Unused sed — fatally, indeed': garbled OCR, probably 'Amused — fatally, indeed' mixed with 'unused' from 13 across; no scan confirms the printed clue",
-    "clue": "Unused sed — fatally, indeed",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Most amused",
+      "at": 0,
+      "meaning": "extremely entertained, in the everyday idiom"
+     },
+     {
+      "text": "fatally, indeed",
+      "at": 14,
+      "meaning": "the same idiom taken literally, with the amusement proving lethal"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is entertained so much that it kills them.",
+     "walkthrough": "'Indeed' tells you to take the exaggeration at its word: the idiom's last two words mean 'fatally'.",
+     "definitionFit": "The idiom means hugely entertained, and its closing words, read literally, describe a lethal outcome."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fatally"
+    }
    }
   },
   {

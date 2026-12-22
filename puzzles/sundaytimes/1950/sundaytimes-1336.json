@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -70,14 +71,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "These are always in-eluded",
+    "text": "These are always included in a mess",
     "enumeration": "5"
    },
    "solution": "NAMES",
-   "annotationWithheld": {
-    "why": "'These are always in-eluded (5)' for NAMES: probably 'included' misread, but the words give no definition of NAMES and no wordplay that builds it, so something is missing and no scan exists",
-    "clue": "These are always in-eluded",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These",
+      "at": 0,
+      "note": "the pronoun only says that the answer is a plural"
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "always included",
+       "at": 10,
+       "note": "what is included is contained, so look inside the neighbouring words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in a mess",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain things are invariably part of any muddle.",
+     "walkthrough": "'These' is all the definition there is: it promises a plural and no more.",
+     "definitionFit": "The pronoun promises only a plural noun; here it is what people and things are called by."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mess"
+    }
    }
   },
   {
@@ -219,7 +249,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "Where. store their arms and ammunition?",
+    "text": "Where vicars store their arms and ammunition?",
     "enumeration": "6,9",
     "separators": [
      {
@@ -229,10 +259,33 @@
     ]
    },
    "solution": "PARISHMAGAZINES",
-   "annotationWithheld": {
-    "why": "'Where. store their arms and ammunition? (6,9)' for PARISH MAGAZINES: the word after 'Where', saying who stores the arms, is missing; no scan exists and a search of the text finds no other print",
-    "clue": "Where. store their arms and ammunition?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where vicars store their arms and ammunition?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where vicars store their arms and ammunition?",
+       "at": 0,
+       "note": "a military store for weapons shares its name with a periodical, and a vicar's local church issues the periodical"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Clergymen keep a secret stock of weapons somewhere.",
+     "walkthrough": "A store for ammunition and a printed periodical share one name; the vicar's kind holds church news, not gunpowder.",
+     "definitionFit": "Church newsletters edited by vicars share their name with the stores where an army keeps its ammunition."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "arms"
+    }
    }
   },
   {
@@ -820,14 +873,42 @@
    },
    "length": 6,
    "clue": {
-    "text": "A deserted for new gal to little watering get things.",
+    "text": "Artificial way for new gal to get things.",
     "enumeration": "6"
    },
    "solution": "WANGLE",
-   "annotationWithheld": {
-    "why": "'A deserted for new gal to little watering get things. (6)' for WANGLE: the words 'A deserted' and 'little watering' have run in from 22 down, and the opening of the clue before 'for new gal to get things' is lost",
-    "clue": "A deserted for new gal to little watering get things.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to get things",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Artificial way for",
+       "at": 0,
+       "note": "artificial means contrived rather than natural, so the letters are worked into a made-up order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "new gal",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl who has just arrived has a false manner that wins her presents.",
+     "walkthrough": "The opening words also colour the definition: things are got here by crafty contrivance, not by asking.",
+     "definitionFit": "It means to obtain something by scheming or persuasion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Artificial"
+    }
    }
   },
   {
