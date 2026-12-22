@@ -187,7 +187,8 @@ def choosing(tmp):
     check("so is one that does not fit", ran(CT_INDEX_TAKE=here, UNFIT="1") == (0, [wait, "shims", "handed take", *own]))
     check("the job that hands it on packs it after the build, beside what follows",
           ran(CT_INDEX_HAND=here) == (0, [*own, f"bg_job.sh start pack-index python3 tools/handed_index.py pack-pruned {here}"]))
-    check("and what the caller wants done beside the writing is", ran(CT_INDEX_BESIDE="a.b")[1] == [own[0], own[1] + " a.b"])
+    # Both stubs print what the variable holds; the reindex is the one that is told of the shims too.
+    check("and what the caller wants done beside the writing is", ran(CT_INDEX_BESIDE="a.b")[1] == [own[0] + " a.b", own[1] + " a.b"])
 
 
 with tempfile.TemporaryDirectory() as scratch:

@@ -6,17 +6,15 @@
 # spread across cores prints exactly what the serial one does.
 #
 #     python3 tests/test_validate_scope.py
-# Two slices (tests/_slices.py), each comparing every other puzzle of the sample; the first also has all the rest.
+# Two slices (tests/_slices.py), each comparing half of the sample; the first also has all the rest.
 import _slices; _slices.start(__file__, globals(), slices=2)
 import ast
 import difflib
 import glob
 import os
 import re
-import shutil
 import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -137,15 +135,16 @@ expect("an added reached module", v.decide([("A", "tools/validate_annotations.py
 print("test_validate_scope: scope ok")
 # ci-part-end
 
-# The pool prints what the serial run prints, on 500 puzzles spread evenly over the series, oldest to newest.
-COMPARED = 500
-SLICE, SLICES = (int(x) for x in os.environ["CI_SLICE"].split("/"))
-tmp = Path(tempfile.mkdtemp())
-try:
+# The pool prints what the serial run prints, on 500 puzzles spread evenly over the series, oldest to newest:
+# every other one of them in each half.
+COMPARED, HALVES = 500, 2
+
+
+def compared(half):
     files = sorted(glob.glob("puzzles/times/*/*.json"))
-    if min(len(files), COMPARED) < COMPARED or COMPARED // SLICES <= int(re.search(r"^POOL_MIN = (\d+)$", src, re.M)[1]):
+    if min(len(files), COMPARED) < COMPARED or COMPARED // HALVES <= int(re.search(r"^POOL_MIN = (\d+)$", src, re.M)[1]):
         sys.exit("test_validate_scope: too few puzzles to reach the pool")
-    files = [files[i * len(files) // COMPARED] for i in range(SLICE, COMPARED, SLICES)]
+    files = [files[i * len(files) // COMPARED] for i in range(half, COMPARED, HALVES)]
     listing = "\n".join(files) + "\n"
 
     def run(jobs):
@@ -165,6 +164,13 @@ try:
         sys.exit(1)
     if not serial:
         sys.exit("test_validate_scope: no output")
-finally:
-    shutil.rmtree(tmp, ignore_errors=True)
+    print(f"test_validate_scope: the pool and the serial run print the same of {len(files)} puzzles")
+
+
+# ci-part: 0
+compared(0)
+# ci-part-end
+# ci-part: 1
+compared(1)
+# ci-part-end
 print("test_validate_scope: all passed")
