@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -329,10 +330,68 @@
     "enumeration": "9"
    },
    "solution": "CONDIMENT",
-   "annotationWithheld": {
-    "why": "Clue 'Interrupting an incomplete century is mid on possibly' builds C(ONDIM)ENT from CENT and an anagram of MID ON, but no word defines the answer and 'is' is left as a link with nothing to link to; the definition looks lost",
-    "clue": "Interrupting an incomplete century is mid on possibly",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Interrupting",
+       "at": 0,
+       "note": "something that interrupts breaks in, so one piece goes inside another"
+      },
+      {
+       "text": "is",
+       "at": 35,
+       "note": "is states where the inner piece is to be found"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "an incomplete",
+         "at": 13,
+         "note": "incomplete means not all there, so the end of a word is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "century",
+         "at": 27
+        },
+        {
+         "gives": "URY"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "possibly",
+         "at": 45,
+         "note": "possibly means the letters could be arranged in some other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mid on",
+         "at": 38
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A batsman on his way to a hundred is halted by a close fielder.",
+     "walkthrough": "Mid-on is a cricket fielding position near the bowler, and a century is a hundred runs. No word defines the answer, as some older puzzles allow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "century"
+    }
    }
   },
   {

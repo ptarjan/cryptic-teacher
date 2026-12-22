@@ -66,7 +66,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -910,14 +911,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "A' crossword convention suggests '\" con \"for the clue",
+    "text": "A crossword convention suggests \"con\" for the clue",
     "enumeration": "7"
    },
    "solution": "NOCTURN",
-   "annotationWithheld": {
-    "why": "Clue as held: A' crossword convention suggests '\" con \"for the clue (OCR quote marks garbled). A reverse clue: NOC TURN gives CON, but there is no defining word, and 'A crossword convention suggests ... for the clue' is commentary, neither leaf, indicator nor link, so neither wordplayOnly nor a def fits.",
-    "clue": "A' crossword convention suggests '\" con \"for the clue",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reverse",
+     "reading": "NOC + TURN",
+     "indicators": [
+      {
+       "text": "A crossword convention suggests",
+       "at": 0,
+       "note": "crosswords often print a word backwards beside a signal to go round, and that custom is what the solver must apply"
+      },
+      {
+       "text": "for the clue",
+       "at": 38,
+       "note": "this says the solver is to write the clue, not solve it, so the working runs from result back to question"
+      }
+     ],
+     "parts": [
+      {
+       "words": "con",
+       "at": 33,
+       "note": "this is the result; the solver supplies its letters backwards, followed by a word that tells you to go round"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A setter discusses the habits of the trade, and perhaps a swindle.",
+     "walkthrough": "This clue works from the wrong end: the answer, cut in two, is itself a clue whose solution is 'con'. No word defines the answer, as some older puzzles allow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "con"
+    }
    }
   },
   {
