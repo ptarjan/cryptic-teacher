@@ -47,7 +47,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -513,14 +514,72 @@
    },
    "length": 9,
    "clue": {
-    "text": "Gathering in 181 mounting grain-store for the citadel",
+    "text": "Gathering in a mounting grain-store for the citadel",
     "enumeration": "9"
    },
    "solution": "ACROPOLIS",
-   "annotationWithheld": {
-    "why": "Held as 'Gathering in 181 mounting grain-store for the citadel': 'in 181' is garbled by the scan. SILO reversed gives OLIS, but the words giving ACROP cannot be read and there is no scan",
-    "clue": "Gathering in 181 mounting grain-store for the citadel",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the citadel",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in says that one piece is placed within the others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 13,
+         "gives": "A"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "mounting",
+           "at": 15,
+           "note": "mounting means climbing, so in a down clue the letters are written upwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "grain-store",
+           "at": 24,
+           "gives": "SILO",
+           "note": "a silo is a tower for storing grain"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "Gathering",
+       "at": 0,
+       "gives": "CROP",
+       "note": "a crop is what is gathered at harvest"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Farm produce is stacked in an ever-growing barn to feed a fortress.",
+     "walkthrough": "'Mounting' seems to mean the store is getting fuller, but this is a down clue and it gives the direction of reading.",
+     "definitionFit": "It is the fortified hill of an ancient Greek city, most famously the one in Athens."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mounting"
+    }
    }
   },
   {
@@ -1681,14 +1740,50 @@
    },
    "length": 9,
    "clue": {
-    "text": "Most odd class-held in the meantime, Linford streets",
+    "text": "Most odd class — held in the streets",
     "enumeration": "9"
    },
    "solution": "STRANGEST",
-   "annotationWithheld": {
-    "why": "Held as 'Most odd class-held in the meantime, Linford streets': the words 'the meantime, Linford' are stray newspaper text run into the clue (wordplay is RANGE, class, held in ST ST, streets), too many letters to repair and no scan",
-    "clue": "Most odd class-held in the meantime, Linford streets",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Most odd",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "held in the",
+       "at": 17,
+       "note": "something held in a place has that place on both sides of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "streets",
+       "at": 29,
+       "gives": "STST",
+       "note": "ST is the abbreviation for street, and the plural calls for two of them"
+      },
+      {
+       "words": "class",
+       "at": 9,
+       "gives": "RANGE",
+       "note": "a range is a class or set of things of one kind"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A very peculiar lesson takes place out on the road.",
+     "walkthrough": "The dash after 'class' suggests a school lesson; the clue really breaks after 'odd'.",
+     "definitionFit": "It is the superlative for something odd or peculiar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "class"
+    }
    }
   }
  ]

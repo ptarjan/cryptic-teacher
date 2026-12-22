@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -57,7 +58,6 @@
      "definitionFit": "A foot specialist pares away corns and bills for treating patients' feet."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "corn"
@@ -77,9 +77,40 @@
     "enumeration": "4"
    },
    "solution": "HOOK",
-   "annotationWithheld": {
-    "why": "Clue 'Ah me for a pipe!' gives HOOKAH as 'me' plus AH, with no part defining HOOK itself; the grammar has no form for a word that, joined to clue letters, makes the defined thing",
-    "clue": "Ah me for a pipe!"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "me for",
+       "at": 3,
+       "note": "the solution is speaking: it needs the other piece joined on, so that piece comes away from the longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a pipe",
+       "at": 10,
+       "gives": "HOOKAH",
+       "note": "a hookah is an oriental tobacco pipe that draws the smoke through water"
+      },
+      {
+       "words": "Ah",
+       "at": 0,
+       "gives": "AH",
+       "note": "these two letters are taken as they stand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sigh of longing from someone who would love a smoke.",
+     "walkthrough": "The solution speaks as 'me': put 'Ah' after it and the pair make a pipe. Nothing in the clue defines the solution by itself."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ah"
+    }
    }
   },
   {
@@ -111,7 +142,6 @@
      "definitionFit": "A masseur kneads and rubs the body; in bridge or whist a set of games won as best of three is the same word."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Masseur"
     }
@@ -153,7 +183,6 @@
      "definitionFit": "To bet is slang for this, and it is also how one moves a flat boat with a pole on a river."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -195,7 +224,6 @@
      "definitionFit": "To hold in custody or delay someone is a synonym for holding them back."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -236,7 +264,6 @@
      "definitionFit": "Wearing footwear is the opposite of being barefoot, as the kneeling Brutus apparently was."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Brutus"
     }
@@ -279,7 +306,6 @@
      "definitionFit": "There is no definition; the letters rearranged name a tradesman who wires buildings."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -320,7 +346,6 @@
      "definitionFit": "The secret sequence of numbers unlocks a safe the way a password opens a door."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true
     }
    }
@@ -361,7 +386,6 @@
      "definitionFit": "Something that holds only if a stated requirement is met is reliant on that requirement."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -396,7 +420,6 @@
      "definitionFit": "The bird is a famous songster heard after dark; a dark stretch of hours during a storm is what a sailor dreads."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "spent"
@@ -439,7 +462,6 @@
      "definitionFit": "A second signature added to confirm a document is what a supervisor gives to approve a sale."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -489,7 +511,6 @@
      "definitionFit": "To behold something is to direct your eyes at it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -530,7 +551,6 @@
      "definitionFit": "She was the legendary founder and queen of Carthage in Virgil's Aeneid."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "indolent"
@@ -590,7 +610,6 @@
      "definitionFit": "Semitic peoples and languages, such as Hebrew and Arabic, originate in the region of Palestine."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "ticket"
     }
@@ -632,7 +651,6 @@
      "definitionFit": "Spiritualist sittings aim to make the dead show themselves through physical manifestations."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "phenomenal"
@@ -675,7 +693,6 @@
      "definitionFit": "Fortified medieval residences of lords stand ruined and empty along the Rhine in Byron's poem."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -689,14 +706,43 @@
    },
    "length": 6,
    "clue": {
-    "text": "Importunate dis",
+    "text": "Importunate dis-graced",
     "enumeration": "6"
    },
    "solution": "CADGER",
-   "annotationWithheld": {
-    "why": "Clue held as 'Importunate dis', cut short after 'dis'; the rest of the definition is missing from the OCR feed",
-    "clue": "Importunate dis",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Importunate",
+      "at": 0,
+      "note": "an adjective used as a noun here: an importunate person, one who keeps on asking"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "dis",
+       "at": 12,
+       "note": "dis- is a prefix of undoing or taking apart, so the letters that come next are disordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "graced",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who pestered people too much has fallen from favour.",
+     "walkthrough": "The newspaper broke the last word at the line end, and the break is the trick: the prefix is an instruction to the rest of the word.",
+     "definitionFit": "Someone importunate pesters others with requests, as a person scrounging money or cigarettes does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dis"
+    }
    }
   },
   {
@@ -735,7 +781,6 @@
      "definitionFit": "He is the Old Testament seer who rebuked King David with the parable of the ewe lamb."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -769,7 +814,6 @@
      "definitionFit": "A rebuke is a dressing-down, an old sense of the word; navy seamen below officer rank are called by the same word."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Scoldings"
     }
@@ -805,7 +849,6 @@
      "definitionFit": "Sitting with a leg on each side of a horse is a way to ride; a single long step is a pace."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "apace"
@@ -848,7 +891,6 @@
      "definitionFit": "It was a princely state of the Punjab, ruled by a maharaja under British paramountcy."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -894,7 +936,6 @@
      "definitionFit": "A barrel-maker works at a skilled trade, so this is one example of a craftsman."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "prominent"
     }
@@ -936,7 +977,6 @@
      "definitionFit": "A person who rules on behalf of an incapable monarch holds that title, as George did for his father."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -983,7 +1023,6 @@
      "definitionFit": "The belga was a Belgian currency unit used between the wars, so several of them are money."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "gables"
     }
@@ -1039,7 +1078,6 @@
      "definitionFit": "Both are nouns for a command or urgent request, as in doing something at the king's bidding."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "order"
     }
@@ -1088,7 +1126,6 @@
      "definitionFit": "Sofas with backs and arms are seats for two or more people."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "radio"
     }
@@ -1148,7 +1185,6 @@
      "definitionFit": "A breed of fine-boned horse from the Middle East is called by this name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "place"
     }
@@ -1197,7 +1233,6 @@
      "definitionFit": "It is the second letter of the Greek alphabet."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "letter"
@@ -1233,7 +1268,6 @@
      "definitionFit": "A shell-less mollusc eats garden plants; a bullet or pellet fired from a gun is also called by the same word."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "shot"
@@ -1249,14 +1283,50 @@
    },
    "length": 4,
    "clue": {
-    "text": "Take tea, sir? And then this accession",
+    "text": "Take tea, sir? And then this",
     "enumeration": "4"
    },
    "solution": "STIR",
-   "annotationWithheld": {
-    "why": "Clue held as 'Take tea, sir? And then this accession': T inside SIR is plain, but 'accession' is an OCR stray from 21-down and the defining words are lost",
-    "clue": "Take tea, sir? And then this accession",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "And then this",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Take",
+       "at": 0,
+       "note": "to take something is to let it in, so one piece is received inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sir",
+       "at": 10,
+       "gives": "SIR",
+       "note": "the word is used as it stands"
+      },
+      {
+       "words": "tea",
+       "at": 5,
+       "gives": "T",
+       "note": "T sounds like tea and stands for it, as in T-shaped or 'to a T'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A waiter or hostess politely offers a gentleman a cup of tea.",
+     "walkthrough": "The definition continues the scene at the tea table: it names the next thing done once the tea has been taken.",
+     "definitionFit": "After taking tea, with milk and sugar added, the next thing to do is use the spoon."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Take"
+    }
    }
   },
   {
@@ -1301,7 +1371,6 @@
      "definitionFit": "An insult to the dignity of a monarch was treated as treason, and the phrase now covers any cheek to one's betters."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1348,7 +1417,6 @@
      "definitionFit": "An adept with long practice in a skill is so called; historians study bygone times."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
