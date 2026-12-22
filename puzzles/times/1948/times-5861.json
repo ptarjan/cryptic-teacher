@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -193,14 +194,61 @@
    },
    "length": 4,
    "clue": {
-    "text": "Give her an initial and 6 the rest turns up",
+    "text": "Give her an initial and the rest turns up",
     "enumeration": "4"
    },
    "solution": "EDNA",
-   "annotationWithheld": {
-    "why": "Clue held as 'Give her an initial and 6 the rest turns up': EDNA reads as E + DNA (AND reversed, if '6' is an OCR misread of '&'), but no clue word supplies the E; 'an initial' gives no particular letter",
-    "clue": "Give her an initial and 6 the rest turns up",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "her",
+      "at": 5,
+      "note": "a pronoun standing for a girl's name"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Give",
+       "at": 0,
+       "note": "give hands one piece over to be joined to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an initial",
+       "at": 9,
+       "gives": "E",
+       "note": "a single capital letter; the clue does not say which, so the crossing letters must settle it"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "the rest turns up",
+         "at": 24,
+         "note": "in a down answer, turning up means these letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "and",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman is handed one letter of her name and the others appear.",
+     "walkthrough": "'and' looks like a joining word but supplies three letters. The first letter is left open by the clue: only the crossing across answer fixes it.",
+     "definitionFit": "The pronoun stands for a woman, and this is a female first name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "and"
+    }
    }
   },
   {
@@ -255,9 +303,40 @@
     "enumeration": "7"
    },
    "solution": "CAYENNE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Stick full of Japanese money': CANE around YEN gives CAYENNE, but no clue word defines the pepper; every word is wordplay",
-    "clue": "Stick full of Japanese money"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "full of",
+       "at": 6,
+       "note": "something full of a thing has it inside, so one piece contains another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stick",
+       "at": 0,
+       "gives": "CANE",
+       "note": "a rod used for walking or for beating"
+      },
+      {
+       "words": "Japanese money",
+       "at": 14,
+       "gives": "YEN",
+       "note": "the currency unit of Japan"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hollow rod is stuffed with foreign cash.",
+     "walkthrough": "Nothing in the clue defines the answer, a hot red pepper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stick"
+    }
    }
   },
   {
@@ -517,9 +596,38 @@
     "enumeration": "8"
    },
    "solution": "CRANNIED",
-   "annotationWithheld": {
-    "why": "Clue held as 'Wept about Ann': CRIED around ANN gives CRANNIED, but no clue word defines the answer; every word is wordplay",
-    "clue": "Wept about Ann"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 5,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wept",
+       "at": 0,
+       "gives": "CRIED",
+       "note": "shed tears"
+      },
+      {
+       "words": "Ann",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone shed tears over a woman.",
+     "walkthrough": "Nothing in the clue defines the answer, which means full of small cracks, like Tennyson's flowery wall."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -914,9 +1022,41 @@
     "enumeration": "8"
    },
    "solution": "LEGATION",
-   "annotationWithheld": {
-    "why": "Clue held as 'What are we getting at in a large number?': AT inside LEGION gives LEGATION, but no clue word defines a diplomatic mission; 'What are we getting' only points at 'at'",
-    "clue": "What are we getting at in a large number?"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a large number",
+       "at": 26,
+       "gives": "LEGION",
+       "note": "a Roman army unit of thousands of men, and so any great multitude"
+      },
+      {
+       "words": "What are we getting at",
+       "at": 0,
+       "gives": "AT",
+       "note": "taken literally, the word that follows 'getting' is the very thing we get"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks for the point of a very big figure.",
+     "walkthrough": "The question answers itself: what we are getting is its last word. Nothing in the clue defines the answer, a diplomatic mission ranking below an embassy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "getting"
+    }
    }
   },
   {
