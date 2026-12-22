@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -579,14 +580,49 @@
    },
    "length": 12,
    "clue": {
-    "text": "I'm plain city a bit possibly",
+    "text": "I'm plain city a bit up-market possibly",
     "enumeration": "12"
    },
    "solution": "MUNICIPALITY",
-   "annotationWithheld": {
-    "why": "'I'm plain city a bit possibly' (12): the anagram of 'I'm plain city' lacks the U of MUNICIPALITY and no clue word supplies it; the clue as held looks garbled",
-    "clue": "I'm plain city a bit possibly",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I'm plain city a bit up-market possibly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 31,
+       "note": "possibly suggests another way things could be, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I'm plain city",
+       "at": 0
+      },
+      {
+       "words": "a bit up-market",
+       "at": 15,
+       "gives": "U",
+       "note": "U is the old label for upper-class speech and manners, so it stands for rather smart"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "An ordinary town admits to having some social pretensions.",
+     "walkthrough": "The whole clue serves as the definition as well as the wordplay. U, short for upper class, was made famous by Nancy Mitford's 'U and non-U'.",
+     "definitionFit": "It is a town or district with its own local government, which might be ordinary or rather smart."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plain"
+    }
    }
   },
   {
@@ -922,17 +958,55 @@
    },
    "length": 7,
    "clue": {
-    "text": "Dancer is able to get up to 18 ter",
-    "enumeration": "7",
-    "asPrinted": [
-     "ter"
-    ]
+    "text": "Dancer is able to get up to register",
+    "enumeration": "7"
    },
    "solution": "ALMANAC",
-   "annotationWithheld": {
-    "why": "'Dancer is able to get up to 18 ter' (7): ALMA + rev(CAN) fits, but 'to 18 ter' is garbled and leaves no defining word",
-    "clue": "Dancer is able to get up to 18 ter",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "register",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Dancer",
+       "at": 0,
+       "gives": "ALMA",
+       "note": "an alma, or almah, is an Egyptian dancing girl"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to get up",
+         "at": 15,
+         "note": "to get up is to rise, and in a down clue that means reading from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is able",
+         "at": 7,
+         "gives": "CAN",
+         "note": "is able means can"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A performer manages to rise from bed and go to sign on.",
+     "walkthrough": "'Register' looks like a verb, to sign up, but it is a noun: a published record of the year.",
+     "definitionFit": "It is a yearly book listing dates, tides and other facts, a kind of official record."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "register"
+    }
    }
   },
   {
@@ -1043,14 +1117,56 @@
    },
    "length": 7,
    "clue": {
-    "text": "Give up study to race, we",
+    "text": "Give up study to race, we hear",
     "enumeration": "7"
    },
    "solution": "CONCEDE",
-   "annotationWithheld": {
-    "why": "'Give up study to race, we' (7): CON for study fits, but 'to race, we' cannot give CEDE; the clue as held looks garbled",
-    "clue": "Give up study to race, we",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "study",
+       "at": 8,
+       "gives": "CON",
+       "note": "to con is an old verb meaning to study or learn by heart"
+      },
+      {
+       "op": "homophone",
+       "spelt": "CEDE",
+       "indicators": [
+        {
+         "text": "we hear",
+         "at": 23,
+         "note": "we hear means a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "race",
+         "at": 17,
+         "gives": "SEED",
+         "note": "seed can mean descendants or stock, as in the biblical 'seed of Abraham'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that somebody should drop their books and take up running.",
+     "walkthrough": "'Race' suggests running, but it is a people of common descent, for which the Bible's word is SEED.",
+     "definitionFit": "Both mean to yield, as when a candidate admits defeat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "race"
+    }
    }
   },
   {
@@ -1331,7 +1447,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "An — cleared ocean a bit",
+    "text": "An — — cleared ocean a bit",
     "enumeration": "3,4",
     "separators": [
      {
@@ -1341,10 +1457,43 @@
     ]
    },
    "solution": "ICEBOAT",
-   "annotationWithheld": {
-    "why": "'An — cleared ocean a bit' (3,4): a word is missing at the dash and the rest gives no parse for ICEBOAT",
-    "clue": "An — cleared ocean a bit",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An — — cleared ocean a bit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "cleared",
+       "at": 7,
+       "note": "cleared suggests sorting out a tangle, so the letters are disentangled into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ocean a bit",
+       "at": 15
+      },
+      {
+       "words": "An",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A vessel has opened a passage through part of the sea.",
+     "walkthrough": "The dashes stand for the answer: put it after 'An', and the letters of the two together are exactly those of 'ocean a bit'.",
+     "definitionFit": "A vessel built to break through frozen water would open up part of the sea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cleared"
+    }
    }
   },
   {

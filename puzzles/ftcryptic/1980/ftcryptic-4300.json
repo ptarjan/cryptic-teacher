@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1238,14 +1239,48 @@
    },
    "length": 6,
    "clue": {
-    "text": "I must appear in former 6.03 London municipal borough and fight",
+    "text": "I must appear in former London municipal borough and fight",
     "enumeration": "6"
    },
    "solution": "ACTION",
-   "annotationWithheld": {
-    "why": "Clue as held: 'I must appear in former 6.03 London municipal borough and fight'. The stray '6.03' is not part of the clue (ACT(I)ON, Acton a former London borough) and no scan crop exists to read it off.",
-    "clue": "I must appear in former 6.03 London municipal borough and fight",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fight",
+      "at": 53
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "must appear in",
+       "at": 2,
+       "note": "to appear in something is to be found within it, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "former London municipal borough",
+       "at": 17,
+       "gives": "ACTON",
+       "note": "Acton, in west London, was a municipal borough until 1965, when it became part of Ealing"
+      },
+      {
+       "words": "I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone feels obliged to turn up in an old part of London for a brawl.",
+     "walkthrough": "Acton is a district of west London; it lost its own borough council in the reorganisation of 1965, hence 'former'.",
+     "definitionFit": "Both can mean combat in war, as in soldiers who have seen battle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "appear"
+    }
    }
   },
   {
