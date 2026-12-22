@@ -81,7 +81,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -542,14 +543,48 @@
    },
    "length": 7,
    "clue": {
-    "text": "Referring to only a small bag, yet save 15l to put into it",
+    "text": "Referring to only a small bag, yet save 151 to put into it",
     "enumeration": "7"
    },
    "solution": "VESICAL",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Referring to only a small bag, yet save 15l to put into it'. The letters are SAVE plus CLI (151, misread as 15l) rearranged, but no clue word signals an anagram.",
-    "clue": "Referring to only a small bag, yet save 15l to put into it",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Referring to only a small bag",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to put into it",
+       "at": 44,
+       "note": "these words tell you to place the given letters into the answer, in whatever order makes a word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "save",
+       "at": 35
+      },
+      {
+       "words": "151",
+       "at": 40,
+       "gives": "CLI",
+       "note": "the page prints 151, which is CLI in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has a tiny bag but hopes to cram their savings of 151 into it.",
+     "walkthrough": "The number is 151, to be written in Roman numerals. The instruction to rearrange is a loose one, as was common in the 1960s.",
+     "definitionFit": "A vesica is a bladder, literally a little sac in Latin, and this is the adjective for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "save"
+    }
    }
   },
   {
@@ -1092,9 +1127,9 @@
    },
    "solution": "AMERICA",
    "annotationWithheld": {
-    "why": "Clue as held is only '. land': the OCR lost the rest of the clue, and there is no scan crop to read it from.",
+    "why": "The page prints only '. . . land (7)', running on from 21-down ('to another . . .'). 'land' is a bare category for the answer, with no wordplay and no second meaning to explain.",
     "clue": ". land",
-    "recheck": "the page scan is now shown"
+    "answer": "AMERICA"
    }
   },
   {
