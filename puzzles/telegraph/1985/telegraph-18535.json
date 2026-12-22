@@ -83,7 +83,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1124,14 +1125,59 @@
    },
    "length": 6,
    "clue": {
-    "text": "Rubbish about us in",
+    "text": "Rubbish about us in 11",
     "enumeration": "6"
    },
    "solution": "REFUSE",
-   "annotationWithheld": {
-    "why": "Held as 'Rubbish about us in', cut short: RE (about) + US in FE needs a last word for FE (such as 'iron'), which the copy lacks.",
-    "clue": "Rubbish about us in",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rubbish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 8,
+       "gives": "RE",
+       "note": "re means concerning, as at the head of a business letter"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 17,
+         "note": "in tells you that one part goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "11",
+         "at": 20,
+         "gives": "FE",
+         "note": "the answer at 11 across is a metal, and Fe is its chemical symbol"
+        },
+        {
+         "words": "us",
+         "at": 14
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has printed nonsense concerning our group in a numbered item.",
+     "walkthrough": "The number sends you to 11 across, whose answer is a club and a household appliance there, but a chemical element here.",
+     "definitionFit": "Household waste thrown out for collection goes by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {

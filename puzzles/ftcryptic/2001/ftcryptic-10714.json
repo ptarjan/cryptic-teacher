@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1393,14 +1394,69 @@
    },
    "length": 7,
    "clue": {
-    "text": "Men injured in a filthy can one have adjustment place want general pardon",
+    "text": "Men injured in a filthy place want general pardon",
     "enumeration": "7"
    },
    "solution": "AMNESTY",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Men injured in a filthy can one have adjustment place want general pardon'. The OCR has spliced 'can one have adjustment' in from 1-down, and no clean print was found.",
-    "clue": "Men injured in a filthy can one have adjustment place want general pardon",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "general pardon",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in tells you that one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 15
+        },
+        {
+         "words": "filthy place",
+         "at": 17,
+         "gives": "STY",
+         "note": "a sty is where pigs live, and so any very dirty place"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "injured",
+         "at": 4,
+         "note": "injured things are knocked out of shape, so the letters are damaged and rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Men",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Casualties lying somewhere squalid hope that everyone will be forgiven.",
+     "walkthrough": "'general' looks as if it might be an army officer beside the injured men, but here it means applying to everybody.",
+     "definitionFit": "It is an official act of forgiveness covering a whole group of offenders at once."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "general"
+    }
    }
   },
   {
@@ -1457,14 +1513,42 @@
    },
    "length": 5,
    "clue": {
-    "text": "Slopes that prams can example",
+    "text": "Slopes that prams can negotiate?",
     "enumeration": "5"
    },
    "solution": "RAMPS",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Slopes that prams can example'. The end is garbled: RAMPS is an anagram of PRAMS, but the words that should signal it are missing, and no clean print was found.",
-    "clue": "Slopes that prams can example",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slopes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "can negotiate",
+       "at": 18,
+       "note": "to negotiate an obstacle is to manoeuvre a way round it, so the letters are manoeuvred into new places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "prams",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gentle inclines are easy enough for parents pushing babies.",
+     "walkthrough": "The whole clue also describes the answer, since wheels manage these where steps would defeat them. A pram is the British word for a baby carriage.",
+     "definitionFit": "These are inclined surfaces joining two levels, often built in place of steps."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "negotiate"
+    }
    }
   },
   {
