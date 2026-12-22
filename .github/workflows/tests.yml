@@ -464,7 +464,7 @@ jobs:
       fail-fast: false   # a red shard must not hide a second one
       matrix:
         # GitHub runs 20 jobs at once, over all of the account's repos. A code push asks for these, this
-        # suite's other three, the fast tier's two, the quick run's three and the deploy's two (four more
+        # suite's other three, the fast tier's two and the deploy's two (four more
         # when it checks every annotation). More shards here would only make some of them queue.
         shard: [0, 1, 2, 3, 4, 5, 6]
     timeout-minutes: 45
