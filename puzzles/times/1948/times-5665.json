@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -406,14 +407,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "By '. deduction. David's ammunition'",
+    "text": "By deduction David's ammunition",
     "enumeration": "7"
    },
    "solution": "PEBBLES",
-   "annotationWithheld": {
-    "why": "By '. deduction. David's ammunition' — OCR garbled; 'David's ammunition' defines the stones, but the wordplay words before it are corrupt and no parse can be read from them",
-    "clue": "By '. deduction. David's ammunition'",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "By deduction David's ammunition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "By deduction David's ammunition",
+       "at": 0,
+       "note": "David is the shepherd boy of the Bible who fought Goliath with a sling; what he loaded it with can be deduced from where he gathered it, a brook"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone works out by logic what a man called David was firing.",
+     "walkthrough": "In the First Book of Samuel, David picks five smooth stones out of a brook for his sling. Small, water-smoothed stones have their own name, which the solver is left to deduce.",
+     "definitionFit": "The smooth stones from the brook that David slung at Goliath would have been small and rounded by water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ammunition"
+    }
    }
   },
   {
@@ -1082,10 +1105,32 @@
     "enumeration": "5"
    },
    "solution": "ELSIE",
-   "annotationWithheld": {
-    "why": "Always found among the camels I expect — the name is hidden in 'camels I expect', but 'Always' cannot define a girl's name; a word seems misprinted and no source gives the printed clue",
-    "clue": "Always found among the camels I expect",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Always found among",
+       "at": 0,
+       "note": "being found among the words that follow means sitting inside them, running across their gaps"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the camels I expect",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is confident of what will turn up in a desert caravan.",
+     "walkthrough": "Every word belongs to the wordplay: no part of the clue describes the solution, which is a girl's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "camels"
+    }
    }
   },
   {

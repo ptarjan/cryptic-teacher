@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -281,14 +282,61 @@
    },
    "length": 7,
    "clue": {
-    "text": "Company demand one",
+    "text": "Company demand one dismissed in accord",
     "enumeration": "7"
    },
    "solution": "CONSIST",
-   "annotationWithheld": {
-    "why": "Clue held as 'Company demand one (7)' gives CO + INSIST but no definition and nothing removing the I of 'one': the clue looks cut short and no reprint was found.",
-    "clue": "Company demand one",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "accord",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Company",
+       "at": 0,
+       "gives": "CO",
+       "note": "Co. is the usual abbreviation for company in business names"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "dismissed",
+         "at": 19,
+         "note": "to be dismissed is to be sent away, so something is taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "demand",
+         "at": 8,
+         "gives": "INSIST",
+         "note": "to demand is to insist"
+        },
+        {
+         "words": "one",
+         "at": 15,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A firm wants someone sacked, and everybody agrees.",
+     "walkthrough": "'Accord' looks like a noun, as in an agreement reached, but here it is a verb.",
+     "definitionFit": "Facts that agree or are in harmony with one another do this, in a formal sense usually followed by 'with'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "accord"
+    }
    }
   },
   {

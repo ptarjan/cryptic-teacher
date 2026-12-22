@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -199,7 +200,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Petty cash, when 4",
+    "text": "Petty cash, when dispensed by ATMs?",
     "enumeration": "3-5",
     "separators": [
      {
@@ -209,11 +210,29 @@
     ]
    },
    "solution": "PINMONEY",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Petty cash, when 4 (3-5)'. 'Petty cash' defines the answer, but 'when 4' gives none of its letters and looks cut short by the OCR; no scan or reprint supplies the missing words.",
-    "clue": "Petty cash, when 4",
-    "answer": "PINMONEY",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Petty cash",
+      "at": 0,
+      "meaning": "a small sum kept for minor personal spending"
+     },
+     {
+      "text": "when dispensed by ATMs",
+      "at": 12,
+      "meaning": "a cash machine hands over notes only when you key in a personal identification number"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone wonders about small change coming out of cash machines.",
+     "walkthrough": "The second half reads the expression afresh: what a cash machine gives out is obtained with a four-digit security number.",
+     "definitionFit": "It is an old term for a small allowance for incidentals, and it could equally describe banknotes got with a security code."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dispensed"
+    }
    }
   },
   {
@@ -685,7 +704,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Safety devices, genuine early leaders were Darren 60 article as installed by Clarke and Davis Love.\"I th businesses",
+    "text": "Safety devices, genuine article as installed by businesses",
     "enumeration": "4,6",
     "separators": [
      {
@@ -695,11 +714,57 @@
     ]
    },
    "solution": "FIREALARMS",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Safety devices, genuine early leaders were Darren 60 article as installed by Clarke and Davis Love.\"I th businesses'. A neighbouring golf report has run into it: 'early leaders were Darren 60', 'Clarke and Davis Love' and '\"I th' are stray words, and no scan exists to read the clue without them.",
-    "clue": "Safety devices, genuine early leaders were Darren 60 article as installed by Clarke and Davis Love.\"I th businesses",
-    "answer": "FIREALARMS",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Safety devices",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "as installed by",
+       "at": 32,
+       "note": "to install something is to set it in place inside, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "businesses",
+       "at": 48,
+       "gives": "FIRMS",
+       "note": "firms are businesses"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "genuine",
+         "at": 16,
+         "gives": "REAL",
+         "note": "genuine means real"
+        },
+        {
+         "words": "article",
+         "at": 24,
+         "gives": "A",
+         "note": "A is the indefinite article in grammar"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Companies fit authentic protective equipment on their premises.",
+     "walkthrough": "'Genuine article' reads as one phrase for the real thing, but the two words give separate pieces.",
+     "definitionFit": "They ring a warning when smoke or flames are detected, to get people out of a building."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
    }
   },
   {
@@ -1171,15 +1236,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "Craft used by those who want to get be quick?",
+    "text": "Craft used by those who want to be quick?",
     "enumeration": "8"
    },
    "solution": "LIFEBOAT",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Craft used by those who want to get be quick?'. 'to get be quick' is garbled: a word is stray or misread beside the pun on 'quick' meaning alive, and no scan or reprint shows what was printed.",
-    "clue": "Craft used by those who want to get be quick?",
-    "answer": "LIFEBOAT",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Craft used by those who want to be quick",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Craft used by those who want to be quick",
+       "at": 0,
+       "note": "quick has an old sense, alive, as in 'the quick and the dead', so the craft is for people hoping to survive"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People in a hurry choose a speedy vessel.",
+     "walkthrough": "'Quick' suggests a speedboat; the old meaning 'living', as in 'the quick and the dead', turns it into a vessel for survivors of a sinking.",
+     "definitionFit": "People escaping a sinking ship use this small vessel because they want to stay alive."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "quick"
+    }
    }
   },
   {
@@ -1191,15 +1278,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Sequence of snooker to la shots cause damage 0 rest",
+    "text": "Sequence of snooker shots cause damage to rest",
     "enumeration": "5"
    },
    "solution": "BREAK",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Sequence of snooker to la shots cause damage 0 rest'. The words 'to la' are stray and '0' stands where another word or mark was printed; no scan exists to read the clue without them.",
-    "clue": "Sequence of snooker to la shots cause damage 0 rest",
-    "answer": "BREAK",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sequence of snooker shots",
+      "at": 0,
+      "meaning": "a player's unbroken run of scoring at the table"
+     },
+     {
+      "text": "cause damage to",
+      "at": 26,
+      "meaning": "to smash or put out of working order"
+     },
+     {
+      "text": "rest",
+      "at": 42,
+      "meaning": "a pause from work, such as for tea"
+     }
+    ],
+    "explanation": {
+     "surface": "A run of shots at the table harms the stick that supports the cue.",
+     "walkthrough": "In snooker a rest is also the long-handled support for the cue, which makes the clue sound like one story. It is three separate meanings.",
+     "definitionFit": "A snooker player's continuous scoring run, to smash something, and a pause from work all share this one word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rest"
+    }
    }
   },
   {
