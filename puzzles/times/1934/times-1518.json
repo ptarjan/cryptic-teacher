@@ -60,7 +60,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -302,14 +303,44 @@
    },
    "length": 8,
    "clue": {
-    "text": "Exhibited about this place",
+    "text": "Exhibited about this era",
     "enumeration": "8"
    },
    "solution": "SHADOWED",
-   "annotationWithheld": {
-    "why": "Held as \"Exhibited about this place\": SHOWED (exhibited) about AD, but no word held gives AD and none defines SHADOWED, so the clue looks cut short or misread.",
-    "clue": "Exhibited about this place",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 10,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Exhibited",
+       "at": 0,
+       "gives": "SHOWED",
+       "note": "to exhibit something is to show it, here in the past tense"
+      },
+      {
+       "words": "this era",
+       "at": 16,
+       "gives": "AD",
+       "note": "AD, Anno Domini, labels the years of the present era"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something from the present period was put on display.",
+     "walkthrough": "Every word is used in the building, so the clue has no separate definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -799,14 +830,43 @@
    },
    "length": 8,
    "clue": {
-    "text": "One's time might be quashed occupied musically",
+    "text": "One's time might be occupied musically",
     "enumeration": "8"
    },
    "solution": "SEMITONE",
-   "annotationWithheld": {
-    "why": "Held as \"One's time might be quashed occupied musically\": an anagram of ONE'S TIME, but 'quashed occupied' is garbled (a stray or misread word), and no definition can be read without the printed text.",
-    "clue": "One's time might be quashed occupied musically",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One's time might be occupied musically",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might be occupied musically",
+       "at": 11,
+       "note": "might be offers another possible arrangement, so the letters can be put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One's time",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A person could fill their spare hours by playing an instrument.",
+     "walkthrough": "The whole clue also hints at the meaning: this is something in music that could take up one's time.",
+     "definitionFit": "The smallest interval in ordinary Western music, one piano key to the next, is a thing to occupy a musician."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "occupied"
+    }
    }
   },
   {
@@ -859,14 +919,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "Scene of low life in the Cup",
+    "text": "Scene of low life",
     "enumeration": "8"
    },
    "solution": "BASEMENT",
-   "annotationWithheld": {
-    "why": "Held as \"Scene of low life in the Cup\": 'Scene of low life' fits, but 'in the Cup' seems to be run in from 28-across and does no work; the stray words are 'in the Cup'.",
-    "clue": "Scene of low life in the Cup",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scene of low life",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Scene of low life",
+       "at": 0,
+       "note": "low is to be taken as a physical level in a building, not as a moral one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A disreputable haunt is full of criminals.",
+     "walkthrough": "'Low life' suggests crooks and vice; here the life is low only because it goes on below street level.",
+     "definitionFit": "People living on the floor beneath the ground floor are leading a life that is literally low."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "low"
+    }
    }
   },
   {
@@ -1016,14 +1099,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "Wealth attained by wearing taking a plunge",
+    "text": "Wealth attained by taking a plunge",
     "enumeration": "6"
    },
    "solution": "PEARLS",
-   "annotationWithheld": {
-    "why": "Held as \"Wealth attained by wearing taking a plunge\": 'by wearing taking' is not English, so 'wearing' is a stray or misread word (17-down ends on it) and the printed word is not recoverable.",
-    "clue": "Wealth attained by wearing taking a plunge",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wealth attained by taking a plunge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wealth attained by taking a plunge",
+       "at": 0,
+       "note": "the plunge is a real one into the sea, not a gamble with money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speculator grows rich by making a bold gamble.",
+     "walkthrough": "'Taking a plunge' suggests risking money on the market; here divers go to the sea bed to bring up something valuable from oysters.",
+     "definitionFit": "Divers go down into the sea to gather these gems from oysters, so the riches come from a plunge."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "plunge"
+    }
    }
   },
   {
@@ -1083,14 +1189,37 @@
    },
    "length": 10,
    "clue": {
-    "text": "Winning ways mean time nothing to them",
+    "text": "Winning ways mean nothing to them",
     "enumeration": "10"
    },
    "solution": "DEFEATISTS",
-   "annotationWithheld": {
-    "why": "Held as \"Winning ways mean time nothing to them\": 'time' is a stray or misread word in what should be 'mean nothing to them', and removing it changes more than three letters.",
-    "clue": "Winning ways mean time nothing to them",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Winning ways mean nothing to them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Winning ways mean nothing to them",
+       "at": 0,
+       "note": "winning is to be taken as gaining a victory, not as being charming"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some hard-hearted people are unmoved by charm.",
+     "walkthrough": "'Winning ways' are normally charming manners; here they are ways of achieving victory, which these people never expect.",
+     "definitionFit": "People who always expect to lose take no interest in methods of victory."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Winning"
+    }
    }
   },
   {
