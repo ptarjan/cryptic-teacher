@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -82,9 +83,9 @@
    },
    "solution": "CARTRIDGE",
    "annotationWithheld": {
-    "why": "'The wagon with the crest' as held: it gives CART + RIDGE but no word defines the answer, so a definition is missing",
+    "why": "The scan prints 'The wagon with the crest' in full, as held: CART + RIDGE uses every word and no word defines CARTRIDGE.",
     "clue": "The wagon with the crest",
-    "recheck": "the page scan is now shown"
+    "answer": "CARTRIDGE"
    }
   },
   {
@@ -815,10 +816,44 @@
     "enumeration": "6"
    },
    "solution": "ELISHA",
-   "annotationWithheld": {
-    "why": "'Somebody's pinched the top of the beacon' as held (OCR): ELISHA is the prophet who took up Elijah's mantle, but no parse of 'top of the beacon' gives the letters; the clue looks garbled",
-    "clue": "Somebody's pinched the top of the beacon",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Somebody",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "pinched the top of",
+       "at": 11,
+       "note": "pinched means stolen, so the first letter of what comes next is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the beacon",
+       "at": 30,
+       "gives": "BELISHA",
+       "note": "a Belisha beacon is the flashing orange globe on a pole at a British pedestrian crossing, named after a transport minister"
+      },
+      {
+       "gives": "B"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thief has made off with the upper part of a signal light.",
+     "walkthrough": "The beacon is the one at a British zebra crossing, named after the transport minister Leslie Hore-Belisha. 'Somebody' is a very loose pointer to a man in the Bible.",
+     "definitionFit": "The man was a Hebrew prophet, who took up Elijah's mantle; the clue says no more than that he is a person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pinched"
+    }
    }
   },
   {

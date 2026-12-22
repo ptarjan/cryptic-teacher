@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1260,15 +1261,59 @@
    },
    "length": 7,
    "clue": {
-    "text": "German",
+    "text": "Propose guests should be accommodated, including German",
     "enumeration": "7"
    },
    "solution": "SUGGEST",
-   "annotationWithheld": {
-    "why": "The clue as held is only 'German (7)': the rest of it was cut by the newspaper OCR, so neither a definition of SUGGEST nor its wordplay is there, and no page image exists",
-    "clue": "German",
-    "answer": "SUGGEST",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Propose",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "including",
+       "at": 39,
+       "note": "including means having within, so one piece takes another inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "should be accommodated",
+         "at": 15,
+         "note": "to accommodate can mean to adapt or adjust, so the letters are to be altered in order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "guests",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "German",
+       "at": 49,
+       "gives": "G"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone recommends finding rooms for all the visitors, among them one from Berlin.",
+     "walkthrough": "'Accommodated' looks like finding beds for visitors, but it has its older sense of adapted.",
+     "definitionFit": "To put an idea forward for others to consider is to propose it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "accommodated"
+    }
    }
   },
   {
