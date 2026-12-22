@@ -29,7 +29,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -520,14 +521,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "arm, after little time",
+    "text": "Felt pain, being injured in arm, after little time",
     "enumeration": "7"
    },
    "solution": "TWINGED",
-   "annotationWithheld": {
-    "why": "arm, after little time: the start of the clue is missing from the scan. TWINGED looks like T (little time) + WINGED (wounded in the arm), but the definition and the word for wounded are lost.",
-    "clue": "arm, after little time",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Felt pain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 33,
+       "note": "after shows that the other piece comes later in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "little time",
+       "at": 39,
+       "gives": "T",
+       "note": "t is a short form of time"
+      },
+      {
+       "words": "being injured in arm",
+       "at": 11,
+       "gives": "WINGED",
+       "note": "to be winged is to be wounded slightly, especially in the arm or shoulder"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody hurt a limb and was soon aware of how sore it was.",
+     "walkthrough": "The word for the injury comes from shooting: a bird hit there cannot fly, and the term passed to people shot in the arm.",
+     "definitionFit": "A twinge is a sudden sharp stab of discomfort, and here it is used as a verb in the past tense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "little"
+    }
    }
   },
   {

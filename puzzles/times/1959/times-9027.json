@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -34,10 +35,57 @@
     "enumeration": "9"
    },
    "solution": "CORUSCATE",
-   "annotationWithheld": {
-    "why": "Puss follows us into the heart of the matter (9): wordplay gives COR(US+CAT)E but no clue word defines CORUSCATE (sparkle); the definition is missing as held",
-    "clue": "Puss follows us into the heart of the matter",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 16,
+       "note": "going into something means ending up within it, so one part is enclosed by the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the heart of the matter",
+       "at": 21,
+       "gives": "CORE",
+       "note": "the core is the central, essential part"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "follows",
+         "at": 5,
+         "note": "what follows comes later, so this piece is written second"
+        }
+       ],
+       "parts": [
+        {
+         "words": "us",
+         "at": 13
+        },
+        {
+         "words": "Puss",
+         "at": 0,
+         "gives": "CAT",
+         "note": "puss is a pet name for a cat"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pet comes along as we get down to what is really important.",
+     "walkthrough": "No word defines the answer, a verb meaning to sparkle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "heart"
+    }
    }
   },
   {
@@ -219,9 +267,30 @@
     "enumeration": "8"
    },
    "solution": "AGNOSTIC",
-   "annotationWithheld": {
-    "why": "Cats go in (anag.) (8): anagram fodder only; no clue word defines AGNOSTIC as held",
-    "clue": "Cats go in (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "this is the standard abbreviation for anagram, so the letters are to be put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cats go in",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue gives only the letters and the label. No word defines the answer, a person who holds that the existence of God cannot be known."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -272,10 +341,27 @@
     "enumeration": "5"
    },
    "solution": "HERON",
-   "annotationWithheld": {
-    "why": "It makes a hero of Bonaparte initially (5): HERO + N (Napoleon) but no clue word defines HERON (the bird); the definition is missing as held",
-    "clue": "It makes a hero of Bonaparte initially",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "HERO N",
+     "parts": [
+      {
+       "words": "It makes a hero of Bonaparte initially",
+       "at": 0,
+       "note": "the general's first name was Napoleon, so his initial is placed beside a word for a brave man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something turned Napoleon into an admired figure at the start of his career.",
+     "walkthrough": "'Initially' does not ask for the first letter of 'Bonaparte': it means his own initial, from Napoleon. No word defines the answer, a wading bird."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "initially"
+    }
    }
   },
   {
@@ -557,10 +643,43 @@
     "enumeration": "9"
    },
    "solution": "STRINGENT",
-   "annotationWithheld": {
-    "why": "It makes one sing with 11 (9): SING mixed with TRENT, but no clue word defines STRINGENT; the definition is missing as held",
-    "clue": "It makes one sing with 11",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It makes one",
+       "at": 0,
+       "note": "to make things one is to blend them, so the letters are mixed into a single word"
+      },
+      {
+       "text": "with",
+       "at": 18,
+       "note": "with shows that two sets of letters are combined in the mixture"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sing",
+       "at": 13
+      },
+      {
+       "words": "11",
+       "at": 23,
+       "gives": "TRENT",
+       "note": "the answer to 11 Across, 'Bridge of cricketers', is a river whose bridge names a Nottingham cricket ground"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something about number eleven causes a person to burst into song.",
+     "walkthrough": "The number is a reference to another clue, so 11 has to be solved first. No word defines the answer, which means strict."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
    }
   },
   {
@@ -708,9 +827,30 @@
     "enumeration": "9"
    },
    "solution": "SHAMPOOED",
-   "annotationWithheld": {
-    "why": "Do hope Sam ! (anag.) (9): anagram fodder only; no clue word defines SHAMPOOED as held",
-    "clue": "Do hope Sam ! (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 15,
+       "note": "this is the standard abbreviation for anagram, so the letters are to be put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Do hope Sam",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue gives only the letters and the label. No word defines the answer, which means washed, of hair or a carpet."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1180,10 +1320,42 @@
     "enumeration": "7"
    },
    "solution": "SPHERES",
-   "annotationWithheld": {
-    "why": "Starting price and here's what follows (7): SP + HERE'S but no clue word defines SPHERES; the definition is missing as held",
-    "clue": "Starting price and here's what follows",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 15,
+       "note": "and adds a further piece to the one before"
+      },
+      {
+       "text": "what follows",
+       "at": 26,
+       "note": "this tells you that the piece comes second"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Starting price",
+       "at": 0,
+       "gives": "SP",
+       "note": "SP is the betting abbreviation for starting price, the odds on a horse when the race begins"
+      },
+      {
+       "words": "here's",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bookmaker gives the opening odds and then announces what happens next.",
+     "walkthrough": "The word after 'and' is used exactly as printed, without its apostrophe. No word defines the answer, globes."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1246,10 +1418,32 @@
     "enumeration": "5"
    },
    "solution": "YATES",
-   "annotationWithheld": {
-    "why": "Extract of yeast (5): anagram of YEAST but no clue word defines YATES; the definition is missing as held",
-    "clue": "Extract of yeast",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Extract of",
+       "at": 0,
+       "note": "an extract is something got out of a substance by processing it, so the letters are worked into a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "yeast",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This is a savoury product made from brewer's leftovers, such as Marmite.",
+     "walkthrough": "'Extract' suggests a run of letters inside a word, but the count shows that all five are used. No word defines the answer, a surname."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Extract"
+    }
    }
   },
   {
@@ -1265,10 +1459,43 @@
     "enumeration": "9"
    },
    "solution": "TREASURED",
-   "annotationWithheld": {
-    "why": "Walk and make sure in the process (9): TREA(SURE)D but no clue word defines TREASURED; the definition is missing as held",
-    "clue": "Walk and make sure in the process",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "and make",
+       "at": 5,
+       "note": "this tells you to form something further with the piece that comes next"
+      },
+      {
+       "text": "in the process",
+       "at": 19,
+       "note": "in shows that one piece belongs within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Walk",
+       "at": 0,
+       "gives": "TREAD",
+       "note": "to tread is to walk"
+      },
+      {
+       "words": "sure",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Go on foot, and check that everything is certain as you do so.",
+     "walkthrough": "No word defines the answer, which means held dear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "process"
+    }
    }
   }
  ]
