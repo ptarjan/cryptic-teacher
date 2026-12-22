@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -437,9 +438,9 @@
    },
    "solution": "ACHIEVE",
    "annotationWithheld": {
-    "why": "'To win, put Woman last' (7) as held: EVE (Woman) last gives only the end of ACHIEVE; no clue word supplies ACHI, so the OCR has probably lost part of the clue",
+    "why": "The page prints 'To win, put Woman last (7)', the same as our text: 'To win' defines ACHIEVE and Woman last gives EVE, but no clue word supplies ACHI, so the wordplay cannot be completed.",
     "clue": "To win, put Woman last",
-    "recheck": "the page scan is now shown"
+    "answer": "ACHIEVE"
    }
   },
   {
@@ -455,10 +456,32 @@
     "enumeration": "7"
    },
    "solution": "STRANGE",
-   "annotationWithheld": {
-    "why": "'Garnets restrung' (7) as held: GARNETS anagrammed gives STRANGE, but no word defines the answer, so a definition seems lost from the OCR text",
-    "clue": "Garnets restrung",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "restrung",
+       "at": 8,
+       "note": "beads that are restrung go back on the thread in a new order, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Garnets",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A broken necklace of red gemstones has been threaded again.",
+     "walkthrough": "No word defines the answer: Times clues of the 1950s sometimes gave the wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "restrung"
+    }
    }
   },
   {

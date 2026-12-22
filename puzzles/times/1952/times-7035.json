@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -340,10 +341,38 @@
     "enumeration": "3"
    },
    "solution": "AIL",
-   "annotationWithheld": {
-    "why": "'Diminished handmaid' (3) for AIL: no reading found; a guess such as ABIGAIL (a lady's maid) cut short does not account for 'Diminished' giving exactly AIL, and nothing defines AIL.",
-    "clue": "Diminished handmaid",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Diminished",
+       "at": 0,
+       "note": "something diminished is no longer 'a big' one, so those letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "handmaid",
+       "at": 11,
+       "gives": "ABIGAIL",
+       "note": "an abigail is a lady's maid, from the biblical Abigail who called herself David's handmaid"
+      },
+      {
+       "gives": "ABIG"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A female servant has shrunk.",
+     "walkthrough": "The joke is in 'Diminished': the maid stops being 'a big' one. No word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Diminished"
+    }
    }
   },
   {
@@ -1061,9 +1090,38 @@
     "enumeration": "4"
    },
    "solution": "WOOD",
-   "annotationWithheld": {
-    "why": "Clue held as 'David's great-aunt un-jogged': TROTWOOD less TROT builds the answer, but no clue word defines it",
-    "clue": "David's great-aunt un-jogged"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "un-jogged",
+       "at": 19,
+       "note": "to jog is to trot, so being un-jogged means losing that word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "David's great-aunt",
+       "at": 0,
+       "gives": "TROTWOOD",
+       "note": "Betsey Trotwood is the great-aunt of the hero in Dickens's David Copperfield"
+      },
+      {
+       "gives": "TROT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly relative of David's has been left undisturbed.",
+     "walkthrough": "David is Dickens's David Copperfield, not the biblical king. No word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "un-jogged"
+    }
    }
   },
   {
@@ -1181,9 +1239,31 @@
     "enumeration": "9"
    },
    "solution": "OBBLIGATO",
-   "annotationWithheld": {
-    "why": "'Bob it, Olga (anag.)' for OBBLIGATO: the anagram is sound but the clue has no definition word, so nothing in the clue defines the answer.",
-    "clue": "Bob it, Olga (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "the printed abbreviation for anagram tells the solver outright to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bob it, Olga",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The setter prints the anagram label outright and gives no definition, a habit of Times puzzles of the time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bob"
+    }
    }
   },
   {
