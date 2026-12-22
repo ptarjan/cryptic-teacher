@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -956,10 +957,66 @@
     "enumeration": "6"
    },
    "solution": "MILDEW",
-   "annotationWithheld": {
-    "why": "Fungus reduced length of plant over twenty-four hours? (6) for MILDEW: MIL (reduced MILE) and D (day) are visible, but no reading of 'plant' supplies EW in place, and no blog or database gives the parse; possibly an OCR misread.",
-    "clue": "Fungus reduced length of plant over twenty-four hours?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fungus",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 31,
+       "note": "over can mean turned over, so each piece it governs is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "reduced length of",
+           "at": 7,
+           "note": "a thing of reduced length has been cut short, so its last letter goes"
+          }
+         ],
+         "parts": [
+          {
+           "words": "plant",
+           "at": 25,
+           "gives": "LIME",
+           "note": "a lime is a tree that bears green citrus fruit"
+          },
+          {
+           "gives": "E"
+          }
+         ]
+        },
+        {
+         "words": "twenty-four hours",
+         "at": 36,
+         "gives": "WED",
+         "note": "Wed is short for Wednesday, a period of one day"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something growing on a plant has made it shorter within a day.",
+     "walkthrough": "The question mark warns that 'twenty-four hours' is a particular day of the week. Each piece is turned where it stands.",
+     "definitionFit": "It is a growth that forms a whitish coating on damp cloth or leaves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
    }
   },
   {

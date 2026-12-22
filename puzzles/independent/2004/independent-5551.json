@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -247,10 +248,57 @@
     "10-across",
     "12-across"
    ],
-   "annotationWithheld": {
-    "why": "Clue as held, 'Member caught by erratic peripheral computer component', yields no parse for the 18-letter answer; the words look garbled in OCR and no search found the original.",
-    "clue": "Member caught by erratic peripheral computer component",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "computer component",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "erratic",
+       "at": 17,
+       "gives": "RANDOM",
+       "note": "random means without any regular pattern"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "caught by",
+         "at": 7,
+         "note": "something caught is held within what catches it, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "peripheral",
+         "at": 25,
+         "gives": "ACCESSORY",
+         "note": "an accessory is an extra item of equipment, as a computer peripheral is"
+        },
+        {
+         "words": "Member",
+         "at": 0,
+         "gives": "MEM",
+         "note": "mem is a short form of member"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has been trapped by an unreliable gadget plugged into a PC.",
+     "walkthrough": "'Peripheral computer component' looks like one phrase, a printer or mouse, but the first of its words belongs to the wordplay.",
+     "definitionFit": "This is a machine's working store, usually called RAM."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "peripheral"
+    }
    }
   },
   {
@@ -898,10 +946,76 @@
     "enumeration": "10"
    },
    "solution": "ELLIPTICAL",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Oval tie's just the thing with ball cutting back', has no parse giving the answer: reversed PILL fits but no reading of 'tie's just the thing' yields E...TICAL; probably OCR garble, no search found the original.",
-    "clue": "Oval tie's just the thing with ball cutting back",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oval",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 44,
+       "note": "back tells you to read the assembled letters from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "cutting",
+         "at": 36,
+         "note": "cutting means going into something, so one piece breaks into another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tie",
+         "at": 5,
+         "gives": "LACE",
+         "note": "to lace is to fasten or tie, as with a shoe"
+        },
+        {
+         "op": "charade",
+         "indicators": [
+          {
+           "text": "with",
+           "at": 26,
+           "note": "with joins one piece to the next"
+          }
+         ],
+         "parts": [
+          {
+           "words": "just the thing",
+           "at": 11,
+           "gives": "IT",
+           "note": "it can mean exactly what is wanted, as in 'this is it'"
+          },
+          {
+           "words": "ball",
+           "at": 31,
+           "gives": "PILL",
+           "note": "a pill is a small round pellet, and an old slang word for a ball"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A club necktie from a London cricket ground goes well with a cut-back ball.",
+     "walkthrough": "The Oval is a London cricket ground, and with 'tie' and 'ball' it suggests a match. Here it is only a shape.",
+     "definitionFit": "Both words describe the shape of a stretched circle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Oval"
+    }
    }
   },
   {

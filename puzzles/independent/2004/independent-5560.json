@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -342,9 +343,9 @@
    },
    "solution": "BREACHONESTRUST",
    "annotationWithheld": {
-    "why": "'Let one down — that almost gets ruined with straightforward corruption': HONEST (straightforward) and RUST (corruption) fit, but BREAC must come from 'that almost gets ruined', and 'that' gives no such letters; the OCR word is probably garbled (perhaps 'bracer')",
+    "why": "The scan prints the clue exactly as held: 'Let one down - that almost gets ruined with straightforward corruption'. HONEST (straightforward) and RUST (corruption) fit, but nothing in 'that almost gets ruined' gives the opening BREAC.",
     "clue": "Let one down — that almost gets ruined with straightforward corruption",
-    "recheck": "the page scan is now shown"
+    "answer": "BREACHONESTRUST"
    }
   },
   {
@@ -804,14 +805,38 @@
    },
    "length": 6,
    "clue": {
-    "text": "A party's symbol — and 3 its appeal?",
+    "text": "A party's symbol — and its appeal?",
     "enumeration": "6"
    },
    "solution": "BEACON",
-   "annotationWithheld": {
-    "why": "'A party's symbol — and 3 its appeal?': BE + A CON (a Conservative) seems intended, but the OCR '3' leaves the wordplay and definition unclear with no scan to check",
-    "clue": "A party's symbol — and 3 its appeal?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A party's symbol",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BE A CON",
+     "parts": [
+      {
+       "words": "its appeal",
+       "at": 23,
+       "note": "the party's plea to a voter is to join it, and Con is the short form of Conservative"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A political party has an emblem, and we wonder how attractive it is.",
+     "walkthrough": "'Appeal' looks like attractiveness, but it is a plea to the voter. The Conservatives, a British political party, used a flaming torch as their emblem at the time.",
+     "definitionFit": "The British Conservative Party's emblem was a flaming torch, a light held up as a signal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "appeal"
+    }
    }
   },
   {

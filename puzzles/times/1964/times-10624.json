@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -365,14 +366,31 @@
    },
    "length": 5,
    "clue": {
-    "text": "A country essential 25 E to 6",
+    "text": "A country essential to 6",
     "enumeration": "5"
    },
    "solution": "CHINA",
-   "annotationWithheld": {
-    "why": "Clue held as 'A country essential 25 E to 6': '25 E' cannot be explained against CHINA (country, essential to a 6 = cafeteria); the clue is garbled in OCR and no scan is available.",
-    "clue": "A country essential 25 E to 6",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A country",
+      "at": 0,
+      "meaning": "a large nation of eastern Asia, whose capital is Beijing"
+     },
+     {
+      "text": "essential to 6",
+      "at": 10,
+      "meaning": "6 is the answer at 6 down, a place serving tea and coffee, which cannot do without its cups and saucers"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The number points to the answer at 6 down, a self-service eating place, so the second half asks what such a place must have on its tables.",
+     "definitionFit": "It is an Asian nation, and also the word for the porcelain crockery that any tea-room needs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "country"
+    }
    }
   },
   {
@@ -1493,14 +1511,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "mistress of my soul! (Burns).. Peelite at heart",
+    "text": "——, mistress of my soul! (Burns). Peelite at heart",
     "enumeration": "8"
    },
    "solution": "CLARINDA",
-   "annotationWithheld": {
-    "why": "Clue held as 'mistress of my soul! (Burns).. Peelite at heart': the Burns quotation defines CLARINDA but 'Peelite at heart' gives no wordplay for it as held; OCR garble suspected, no scan.",
-    "clue": "mistress of my soul! (Burns).. Peelite at heart",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "——, mistress of my soul! (Burns). Peelite at heart",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "——, mistress of my soul! (Burns). Peelite at heart",
+       "at": 0,
+       "note": "the dash stands for the name Robert Burns gave a woman in his love poems, and the last sentence nudges at a word for peel in the middle of that name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The poet Burns praises his beloved, who supports the politician Sir Robert Peel.",
+     "walkthrough": "A Peelite followed Sir Robert Peel, the Victorian prime minister. Here it hints at peel itself: the middle four letters of the name are a word for the skin of a fruit.",
+     "definitionFit": "Burns wrote to Agnes Maclehose under this pastoral pen name, so it fills the gap in his line."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Peelite"
+    }
    }
   }
  ]

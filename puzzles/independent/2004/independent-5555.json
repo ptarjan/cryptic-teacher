@@ -19,6 +19,14 @@
   "model": "opus",
   "date": "2026-12-07",
   "check": "28 entries, 58 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "15-down",
+    "was": "HOTTICKET",
+    "now": "HITWICKET",
+    "date": "2026-12-22"
+   }
+  ],
   "looked": {
    "3-down": {
     "answer": "DERBY",
@@ -29,11 +37,17 @@
     "answer": "RETROSPECTIVE",
     "sure": 98,
     "flag": false
+   },
+   "15-down": {
+    "answer": "HITWICKET",
+    "sure": 95,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -99,7 +113,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Engineer and to, try them in county cricket match, at the outset",
+    "text": "Engineer and co. try them in county cricket match, at the outset",
     "enumeration": "4,4",
     "separators": [
      {
@@ -109,10 +123,46 @@
     ]
    },
    "solution": "TESTBEDS",
-   "annotationWithheld": {
-    "why": "Held as 'Engineer and to, try them in county cricket match, at the outset': the opening is garbled by OCR. TEST + BEDS parses from 'cricket match, at the outset' and 'county', but the definition's words are lost.",
-    "clue": "Engineer and to, try them in county cricket match, at the outset",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Engineer and co. try them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at the outset",
+       "at": 51,
+       "note": "the outset is the beginning, so one piece goes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cricket match",
+       "at": 36,
+       "gives": "TEST",
+       "note": "a Test is an international cricket match"
+      },
+      {
+       "words": "county",
+       "at": 29,
+       "gives": "BEDS",
+       "note": "Beds is the short form of Bedfordshire, an English county"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An engineer and his colleagues try out for the county side as the match begins.",
+     "walkthrough": "'County cricket match' looks like one phrase, a game between English counties; split it after 'county'.",
+     "definitionFit": "Engineers use these rigs to put new equipment through its paces before release."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "county"
+    }
    }
   },
   {
@@ -938,11 +988,33 @@
      }
     ]
    },
-   "solution": "HOTTICKET",
-   "annotationWithheld": {
-    "why": "Held as the one word 'Outbreak?', which does not define or build HOT TICKET (the crossings' only fit for 3,6): the clue appears cut short or misread and no scan is available.",
-    "clue": "Outbreak?",
-    "recheck": "the page scan is now shown"
+   "solution": "HITWICKET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Outbreak?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Outbreak?",
+       "at": 0,
+       "note": "read it as two words from cricket: a way of being out in which the batsman's own bat or body causes the break"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In cricket the wicket is 'broken' when a bail is knocked off the stumps. A batsman who does it himself while playing the ball is out.",
+     "definitionFit": "In cricket this is a dismissal in which the batsman breaks the stumps himself."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Outbreak"
+    }
    }
   },
   {

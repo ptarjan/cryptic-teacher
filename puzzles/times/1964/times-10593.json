@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -187,14 +188,44 @@
    },
    "length": 4,
    "clue": {
-    "text": "Ambitious 'man in the Middle East",
+    "text": "Ambitious man in the Middle East",
     "enumeration": "4"
    },
    "solution": "ELAM",
-   "annotationWithheld": {
-    "why": "Ambitious 'man in the Middle East (4): the OCR text has a stray apostrophe and no parse giving ELAM from 'Ambitious man' can be found; the clue is probably garbled",
-    "clue": "Ambitious 'man in the Middle East",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the Middle East",
+      "at": 14,
+      "note": "the phrase gives the location of an ancient kingdom, in what is now south-west Iran"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Ambitious",
+       "at": 0,
+       "note": "an ambitious person wants to climb, so in a down clue the letters go upwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "man",
+       "at": 10,
+       "gives": "MALE",
+       "note": "a male is a man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A would-be leader seeks power in a troubled region.",
+     "definitionFit": "This ancient kingdom lay east of Babylonia, in what is now Iran."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ambitious"
+    }
    }
   },
   {
