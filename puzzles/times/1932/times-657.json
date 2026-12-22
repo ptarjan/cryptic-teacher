@@ -50,7 +50,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -397,15 +398,35 @@
    },
    "length": 13,
    "clue": {
-    "text": "I, a Pict, at Ripon",
+    "text": "I, a Pict, at Ripon (anag.).",
     "enumeration": "13",
     "countFrom": "grid"
    },
    "solution": "PARTICIPATION",
-   "annotationWithheld": {
-    "why": "The clue as held is 'I, a Pict, at Ripon': its 13 letters are an anagram of the answer, but no word signals an anagram and none defines the answer; a label such as '(anag.)' seems to be missing and there is no scan to confirm it.",
-    "clue": "I, a Pict, at Ripon",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 21,
+       "note": "anag. is short for anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I, a Pict, at Ripon",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This old Times clue is only letters to rearrange and a label; nothing in it defines the answer."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -803,10 +824,32 @@
     "countFrom": "grid"
    },
    "solution": "DINGHIES",
-   "annotationWithheld": {
-    "why": "The clue as held is 'Hides gin in boats': 'Hides gin' is an anagram of the answer and 'boats' defines it, but no word signals an anagram; 'in' only links, and there is no scan to show whether a label was lost.",
-    "clue": "Hides gin in boats.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "boats",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Hides gin",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone smuggles spirits aboard small vessels.",
+     "walkthrough": "The clue is printed with no word telling you to rearrange anything, which Times setters of 1932 allowed themselves.",
+     "definitionFit": "They are small open craft, rowed or sailed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hides"
+    }
    }
   },
   {
@@ -1080,18 +1123,45 @@
    },
    "length": 5,
    "clue": {
-    "text": "A little drink with has been the sub-an American, jectof much debate, that's all.",
+    "text": "A little drink with an American, that's all.",
     "enumeration": "5",
-    "asPrinted": [
-     "jectof"
-    ],
     "countFrom": "grid"
    },
    "solution": "TOTAL",
-   "annotationWithheld": {
-    "why": "The clue as held is 'A little drink with has been the sub-an American, jectof much debate, that's all': the words 'has been the sub-ject of much debate' are run in from 21 down, and there is no scan to show the clue as printed.",
-    "clue": "A little drink with has been the sub-an American, jectof much debate, that's all.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that's all",
+      "at": 33,
+      "note": "all here is a noun, the whole amount"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A little drink",
+       "at": 0,
+       "gives": "TOT",
+       "note": "a small measure of spirits such as rum or whisky"
+      },
+      {
+       "words": "an American",
+       "at": 20,
+       "gives": "AL",
+       "note": "Al is a man's name thought of as typically American, as in Al Capone or Al Smith"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone shares a quick drink with a visitor from the States, and nothing more.",
+     "walkthrough": "'That's all' sounds like a shrug that nothing more happened; here it points to the whole sum.",
+     "definitionFit": "It is the whole amount, everything added together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "all"
+    }
    }
   },
   {
