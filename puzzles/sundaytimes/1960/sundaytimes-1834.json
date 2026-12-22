@@ -89,11 +89,17 @@
     "answer": "METHUSELAH",
     "sure": 98,
     "flag": false
+   },
+   "27-across": {
+    "answer": "LUDDITE",
+    "sure": 96,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -352,14 +358,50 @@
    },
    "length": 8,
    "clue": {
-    "text": "It's a bit much to make an appeal god.",
+    "text": "It's a bit much to make an appeal about a god.",
     "enumeration": "8"
    },
    "solution": "PLETHORA",
-   "annotationWithheld": {
-    "why": "Clue held as 'It's a bit much to make an appeal god.': the words between 'appeal' and 'god', which place THOR inside PLEA, are missing and no scan supplies them.",
-    "clue": "It's a bit much to make an appeal god.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's a bit much",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 34,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an appeal",
+       "at": 24,
+       "gives": "PLEA",
+       "note": "a plea is an earnest request"
+      },
+      {
+       "words": "a god",
+       "at": 40,
+       "gives": "THOR",
+       "note": "Thor is the Norse god of thunder"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone feels that complaining over a deity is going too far.",
+     "walkthrough": "'About' reads as 'concerning' in the sentence, but here it means 'around'.",
+     "definitionFit": "An overabundance is more than anyone needs, so it is rather too much."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -831,14 +873,63 @@
    },
    "length": 7,
    "clue": {
-    "text": "Sheep in a twisted cord is under",
+    "text": "Sheep in a twisted cord is under protection.",
     "enumeration": "7"
    },
    "solution": "PROTEGE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Sheep in a twisted cord is under': it stops after 'under', so the definition (probably 'under someone's protection') is cut short and no scan supplies it.",
-    "clue": "Sheep in a twisted cord is under",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "is under protection",
+      "at": 24,
+      "note": "the clue describes the person's position with a verb, where the answer is a noun for that person"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "twisted",
+         "at": 11,
+         "note": "something twisted is bent out of its proper order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cord",
+         "at": 19,
+         "gives": "ROPE",
+         "note": "a rope is a thick cord"
+        }
+       ]
+      },
+      {
+       "words": "Sheep",
+       "at": 0,
+       "gives": "TEG",
+       "note": "a teg is a sheep in its second year"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sheep caught up in a tangled cord is being looked after.",
+     "walkthrough": "'Teg' is a farming word for a sheep in its second year, common in crosswords. The setter jumbles a synonym of 'cord', not the printed word.",
+     "definitionFit": "Someone taken under a patron's wing is guided and shielded by that patron."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "twisted"
+    }
    }
   },
   {
@@ -1267,17 +1358,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "What would he have done -about tion ?",
-    "enumeration": "7",
-    "asPrinted": [
-     "tion"
-    ]
+    "text": "What would he have done about automation ?",
+    "enumeration": "7"
    },
    "solution": "LUDDITE",
-   "annotationWithheld": {
-    "why": "Clue held as 'What would he have done -about tion ?': the word ending in 'tion' (probably 'automation') has lost its start and no scan supplies it.",
-    "clue": "What would he have done -about tion ?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What would he have done about automation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What would he have done about automation",
+       "at": 0,
+       "note": "the question points to a historical machine-breaker and asks how he would have greeted modern factory technology"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders how a man from the past would have coped with automated factories.",
+     "walkthrough": "The Luddites were English textile workers who smashed new machinery in the 1810s, fearing for their jobs. The clue imagines one of them facing the automation of 1960.",
+     "definitionFit": "The machine-wreckers of the 1810s hated labour-saving equipment, so robots in the factory would have enraged one."
+    },
+    "features": {
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -1337,14 +1446,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "Evidently 'the archbishop isn't in his though cheering.",
+    "text": "Evidently the archbishop isn't in his stall though cheering.",
     "enumeration": "7"
    },
    "solution": "PLAUDIT",
-   "annotationWithheld": {
-    "why": "Clue held as 'Evidently 'the archbishop isn't in his though cheering.': the word after 'his', which the wordplay needs around LAUD, is missing and no scan supplies it.",
-    "clue": "Evidently 'the archbishop isn't in his though cheering.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cheering",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "isn't in his stall",
+       "at": 25,
+       "gives": "PIT",
+       "note": "in a theatre, someone not in the stalls may be in the pit, so the other piece goes inside that word"
+      },
+      {
+       "words": "Evidently the archbishop",
+       "at": 0,
+       "gives": "LAUD",
+       "note": "William Laud was Archbishop of Canterbury under Charles I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The archbishop is missing from his cathedral seat, yet people are cheering.",
+     "walkthrough": "The stall sounds like a cathedral seat, but it is a theatre one: if he is not there, he is evidently in the pit. Laud was Charles I's archbishop.",
+     "definitionFit": "An expression of approval from an audience, such as applause, is a form of acclaim."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stall"
+    }
    }
   },
   {

@@ -60,11 +60,17 @@
     "answer": "SNIPE",
     "sure": 98,
     "flag": false
+   },
+   "29-across": {
+    "answer": "PRESENT",
+    "sure": 96,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -775,14 +781,42 @@
    },
    "length": 6,
    "clue": {
-    "text": "He'll make music, live or otherwise 154.05 otherwise",
+    "text": "He'll make music, live or otherwise",
     "enumeration": "6"
    },
    "solution": "VIOLER",
-   "annotationWithheld": {
-    "why": "Held as \"He'll make music, live or otherwise 154.05 otherwise\": OCR coordinate noise and a duplicated 'otherwise'. Almost certainly printed \"He'll make music, live or otherwise\" (anagram of LIVE OR = VIOLER), but the fix changes more than 3 letters and there is no scan.",
-    "clue": "He'll make music, live or otherwise 154.05 otherwise",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He'll make music",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "otherwise",
+       "at": 26,
+       "note": "otherwise means in another way, so the letters are arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "live or",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician will perform whether in concert or on record.",
+     "walkthrough": "'Live or otherwise' is a stock phrase, so 'or' looks like a joining word; it is part of the letters to be rearranged.",
+     "definitionFit": "This is a person who plays a viol, the bowed string instrument popular before the violin family."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "live"
+    }
    }
   },
   {
@@ -1391,14 +1425,32 @@
    },
    "length": 7,
    "clue": {
-    "text": "Attending to get something 161.18 for nothing",
+    "text": "Attending to get something for nothing",
     "enumeration": "7"
    },
    "solution": "PRESENT",
-   "annotationWithheld": {
-    "why": "Held as \"Attending to get something 161.18 for nothing\": a stray scan coordinate, 161.18, splits the second definition. Printed clue is surely \"Attending to get something for nothing\" (double definition, PRESENT); no scan to confirm.",
-    "clue": "Attending to get something 161.18 for nothing",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attending",
+      "at": 0,
+      "meaning": "being there at an event, not absent from it"
+     },
+     {
+      "text": "something for nothing",
+      "at": 17,
+      "meaning": "a gift, which costs the person receiving it no money"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone turns up only in the hope of a freebie.",
+     "walkthrough": "'Get something for nothing' reads as one phrase. 'To get' only joins the halves, and the stress falls on a different syllable in only the verb, not in these two senses.",
+     "definitionFit": "Being there when the register is called, and a gift that costs you no money, are the two senses."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Attending"
+    }
    }
   },
   {
@@ -1410,15 +1462,62 @@
    },
    "length": 8,
    "clue": {
-    "text": "Share out one's small 171.74 208.54 change among the dull-wit- 204.45 ted",
+    "text": "Share out one's small change among the dull-witted",
     "enumeration": "8",
     "countFrom": "grid"
    },
    "solution": "DISPENSE",
-   "annotationWithheld": {
-    "why": "Held as \"Share out one's small 171.74 208.54 change among the dull-wit- 204.45 ted\": stray scan coordinates split 'small change' and 'dull-witted'. Surely \"Share out one's small change among the dull-witted\" (IS + P in DENSE = DISPENSE); no scan to confirm.",
-    "clue": "Share out one's small 171.74 208.54 change among the dull-wit- 204.45 ted",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Share out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 29,
+       "note": "among means in the midst of, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the dull-witted",
+       "at": 35,
+       "gives": "DENSE",
+       "note": "dense means slow to understand"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one's",
+         "at": 10,
+         "gives": "IS",
+         "note": "I is the Roman numeral one, and the 's keeps its S"
+        },
+        {
+         "words": "small change",
+         "at": 16,
+         "gives": "P",
+         "note": "P is the abbreviation for penny or pence, British small coins"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hands out their loose coins to people who are not very bright.",
+     "walkthrough": "'One's' looks like a possessive, but it is the numeral with its 's.",
+     "definitionFit": "To hand something out in portions, as a chemist does with medicine, is to distribute it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
    }
   },
   {

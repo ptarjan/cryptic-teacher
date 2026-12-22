@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -31,14 +32,43 @@
    },
    "length": 6,
    "clue": {
-    "text": "Hands on board used to Limited keep things together",
+    "text": "Hands on board used to keep things together",
     "enumeration": "6"
    },
    "solution": "SCREWS",
-   "annotationWithheld": {
-    "why": "Held as 'Hands on board used to Limited keep things together': 'Limited' is OCR debris, and the only parse (CREW inside SS) needs 'on board' to be both the container and the letters SS.",
-    "clue": "Hands on board used to Limited keep things together",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "used to keep things together",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "on board",
+       "at": 6,
+       "gives": "SS",
+       "note": "SS is the abbreviation for steamship, and on board means inside a ship, so the other piece goes within it"
+      },
+      {
+       "words": "Hands",
+       "at": 0,
+       "gives": "CREW",
+       "note": "the hands on a ship are its sailors, taken together"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sailors on a ship are busy keeping everything in one place.",
+     "walkthrough": "'On board' does the containing by itself: it means 'inside a ship', so no separate container word is printed.",
+     "definitionFit": "These threaded metal fasteners are what you drive in to hold two pieces of wood fast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hands"
+    }
    }
   },
   {
