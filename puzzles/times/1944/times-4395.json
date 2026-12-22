@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -128,10 +129,30 @@
     "enumeration": "5"
    },
    "solution": "APPAL",
-   "annotationWithheld": {
-    "why": "Held as 'Horrify' alone: a bare one-word definition with no wordplay, probably cut short in the scan (a quiet friend, A + P + PAL, would be the missing part).",
-    "clue": "Horrify",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horrify",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Horrify",
+       "at": 0,
+       "note": "a plain definition with no wordplay: to fill someone with shock or dismay"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The page prints this single word as the whole clue, so there is no trick to find; crossing letters settle it.",
+     "definitionFit": "Both verbs mean to shock someone deeply, filling them with dismay."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -884,15 +905,45 @@
    },
    "length": 3,
    "clue": {
-    "text": "Wine after the removal of",
+    "text": "Wine after the removal of Prohibition",
     "enumeration": "3",
     "countFrom": "grid"
    },
    "solution": "SAC",
-   "annotationWithheld": {
-    "why": "Held as 'Wine after the removal of': cut short in the scan; SACK (wine) loses its K, but the words giving the K and the definition are missing.",
-    "clue": "Wine after the removal of",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "after the removal of",
+       "at": 5,
+       "note": "removal means taking away, so some letters are lost from a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wine",
+       "at": 0,
+       "gives": "BARSAC",
+       "note": "Barsac is a sweet white wine from the Bordeaux region"
+      },
+      {
+       "words": "Prohibition",
+       "at": 26,
+       "gives": "BAR",
+       "note": "a bar is a ban on something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Americans enjoy a legal glass once the ban on alcohol is repealed.",
+     "walkthrough": "The capital P suggests America's dry years of 1920 to 1933, but it is just a word for a ban. Nothing in the clue defines the answer, a pouch in an animal or plant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Prohibition"
+    }
    }
   },
   {
