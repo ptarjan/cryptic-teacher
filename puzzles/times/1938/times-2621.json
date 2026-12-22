@@ -52,7 +52,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -123,14 +124,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "Take a shot at",
+    "text": "Take a shot at a tree",
     "enumeration": "6"
    },
    "solution": "POTASH",
-   "annotationWithheld": {
-    "why": "Clue held as 'Take a shot at': it gives POT, but the words for ASH and the definition are missing, so the clue is cut short.",
-    "clue": "Take a shot at",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Take a shot at",
+       "at": 0,
+       "gives": "POT",
+       "note": "to pot something is to shoot at it, as in taking a potshot at game"
+      },
+      {
+       "words": "a tree",
+       "at": 15,
+       "gives": "ASH",
+       "note": "the ash is a common European tree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bored marksman picks on some harmless woodland.",
+     "walkthrough": "No word defines the answer, as sometimes happened in early Times puzzles; the two parts simply add up to it. It is a potassium compound used as fertiliser."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shot"
+    }
    }
   },
   {
@@ -228,14 +252,36 @@
    },
    "length": 4,
    "clue": {
-    "text": "It must be taken place in China? seriously",
+    "text": "It must be taken seriously",
     "enumeration": "4"
    },
    "solution": "OATH",
-   "annotationWithheld": {
-    "why": "Clue held as 'It must be taken place in China? seriously': stray words 'place in China?' have run in from 11 down.",
-    "clue": "It must be taken place in China? seriously",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It must be taken seriously",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It must be taken seriously",
+       "at": 0,
+       "note": "'taken' is meant as in a courtroom, where a witness takes one with due solemnity"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Taken seriously' normally means regarded as important; here split it, so that something is taken, and the taking is done solemnly.",
+     "definitionFit": "A witness swears one before giving evidence, a solemn promise that is said to be 'taken'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "taken"
+    }
    }
   },
   {
@@ -447,14 +493,35 @@
    },
    "length": 8,
    "clue": {
-    "text": "It's never safe to",
+    "text": "It's never safe to display this",
     "enumeration": "8"
    },
    "solution": "TEMERITY",
-   "annotationWithheld": {
-    "why": "Clue held as 'It's never safe to': cut short after 'to', so the rest of the clue is missing and there is no scan to read it off.",
-    "clue": "It's never safe to",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's never safe to display this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's never safe to display this",
+       "at": 0,
+       "note": "'display' is meant of a quality in someone's conduct, and this quality is by nature the opposite of caution"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Display' suggests an object put on show, perhaps something valuable; what is being shown is a trait of character.",
+     "definitionFit": "It means rashness or reckless boldness, so anyone showing it is by nature running a risk."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "display"
+    }
    }
   },
   {
@@ -520,9 +587,49 @@
     "enumeration": "7"
    },
    "solution": "HELPING",
-   "annotationWithheld": {
-    "why": "Clue held as 'Almost the hottest place in China?': HELL less its last letter gives HEL, but nothing sound gives PING and no definition is left, so the model answer is only a guess.",
-    "clue": "Almost the hottest place in China?"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Almost",
+         "at": 0,
+         "note": "almost means not quite all, so the last letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the hottest place",
+         "at": 7,
+         "gives": "HELL",
+         "note": "hell is proverbially the hottest place there is"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      },
+      {
+       "words": "in China",
+       "at": 25,
+       "gives": "PING",
+       "note": "ping is a typical ending of Chinese place names, as in Peiping, the name used for Peking in the 1930s"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller wonders which Chinese city comes near the top for summer heat.",
+     "walkthrough": "No word defines the answer. The setter invents a town that merely sounds Chinese, which is what the question mark admits."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hottest"
+    }
    }
   },
   {
@@ -534,14 +641,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "A spasmodic out woman",
+    "text": "A spasmodic outburst",
     "enumeration": "6"
    },
    "solution": "SNEEZE",
-   "annotationWithheld": {
-    "why": "Clue held as 'A spasmodic out woman': 'out' is cut short (perhaps 'outburst') and 'woman' has run in from another clue; no scan to read it off.",
-    "clue": "A spasmodic out woman",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A spasmodic outburst",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A spasmodic outburst",
+       "at": 0,
+       "note": "'outburst' is meant physically: a sudden burst of air driven out by a spasm of the body"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Outburst' suggests a fit of temper; think of a tickle in the nose instead.",
+     "definitionFit": "It is an involuntary explosion of breath through the nose, brought on by a spasm."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "outburst"
+    }
    }
   },
   {
@@ -553,14 +681,36 @@
    },
    "length": 8,
    "clue": {
-    "text": "What one might or emigration acts might not be surprised to find in a lady's jewel case",
+    "text": "What one might or might not be surprised to find in a lady's jewel case",
     "enumeration": "8"
    },
    "solution": "HERRINGS",
-   "annotationWithheld": {
-    "why": "Clue held as 'What one might or emigration acts might not be surprised to find in a lady's jewel case': stray words 'or emigration acts might' have run in from a neighbouring clue.",
-    "clue": "What one might or emigration acts might not be surprised to find in a lady's jewel case",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What one might or might not be surprised to find in a lady's jewel case",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What one might or might not be surprised to find in a lady's jewel case",
+       "at": 0,
+       "note": "surprising there if read as a single word, but quite expected if a space is put after the third letter"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Both halves of 'might or might not' are true: as one word they are fish, a shock among the jewels; as two words they are just what a lady keeps there.",
+     "definitionFit": "Fish would be a surprise among the jewellery, but the same letters split in two describe a woman's finger ornaments."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "surprised"
+    }
    }
   },
   {
@@ -572,14 +722,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "Dread in embryo of exercise?",
+    "text": "Dread in embryo",
     "enumeration": "7"
    },
    "solution": "SEAWEED",
-   "annotationWithheld": {
-    "why": "Clue held as 'Dread in embryo of exercise?': stray words 'of exercise?' have run in from 6 down.",
-    "clue": "Dread in embryo of exercise?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in means inside, so one piece sits within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "embryo",
+       "at": 9,
+       "gives": "SEED",
+       "note": "a seed holds the embryo of a plant, the undeveloped beginning of something"
+      },
+      {
+       "words": "Dread",
+       "at": 0,
+       "gives": "AWE",
+       "note": "awe once meant dread or terror, a sense that survives in older writing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fear is only just beginning to take shape.",
+     "walkthrough": "'In embryo' looks like the idiom for something undeveloped, but its two words do separate jobs. No word defines the answer, a marine plant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -708,7 +888,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "Vent and ow? was made to (two words)",
+    "text": "Vent — and 'ow?",
     "enumeration": "6,6",
     "separators": [
      {
@@ -718,10 +898,41 @@
     ]
    },
    "solution": "FRENCHWINDOW",
-   "annotationWithheld": {
-    "why": "Clue held as 'Vent and ow? was made to (two words)': garbled, with 'was made to' run in from another clue and 'and ow?' broken; no scan to read it off.",
-    "clue": "Vent and ow? was made to (two words)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 7,
+       "note": "and adds one piece to the next, so the two stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Vent",
+       "at": 0,
+       "gives": "FRENCHWIND",
+       "note": "vent is the word for wind across the Channel, so it is a French wind"
+      },
+      {
+       "words": "'ow",
+       "at": 11,
+       "gives": "OW",
+       "note": "'ow supplies its own two letters; it is 'how' as a Cockney says it, without the h"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Cockney is asked to let off steam, and answers with great enthusiasm.",
+     "walkthrough": "'Vent' looks like an English verb or an air-hole, but it is a foreign word to be described as well as translated. No word defines the answer, a glazed door on to a garden."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Vent"
+    }
    }
   },
   {
@@ -733,14 +944,31 @@
    },
    "length": 7,
    "clue": {
-    "text": "Bacterial refine is",
+    "text": "Bacterial refinement",
     "enumeration": "7"
    },
    "solution": "CULTURE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Bacterial refine is': garbled, probably 'Bacterial refinement' with a word-end lost and 'is' run in from another clue; no scan to read it off.",
-    "clue": "Bacterial refine is",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bacterial",
+      "at": 0,
+      "meaning": "an adjective for one laboratory kind: a growth of microbes raised in a dish"
+     },
+     {
+      "text": "refinement",
+      "at": 10,
+      "meaning": "polish of mind and manners, as shown by an educated person with good taste"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two words read as one scientific process, purifying germs; take them apart and each points to a different sense of the same word.",
+     "definitionFit": "Microbes grown in a laboratory form one, and a person of taste and education is said to have it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "refinement"
+    }
    }
   },
   {
@@ -752,14 +980,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "Subject to Western hunters hope to influence?",
+    "text": "Subject to Western influence?",
     "enumeration": "7"
    },
    "solution": "OXIDISE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Subject to Western hunters hope to influence?': stray words 'hunters hope to' have run in from 16 down.",
-    "clue": "Subject to Western hunters hope to influence?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Subject to Western influence?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Subject to Western influence?",
+       "at": 0,
+       "note": "'Subject' is a verb, stressed on its second syllable, and 'Western' points to the Occident, whose opening sounds are borrowed for a made-up verb"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The answer really means to combine with oxygen, or to rust. Said aloud, it could pass for a coined verb from 'Occident', the West, and the question mark owns up to the pun.",
+     "definitionFit": "By sound it might be a verb meaning to make Occidental, that is, to bring under the sway of the West."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Subject"
+    }
    }
   },
   {
@@ -1052,14 +1302,60 @@
    },
    "length": 8,
    "clue": {
-    "text": "It puts Lisa back lady's jewel case in the soup",
+    "text": "It puts Lisa back in the soup",
     "enumeration": "8"
    },
    "solution": "BASILISK",
-   "annotationWithheld": {
-    "why": "Clue held as 'It puts Lisa back lady's jewel case in the soup': stray words 'lady's jewel case' have run in from 13 across.",
-    "clue": "It puts Lisa back lady's jewel case in the soup",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "It puts",
+       "at": 0,
+       "note": "to put something somewhere is to place it, so one piece is placed within another"
+      },
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in means inside, so one piece sits within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the soup",
+       "at": 21,
+       "gives": "BISK",
+       "note": "bisk is an old spelling of bisque, a rich soup often made from shellfish"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 13,
+         "note": "back means going backwards, so the letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lisa",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something lands poor Lisa in trouble yet again.",
+     "walkthrough": "'In the soup' is an idiom for in trouble, but here the soup is a real one. No word describes the answer, a mythical reptile whose look could kill."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "soup"
+    }
    }
   },
   {
@@ -1112,14 +1408,50 @@
    },
    "length": 8,
    "clue": {
-    "text": "The bequest that was made to two words",
+    "text": "The bequest that was made to Sambo",
     "enumeration": "8"
    },
    "solution": "DELEGACY",
-   "annotationWithheld": {
-    "why": "Clue held as 'The bequest that was made to two words': cut short after 'to', with 'two words' run in from another clue; no scan to read it off.",
-    "clue": "The bequest that was made to two words",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "DE",
+       "indicators": [
+        {
+         "text": "that was made to Sambo",
+         "at": 12,
+         "note": "the name was a stock one for a Black character in old comic writing, so a word is taken as that caricatured dialect said it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The",
+         "at": 0,
+         "gives": "THE",
+         "note": "the is the ordinary definite article, which the old dialect spelling begins with a d"
+        }
+       ]
+      },
+      {
+       "words": "bequest",
+       "at": 4,
+       "gives": "LEGACY",
+       "note": "a legacy is something left to a person in a will"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has been remembered in a will.",
+     "walkthrough": "The clue rests on a racist caricature of Black speech that was common in 1930s print; the name is now an offensive slur. No word defines the answer, a body of representatives."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sambo"
+    }
    }
   }
  ]
