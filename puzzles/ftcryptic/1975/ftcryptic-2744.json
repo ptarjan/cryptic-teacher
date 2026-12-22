@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -946,14 +947,55 @@
    },
    "length": 8,
    "clue": {
-    "text": "Catholic to put father on roll them.",
+    "text": "Catholic to put father on roll",
     "enumeration": "8"
    },
    "solution": "PAPALIST",
-   "annotationWithheld": {
-    "why": "Held as 'Catholic to put father on roll them.': PAPA + LIST parses, but the stray final word 'them' has no job and no scan shows what was printed",
-    "clue": "Catholic to put father on roll them.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Catholic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to put",
+       "at": 9,
+       "note": "to put means to place, so one piece is set beside another"
+      },
+      {
+       "text": "on",
+       "at": 23,
+       "note": "on means attached to, so one piece adjoins the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "father",
+       "at": 16,
+       "gives": "PAPA",
+       "note": "papa is a child's word for a father"
+      },
+      {
+       "words": "roll",
+       "at": 26,
+       "gives": "LIST",
+       "note": "a roll is a register of names, such as a school's or an electoral one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A devout churchgoer must add his dad to the parish register.",
+     "walkthrough": "'Father' beside 'Catholic' suggests a priest, but it is an ordinary parent, and 'roll' is a register.",
+     "definitionFit": "A supporter of the Pope's supremacy belongs to the Roman church."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "father"
+    }
    }
   },
   {

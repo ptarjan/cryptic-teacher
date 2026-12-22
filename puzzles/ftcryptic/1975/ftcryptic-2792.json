@@ -57,7 +57,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -794,14 +795,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "Run not so much, like",
+    "text": "Run not so much, like 10",
     "enumeration": "7"
    },
    "solution": "LEGLESS",
-   "annotationWithheld": {
-    "why": "Held as 'Run not so much, like': LEG (run) + LESS (not so much) is clear, but the definition after 'like' is cut off (probably a creature such as a snake), leaving only 'like' to define LEGLESS.",
-    "clue": "Run not so much, like",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like 10",
+      "at": 17,
+      "note": "10 points to the answer at 10 across, a garden creature, and like asks for an adjective that describes it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Run",
+       "at": 0,
+       "gives": "LEG",
+       "note": "to leg it is an informal phrase for running away"
+      },
+      {
+       "words": "not so much",
+       "at": 4,
+       "gives": "LESS",
+       "note": "less means a smaller amount"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is advised to do a shorter jog, perhaps ten miles.",
+     "walkthrough": "The 10 is not a distance or a score but a pointer to another answer in this grid, so solve 10 across first.",
+     "definitionFit": "The creature at 10 across crawls through the soil without limbs, so this adjective describes it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "10"
+    }
    }
   },
   {
