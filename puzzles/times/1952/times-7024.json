@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -76,9 +77,52 @@
     "enumeration": "5"
    },
    "solution": "SKIMP",
-   "annotationWithheld": {
-    "why": "The postscript turns about a Kipling hero: wordplay only (S-KIM-P), no clue word defines the answer",
-    "clue": "The postscript turns about a Kipling hero"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 21,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns",
+         "at": 15,
+         "note": "something that turns goes the other way, so this piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The postscript",
+         "at": 0,
+         "gives": "PS",
+         "note": "PS is the abbreviation for postscript, an afterthought to a letter"
+        }
+       ]
+      },
+      {
+       "words": "a Kipling hero",
+       "at": 27,
+       "gives": "KIM",
+       "note": "Kim is the orphan boy of Rudyard Kipling's 1901 novel of the same name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An afterthought at the end of a letter changes the subject to a character in Kipling.",
+     "walkthrough": "'Turns about' reads as one phrase, but each word does its own job. The clue is wordplay alone: nothing in it defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -134,9 +178,68 @@
     "enumeration": "9"
    },
    "solution": "DOGMATISM",
-   "annotationWithheld": {
-    "why": "Returned manuscript ? It is under the dog, mother: wordplay only (DOG-MA-TISM), no clue word defines the answer",
-    "clue": "Returned manuscript ? It is under the dog, mother"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is under",
+       "at": 25,
+       "note": "in a down entry, being under something means coming later in the column"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the dog",
+       "at": 34,
+       "gives": "DOG",
+       "note": "the animal is taken at its plain name, three letters"
+      },
+      {
+       "words": "mother",
+       "at": 43,
+       "gives": "MA",
+       "note": "ma is an informal word for mother"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Returned",
+         "at": 0,
+         "note": "something returned has gone back, so these letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "manuscript",
+           "at": 9,
+           "gives": "MS"
+          },
+          {
+           "words": "It",
+           "at": 22,
+           "gives": "IT",
+           "note": "the word is used as it stands"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tells mother that the manuscript sent back by the publisher is lying beneath the dog.",
+     "walkthrough": "The comma makes 'mother' the person spoken to, but she is one of the pieces. The clue is wordplay alone, with no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Returned"
+    }
    }
   },
   {
@@ -190,9 +293,69 @@
     "enumeration": "9"
    },
    "solution": "ORANGUTAN",
-   "annotationWithheld": {
-    "why": "Most of the orange and a cracked nut: wordplay only (ORANG + UTAN), no clue word defines the answer",
-    "clue": "Most of the orange and a cracked nut"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 19,
+       "note": "and simply joins the second piece on to the first"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Most of",
+         "at": 0,
+         "note": "most of a word is the word with a little missing, here its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the orange",
+         "at": 8,
+         "gives": "ORANGE",
+         "note": "the fruit is taken at its plain name before it is shortened"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "cracked",
+         "at": 25,
+         "note": "something cracked is broken up, so these letters fall into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a",
+         "at": 23
+        },
+        {
+         "words": "nut",
+         "at": 33
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A snack consists of nearly a whole orange and a nut that has been opened.",
+     "walkthrough": "'A' belongs to the material being cracked, along with 'nut'. The clue is wordplay alone, with no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cracked"
+    }
    }
   },
   {
@@ -548,9 +711,50 @@
     "enumeration": "9"
    },
    "solution": "DETRIMENT",
-   "annotationWithheld": {
-    "why": "Broken mitre in a dent: wordplay only (D-ETRIM-ENT), no clue word defines the answer",
-    "clue": "Broken mitre in a dent"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a dent",
+       "at": 16,
+       "gives": "DENT",
+       "note": "the hollow is taken at its plain name, four letters"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Broken",
+         "at": 0,
+         "note": "something broken is no longer in its proper arrangement, so these letters are reordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mitre",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bishop's damaged headgear is lying in a hollow.",
+     "walkthrough": "A mitre is a bishop's tall hat. The clue is wordplay alone, with no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Broken"
+    }
    }
   },
   {
@@ -603,10 +807,50 @@
     "enumeration": "9"
    },
    "solution": "EBULLIENT",
-   "annotationWithheld": {
-    "why": "E gets the bulletin mixed: wordplay only (E + BULLIENT), no clue word defines the answer",
-    "clue": "'E gets the bulletin mixed",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 3,
+       "note": "to get something is to gain it, so the first piece takes the next one after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "E",
+       "at": 1
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixed",
+         "at": 21,
+         "note": "things that are mixed are stirred into a different order, so these letters are too"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the bulletin",
+         "at": 8,
+         "gives": "BULLETIN",
+         "note": "the news report is taken at its plain name, eight letters"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Cockney gets the news report muddled up.",
+     "walkthrough": "The apostrophe in \"'E\" mimics a Cockney 'he', but only the letter is wanted. The clue is wordplay alone, with no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mixed"
+    }
    }
   },
   {
@@ -842,9 +1086,49 @@
     "enumeration": "7"
    },
    "solution": "RAPALLO",
-   "annotationWithheld": {
-    "why": "Funeral cloth in upturned oar: wordplay only (RA-PALL-O), no clue word defines the answer",
-    "clue": "Funeral cloth in upturned oar"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upturned",
+         "at": 17,
+         "note": "something upturned is the other way up, so in a down entry it is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "oar",
+         "at": 26
+        }
+       ]
+      },
+      {
+       "words": "Funeral cloth",
+       "at": 0,
+       "gives": "PALL",
+       "note": "a pall is the cloth spread over a coffin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The cloth from a coffin has been left lying in an overturned oar.",
+     "walkthrough": "The clue is wordplay alone: nothing in it says that the answer is a resort near Genoa in Italy."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1073,9 +1357,30 @@
     "enumeration": "9"
    },
    "solution": "ANDROMEDA",
-   "annotationWithheld": {
-    "why": "Dear nomad (anag.): bare anagram, no clue word defines the answer",
-    "clue": "Dear nomad (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 12,
+       "note": "anag. is short for anagram, a plain instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dear nomad",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue only gives letters to rearrange and has no definition. The answer is a princess of Greek myth and a constellation."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {

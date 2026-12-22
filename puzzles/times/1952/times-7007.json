@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -640,10 +641,61 @@
     "enumeration": "8"
    },
    "solution": "NARRATED",
-   "annotationWithheld": {
-    "why": "Ran back to the Academy with Edward: the wordplay gives NAR + RA + TED but no clue word defines the answer; the definition appears to have been lost",
-    "clue": "Ran back to the Academy with Edward",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 9,
+       "note": "going to something means reaching it next, so another piece follows"
+      },
+      {
+       "text": "with",
+       "at": 24,
+       "note": "with adds a further piece alongside what is already there"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 4,
+         "note": "back means in the backward direction, so the word is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ran",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "the Academy",
+       "at": 12,
+       "gives": "RA",
+       "note": "RA is the abbreviation for the Royal Academy, the London art institution"
+      },
+      {
+       "words": "Edward",
+       "at": 29,
+       "gives": "TED",
+       "note": "Ted is a short form of Edward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hurried back to the art school in Edward's company.",
+     "walkthrough": "The clue is wordplay alone, with no definition: the answer means told, as a story is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -878,9 +930,34 @@
     "enumeration": "8"
    },
    "solution": "ASSENTOR",
-   "annotationWithheld": {
-    "why": "One star's in eclipse here: ONE STAR'S rearranged gives the letters, but no clue word defines ASSENTOR ('here' cannot), so the definition seems lost",
-    "clue": "One star's in eclipse here"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in eclipse here",
+       "at": 11,
+       "note": "a thing in eclipse is obscured from view, so these letters are disguised by a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One star's",
+       "at": 0,
+       "gives": "ONESTARS",
+       "note": "the letters are taken as written, without the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heavenly body is being darkened at this spot.",
+     "walkthrough": "The clue is wordplay alone, with no definition. The answer is one of the voters who support a British parliamentary candidate's nomination."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "eclipse"
+    }
    }
   },
   {
@@ -896,9 +973,40 @@
     "enumeration": "7"
    },
    "solution": "SEVERAL",
-   "annotationWithheld": {
-    "why": "Sarah's always about: SAL around EVER gives the letters, but no clue word is left to define SEVERAL",
-    "clue": "Sarah's always about"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 15,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sarah's",
+       "at": 0,
+       "gives": "SAL",
+       "note": "Sal is an old pet form of Sarah; the 's is for 'has'"
+      },
+      {
+       "words": "always",
+       "at": 8,
+       "gives": "EVER",
+       "note": "ever can mean always, as in 'ever yours'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sarah is constantly on the scene.",
+     "walkthrough": "The apostrophe stands for 'has', although the surface wants 'is'. The clue is wordplay alone, with no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -1043,14 +1151,14 @@
    },
    "length": 9,
    "clue": {
-    "text": "A rule upset in' the final rite",
+    "text": "A rule upset in the final rite",
     "enumeration": "9"
    },
    "solution": "SEPULTURE",
    "annotationWithheld": {
-    "why": "A rule upset in' the final rite: SEPULTURE is RULE plus UPSET rearranged, so 'upset' is both fodder and the only anagram indicator, and 'A' and the stray \"in'\" are unexplained",
-    "clue": "A rule upset in' the final rite",
-    "recheck": "the page scan is now shown"
+    "why": "A rule upset in the final rite: the scan confirms this wording. The answer is an anagram of RULE + UPSET, so 'upset' would be both fodder and the only anagram indicator, a word doing two jobs",
+    "clue": "A rule upset in the final rite",
+    "answer": "SEPULTURE"
    }
   },
   {
@@ -1106,9 +1214,30 @@
     "enumeration": "9"
    },
    "solution": "VERSICLES",
-   "annotationWithheld": {
-    "why": "Vile cress (anag.): the anagram gives VERSICLES but no clue word defines the answer",
-    "clue": "Vile cress (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 12,
+       "note": "anag. is short for anagram, a plain instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Vile cress",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue only gives letters to rearrange and has no definition. The answer is the short lines said by a priest and answered by the congregation."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1172,9 +1301,56 @@
     "enumeration": "9"
    },
    "solution": "LAUNDERER",
-   "annotationWithheld": {
-    "why": "In a real reverse goes under: UNDER inside LAER (REAL turned) gives the letters, but no clue word is left to define LAUNDERER",
-    "clue": "In a real reverse goes under"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in puts one piece inside another"
+      },
+      {
+       "text": "goes",
+       "at": 18,
+       "note": "goes completes the instruction, saying that a piece makes its way inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "reverse",
+         "at": 10,
+         "note": "to reverse something is to turn it round, so these letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a real",
+         "at": 3,
+         "gives": "REAL",
+         "note": "the word is taken at its plain spelling, four letters"
+        }
+       ]
+      },
+      {
+       "words": "under",
+       "at": 23,
+       "note": "the word is used as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "After a serious setback, a business fails.",
+     "walkthrough": "'Goes under' suggests bankruptcy, but the two words work apart: 'goes' belongs with 'In'. The clue is wordplay alone, with no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "under"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -86,7 +87,6 @@
      "definitionFit": "The fruit is famous for being packed with hundreds of juicy seeds, so it is the very seedy one."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "seedy"
     }
@@ -101,14 +101,34 @@
    },
    "length": 9,
    "clue": {
-    "text": "Tinfoil-cup (anag.)",
+    "text": "Tin-oil-cup (anag.)",
     "enumeration": "9"
    },
    "solution": "PUNCTILIO",
-   "annotationWithheld": {
-    "why": "'Tinfoil-cup (anag.)' prints no definition, and its ten letters hold an F that PUNCTILIO lacks; no scan to show the printed fodder",
-    "clue": "Tinfoil-cup (anag.)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 13,
+       "note": "anag. is short for anagram, a plain instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tin-oil-cup",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue only gives letters to rearrange and has no definition. The answer means a fine point of etiquette."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -124,9 +144,39 @@
     "enumeration": "3"
    },
    "solution": "MAR",
-   "annotationWithheld": {
-    "why": "'Marshall has no future' is wordplay only (MARSHALL less SHALL): no clue word defines MAR",
-    "clue": "Marshall has no future"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "has no",
+       "at": 9,
+       "note": "to have no such thing is to be without it, so some letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Marshall",
+       "at": 0
+      },
+      {
+       "words": "future",
+       "at": 16,
+       "gives": "SHALL",
+       "note": "shall is the auxiliary verb that forms the future tense"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Marshall has nothing to look forward to.",
+     "walkthrough": "'Future' is a point of grammar here, not a person's prospects. The clue is wordplay alone, with no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "future"
+    }
    }
   },
   {
@@ -165,7 +215,6 @@
      "definitionFit": "The blank needs an adjective meaning brave or showy, matching the poet's word for the smart household servants."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -206,7 +255,6 @@
      "definitionFit": "The medieval proto-science sought the elixir of eternal life and a way to transmute metals into gold."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "policy"
@@ -245,7 +293,6 @@
      "definitionFit": "The twelve-syllable verse line has six iambic feet, and Pope's Essay on Criticism called it needless and snake-like."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "six-footer"
@@ -288,7 +335,6 @@
      "definitionFit": "Prospero declares that the revels are over, finished, at the close of the masque."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "tempestuous"
@@ -308,9 +354,31 @@
     "enumeration": "4"
    },
    "solution": "UMBO",
-   "annotationWithheld": {
-    "why": "'Twice in mumbo-jumbo' is a hidden word only: no clue word defines UMBO",
-    "clue": "Twice in mumbo-jumbo"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Twice in",
+       "at": 0,
+       "note": "something found twice in a word is a run of its letters, and here the run occurs two times"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mumbo-jumbo",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something crops up two times in a piece of meaningless talk.",
+     "walkthrough": "Both halves of the hyphenated word contain the same run. The clue is wordplay alone; the answer is the boss of a shield."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -326,9 +394,32 @@
     "enumeration": "8"
    },
    "solution": "PROROGUE",
-   "annotationWithheld": {
-    "why": "'In favour of the rascal' is wordplay only (PRO + ROGUE): no clue word defines PROROGUE",
-    "clue": "In favour of the rascal"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "In favour of",
+       "at": 0,
+       "gives": "PRO",
+       "note": "pro means in favour of, as in pros and cons"
+      },
+      {
+       "words": "the rascal",
+       "at": 13,
+       "gives": "ROGUE",
+       "note": "a rogue is a rascal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes the side of a scoundrel.",
+     "walkthrough": "The clue is wordplay alone, with no definition. The answer means to discontinue the meetings of Parliament for a time without dissolving it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -388,7 +479,6 @@
      "definitionFit": "Ore and coal are what a pit worker digs out, and in mining 'get' is the word for such output."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Get"
     }
@@ -407,9 +497,40 @@
     "enumeration": "7"
    },
    "solution": "CHEDDAR",
-   "annotationWithheld": {
-    "why": "'Gabler in credit' is wordplay only (HEDDA in CR): no clue word defines CHEDDAR",
-    "clue": "Gabler in credit"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "credit",
+       "at": 10,
+       "gives": "CR",
+       "note": "CR is the bookkeeping abbreviation for credit"
+      },
+      {
+       "words": "Gabler",
+       "at": 0,
+       "gives": "HEDDA",
+       "note": "Hedda Gabler is the heroine of Ibsen's 1890 play named after her"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ibsen's heroine has money in her account.",
+     "walkthrough": "'Gabler' looks like someone who talks too much, but the capital is genuine: it is a surname from the stage. The clue is wordplay alone, with no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Gabler"
+    }
    }
   },
   {
@@ -448,7 +569,6 @@
      "definitionFit": "Rearranged, its letters give the subject of a talk; on its own it means relating to sight or the eye."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "garbles"
     }
@@ -496,7 +616,6 @@
      "definitionFit": "The hard leather sphere bowled in cricket goes to both the on side and off side and is quickly returned."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "travels"
@@ -539,7 +658,6 @@
      "definitionFit": "The Macedonian king's name gave the twelve-syllable verse line its title through medieval French romances about him."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "six-footer"
@@ -582,7 +700,6 @@
      "definitionFit": "Hand-reading interprets the creases of the palm, such as the heart and life lines."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "lines"
@@ -631,7 +748,6 @@
      "definitionFit": "A ball played backwards to a teammate is a tactic that can wrong-foot an onrushing attacker."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -672,7 +788,6 @@
      "definitionFit": "The present participle completes the casual question asking what is happening or going on."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -690,9 +805,30 @@
     "enumeration": "9"
    },
    "solution": "INUNDATES",
-   "annotationWithheld": {
-    "why": "'Aunts dine (anag.)' is an anagram instruction only: no clue word defines INUNDATES",
-    "clue": "Aunts dine (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 12,
+       "note": "anag. is short for anagram, a plain instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Aunts dine",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue only gives letters to rearrange and has no definition. The answer means floods."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -727,7 +863,6 @@
      "definitionFit": "The loose overshirt hangs freely, and the windmill type is named after its shape."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Mill"
     }
@@ -769,7 +904,6 @@
      "definitionFit": "Chairs, tables and beds are the contents a room is made to hold."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "room"
@@ -812,7 +946,6 @@
      "definitionFit": "The music-hall song named its dandy after the hazelnut, since a fashionable young man was a 'knut'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -861,7 +994,6 @@
      "definitionFit": "The famous girls' boarding school near Brighton teaches its pupils, so it makes them read."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "makes"
     }
@@ -903,7 +1035,6 @@
      "definitionFit": "The word means a trifle, and also names a table game in which balls are knocked into holes guarded by pins."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "board"
@@ -963,7 +1094,6 @@
      "definitionFit": "Christoph Willibald Gluck was an 18th-century German opera composer, known for Orfeo ed Euridice."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1000,7 +1130,6 @@
      "definitionFit": "The German port gave its name to a cruiser notorious as a commerce raider in the First World War."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1041,7 +1170,6 @@
      "definitionFit": "Satan has long been called by this familiar name, usually with 'Old' in front."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1082,7 +1210,6 @@
      "definitionFit": "The missing noun is the bravery Lady Macbeth urges her husband to summon before killing Duncan."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1123,7 +1250,6 @@
      "definitionFit": "The stretchy material yields under load, which would be useless in a litter for carrying the injured."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Stretchers"
@@ -1174,7 +1300,6 @@
      "definitionFit": "The Latin greeting 'hail' is used as a word of salutation, as in Ave Maria."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1221,7 +1346,6 @@
      "definitionFit": "The master keys, filed down to open many locks, are named after a skeleton, which fits music for the dead."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "dead"

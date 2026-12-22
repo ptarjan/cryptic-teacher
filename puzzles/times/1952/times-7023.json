@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -243,7 +244,7 @@
    },
    "length": 5,
    "clue": {
-    "text": "To! limit, luminaries (anag.)",
+    "text": "Lo! limit, luminaries (anag.)",
     "enumeration": "17"
    },
    "solution": "MULTI",
@@ -251,10 +252,38 @@
     "6-across",
     "9-across"
    ],
-   "annotationWithheld": {
-    "why": "To! limit, luminaries (anag.): an OCR misread of 'Lo!' gives the anagram fodder, but the clue holds no definition of MULTIMILLIONAIRES",
-    "clue": "To! limit, luminaries (anag.)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 23,
+       "note": "anag. is short for anagram, a plain instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lo",
+       "at": 0
+      },
+      {
+       "words": "limit",
+       "at": 4
+      },
+      {
+       "words": "luminaries",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue only gives letters to rearrange and has no definition. The answer runs on into 9 across."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -487,10 +516,39 @@
     "enumeration": "5"
    },
    "solution": "AEGIS",
-   "annotationWithheld": {
-    "why": "Agamemnon's murderer's thus cut off: AEGISTHUS less THUS gives AEGIS, but no word of the clue defines the answer",
-    "clue": "Agamemnon's murderer's thus cut off",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "cut off",
+       "at": 28,
+       "note": "to cut something off is to remove it, so some letters are taken away from the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Agamemnon's murderer's",
+       "at": 0,
+       "gives": "AEGISTHUS",
+       "note": "Aegisthus, lover of Clytemnestra, killed Agamemnon in Greek legend; the 's is for 'has'"
+      },
+      {
+       "words": "thus",
+       "at": 23,
+       "note": "the word is used as it stands, as the letters to be removed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The man who killed King Agamemnon has been brought to an end in this way.",
+     "walkthrough": "'Thus' looks like 'in this way', but it is the very word to remove. The clue is wordplay alone, with no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "thus"
+    }
    }
   },
   {
@@ -506,9 +564,43 @@
     "enumeration": "6"
    },
    "solution": "EUSTON",
-   "annotationWithheld": {
-    "why": "Not Susan back ?: NOT + SUE reversed gives EUSTON, but no word of the clue defines the London station",
-    "clue": "Not Susan back ?"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 10,
+       "note": "back means in the backward direction, so the whole run is read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Not",
+         "at": 0
+        },
+        {
+         "words": "Susan",
+         "at": 4,
+         "gives": "SUE",
+         "note": "Sue is the usual short form of Susan"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether Susan has failed to return.",
+     "walkthrough": "'Back' turns both of the other words together. The clue is wordplay alone: nothing in it says that the answer is a London railway terminus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -865,9 +957,33 @@
     "enumeration": "5"
    },
    "solution": "REVEL",
-   "annotationWithheld": {
-    "why": "Raise back: LEVER reversed gives REVEL, but no word of the clue defines the answer",
-    "clue": "Raise back"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 6,
+       "note": "back means in the backward direction, so the word is read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Raise",
+       "at": 0,
+       "gives": "LEVER",
+       "note": "to lever something is to raise it with a bar"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Raise' is a verb here, for lifting something with a bar. The clue is wordplay alone, with no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Raise"
+    }
    }
   },
   {

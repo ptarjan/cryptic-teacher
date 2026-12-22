@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -157,14 +158,40 @@
    },
    "length": 8,
    "clue": {
-    "text": "What might this be? antique, antique",
+    "text": "What might this be? O, antique",
     "enumeration": "8"
    },
    "solution": "EQUATION",
-   "annotationWithheld": {
-    "why": "Held as 'What might this be? antique, antique': the answer is an anagram of ANTIQUE plus O, but no O is printed; the OCR has probably lost an O or an equals sign between the two words.",
-    "clue": "What might this be? antique, antique",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "What might this be",
+       "at": 0,
+       "note": "asking what something might be invites you to make another word from the same letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "O",
+       "at": 20
+      },
+      {
+       "words": "antique",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone addresses an ancient object and wonders what it is.",
+     "walkthrough": "The question is the instruction, and what follows it is the material. The clue is wordplay alone, with no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "antique"
+    }
    }
   },
   {
