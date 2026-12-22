@@ -47592,8 +47592,11 @@ def keep_held_clues(puzzle, old):
                 e["annotation"] = h["annotation"]
             kept.append(lid)
             continue
-        if words_kept(held, now, e.get("number"), old.get("number")):
+        moved = lid in swapped or lid in glued or lid in spliced
+        if not (moved and borrowed_run(held["text"], now.get("text"), {k: t for k, t in texts.items() if k.endswith("~") and k != lid + "~"})) \
+                and words_kept(held, now, e.get("number"), old.get("number")):
             # WORDS_KEPT: the reread is the held clue shorter, and both cached readers print the words it lacks in the clue's own lines.
+            # Not where those words are a line another held clue has too (BORROWED_RUN): readers that joined two columns print it in both.
             e["clue"] = held
             if h.get("annotation"):
                 e["annotation"] = h["annotation"]
@@ -48450,6 +48453,9 @@ UNDER_WIDE = contextvars.ContextVar("UNDER_WIDE", default=False)
 DANGLING_END = re.compile(r"\b(?:a|an|the|of|to|in|on|at|by|for|from|with|and|or|but|as|is|are|that|which|who|when|if|than|into|"
                           r"about|over|under|up|out|off|down|across|between|against|after|before|through|upon|see|one)$", re.I)
 
+#: POINTER_CLUE: a whole clue that sends the solver to another light ("See 17 Across"): its last word is no cut end.
+POINTER_CLUE = re.compile(r"\W*see\s+\d{1,2}\s*(?:across|down)\W*", re.I)
+
 
 #: What the print sets after a clue's words: its count, "(two words)", "(anag.)", "(hyphen)". Many clues of a list have the same
 #: one, so it is no neighbour's line.
@@ -48639,7 +48645,7 @@ def reread_clean(text, enum, cells, others, printed=(), paired=True):
     clues (interleaved_clues), its brackets and double quotes paired (unless `paired` is off: a held clue's one stray quote or
     bracket is a mark the reader left, no sign of a cut end), and not ending on a dash, comma or open bracket."""
     if not (text or "").strip() or unfit_held(text, enum, cells, printed) or punctuation.faults(text) or foreign_count(text, cells) \
-            or interleaved_clues({**others, "": text}).get("") or DANGLING_END.search(text.rstrip(" .?!")) \
+            or interleaved_clues({**others, "": text}).get("") or DANGLING_END.search(text.rstrip(" .?!")) and not POINTER_CLUE.fullmatch(text) \
             or any(" ".join(t.lower().split()) == " ".join(text.lower().split()) for t in others.values()):
         return False
     return (not paired or text.count("(") == text.count(")") and len(re.findall(r"[\"\u201c\u201d]", text)) % 2 == 0) \
@@ -48838,6 +48844,31 @@ def glue_counted(old, puzzle):
                             if lid in now and end_completed(was, now[lid]["text"], now[lid].get("asPrinted") or ())}
 
 
+def borrowed_run(was, now, others):
+    """Whether every content word the reread `now` deletes from the held clue `was` stands in a run of words `was` shares with another
+    HELD clue of `others` ({light: text}) (BORROWED_RUN): two content words in a row, or three words one of them a content word (a pair
+    such as "the garden" two clues have by chance), held by both clues
+    ("by the shorter promontory" of times-1107's 17 and 20 down, "Second naked performance coat required" of independent-8119's 20 and
+    21 down). The held file itself then prints one clue's line twice, whatever the reread says, so the words were a neighbour's laid
+    in this clue; a word that merely occurs in another clue is no such run. Another clue that holds all of `was` is the one with the
+    neighbour laid in it, not `was` (independent-8119's 21 down, whole in 20 down): it lends `was` nothing. The half of a word cut at a line end goes with its run
+    (cut_fragments)."""
+    toks = lambda t: [m.group().lower() for m in CLUE_TOKEN.finditer(BROKEN_NOTE.sub(" ", CLUE_NOTE.sub(" ", t or "")))]
+    old = toks(was)
+    shared = set()  # places in `old`
+    for t in others.values():
+        if token_run(old, toks(t)):
+            continue
+        for i, _, n in SequenceMatcher(None, old, toks(t), autojunk=False).get_matching_blocks():
+            told = len(content_words(" ".join(old[i:i + n])))
+            if told >= 2 or told and n >= 3:
+                shared.update(range(i, i + n))
+    gone = [(i0, i1) for op, i0, i1, _, _ in SequenceMatcher(None, old, toks(now), autojunk=False).get_opcodes() if op == "delete"]
+    halves = cut_fragments([old[i0:i1] for i0, i1 in gone], others.values())
+    lost = [k for i0, i1 in gone for k in range(i0, i1) if content_words(old[k])]
+    return any(k in shared for k in lost) and all(k in shared or old[k] in halves for k in lost)
+
+
 def neighbour_words_dropped(old, now):
     """[lights] of the held file `old` whose clue the reread's `now` (a reading, or {light: clue}) replaces because the held
     clue is the reread's with words added that stand in another clue of the file (NEIGHBOUR_WORDS): the reread clue passes
@@ -48845,7 +48876,8 @@ def neighbour_words_dropped(old, now):
     stands in another clue of the held file or of the reread (and there is one: a function word, a figure or a fragment goes with its run). The
     held words were then the print's other columns' lines laid in this clue, which the reread, with the columns apart, lacks. A
     reread that loses words no other clue has (a clue read short) is no evidence and leaves the held clue, as one whose count it
-    lost, one with an annotation (written against the held words) or one a source_clue_wrong / setter_error row names."""
+    lost, one with an annotation (written against the held words), unless the words taken out are a run it shares with another held
+    clue (borrowed_run: the annotation was written against a neighbour's words), or one a source_clue_wrong / setter_error row names."""
     from fetch_puzzle import SOURCE_CLUE_WRONG, load_source_table
     rows = set(SOURCE_CLUE_WRONG) | set(load_source_table("setter_error"))
     if "entries" in now:
@@ -48861,7 +48893,9 @@ def neighbour_words_dropped(old, now):
     removed = lambda k: len(toks(held_texts[k])) - len(toks(now[k]["text"])) if k in now else 0
     for lid, e in sorted(entries.items(), key=lambda it: (-removed(it[0]), it[0])):
         was, c = held_texts[lid], now.get(lid)
-        if c is None or not was or c["text"] == was or e.get("annotation") or (old.get("id"), lid) in rows:
+        if c is None or not was or c["text"] == was or (old.get("id"), lid) in rows:
+            continue
+        if e.get("annotation") and not borrowed_run(was, c["text"], {k: t for k, t in held_texts.items() if k != lid}):
             continue
         if (e.get("clue") or {}).get("enumeration") and not c.get("enumeration"):
             continue
@@ -49700,10 +49734,13 @@ def corrected_clues(puzzle, old, skip=()):
             continue
         # RUN_ON_REPLACED: the held clue holds another light's clue; the reread's clean one replaces it, annotation and all.
         # COLUMN_GLUE_DROPPED: so does one whose neighbours' lines the reread leaves out (glue_mended).
-        runon = lid in glued or lid in swapped and not count_slipped(was, now[lid], e.get("solution"))
+        # BORROWED_RUN: and one holding a line another held clue has too, whose annotation was written against that clue's words.
+        borrowed = (lid in glued or lid in swapped or lid in spliced) and lid in now \
+            and borrowed_run(was.get("text"), now[lid]["text"], {k: t for k, t in texts.items() if k.endswith("~") and k != lid + "~"})
+        runon = lid in glued or lid in swapped and not count_slipped(was, now[lid], e.get("solution")) or lid in spliced and borrowed
         if lid in skip or lid not in now or (e.get("annotation") and not runon) or (old.get("id"), lid) in rows \
                 or one_gained(was.get("text"), now[lid]["text"]) \
-                or words_kept(was, now[lid], e.get("number"), old.get("number")) \
+                or not borrowed and words_kept(was, now[lid], e.get("number"), old.get("number")) \
                 or not (runon or lid in spliced or corrects(was.get("text"), now[lid]["text"], now[lid].get("asPrinted") or ())
                         or fuller_reading(was.get("text"), now[lid]["text"], {k: t for k, t in texts.items() if k.rstrip("~") != lid},
                                           now[lid].get("asPrinted") or ()) and not count_slipped(was, now[lid], e.get("solution"))
