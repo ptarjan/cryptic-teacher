@@ -57,7 +57,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -198,14 +199,58 @@
    },
    "length": 6,
    "clue": {
-    "text": "What's at the door? whole",
+    "text": "What's at the door? Wine, but not quite all",
     "enumeration": "6"
    },
    "solution": "PORTAL",
-   "annotationWithheld": {
-    "why": "Clue as held: 'What's at the door? whole'. The word 'whole' is run in from 2 down and there is no scan to read the clue off.",
-    "clue": "What's at the door? whole",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What's at the door",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Wine",
+       "at": 20,
+       "gives": "PORT",
+       "note": "port is a fortified wine from Portugal"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "but not quite",
+         "at": 26,
+         "note": "not quite means falling just short, so the last letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "all",
+         "at": 40,
+         "gives": "ALL",
+         "note": "the clue's own word, before it is cut short"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone answers the door to a delivery that is mostly wine.",
+     "walkthrough": "The question and its reply seem to describe a delivery, but the question is the definition and the reply is the building.",
+     "definitionFit": "It is a doorway or entrance, especially a grand one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "door"
+    }
    }
   },
   {
@@ -217,14 +262,50 @@
    },
    "length": 9,
    "clue": {
-    "text": "This fruit gives the wrong way two colour to a challenge words",
+    "text": "This fruit gives colour to a challenge",
     "enumeration": "9"
    },
    "solution": "GREENGAGE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'This fruit gives the wrong way two colour to a challenge words'. The words 'the wrong way two' and 'words' are run in from 14 down and there is no scan to read the clue off.",
-    "clue": "This fruit gives the wrong way two colour to a challenge words",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 24,
+       "note": "to joins one piece on to the next, as in 'add this to that'"
+      }
+     ],
+     "parts": [
+      {
+       "words": "colour",
+       "at": 17,
+       "gives": "GREEN",
+       "note": "green is a colour"
+      },
+      {
+       "words": "a challenge",
+       "at": 27,
+       "gives": "GAGE",
+       "note": "a gage is a pledge, such as a glove, thrown down as a challenge to fight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of fruit brightens up a contest.",
+     "walkthrough": "The gage is the medieval one: a knight threw down his glove to invite a fight.",
+     "definitionFit": "It is a sweet kind of plum with a yellowish skin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "challenge"
+    }
    }
   },
   {
@@ -533,14 +614,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "Does this little chap go up when a deadness man's face is lifted?",
+    "text": "Does this little chap go up when a woman's face is lifted?",
     "enumeration": "6"
    },
    "solution": "URCHIN",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Does this little chap go up when a deadness man's face is lifted?' The word 'deadness' is run in from 25 across and there is no scan to read the clue off.",
-    "clue": "Does this little chap go up when a deadness man's face is lifted?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does this little chap go up when a woman's face is lifted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does this little chap go up when a woman's face is lifted",
+       "at": 0,
+       "note": "a word for a ragged small boy, which ends in a part of the face and in careless speech could seem to say whose it is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small boy climbs up while a lady has cosmetic surgery.",
+     "walkthrough": "The setter plays on the word being like 'her chin' in careless speech: lift her face and that goes up too. The plain meaning is a small, ragged boy.",
+     "definitionFit": "A small, scruffy or mischievous boy is a little chap of this kind."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lifted"
+    }
    }
   },
   {
@@ -591,7 +695,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Four too few going gives the wrong way (two words)",
+    "text": "Four too few going the wrong way (two words)",
     "enumeration": "3,6",
     "separators": [
      {
@@ -601,10 +705,34 @@
     ]
    },
    "solution": "TENACROSS",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Four too few going gives the wrong way (two words)'. The word 'gives' is run in from 4 down and there is no scan to read the clue off.",
-    "clue": "Four too few going gives the wrong way (two words)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Four too few",
+       "at": 0,
+       "gives": "TEN",
+       "note": "count from this clue's own number, fourteen, and stop four short of it"
+      },
+      {
+       "words": "going the wrong way",
+       "at": 13,
+       "gives": "ACROSS",
+       "note": "this is a down clue, so the wrong direction is the other one used in a crossword"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A party is four people short and heading in the wrong direction.",
+     "walkthrough": "The clue is about its own place in the puzzle: 14 down. Both its number and its direction are changed, and no separate definition is given."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "way"
+    }
    }
   },
   {
@@ -655,14 +783,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "They know how to expect-neat drinks stick it to the last here",
+    "text": "They know how to stick it to the last",
     "enumeration": "8"
    },
    "solution": "COBBLERS",
-   "annotationWithheld": {
-    "why": "Clue as held: 'They know how to expect-neat drinks stick it to the last here'. The words 'expect-neat drinks' and 'here' are run in from 6 down and there is no scan to read the clue off.",
-    "clue": "They know how to expect-neat drinks stick it to the last here",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They know how to stick it to the last",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They know how to stick it to the last",
+       "at": 0,
+       "note": "a last is also a foot-shaped block used in a workshop, so think of a trade and not of endurance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some determined people endure to the very end.",
+     "walkthrough": "'Stick it to the last' is an idiom for enduring to the end. Here the last is the foot-shaped block on which shoes are made or mended.",
+     "definitionFit": "People who mend shoes work with a foot-shaped block called a last."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "last"
+    }
    }
   },
   {
@@ -674,14 +825,36 @@
    },
    "length": 8,
    "clue": {
-    "text": "Voice line timid batsmen allege to be this",
+    "text": "Voce line timid batsmen allege to be this",
     "enumeration": "8"
    },
    "solution": "VIOLENCE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Voice line timid batsmen allege to be this'. 'Voice line' has one I too many for an anagram of the answer and no anagram indicator is printed, so the opening words look misread and there is no scan to check.",
-    "clue": "Voice line timid batsmen allege to be this",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "timid batsmen allege to be this",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Voce line",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out. Bill Voce was an England fast bowler"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nervous cricketers complain about the way Voce bowls.",
+     "walkthrough": "Bill Voce bowled fast at the batsman's body for England in the 'Bodyline' cricket tour of 1932-33, still a sore subject when this clue appeared.",
+     "definitionFit": "Batsmen frightened by balls aimed at the body would call such bowling a physical assault."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "line"
+    }
    }
   },
   {
@@ -749,14 +922,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "A knight who was batsmen this was not necessarily 19",
+    "text": "A knight who was this was not necessarily 19",
     "enumeration": "6"
    },
    "solution": "ERRANT",
-   "annotationWithheld": {
-    "why": "Clue as held: 'A knight who was batsmen this was not necessarily 19'. The word 'batsmen' is run in from 17 down and there is no scan to read the clue off.",
-    "clue": "A knight who was batsmen this was not necessarily 19",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A knight who was this was not necessarily 19",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A knight who was this was not necessarily 19",
+       "at": 0,
+       "note": "a word put after 'knight' for one who roamed in search of adventure; it can also suggest straying from what is right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A knight's character is defended against a charge.",
+     "walkthrough": "19 stands for the answer to that clue, a word for being false. The word wanted here can suggest wrongdoing, but of a knight it means only that he wandered.",
+     "definitionFit": "Used after 'knight', it means travelling about in search of adventure."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "knight"
+    }
    }
   },
   {
@@ -768,14 +964,43 @@
    },
    "length": 6,
    "clue": {
-    "text": "Foreign article food",
+    "text": "Foreign article in food",
     "enumeration": "6"
    },
    "solution": "FOOLED",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Foreign article food'. LE in FOOD gives the answer, but the words for the insertion and the definition are missing and there is no scan to supply them.",
-    "clue": "Foreign article food",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in puts one piece inside the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "food",
+       "at": 19,
+       "gives": "FOOD"
+      },
+      {
+       "words": "Foreign article",
+       "at": 0,
+       "gives": "LE",
+       "note": "le is the French for 'the', an article in grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something from abroad has turned up in a meal.",
+     "walkthrough": "The article is grammatical, not an object in the soup. No definition is given: every word goes to building the answer, as sometimes happened in 1930s Times puzzles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
    }
   },
   {
@@ -787,14 +1012,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "Goliath took it into achievement his head to die",
+    "text": "Goliath took it into his head to die",
     "enumeration": "6"
    },
    "solution": "PEBBLE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Goliath took it into achievement his head to die'. The word 'achievement' is run in from 9 across and there is no scan to read the clue off.",
-    "clue": "Goliath took it into achievement his head to die",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goliath took it into his head to die",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Goliath took it into his head to die",
+       "at": 0,
+       "note": "take the idiom literally: something small entered the giant's forehead and killed him"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The giant Goliath suddenly decided that he would die.",
+     "walkthrough": "'Took it into his head' normally means decided on a whim. In the Bible, David's sling sent something into Goliath's forehead.",
+     "definitionFit": "David killed Goliath with a small smooth stone from a brook, slung into his forehead."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "head"
+    }
    }
   },
   {

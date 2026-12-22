@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -806,17 +807,42 @@
    },
    "length": 5,
    "clue": {
-    "text": "In the course of anarchism it ex-utes,11 perienced strike",
-    "enumeration": "5",
-    "asPrinted": [
-     "perienced"
-    ]
+    "text": "In the course of anarchism it experienced strike",
+    "enumeration": "5"
    },
    "solution": "SMITE",
-   "annotationWithheld": {
-    "why": "Held as 'In the course of anarchism it ex-utes,11 perienced strike': stray 'utes,11' from a neighbouring column sits inside 'experienced', and dropping it changes more than 3 letters",
-    "clue": "In the course of anarchism it ex-utes,11 perienced strike",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "strike",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In the course of",
+       "at": 0,
+       "note": "in the course of means during, so look for a run of letters within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "anarchism it experienced",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A country in political chaos suffered a walkout by its workers.",
+     "walkthrough": "'Strike' looks like industrial action, a noun, but the definition is a verb for hitting.",
+     "definitionFit": "It is an old or biblical verb for hitting someone hard, as God does to sinners."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "strike"
+    }
    }
   },
   {

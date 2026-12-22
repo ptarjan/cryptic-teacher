@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1240,14 +1241,32 @@
    },
    "length": 5,
    "clue": {
-    "text": "Queen Mary's cosmetic application ti on",
+    "text": "Queen Mary's cosmetic application",
     "enumeration": "5"
    },
    "solution": "LINER",
-   "annotationWithheld": {
-    "why": "The clue is held as \"Queen Mary's cosmetic application ti on (5)\": the stray words 'ti on' at the end belong to no reading, and no scan exists to read the true ending from. It is probably a double definition, the ship Queen Mary and a cosmetic application.",
-    "clue": "Queen Mary's cosmetic application ti on",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Queen Mary",
+      "at": 0,
+      "meaning": "the Queen Mary was a great Cunard passenger ship, launched in 1934"
+     },
+     {
+      "text": "cosmetic application",
+      "at": 13,
+      "meaning": "make-up drawn along the edge of the eyelids"
+     }
+    ],
+    "explanation": {
+     "surface": "A royal lady puts on her make-up.",
+     "walkthrough": "'Queen Mary' looks like the royal wearer of the make-up, but it is the ship named after her. Cut the clue after the name.",
+     "definitionFit": "One is a large passenger ship crossing the ocean; the other is make-up drawn round the eyes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mary's"
+    }
    }
   },
   {
