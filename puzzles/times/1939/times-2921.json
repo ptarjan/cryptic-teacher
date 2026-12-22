@@ -48,6 +48,14 @@
    "28-across": "REELS",
    "29-across": "SALTPETRE"
   },
+  "corrected": [
+   {
+    "entry": "23-across",
+    "was": "BUNYI",
+    "now": "BUNJI",
+    "date": "2026-12-22"
+   }
+  ],
   "looked": {
    "6-across": {
     "answer": "TRUMP",
@@ -58,11 +66,17 @@
     "answer": "ORGANLOFT",
     "sure": 96,
     "flag": false
+   },
+   "23-across": {
+    "answer": "BUNJI",
+    "sure": 80,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -481,9 +495,9 @@
    },
    "solution": "ABLER",
    "annotationWithheld": {
-    "why": "Held as 'The greater capabilities of The Vogler': 'The Vogler' looks misread (Browning's poem is Abt Vogler) and no wordplay for ABLER can be confirmed from the words as held.",
+    "why": "The scan reads 'The greater capabilities of Abt Vogler'. The answer's letters stand in order at the two ends of ABt vogLER, but no clue word signals dropping the middle TVOG, and 'greater capabilities' is a noun phrase that does not define the comparative adjective.",
     "clue": "The greater capabilities of The Vogler",
-    "recheck": "the page scan is now shown"
+    "answer": "ABLER"
    }
   },
   {
@@ -1080,14 +1094,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "The other half of this tree is the voguer same as this",
+    "text": "The other half of this tree is the same as this",
     "enumeration": "5"
    },
-   "solution": "BUNYI",
-   "annotationWithheld": {
-    "why": "Held as 'The other half of this tree is the voguer same as this': 'voguer' has strayed in from another clue, and the spelling of the doubled tree name (BUNYI) is not confirmed.",
-    "clue": "The other half of this tree is the voguer same as this",
-    "recheck": "the page scan is now shown"
+   "solution": "BUNJI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The other half of this tree is the same as this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The other half of this tree is the same as this",
+       "at": 0,
+       "note": "the tree's full name is one word said twice, so the half entered here is identical to the half left out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone examines a tree whose two sides match perfectly.",
+     "walkthrough": "An Australian timber tree with an Aboriginal name; compare the better-known bunya-bunya, whose name is doubled in the same way.",
+     "definitionFit": "This Australian tree has a doubled name, so either half repeats its partner exactly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "half"
+    }
    }
   },
   {
@@ -1138,14 +1174,44 @@
    },
    "length": 9,
    "clue": {
-    "text": "They make a short numerary to the journey to inferior cast?",
+    "text": "They make a short journey to inferior roads",
     "enumeration": "9"
    },
    "solution": "TRIPLANES",
-   "annotationWithheld": {
-    "why": "Held as 'They make a short numerary to the journey to inferior cast?': words of 10 across are mixed in and the noun after 'inferior' (giving LANES) is lost.",
-    "clue": "They make a short numerary to the journey to inferior cast?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They",
+      "at": 0,
+      "note": "'They' stands for the things being described, which the wordplay has to identify"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a short journey",
+       "at": 10,
+       "gives": "TRIP",
+       "note": "a trip is a brief outing or excursion"
+      },
+      {
+       "words": "inferior roads",
+       "at": 29,
+       "gives": "LANES",
+       "note": "lanes are minor roads, ranked below highways"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some travellers take a brief drive that ends on badly kept byways.",
+     "walkthrough": "'They' tells you only that the answer is a plural noun. 'Inferior' means lower in rank, not badly made.",
+     "definitionFit": "'They' are aircraft with three sets of wings, such as the Red Baron's Fokker, which do make journeys."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "inferior"
+    }
    }
   },
   {
@@ -1202,10 +1268,39 @@
     "enumeration": "5"
    },
    "solution": "POONA",
-   "annotationWithheld": {
-    "why": "Held as 'It's concealed in one end of the harpoon again': POONA is hidden in 'harpoon again', but 'one end of the' has strayed in from another line and has no job.",
-    "clue": "It's concealed in one end of the harpoon again",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It",
+      "at": 0,
+      "note": "'It' simply stands for the thing to be found, here a place name"
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "concealed in one end of",
+       "at": 5,
+       "note": "something concealed in one end of a phrase is tucked inside it, towards one side, letter after letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the harpoon again",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has once more been stowed away inside a whaler's weapon.",
+     "walkthrough": "The definition is no more than 'It'. The place is a city in western India, now usually spelt Pune, well known in Britain as an army station of the Raj.",
+     "definitionFit": "'It' refers to the Indian city, a famous military station under the British."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "end"
+    }
    }
   },
   {

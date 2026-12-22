@@ -56,7 +56,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -299,14 +300,14 @@
    },
    "length": 5,
    "clue": {
-    "text": "Possibly the description and whereabouts of across",
+    "text": "Possibly the description and whereabouts of 1 across",
     "enumeration": "5"
    },
    "solution": "AWARD",
    "annotationWithheld": {
-    "why": "Clue held as 'Possibly the description and whereabouts of across': either 'a cross' run together or a clue number lost before 'across'. AWARD fits the crossings (a cross can be one) but 'whereabouts' cannot be explained as held.",
-    "clue": "Possibly the description and whereabouts of across",
-    "recheck": "the page scan is now shown"
+    "why": "The held answer AWARD is wrong. The scan reads 'Possibly the description and whereabouts of 1 across', which gives AB + AFT = ABAFT, and the solution printed with puzzle No. 2,915 confirms ABAFT at 5 down and TUNER, not DINER, at 12 across. The two cross at T, and 12 across is locked in this run (annotateOnly), so both answers must be corrected together.",
+    "clue": "Possibly the description and whereabouts of 1 across",
+    "answer": "AWARD"
    }
   },
   {
@@ -440,14 +441,36 @@
    },
    "length": 12,
    "clue": {
-    "text": "Forms a painter This isn't one of them, but 8 is",
+    "text": "This isn't one of them, but 8 is",
     "enumeration": "12"
    },
    "solution": "TRISYLLABLES",
-   "annotationWithheld": {
-    "why": "Clue held as 'Forms a painter This isn't one of them, but 8 is': 'Forms a painter' is stray text run in from 3-down's line, and no crop of the scan is available.",
-    "clue": "Forms a painter This isn't one of them, but 8 is",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This isn't one of them, but 8 is",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This isn't one of them, but 8 is",
+       "at": 0,
+       "note": "count the beats in each word when it is spoken: 8 down has three, while the word wanted here has four"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One thing is shut out of a group that lets another in.",
+     "walkthrough": "'8' is the answer to 8 down, not the number. 'This' is the answer itself, so the clue is about the word and not its meaning.",
+     "definitionFit": "Words with three beats are described; the plural term for them has four, so it excludes itself."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "This"
+    }
    }
   },
   {
@@ -673,14 +696,32 @@
    },
    "length": 4,
    "clue": {
-    "text": "Water suggestive 120 Napoleon's of 7",
+    "text": "Water suggestive of 7",
     "enumeration": "4"
    },
    "solution": "MERE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Water suggestive 120 Napoleon's of 7': '120 Napoleon's' is stray text run in from 20-down, and no crop of the scan is available.",
-    "clue": "Water suggestive 120 Napoleon's of 7",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Water",
+      "at": 0,
+      "meaning": "an old or poetic word for a lake, as in several names in the English Lake District"
+     },
+     {
+      "text": "suggestive of 7",
+      "at": 6,
+      "meaning": "7 across is a noun for unimportance, and this adjective means no more than, or nothing but"
+     }
+    ],
+    "explanation": {
+     "surface": "A stretch of water calls a certain number to mind.",
+     "walkthrough": "'7' is the answer to 7 across, not the number.",
+     "definitionFit": "It is a lake, as in Windermere, and also an adjective that makes something sound trifling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "7"
+    }
    }
   },
   {
@@ -746,14 +787,39 @@
    },
    "length": 7,
    "clue": {
-    "text": "Dog that almost formed part of sound affrights Bismarck's policy",
+    "text": "Dog that almost formed part of Bismarck's policy",
     "enumeration": "7"
    },
    "solution": "ANDIRON",
-   "annotationWithheld": {
-    "why": "Clue held as 'Dog that almost formed part of sound affrights Bismarck's policy': 'sound affrights' is stray text run in from 22-down's Milton quotation, and no crop of the scan is available.",
-    "clue": "Dog that almost formed part of sound affrights Bismarck's policy",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dog",
+      "at": 0,
+      "note": "not an animal but a metal support for burning logs, also called a firedog"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "AND IRON",
+     "parts": [
+      {
+       "words": "that almost formed part of Bismarck's policy",
+       "at": 4,
+       "note": "Bismarck's policy is remembered by a three-word slogan that opens with blood; the last two words are wanted, run together"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some hound nearly had a role in German statecraft.",
+     "walkthrough": "Bismarck, who unified Germany, spoke of settling great questions by blood and a metal. 'Almost' allows for running two words of the slogan into one.",
+     "definitionFit": "A firedog is one of a pair of metal stands that hold logs in a fireplace."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Dog"
+    }
    }
   },
   {
@@ -923,14 +989,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "\"A— sound the Flamens their quaint\"",
+    "text": "\"A — and dying sound Affrights the Flamens at their service quaint\" (Milton)",
     "enumeration": "5"
    },
    "solution": "DREAR",
-   "annotationWithheld": {
-    "why": "Clue held as '\"A— sound the Flamens their quaint\"': a Milton quotation ('A drear and dying sound affrights the Flamens at their service quaint') with several words lost in the scan, and no crop is available.",
-    "clue": "\"A— sound the Flamens their quaint\"",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"A — and dying sound Affrights the Flamens at their service quaint\" (Milton)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"A — and dying sound Affrights the Flamens at their service quaint\" (Milton)",
+       "at": 0,
+       "note": "a quotation with one word missing, a poetic adjective for something gloomy and cheerless"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pagan priests are frightened by a mournful noise during their rites.",
+     "walkthrough": "The line is from Milton's 'On the Morning of Christ's Nativity', where the old gods flee at the birth of Jesus. Flamens were priests of ancient Rome.",
+     "definitionFit": "Milton's missing adjective describes a gloomy, mournful sound, a short poetic form of a commoner word."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
