@@ -19,6 +19,14 @@
   "model": "opus",
   "date": "2026-12-07",
   "check": "32 entries, 56 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "13-across",
+    "was": "SWEET",
+    "now": "SPELT",
+    "date": "2026-12-22"
+   }
+  ],
   "looked": {
    "2-down": {
     "answer": "MATINS",
@@ -79,11 +87,17 @@
     "answer": "ELUDED",
     "sure": 88,
     "flag": false
+   },
+   "13-across": {
+    "answer": "SPELT",
+    "sure": 99,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -734,14 +748,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "We-hear-",
+    "text": "W-H-E-A-T?",
     "enumeration": "5"
    },
-   "solution": "SWEET",
-   "annotationWithheld": {
-    "why": "Held as 'We-hear-', which is cut short: the definition and the word said aloud are missing, so SWEET rests on the crossings alone.",
-    "clue": "We-hear-",
-    "recheck": "the page scan is now shown"
+   "solution": "SPELT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "W-H-E-A-T?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "W-H-E-A-T?",
+       "at": 0,
+       "note": "the hyphens set the word out one letter at a time, and saying what has been done to it also names an old variety of the cereal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cereal's name is given letter by letter.",
+     "walkthrough": "The hyphens are the point: they show how the word is being given. The answer is both a kind of wheat and what has happened to the word.",
+     "definitionFit": "It is an ancient grain still used for bread, and also describes a word given letter by letter."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {

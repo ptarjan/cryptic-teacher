@@ -84,11 +84,17 @@
     "answer": "INTHEDEPTHS",
     "sure": 93,
     "flag": false
+   },
+   "26-down": {
+    "answer": "SLIP",
+    "sure": 96,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1133,9 +1139,9 @@
    },
    "solution": "OMITTED",
    "annotationWithheld": {
-    "why": "Clue as held is 'Tom left out' (7): the OCR has lost words. The answer looks like an anagram of 'Tom tied', but 'tied' and the anagram indicator are missing and there is no scan.",
+    "why": "The page prints '8 Tom left out (7)'; our text lacks the leading 8, which the shape check takes for a clue number. 8 down is SPECIAL DIET, so DIET + TOM is rearranged to mean left out, but the clue's '8' would have to be both the anagram indicator (SPECIAL) and fodder (DIET).",
     "clue": "Tom left out",
-    "recheck": "the page scan is now shown"
+    "answer": "OMITTED"
    }
   },
   {
@@ -1340,14 +1346,33 @@
    },
    "length": 4,
    "clue": {
-    "text": "A mistake that shouldn't show in a display of evening gowns ar gowns",
+    "text": "A mistake that shouldn't show in a display of evening gowns",
     "enumeration": "4"
    },
    "solution": "SLIP",
-   "annotationWithheld": {
-    "why": "Clue as held ends with stray OCR text: A mistake that shouldn't show in a display of evening gowns ar gowns. The tail is garbled beyond a letter or two and there is no scan to correct it from.",
-    "clue": "A mistake that shouldn't show in a display of evening gowns ar gowns",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A mistake",
+      "at": 0,
+      "meaning": "a small error, as of the tongue or the pen"
+     },
+     {
+      "text": "that shouldn't show in a display of evening gowns",
+      "at": 10,
+      "meaning": "a petticoat, a light undergarment worn beneath a dress"
+     }
+    ],
+    "explanation": {
+     "surface": "Something has gone wrong at a fashion show and must be kept from the audience.",
+     "walkthrough": "It reads as one blunder at a fashion show; cut it after 'mistake' and the second half is a garment.",
+     "definitionFit": "One sense is a minor error; the other is underwear that should stay out of sight beneath a dress."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "show"
+    }
    }
   },
   {

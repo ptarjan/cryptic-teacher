@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1534,15 +1535,62 @@
    },
    "length": 7,
    "clue": {
-    "text": "Type name, shortened,",
+    "text": "Type name, shortened, after fiddling cash sum",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "PAYMENT",
-   "annotationWithheld": {
-    "why": "Clue held as 'Type name, shortened,' ends on a comma and gives no definition or wordplay yielding PAYMENT; clue cut short in OCR and no reprint found.",
-    "clue": "Type name, shortened,",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cash sum",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "after fiddling",
+       "at": 22,
+       "note": "fiddling is tampering with something, so the letters are worked into a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Type",
+       "at": 0
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "shortened",
+         "at": 11,
+         "note": "a shortened word loses a letter from its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "name",
+         "at": 5
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone types an abbreviated name once they have finished fiddling the accounts.",
+     "walkthrough": "'Fiddling cash' suggests crooked bookkeeping, but the fiddling is done to the letters and the cash belongs to the definition.",
+     "definitionFit": "Money handed over to settle a bill is an amount of cash."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fiddling"
+    }
    }
   },
   {
