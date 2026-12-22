@@ -29,7 +29,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1108,14 +1109,65 @@
    },
    "length": 6,
    "clue": {
-    "text": "Severe disturbance with two characters being",
+    "text": "Severe disturbance with two characters being brought back before court",
     "enumeration": "6"
    },
    "solution": "STRICT",
-   "annotationWithheld": {
-    "why": "The clue as held, 'Severe disturbance with two characters being', is cut short after 'being': STIR with two letters swapped gives STRI, but the words for the swap and for the final CT are missing.",
-    "clue": "Severe disturbance with two characters being",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Severe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 58,
+       "note": "before means this part stands in front of the next one"
+      }
+     ],
+     "parts": [
+      {
+       "op": "move",
+       "indicators": [
+        {
+         "text": "two characters being brought back",
+         "at": 24,
+         "note": "two characters are two letters, and here the last pair is turned back to front, so one steps past the other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "disturbance",
+         "at": 7,
+         "gives": "STIR",
+         "note": "a stir is a commotion or disturbance"
+        },
+        {
+         "gives": "I"
+        }
+       ]
+      },
+      {
+       "words": "court",
+       "at": 65,
+       "gives": "CT",
+       "note": "Ct is the abbreviation for court, as in street addresses"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "After serious public disorder, two shady individuals are hauled before the judge again.",
+     "walkthrough": "The 'two characters' look like a pair of suspects, but they are letters of the alphabet.",
+     "definitionFit": "A severe teacher or rule is stern and allows no laxity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "characters"
+    }
    }
   },
   {

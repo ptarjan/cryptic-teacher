@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -168,10 +169,42 @@
     "enumeration": "4"
    },
    "solution": "AXIS",
-   "annotationWithheld": {
-    "why": "'A cross is all one puts here' gives A + X (cross) + IS, but no clue word defines AXIS; 'all one puts here' is not a definition, so the clue as held is incomplete or garbled",
-    "clue": "A cross is all one puts here",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "all one puts here",
+       "at": 11,
+       "note": "this tells the solver that the pieces are everything to be written in, one following another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "cross",
+       "at": 2,
+       "gives": "X",
+       "note": "a cross is the shape of the letter X"
+      },
+      {
+       "words": "is",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone filling in a form need only mark it with a cross.",
+     "walkthrough": "The clue is an instruction for filling the squares, and no word in it describes the line about which a body turns."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cross"
+    }
    }
   },
   {
@@ -260,9 +293,9 @@
    },
    "solution": "GALAS",
    "annotationWithheld": {
-    "why": "'The most showy shows alas must, end' gives ALAS at the end and defines GALAS as 'The most showy shows', but no clue word gives the opening G; the clue as held (OCR) seems garbled",
+    "why": "The scan prints 'The most showy shows alas must end' as held: ALAS ends the answer and 'The most showy shows' can define it, but no clue word gives the opening G.",
     "clue": "The most showy shows alas must, end",
-    "recheck": "the page scan is now shown"
+    "answer": "GALAS"
    }
   },
   {

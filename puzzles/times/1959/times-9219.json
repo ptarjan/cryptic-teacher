@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -74,10 +75,55 @@
     "enumeration": "8"
    },
    "solution": "SECURELY",
-   "annotationWithheld": {
-    "why": "Clue as held 'One needs depend on twisted cues' gives SECU (cues anagram) + RELY, but 'One needs' cannot define securely; the definition looks garbled.",
-    "clue": "One needs depend on twisted cues",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "One needs",
+       "at": 0,
+       "note": "this tells the solver what is required, namely the pieces that are to be joined"
+      },
+      {
+       "text": "on",
+       "at": 17,
+       "note": "on shows that one part is attached to the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "twisted",
+         "at": 20,
+         "note": "twisted means bent out of shape, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cues",
+         "at": 28
+        }
+       ]
+      },
+      {
+       "words": "depend",
+       "at": 10,
+       "gives": "RELY",
+       "note": "to depend on someone is to rely on them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A billiards player has to make do with badly warped equipment.",
+     "walkthrough": "Nothing in the clue says 'safely' or 'firmly': every word is wordplay, in a sentence about warped billiard cues."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cues"
+    }
    }
   },
   {
@@ -213,9 +259,30 @@
     "enumeration": "8"
    },
    "solution": "OUTREACH",
-   "annotationWithheld": {
-    "why": "Clue as held 'A hot cure (anag).' gives the letters of OUTREACH but has no definition.",
-    "clue": "A hot cure (anag)."
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 12,
+       "note": "anag is the usual short form of anagram, telling you openly to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A hot cure",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only the letters and a label: nothing in it describes the solution."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -754,10 +821,45 @@
     "enumeration": "8"
    },
    "solution": "MEASURED",
-   "annotationWithheld": {
-    "why": "Clue as held 'Make certain in old liquor' gives MEA(SURE)D but no word defines measured; 'Make' seems a misread or the definition is lost.",
-    "clue": "Make certain in old liquor",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Make",
+       "at": 0,
+       "note": "make is an instruction to the solver to construct something from the parts"
+      },
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in means inside, so one piece is placed within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "old liquor",
+       "at": 16,
+       "gives": "MEAD",
+       "note": "mead is an ancient alcoholic drink made from honey"
+      },
+      {
+       "words": "certain",
+       "at": 5,
+       "gives": "SURE",
+       "note": "to be certain is to be sure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone seeks confidence by drinking vintage spirits.",
+     "walkthrough": "'Make certain' looks like one phrase, but the two words do separate jobs, and no word defines the solution."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Make"
+    }
    }
   },
   {
@@ -867,9 +969,47 @@
     "enumeration": "6"
    },
    "solution": "FLABBY",
-   "annotationWithheld": {
-    "why": "Clue as held 'Fly round a very black pencil' gives FL(A BB)Y but no word defines flabby; the definition appears to be lost.",
-    "clue": "Fly round a very black pencil"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 4,
+       "note": "round means surrounding, so one piece goes about the outside of the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fly",
+       "at": 0
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 10
+        },
+        {
+         "words": "very black pencil",
+         "at": 12,
+         "gives": "BB",
+         "note": "pencils are graded by letter, B for black, and BB is a softer, blacker one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An insect circles a dark drawing implement.",
+     "walkthrough": "No word describes the solution; the clue relies on British pencil grades, where B stands for black and a doubled letter for blacker still."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fly"
+    }
    }
   },
   {
@@ -924,11 +1064,40 @@
     "text": "Naturally a bad one might go cheap",
     "enumeration": "5"
    },
-   "solution": "BEACH",
-   "annotationWithheld": {
-    "why": "Clue as held 'Naturally a bad one might go cheap' does not yield BEACH by any parse found; possibly garbled.",
-    "clue": "Naturally a bad one might go cheap",
-    "recheck": "the page scan is now shown"
+   "solution": "PEACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Naturally a bad one might go cheap",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might go",
+       "at": 20,
+       "note": "might go suggests that the letters could move to other places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cheap",
+       "at": 29
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Damaged goods are likely to be sold at a low price.",
+     "walkthrough": "The whole clue describes the fruit, since a bruised one is sold off at a discount, while its last three words are also the wordplay.",
+     "definitionFit": "A bruised piece of this soft fruit would be sold off for little at a greengrocer's."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "go"
+    }
    }
   },
   {

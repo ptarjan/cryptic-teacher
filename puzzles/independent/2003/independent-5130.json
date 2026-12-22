@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -916,14 +917,65 @@
    },
    "length": 9,
    "clue": {
-    "text": "Reference work of in press briefly",
+    "text": "Reference work of Biblical character noticed in press briefly",
     "enumeration": "9"
    },
    "solution": "THESAURUS",
-   "annotationWithheld": {
-    "why": "'Reference work of in press briefly' gives no parse for THESAURUS: words are missing or garbled in the held text and no print of it was found",
-    "clue": "Reference work of in press briefly",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reference work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "noticed in",
+       "at": 37,
+       "note": "noticed in means seen inside, so one piece sits within the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "briefly",
+         "at": 54,
+         "note": "briefly means cut short, so the last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "press",
+         "at": 48,
+         "gives": "THRUST",
+         "note": "to press or push hard is to thrust"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      },
+      {
+       "words": "Biblical character",
+       "at": 18,
+       "gives": "ESAU",
+       "note": "Esau is the elder twin of Jacob in the Book of Genesis"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scholarly book about a figure from scripture gets a short mention in the newspapers.",
+     "walkthrough": "'Press' suggests newspapers, but it is the physical act of pushing.",
+     "definitionFit": "This is a book of synonyms, consulted and not read through."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "press"
+    }
    }
   },
   {
@@ -935,15 +987,54 @@
    },
    "length": 9,
    "clue": {
-    "text": "The French studies",
+    "text": "The French studies rendered with languor",
     "enumeration": "9",
     "countFrom": "grid"
    },
    "solution": "LASSITUDE",
-   "annotationWithheld": {
-    "why": "'The French studies' gives LA plus STUDIES, letters of LASSITUDE, but no anagram indicator or definition; the clue as held is cut short and no print of it was found",
-    "clue": "The French studies",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "languor",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The French",
+       "at": 0,
+       "gives": "LA",
+       "note": "la is a French word for the"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rendered",
+         "at": 19,
+         "note": "rendered means turned into another form, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "studies",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "French pupils do their schoolwork in a listless way.",
+     "walkthrough": "'The French' looks like a people who are studying, but it asks for a French word for 'the'.",
+     "definitionFit": "Both words describe a state of weariness and lack of energy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1379,10 +1380,64 @@
     "enumeration": "9"
    },
    "solution": "UNCLEARLY",
-   "annotationWithheld": {
-    "why": "Clue held as 'I Larry has not right to stumble dimly': the leading 'I' is a misread '1', a cross-reference to 1-down giving the first five letters, plus an anagram of LARRY less R; the clue store refuses a clue that opens with a number",
-    "clue": "I Larry has not right to stumble dimly",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dimly",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 0,
+       "gives": "UNCLE",
+       "note": "the page prints the figure 1 here, which sends you to clue 1 down, 'Relative to a pawn-broker'"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to stumble",
+         "at": 22,
+         "note": "to stumble is to lose your footing, so the letters fall out of their usual order"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "has not",
+           "at": 8,
+           "note": "has not means it is lacking something, so a letter is taken away"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Larry",
+           "at": 2
+          },
+          {
+           "gives": "R"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Larry is not entitled to blunder about in poor light.",
+     "walkthrough": "The opening character is the number of another clue, not the pronoun, and a pawnbroker is traditionally called 'uncle' in British slang.",
+     "definitionFit": "Something seen dimly is seen without sharp detail."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   }
  ]
