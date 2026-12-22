@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -76,10 +77,51 @@
     "enumeration": "9"
    },
    "solution": "NECTARINE",
-   "annotationWithheld": {
-    "why": "Nine about the mixed sign of something missing (9): wordplay N(ECTAR)INE, ECTAR an anagram of CARET, but no word defines the fruit",
-    "clue": "Nine about the mixed sign of something missing",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about the",
+       "at": 5,
+       "note": "about can mean surrounding, so one piece is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nine",
+       "at": 0,
+       "note": "the number is used as it is spelt, not as a figure"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixed",
+         "at": 15,
+         "note": "mixed things are stirred up, so the letters go into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sign of something missing",
+         "at": 21,
+         "gives": "CARET",
+         "note": "a caret is the proofreader's mark showing where something has been left out"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nine people crowd round a confusing notice about a lost object.",
+     "walkthrough": "'Nine' invites a figure or IX, but the word itself is used. The clue has no definition: setters of the day sometimes left the wordplay to stand alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sign"
+    }
    }
   },
   {
@@ -91,14 +133,51 @@
    },
    "length": 5,
    "clue": {
-    "text": "Having fifty one and another card she has' the pack",
+    "text": "Having fifty one and another card she has the pack",
     "enumeration": "5"
    },
    "solution": "ALICE",
-   "annotationWithheld": {
-    "why": "Having fifty one and another card she has' the pack (5): wordplay A(LI)CE is clear but the tail 'she has' the pack' is garbled in the OCR and no definition can be read",
-    "clue": "Having fifty one and another card she has' the pack",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "she has the pack",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Having",
+       "at": 0,
+       "note": "having something can mean holding it, so one piece holds another inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "another card",
+       "at": 21,
+       "gives": "ACE",
+       "note": "an ace is one of the cards in a pack"
+      },
+      {
+       "words": "fifty one",
+       "at": 7,
+       "gives": "LI",
+       "note": "LI is fifty-one in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman holding fifty-one cards needs just one more to complete the pack.",
+     "walkthrough": "Fifty-one and another card make fifty-two, a full pack, so the sum looks like the point of the clue. 'She' is a heroine of Lewis Carroll, and the pack is the one that turns on her.",
+     "definitionFit": "Lewis Carroll's heroine meets the playing cards of Wonderland, and the whole pack flies at her at the end of her dream."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pack"
+    }
    }
   },
   {
@@ -200,9 +279,31 @@
     "enumeration": "9"
    },
    "solution": "GLISSADES",
-   "annotationWithheld": {
-    "why": "Side-glass (anag.) (9): an anagram with no definition of GLISSADES in the clue",
-    "clue": "Side-glass (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "the usual short form of anagram, telling the solver to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Side-glass",
+       "at": 0,
+       "note": "all nine letters are used, and the hyphen is ignored"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only letters and a label: setters of the day sometimes gave no definition at all."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -337,9 +438,40 @@
     "enumeration": "9"
    },
    "solution": "MACHINATE",
-   "annotationWithheld": {
-    "why": "Crockery interrupts the end of the chess match (9): wordplay MA(CHINA)TE is clear but no word defines MACHINATE",
-    "clue": "Crockery interrupts the end of the chess match"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "interrupts",
+       "at": 9,
+       "note": "to interrupt is to break into the middle of something, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the end of the chess match",
+       "at": 20,
+       "gives": "MATE",
+       "note": "mate is the position that finishes a game of chess"
+      },
+      {
+       "words": "Crockery",
+       "at": 0,
+       "gives": "CHINA",
+       "note": "china is a general word for cups, plates and saucers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The noise of plates and cups spoils the closing moves of a chess game.",
+     "walkthrough": "'The end of' looks like a request for a last letter, but the whole phrase names how a chess game finishes. The clue has no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "end"
+    }
    }
   },
   {
@@ -355,9 +487,32 @@
     "enumeration": "5"
    },
    "solution": "INGLE",
-   "annotationWithheld": {
-    "why": "An extract from \"John Inglesant\" (5): INGLE is hidden in Inglesant but no word defines it",
-    "clue": "An extract from \"John Inglesant \""
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "An extract from",
+       "at": 0,
+       "note": "an extract is a passage taken out of something longer, so a run of letters is lifted out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "John Inglesant",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A passage is quoted from a Victorian historical novel.",
+     "walkthrough": "John Inglesant is a novel of 1881 by J. H. Shorthouse, but no knowledge of the book is needed: only its title matters. The clue has no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "extract"
+    }
    }
   },
   {
@@ -409,14 +564,32 @@
    },
    "length": 9,
    "clue": {
-    "text": "Treat the antiquated with 2 flail",
+    "text": "Treat the antiquated with a flail",
     "enumeration": "9"
    },
    "solution": "THRESHOLD",
-   "annotationWithheld": {
-    "why": "Treat the antiquated with 2 flail (9): wordplay THRESH + OLD ('2' an OCR slip for 'a') but no word defines THRESHOLD",
-    "clue": "Treat the antiquated with 2 flail",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "THRESH OLD",
+     "parts": [
+      {
+       "words": "Treat the antiquated with a flail",
+       "at": 0,
+       "note": "a flail is the hinged stick once used to beat grain from corn, and antiquated means aged: say what is being done, then to whom"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone recommends beating elderly people with a farm tool.",
+     "walkthrough": "'Treat ... with a flail' is one instruction split by its victim, 'the antiquated'. The clue has no separate definition, so the instruction itself is all there is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Treat"
+    }
    }
   },
   {
@@ -472,9 +645,31 @@
     "enumeration": "9"
    },
    "solution": "SHELTERED",
-   "annotationWithheld": {
-    "why": "Lethe's red (anag.) (9): an anagram with no definition of SHELTERED in the clue",
-    "clue": "Lethe's red (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "the usual short form of anagram, telling the solver to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lethe's red",
+       "at": 0,
+       "note": "all nine letters are used, including the S after the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Lethe is the river of forgetfulness in Greek myth, but only its letters matter. The clue has no definition."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -619,9 +814,31 @@
     "enumeration": "9"
    },
    "solution": "PREBENDAL",
-   "annotationWithheld": {
-    "why": "Bland peer (anag.) (9): an anagram with no definition of PREBENDAL in the clue",
-    "clue": "Bland peer (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "the usual short form of anagram, telling the solver to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bland peer",
+       "at": 0,
+       "note": "all nine letters of the two words are used"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no definition, and the word is a rare one: it describes things belonging to a cathedral canon's stipend."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -650,9 +867,34 @@
     "enumeration": "5"
    },
    "solution": "SEPAL",
-   "annotationWithheld": {
-    "why": "The lapse is righted (5): SEPAL is an anagram of LAPSE but no word defines it",
-    "clue": "The lapse is righted"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is righted",
+       "at": 10,
+       "note": "to right something is to put it in proper order, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The lapse",
+       "at": 0,
+       "gives": "LAPSE",
+       "note": "the noun itself supplies the letters, and 'The' only introduces it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's moral slip has been put right.",
+     "walkthrough": "The clue has no definition: the word to find is a botanical one, for a part of a flower."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "righted"
+    }
    }
   },
   {
@@ -739,9 +981,51 @@
     "enumeration": "5"
    },
    "solution": "TUTTI",
-   "annotationWithheld": {
-    "why": "It turns to brief comment (5): wordplay TUT + TI (IT turned) but no word defines TUTTI",
-    "clue": "It turns to brief comment"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 9,
+       "note": "one piece is brought up to another, so the two are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "brief comment",
+       "at": 12,
+       "gives": "TUT",
+       "note": "tut is a short exclamation of disapproval"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns",
+         "at": 3,
+         "note": "something that turns goes back the other way, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "It",
+         "at": 0,
+         "note": "the pronoun is used as it is spelt"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A conversation moves on to a short remark.",
+     "walkthrough": "The clue has no definition: the word to find is a direction in music, telling everyone to play or sing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
    }
   },
   {
@@ -757,9 +1041,40 @@
     "enumeration": "5"
    },
    "solution": "SCRUB",
-   "annotationWithheld": {
-    "why": "Massage with science (5): wordplay SC + RUB but no word defines SCRUB",
-    "clue": "Massage with science"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 8,
+       "note": "with puts one piece alongside another, in whichever order the answer needs"
+      }
+     ],
+     "parts": [
+      {
+       "words": "science",
+       "at": 13,
+       "gives": "SC",
+       "note": "Sc is the abbreviation for science, as in the degree BSc"
+      },
+      {
+       "words": "Massage",
+       "at": 0,
+       "gives": "RUB",
+       "note": "to rub is to massage the muscles or skin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A masseur goes about the job in an expert, scientific way.",
+     "walkthrough": "The clue's order is not the answer's: 'with science' supplies the start. There is no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "science"
+    }
    }
   },
   {
@@ -815,9 +1130,35 @@
     "enumeration": "5"
    },
    "solution": "VISIT",
-   "annotationWithheld": {
-    "why": "Five is it ? (5): wordplay V + IS + IT but no word defines VISIT",
-    "clue": "Five is it ?"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Five",
+       "at": 0,
+       "gives": "V",
+       "note": "V is five in Roman numerals"
+      },
+      {
+       "words": "is",
+       "at": 5
+      },
+      {
+       "words": "it",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone checks whether the number, or the hour, is five.",
+     "walkthrough": "It reads as one casual question, but each word in turn gives its own letters. The clue has no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Five"
+    }
    }
   },
   {
