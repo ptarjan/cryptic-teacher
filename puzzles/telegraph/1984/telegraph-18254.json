@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -791,14 +792,62 @@
    },
    "length": 8,
    "clue": {
-    "text": "Harassed man police de take part in a protest?",
+    "text": "Harassed man police detailed to take part in a protest?",
     "enumeration": "8"
    },
    "solution": "COMPLAIN",
-   "annotationWithheld": {
-    "why": "Held as 'Harassed man police de take part in a protest?': 'de' is garbled, and the anagram of MAN POLICE has a spare E that no readable word removes.",
-    "clue": "Harassed man police de take part in a protest?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to take part in a protest",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Harassed",
+       "at": 0,
+       "note": "harassed means troubled and disturbed, so the letters are thrown out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "man",
+       "at": 9
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "detailed",
+         "at": 20,
+         "note": "read it as de-tailed: with the tail, the last letter, cut off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "police",
+         "at": 13
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hounded officer is assigned to join a demonstration.",
+     "walkthrough": "'Detailed' looks like 'assigned'. Split it as de-tailed and it becomes an instruction to dock a word.",
+     "definitionFit": "To protest about something is to say that you are unhappy with it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "detailed"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -172,14 +173,59 @@
    },
    "length": 8,
    "clue": {
-    "text": "Mightily impressed about a GLO leader roused from GLC his slumbers?",
+    "text": "Mightily impressed about a GLC leader roused from his slumbers?",
     "enumeration": "8"
    },
    "solution": "AWAKENED",
-   "annotationWithheld": {
-    "why": "Held as 'Mightily impressed about a GLO leader roused from GLC his slumbers?' (8): OCR 'GLO' should be GLC (Ken Livingstone, KEN in AWED with A) and a stray 'B' was misfiled as GLC, so the held clue cannot be quoted",
-    "clue": "Mightily impressed about a GLO leader roused from GLC his slumbers?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "roused from his slumbers",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 19,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mightily impressed",
+       "at": 0,
+       "gives": "AWED",
+       "note": "someone awed is filled with wonder"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 25
+        },
+        {
+         "words": "GLC leader",
+         "at": 27,
+         "gives": "KEN",
+         "note": "Ken Livingstone led the Greater London Council when this puzzle appeared in 1984"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sleeper has been woken, very taken with the head of London's council.",
+     "walkthrough": "The GLC was the Greater London Council, abolished in 1986; its last leader was Ken Livingstone, familiar enough in 1984 to be known by his first name.",
+     "definitionFit": "Someone stirred from sleep has been woken up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -1016,14 +1062,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "A team that looks as if it's 177",
+    "text": "A team that looks as if it's 17?",
     "enumeration": "6"
    },
    "solution": "ELEVEN",
-   "annotationWithheld": {
-    "why": "Printed 'A team that looks as if it's 177' (6): the OCR number '177' is garbled and no scan or search gives the original",
-    "clue": "A team that looks as if it's 177",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A team that looks as if it's 17?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A team that looks as if it's 17?",
+       "at": 0,
+       "note": "the size of a football or cricket side, written in figures, shows the same digit two times over, which is what the answer at 17 down says"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A side of players who all seem to be teenagers.",
+     "walkthrough": "17 is a clue number, not an age: solve 17 down first, then picture the size of the side in figures rather than letters.",
+     "definitionFit": "A football or cricket side has this many players, and its figures are a pair of ones."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "17"
+    }
    }
   },
   {

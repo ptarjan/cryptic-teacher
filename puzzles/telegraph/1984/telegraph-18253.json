@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -664,14 +665,32 @@
    },
    "length": 4,
    "clue": {
-    "text": "Final consignment of about",
+    "text": "Final consignment of about 4,000lbs",
     "enumeration": "4"
    },
    "solution": "LAST",
-   "annotationWithheld": {
-    "why": "Held as 'Final consignment of about (4)': the weight after 'about' has been lost from the scan (a last is a unit of weight), so the second definition cannot be quoted.",
-    "clue": "Final consignment of about",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Final",
+      "at": 0,
+      "meaning": "coming at the very end, with nothing after it"
+     },
+     {
+      "text": "consignment of about 4,000lbs",
+      "at": 6,
+      "meaning": "an old commercial measure of weight, used for loads such as wool"
+     }
+    ],
+    "explanation": {
+     "surface": "The closing shipment weighs nearly two tons.",
+     "walkthrough": "'Final consignment' reads as one phrase; cut it after the first word. The second meaning is an old trade weight of around 4,000 pounds.",
+     "definitionFit": "One sense is ultimate, at the end; the other is an old unit of weight for cargo such as wool."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "consignment"
+    }
    }
   },
   {

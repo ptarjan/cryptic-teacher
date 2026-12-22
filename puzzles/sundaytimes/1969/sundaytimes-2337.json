@@ -74,11 +74,17 @@
     "answer": "PRODUCER",
     "sure": 98,
     "flag": false
+   },
+   "23-across": {
+    "answer": "GNOME",
+    "sure": 97,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1158,14 +1164,32 @@
    },
    "length": 5,
    "clue": {
-    "text": "goblin?",
+    "text": "Pithy poetic saying about a goblin?",
     "enumeration": "5"
    },
    "solution": "GNOME",
-   "annotationWithheld": {
-    "why": "The clue as held is only 'goblin?': its opening words are missing from the scan text, so any wordplay or first definition is lost.",
-    "clue": "goblin?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pithy poetic saying",
+      "at": 0,
+      "meaning": "a maxim or aphorism, from the Greek for 'to know'"
+     },
+     {
+      "text": "goblin",
+      "at": 28,
+      "meaning": "a small, ugly spirit of folklore, said to guard treasure underground"
+     }
+    ],
+    "explanation": {
+     "surface": "A terse line of verse concerns a mischievous sprite.",
+     "walkthrough": "The maxim is the rare sense: poets who wrote such sayings in ancient Greece are called gnomic.",
+     "definitionFit": "One sense is a short maxim, from Greek; the other is the dwarfish creature seen with a fishing rod in gardens."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "goblin"
+    }
    }
   },
   {
@@ -1177,14 +1201,49 @@
    },
    "length": 6,
    "clue": {
-    "text": "ing all right, but then calls out.",
+    "text": "The first woman's swallowing all right, but then calls out.",
     "enumeration": "6"
    },
    "solution": "EVOKES",
-   "annotationWithheld": {
-    "why": "The clue as held is 'ing all right, but then calls out.': its opening words are missing, so the source of the letters around OK (all right) is lost.",
-    "clue": "ing all right, but then calls out.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "calls out",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "swallowing",
+       "at": 18,
+       "note": "to swallow is to take inside, so one piece holds another within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The first woman's",
+       "at": 0,
+       "gives": "EVES",
+       "note": "Eve was the first woman in the Bible, here with the possessive s"
+      },
+      {
+       "words": "all right",
+       "at": 29,
+       "gives": "OK",
+       "note": "OK is the informal way of saying all right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lady manages to get her food down, then shouts.",
+     "definitionFit": "To summon up a memory or a spirit is to call it forth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "swallowing"
+    }
    }
   },
   {
