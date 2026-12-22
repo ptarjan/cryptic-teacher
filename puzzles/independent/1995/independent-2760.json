@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -197,7 +198,7 @@
    },
    "length": 14,
    "clue": {
-    "text": "ing discounts?",
+    "text": "Show toleration when giving discounts?",
     "enumeration": "4,10",
     "separators": [
      {
@@ -207,10 +208,28 @@
     ]
    },
    "solution": "MAKEALLOWANCES",
-   "annotationWithheld": {
-    "why": "Clue held as 'ing discounts? (4,10)': the start of the clue is cut off in the OCR and no scan or reprint gives the missing words",
-    "clue": "ing discounts?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Show toleration",
+      "at": 0,
+      "meaning": "to be lenient with someone because of their circumstances"
+     },
+     {
+      "text": "giving discounts",
+      "at": 21,
+      "meaning": "taking money off a price; the clue uses the -ing form after 'when', where the answer is the plain verb"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one patient shopkeeper; cut it at 'when' and each part describes the same phrase, once of leniency and once of prices.",
+     "definitionFit": "To be lenient is to take circumstances into account, and a trader who grants reductions does the same in money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "discounts"
+    }
    }
   },
   {

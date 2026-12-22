@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -72,14 +73,58 @@
    },
    "length": 4,
    "clue": {
-    "text": "confuse her about the cost of the loan",
+    "text": "I confuse her about the cost of the loan",
     "enumeration": "4"
    },
    "solution": "HIRE",
-   "annotationWithheld": {
-    "why": "Held as 'confuse her about the cost of the loan': HIRE needs an I inside an anagram of HER, and no clue word as held supplies the I; a word such as 'one' seems lost in the OCR.",
-    "clue": "confuse her about the cost of the loan",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the cost of the loan",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 14,
+       "note": "about can mean surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confuse",
+         "at": 2,
+         "note": "to confuse things is to muddle them, so letters change their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "her",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone admits to muddling a woman over what her borrowing will cost.",
+     "walkthrough": "'About' seems to mean concerning, but it means around.",
+     "definitionFit": "It is the payment made for the temporary use of something, as with a car or a suit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {

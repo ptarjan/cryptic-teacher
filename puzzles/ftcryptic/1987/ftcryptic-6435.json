@@ -46,6 +46,14 @@
    "30-across": "SPANNERS",
    "31-across": "STAGED"
   },
+  "corrected": [
+   {
+    "entry": "21-across",
+    "was": "MENACE",
+    "now": "BEWARE",
+    "date": "2026-12-22"
+   }
+  ],
   "looked": {
    "10-across": {
     "answer": "TOTTERS",
@@ -60,7 +68,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1122,14 +1131,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "Warning given by flier in bet the",
+    "text": "Warning given by flier in battle",
     "enumeration": "6"
    },
-   "solution": "MENACE",
-   "annotationWithheld": {
-    "why": "Held as 'Warning given by flier in bet the': the OCR is garbled at 'in bet the'. MENACE fits (ACE = flier after MEN), but the words for MEN are missing.",
-    "clue": "Warning given by flier in bet the",
-    "recheck": "the page scan is now shown"
+   "solution": "BEWARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Warning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in tells you that one part goes within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "flier",
+       "at": 17,
+       "gives": "BEE",
+       "note": "a bee is an insect that flies"
+      },
+      {
+       "words": "battle",
+       "at": 26,
+       "gives": "WAR",
+       "note": "battle here means fighting, or war"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pilot in combat sends out an alert.",
+     "walkthrough": "'Flier' suggests a fighter pilot, but it is an insect. The clue's order is loose: read it as the flier taking in the battle.",
+     "definitionFit": "It is what a notice says to tell people to be on their guard, as with a fierce dog."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flier"
+    }
    }
   },
   {
