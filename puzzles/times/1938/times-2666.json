@@ -53,11 +53,17 @@
     "answer": "HIVITE",
     "sure": 96,
     "flag": false
+   },
+   "8-across": {
+    "answer": "WHENAMANSSINGLE",
+    "sure": 97,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -101,7 +107,6 @@
      ]
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -141,7 +146,6 @@
      "definitionFit": "In the nursery rhyme Jack Sprat's wife could not stomach lean meat, so hers stayed on the plate."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "lean"
@@ -178,7 +182,6 @@
      "definitionFit": "An old word for stingy describes a skinflint, and it also says that something is close at hand."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -213,7 +216,6 @@
      "surface": "Someone is telling a nervous person to calm down."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -228,14 +230,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "Having got but macbeth sought to half the score",
+    "text": "Having got but half the score",
     "enumeration": "6"
    },
    "solution": "HASTEN",
-   "annotationWithheld": {
-    "why": "Clue held as 'Having got but macbeth sought to half the score': OCR ran words of 7-down into it; the print is probably 'Having got but half the score' (HAS + TEN), but no scan confirms it.",
-    "clue": "Having got but macbeth sought to half the score",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Having got",
+       "at": 0,
+       "gives": "HAS",
+       "note": "someone who has got a thing has it"
+      },
+      {
+       "words": "but half the score",
+       "at": 11,
+       "gives": "TEN",
+       "note": "a score is twenty, 'but' means only, and half of twenty is ten"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A player or team ends with only half the points.",
+     "walkthrough": "Nothing in the clue defines the answer. The score is the old word for twenty, not a result in a match."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "score"
+    }
    }
   },
   {
@@ -247,14 +272,48 @@
    },
    "length": 4,
    "clue": {
-    "text": "Two are not so skinflint's long as a piece of mity",
+    "text": "Two are not so long as a piece of string",
     "enumeration": "4"
    },
    "solution": "TWIN",
-   "annotationWithheld": {
-    "why": "Clue held as 'Two are not so skinflint's long as a piece of mity': OCR ran words of 3-down into it and lost the ending, so the clue cannot be read whole.",
-    "clue": "Two are not so skinflint's long as a piece of mity",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Two",
+      "at": 0,
+      "note": "used here as an adjective, for things that come as a pair"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "are not so long as",
+       "at": 4,
+       "note": "being less long means falling short, so the word is cut by a letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a piece of string",
+       "at": 23,
+       "gives": "TWINE",
+       "note": "twine is strong string used for tying parcels"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two short things are measured against a piece of string.",
+     "walkthrough": "It plays on the old question 'How long is a piece of string?'; the length that matters is a word's.",
+     "definitionFit": "As an adjective it describes a matching pair, as with beds or towns."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "long"
+    }
    }
   },
   {
@@ -291,7 +350,6 @@
      "definitionFit": "Macbeth grasps at a phantom weapon, 'Come, let me clutch thee'; the plural names the things it is one of."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -305,7 +363,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "Novel definition of potato (two words bachelorhood four)",
+    "text": "Novel definition of bachelorhood (four words)",
     "enumeration": "4,1,4,6",
     "separators": [
      {
@@ -323,10 +381,32 @@
     ]
    },
    "solution": "WHENAMANSSINGLE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Novel definition of potato (two words bachelorhood four)': OCR mixed it with 20-across; the print is probably 'Novel definition of bachelorhood (four words)', a Barrie novel, but no scan confirms it.",
-    "clue": "Novel definition of potato (two words bachelorhood four)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Novel definition of bachelorhood",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Novel definition of bachelorhood",
+       "at": 0,
+       "note": "novel is a noun here, a work of fiction, and its title says what being a bachelor amounts to"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Novel' looks like an adjective, 'original'. It is a book: an early one by J. M. Barrie, who wrote Peter Pan.",
+     "definitionFit": "J. M. Barrie's 1888 book has a title that describes the time before a husband marries."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Novel"
+    }
    }
   },
   {
@@ -363,7 +443,6 @@
      "definitionFit": "Swap the halves of this evergreen shrub's name for the proverb that mild Decembers and Januaries bring many burials."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -403,7 +482,6 @@
      "definitionFit": "Both verbs, in the past tense, describe a liquid giving off bubbles of gas."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -442,7 +520,6 @@
      "definitionFit": "A short written reply and a piece of paper money share the name, so either one answers someone asking for cash by post."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -482,7 +559,6 @@
      "definitionFit": "The Ancient Mariner praises nightly slumber in these lines, once the curse lifts and he can finally rest."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -521,7 +597,6 @@
      "definitionFit": "An extra section of board extends a dining table, though it does nothing for the arithmetic kind."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "tables"
@@ -577,7 +652,6 @@
      "definitionFit": "A great religious building such as Westminster's, once home to monks, is used for worship."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "absurd"
     }
@@ -617,7 +691,6 @@
      "definitionFit": "To 'give someone beans' is old slang for thrashing them, so a beaten opponent is handed this food for nothing."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -663,7 +736,6 @@
      "definitionFit": "This British star of Hitchcock's The Man Who Knew Too Much (1934) has the superlative of 'good' as a surname."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -705,7 +777,6 @@
      "definitionFit": "The clue says only that this is a person: a landlord, who lets property to a tenant."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -754,7 +825,6 @@
      "surface": "A deity gets approved because somebody lodged an appeal."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -793,7 +863,6 @@
      "definitionFit": "Spheres are round by nature, and the model worlds on stands turn round too."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "round"
@@ -834,7 +903,6 @@
      "definitionFit": "In Greek legend he killed his mother Clytemnestra to avenge his father Agamemnon."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -879,7 +947,6 @@
      "definitionFit": "Admiral Nelson lost the sight on his right side, and the buds on a potato bear the same name but see nothing."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -921,7 +988,6 @@
      "surface": "In a piece of algebra, the value being sought looks easy to spot."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -960,7 +1026,6 @@
      "definitionFit": "This member of a Canaanite tribe has a name that looks like 'dweller in a bees' home'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -997,7 +1062,6 @@
      "definitionFit": "A flat surface is described this way, and poets use the same word for evening."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1036,7 +1100,6 @@
      "definitionFit": "Wordsworth's Immortality Ode says our coming into the world 'is but a sleep and a forgetting'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1078,7 +1141,6 @@
      "surface": "Someone admits to having been found out during one of eleven things."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1118,7 +1180,6 @@
      "surface": "Someone is standing halfway across the road."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1168,7 +1229,6 @@
      "definitionFit": "As a Latin prefix it means 'half of', as in a circle cut in two."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "about"
     }
@@ -1222,7 +1282,6 @@
      "definitionFit": "Landor's quatrain 'Dying Speech of an Old Philosopher' has these four words at the start of its second line."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1285,7 +1344,6 @@
      "walkthrough": "'merging into' says the R that ends EVER is the same R that begins RATIONS, so one of the two goes."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "absurd"
     }
