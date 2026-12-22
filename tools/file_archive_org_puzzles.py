@@ -25023,8 +25023,6 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
     for i, alt in alts_reached(alts):
         if alt == first:
             continue
-        if optional_spent(alt[0] == "grow") and alt not in ((RING_ALT, None), (RING_RISEN, None)):
-            break  # the share of the unit's limit optional windows may use is gone: the best so far stands
         # A page whose first VLM_WINDOWS windows were all poor is not shown more of them: each costs a
         # full page of column reads (2-3 asks) and the next window of such a page has not filed it (the
         # 10-21 vlm_asks.log, 5.75h: 150 new filings, none from a page that took 7 or more column
@@ -25032,8 +25030,16 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
         # already read stand (cached): the best of them is the page's reading, as before.
         # RING_FIRST: the ringed window is the read the default window's missing DOWN list asks for, not one more poor window: it is
         # neither counted among the VLM_WINDOWS nor cut off by the optional share.
-        if vlm_for is not False and VLM_WINDOWS and judged >= VLM_WINDOWS and alt not in dead and alt not in ((RING_ALT, None), (RING_RISEN, None)):
-            break
+        # RING_PAST: a window the share or the cap cuts off is passed over, not the end of the loop, while a ringed window stands
+        # behind it: the title-quarters windows are sorted ahead of the ringed one, the first of them alone can cost more than the
+        # base read, and the loop ended there with the exempt ringed window unread (Gale Telegraph 1940-45: ACROSS over the grid,
+        # DOWN in the column beside it, refused "no reading parses" with only "titlequarters" in windowsRefused).
+        if alt not in ((RING_ALT, None), (RING_RISEN, None)) and (
+                optional_spent(alt[0] == "grow")  # the share of the unit's limit optional windows may use is gone
+                or vlm_for is not False and VLM_WINDOWS and judged >= VLM_WINDOWS and alt not in dead):
+            if any(a in ((RING_ALT, None), (RING_RISEN, None)) for a in alts[i + 1:]):
+                continue
+            break  # the best so far stands
         # A window the readers found no clue in at all (FT 1980-81: the cut right of the
         # grid, 0 of 32 lights) is not shown to the VLM: it would read the page's other print.
         if alt in dead:
