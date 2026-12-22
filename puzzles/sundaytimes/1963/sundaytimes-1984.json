@@ -59,7 +59,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -71,7 +72,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "What! Bill yet again? So the tale's",
+    "text": "What! Bill yet again? So the tale's told",
     "enumeration": "7,8",
     "separators": [
      {
@@ -81,10 +82,28 @@
     ]
    },
    "solution": "ACCOUNTRENDERED",
-   "annotationWithheld": {
-    "why": "Held as 'What! Bill yet again? So the tale's': the clue is cut short after 'the tale's' (probably 'told'), so the second definition is incomplete.",
-    "clue": "What! Bill yet again? So the tale's",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What! Bill yet again?",
+      "at": 0,
+      "meaning": "a statement of money owed that was sent before and is now sent once more"
+     },
+     {
+      "text": "So the tale's told",
+      "at": 22,
+      "meaning": "a story that has been told is a report that somebody has given"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "On a tradesman's statement the phrase stands for a sum already billed and still unpaid. The other half takes the same words as a narrative that has been delivered.",
+     "definitionFit": "An unpaid sum carried over to a new invoice goes by this phrase, which also fits a story given to listeners."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bill"
+    }
    }
   },
   {
@@ -502,14 +521,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Like one who can be relied on for a b",
+    "text": "Like one who can be relied on for a bungle",
     "enumeration": "5"
    },
    "solution": "INEPT",
-   "annotationWithheld": {
-    "why": "Held as 'Like one who can be relied on for a b': the clue is cut short inside its last word, which is the noun the definition turns on.",
-    "clue": "Like one who can be relied on for a b",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like one who can be relied on for a bungle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like one who can be relied on for a bungle",
+       "at": 0,
+       "note": "being relied on sounds like praise, but the only thing this person reliably delivers is a botched job"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dependable person is being recommended, until the last word.",
+     "walkthrough": "'Relied on' promises a compliment and 'bungle' takes it away.",
+     "definitionFit": "A clumsy, unskilled person can be counted on to make a mess of things."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "relied"
+    }
    }
   },
   {
@@ -1276,7 +1318,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "Tricky situation all enter in great",
+    "text": "Tricky situation — all enter in great agitation",
     "enumeration": "7,8",
     "separators": [
      {
@@ -1286,10 +1328,38 @@
     ]
    },
    "solution": "ETERNALTRIANGLE",
-   "annotationWithheld": {
-    "why": "Held as 'Tricky situation all enter in great': 'all enter in great' is the fodder, but the clue is cut short before the anagram indicator (perhaps 'confusion').",
-    "clue": "Tricky situation all enter in great",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tricky situation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "agitation",
+       "at": 38,
+       "note": "agitation is a stirring or shaking up, so the letters are disturbed into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "all enter in great",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everyone comes in upset, which makes for an awkward moment.",
+     "walkthrough": "'Great' seems to describe the agitation, but it belongs with the words being mixed.",
+     "definitionFit": "Two people in love with the same third person make an awkward state of affairs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "great"
+    }
    }
   }
  ]

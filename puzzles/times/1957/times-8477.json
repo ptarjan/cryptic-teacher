@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -516,9 +517,35 @@
     "enumeration": "4"
    },
    "solution": "OAST",
-   "annotationWithheld": {
-    "why": "Boyless boasting: BOASTING less BING (a boy's name) gives OAST, but no word in the clue defines OAST (a hop kiln); the clue as held has no definition",
-    "clue": "Boyless boasting"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Boyless",
+       "at": 0,
+       "note": "boyless means with no boy, so the letters of a lad's name, Bing, as in Crosby, are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "boasting",
+       "at": 8
+      },
+      {
+       "gives": "BING"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone brags about having no sons.",
+     "walkthrough": "The boy's letters are not all together: one goes from the front and the rest from the end. No word gives the meaning."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Boyless"
+    }
    }
   },
   {
@@ -661,10 +688,52 @@
     "enumeration": "7"
    },
    "solution": "CLARIFY",
-   "annotationWithheld": {
-    "why": "Turn of a tree in potter's material: CLAY around a reversed FIR gives CLARIFY, but no word in the clue as held defines CLARIFY (make clear); the definition is missing",
-    "clue": "Turn of a tree in potter's material",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "potter's material",
+       "at": 18,
+       "gives": "CLAY",
+       "note": "clay is what a potter shapes on the wheel"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Turn of",
+         "at": 0,
+         "note": "to turn something is to make it face the other way, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a tree",
+         "at": 8,
+         "gives": "FIR",
+         "note": "a fir is an evergreen conifer"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A potter shapes the curve of a tree in clay.",
+     "walkthrough": "No word here gives the meaning: the whole clue is building instructions, as Times clues of the 1950s sometimes were."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Turn"
+    }
    }
   },
   {
@@ -720,9 +789,31 @@
     "enumeration": "8"
    },
    "solution": "HARASSED",
-   "annotationWithheld": {
-    "why": "Sad hares (anag.): the anagram of SAD HARES gives HARASSED, but the clue as held has no defining word for HARASSED",
-    "clue": "Sad hares (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "this is the standard abbreviation for anagram, telling the solver outright to rearrange"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sad hares",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some hares are feeling unhappy.",
+     "walkthrough": "The clue is just the letters and a label, a form the Times still used in the 1950s, so no word gives the meaning."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -793,8 +884,9 @@
    },
    "solution": "ISCHIA",
    "annotationWithheld": {
-    "why": "In Paris, chianti isn't the local wine: ISCHIA is hidden in 'Paris, chianti', but no word in the clue as held defines ISCHIA (an Italian island)",
-    "clue": "In Paris, chianti isn't the local wine"
+    "why": "In Paris, chianti isn't the local wine: ISCHIA is hidden in 'Paris, chianti' and 'the local wine' may point to the island's own wine, but 'isn't' has no job: it is no indicator or link, and it denies the definition.",
+    "clue": "In Paris, chianti isn't the local wine",
+    "answer": "ISCHIA"
    }
   },
   {
@@ -951,9 +1043,34 @@
     "enumeration": "4"
    },
    "solution": "STOA",
-   "annotationWithheld": {
-    "why": "11 in different guise: an anagram of OAST gives STOA, but the clue as held has no word defining STOA (a portico)",
-    "clue": "11 in different guise"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in different guise",
+       "at": 3,
+       "note": "a different guise is a changed appearance, so the same letters turn up in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "11",
+       "at": 0,
+       "gives": "OAST",
+       "note": "this points to the entry at 11 across, a kiln for drying hops"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The number eleven has put on a disguise.",
+     "walkthrough": "The number is a cross-reference, so 11 across has to be solved first. No word gives the meaning: the whole clue is building instructions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "11"
+    }
    }
   },
   {

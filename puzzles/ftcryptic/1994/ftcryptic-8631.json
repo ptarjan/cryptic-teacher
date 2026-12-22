@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -802,10 +803,46 @@
     "enumeration": "9"
    },
    "solution": "REGULATOR",
-   "annotationWithheld": {
-    "why": "Clue held as 'Tax officer gets involved in customary interim tax rate change (9)': TO inside REGULAR gives the letters, but 'interim tax rate change' does not define the answer and looks garbled in the OCR.",
-    "clue": "Tax officer gets involved in customary interim tax rate change",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "interim tax rate change",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "gets involved in",
+       "at": 12,
+       "note": "getting involved in something means entering it, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "customary",
+       "at": 29,
+       "gives": "REGULAR",
+       "note": "customary means usual, like a regular visit"
+      },
+      {
+       "words": "Tax officer",
+       "at": 0,
+       "gives": "TO",
+       "note": "TO is an abbreviation for tax officer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An official takes part in the usual temporary adjustment of taxes.",
+     "walkthrough": "In British public finance this was the Chancellor's power to alter some tax rates between Budgets, so 'interim' is exact.",
+     "definitionFit": "In Britain the word names the Treasury's power to vary certain duties between one Budget and the next."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "customary"
+    }
    }
   },
   {

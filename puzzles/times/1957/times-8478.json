@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -267,9 +268,34 @@
     "enumeration": "5"
    },
    "solution": "LIVED",
-   "annotationWithheld": {
-    "why": "Clue 'Old Nick in the ascendant' gives DEVIL reversed for LIVED but has no word defining LIVED; nothing in the clue does that job.",
-    "clue": "Old Nick in the ascendant"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "in the ascendant",
+       "at": 9,
+       "note": "in a down entry something ascending climbs, so the letters run from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Old Nick",
+       "at": 0,
+       "gives": "DEVIL",
+       "note": "Old Nick is a traditional nickname for Satan"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Satan is gaining power over the world.",
+     "walkthrough": "'In the ascendant' borrows astrology's phrase for rising influence. No word gives the meaning: the whole clue is building instructions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ascendant"
+    }
    }
   },
   {
@@ -460,14 +486,54 @@
    },
    "length": 5,
    "clue": {
-    "text": "After a hundred put in order for perfume",
+    "text": "After a hundred I put in order for perfume",
     "enumeration": "5"
    },
    "solution": "CIVET",
-   "annotationWithheld": {
-    "why": "Clue 'After a hundred put in order for perfume' gives C for 'a hundred', but no reading of 'put in order' yields IVET; the clue appears garbled in the OCR.",
-    "clue": "After a hundred put in order for perfume",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "perfume",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "what comes after stands later in the word, so the hundred is written first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a hundred",
+       "at": 6,
+       "gives": "C",
+       "note": "C is the Roman numeral for 100"
+      },
+      {
+       "words": "I",
+       "at": 16
+      },
+      {
+       "words": "put in order",
+       "at": 18,
+       "gives": "VET",
+       "note": "to vet something is to go over it and correct it, as an editor does with a manuscript"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who has reached a hundred items sorts them out for the sake of a scent.",
+     "walkthrough": "The perfume is the musky secretion taken from a cat-like animal, which shares its name.",
+     "definitionFit": "The musky substance from this animal's glands has long been used by scent makers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
    }
   },
   {

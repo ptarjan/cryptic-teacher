@@ -57,7 +57,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -120,14 +121,43 @@
    },
    "length": 4,
    "clue": {
-    "text": "Electric particles discovered by silk-hats!",
+    "text": "Electric particles discovered by Ferranti on silk-hats!",
     "enumeration": "4"
    },
    "solution": "IONS",
-   "annotationWithheld": {
-    "why": "'Electric particles discovered by silk-hats!': the definition is 'Electric particles', but no reading of 'discovered by silk-hats' yields the letters; the OCR may be at fault",
-    "clue": "Electric particles discovered by silk-hats!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Electric particles",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "discovered by",
+       "at": 19,
+       "note": "to discover is to uncover, so what is wanted is lying within the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ferranti on silk-hats",
+       "at": 33
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The electrical firm Ferranti makes a scientific breakthrough while studying top hats.",
+     "walkthrough": "Ferranti was a British electrical engineering company, which makes the discovery sound plausible until the hats arrive.",
+     "definitionFit": "Atoms that have gained or lost electrons carry a charge, which makes them electric particles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "discovered"
+    }
    }
   },
   {
@@ -434,9 +464,9 @@
    },
    "solution": "NANDU",
    "annotationWithheld": {
-    "why": "'Yes, it's an ostrich-and inside!': AND goes inside N-U, but nothing in the clue as held gives N and U; the OCR has probably lost or misread words",
+    "why": "The scan prints 'Yes, it's an ostrich—and inside! (5)', the same as the clue held. 'Ostrich' defines NANDU and AND is inside it, but no clue words give the outer letters N and U.",
     "clue": "Yes, it's an ostrich-and inside!",
-    "recheck": "the page scan is now shown"
+    "answer": "NANDU"
    }
   },
   {
@@ -747,14 +777,48 @@
    },
    "length": 6,
    "clue": {
-    "text": "Give the particulars of 13 dn, papa",
+    "text": "Give the particulars of 13 dn, without poor papa!",
     "enumeration": "6"
    },
    "solution": "RECITE",
-   "annotationWithheld": {
-    "why": "'Give the particulars of 13 dn, papa': APPRECIATE without the letters of PAPA leaves RECITE, but the word signalling the removal is missing from the clue as held",
-    "clue": "Give the particulars of 13 dn, papa",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give the particulars of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "without poor",
+       "at": 31,
+       "note": "without means lacking, and poor means in a bad state, so the letters taken away need not be in their usual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "13 dn",
+       "at": 24,
+       "gives": "APPRECIATE",
+       "note": "this points to the entry at 13 down, a verb meaning to value something"
+      },
+      {
+       "words": "papa",
+       "at": 44
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked for details of an event that unlucky father missed.",
+     "walkthrough": "The letters of 'papa' are not together in the longer word; they drop out one at a time, in a different order.",
+     "definitionFit": "To list facts one by one, as in reeling off one's grievances, is to give their particulars."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "poor"
+    }
    }
   },
   {
@@ -1023,14 +1087,56 @@
    },
    "length": 9,
    "clue": {
-    "text": "Morning conveyance taking an old look out for it!",
+    "text": "Morning conveyance taking an old rebel — look out for it!",
     "enumeration": "9"
    },
    "solution": "AMBUSCADE",
-   "annotationWithheld": {
-    "why": "'Morning conveyance taking an old look out for it!': AM + BUS are there, but the words after 'an old' that give CADE (Jack Cade, the rebel) are missing",
-    "clue": "Morning conveyance taking an old look out for it!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "look out for it!",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 19,
+       "note": "taking something means having it along, so the next piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Morning",
+       "at": 0,
+       "gives": "AM",
+       "note": "AM, ante meridiem, marks the hours before noon"
+      },
+      {
+       "words": "conveyance",
+       "at": 8,
+       "gives": "BUS",
+       "note": "a bus is a vehicle that conveys passengers"
+      },
+      {
+       "words": "an old rebel",
+       "at": 26,
+       "gives": "CADE",
+       "note": "Jack Cade led the Kentish rebellion of 1450 against Henry VI"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An early bus is carrying a veteran revolutionary, so beware.",
+     "walkthrough": "The definition is a warning, not a description: this is something a wary traveller must watch for.",
+     "definitionFit": "It is a surprise attack from hiding, so a traveller had better be on guard against one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "conveyance"
+    }
    }
   },
   {

@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -494,14 +495,61 @@
    },
    "length": 9,
    "clue": {
-    "text": "Bell-tower in Pennsylvania rivers between two rivers",
+    "text": "Bell-tower in Pennsylvania between two rivers",
     "enumeration": "9"
    },
    "solution": "CAMPANILE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Bell-tower in Pennsylvania rivers between two rivers'. The parse is PA between CAM and NILE, but the first 'rivers' has no job and looks like an OCR error for another word; no search gave the printed text.",
-    "clue": "Bell-tower in Pennsylvania rivers between two rivers",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bell-tower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "between",
+       "at": 27,
+       "note": "between means with one thing on either side, so a piece is enclosed by the others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "two rivers",
+         "at": 35,
+         "gives": "CAM",
+         "note": "the Cam is the river that flows through Cambridge"
+        },
+        {
+         "words": "two rivers",
+         "at": 35,
+         "gives": "NILE",
+         "note": "the Nile is the great river of Egypt"
+        }
+       ]
+      },
+      {
+       "words": "Pennsylvania",
+       "at": 14,
+       "gives": "PA",
+       "note": "PA is the postal abbreviation for Pennsylvania"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An American bell-tower stands on land with a river on each side.",
+     "walkthrough": "The rivers are not in Pennsylvania at all: one is English and the other African.",
+     "definitionFit": "It is the Italian name for such a tower, usually one standing apart from its church, as at Pisa."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pennsylvania"
+    }
    }
   },
   {

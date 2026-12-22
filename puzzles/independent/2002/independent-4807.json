@@ -39,7 +39,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -51,14 +52,68 @@
    },
    "length": 6,
    "clue": {
-    "text": "Intermittent wages? involved in that",
+    "text": "Intermittent wages? Long to avoid one getting involved in that",
     "enumeration": "6"
    },
    "solution": "PATCHY",
-   "annotationWithheld": {
-    "why": "Held as 'Intermittent wages? involved in that': PAY (wages) goes round TCH for PATCHY, but the word or words giving TCH are missing from the clue as held, apparently lost after 'wages?'.",
-    "clue": "Intermittent wages? involved in that",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Intermittent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "getting involved in that",
+       "at": 38,
+       "note": "getting involved in something means going inside it, so one piece enters the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wages",
+       "at": 13,
+       "gives": "PAY",
+       "note": "pay is the money earned for work"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "to avoid",
+         "at": 25,
+         "note": "to avoid something is to stay clear of it, so it is left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Long",
+         "at": 20,
+         "gives": "ITCH",
+         "note": "to itch for something is to long for it"
+        },
+        {
+         "words": "one",
+         "at": 34,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worker with irregular wages is keen to keep out of that arrangement.",
+     "walkthrough": "'Long' looks like an adjective of time, but it is a verb of wanting. 'That' points back to the wages.",
+     "definitionFit": "Something that comes and goes, such as fog or phone signal, is present only in places or at times."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Long"
+    }
    }
   },
   {
@@ -909,14 +964,47 @@
    },
    "length": 5,
    "clue": {
-    "text": "King and I heavens!",
+    "text": "Dodgy interpretation of King and I — heavens!",
     "enumeration": "5"
    },
    "solution": "RISKY",
-   "annotationWithheld": {
-    "why": "Held as 'King and I heavens!': R (king) + I + SKY (heavens) gives RISKY, but no word of the clue as held defines it, so the definition appears to have been lost from the print.",
-    "clue": "King and I heavens!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dodgy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "interpretation of King",
+       "at": 6,
+       "gives": "R",
+       "note": "one way to interpret King is as R, from the Latin rex"
+      },
+      {
+       "words": "I",
+       "at": 33
+      },
+      {
+       "words": "heavens",
+       "at": 37,
+       "gives": "SKY",
+       "note": "the heavens are the sky above us"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is appalled by a poor staging of the musical The King and I.",
+     "walkthrough": "The King and I is a Rodgers and Hammerstein musical, and 'heavens!' reads as a cry of dismay at the performance.",
+     "definitionFit": "In British slang a dodgy venture is one likely to go wrong or bring danger."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heavens"
+    }
    }
   },
   {
