@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -173,10 +174,28 @@
     "enumeration": "6"
    },
    "solution": "SONATA",
-   "annotationWithheld": {
-    "why": "Clue held as 'It isn't stated where the offspring is': 'stated' looks garbled (perhaps 'sung'), and no clue word gives AT A after SON, so no honest parse.",
-    "clue": "It isn't stated where the offspring is",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SON AT A",
+     "parts": [
+      {
+       "words": "It isn't stated where the offspring is",
+       "at": 0,
+       "note": "the offspring is a male child, and the sentence placing him breaks off just before it names the spot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody will say where somebody's child has got to.",
+     "walkthrough": "'It isn't stated where' is meant literally: the place is missing, so the phrase stops dead after its article. No word of the clue defines the musical piece that results."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stated"
+    }
    }
   },
   {
@@ -188,14 +207,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "The work here is litigation simply killing",
+    "text": "The work here is simply killing",
     "enumeration": "8"
    },
    "solution": "ABATTOIR",
-   "annotationWithheld": {
-    "why": "Clue held as 'The work here is litigation simply killing': OCR garble; no word set defines or builds ABATTOIR.",
-    "clue": "The work here is litigation simply killing",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The work here is simply killing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The work here is simply killing",
+       "at": 0,
+       "note": "killing is slang for exhausting or very funny, but here it is the literal trade of the workplace"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worker complains that the job is utterly exhausting.",
+     "walkthrough": "'Simply killing' sounds like a grumble about hard work; take it at its word and ask where slaughter is the whole of the job.",
+     "definitionFit": "A slaughterhouse is a place where animals are put to death for meat, so that is all its workers do."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "killing"
+    }
    }
   },
   {
@@ -211,10 +253,33 @@
     "enumeration": "4"
    },
    "solution": "CASH",
-   "annotationWithheld": {
-    "why": "Clue held as 'Hard if novel': cut short or garbled OCR; 'Hard' suggests hard cash but nothing else parses.",
-    "clue": "Hard if novel",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hard if novel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hard if novel",
+       "at": 0,
+       "note": "a Victorian novel by Charles Reade has a two-word title that opens with 'Hard'; the clue wants its other word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Anything new is bound to be difficult.",
+     "walkthrough": "'Novel' looks like an adjective meaning new, but it is a book: Charles Reade's of 1863, whose title is also the everyday phrase for notes and coins.",
+     "definitionFit": "Charles Reade's book puts 'Hard' before this word for ready money, so it is hard when it is a novel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "novel"
+    }
    }
   },
   {
@@ -397,10 +462,47 @@
     "enumeration": "4"
    },
    "solution": "LADY",
-   "annotationWithheld": {
-    "why": "Clue held as 'She makes a complaint against mother': the word 'complaint' recurs in 23-across and looks like OCR garble; no parse gives LADY.",
-    "clue": "She makes a complaint against mother",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "against",
+       "at": 22,
+       "note": "against means right up beside, so the wanted word is what remains when its neighbour is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "complaint",
+       "at": 12,
+       "gives": "MALADY",
+       "note": "a malady is an illness, which is one sense of complaint"
+      },
+      {
+       "words": "mother",
+       "at": 30,
+       "gives": "MA",
+       "note": "ma is an informal word for mother"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A daughter is protesting about how her mother has behaved.",
+     "walkthrough": "The clue runs backwards from the usual order: it says what the answer turns into once 'mother' stands next to it. The complaint is medical, not a grumble.",
+     "definitionFit": "The pronoun stands for any woman, and this is a polite word for one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "complaint"
+    }
    }
   },
   {
@@ -412,14 +514,45 @@
    },
    "length": 5,
    "clue": {
-    "text": "Steers ahead and ado",
+    "text": "Steers ahead and astern",
     "enumeration": "5"
    },
    "solution": "STOTS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Steers ahead and ado': 'Steers' defines STOTS but 'ahead and ado' is garbled (perhaps a palindrome hint), so the rest cannot be parsed.",
-    "clue": "Steers ahead and ado",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Steers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "ahead and astern",
+       "at": 7,
+       "note": "ahead and astern are forwards and backwards on a ship, so the word reads the same in both directions"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Steers",
+       "at": 0,
+       "gives": "STOTS",
+       "note": "these definition words give the whole answer, and the answer is itself the palindrome: it reads the same from either end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A helmsman guides a ship both forwards and in reverse.",
+     "walkthrough": "'Steers' looks like a verb about guiding a ship, but it is a plural noun: cattle. The word is Scots and northern English dialect.",
+     "definitionFit": "A stot is a dialect word for a young bullock, so several of them are cattle of this kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Steers"
+    }
    }
   },
   {
@@ -522,14 +655,42 @@
    },
    "length": 5,
    "clue": {
-    "text": "Grim figures out of \" Pilgrim's Pro \"",
+    "text": "Grim figures out of \"Pilgrim's Progress\"",
     "enumeration": "5"
    },
    "solution": "OGRES",
-   "annotationWithheld": {
-    "why": "Clue held as 'Grim figures out of \" Pilgrim's Pro \"': the hidden word needs 'Progress' but the OCR cut it to 'Pro' (5 letters missing, beyond an OCR repair), and no scan is held.",
-    "clue": "Grim figures out of \" Pilgrim's Pro \"",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grim figures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "out of",
+       "at": 13,
+       "note": "out of means taken from, so a run of letters is lifted from the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pilgrim's Progress",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Frightening characters step from the pages of John Bunyan's religious allegory.",
+     "walkthrough": "Bunyan's book does contain giants, so the clue is fair as a literary hint too, but the title is needed only for its letters.",
+     "definitionFit": "Man-eating giants of folklore are frightening characters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "figures"
+    }
    }
   },
   {
@@ -582,14 +743,30 @@
    },
    "length": 8,
    "clue": {
-    "text": "Musical comedy pitch two words islander",
+    "text": "Musical comedy islander",
     "enumeration": "8"
    },
    "solution": "CINGALEE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Musical comedy pitch two words islander': OCR garble ('pitch two words islander' recurs in 29-across); only 'Musical comedy' and 'islander' can be read.",
-    "clue": "Musical comedy pitch two words islander",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Musical comedy",
+      "at": 0,
+      "meaning": "a London stage show of 1904 by Lionel Monckton, set on a tea plantation in Ceylon"
+     },
+     {
+      "text": "islander",
+      "at": 15,
+      "meaning": "an old name for a member of the main people of Ceylon, now Sri Lanka"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two halves share a source: the Edwardian show takes its title from the islander. The spelling is an old one; Sinhalese is usual today.",
+     "definitionFit": "The word names both a 1904 West End show and a native of Ceylon, now Sri Lanka."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -744,10 +921,52 @@
     "enumeration": "6"
    },
    "solution": "DETAIL",
-   "annotationWithheld": {
-    "why": "Clue held as 'Sambo's full description of the queue?': OCR garble; the words do not define or build DETAIL.",
-    "clue": "Sambo's full description of the queue?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "full description",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "DE",
+       "indicators": [
+        {
+         "text": "Sambo's",
+         "at": 0,
+         "note": "an offensive old stereotype name for a Black man, used here to signal a caricatured dialect pronunciation"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 28,
+         "gives": "THE",
+         "note": "the ordinary article, which the caricature begins with a D sound"
+        }
+       ]
+      },
+      {
+       "words": "queue",
+       "at": 32,
+       "gives": "TAIL",
+       "note": "a queue is a pigtail or an animal's tail, from the French word for tail"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man gives a thorough account of a line of people waiting.",
+     "walkthrough": "The clue dates from the 1930s and relies on a racist caricature of Black speech, a device no setter would use now. 'Queue' is not a line of people but its older sense.",
+     "definitionFit": "To describe something in full is to give every particular of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "queue"
+    }
    }
   },
   {
@@ -843,14 +1062,41 @@
    },
    "length": 4,
    "clue": {
-    "text": "Single member of complaint against a punitive expedition",
+    "text": "Single member of a punitive expedition",
     "enumeration": "4"
    },
    "solution": "UNIT",
-   "annotationWithheld": {
-    "why": "Clue held as 'Single member of complaint against a punitive expedition': 'complaint against' recurs in 10-across and looks like OCR garble; only 'Single member' reads.",
-    "clue": "Single member of complaint against a punitive expedition",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Single member",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 14,
+       "note": "of means belonging to, so the letters sought are part of the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a punitive expedition",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One soldier belongs to a force sent to punish an enemy.",
+     "definitionFit": "One individual thing or person in a group, counted by itself, is what this word means."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "member"
+    }
    }
   },
   {
@@ -903,14 +1149,41 @@
    },
    "length": 4,
    "clue": {
-    "text": "The smart part of off",
+    "text": "The smart part of Chicago",
     "enumeration": "4"
    },
    "solution": "CHIC",
-   "annotationWithheld": {
-    "why": "Clue held as 'The smart part of off': cut short; 'The smart' could define CHIC but no held words contain it.",
-    "clue": "The smart part of off",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "smart",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "part of",
+       "at": 10,
+       "note": "part of means only a portion is wanted, so some of the letters that follow are used"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Chicago",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor looks for the fashionable district of an American city.",
+     "definitionFit": "Both words describe someone or something stylish and fashionably elegant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
    }
   },
   {
@@ -1015,14 +1288,34 @@
    },
    "length": 14,
    "clue": {
-    "text": "Eve bats in error (can.)",
+    "text": "Eve bats in error (anag.)",
     "enumeration": "14"
    },
    "solution": "REVERBERATIONS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Eve bats in error (can.)': EVE BATS ERROR is an anagram of the answer, but '(can.)' is garbled OCR (perhaps 'anag.') and there is no definition.",
-    "clue": "Eve bats in error (can.)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 19,
+       "note": "anag. is short for anagram, a plain label saying that the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Eve bats in error",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Times puzzles of the 1930s often gave only the letters and a label, with no definition. The answer means echoes or lingering after-effects."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1034,7 +1327,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "They can't have a game without a pitch (two words islander)",
+    "text": "They can't have a game without a pitch (two words)",
     "enumeration": "8,7",
     "separators": [
      {
@@ -1044,10 +1337,33 @@
     ]
    },
    "solution": "BASEBALLPLAYERS",
-   "annotationWithheld": {
-    "why": "Clue held as 'They can't have a game without a pitch (two words islander)': the trailing 'islander' is OCR garble repeated from 16-across, so a word has no job.",
-    "clue": "They can't have a game without a pitch (two words islander)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They can't have a game without a pitch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They can't have a game without a pitch",
+       "at": 0,
+       "note": "a pitch is a playing field in British use, but here it is a throw that starts the action in an American sport"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A team has nowhere to play its match.",
+     "walkthrough": "To a British reader 'pitch' is the ground a match is played on; here it is what the man on the mound delivers to the batter.",
+     "definitionFit": "Their sport starts each play with a pitcher's throw, so no throw means no match."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pitch"
+    }
    }
   }
  ]
