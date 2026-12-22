@@ -49,7 +49,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -329,14 +330,48 @@
    },
    "length": 9,
    "clue": {
-    "text": "Established accountant left with were in Frenchman",
+    "text": "Established accountant left with Frenchman",
     "enumeration": "9"
    },
    "solution": "PROVENCAL",
-   "annotationWithheld": {
-    "why": "'Established accountant left with were in Frenchman': PROVEN + CA + L gives the answer and 'Frenchman' defines it, but 'with were in' has no job and looks garbled by OCR; no scan crop to read it from",
-    "clue": "Established accountant left with were in Frenchman",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frenchman",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Established",
+       "at": 0,
+       "gives": "PROVEN",
+       "note": "established can mean shown to be so beyond doubt"
+      },
+      {
+       "words": "accountant",
+       "at": 12,
+       "gives": "CA",
+       "note": "CA is short for chartered accountant"
+      },
+      {
+       "words": "left",
+       "at": 23,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-established accountant went off in the company of a man from France.",
+     "walkthrough": "'Left with' reads as 'departed in the company of', but 'left' is only the direction.",
+     "definitionFit": "It names a native of Provence, the region in the south-east of France."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {

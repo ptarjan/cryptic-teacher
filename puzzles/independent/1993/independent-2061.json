@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -471,10 +472,33 @@
     "8-across",
     "9-across"
    ],
-   "annotationWithheld": {
-    "why": "The committed clue is 'And across Where one is ill-treated?'; tools/label_words.py cuts the leaked label 'And across' on every write and check_clue_unchanged then refuses the changed clue, with no scan to cite. The clue itself is a sound cryptic definition: annotate once the cut clue is committed.",
-    "clue": "Where one is ill-treated?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where one is ill-treated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where one is ill-treated",
+       "at": 0,
+       "note": "split at the hyphen: a place where a person who is ill is treated, kept apart from others"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The clue seems to ask for a place where a person suffers cruelty.",
+     "walkthrough": "Take the hyphen away: a person who is ill, and treated there.",
+     "definitionFit": "It is the part of a hospital where infectious patients are cared for on their own."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ill-treated"
+    }
    }
   },
   {
