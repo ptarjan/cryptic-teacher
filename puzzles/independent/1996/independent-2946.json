@@ -53,7 +53,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -735,14 +736,68 @@
    },
    "length": 7,
    "clue": {
-    "text": "Fish defined in book supplied by university in Derby,28 possibly",
+    "text": "Fish defined in book supplied by university in Derby, possibly",
     "enumeration": "7"
    },
    "solution": "HALIBUT",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Fish defined in book supplied by university in Derby,28 possibly'. HALIBUT fits as HAT (Derby) round LIB (book) + U, but '28 possibly' (28 across is THEOLOGY) has no job; the print looks garbled.",
-    "clue": "Fish defined in book supplied by university in Derby,28 possibly",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 44,
+       "pick": 2,
+       "note": "being in something means sitting inside it, so one part is enclosed by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Derby, possibly",
+       "at": 47,
+       "gives": "HAT",
+       "note": "a derby is the American name for a bowler, so it is one possible example of a hat"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "supplied by",
+         "at": 21,
+         "note": "what is supplied is handed over as an extra, so the next part is added on here"
+        }
+       ],
+       "parts": [
+        {
+         "words": "book",
+         "at": 16,
+         "gives": "LIB",
+         "note": "LIB is short for liber, the Latin for a volume"
+        },
+        {
+         "words": "university",
+         "at": 33,
+         "gives": "U"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A species of fish is described in a volume provided by the university at Derby.",
+     "walkthrough": "Derby looks like the English city, home of a university. The word 'possibly' marks it as an example of a type: a derby is what Americans call a bowler.",
+     "definitionFit": "It is a large flatfish of cold northern seas, caught for food."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Derby"
+    }
    }
   },
   {

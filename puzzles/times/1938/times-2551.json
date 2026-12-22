@@ -63,7 +63,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -505,9 +506,9 @@
    },
    "solution": "LOOKINGGLASS",
    "annotationWithheld": {
-    "why": "The clue as held, 'Set 1 across (two words)', is a misread 'See 1 across': a continuation of the title begun at 1 across, with no clue of its own; the lights are not filed as a group.",
+    "why": "The page prints only 'See 1 across (two words) (7, 5)': this light is the second part of the title clued at 1 across ('1, 9, 28, 30 A childish tale of penetrating insight...'), so it has no clue of its own, and the lights are not filed as a group.",
     "clue": "Set 1 across (two words)",
-    "recheck": "the page scan is now shown"
+    "answer": "LOOKINGGLASS"
    }
   },
   {
@@ -1010,14 +1011,33 @@
    },
    "length": 5,
    "clue": {
-    "text": "Vegetables uni \"as a 2 gift",
+    "text": "Vegetables unwelcome as a gift",
     "enumeration": "5"
    },
    "solution": "BEANS",
-   "annotationWithheld": {
-    "why": "The clue as held, 'Vegetables uni \"as a 2 gift', is garbled by OCR: the words between 'Vegetables' and 'gift' cannot be read, so its second half cannot be explained.",
-    "clue": "Vegetables uni \"as a 2 gift",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vegetables",
+      "at": 0,
+      "meaning": "runners, broads and haricots are all examples of this kind of vegetable"
+     },
+     {
+      "text": "unwelcome as a gift",
+      "at": 11,
+      "meaning": "in old slang, to give someone these was to scold or thrash them, so nobody wanted to be given them"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is not pleased to be handed vegetables as a present.",
+     "walkthrough": "The second half rests on an old British idiom: to give a person these meant to tell them off or beat them.",
+     "definitionFit": "They are eaten as pods or seeds, and in dated slang being given them meant getting a scolding."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "gift"
+    }
    }
   },
   {

@@ -43,7 +43,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -283,14 +284,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "Lump of chocolate in ice cream has such a",
+    "text": "Lump of chocolate in ice cream has such a fragrance",
     "enumeration": "7"
    },
    "solution": "COLOGNE",
-   "annotationWithheld": {
-    "why": "Held as 'Lump of chocolate in ice cream has such a': the end of the clue, with the definition, is cut off. Wordplay is LOG in CONE.",
-    "clue": "Lump of chocolate in ice cream has such a",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "such a fragrance",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "being in something means sitting inside it, so one part is enclosed by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ice cream",
+       "at": 21,
+       "gives": "CONE",
+       "note": "a cone is an ice cream served in a wafer"
+      },
+      {
+       "words": "Lump of chocolate",
+       "at": 0,
+       "gives": "LOG",
+       "note": "a chocolate log is a cake or sweet shaped like a piece of wood"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of chocolate gives an ice cream a wonderful smell.",
+     "walkthrough": "Everything sounds edible, but the last word moves from the sweet shop to the perfume counter.",
+     "definitionFit": "It is a light perfume, named after the German city where it was first made."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fragrance"
+    }
    }
   },
   {
@@ -915,14 +952,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "Harbinger left terminal gerent one!",
+    "text": "Harbinger left terminal",
     "enumeration": "7"
    },
    "solution": "PORTEND",
-   "annotationWithheld": {
-    "why": "Held as 'Harbinger left terminal gerent one!': the last two words are stray text run on from 19 down's clue and no scan shows the real ending. Wordplay is PORT + END.",
-    "clue": "Harbinger left terminal gerent one!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Harbinger",
+      "at": 0,
+      "note": "usually a noun, but it is also a verb meaning to announce something in advance"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "left",
+       "at": 10,
+       "gives": "PORT",
+       "note": "port is the left-hand side of a ship when facing forward"
+      },
+      {
+       "words": "terminal",
+       "at": 15,
+       "gives": "END",
+       "note": "a terminal is a finishing point, the end of a line"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A messenger has departed from an airport building.",
+     "walkthrough": "'Harbinger' looks like a person who left; here it is the rarer verb, meaning to foreshadow.",
+     "definitionFit": "To harbinger an event is to give warning that it is coming, as an omen does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -982,14 +1049,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "The Nora Batty? No, a gerent one!",
+    "text": "The Nora Batty? No, a different one!",
     "enumeration": "7"
    },
    "solution": "ANOTHER",
-   "annotationWithheld": {
-    "why": "Held as 'The Nora Batty? No, a gerent one!': 'gerent' is garbled in the definition, probably for 'different', and no scan confirms it. Wordplay is an anagram of THE NORA.",
-    "clue": "The Nora Batty? No, a gerent one!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No, a different one",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Batty",
+       "at": 9,
+       "note": "batty means crazy, so these letters go haywire and settle in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The Nora",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks if you mean the famous Nora Batty, and is told it is some other Nora.",
+     "walkthrough": "Nora Batty is the formidable neighbour in the BBC comedy Last of the Summer Wine. Her surname has to be read as an ordinary adjective.",
+     "definitionFit": "Asking for a further one, not this one, is asking for a different one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Batty"
+    }
    }
   },
   {
