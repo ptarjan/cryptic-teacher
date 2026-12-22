@@ -21,7 +21,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -496,7 +497,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "People that end like fish 0 two in swallowing line were Robin's",
+    "text": "People that end like fish swallowing line were Robin's",
     "enumeration": "5,3",
     "separators": [
      {
@@ -506,10 +507,48 @@
     ]
    },
    "solution": "MERRYMEN",
-   "annotationWithheld": {
-    "why": "Held as 'People that end like fish 0 two in swallowing line were Robin's': the words '0 two in' are stray matter run into the clue; the rest gives MERMEN round RY, but no scan shows the printed wording.",
-    "clue": "People that end like fish 0 two in swallowing line were Robin's",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "were Robin's",
+      "at": 42,
+      "note": "names the band who belonged to Robin Hood"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "swallowing",
+       "at": 26,
+       "note": "swallowing means taking something in, so one piece goes down inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "People that end like fish",
+       "at": 0,
+       "gives": "MERMEN",
+       "note": "mermen are human down to the waist and finish in a fish's tail"
+      },
+      {
+       "words": "line",
+       "at": 37,
+       "gives": "RY",
+       "note": "RY is the abbreviation for railway, a line"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people come to a bad end, like fish taking an angler's line that was Robin's.",
+     "walkthrough": "'Like fish swallowing line' is an angling picture, but 'end like fish' is about having a tail, and the line carries trains.",
+     "definitionFit": "Robin Hood's outlaw band in Sherwood Forest, in English legend, went by this name, so they 'were Robin's'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "end"
+    }
    }
   },
   {
@@ -697,10 +736,61 @@
     ]
    },
    "solution": "NORTHWIND",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Bore as joined-up letters of dunderhead thrown in', is garbled: an anagram of 'thrown in' plus D fits, but no reading of 'joined-up letters of dunderhead' gives D without a word doing two jobs, and no scan or source recovers the printed clue",
-    "clue": "Bore as joined-up letters of dunderhead thrown in",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bore as joined-up",
+      "at": 0,
+      "note": "join up the first two words and they make Boreas, a figure from Greek myth"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "letters of",
+         "at": 18,
+         "note": "letters of a phrase are its raw material, to be put together in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "thrown in",
+         "at": 40
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 35,
+         "note": "split as 'dunder head', it asks for the head of 'dunder', which is D"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dunder",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tedious person is like the linked handwriting of an idiot, tossed into the mix.",
+     "walkthrough": "'Joined-up' is an instruction about the two words before it, not about handwriting. 'Thrown' looks like the anagram signal, but its letters are needed as fodder.",
+     "definitionFit": "Boreas was the Greek god who personified the cold blast from that quarter of the compass."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bore"
+    }
    }
   },
   {
@@ -892,9 +982,9 @@
    },
    "solution": "BIOLOGIST",
    "annotationWithheld": {
-    "why": "Clue as held, 'Exponent of B of S being ILIE CELERY mugged loot is big', is OCR garble with no scan to recover it",
+    "why": "The scan reads 'Exponent of B of S being mugged. loot is big (9)', a sound clue: anagram (being mugged) of LOOT IS BIG, definition 'Exponent of B of S' (branch of science). The held text still has the stray words 'ILIE CELERY' from the Solution 10,669 grid. The corrected clue is refused only by the SHAPE interleaved-clue check, a false positive: the five words 'exponent of B of S' are also printed in 4-down, as the scan shows. Fix that check, then annotate.",
     "clue": "Exponent of B of S being ILIE CELERY mugged loot is big",
-    "recheck": "the page scan is now shown"
+    "answer": "BIOLOGIST"
    }
   },
   {
