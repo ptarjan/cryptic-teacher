@@ -58,7 +58,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -491,10 +492,33 @@
     "enumeration": "7"
    },
    "solution": "SPINACH",
-   "annotationWithheld": {
-    "why": "'Chaps in greengrocers' shops': the letters of 'Chaps in' rearrange to the answer and the rest points to where it is sold, but no word of the clue as held signals an anagram",
-    "clue": "Chaps in greengrocers' shops",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "greengrocers' shops",
+      "at": 9,
+      "note": "the clue names the place where the thing is sold, not the thing itself"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Chaps in",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some fellows are standing about where fruit and vegetables are sold.",
+     "walkthrough": "'Chaps' looks like the men behind the counter, but the word is only there for its letters. The rest points to where you would find the answer.",
+     "definitionFit": "It is a leafy green vegetable, the sort of thing stocked there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Chaps"
+    }
    }
   },
   {

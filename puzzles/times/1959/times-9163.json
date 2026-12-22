@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -479,10 +480,30 @@
     "enumeration": "5"
    },
    "solution": "OATEN",
-   "annotationWithheld": {
-    "why": "'Eat on, it's like porridge' (5): OATEN is an anagram of 'Eat on' but no clue word signals the anagram as held",
-    "clue": "Eat on, it's like porridge'",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's like porridge",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Eat on",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone at breakfast is urged to keep eating a stodgy dish.",
+     "definitionFit": "Porridge is made from oatmeal, so this adjective describes what it consists of."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -964,9 +985,40 @@
     "enumeration": "7"
    },
    "solution": "AGITATE",
-   "annotationWithheld": {
-    "why": "'It is in a gate, as is easily seen' (7): IT inside A GATE gives AGITATE, but no clue word defines it ('as is easily seen' does not mean stir or disturb)",
-    "clue": "It is in a gate, as is easily seen"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is in",
+       "at": 3,
+       "note": "to be in something is to have it on both sides, so one piece goes inside another"
+      },
+      {
+       "text": "as is easily seen",
+       "at": 17,
+       "note": "this remark stresses that the placing is plainly visible in the finished word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a gate",
+       "at": 9
+      },
+      {
+       "words": "It",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is plainly visible in a gateway.",
+     "walkthrough": "This old clue has no defining words; the wordplay alone gives the answer, and the closing remark only says how plain it is."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
