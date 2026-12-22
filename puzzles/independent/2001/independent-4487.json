@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -469,14 +470,31 @@
    },
    "length": 4,
    "clue": {
-    "text": "Move to get something ester to eat",
+    "text": "Move to get something to eat",
     "enumeration": "4"
    },
    "solution": "ROLL",
-   "annotationWithheld": {
-    "why": "Held clue reads 'Move to get something ester to eat': 'ester' is stray print in the OCR, and no reprint confirms the double definition's exact wording.",
-    "clue": "Move to get something ester to eat",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Move",
+      "at": 0,
+      "meaning": "to go along by turning over and over, as a ball does"
+     },
+     {
+      "text": "something to eat",
+      "at": 12,
+      "meaning": "a small round piece of bread"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone gets up to fetch a snack.",
+     "definitionFit": "A ball moves this way along the ground, and a baker sells the small bread kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Move"
+    }
    }
   },
   {
@@ -582,14 +600,33 @@
    },
    "length": 12,
    "clue": {
-    "text": "Like our nouns, Fergu increasing all the time? Ian H",
+    "text": "Like our nouns, increasing all the time?",
     "enumeration": "12"
    },
    "solution": "INDECLINABLE",
-   "annotationWithheld": {
-    "why": "Held clue reads 'Like our nouns, Fergu increasing all the time? Ian H': 'Fergu' and 'Ian H' are stray OCR print and the clue's true wording cannot be recovered.",
-    "clue": "Like our nouns, Fergu increasing all the time? Ian H",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like our nouns",
+      "at": 0,
+      "meaning": "in grammar, having no case endings, as English nouns do not and Latin ones do"
+     },
+     {
+      "text": "increasing all the time?",
+      "at": 16,
+      "meaning": "a fanciful reading: unable to go down or get smaller"
+     }
+    ],
+    "explanation": {
+     "surface": "The stock of words in English keeps growing.",
+     "walkthrough": "The two halves use two senses of one verb: to give a noun its case endings, and to dwindle.",
+     "definitionFit": "English nouns have no set of case endings, and something that can never dwindle must always grow."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "increasing"
+    }
    }
   },
   {
@@ -878,10 +915,73 @@
     "enumeration": "7"
    },
    "solution": "PICADOR",
-   "annotationWithheld": {
-    "why": "Held clue reads 'One with a prod, busy around opening of corrida': no reading of 'busy' with C from 'opening of corrida' gives the letters, so the OCR has likely damaged a word.",
-    "clue": "One with a prod, busy around opening of corrida",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One with a prod, busy around opening of corrida",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 22,
+       "note": "around means surrounding, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "busy",
+         "at": 17,
+         "note": "busy suggests bustling activity, so the letters move about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "One",
+         "at": 0,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "a prod",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "opening of",
+         "at": 29,
+         "note": "the opening of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "corrida",
+         "at": 40
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A man with a pointed stick is at work as the bullfight begins.",
+     "walkthrough": "The whole clue is both wordplay and definition. A corrida is a bullfight, and this horseman appears in its first stage.",
+     "definitionFit": "This mounted bullfighter jabs the bull with a lance early in the bullfight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "opening"
+    }
    }
   },
   {
@@ -893,14 +993,42 @@
    },
    "length": 7,
    "clue": {
-    "text": "Black and white dishing to with little adornment",
+    "text": "Black and white dish with little adornment",
     "enumeration": "7"
    },
    "solution": "PIEBALD",
-   "annotationWithheld": {
-    "why": "Held clue reads 'Black and white dishing to with little adornment': OCR has turned 'dish' into 'dishing to', more than three letters, and no reprint gives the clue.",
-    "clue": "Black and white dishing to with little adornment",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Black and white",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "dish",
+       "at": 16,
+       "gives": "PIE",
+       "note": "a pie is a baked dish with a pastry crust"
+      },
+      {
+       "words": "with little adornment",
+       "at": 21,
+       "gives": "BALD",
+       "note": "bald can mean plain or unadorned, as in a bald statement"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monochrome plate has hardly any decoration on it.",
+     "definitionFit": "Horses with patches of these two colours are described by this word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dish"
+    }
    }
   },
   {
@@ -1060,14 +1188,41 @@
    },
    "length": 5,
    "clue": {
-    "text": "Scoundrel icily hiding object of historical Spe interest",
+    "text": "Scoundrel icily hiding object of historical interest",
     "enumeration": "5"
    },
    "solution": "RELIC",
-   "annotationWithheld": {
-    "why": "Held clue reads 'Scoundrel icily hiding object of historical Spe interest': 'Spe' is stray OCR print inside the definition, and the clue's printed wording cannot be confirmed.",
-    "clue": "Scoundrel icily hiding object of historical Spe interest",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "object of historical interest",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "hiding",
+       "at": 16,
+       "note": "hiding means concealing, so the letters are to be found within the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Scoundrel icily",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A villain coldly conceals an antique.",
+     "definitionFit": "It is something surviving from the past, such as a saint's bone or an ancient tool."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hiding"
+    }
    }
   },
   {
@@ -1079,14 +1234,44 @@
    },
    "length": 4,
    "clue": {
-    "text": "You'll broadcast in festive rather season",
+    "text": "You'll broadcast in festive season",
     "enumeration": "4"
    },
    "solution": "YULE",
-   "annotationWithheld": {
-    "why": "Held clue reads 'You'll broadcast in festive rather season': 'rather' is stray OCR print inside the definition, so the definition cannot be quoted as one run.",
-    "clue": "You'll broadcast in festive rather season",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "festive season",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "YULE",
+     "indicators": [
+      {
+       "text": "broadcast",
+       "at": 7,
+       "note": "what is broadcast goes out over the radio, so it is heard and not seen"
+      }
+     ],
+     "parts": [
+      {
+       "words": "You'll",
+       "at": 0,
+       "gives": "YOULL",
+       "note": "the short form of you will, used exactly as it stands in the clue"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You are going to be on the radio at Christmas.",
+     "definitionFit": "This is an old name for Christmas and the days around it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "broadcast"
+    }
    }
   },
   {
@@ -1098,14 +1283,46 @@
    },
    "length": 6,
    "clue": {
-    "text": "Money for US woman's a \"7 right",
+    "text": "Money for US woman's a right",
     "enumeration": "6"
    },
    "solution": "DOLLAR",
-   "annotationWithheld": {
-    "why": "Held clue reads 'Money for US woman's a \"7 right': the '\"7' is stray OCR print and the clue's true wording cannot be confirmed.",
-    "clue": "Money for US woman's a \"7 right",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Money for US",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "woman",
+       "at": 13,
+       "gives": "DOLL",
+       "note": "doll is dated slang for a woman, as in Guys and Dolls"
+      },
+      {
+       "words": "a",
+       "at": 21
+      },
+      {
+       "words": "right",
+       "at": 23,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Women are entitled to cash, and we would like some too.",
+     "walkthrough": "'US' reads like 'us' at first, but the capitals mean America.",
+     "definitionFit": "It is the basic unit of American currency."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "US"
+    }
    }
   },
   {

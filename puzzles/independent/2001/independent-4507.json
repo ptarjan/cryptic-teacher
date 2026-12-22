@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1360,15 +1361,60 @@
    },
    "length": 5,
    "clue": {
-    "text": "footwear",
+    "text": "Supplies no end of smart footwear",
     "enumeration": "5"
    },
    "solution": "SOCKS",
-   "annotationWithheld": {
-    "why": "The clue as held is only 'footwear (5)': the lower-case start shows that the words before it are missing (probably a second definition such as blows), and no scan or search supplies them",
-    "clue": "footwear",
-    "answer": "SOCKS",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "footwear",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "no",
+       "at": 9,
+       "note": "no says that something is lacking, so a letter has to be taken out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Supplies",
+       "at": 0,
+       "gives": "STOCKS",
+       "note": "stocks are supplies held in store"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end of",
+         "at": 12,
+         "note": "the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "smart",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shop has an endless range of elegant shoes.",
+     "walkthrough": "'No end of' normally means plenty of; here it has to be taken literally, as a missing last letter.",
+     "definitionFit": "These are knitted coverings for the feet, usually worn inside shoes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "end"
+    }
    }
   },
   {

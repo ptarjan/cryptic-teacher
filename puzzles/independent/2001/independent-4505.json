@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -854,10 +855,49 @@
     ]
    },
    "solution": "NOTABENE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Mark, not out, beaten in the air?': the definition is 'Mark' but no reading of 'not out, beaten' sounds like the answer, so the OCR feed appears garbled and no print could be found.",
-    "clue": "Mark, not out, beaten in the air?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mark",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "not out",
+       "at": 6,
+       "gives": "NO",
+       "note": "NO is the cricket scorecard abbreviation for not out"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "in the air",
+         "at": 22,
+         "note": "something in the air is unsettled, so the letters have no fixed order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "beaten",
+         "at": 15
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A batsman called Mark is still in, though a ball in flight got past him.",
+     "walkthrough": "'Mark' looks like a cricketer's name, but it is a verb. In cricket a batsman who has not been dismissed is 'not out'.",
+     "definitionFit": "The Latin phrase tells a reader to note well, and to mark something is to pay attention to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mark"
+    }
    }
   },
   {
@@ -1329,10 +1369,45 @@
     ]
    },
    "solution": "LDOPA",
-   "annotationWithheld": {
-    "why": "Clue held as 'Lethal dosage of old man's drug': L D O must come from the first letters of 'Lethal dosage of' (or 'old') but no word signals taking first letters, so the parse is incomplete.",
-    "clue": "Lethal dosage of old man's drug",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drug",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Lethal dosage",
+       "at": 0,
+       "gives": "LD",
+       "note": "LD stands for lethal dose, as in the toxicology measure LD50"
+      },
+      {
+       "words": "of",
+       "at": 14,
+       "gives": "O",
+       "note": "o' is a clipped form of of, as in cup o' tea"
+      },
+      {
+       "words": "old man",
+       "at": 17,
+       "gives": "PA",
+       "note": "one's old man is one's father, or pa"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly man's medicine has been given in a fatal quantity.",
+     "walkthrough": "'Old man' is needed whole for the father, so the small word 'of' has to supply a letter of its own.",
+     "definitionFit": "This compound is used as a medicine to treat Parkinson's disease."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "of"
+    }
    }
   },
   {

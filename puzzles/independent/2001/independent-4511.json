@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -467,15 +468,60 @@
    },
    "length": 8,
    "clue": {
-    "text": "One supplies price for",
+    "text": "One supplies price for arresting awful voyeur",
     "enumeration": "8",
     "countFrom": "grid"
    },
    "solution": "PURVEYOR",
-   "annotationWithheld": {
-    "why": "Clue held as 'One supplies price for (8)': 'One supplies' defines PURVEYOR, but 'price for' gives no PURVEY + OR wordplay and looks garbled; no scan or reprint found.",
-    "clue": "One supplies price for",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One supplies",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "for arresting",
+       "at": 19,
+       "note": "arresting is seizing and holding, so one piece is held between the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "price",
+       "at": 13,
+       "gives": "PR"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "awful",
+         "at": 33,
+         "note": "awful suggests something in a bad state, so the letters are thrown into disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "voyeur",
+         "at": 39
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is paid for helping to catch a nasty peeping Tom.",
+     "walkthrough": "'One supplies' reads as a subject and verb with 'price' as its object, but it stops there: it means one who supplies.",
+     "definitionFit": "Someone who provides goods, especially food, is known by this trade name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "supplies"
+    }
    }
   },
   {

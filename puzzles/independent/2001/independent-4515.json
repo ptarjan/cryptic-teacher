@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1243,14 +1244,51 @@
    },
    "length": 7,
    "clue": {
-    "text": "A would give you a heavenly body!",
+    "text": "A ____ would give you a heavenly body!",
     "enumeration": "7"
    },
    "solution": "STEROID",
-   "annotationWithheld": {
-    "why": "Clue as held, 'A would give you a heavenly body!', is cut short: it lacks the definition of the drug, so only the A + word = ASTEROID idea survives, and no reprint gives the rest.",
-    "clue": "A would give you a heavenly body!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A ____ would give you a heavenly body!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "would give you",
+       "at": 7,
+       "note": "the phrase says what the missing word turns into once the opening letter is put in front, so that letter has to come off again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a heavenly body",
+       "at": 22,
+       "gives": "ASTEROID",
+       "note": "an asteroid is a small rocky body orbiting the Sun"
+      },
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone promises that one little thing will give you a gorgeous figure.",
+     "walkthrough": "The blank stands for the answer. Fill it in and the sentence is true twice: once about astronomy, once about a drug that builds an athlete's physique.",
+     "definitionFit": "Bodybuilders take this kind of drug to build muscle, so one might well give them a superb physique."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "heavenly"
+    }
    }
   },
   {
