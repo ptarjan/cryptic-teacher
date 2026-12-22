@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -487,10 +488,41 @@
     "enumeration": "5"
    },
    "solution": "RIOTS",
-   "annotationWithheld": {
-    "why": "'Loyal when patted' gives no reading for RIOTS: no definition or wordplay can be found, so a word may be misread.",
-    "clue": "Loyal when patted",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "when",
+       "at": 6,
+       "note": "when sets a condition: the longer word appears only with the extra piece added, so here that piece is taken off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Loyal",
+       "at": 0,
+       "gives": "PATRIOTS",
+       "note": "patriots are people loyal to their country"
+      },
+      {
+       "words": "patted",
+       "at": 11,
+       "gives": "PAT",
+       "note": "something patted has been given a pat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A faithful dog responds to a friendly stroke.",
+     "walkthrough": "The clue has no definition: the answer, meaning public disturbances, becomes a word for loyal people once it has been given a 'pat' in front."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "patted"
+    }
    }
   },
   {
@@ -886,14 +918,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "Saul and carria",
+    "text": "Saul and carriages",
     "enumeration": "7"
    },
    "solution": "LANDAUS",
-   "annotationWithheld": {
-    "why": "'Saul and carria' is cut short: the anagram of SAUL AND is there but the definition (carriages) and any anagram sign are missing.",
-    "clue": "Saul and carria",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "carriages",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Saul and",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The biblical king is listed next to some vehicles.",
+     "walkthrough": "Saul was the first king of Israel, but here only the letters of his name matter.",
+     "definitionFit": "These are four-wheeled horse-drawn vehicles with folding tops, named after a German town."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Saul"
+    }
    }
   },
   {

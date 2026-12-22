@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1226,14 +1227,33 @@
    },
    "length": 5,
    "clue": {
-    "text": "English philosopher brought 3,206 home successfully",
+    "text": "English philosopher brought home successfully",
     "enumeration": "5"
    },
    "solution": "BACON",
-   "annotationWithheld": {
-    "why": "'English philosopher brought 3,206 home successfully': the stray number '3,206' ran into the clue from the page, and no crop gives the printed words; 'brought ... home' wants 'the bacon'",
-    "clue": "English philosopher brought 3,206 home successfully",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "English philosopher",
+      "at": 0,
+      "meaning": "Francis, the Elizabethan and Jacobean thinker who championed experiment in science"
+     },
+     {
+      "text": "brought home successfully",
+      "at": 20,
+      "meaning": "in the idiom, a person who succeeds or earns the family's living brings this home"
+     }
+    ],
+    "explanation": {
+     "surface": "A thinker from England is safely returned to his own house.",
+     "walkthrough": "The second half turns on an idiom: whoever succeeds or earns a living is said to bring this meat home.",
+     "definitionFit": "Sir Francis wrote on scientific method; the breakfast meat is what a successful provider proverbially brings home."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "home"
+    }
    }
   },
   {

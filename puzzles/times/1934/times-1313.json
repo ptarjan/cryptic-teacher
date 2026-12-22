@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -178,14 +179,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "This comes out of to this town",
+    "text": "This comes out of the earth",
     "enumeration": "5"
    },
    "solution": "HATER",
-   "annotationWithheld": {
-    "why": "Clue as held 'This comes out of to this town' is garbled: the tail 'to this town' belongs to 9-down, and the anagram source (probably a cross-reference to 7-down) is missing.",
-    "clue": "This comes out of to this town",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "This comes out of the",
+       "at": 0,
+       "note": "what comes out of something is made from it, so these letters are reworked into a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "earth",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is dug up or grows from the soil.",
+     "walkthrough": "The clue has no definition; the answer is a person full of loathing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "earth"
+    }
    }
   },
   {
@@ -319,14 +342,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "Anag. of",
+    "text": "Anag. of 3",
     "enumeration": "5"
    },
    "solution": "HEART",
-   "annotationWithheld": {
-    "why": "Clue as held 'Anag. of' is cut short: the word to be rearranged (probably a cross-reference to 3-down) is missing.",
-    "clue": "Anag. of",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Anag. of",
+       "at": 0,
+       "note": "anag. is short for anagram, the plain label older puzzles used for letters to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "3",
+       "at": 9,
+       "gives": "HATER",
+       "note": "3 points to the answer at 3 down in this grid"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Solve 3 down first; this clue gives no definition of its own."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -503,14 +548,34 @@
    },
    "length": 9,
    "clue": {
-    "text": "Oral might (anag dog days.)",
+    "text": "Oral might (anag.)",
     "enumeration": "9"
    },
    "solution": "LOGARITHM",
-   "annotationWithheld": {
-    "why": "Clue as held 'Oral might (anag dog days.)' is garbled: 'dog days' belongs to 28-across and no definition remains for the anagram of ORAL MIGHT.",
-    "clue": "Oral might (anag dog days.)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "anag. is short for anagram, the plain label older puzzles used for letters to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Oral might",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only the letters and a label, with no definition; the answer is a term from mathematics."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -526,10 +591,50 @@
     "enumeration": "5"
    },
    "solution": "EXTRA",
-   "annotationWithheld": {
-    "why": "Clue as held 'Shed a broken tear about a kiss': X inside an anagram of TEAR gives the answer, but 'Shed a' cannot define it; the definition appears misread.",
-    "clue": "Shed a broken tear about a kiss",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 19,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Shed a broken",
+         "at": 0,
+         "note": "what is shed and broken is scattered in pieces, so the letters fall into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tear",
+         "at": 14
+        }
+       ]
+      },
+      {
+       "words": "kiss",
+       "at": 27,
+       "gives": "X",
+       "note": "an X at the end of a letter stands for a kiss"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone weeps over a romantic moment.",
+     "walkthrough": "The clue has no definition: every word is an instruction or a piece. The answer means 'additional'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tear"
+    }
    }
   },
   {
@@ -541,14 +646,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "Boy serving in",
+    "text": "Boy serving in France",
     "enumeration": "6"
    },
    "solution": "GARCON",
-   "annotationWithheld": {
-    "why": "Clue as held 'Boy serving in' is cut short: the place the boy serves in (presumably France or a cafe) is missing.",
-    "clue": "Boy serving in",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boy serving in France",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Boy serving in France",
+       "at": 0,
+       "note": "not a young soldier abroad: the French word for a boy is also the call to the man bringing the food"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young soldier is posted overseas.",
+     "walkthrough": "'Serving' suggests the army, but this service is at a café table.",
+     "definitionFit": "It is French both for a lad and for a waiter."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "serving"
+    }
    }
   },
   {
