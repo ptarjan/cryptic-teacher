@@ -28,7 +28,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -40,14 +41,56 @@
    },
    "length": 7,
    "clue": {
-    "text": "It seems air, a golf score is followed by trouble with a ten.",
+    "text": "It seems absurd, but a good golf score is followed by trouble with a ten.",
     "enumeration": "7"
    },
    "solution": "PARADOX",
-   "annotationWithheld": {
-    "why": "Clue held as 'It seems air, a golf score is followed by trouble with a ten': PAR + ADO + X is sound, but the definition is garbled ('It seems air' has lost letters or a word)",
-    "clue": "It seems air, a golf score is followed by trouble with a ten.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It seems absurd, but",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is followed by",
+       "at": 39,
+       "note": "what is followed by something comes first, so the next piece goes straight behind it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a good golf score",
+       "at": 21,
+       "gives": "PAR",
+       "note": "par is the standard number of strokes for a hole or course in golf, a score to be pleased with"
+      },
+      {
+       "words": "trouble",
+       "at": 54,
+       "gives": "ADO",
+       "note": "ado means fuss or trouble, as in 'without further ado'"
+      },
+      {
+       "words": "a ten",
+       "at": 67,
+       "gives": "X",
+       "note": "X is the Roman numeral for ten"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A golfer finishes a fine round and then ruins it with ten strokes at one hole.",
+     "walkthrough": "The definition stops short on purpose: the thing seems absurd, but may turn out to be true.",
+     "definitionFit": "It describes a statement that sounds self-contradictory and yet may hold a truth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ten"
+    }
    }
   },
   {
@@ -548,14 +591,61 @@
    },
    "length": 8,
    "clue": {
-    "text": "It: provides: warmth for he father and those ' ade bad weather.",
+    "text": "It provides warmth for father and those following in the bad weather.",
     "enumeration": "8"
    },
    "solution": "PARAFFIN",
-   "annotationWithheld": {
-    "why": "Clue held as 'It: provides: warmth for he father and those ' ade bad weather': PA and RAIN are clear but the words giving FF and the container are garbled",
-    "clue": "It: provides: warmth for he father and those ' ade bad weather.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It provides warmth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "father",
+       "at": 23,
+       "gives": "PA",
+       "note": "pa is an informal word for father"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 50,
+         "note": "in places one piece inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the bad weather",
+         "at": 53,
+         "gives": "RAIN",
+         "note": "rain is the usual bad weather"
+        },
+        {
+         "words": "those following",
+         "at": 34,
+         "gives": "FF",
+         "note": "ff is the abbreviation for 'and the following pages' in a reference"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heater keeps a father and the family trailing behind him warm in a storm.",
+     "walkthrough": "'Those following' looks like people walking behind the father; it is the ff a scholar writes after a page number.",
+     "definitionFit": "In Britain this is the name of the oil burned in portable domestic heaters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "following"
+    }
    }
   },
   {

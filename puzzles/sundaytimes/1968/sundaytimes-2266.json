@@ -52,7 +52,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -160,14 +161,34 @@
    },
    "length": 6,
    "clue": {
-    "text": "Be sure of 'it; give me",
+    "text": "\"Be sure of it; give me the —— proof\" (Othello).",
     "enumeration": "6"
    },
    "solution": "OCULAR",
-   "annotationWithheld": {
-    "why": "Clue held as \"Be sure of 'it; give me\": cut short. It is a quotation from Othello ('give me the ocular proof') whose blank and remaining words are missing.",
-    "clue": "Be sure of 'it; give me",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Be sure of it; give me the —— proof\" (Othello)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Be sure of it; give me the —— proof\" (Othello)",
+       "at": 1,
+       "note": "a quotation with a word left out: Othello demands from Iago evidence he can see for himself"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a fill-in-the-blank from Shakespeare: in Act 3 Othello insists on visible evidence that his wife is unfaithful.",
+     "definitionFit": "The missing adjective means relating to the eye, so the evidence wanted is something seen."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -851,7 +872,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "TO. frisk hot madly without getting fit is to stick your: neck out!",
+    "text": "To frisk about madly without getting fit is to stick your neck out!",
     "enumeration": "3,3,2",
     "separators": [
      {
@@ -865,10 +886,56 @@
     ]
    },
    "solution": "ASKFORIT",
-   "annotationWithheld": {
-    "why": "Clue held as 'TO. frisk hot madly without getting fit is to stick your: neck out!': OCR-garbled. The anagram needs TO FRISK plus A, but no A is in the fodder as held, and 'hot' and 'without getting fit' have no job.",
-    "clue": "TO. frisk hot madly without getting fit is to stick your: neck out!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to stick your neck out",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "madly",
+       "at": 15,
+       "note": "madly means wildly, so the letters are thrown into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without getting",
+         "at": 21,
+         "note": "to go without something is to lack it, so some letters are left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "To frisk about",
+         "at": 0
+        },
+        {
+         "words": "fit",
+         "at": 37,
+         "gives": "BOUT",
+         "note": "a bout is an attack or spell of something, as a fit is"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Leaping about wildly when you are out of condition is a risky business.",
+     "walkthrough": "'Fit' looks like 'in good condition', but it is the noun, as in a fit of coughing.",
+     "definitionFit": "Both idioms mean to invite trouble by your own rash behaviour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fit"
+    }
    }
   },
   {

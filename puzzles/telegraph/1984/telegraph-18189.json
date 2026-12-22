@@ -53,7 +53,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -251,14 +252,49 @@
    },
    "length": 6,
    "clue": {
-    "text": "Table-linen copyright in B New York",
+    "text": "Table-linen copyright in New York",
     "enumeration": "6"
    },
    "solution": "NAPERY",
-   "annotationWithheld": {
-    "why": "Held as \"Table-linen copyright in B New York\": OCR is garbled; NAPERY needs an aper (copyist/copier) in NY, but \"copyright\" does not mean that and no scan shows the printed word",
-    "clue": "Table-linen copyright in B New York",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Table-linen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "New York",
+       "at": 25,
+       "gives": "NY"
+      },
+      {
+       "words": "copyright",
+       "at": 12,
+       "gives": "APER",
+       "note": "split the word in two: to copy is to ape, and R is the abbreviation for right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The legal rights to a tablecloth design are held in an American city.",
+     "walkthrough": "'Copyright' is one word in law, but two in the wordplay: cut it after 'copy'.",
+     "definitionFit": "It is a collective name for household cloths and serviettes used at meals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "copyright"
+    }
    }
   },
   {

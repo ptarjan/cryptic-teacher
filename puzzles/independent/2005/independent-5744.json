@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -829,15 +830,60 @@
    },
    "length": 6,
    "clue": {
-    "text": "Frivolous complaint",
+    "text": "Frivolous complaint forces inquiry, finally",
     "enumeration": "6",
     "countFrom": "grid"
    },
    "solution": "FLUFFY",
-   "annotationWithheld": {
-    "why": "Clue held as 'Frivolous complaint (6)': 'Frivolous' defines FLUFFY and 'complaint' gives FLU, but nothing gives the remaining FFY; the clue looks cut short in OCR and no source supplies the rest.",
-    "clue": "Frivolous complaint",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frivolous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "complaint",
+       "at": 10,
+       "gives": "FLU",
+       "note": "flu is an illness, and a complaint can be an ailment"
+      },
+      {
+       "words": "forces",
+       "at": 20,
+       "gives": "FF",
+       "note": "F is the physics symbol for force, so two of them make a plural"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 36,
+         "note": "finally points to the closing letter of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "inquiry",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trivial grievance eventually makes the authorities investigate.",
+     "walkthrough": "'Forces' reads as a verb here, but it is a plural noun from physics.",
+     "definitionFit": "Both can describe something light and lacking seriousness, such as a trivial piece of writing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "forces"
+    }
    }
   },
   {
@@ -849,14 +895,31 @@
    },
    "length": 8,
    "clue": {
-    "text": "Inclined to give way, not",
+    "text": "Inclined to give way, not 5",
     "enumeration": "8"
    },
    "solution": "YIELDING",
-   "annotationWithheld": {
-    "why": "Clue held as 'Inclined to give way, not (8)': it ends on 'not', apparently cut short in OCR, and no source gives the rest, so the wordplay cannot be recovered.",
-    "clue": "Inclined to give way, not",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inclined to give way",
+      "at": 0,
+      "meaning": "tending to submit or bend under pressure"
+     },
+     {
+      "text": "not 5",
+      "at": 22,
+      "meaning": "the answer to 5 Down is clued as 'producing little', so its opposite describes land that bears a good crop"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The number is a cross-reference to 5 Down, not a quantity; solve that and take its opposite.",
+     "definitionFit": "Someone submissive gives in, and productive land gives a harvest: two senses of the same verb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "5"
+    }
    }
   },
   {

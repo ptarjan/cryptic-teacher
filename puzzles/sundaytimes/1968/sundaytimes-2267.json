@@ -51,7 +51,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -63,14 +64,63 @@
    },
    "length": 11,
    "clue": {
-    "text": "Is not able (being dis-ar sorted) to be put into of symmetrical shape.",
+    "text": "Is not able (being distorted) to be put into symmetrical shape.",
     "enumeration": "11"
    },
    "solution": "RECTANGULAR",
-   "annotationWithheld": {
-    "why": "'Is not able (being dis-ar sorted) to be put into of symmetrical shape.' is garbled as held: 'dis-ar sorted' is broken and the word after 'put into' is lost, so 'symmetrical' would have to give REGULAR and also be the definition. There is no scan to read it from.",
-    "clue": "Is not able (being dis-ar sorted) to be put into of symmetrical shape.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shape",
+      "at": 57,
+      "note": "a noun, where the answer is an adjective saying what form a thing has"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to be put into",
+       "at": 30,
+       "note": "what is put into something goes inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "symmetrical",
+       "at": 45,
+       "gives": "REGULAR",
+       "note": "regular can mean even and symmetrical in form"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "being distorted",
+         "at": 13,
+         "note": "something distorted is twisted out of its proper form, so the letters change order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Is not able",
+         "at": 0,
+         "gives": "CANT",
+         "note": "can't means is not able"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A twisted object cannot be pressed into an even form.",
+     "walkthrough": "The definition is loose: the single word 'shape' stands for a description of one.",
+     "definitionFit": "The adjective describes a figure with four sides and four right angles, one kind of outline."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "distorted"
+    }
    }
   },
   {
@@ -707,14 +757,48 @@
    },
    "length": 7,
    "clue": {
-    "text": "With help, the: Criminal ne Investigation Department ad could become prophetic, on,",
+    "text": "With help, the Criminal Investigation Department could become prophetic.",
     "enumeration": "7"
    },
    "solution": "DELPHIC",
-   "annotationWithheld": {
-    "why": "'With help, the: Criminal ne Investigation Department ad could become prophetic, on,' has the stray words 'ne', 'ad' and 'on' run into it from a neighbouring column, and there is no scan to read the true clue from.",
-    "clue": "With help, the: Criminal ne Investigation Department ad could become prophetic, on,",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "prophetic",
+      "at": 62
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could become",
+       "at": 49,
+       "note": "could become says the letters may turn into something else when rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "help",
+       "at": 5
+      },
+      {
+       "words": "the Criminal Investigation Department",
+       "at": 11,
+       "gives": "CID",
+       "note": "CID is the abbreviation for this detective branch of the British police"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Given some assistance, detectives might start foreseeing crimes.",
+     "walkthrough": "The CID is the plain-clothes detective branch of a British police force.",
+     "definitionFit": "The adjective comes from the ancient Greek oracle, whose priestess foretold the future."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "help"
+    }
    }
   },
   {
