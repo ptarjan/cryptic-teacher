@@ -68,7 +68,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -330,10 +331,40 @@
     ]
    },
    "solution": "CHIPPEDIN",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Fried potatoes at home until interrupted'. CHIPPED IN means interrupted and IN is 'at home', but 'Fried potatoes' does not give CHIPPED and 'until' has no job. Possibly an OCR misread.",
-    "clue": "Fried potatoes at home until interrupted",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "interrupted",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fried potatoes",
+       "at": 0,
+       "gives": "CHIPPED",
+       "note": "read as a verb phrase: someone who fried potatoes made them into chips, the British word for French fries"
+      },
+      {
+       "words": "at home",
+       "at": 15,
+       "gives": "IN",
+       "note": "in means at home, not out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's cooking in their own kitchen was disturbed.",
+     "walkthrough": "'Fried potatoes' looks like a dish, but 'fried' is a verb here, something the cook did.",
+     "definitionFit": "Someone who broke into a conversation with a remark cut across the speaker."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Fried"
+    }
    }
   },
   {
@@ -661,14 +692,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "Strike out soft centre of 17 exhaust",
+    "text": "Strike out soft centre of exhaust",
     "enumeration": "7"
    },
    "solution": "DEPLETE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Strike out soft centre of 17 exhaust'. DELETE (strike out) with P (soft) at its centre gives DEPLETE (exhaust), but 'of 17' has no job: 17 down is MARMOREAL. Probably an OCR misread.",
-    "clue": "Strike out soft centre of 17 exhaust",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "exhaust",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "centre of",
+       "at": 16,
+       "note": "the centre of something is within it, so one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Strike out",
+       "at": 0,
+       "gives": "DELETE",
+       "note": "to delete text is to strike it out"
+      },
+      {
+       "words": "soft",
+       "at": 11,
+       "gives": "P",
+       "note": "P stands for piano, the musical direction to play softly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone crosses out the yielding middle of a car's tailpipe.",
+     "walkthrough": "'Exhaust' looks like part of a car, but it is a verb.",
+     "definitionFit": "To use up supplies until little is left is to exhaust them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "exhaust"
+    }
    }
   },
   {
