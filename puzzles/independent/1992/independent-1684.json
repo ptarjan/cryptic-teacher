@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -794,7 +795,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Told first woman to enter lines of of rain and mezzanine floor?",
+    "text": "Told first woman to enter lines of mezzanine floor?",
     "enumeration": "5-5",
     "separators": [
      {
@@ -804,10 +805,57 @@
     ]
    },
    "solution": "SPLITLEVEL",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Told first woman to enter lines of of rain and mezzanine floor?' The words 'of rain and' look run in from another column, and what the clue printed after 'lines' is not recoverable (SPLIT + EVE in L L).",
-    "clue": "Told first woman to enter lines of of rain and mezzanine floor?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of mezzanine floor",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Told",
+       "at": 0,
+       "gives": "SPLIT",
+       "note": "to split on someone is slang for to tell tales, so told means informed on them"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "to enter",
+         "at": 17,
+         "note": "to enter is to go in, so one piece is placed inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lines",
+         "at": 26,
+         "gives": "LL",
+         "note": "L is the abbreviation for line, so two lines give a pair"
+        },
+        {
+         "words": "first woman",
+         "at": 5,
+         "gives": "EVE",
+         "note": "in the Bible the first woman was Adam's wife"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman was instructed to be first to join the queues on an in-between storey.",
+     "walkthrough": "'Told first woman to enter' reads as an order given to her; 'told' stands alone, in the sense of having informed on someone.",
+     "definitionFit": "A mezzanine sits between two main storeys, so a building that has one has floors at staggered heights."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Told"
+    }
    }
   },
   {
@@ -1440,17 +1488,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "The foreign money that is the or-both their igin of Romance",
-    "enumeration": "5",
-    "asPrinted": [
-     "igin"
-    ]
+    "text": "The foreign money that is the origin of Romance",
+    "enumeration": "5"
    },
    "solution": "LATIN",
-   "annotationWithheld": {
-    "why": "Clue as held: 'The foreign money that is the or-both their igin of Romance'. The stray words 'both their' have run in from another column, splitting 'origin' (LA + TIN, defined as the origin of Romance).",
-    "clue": "The foreign money that is the or-both their igin of Romance",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that is the origin of Romance",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The foreign",
+       "at": 0,
+       "gives": "LA",
+       "note": "la is 'the' in French, Italian or Spanish"
+      },
+      {
+       "words": "money",
+       "at": 12,
+       "gives": "TIN",
+       "note": "tin is old British slang for cash"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cash from abroad is what starts a love affair.",
+     "walkthrough": "The capital letter matters: Romance here means the family of languages that includes French, Italian and Spanish.",
+     "definitionFit": "French, Italian, Spanish and the other Romance languages all descend from the speech of ancient Rome."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Romance"
+    }
    }
   },
   {

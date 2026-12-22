@@ -33,7 +33,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -450,13 +451,77 @@
    },
    "length": 6,
    "clue": {
-    "text": "Father has \"hon\" which is"
+    "text": "Father has \"hen,\" which is wrong; it must include \"cold tongue\""
    },
    "solution": "FRENCH",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Father has \"hon\" which is'. It looks cut short or misread: FR is father, and 'bon' (held as 'hon') would be a word that is French, but nothing gives ENCH.",
-    "clue": "Father has \"hon\" which is",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tongue",
+      "at": 56
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 7,
+       "note": "to have something is to hold it alongside, so the next piece follows on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Father",
+       "at": 0,
+       "gives": "FR",
+       "note": "Fr is the abbreviation for Father, as a priest's title"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "it must include",
+         "at": 34,
+         "note": "to include something is to take it in, so another piece goes inside"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "which is wrong",
+           "at": 18,
+           "note": "something wrong is out of order, so these letters need rearranging"
+          }
+         ],
+         "parts": [
+          {
+           "words": "hen",
+           "at": 12
+          }
+         ]
+        },
+        {
+         "words": "cold",
+         "at": 51,
+         "gives": "C",
+         "note": "C is the abbreviation for cold, as on a tap"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dad has been served chicken by mistake; his order should have come with cold meat.",
+     "walkthrough": "'Cold tongue' is an old-fashioned sandwich meat; split the phrase, and the tongue is one that people speak.",
+     "definitionFit": "A tongue is a language, and this one is spoken in Paris."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tongue"
+    }
    }
   },
   {

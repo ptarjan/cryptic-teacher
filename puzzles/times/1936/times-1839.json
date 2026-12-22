@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -804,14 +805,56 @@
    },
    "length": 4,
    "clue": {
-    "text": "They show an inane attachment to",
+    "text": "They show an inane attachment to 15",
     "enumeration": "4"
    },
    "solution": "DUNS",
-   "annotationWithheld": {
-    "why": "Clue as held: 'They show an inane attachment to'. It is cut short after 'to': probably the number of another light (15, which is this answer plus INANE), but no scan or reprint confirms it.",
-    "clue": "They show an inane attachment to",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "show an",
+       "at": 5,
+       "note": "what is shown joined on is to be taken away again, leaving the front of the longer word"
+      },
+      {
+       "text": "attachment to",
+       "at": 19,
+       "note": "an attachment is something fastened on, so unfasten it from the longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "15",
+       "at": 33,
+       "gives": "DUNSINANE",
+       "note": "the answer at 15 is the hill in Macbeth to which Birnam Wood comes"
+      },
+      {
+       "words": "inane",
+       "at": 13,
+       "gives": "INANE",
+       "note": "inane is taken straight from the clue as a run of letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people have a silly fondness for something.",
+     "walkthrough": "'Inane attachment' sounds like a foolish fondness; it is the word 'inane' itself, attached to this answer to make the place at 15.",
+     "definitionFit": "'They' says only that a plural is wanted: these are people who press for payment of debts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "attachment"
+    }
    }
   },
   {
@@ -865,14 +908,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "Not a popular race 15 in (, 0) it 2 in Germany take",
+    "text": "Not a popular race in Germany",
     "enumeration": "6"
    },
    "solution": "CHOSEN",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Not a popular race 15 in (, 0) it 2 in Germany take'. The OCR has mixed in stray figures and words, and no scan or reprint gives the printed wording.",
-    "clue": "Not a popular race 15 in (, 0) it 2 in Germany take",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a popular race in Germany",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a popular race in Germany",
+       "at": 0,
+       "note": "race suggests a sporting contest, but it means a people: the Jews, persecuted in Germany when this appeared in 1936"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Race' suggests a sporting event. It means the Jewish people, traditionally called God's elect; the clue appeared in January 1936, under the Nazi regime.",
+     "definitionFit": "In the Bible the Jews are the people picked out by God, and this adjective is the usual one for them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "race"
+    }
    }
   },
   {
