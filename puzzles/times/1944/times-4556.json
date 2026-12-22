@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -660,14 +661,48 @@
    },
    "length": 7,
    "clue": {
-    "text": "The rule is, it seems, that a unit should not be up to strength is the patron, strength",
+    "text": "The rule is, it seems, that a unit should not be up to strength",
     "enumeration": "7"
    },
    "solution": "REGIMEN",
-   "annotationWithheld": {
-    "why": "Clue as held: 'The rule is, it seems, that a unit should not be up to strength is the patron, strength'. The stray words 'is the patron, strength' ran in from another column; the clue should end at 'up to strength'.",
-    "clue": "The rule is, it seems, that a unit should not be up to strength is the patron, strength",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The rule",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "should not be up to strength",
+       "at": 35,
+       "note": "a unit below strength is short of its full number, so the word goes without its last letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a unit",
+       "at": 28,
+       "gives": "REGIMENT",
+       "note": "a regiment is a large army unit"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Army regulations appear to insist that units stay undermanned.",
+     "walkthrough": "'The rule is that' reads as one statement of army policy; cut it after 'rule', and the missing man is a missing letter.",
+     "definitionFit": "In its old sense this is a system of government; it also means a strict routine of diet or exercise."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "strength"
+    }
    }
   },
   {

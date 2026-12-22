@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -136,9 +137,9 @@
    },
    "solution": "MAHATMA",
    "annotationWithheld": {
-    "why": "Clue as held: 'Two mothers with butene hat between them' ('butene' is an OCR misread of 'but one'). The wordplay MA + HAT + MA uses the whole clue, and no word of it defines the answer",
+    "why": "The page scan reads 'Two mothers with but one hat between them. (7)'. Two MAs round HAT use the whole clue, and no word of it defines the answer.",
     "clue": "Two mothers with butene hat between them",
-    "recheck": "the page scan is now shown"
+    "answer": "MAHATMA"
    }
   },
   {
@@ -262,7 +263,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "A quick change of pressure may PRIZEWINNERS them.",
+    "text": "A quick change of pressure may confound them.",
     "enumeration": "7,8",
     "separators": [
      {
@@ -272,10 +273,33 @@
     ]
    },
    "solution": "WEATHERPROPHETS",
-   "annotationWithheld": {
-    "why": "Clue as held: 'A quick change of pressure may PRIZEWINNERS them.' The stray word PRIZEWINNERS, a heading from elsewhere on the page, stands where the clue's verb should be, and there is no page image to read the missing word from",
-    "clue": "A quick change of pressure may PRIZEWINNERS them.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A quick change of pressure may confound them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A quick change of pressure may confound them",
+       "at": 0,
+       "note": "the pressure is the reading on a barometer, and 'them' are people whose forecasts depend on it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sudden stress can throw some people into confusion.",
+     "walkthrough": "'Pressure' suggests stress at work; it is atmospheric pressure, and a sudden shift in it upsets the forecast.",
+     "definitionFit": "Forecasters rely on barometric readings, so a sudden swing can prove them wrong."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pressure"
+    }
    }
   },
   {
@@ -1070,14 +1094,43 @@
    },
    "length": 6,
    "clue": {
-    "text": "Swears like a fish down.",
+    "text": "Swears like a fish.",
     "enumeration": "6"
    },
    "solution": "WRASSE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Swears like a fish down.' The stray word 'down' looks like the heading of the Down clues run into the line; without it the answer is an anagram of 'Swears' defined by 'a fish', but no word is left that signals an anagram",
-    "clue": "Swears like a fish down.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a fish",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "like",
+       "at": 7,
+       "note": "like can mean 'in the manner of', so the letters are to be refashioned into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Swears",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody curses as coarsely as a sea creature.",
+     "walkthrough": "'Like' is a thin signal: the first word's letters are to be put in the likeness of the thing defined.",
+     "definitionFit": "It is a brightly coloured, thick-lipped sea creature found on rocky coasts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Swears"
+    }
    }
   }
  ]
