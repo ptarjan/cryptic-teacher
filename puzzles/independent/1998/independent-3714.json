@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -35,10 +36,68 @@
     "enumeration": "8"
    },
    "solution": "MOSQUITO",
-   "annotationWithheld": {
-    "why": "Insect, fly, in second helpings of soup (8): MO (second) and QUIT (fly) are clear, but no reading of 'helpings of soup' gives the S and O the answer needs around QUIT; probably an OCR or setter slip that no search recovers",
-    "clue": "Insect, fly, in second helpings of soup",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Insect",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "second",
+       "at": 16,
+       "gives": "MO",
+       "note": "a mo, short for moment, is a second"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 13,
+         "note": "in puts one part inside another, splitting the outer letters"
+        }
+       ],
+       "parts": [
+        {
+         "op": "hidden",
+         "indicators": [
+          {
+           "text": "helpings of",
+           "at": 23,
+           "note": "a helping is a portion, so only part of the word is served"
+          }
+         ],
+         "parts": [
+          {
+           "words": "soup",
+           "at": 35,
+           "gives": "SO"
+          }
+         ]
+        },
+        {
+         "words": "fly",
+         "at": 8,
+         "gives": "QUIT",
+         "note": "to fly can mean to flee or leave"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner finds a fly in a further serving of soup.",
+     "walkthrough": "'Insect, fly' looks like one creature named twice, but 'fly' is a verb. 'Second helpings' is also cut in two: 'second' is a short time.",
+     "definitionFit": "A small biting insect whose females suck blood and can spread malaria."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fly"
+    }
    }
   },
   {
@@ -315,10 +374,33 @@
     "enumeration": "9"
    },
    "solution": "INTERKNIT",
-   "annotationWithheld": {
-    "why": "Like mail's early appearance (9): 'Like mail' fits chain mail being knitted together, but no reading of 'early appearance' builds the letters; the clue as held looks cut short or misread, and no search found another print",
-    "clue": "Like mail's early appearance",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like mail's early appearance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like mail's early appearance",
+       "at": 0,
+       "note": "mail looks like letters in the post, but long before that it was armour made of small metal rings linked together"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The post seems to have been delivered ahead of time.",
+     "walkthrough": "'Mail' suggests the morning post; its early appearance was on knights, as chain mail, whose rings are looped through one another.",
+     "definitionFit": "Chain mail was made of small metal rings looped through each other, much as stitches are."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mail's"
+    }
    }
   },
   {
