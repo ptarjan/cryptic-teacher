@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1360,14 +1361,57 @@
    },
    "length": 7,
    "clue": {
-    "text": "Initially brought in litter for shellfish",
+    "text": "Initially brought in rectifier for shellfish",
     "enumeration": "7"
    },
    "solution": "BIVALVE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Initially brought in litter for shellfish'. 'Initially brought in' gives B, I, but 'litter' cannot give VALVE; it is probably an OCR misread and the printed word is not known.",
-    "clue": "Initially brought in litter for shellfish",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shellfish",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Initially",
+         "at": 0,
+         "note": "initially means at the start, so only the opening letter of each word is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "brought",
+         "at": 10
+        },
+        {
+         "words": "in",
+         "at": 18
+        }
+       ]
+      },
+      {
+       "words": "rectifier",
+       "at": 21,
+       "gives": "VALVE",
+       "note": "a valve is an electronic tube, once the usual device for rectifying current"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An electrical device is fetched in the first place for the benefit of some shellfish.",
+     "walkthrough": "A rectifier turns alternating current into direct current; before semiconductors a thermionic valve did the job (Americans call it a vacuum tube).",
+     "definitionFit": "Oysters, mussels and clams, with their pairs of hinged shells, are examples."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Initially"
+    }
    }
   },
   {

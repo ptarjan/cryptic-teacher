@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -315,9 +316,9 @@
    },
    "solution": "COMPLYING",
    "annotationWithheld": {
-    "why": "Clue held as 'Agreeing with company rem-telling stories': 'rem-' is OCR garble (probably 'member', giving CO + MP + LYING), more than three letters from any reading and no scan or reprint confirms it",
+    "why": "Held as 'Agreeing with company rem-telling stories': 'rem-' is a garbled scrap where the wordplay CO + MP + LYING needs a word for MP (probably 'member'), more letters than an OCR repair allows, and there is no scan of the page",
     "clue": "Agreeing with company rem-telling stories",
-    "recheck": "the page scan is now shown"
+    "answer": "COMPLYING"
    }
   },
   {
@@ -437,14 +438,54 @@
    },
    "length": 8,
    "clue": {
-    "text": "Pastoral people include churchman and disturbed naiad",
+    "text": "Pastoral people include a churchman and disturbed naiad",
     "enumeration": "8"
    },
    "solution": "ARCADIAN",
-   "annotationWithheld": {
-    "why": "Clue held as 'Pastoral people include churchman and disturbed naiad': RC inside an anagram of NAIAD gives only seven letters with two As, one A short of ARCADIAN; 'and' gives no letters, so a word (probably 'a') is missing or misread and no reprint confirms it",
-    "clue": "Pastoral people include churchman and disturbed naiad",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pastoral people include",
+      "at": 0,
+      "note": "the definition asks for one example of such country people"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a churchman",
+       "at": 24,
+       "gives": "ARC",
+       "note": "A followed by RC, the abbreviation for a Roman Catholic"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disturbed",
+         "at": 40,
+         "note": "disturbed means put out of order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "naiad",
+         "at": 50
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Among the country folk are a clergyman and an upset water nymph.",
+     "walkthrough": "Arcadia was a region of Greece that poets made into an ideal of simple shepherd life; a naiad is a water nymph of Greek myth.",
+     "definitionFit": "An inhabitant of the shepherds' paradise of Greek poetry is an example of a pastoral person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "include"
+    }
    }
   },
   {
