@@ -57,7 +57,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -226,10 +227,46 @@
     "enumeration": "6"
    },
    "solution": "CRATES",
-   "annotationWithheld": {
-    "why": "'A hundred on the rates just for a few outside boxes!': C + RATES gives the answer and 'boxes' defines it, but 'just for a few outside' has no job as definition, piece or indicator, and the text may be garbled",
-    "clue": "A hundred on the rates just for a few outside boxes!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a few outside boxes",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 10,
+       "note": "in a down answer, a piece on another sits above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A hundred",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred"
+      },
+      {
+       "words": "the rates",
+       "at": 13,
+       "gives": "RATES",
+       "note": "rates were the British local property tax, paid to the council"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A council adds a hundred to the local tax to pay for some outdoor boxes.",
+     "walkthrough": "Rates were Britain's local property tax, so 'a hundred on the rates' sounds like a tax rise. Only the last words define.",
+     "definitionFit": "These are the big outer cases in which goods are packed for transport."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
    }
   },
   {

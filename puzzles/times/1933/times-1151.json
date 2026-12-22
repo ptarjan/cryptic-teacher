@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -466,9 +467,36 @@
     "enumeration": "4"
    },
    "solution": "SKIT",
-   "annotationWithheld": {
-    "why": "'Lets leave skittles' as held: removing LETS from SKITTLES leaves SKIT, but no clue word is left to define it; the definition appears to be missing",
-    "clue": "Lets leave skittles"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "leave",
+       "at": 5,
+       "note": "leave means go away: one word's letters depart, in any order, and what stays behind is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "skittles",
+       "at": 11
+      },
+      {
+       "words": "Lets",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone suggests giving up a pub game of knocking down pins.",
+     "walkthrough": "No word here defines the answer, a short comic sketch. The four letters that go are jumbled in the longer word, which the clue does not say."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leave"
+    }
    }
   },
   {
@@ -617,7 +645,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Moved by those who believe in prohibition and paid by! those who (two words)",
+    "text": "Moved by those who believe in prohibition and paid by those who don't",
     "enumeration": "5,5",
     "separators": [
      {
@@ -627,10 +655,29 @@
     ]
    },
    "solution": "DRINKBILLS",
-   "annotationWithheld": {
-    "why": "'Moved by those who believe in prohibition and paid by! those who' as held is cut short after the second 'those who', so the second definition is incomplete",
-    "clue": "Moved by those who believe in prohibition and paid by! those who (two words)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Moved by those who believe in prohibition",
+      "at": 0,
+      "meaning": "to move is to propose in Parliament, so these are draft laws against alcohol"
+     },
+     {
+      "text": "paid by those who don't",
+      "at": 46,
+      "meaning": "people who don't believe in prohibition run up a tab at the bar and have to settle it"
+     }
+    ],
+    "explanation": {
+     "surface": "Two camps argue over banning alcohol, one stirred by feeling and the other paying.",
+     "walkthrough": "'Moved' suggests stirred emotions, but it is the parliamentary sense: a motion is moved. The same phrase then names what is owed at the bar.",
+     "definitionFit": "Temperance campaigners propose such laws in Parliament, while those who enjoy alcohol settle such accounts at the pub."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Moved"
+    }
    }
   },
   {
@@ -710,9 +757,48 @@
     "enumeration": "9"
    },
    "solution": "ALLEVIATE",
-   "annotationWithheld": {
-    "why": "'Muddle a tale about Levi' as held: an anagram of A TALE around LEVI gives the letters, but no clue word defines the answer (ease); the definition appears to be missing",
-    "clue": "Muddle a tale about Levi"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 14,
+       "note": "about can mean surrounding, so one part is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Muddle",
+         "at": 0,
+         "note": "to muddle things is to mix them up, so letters lose their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a tale",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "words": "Levi",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to garble a story concerning a man in the Bible.",
+     "walkthrough": "'A tale about Levi' sounds like a Bible story, but 'about' means surrounding. No word defines the answer, which means to ease."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
