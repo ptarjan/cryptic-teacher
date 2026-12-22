@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -776,14 +777,49 @@
    },
    "length": 9,
    "clue": {
-    "text": "A source of power, infer nation and inspiration used by King",
+    "text": "A source of power, information and inspiration used by King",
     "enumeration": "9"
    },
    "solution": "GENERATOR",
-   "annotationWithheld": {
-    "why": "'A source of power, infer nation and inspiration used by King' (9): no parse gives GENERATOR from these words; 'infer nation' looks garbled by OCR and no search found the clue as printed",
-    "clue": "A source of power, infer nation and inspiration used by King",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A source of power",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "information",
+       "at": 19,
+       "gives": "GEN",
+       "note": "gen is slang for information, originally from the RAF"
+      },
+      {
+       "words": "inspiration",
+       "at": 35,
+       "gives": "ERATO",
+       "note": "Erato was the Greek Muse of lyric poetry, so a source of inspiration to poets"
+      },
+      {
+       "words": "used by King",
+       "at": 47,
+       "gives": "R",
+       "note": "R is the abbreviation for Rex, Latin for king, and is the letter a king uses after his name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch draws strength from the facts and ideas he is given.",
+     "walkthrough": "'Inspiration' is a person here: the Muses were the goddesses who inspired poets and artists.",
+     "definitionFit": "The machine turns mechanical energy into electricity, so it supplies electrical power."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "inspiration"
+    }
    }
   },
   {

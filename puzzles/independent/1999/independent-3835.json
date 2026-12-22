@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -768,15 +769,65 @@
    },
    "length": 10,
    "clue": {
-    "text": "Woman scoundrel backed me, in charge of misconduct. remedial classes?",
+    "text": "Woman scoundrel backed me, in charge of remedial classes?",
     "enumeration": "10"
    },
    "solution": "UNACADEMIC",
-   "annotationWithheld": {
-    "why": "Held clue: 'Woman scoundrel backed me, in charge of misconduct. remedial classes?' The stray word 'misconduct.' has run in from another column and breaks the definition; UNA + CAD + EM + IC gives the answer, but the defining words as printed cannot be read and there is no scan.",
-    "clue": "Woman scoundrel backed me, in charge of misconduct. remedial classes?",
-    "answer": "UNACADEMIC",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of remedial classes?",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Woman",
+       "at": 0,
+       "gives": "UNA",
+       "note": "Una is a woman's name, as in Spenser's The Faerie Queene"
+      },
+      {
+       "words": "scoundrel",
+       "at": 6,
+       "gives": "CAD",
+       "note": "a cad is a dishonourable man"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backed",
+         "at": 16,
+         "note": "backed can mean turned to face the back, so the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "me",
+         "at": 23,
+         "gives": "ME"
+        }
+       ]
+      },
+      {
+       "words": "in charge",
+       "at": 27,
+       "gives": "IC"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A villain supported the speaker, who ran lessons for struggling pupils.",
+     "walkthrough": "'Backed me' reads as gave me support. The question mark admits that the definition is only a suggestion.",
+     "definitionFit": "Remedial classes help pupils who struggle with school subjects, so they are for those without a scholarly bent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "backed"
+    }
    }
   },
   {
@@ -1625,15 +1676,62 @@
    },
    "length": 6,
    "clue": {
-    "text": "Always having informaone's word",
+    "text": "Always having information, about to go back on one's word",
     "enumeration": "6"
    },
    "solution": "RENEGE",
-   "annotationWithheld": {
-    "why": "Held clue: 'Always having informaone's word'. Words are lost in the middle of 'informa...one's': probably 'information' with a reversal indicator (E'ER round GEN, turned back) and the start of a definition such as 'go back on one's word'. There is no scan to supply them.",
-    "clue": "Always having informaone's word",
-    "answer": "RENEGE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "go back on one's word",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 27,
+       "note": "about can mean facing the other way, as in about turn, so everything is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "having",
+         "at": 7,
+         "note": "having can mean holding, so one part contains another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Always",
+         "at": 0,
+         "gives": "EER",
+         "note": "e'er is the poetic short form of ever"
+        },
+        {
+         "words": "information",
+         "at": 14,
+         "gives": "GEN",
+         "note": "gen is slang for information"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone well informed is on the point of breaking a promise.",
+     "walkthrough": "'About to' looks like 'on the point of', but the two words do separate jobs.",
+     "definitionFit": "Someone who breaks a promise or backs out of an agreement does this on a deal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   }
  ]

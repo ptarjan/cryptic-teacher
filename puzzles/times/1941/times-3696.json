@@ -21,7 +21,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1229,14 +1230,52 @@
    },
    "length": 3,
    "clue": {
-    "text": "It's either the king or!",
+    "text": "It's either the king or I",
     "enumeration": "3"
    },
    "solution": "ROI",
-   "annotationWithheld": {
-    "why": "Clue as held: \"It's either the king or!\" The final '!' is probably a misread 'I' (letters of OR I rearranged, ROI being French for king), but no word signals an anagram.",
-    "clue": "It's either the king or!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the king",
+      "at": 12,
+      "note": "the word wanted is French, the title of a monarch of France"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "either",
+         "at": 5,
+         "note": "either can mean one way or the other, so the small word next to it may be taken the other way round"
+        }
+       ],
+       "parts": [
+        {
+         "words": "or",
+         "at": 21
+        }
+       ]
+      },
+      {
+       "words": "I",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Only two people could be meant: the monarch or the speaker.",
+     "walkthrough": "The clue never says that the answer is French. 'Either' is a very light signal, as was common in Times puzzles of the 1940s.",
+     "definitionFit": "French for king, as in Louis XIV's title of the Sun King, le Roi Soleil."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "either"
+    }
    }
   },
   {

@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -85,7 +86,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "al adult",
+    "text": "Ample robe clothing royal adult",
     "enumeration": "4-5",
     "separators": [
      {
@@ -95,10 +96,57 @@
     ]
    },
    "solution": "FULLGROWN",
-   "annotationWithheld": {
-    "why": "Clue held as 'al adult (4-5)': the start is cut off by OCR and no print or search gives the full wording",
-    "clue": "al adult",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "adult",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ample",
+       "at": 0,
+       "gives": "FULL",
+       "note": "full can mean ample, as in a full skirt"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "clothing",
+         "at": 11,
+         "note": "to clothe something is to cover it all round, so one part wraps another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "robe",
+         "at": 6,
+         "gives": "GOWN",
+         "note": "a gown is a long robe"
+        },
+        {
+         "words": "royal",
+         "at": 20,
+         "gives": "R",
+         "note": "R is the abbreviation for royal, as in RAF"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A generous garment covers a mature member of the monarch's family.",
+     "walkthrough": "'Clothing' looks like a noun beside 'robe', but it is a verb here, and 'royal adult' has to be split.",
+     "definitionFit": "Someone who has reached their complete height and maturity is no longer a child."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clothing"
+    }
    }
   },
   {
@@ -110,14 +158,57 @@
    },
    "length": 7,
    "clue": {
-    "text": "but not eastern",
+    "text": "Bridal material, baroque but not eastern",
     "enumeration": "7"
    },
    "solution": "MARITAL",
-   "annotationWithheld": {
-    "why": "Clue held as 'but not eastern (7)': the start is cut off by OCR and no print or search gives the full wording",
-    "clue": "but not eastern",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bridal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "baroque",
+       "at": 17,
+       "note": "baroque can mean irregular or bizarre, so the letters are put into an odd order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "but not",
+         "at": 25,
+         "note": "but not signals an exception, so something is left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "material",
+         "at": 7
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fabric for a wedding dress is ornate in style, though not oriental.",
+     "walkthrough": "'Bridal material' looks like satin or lace, but the two words must be separated.",
+     "definitionFit": "Both adjectives concern weddings and married life, as in a couple's vows."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "material"
+    }
    }
   },
   {
