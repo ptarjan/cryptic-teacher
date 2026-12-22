@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -523,10 +524,32 @@
     "enumeration": "5"
    },
    "solution": "HATTO",
-   "annotationWithheld": {
-    "why": "O that bishop ! (5): HATTO is an anagram of 'O that', but no clue word signals the anagram (only the '!'), so the parse needs an indicator the clue does not print",
-    "clue": "O that bishop !",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bishop",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "O that",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sighs in exasperation over a troublesome churchman.",
+     "walkthrough": "The bishop is one from German legend, whom Robert Southey made the subject of a ballad.",
+     "definitionFit": "He was the churchman of Mainz said to have been eaten by mice in his tower on the Rhine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "that"
+    }
    }
   },
   {

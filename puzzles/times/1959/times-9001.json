@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1168,10 +1169,33 @@
     "enumeration": "10"
    },
    "solution": "TREBUCHETS",
-   "annotationWithheld": {
-    "why": "'Butcher set for heaving stones': the letters of BUTCHER SET give the answer, but no clue word signals the anagram ('for' only joins the definition), so the parse has no indicator",
-    "clue": "Butcher set for heaving stones",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for heaving stones",
+      "at": 12,
+      "note": "describes the purpose of the things wanted, which are named by a plural noun"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Butcher set",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A meat trader is all ready to throw some rocks.",
+     "walkthrough": "'Set for' reads as 'ready for', but the two words belong to different halves of the clue.",
+     "definitionFit": "These were medieval siege engines, built to hurl rocks at castle walls."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
    }
   },
   {

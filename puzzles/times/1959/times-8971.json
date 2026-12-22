@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -529,9 +530,46 @@
     "enumeration": "5"
    },
    "solution": "OKAPI",
-   "annotationWithheld": {
-    "why": "\"It's quite in order to get one sort of jaw\": OK + A + PI (as in pi-jaw) builds the letters, but no word of the clue defines the animal",
-    "clue": "It's quite in order to get one sort of jaw"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to get",
+       "at": 20,
+       "note": "the first part acquires what comes next, so the pieces simply join up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It's quite in order",
+       "at": 0,
+       "gives": "OK",
+       "note": "if something is quite in order, it is fine: OK"
+      },
+      {
+       "words": "one",
+       "at": 27,
+       "gives": "A",
+       "note": "one can be the indefinite article, A"
+      },
+      {
+       "words": "sort of jaw",
+       "at": 31,
+       "gives": "PI",
+       "note": "'pi-jaw' is old school slang for a pious lecture, so PI is a sort of jaw"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is given permission to acquire a particular kind of jawbone.",
+     "walkthrough": "'Jaw' here is slang for a long talk, not the bone. No word of the clue describes the answer, an African animal related to the giraffe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "jaw"
+    }
    }
   },
   {
@@ -595,10 +633,32 @@
     "enumeration": "5"
    },
    "solution": "TACHE",
-   "annotationWithheld": {
-    "why": "\"In the clasp of a cheat\": the answer is an old word for a clasp, and its letters are those of CHEAT, but no word signals an anagram and the extra 'a' is unexplained",
-    "clue": "In the clasp of a cheat",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "clasp",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "cheat",
+       "at": 18,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is held tightly in the arms of a swindler.",
+     "walkthrough": "'Clasp' looks like an embrace, but it is a fastening. The answer is an old word, known from the Bible, where such things join the curtains of the tabernacle.",
+     "definitionFit": "This is an old name for a buckle, hook or similar fastening."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clasp"
+    }
    }
   },
   {
@@ -805,9 +865,32 @@
     "enumeration": "7"
    },
    "solution": "YEARNED",
-   "annotationWithheld": {
-    "why": "\"Any reed will do if straightened out\": an anagram of ANY REED gives the letters, but no word of the clue defines the answer ('longed')",
-    "clue": "Any reed will do if straightened out"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "will do if straightened out",
+       "at": 9,
+       "note": "something that is right once straightened out has its parts in the wrong order at present"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Any reed",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It does not matter which reed you choose, so long as you unbend it.",
+     "walkthrough": "No word of the clue describes the answer, which means longed for something. The Times still allowed clues made of wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "straightened"
+    }
    }
   },
   {
@@ -889,10 +972,33 @@
     "enumeration": "7"
    },
    "solution": "DENOTES",
-   "annotationWithheld": {
-    "why": "\"It shows that one has seen Dot\": an anagram of SEEN DOT gives the letters, but no clue word signals the rearrangement",
-    "clue": "It shows that one has seen Dot",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It shows that one has",
+      "at": 0,
+      "note": "to be read as a verb phrase, 'it shows', with the rest of the words leading on"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "seen Dot",
+       "at": 22,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is clear evidence that somebody has met a girl called Dot.",
+     "walkthrough": "'Dot' looks like a girl's name, short for Dorothy, but she is there only for her letters.",
+     "definitionFit": "If a sign does this, it indicates or stands for something, which is what 'it shows that' expresses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dot"
+    }
    }
   },
   {
@@ -1174,9 +1280,62 @@
     "enumeration": "6"
    },
    "solution": "EDICTS",
-   "annotationWithheld": {
-    "why": "\"Shake up dice at the turn of the street\": an anagram of DICE plus ST turned builds the letters, but no word of the clue defines the decrees",
-    "clue": "Shake up dice at the turn of the street"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 14,
+       "note": "one part is placed right beside the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Shake up",
+         "at": 0,
+         "note": "to shake things up is to jumble them, so the letters are mixed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dice",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "the turn of",
+         "at": 17,
+         "note": "a turn sends something back the other way, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the street",
+         "at": 29,
+         "gives": "ST",
+         "note": "ST is the usual abbreviation for street"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gamblers rattle their dice at a bend in the road.",
+     "walkthrough": "No word of the clue describes the answer, which means official decrees. The Times still allowed clues made of wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
    }
   }
  ]
