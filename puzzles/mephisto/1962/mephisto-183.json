@@ -35,10 +35,43 @@
   "check": "38 entries, 94 crossings, 0 conflicts, 5-down left blank (its definition is mid-clue)",
   "partial": [
    "5-down"
-  ]
+  ],
+  "looked": {
+   "1-down": {
+    "answer": "SPHRAGISTICS",
+    "sure": 98,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "ROTE",
+    "sure": 98,
+    "flag": false
+   },
+   "12-down": {
+    "answer": "CLIFF",
+    "sure": 98,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "TAIL",
+    "sure": 98,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "TREMA",
+    "sure": 96,
+    "flag": false
+   },
+   "33-across": {
+    "answer": "EASEL",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -50,14 +83,45 @@
    },
    "length": 5,
    "clue": {
-    "text": "Get an ed, but don't take too much of it back",
+    "text": "Get an edge, but don't take too much of it back!",
     "enumeration": "5"
    },
    "solution": "STROP",
-   "annotationWithheld": {
-    "why": "Held as \"Get an ed, but don't take too much of it back\": 'ed' is cut short (probably 'edge') and, with no scan, no reading of the remaining words accounts for every letter.",
-    "clue": "Get an ed, but don't take too much of it back",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get an edge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 43,
+       "note": "back means in the opposite direction, so what it points at is read from its end to its start"
+      }
+     ],
+     "parts": [
+      {
+       "words": "but don't take too much of it",
+       "at": 13,
+       "gives": "PORTS",
+       "note": "a warning against overdoing the drink: more than one glass of a strong fortified wine is ports"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to gain an advantage but not to claw back too much of it.",
+     "walkthrough": "The setter never names the drink: 'it' is a fortified wine, and 'too much' makes it plural. 'Edge' looks like an advantage, but it is the edge of a razor.",
+     "definitionFit": "To sharpen a razor on a leather strap is to get a keen edge on the blade."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "edge"
+    }
    }
   },
   {
@@ -371,14 +435,68 @@
    },
    "length": 4,
    "clue": {
-    "text": "There's' ' little credit getting the bird.",
+    "text": "There's little credit to an eleven, tho' one short, getting the bird.",
     "enumeration": "4"
    },
    "solution": "CRAX",
-   "annotationWithheld": {
-    "why": "Held as \"There's' ' little credit getting the bird\": the text between the stray quote marks is lost, and it is needed for the last two letters; there is no scan to supply it.",
-    "clue": "There's' ' little credit getting the bird.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the bird",
+      "at": 60
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "little credit",
+       "at": 8,
+       "gives": "CR",
+       "note": "little asks for the short form of credit, which is CR in bookkeeping"
+      },
+      {
+       "words": "an",
+       "at": 25,
+       "gives": "A",
+       "note": "an is the indefinite article, here in its other form, A"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "short",
+         "at": 45,
+         "note": "short means lacking something, so what is named beside it is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "eleven",
+         "at": 28,
+         "gives": "XI",
+         "note": "eleven is XI in Roman numerals, also the usual way to write a cricket or football side"
+        },
+        {
+         "words": "one",
+         "at": 41,
+         "gives": "I",
+         "note": "one is I in Roman numerals"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A team with a player missing earns scant praise and is jeered by the crowd.",
+     "walkthrough": "'Getting the bird' is British slang for being booed by an audience, which hides a plain definition: a real bird.",
+     "definitionFit": "Crax is the genus of the curassows, large turkey-like birds of Central and South America."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bird"
+    }
    }
   },
   {
