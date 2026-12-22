@@ -4,12 +4,14 @@
     pages_deploy.py ARTIFACT_ID TRIES
 
 What actions/deploy-pages does, up to TRIES times, with the clock on the sync.
-GitHub unpacks the site (50-100s at 5 GB), then syncs it, and it is the sync
-(syncing_files) that stalls. At this size one that works is quick: 90% of 141
-took 67s or less (2026-11-29, 4.95 GB), while a stalled one ends at some 5% per
-20s. So an attempt is given SYNC_LIMIT in the sync and then cancelled, where the
-action's one timeout for both phases cost six minutes a stall. If the site grows
-back past 7 GB, 90% took 146s: raise SYNC_LIMIT with it.
+GitHub unpacks the site (50-100s), then syncs it, and it is the sync
+(syncing_files) that stalls. So an attempt is given SYNC_LIMIT in the sync and
+then cancelled, where the action's one timeout for both phases waits it all out.
+
+SYNC_LIMIT must stay well above a slow sync that works, which grows with the
+site: at 4.95 GB 90% took 67s or less (2026-11-29); at 7.7 GB most take 62-113s,
+but on 2026-12-22 three deploys running took 146, 156 and 207s. A limit of 110s
+cut all eight attempts of each, and they took 40-57 minutes to go live.
 
 Exit 0 only when GitHub says a deployment succeeded, else 1. Run in a workflow
 step of a job with pages: write, id-token: write and the github-pages
@@ -23,8 +25,8 @@ import time
 import urllib.error
 import urllib.request
 
-SYNC_LIMIT = 110    # seconds in syncing_files
-LIMIT = 360         # seconds in all
+SYNC_LIMIT = 240    # seconds in syncing_files
+LIMIT = 420         # seconds in all
 POLL = 6
 SUCCEEDED = "succeed"
 FAILED = {"deployment_failed", "deployment_perms_error", "deployment_content_failed",

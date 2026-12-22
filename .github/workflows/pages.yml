@@ -516,9 +516,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python3 tools/wait_for_build.py "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
       # GitHub's deploy often stalls while a fresh attempt succeeds, so this makes up
-      # to eight, each cut soon after a working one would have ended
+      # to four, each cut once it is slower than any working one measured
       # (tools/pages_deploy.py). Then one by the action, left its full 600s: in case
-      # the script is what fails, or a stall that outlasts eight ends by itself. Only
+      # the script is what fails, or a stall that outlasts four ends by itself. Only
       # that one failing leaves the run red. The first step shows as a success even
       # when it gave up (continue-on-error): "Site is live" is the step that says a
       # deploy landed, and what the tools ask for.
@@ -529,7 +529,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           ARTIFACT: ${{ steps.uploaded.outputs.artifact-id }}
-        run: python3 tools/pages_deploy.py "$ARTIFACT" 8
+        run: python3 tools/pages_deploy.py "$ARTIFACT" 4
       - name: Deploy to Pages (last try)
         if: ${{ steps.deploy_1.outcome == 'failure' }}
         uses: actions/deploy-pages@v5
