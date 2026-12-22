@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -188,10 +189,35 @@
     ]
    },
    "solution": "SOSO",
-   "annotationWithheld": {
-    "why": "The page prints 'Double Latin backbone.' (2-2): OS, Latin for bone, reads SO backwards and doubled gives SO-SO, but 'back' is only part of the word 'backbone', so no whole clue word signals the reversal",
-    "clue": "Double Latin backbone.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "repeat",
+     "indicators": [
+      {
+       "text": "Double",
+       "at": 0,
+       "note": "double means the piece is written twice"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Latin backbone",
+       "at": 7,
+       "gives": "SO",
+       "note": "the Latin for bone is OS, and a 'back' bone is that word written backwards"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Roman has two spines.",
+     "walkthrough": "'Backbone' has to be split into 'back' and 'bone', the first half telling you which way to write the Latin word. No word defines the answer, which means middling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "backbone"
+    }
    }
   },
   {

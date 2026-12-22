@@ -57,7 +57,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -885,13 +886,54 @@
    },
    "length": 7,
    "clue": {
-    "text": "It's out of order in"
+    "text": "It's out of order in the fashion."
    },
    "solution": "MODISTE",
-   "annotationWithheld": {
-    "why": "Clue as held is cut short: \"It's out of order in\". The missing words \"the fashion\" (MODE, holding an anagram of ITS) have run into 20-down's clue.",
-    "clue": "It's out of order in",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in means one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the fashion",
+       "at": 21,
+       "gives": "MODE",
+       "note": "mode is a word for the current fashion"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out of order",
+         "at": 5,
+         "note": "letters that are out of order have been put into a different sequence"
+        }
+       ],
+       "parts": [
+        {
+         "words": "It's",
+         "at": 0,
+         "note": "the letters of this word are used, without the apostrophe"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being broken is all the rage.",
+     "walkthrough": "No word stands apart as a definition, though 'the fashion' gives a nudge: the answer is a dressmaker or milliner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
    }
   },
   {
@@ -981,13 +1023,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "Golfing hair style, the fashion."
+    "text": "Golfing hair style."
    },
    "solution": "BRAID",
-   "annotationWithheld": {
-    "why": "Clue as held is \"Golfing hair style, the fashion.\" The words \"the fashion\" are stray, the tail of 18-down's clue run in by the column.",
-    "clue": "Golfing hair style, the fashion.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Golfing hair style",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Golfing hair style",
+       "at": 0,
+       "note": "a way of plaiting the hair which is also the surname of James, a Scottish golfer who won the Open Championship five times"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A haircut to be worn on the links.",
+     "walkthrough": "There is no special hairdo for golf. The first word points to a surname: James, five times Open champion between 1901 and 1910 and later a designer of courses.",
+     "definitionFit": "A plait is a way of wearing the hair, and the same word is the surname of a famous player."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Golfing"
+    }
    }
   },
   {

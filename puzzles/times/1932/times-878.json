@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -505,10 +506,59 @@
     "countFrom": "grid"
    },
    "solution": "ANTACID",
-   "annotationWithheld": {
-    "why": "'One cat going up and about.' (7) for ANTACID: AN + rev(CAT) gives ANTAC, but nothing in the clue as held supplies ID or a definition; the clue looks cut short in the OCR.",
-    "clue": "One cat going up and about.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 21,
+       "note": "about means surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "and",
+       "at": 17
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "going up",
+         "at": 8,
+         "note": "in a down entry going up means the letters are written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "One",
+           "at": 0,
+           "gives": "I",
+           "note": "I is the Roman numeral for one"
+          },
+          {
+           "words": "cat",
+           "at": 4
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pet is out of bed and busy.",
+     "walkthrough": "'Up and about' reads as one phrase, but 'up' and 'about' are separate instructions and 'and' is letters. Nothing defines the answer, a remedy for indigestion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "and"
+    }
    }
   },
   {

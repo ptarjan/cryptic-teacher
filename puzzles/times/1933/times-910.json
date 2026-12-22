@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1342,10 +1343,41 @@
     "text": "Post-War guardians."
    },
    "solution": "DRESSES",
-   "annotationWithheld": {
-    "why": "Clue held as 'Post-War guardians.' for DRESSES: no parse found linking guardians to the answer; possibly OCR damage, and no reprint located.",
-    "clue": "Post-War guardians.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Post",
+       "at": 0,
+       "note": "post means after, so what is wanted is the part that comes after the piece named"
+      }
+     ],
+     "parts": [
+      {
+       "words": "guardians",
+       "at": 9,
+       "gives": "WARDRESSES",
+       "note": "wardresses are women who guard prisoners"
+      },
+      {
+       "words": "War",
+       "at": 5,
+       "gives": "WAR",
+       "note": "these three letters are the opening of the longer word, and they are set aside"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sentries keep the peace once the fighting has ended.",
+     "walkthrough": "'Post-War' looks like a date, the years after 1918. Read it as an instruction about spelling: what follows 'war' in a word for female prison guards."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Post"
+    }
    }
   }
  ]

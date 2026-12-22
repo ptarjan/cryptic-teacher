@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -182,15 +183,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "All rust is core-monial.",
+    "text": "All rust is ceremonial.",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "LUSTRAL",
-   "annotationWithheld": {
-    "why": "'All rust is core-monial.' (7) LUSTRAL: ALL RUST is the anagram fodder and 'core-monial' an OCR form of 'ceremonial', but no clue word signals the anagram ('is' is a link), so the parse has no indicator.",
-    "clue": "All rust is core-monial.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ceremonial",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "All rust",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Every bit of corrosion is part of a solemn rite.",
+     "walkthrough": "The clue prints no signal for the rearrangement, so the letter count of the opening two words is the hint.",
+     "definitionFit": "The adjective describes rites of purification, such as those of ancient Rome."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rust"
+    }
    }
   },
   {
@@ -379,9 +402,32 @@
     "countFrom": "grid"
    },
    "solution": "JACOBEANSTYLE",
-   "annotationWithheld": {
-    "why": "'Janet's boy Alec (anag two words.)' (13) JACOBEAN STYLE: the letters of JANETS BOY ALEC give the answer, but the clue as held has no definition, so the definition appears cut from the print.",
-    "clue": "Janet's boy Alec (anag two words.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag two words",
+       "at": 18,
+       "note": "anag. is short for anagram, a plain instruction to rearrange the letters, here into a phrase of two words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Janet's boy Alec",
+       "at": 0,
+       "note": "all thirteen letters are used, without the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Janet has a son called Alec.",
+     "walkthrough": "Old Times puzzles sometimes gave only the letters and the label, with no definition. The answer is the look of furniture and buildings from the reign of James I."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -663,10 +709,51 @@
     "countFrom": "grid"
    },
    "solution": "TRIREME",
-   "annotationWithheld": {
-    "why": "'An engineer in the disorder of Merit.' (7) TRIREME: RE inside an anagram of MERIT gives the letters, but the clue as held has no definition, so it appears cut short in the print.",
-    "clue": "An engineer in the disorder of Merit.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in means one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "the disorder of",
+         "at": 15,
+         "note": "disorder is a lack of arrangement, so letters are to be mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Merit",
+         "at": 31
+        }
+       ]
+      },
+      {
+       "words": "An engineer",
+       "at": 0,
+       "gives": "RE",
+       "note": "RE stands for Royal Engineers, a corps of the British Army"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bridge-builder has been given a chaotic sort of honour.",
+     "walkthrough": "The Order of Merit is a British honour, which 'disorder' turns upside down. Nothing defines the answer, an ancient galley with three banks of oars."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "disorder"
+    }
    }
   },
   {
@@ -773,9 +860,30 @@
     "countFrom": "grid"
    },
    "solution": "ANDANTE",
-   "annotationWithheld": {
-    "why": "'And before.' (7) ANDANTE: AND plus ANTE (Latin for 'before') gives the letters, but the clue as held has no definition, so no word defines the musical tempo.",
-    "clue": "And before."
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "And",
+       "at": 0
+      },
+      {
+       "words": "before",
+       "at": 4,
+       "gives": "ANTE",
+       "note": "ante is the Latin for before, as in 'ante meridiem'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is interrupted while talking about an earlier time.",
+     "walkthrough": "No word defines the answer, a musical direction for a moderately slow pace."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {

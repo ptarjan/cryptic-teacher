@@ -73,7 +73,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -960,15 +961,43 @@
    },
    "length": 4,
    "clue": {
-    "text": "Manx ermine. 21 ing. 24 25 27 in another.",
+    "text": "Manx ermine.",
     "enumeration": "4",
     "countFrom": "grid"
    },
    "solution": "STOA",
-   "annotationWithheld": {
-    "why": "Held as 'Manx ermine. 21 ing. 24 25 27 in another.': 'Manx ermine' gives STOA(t), but the rest is OCR debris from other clues and grid numbers, too much to repair without the page.",
-    "clue": "Manx ermine. 21 ing. 24 25 27 in another.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Manx",
+       "at": 0,
+       "note": "a Manx cat has no tail, so the word in question loses its last letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ermine",
+       "at": 5,
+       "gives": "STOAT",
+       "note": "ermine is the name for a stoat, above all in its white winter coat"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A white fur from the Isle of Man.",
+     "walkthrough": "Nothing here defines the answer, a covered walk or portico in ancient Greece. Manx cats come from the Isle of Man and are born tailless."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Manx"
+    }
    }
   },
   {
@@ -1061,14 +1090,54 @@
    },
    "length": 7,
    "clue": {
-    "text": "Part of Salvador has been annexed by another American republic, cut short in Wales.",
+    "text": "Part of Salvador has been annexed by another American republic.",
     "enumeration": "7"
    },
    "solution": "PERUSAL",
-   "annotationWithheld": {
-    "why": "Held as 'Part of Salvador has been annexed by another American republic, cut short in Wales.': SAL on PERU is the wordplay, but the tail was copied from 26 across and the words defining PERUSAL are missing.",
-    "clue": "Part of Salvador has been annexed by another American republic, cut short in Wales.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "has been annexed by",
+       "at": 17,
+       "note": "to be annexed is to be joined on, so one piece is attached to the end of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "another American republic",
+       "at": 37,
+       "gives": "PERU",
+       "note": "Peru is a republic in South America"
+      },
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "Part of",
+         "at": 0,
+         "note": "only a portion of the word is wanted, a run of letters lying inside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Salvador",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One Latin American country has seized some of its neighbour's territory.",
+     "walkthrough": "It reads like a news report of a border grab, and no word defines the answer, a careful reading."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "annexed"
+    }
    }
   },
   {
