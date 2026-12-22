@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -622,14 +623,50 @@
    },
    "length": 9,
    "clue": {
-    "text": "Project encompassed by the ago Franco-German European approx",
+    "text": "Project encompassed by the Franco-German European",
     "enumeration": "9"
    },
    "solution": "LAPLANDER",
-   "annotationWithheld": {
-    "why": "Held as 'Project encompassed by the ago Franco-German European approx (9)': the parse is PLAN inside LA + DER (French and German for 'the'), but 'ago' and 'approx' are OCR debris the parse cannot place and no print of the true clue was found.",
-    "clue": "Project encompassed by the ago Franco-German European approx",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "European",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "encompassed by",
+       "at": 8,
+       "note": "to be encompassed is to be surrounded, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Franco-German",
+       "at": 23,
+       "gives": "LADER",
+       "note": "la is French for 'the' and der is German for 'the', set side by side"
+      },
+      {
+       "words": "Project",
+       "at": 0,
+       "gives": "PLAN",
+       "note": "a project is a plan"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "France and Germany include a scheme in their joint European work.",
+     "walkthrough": "'Franco-German' looks like an alliance, but it asks for the word 'the' once in each language.",
+     "definitionFit": "This person comes from the far north of Scandinavia, so is one example of a European."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "the"
+    }
    }
   },
   {
