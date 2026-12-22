@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -218,9 +219,40 @@
     "enumeration": "8"
    },
    "solution": "AMICABLE",
-   "annotationWithheld": {
-    "why": "Wire to a friend in France: AMI + CABLE builds the answer, but no clue word defines it (no sense of friendly), so there is no definition to annotate",
-    "clue": "Wire to a friend in France"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 5,
+       "note": "to says one part is joined on to another, which here comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a friend in France",
+       "at": 8,
+       "gives": "AMI",
+       "note": "ami is the French word for a male friend"
+      },
+      {
+       "words": "Wire",
+       "at": 0,
+       "gives": "CABLE",
+       "note": "a cable is a telegram, or to send one, as a wire is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sends a telegram to a pal across the Channel.",
+     "walkthrough": "No word of the clue defines the answer: the setter gave only its parts, as old Times puzzles sometimes did."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wire"
+    }
    }
   },
   {
@@ -318,9 +350,40 @@
     "enumeration": "6"
    },
    "solution": "BEHEST",
-   "annotationWithheld": {
-    "why": "He is in superlative circumstances: HE inside BEST builds the answer, but no clue word defines a command, so there is no definition",
-    "clue": "He is in superlative circumstances"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is in",
+       "at": 3,
+       "note": "to be in something is to have it on both sides, so one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "superlative circumstances",
+       "at": 9,
+       "gives": "BEST",
+       "note": "best is the superlative form of good"
+      },
+      {
+       "words": "He",
+       "at": 0,
+       "gives": "HE",
+       "note": "the pronoun is used just as it is printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is enjoying a wonderfully comfortable life.",
+     "walkthrough": "'Superlative' is meant as a grammarian means it. No word of the clue defines the answer; only its parts are given."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "superlative"
+    }
    }
   },
   {
@@ -401,9 +464,53 @@
     ]
    },
    "solution": "STRAWHAT",
-   "annotationWithheld": {
-    "why": "Art's retreating and what follows ?: STRA (ARTS backwards) + WHAT builds the answer, but no clue word defines the summer hat, so there is no definition",
-    "clue": "Art's retreating and what follows ?"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 17,
+       "note": "and simply adds the next part to the one already made"
+      },
+      {
+       "text": "follows",
+       "at": 26,
+       "note": "to follow is to come next, so this part takes the later place"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "retreating",
+         "at": 6,
+         "note": "to retreat is to go back the way one came, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Art's",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "what",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Painting is in decline, and someone wonders what will come after it.",
+     "walkthrough": "'What' looks like a question, but it is the very word to write down. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "what"
+    }
    }
   },
   {
@@ -611,10 +718,32 @@
     "enumeration": "8"
    },
    "solution": "PUNITIVE",
-   "annotationWithheld": {
-    "why": "Invite up intent on chastisement: INVITE UP rearranged gives the answer, but no clue word signals the rearrangement except 'up', which is also fodder",
-    "clue": "Invite up intent on chastisement",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "intent on chastisement",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Invite up",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked upstairs by a person who means to give them a beating.",
+     "walkthrough": "'Up' looks like a reversal signal in a down clue, but it is needed for its two letters.",
+     "definitionFit": "Measures of this kind are meant to inflict a penalty, as damages awarded to make an example do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -888,9 +1017,40 @@
     "enumeration": "6"
    },
    "solution": "DOMINO",
-   "annotationWithheld": {
-    "why": "Canada fails to get in: DOMINION less IN builds the answer, but no clue word defines the tile or the mask, so there is no definition",
-    "clue": "Canada fails to get in"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "fails to get",
+       "at": 7,
+       "note": "to fail to get something is to go without it, so letters are missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Canada",
+       "at": 0,
+       "gives": "DOMINION",
+       "note": "Canada was styled a Dominion of the British Empire from 1867"
+      },
+      {
+       "words": "in",
+       "at": 20,
+       "gives": "IN",
+       "note": "the short word is used just as it is printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A country is refused entry to some club or competition.",
+     "walkthrough": "The two lost letters do not stand side by side. No word of the clue defines the answer; only its parts are given."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -788,10 +789,31 @@
     "enumeration": "6"
    },
    "solution": "LOITER",
-   "annotationWithheld": {
-    "why": "'Stay, toiler': LOITER is an anagram of 'toiler' but no clue word signals an anagram, so the wordplay has no indicator",
-    "clue": "Stay, toiler",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stay",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "toiler",
+       "at": 6,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worker is asked not to leave.",
+     "walkthrough": "The comma separates the definition from the letters, though it looks like the pause in speaking to someone.",
+     "definitionFit": "To hang about in one place without purpose is to remain there longer than needed."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -940,13 +962,45 @@
    },
    "length": 7,
    "clue": {
-    "text": "Copper, is John. Anderson in.?",
+    "text": "Copper, is John Anderson in ?",
     "enumeration": "7"
    },
    "solution": "DISJOIN",
-   "annotationWithheld": {
-    "why": "'Copper, is John. Anderson in.?': D + IS + JO ('John Anderson, my jo') + IN gives the letters, but no clue word defines DISJOIN",
-    "clue": "Copper, is John. Anderson in.?"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Copper",
+       "at": 0,
+       "gives": "D",
+       "note": "D stood for a penny, a copper coin, in Britain's old money (from the Latin denarius)"
+      },
+      {
+       "words": "is",
+       "at": 8
+      },
+      {
+       "words": "John Anderson",
+       "at": 11,
+       "gives": "JO",
+       "note": "in the poem by Robert Burns he is 'John Anderson, my jo'; jo is Scots for sweetheart"
+      },
+      {
+       "words": "in",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A caller asks a policeman whether a certain man is at home.",
+     "walkthrough": "The copper is a coin, not a policeman, and the man comes from Burns's poem. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Copper"
+    }
    }
   },
   {

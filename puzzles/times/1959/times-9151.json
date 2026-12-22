@@ -58,7 +58,8 @@
   ]
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -74,9 +75,40 @@
     "enumeration": "6"
    },
    "solution": "RELIED",
-   "annotationWithheld": {
-    "why": "Clue held as 'Fib and get in the red': LIE inside RED gives the letters, but no clue word defines RELIED (trusted, depended).",
-    "clue": "Fib and get in the red"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "and get in",
+       "at": 4,
+       "note": "to get in is to go inside, so one part enters another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the red",
+       "at": 15,
+       "gives": "RED",
+       "note": "the colour is used just as it is printed"
+      },
+      {
+       "words": "Fib",
+       "at": 0,
+       "gives": "LIE",
+       "note": "a fib is a small untruth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tells untruths and runs up an overdraft.",
+     "walkthrough": "'In the red' reads as being in debt, but the colour is only a container. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "red"
+    }
    }
   },
   {
@@ -92,9 +124,63 @@
     "enumeration": "8"
    },
    "solution": "REVOLVER",
-   "annotationWithheld": {
-    "why": "Clue held as 'Look up ! two parsons meeting it': REV, LO reversed and REV reversed give the letters, but no clue word defines REVOLVER ('it' does not).",
-    "clue": "Look up ! two parsons meeting it"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "two parsons",
+       "at": 10,
+       "gives": "REV",
+       "note": "Rev is short for Reverend, the title of a parson; this is the first of the pair"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 5,
+         "note": "in a down entry, going up means the letters climb the grid instead of descending"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Look",
+         "at": 0,
+         "gives": "LO",
+         "note": "lo is an old word meaning look or behold"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "meeting it",
+         "at": 22,
+         "note": "one who meets you comes from the opposite direction, so this part runs the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "two parsons",
+         "at": 10,
+         "gives": "REV",
+         "note": "Rev, for Reverend, is the title of the second parson too"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is told to raise their eyes as a pair of clergymen approach.",
+     "walkthrough": "The parsons come from opposite ends, one going down the grid and one up. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "meeting"
+    }
    }
   },
   {
@@ -139,7 +225,6 @@
      "definitionFit": "Women's underclothes and nightwear are sold under this French-derived name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Tarry"
     }
@@ -158,9 +243,32 @@
     "enumeration": "8"
    },
    "solution": "ENAMOURS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Our name's changed': OUR NAMES is an anagram of the answer, but no clue word defines ENAMOURS (charms, captivates).",
-    "clue": "Our name's changed"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changed",
+       "at": 11,
+       "note": "something changed is no longer as it was, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Our name's",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A family or firm announces that it is now called something else.",
+     "walkthrough": "The apostrophe is ignored and the S counts. No word of the clue defines the answer; only the letters are given."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "changed"
+    }
    }
   },
   {
@@ -212,7 +320,6 @@
      "definitionFit": "The phrase is old slang for criminals dressed as gentry, a flashy gang of thieves."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -261,7 +368,6 @@
      "definitionFit": "Australian English uses this name for a violent tropical storm or dust whirlwind."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Bills"
@@ -299,7 +405,6 @@
      "definitionFit": "A lounger or idler, and also playfully a person after a loaf of bread."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -367,7 +472,6 @@
      "definitionFit": "In South Africa maize is called by this word, from Afrikaans milie."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Lamb"
     }
@@ -382,13 +486,44 @@
    },
    "length": 6,
    "clue": {
-    "text": "One 'of those parsons again, in a wager",
+    "text": "One of those parsons again, in a wager",
     "enumeration": "6"
    },
    "solution": "BREVET",
-   "annotationWithheld": {
-    "why": "Clue held as 'One 'of those parsons again, in a wager': REV inside BET gives the letters, but no clue word defines BREVET.",
-    "clue": "One 'of those parsons again, in a wager"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "in puts one part within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a wager",
+       "at": 31,
+       "gives": "BET",
+       "note": "a bet is a wager"
+      },
+      {
+       "words": "One of those parsons again",
+       "at": 0,
+       "gives": "REV",
+       "note": "Rev is short for Reverend, a parson's title; 'again' points to 1 down, which has two parsons"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman has once more got himself involved in gambling.",
+     "walkthrough": "'Those parsons' refers back to the pair in the clue to 1 down. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -404,9 +539,52 @@
     "enumeration": "6"
    },
    "solution": "VANDAL",
-   "annotationWithheld": {
-    "why": "Clue held as 'Boy goes back to the beginning': VAN (front) plus LAD reversed gives the letters, but no clue word defines VANDAL.",
-    "clue": "Boy goes back to the beginning"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 14,
+       "note": "to joins one part on to the end of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the beginning",
+       "at": 17,
+       "gives": "VAN",
+       "note": "the van is the front or leading part, short for vanguard"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "goes back",
+         "at": 4,
+         "note": "going back means travelling in reverse, so the letters are read from the end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Boy",
+         "at": 0,
+         "gives": "LAD",
+         "note": "a lad is a boy"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A youngster returns to where they started.",
+     "walkthrough": "'Goes back to the beginning' sounds like one phrase; cut it after 'back'. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "beginning"
+    }
    }
   },
   {
@@ -445,7 +623,6 @@
      "definitionFit": "A daisy-like plant of the genus Pulicaria, named for its supposed power over insect pests."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -493,7 +670,6 @@
      "definitionFit": "The idiom means keep a low profile, stay hidden; here it is taken literally as sleeping underground."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -546,7 +722,6 @@
      "definitionFit": "A region lying on both banks of a large river is a well-watered district."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "seed"
     }
@@ -595,7 +770,6 @@
      "definitionFit": "An aphorism is a short wise maxim, so this adjective describes speech full of terse maxims."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Choir"
     }
@@ -614,10 +788,33 @@
     "enumeration": "10"
    },
    "solution": "EPIGRAPHIC",
-   "annotationWithheld": {
-    "why": "Clue held as 'Pig, I preach like a citation': PIG I PREACH is an anagram of the answer, but no clue word signals the anagram.",
-    "clue": "Pig, I preach like a citation",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like a citation",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Pig, I preach",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody tells a pig that their sermons sound like quotations.",
+     "walkthrough": "'Like' does not compare the preaching to anything: it makes the definition an adjective.",
+     "definitionFit": "The adjective describes a short inscription or a quotation set at the head of a book."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "like"
+    }
    }
   },
   {
@@ -662,7 +859,6 @@
      "definitionFit": "The phrasal verb means hand over money, which is a way of making someone richer."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "enrich"
@@ -737,7 +933,6 @@
      "definitionFit": "Punitive measures are harsh and intended as punishment, as a stern judge's are."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "stern"
     }
@@ -779,7 +974,6 @@
      "definitionFit": "Navigational instruments for measuring the angle of a heavenly body above the horizon."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "triangle"
@@ -829,7 +1023,6 @@
      "definitionFit": "A miniature house for a child's figures is no real lodging, so no tenancy law applies."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "immune"
@@ -849,9 +1042,28 @@
     "enumeration": "6"
    },
    "solution": "IMPAIR",
-   "annotationWithheld": {
-    "why": "Clue held as 'Twain am I, but not Mark': I'M plus PAIR (twain) gives the letters, but no clue word defines IMPAIR; 'Mark' only rules out Mark Twain.",
-    "clue": "Twain am I, but not Mark"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IM PAIR",
+     "parts": [
+      {
+       "words": "Twain am I, but not Mark",
+       "at": 0,
+       "note": "twain is an old word for two, so the speaker claims to be a couple; the rest rules out the author Mark Twain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speaker shares the surname of the author of Huckleberry Finn but is somebody else.",
+     "walkthrough": "Mark Twain is mentioned only to be dismissed: 'twain' has its old meaning of two. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Twain"
+    }
    }
   },
   {
@@ -890,7 +1102,6 @@
      "definitionFit": "A woman counsellor, named after the nymph who advised Numa, pictured advising a driver."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -951,7 +1162,6 @@
      "definitionFit": "A 14th-century moated castle in East Sussex, England, is the specific castle meant."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Peep"
     }
@@ -988,7 +1198,6 @@
      "definitionFit": "The word names a blossoming shrub and also the street in Louis Golding's novel of that title."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1029,7 +1238,6 @@
      "definitionFit": "The missing word is a lament or mournful complaint, which fits the merfolk calling in vain."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1076,7 +1284,6 @@
      "definitionFit": "Transport of goods or people by aircraft, read as elevators up into the sky."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "skyscrapers"
@@ -1133,7 +1340,6 @@
      "definitionFit": "A morion is a brimless-peaked metal helmet of the 16th century, worn by Spanish soldiers."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "heavenly"
     }
@@ -1175,7 +1381,6 @@
      "definitionFit": "Rearmouse (or reremouse) is an archaic name for a bat; the plural is formed like the small rodent's."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Tail-enders"
@@ -1224,7 +1429,6 @@
      "definitionFit": "The Greek capital is an example of a city, ancient and modern."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -623,9 +624,30 @@
     "enumeration": "10"
    },
    "solution": "SCARECROWS",
-   "annotationWithheld": {
-    "why": "Clue as held is 'Soccer wars (anag.)': anagram fodder only, with no definition.",
-    "clue": "Soccer wars (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "anag. is the usual short form of anagram, telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Soccer wars",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "No word of the clue defines the answer: the setter gave only the letters and a label."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -763,9 +785,43 @@
     "enumeration": "8"
    },
    "solution": "ESOTERIC",
-   "annotationWithheld": {
-    "why": "Clue as held is 'Toes change little by little': TOES anagram plus ERIC (Farrar's 'Eric, or Little by Little') gives the letters, but no word defines the answer.",
-    "clue": "Toes change little by little"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "change",
+         "at": 5,
+         "note": "to change is to become different, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Toes",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "little by little",
+       "at": 12,
+       "gives": "ERIC",
+       "note": "'Eric, or, Little by Little' is a Victorian school story by F. W. Farrar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's feet gradually alter their shape.",
+     "walkthrough": "'Little by little' is not 'gradually' but the second half of the title of Dean Farrar's 1858 school story. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "little"
+    }
    }
   },
   {
@@ -781,9 +837,32 @@
     "enumeration": "10"
    },
    "solution": "PROSCRIBES",
-   "annotationWithheld": {
-    "why": "Clue as held is 'In favour of writers': PRO + SCRIBES gives the letters, but no word defines the answer (bans).",
-    "clue": "In favour of writers"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "In favour of",
+       "at": 0,
+       "gives": "PRO",
+       "note": "pro means for, or in favour of"
+      },
+      {
+       "words": "writers",
+       "at": 13,
+       "gives": "SCRIBES",
+       "note": "scribes are people who write, or who copied manuscripts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone approves of authors.",
+     "walkthrough": "No word of the clue defines the answer, whose meaning is nearly the opposite of what the clue says."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -799,9 +878,32 @@
     "enumeration": "6"
    },
    "solution": "ACETIC",
-   "annotationWithheld": {
-    "why": "Clue as held is 'It's apparent in those who can face ticking-off': the answer is hidden in 'face ticking', but no word defines it.",
-    "clue": "It's apparent in those who can face ticking-off"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "It's apparent in",
+       "at": 0,
+       "note": "something apparent in a phrase can be seen there, so look along the letters as printed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "those who can face ticking-off",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A certain quality shows in people who are able to take a scolding.",
+     "walkthrough": "The run crosses the gap between two words. No word of the clue defines the answer; it only tells you where to look."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "apparent"
+    }
    }
   },
   {
@@ -817,10 +919,31 @@
     "enumeration": "6"
    },
    "solution": "ESPIAL",
-   "annotationWithheld": {
-    "why": "Clue as held is 'Sip ale — somebody watching ?': an anagram of SIP ALE with no word signalling the anagram.",
-    "clue": "Sip ale — somebody watching ?",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "somebody watching",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Sip ale",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinker takes beer slowly, and wonders whether they are being observed.",
+     "walkthrough": "The dash divides the clue: drink on one side, definition on the other. The sense needed is an old one.",
+     "definitionFit": "In older English the word could mean a spy or scout, as well as the act of spying."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1033,13 +1156,44 @@
    },
    "length": 6,
    "clue": {
-    "text": "Mendacious character about the north-cast",
+    "text": "Mendacious character about the north-east",
     "enumeration": "6"
    },
    "solution": "LINEAR",
-   "annotationWithheld": {
-    "why": "Clue as held is 'Mendacious character about the north-cast': LIAR around NE gives the letters, but no word defines the answer.",
-    "clue": "Mendacious character about the north-cast"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 21,
+       "note": "about can mean surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mendacious character",
+       "at": 0,
+       "gives": "LIAR",
+       "note": "mendacious means untruthful, so this is a liar"
+      },
+      {
+       "words": "the north-east",
+       "at": 27,
+       "gives": "NE",
+       "note": "NE is the compass abbreviation for north-east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An untruthful person is wandering around Tyneside.",
+     "walkthrough": "'About' suggests roaming, but it means surrounding. No word of the clue defines the answer; only its parts are given."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -1055,9 +1209,49 @@
     "enumeration": "8"
    },
    "solution": "CALABASH",
-   "annotationWithheld": {
-    "why": "Clue as held is 'A politician comes into money': A LAB inside CASH gives the letters, but no word defines the answer (a gourd).",
-    "clue": "A politician comes into money"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "comes into",
+       "at": 13,
+       "note": "to come into something is to enter it, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "money",
+       "at": 24,
+       "gives": "CASH",
+       "note": "cash is ready money"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "politician",
+         "at": 2,
+         "gives": "LAB",
+         "note": "Lab is short for Labour, a British political party, and so for one of its members"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A member of Parliament inherits a fortune.",
+     "walkthrough": "'Comes into money' means inherits, but take 'comes into' literally. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "comes"
+    }
    }
   },
   {

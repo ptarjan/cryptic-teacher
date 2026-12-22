@@ -63,7 +63,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -617,11 +618,32 @@
     "enumeration": "8"
    },
    "solution": "YELLOWED",
-   "annotationWithheld": {
-    "why": "'Displayed a sign of jaundice ? Ye do well' (as the scan prints it): YE DO WELL is an anagram of YELLOWED, but no word signals the anagram; 'Displayed' would have to be both indicator and part of the definition.",
-    "clue": "Displayed a sign of jaundice ? Ye do well",
-    "answer": "YELLOWED",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Displayed a sign of jaundice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Ye do well",
+       "at": 31,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient showing symptoms of a liver complaint is congratulated in old-fashioned English.",
+     "walkthrough": "The question mark splits the clue: the medical half is the definition, and the quaint compliment is only letters.",
+     "definitionFit": "Jaundice tints the skin and the whites of the eyes, so a sufferer has turned that colour."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "well"
+    }
    }
   },
   {
