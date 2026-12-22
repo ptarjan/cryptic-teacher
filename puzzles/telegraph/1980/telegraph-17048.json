@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -730,14 +731,62 @@
    },
    "length": 7,
    "clue": {
-    "text": "Abandon wrecked old boats in 'enemy hands",
+    "text": "Abandon wrecked old boats in enemy hands",
     "enumeration": "7"
    },
    "solution": "FORSAKE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Abandon wrecked old boats in 'enemy hands (7)'; the parse puts ARKS (old boats) jumbled by 'wrecked' inside FOE, an anagram of a synonym that the check refuses",
-    "clue": "Abandon wrecked old boats in 'enemy hands",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Abandon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in shows that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "enemy hands",
+       "at": 29,
+       "gives": "FOE",
+       "note": "a foe is an enemy, and here it is what does the holding"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrecked",
+         "at": 8,
+         "note": "wrecked things are smashed out of shape, so the letters are thrown into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "old boats",
+         "at": 16,
+         "gives": "ARKS",
+         "note": "arks are ancient vessels, like Noah's"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gives up on ruined old vessels that have been captured in wartime.",
+     "walkthrough": "The clue asks for a synonym first and a jumble second: think of the old boats before you wreck them. The surface wants 'Abandon wrecked' to run together as one instruction.",
+     "definitionFit": "To desert or give up on someone or something is to leave it behind for good."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hands"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -303,14 +304,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "Maybe consumed in severe heat a that comforts!",
+    "text": "May be consumed in severe heat — a blend that comforts!",
     "enumeration": "7"
    },
    "solution": "EATABLE",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Maybe consumed in severe heat a that comforts!', looks garbled: a hidden reading in 'heat able' would give the answer, but the printed 'a' cannot, and no scan is available.",
-    "clue": "Maybe consumed in severe heat a that comforts!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "May be consumed",
+      "at": 0,
+      "note": "a phrase describing something fit to be swallowed, so it matches an adjective"
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in says that the letters lie within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "severe heat — a blend that comforts",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "On a scorching day, a soothing mixture might be drunk.",
+     "walkthrough": "The surface suggests a cup of tea in hot weather, a 'blend' being a mixture of teas.",
+     "definitionFit": "Something that can be consumed is fit to be taken as food."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "blend"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -82,14 +83,33 @@
    },
    "length": 7,
    "clue": {
-    "text": "Big shot at a party? She's a big how!",
+    "text": "Big shot at a party? She's a big eater anyhow!",
     "enumeration": "7"
    },
    "solution": "LIONESS",
-   "annotationWithheld": {
-    "why": "Clue as held reads 'Big shot at a party? She's a big how!': the word 'how' is garbled in the OCR and the second definition cannot be read; no scan to check.",
-    "clue": "Big shot at a party? She's a big how!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Big shot at a party",
+      "at": 0,
+      "meaning": "a celebrated woman whom the other guests make a fuss of, as in 'to be lionised'"
+     },
+     {
+      "text": "She's a big eater anyhow",
+      "at": 21,
+      "meaning": "a large female hunter from Africa with a huge appetite for meat"
+     }
+    ],
+    "explanation": {
+     "surface": "A party has an important guest who tucks into the food.",
+     "walkthrough": "A social 'lion' is a celebrity whom hostesses compete to invite, so the first half is the female version. The second half is the animal itself.",
+     "definitionFit": "One sense is a female celebrity at a social gathering, the other a female big cat with a hearty appetite."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "eater"
+    }
    }
   },
   {
@@ -953,10 +973,37 @@
     "enumeration": "6"
    },
    "solution": "RELIEF",
-   "annotationWithheld": {
-    "why": "Clue as held reads 'Deliverance produced by a bare lie — for once.': no reading of the words gives the letters beyond the definition 'Deliverance', and the OCR may have garbled it.",
-    "clue": "Deliverance produced by a bare lie — for once.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deliverance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "produced by",
+       "at": 12,
+       "note": "the words that follow yield the letters in an unbroken run"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a bare lie — for once",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "For a single time, a blatant untruth saves someone.",
+     "definitionFit": "Being freed or rescued from trouble or pain is what both words describe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bare"
+    }
    }
   },
   {
@@ -972,10 +1019,28 @@
     "enumeration": "9"
    },
    "solution": "EFFECTIVE",
-   "annotationWithheld": {
-    "why": "Clue as held reads 'Working well, that's obvious.': 'Working well' defines it but 'that's obvious' supplies no second sense or wordplay; probably garbled in the OCR.",
-    "clue": "Working well, that's obvious.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Working well",
+      "at": 0,
+      "meaning": "doing the job it is meant to do, producing the wanted result"
+     },
+     {
+      "text": "that's obvious",
+      "at": 14,
+      "meaning": "striking, making an immediate impression on anyone who looks"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody remarks that a thing is plainly running smoothly.",
+     "walkthrough": "The second sense is the less familiar one: something striking, as in a bold and attractive colour scheme.",
+     "definitionFit": "One sense is getting the desired result, the other is striking to the eye."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "obvious"
+    }
    }
   },
   {

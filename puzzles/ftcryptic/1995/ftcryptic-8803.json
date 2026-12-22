@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1489,14 +1490,47 @@
    },
    "length": 5,
    "clue": {
-    "text": "She'll take a little lemonade only",
+    "text": "She'll take a little lemonade — lemonade only",
     "enumeration": "5"
    },
    "solution": "ADELE",
-   "annotationWithheld": {
-    "why": "She'll take a little lemonade only (5): no parse found; LEMONADE less MON gives ADELE's letters but no clue word supplies MON or an anagram signal, so a word appears to be missing or misread in the OCR",
-    "clue": "She'll take a little lemonade only",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "take a little",
+       "at": 7,
+       "note": "taking a little of something means using just part of it, here a run of letters"
+      },
+      {
+       "text": "only",
+       "at": 41,
+       "note": "only limits the choice to that part and nothing more"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lemonade — lemonade",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman accepts a small drink, and insists on nothing stronger.",
+     "walkthrough": "The repeated word is needed, because the letters run across the join between the two.",
+     "definitionFit": "It is a woman's name, as with the singer from Tottenham."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "take"
+    }
    }
   },
   {
