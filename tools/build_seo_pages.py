@@ -3770,6 +3770,21 @@ def pages_of_index(stubs, check):
     return [wait() for wait in [parallel.aside(write_part, part, check) for part in (lists, years, labels)]]
 
 
+def fingerprint_aside():
+    """page_cache.fingerprint() begun in a process of its own, 2 s beside the puzzle list; the function returned waits
+    for it and leaves in page_cache what it leaves behind (_CLEAN, which blob_id() reads)."""
+    def both():
+        return page_cache.fingerprint(), dict(page_cache._CLEAN)
+    wait = parallel.aside(both)
+
+    def got():
+        fp, clean = wait()
+        page_cache._CLEAN.clear()
+        page_cache._CLEAN.update(clean)
+        return fp
+    return got
+
+
 def outputs(check=False, first=False, limit=None, first_ids=None):
     """Every generated file as (path, stale): the puzzle pages first, written
     across the cores by puzzle_page_job(), then the rest, one at a time.
@@ -3788,6 +3803,8 @@ def outputs(check=False, first=False, limit=None, first_ids=None):
     """
     global _PAGES, _ARCHIVE
     started = time.monotonic()
+    # Of the code and the tracked files it names, none of which the index build writes (it restamps index.html).
+    fingerprint = fingerprint_aside() if os.environ.get(INDEX_WAIT) else page_cache.fingerprint
     solved = puzzles()
     stubs = [stub for _, stub in solved]
     neighbours = series_neighbours(stubs)
@@ -3817,8 +3834,7 @@ def outputs(check=False, first=False, limit=None, first_ids=None):
         on_disk = [archive.hash.get(i) for i in ids] if archive else parallel.pmap(page_digest, ids, chunksize=256)
         took("the hashes of the stored pages", started)
     if os.environ.get(INDEX_WAIT):
-        # Of the code and the tracked files it names, none of which the index build writes (it restamps index.html).
-        fp = page_cache.fingerprint()
+        fp = fingerprint()
         took("the page fingerprint", started)
         if first:   # what else can be known of the stored pages without the index
             none_can = page_cache.by_other_code(fp) or none_current(stored)
@@ -3882,7 +3898,7 @@ def outputs(check=False, first=False, limit=None, first_ids=None):
         print(f"build_seo_pages: {len(ids)} carried page(s) the smoke test opens, {len(made)} rendered for it", file=sys.stderr)
 
     if not os.environ.get(INDEX_WAIT):
-        fp = page_cache.fingerprint()
+        fp = fingerprint()
         took("the page fingerprint", started)
         if first:
             none_can = page_cache.by_other_code(fp) or none_current(stored)
