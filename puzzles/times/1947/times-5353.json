@@ -60,7 +60,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -388,14 +389,49 @@
    },
    "length": 5,
    "clue": {
-    "text": "Sorrow takes Take wing if you behead it",
+    "text": "Sorrow takes wing if you behead it",
     "enumeration": "5"
    },
    "solution": "EGRET",
-   "annotationWithheld": {
-    "why": "Clue held as 'Sorrow takes Take wing if you behead it': the stray word 'Take' is not part of the clue (REGRET beheaded gives EGRET), and there is no scan crop to read it off.",
-    "clue": "Sorrow takes Take wing if you behead it",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "takes wing",
+      "at": 7,
+      "note": "a verb phrase standing for a noun: what takes wing here is a bird"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "if you behead it",
+       "at": 18,
+       "note": "to behead is to cut off the head, so the first letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sorrow",
+       "at": 0,
+       "gives": "REGRET",
+       "note": "regret is sorrow over something done or lost"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Grief flies away once you cut off its head.",
+     "walkthrough": "The definition says what the answer does, not what it is: with its head off, the sorrow becomes something that flies.",
+     "definitionFit": "This white heron is a bird, so it is a thing that flies."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "wing"
+    }
    }
   },
   {
