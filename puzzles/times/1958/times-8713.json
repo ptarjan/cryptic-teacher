@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -704,9 +705,49 @@
     "enumeration": "7"
    },
    "solution": "PSYCHIC",
-   "annotationWithheld": {
-    "why": "To leave Topsy looking smart: TOPSY less TO gives PSY and smart gives CHIC, but no clue word defines the answer; 'looking' would have to be both link and definition",
-    "clue": "To leave Topsy looking smart"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "leave",
+         "at": 3,
+         "note": "to leave is to go away, so some letters are taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Topsy",
+         "at": 9,
+         "note": "the name is used as it stands"
+        },
+        {
+         "words": "To",
+         "at": 0,
+         "note": "the word is used as it stands"
+        }
+       ]
+      },
+      {
+       "words": "looking smart",
+       "at": 15,
+       "gives": "CHIC",
+       "note": "chic means stylish and well dressed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone means to go away while Topsy is still nicely dressed.",
+     "walkthrough": "'To' looks like part of the verb 'to leave', but it is what does the leaving. Topsy is the girl in Uncle Tom's Cabin. The clue has no definition: the word means able to read minds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "To"
+    }
    }
   },
   {
@@ -1083,14 +1124,59 @@
    },
    "length": 6,
    "clue": {
-    "text": "Any : harm in Archie ? There may be",
+    "text": "Any harm in Archie? There may be",
     "enumeration": "6"
    },
    "solution": "AMHARA",
-   "annotationWithheld": {
-    "why": "Any : harm in Archie ? There may be: the OCR text is garbled and no reading of these words gives the Ethiopian region, and no reprint was found",
-    "clue": "Any : harm in Archie ? There may be",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "'in' says one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Archie",
+       "at": 12,
+       "gives": "AA",
+       "note": "Archie was First World War slang for anti-aircraft fire, shortened to AA"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Any",
+         "at": 0,
+         "note": "'any' allows whatever version you like, so the letters may come in any order"
+        },
+        {
+         "text": "There may be",
+         "at": 20,
+         "note": "'may be' says the letters could turn out as something else, so they are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "harm",
+         "at": 4
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether a man called Archie is dangerous, and is told he might be.",
+     "walkthrough": "'Archie' is not a person but wartime slang. The clue has no definition: the word is a region of Ethiopia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Archie"
+    }
    }
   },
   {

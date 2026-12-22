@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -70,14 +71,38 @@
    },
    "length": 4,
    "clue": {
-    "text": "A trifle confused The tide's up",
+    "text": "A trifle confused",
     "enumeration": "4"
    },
    "solution": "EMIT",
-   "annotationWithheld": {
-    "why": "'A trifle confused The tide's up' (4): the OCR has run 3-down's clue 'The tide's up' into this one; as held it is two clues on one light, and 'A trifle confused' alone has no definition and scrambles a synonym (ITEM)",
-    "clue": "A trifle confused The tide's up",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "confused",
+       "at": 9,
+       "note": "confused means muddled, so the letters are put into a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A trifle",
+       "at": 0,
+       "gives": "MITE",
+       "note": "a mite is a very small thing or amount"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is slightly bewildered.",
+     "walkthrough": "'A trifle' looks like 'slightly', but it is a noun, a tiny thing. The word to be rearranged is not printed, and the clue has no definition: the answer means to give out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trifle"
+    }
    }
   },
   {
@@ -93,9 +118,34 @@
     "enumeration": "4"
    },
    "solution": "EDIT",
-   "annotationWithheld": {
-    "why": "'The tide's up' (4): TIDE turned upwards gives the letters, but no clue word defines the answer; as held the clue has no definition",
-    "clue": "The tide's up"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 11,
+       "note": "in a down entry, 'up' means the letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The tide's",
+       "at": 0,
+       "gives": "TIDE",
+       "note": "the word is used as it stands; the 's is short for 'is'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The sea has come in to its highest point.",
+     "walkthrough": "'Up' looks like high water. The clue has no definition: the word means to prepare a text for publication."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -456,9 +506,54 @@
     "enumeration": "11"
    },
    "solution": "POTENTIALLY",
-   "annotationWithheld": {
-    "why": "'I have a strong supporter on either side' (11): POTENT and ALLY around I give the letters, but no clue word defines the answer; as held the clue has no definition",
-    "clue": "I have a strong supporter on either side"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "have",
+       "at": 2,
+       "note": "'have' says what is found next to the letter that speaks, so it takes other pieces for company"
+      },
+      {
+       "text": "on either side",
+       "at": 26,
+       "note": "'on either side' says that one piece stands before and another after, leaving the speaker in the middle"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a strong",
+         "at": 7,
+         "gives": "POTENT",
+         "note": "potent means powerful"
+        },
+        {
+         "words": "supporter",
+         "at": 16,
+         "gives": "ALLY",
+         "note": "an ally is someone who takes your side"
+        }
+       ]
+      },
+      {
+       "words": "I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is flanked by two powerful friends.",
+     "walkthrough": "The surface suggests two strong supporters, but 'strong' stands on one side and 'supporter' on the other. The clue has no definition: the word means possibly, in the future."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "either"
+    }
    }
   },
   {
@@ -615,9 +710,46 @@
     "enumeration": "7"
    },
    "solution": "LASCARS",
-   "annotationWithheld": {
-    "why": "'Just converse of the girl in the motor' (7): CAR inside LASS gives the letters, but no clue word defines the answer (East Indian seamen); as held the clue has no definition",
-    "clue": "Just converse of the girl in the motor"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Just converse of",
+       "at": 0,
+       "note": "the converse is the opposite way about, so the order the clue goes on to describe has to be swapped"
+      },
+      {
+       "text": "in",
+       "at": 26,
+       "note": "'in' says one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the girl",
+       "at": 17,
+       "gives": "LASS",
+       "note": "a lass is a girl or young woman"
+      },
+      {
+       "words": "the motor",
+       "at": 29,
+       "gives": "CAR",
+       "note": "motor is an old-fashioned word for a car"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is only talking about a young woman sitting in a car.",
+     "walkthrough": "'Converse' looks like chatting, but it means the opposite: here the vehicle goes inside the girl. The clue has no definition: the word means sailors from India and nearby countries."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "converse"
+    }
    }
   },
   {

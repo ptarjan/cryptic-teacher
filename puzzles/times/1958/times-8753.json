@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -608,9 +609,40 @@
     "enumeration": "5"
    },
    "solution": "PLEAT",
-   "annotationWithheld": {
-    "why": "Clue held as 'Physical jerks round the meadow': PT around LEA gives the letters, but no word defines a fold in cloth, so the clue as held has no definition.",
-    "clue": "Physical jerks round the meadow"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 15,
+       "note": "'round' means surrounding, so one piece is placed on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Physical jerks",
+       "at": 0,
+       "gives": "PT",
+       "note": "an old humorous name for exercises, or physical training, shortened to PT"
+      },
+      {
+       "words": "the meadow",
+       "at": 21,
+       "gives": "LEA",
+       "note": "lea is a poetic word for grassland"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People do their keep-fit exercises in a circuit of a field.",
+     "walkthrough": "'Physical jerks' is dated British slang for gymnastic exercises. The clue has no definition: the word means a fold in cloth, as in a skirt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -767,10 +799,32 @@
     "enumeration": "4"
    },
    "solution": "EDIT",
-   "annotationWithheld": {
-    "why": "Clue held as '\" In maiden meditation fancy-free\"': the run EDIT sits inside meditation, but the clue as held has no word defining it, so the definition is missing.",
-    "clue": "\" In maiden meditation fancy-free\"",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 2,
+       "note": "'in' says the letters are to be found inside the words that follow, in one unbroken run"
+      }
+     ],
+     "parts": [
+      {
+       "words": "maiden meditation fancy-free",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl is lost in her own thoughts, with no love affair to trouble her.",
+     "walkthrough": "The clue is Oberon's line from A Midsummer Night's Dream, describing Queen Elizabeth I. It gives no definition, only the quotation to search."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fancy-free"
+    }
    }
   },
   {
@@ -1286,14 +1340,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "No for a following here!",
+    "text": "Ho for a following here!",
     "enumeration": "5"
    },
    "solution": "HEIGH",
-   "annotationWithheld": {
-    "why": "Clue held as 'No for a following here!': the exclamation is the first half of a cry whose second half is HO, but 'No' fits neither, so a word looks misread and no parse holds.",
-    "clue": "No for a following here!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ho for a following here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ho for a following here",
+       "at": 0,
+       "note": "a cry of two short words is meant: 'Ho' is its second half, so the word wanted is the one that 'Ho' follows"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone cheers at finding a band of supporters.",
+     "walkthrough": "'Ho for ...!' looks like a cheer for something. Read it instead as 'Ho' being what follows this word, as in the old sigh of weariness or the dwarfs' song in Snow White.",
+     "definitionFit": "It is the first part of the old exclamation of weariness or good cheer, and 'ho' comes straight after it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "following"
+    }
    }
   },
   {

@@ -61,7 +61,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -214,14 +215,37 @@
    },
    "length": 4,
    "clue": {
-    "text": "He would turn ac, into tens",
+    "text": "He would turn 1 ac. into tens",
     "enumeration": "4"
    },
    "solution": "NOAH",
-   "annotationWithheld": {
-    "why": "The clue as held reads 'He would turn ac, into tens': the OCR is garbled at 'ac,' and no reading of the remaining words gives NOAH.",
-    "clue": "He would turn ac, into tens",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "NO A H",
+     "parts": [
+      {
+       "words": "would turn 1 ac. into tens",
+       "at": 3,
+       "note": "1 across is the Greek capital; take away its first and third letters and 'tens' is left, so the phrase says which two letters are missing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man converts a single account into tens.",
+     "walkthrough": "The solver needs 1 across first. The definition is only 'He', a man's name being wanted, and '1 ac.' is the crossword's own reference rather than an account or an acre.",
+     "definitionFit": "The clue asks only for a male person, and this is the biblical builder of the ark."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ac."
+    }
    }
   },
   {

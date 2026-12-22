@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -83,9 +84,34 @@
     "enumeration": "5"
    },
    "solution": "STROP",
-   "annotationWithheld": {
-    "why": "Red wine's going up (5): PORTS reversed gives the letters, but no clue word defines the answer",
-    "clue": "Red wine's going up"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "going up",
+       "at": 11,
+       "note": "in a down entry, going up means the letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Red wine's",
+       "at": 0,
+       "gives": "PORTS",
+       "note": "port is a sweet red wine, and the S of the clue's 's is kept"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone complains that claret is getting dearer.",
+     "walkthrough": "'Going up' looks like a rise in price. The clue has no definition: the word means a strip of leather for sharpening razors."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "going"
+    }
    }
   },
   {
@@ -181,10 +207,32 @@
     "enumeration": "10"
    },
    "solution": "SHATTERING",
-   "annotationWithheld": {
-    "why": "A strength I discern here (10): A STRENGTH I rearranged gives the letters, but no word defines the answer and no clear anagram signal is held; the clue looks garbled",
-    "clue": "A strength I discern here",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "discern here",
+       "at": 13,
+       "note": "to discern is to make something out, so the solver is told to make out another word from these letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A strength I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone notices a strong point in what is before them.",
+     "walkthrough": "The clue has no definition. 'Discern here' is a loose way of asking the solver to see a new word in the letters just given."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "discern"
+    }
    }
   },
   {
@@ -316,9 +364,30 @@
     "enumeration": "9"
    },
    "solution": "THEORISES",
-   "annotationWithheld": {
-    "why": "Short I see (anag.) (9): an anagram of SHORT I SEE gives the letters, but no word defines the answer",
-    "clue": "Short I see (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "the printed label is short for anagram, so the letters are to be put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Short I see",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only letters to rearrange and a label, with no definition. The word means speculates, or forms ideas to explain something."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -746,9 +815,30 @@
     "enumeration": "9"
    },
    "solution": "GARGANTUA",
-   "annotationWithheld": {
-    "why": "A gaunt rag (anag.) (9): an anagram of A GAUNT RAG gives the letters, but no word defines the answer",
-    "clue": "A gaunt rag (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "the printed label is short for anagram, so the letters are to be put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A gaunt rag",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only letters to rearrange and a label, with no definition. The name is that of the giant with a huge appetite in Rabelais's comic tales."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -764,9 +854,62 @@
     "enumeration": "7"
    },
    "solution": "DYNASTS",
-   "annotationWithheld": {
-    "why": "Sandy distribution where the street's up (7): SANDY rearranged plus ST reversed gives the letters, but no word defines the answer",
-    "clue": "Sandy distribution where the street's up"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "where",
+       "at": 19,
+       "note": "'where' brings in the next piece, which stands beside the one before it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "distribution",
+         "at": 6,
+         "note": "distribution is a sharing or spreading out, so the letters are scattered into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sandy",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 38,
+         "note": "in a down entry, 'up' means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the street's",
+         "at": 25,
+         "gives": "ST",
+         "note": "St is the abbreviation for street; the 's is short for 'is'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sand is being spread at a place where the road has been dug up.",
+     "walkthrough": "A street that is 'up' is one under repair in British usage. The clue has no definition: the word means members of a ruling family."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -874,9 +1017,36 @@
     "enumeration": "4"
    },
    "solution": "ARTS",
-   "annotationWithheld": {
-    "why": "Dishonoured charts (4): CHARTS without CH (Companion of Honour) gives the letters, but no word defines the answer",
-    "clue": "Dishonoured charts"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Dishonoured",
+       "at": 0,
+       "note": "CH stands for Companion of Honour, a British award, so to be dishonoured is to lose those two letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "charts",
+       "at": 12
+      },
+      {
+       "gives": "CH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some maps have been brought into disgrace.",
+     "walkthrough": "The honour is a real one, given by the Crown for outstanding service. The clue has no definition: the word means painting, music, literature and the like."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Dishonoured"
+    }
    }
   },
   {
@@ -928,9 +1098,50 @@
     "enumeration": "6"
    },
    "solution": "FISCAL",
-   "annotationWithheld": {
-    "why": "Fail possibly to take in science (6): FAIL rearranged around SC gives the letters, but no word defines the answer",
-    "clue": "Fail possibly to take in science"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to take in",
+       "at": 14,
+       "note": "to take something in is to have it inside, so one piece is put within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "possibly",
+         "at": 5,
+         "note": "'possibly' allows for other arrangements, so the letters may be put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Fail",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "science",
+       "at": 25,
+       "gives": "SC",
+       "note": "Sc is an abbreviation for science, as in the degree BSc"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pupil may not manage to understand lessons in physics or chemistry.",
+     "walkthrough": "'Take in' looks like understanding a lesson. The clue has no definition: the word means to do with taxes and public money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "take"
+    }
    }
   },
   {
@@ -981,14 +1192,51 @@
    },
    "length": 8,
    "clue": {
-    "text": "Short measure mixed tea",
+    "text": "Short measure o' mixed tea",
     "enumeration": "8"
    },
    "solution": "INCHOATE",
-   "annotationWithheld": {
-    "why": "Short measure mixed tea (8): INCH plus a mixed TEA lacks an O and no word defines the answer",
-    "clue": "Short measure mixed tea",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Short measure",
+       "at": 0,
+       "gives": "INCH",
+       "note": "an inch is a small unit of length"
+      },
+      {
+       "words": "o'",
+       "at": 14
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixed",
+         "at": 17,
+         "note": "mixing things stirs them into a different order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tea",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A customer is given too little of a blended tea.",
+     "walkthrough": "'Short measure' suggests a shopkeeper cheating on quantity, but it is a unit of length. The clue has no definition: the word means only just begun or not fully formed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "measure"
+    }
    }
   },
   {
@@ -1004,9 +1252,37 @@
     "enumeration": "5"
    },
    "solution": "EASEL",
-   "annotationWithheld": {
-    "why": "The lease is up though not quite in order (5): LEASE rearranged gives the letters, but no word defines the answer",
-    "clue": "The lease is up though not quite in order"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "move",
+     "indicators": [
+      {
+       "text": "is up though not quite in order",
+       "at": 10,
+       "note": "'not quite in order' says that one letter is out of its proper place, so it is moved to another position"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The lease",
+       "at": 0,
+       "gives": "LEASE",
+       "note": "the word is used as it stands, without 'The'"
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tenancy has run out, although the paperwork is slightly irregular.",
+     "walkthrough": "A lease that is 'up' has expired, but here the phrase only tells the solver to disturb the word slightly. The clue has no definition: the word means a stand for an artist's canvas."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {

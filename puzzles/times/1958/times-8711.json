@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -195,9 +196,47 @@
     "enumeration": "6"
    },
    "solution": "IODINE",
-   "annotationWithheld": {
-    "why": "Do I turn up in the East ?: rev(DO I) + IN + E builds the answer, but no clue word defines it; the definition seems lost from the print",
-    "clue": "Do I turn up in the East ?"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn up",
+         "at": 5,
+         "note": "in a down entry, to turn something up is to read its letters from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Do I",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "in",
+       "at": 13
+      },
+      {
+       "words": "the East",
+       "at": 16,
+       "gives": "E",
+       "note": "E is the abbreviation for East, as on a compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether they are to make an appearance in Asia.",
+     "walkthrough": "'Turn up' looks like arriving somewhere. The clue has no definition: the word is a chemical element, once a common antiseptic for cuts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -308,9 +347,50 @@
     "enumeration": "9"
    },
    "solution": "MONITORED",
-   "annotationWithheld": {
-    "why": "Made fast about a capsized tin: MO(rev NIT)ORED builds the answer, but no clue word defines it; the definition seems lost from the print",
-    "clue": "Made fast about a capsized tin"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 10,
+       "note": "'about' means surrounding, so one piece goes on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Made fast",
+       "at": 0,
+       "gives": "MOORED",
+       "note": "a boat made fast has been tied up with ropes"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "a capsized",
+         "at": 16,
+         "note": "something capsized has turned upside down, so in a down entry its letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tin",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone ties a rope round a can that has tipped over.",
+     "walkthrough": "'Fast' has nothing to do with speed: to make a boat fast is to secure it. The clue has no definition: the word means kept under regular observation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fast"
+    }
    }
   },
   {
@@ -326,10 +406,38 @@
     "enumeration": "3"
    },
    "solution": "SOS",
-   "annotationWithheld": {
-    "why": "It is rendered in a number of ways Oscar: the distress call is sent many ways, but 'Oscar' has no job in any parse; the clue looks garbled",
-    "clue": "It is rendered in a number of ways Oscar",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is rendered",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in a number of",
+       "at": 15,
+       "note": "'in a number of' says that only some of the letters that follow are needed, taken in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ways Oscar",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Oscar has performed or translated something in several different styles.",
+     "walkthrough": "'In a number of ways' reads as one phrase, but it has to be cut before 'ways'. The definition is vague: it means only that this is a thing sent out or given.",
+     "definitionFit": "It is a signal of distress, tapped out in Morse by a ship in trouble."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ways"
+    }
    }
   },
   {

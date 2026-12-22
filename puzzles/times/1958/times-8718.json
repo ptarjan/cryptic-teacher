@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -377,10 +378,63 @@
     "enumeration": "9"
    },
    "solution": "HUCKABACK",
-   "annotationWithheld": {
-    "why": "Clue as held 'Finn losing the French berry is taken aback' gives HUCK(leberry less LE, berry) + ABACK, but no word defines the fabric; the definition appears to be missing from the OCR",
-    "clue": "Finn losing the French berry is taken aback",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "losing",
+         "at": 5,
+         "note": "to lose something is to be without it, so some letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Finn",
+         "at": 0,
+         "gives": "HUCKLEBERRY",
+         "note": "Huckleberry Finn is the hero of Mark Twain's novel"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "the French",
+           "at": 12,
+           "gives": "LE",
+           "note": "'le' is a French word for 'the'"
+          },
+          {
+           "words": "berry",
+           "at": 23,
+           "gives": "BERRY",
+           "note": "the word is used as it stands"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "is taken aback",
+       "at": 29,
+       "gives": "ABACK",
+       "note": "'aback' is the word that goes with 'taken' to mean surprised"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man from Finland is startled when he mislays a piece of French fruit.",
+     "walkthrough": "'Finn' is a character in a novel, not a native of Finland. The clue has no definition: the word is a rough linen or cotton cloth used for towels."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Finn"
+    }
    }
   },
   {
