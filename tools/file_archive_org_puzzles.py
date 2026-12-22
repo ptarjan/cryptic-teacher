@@ -18191,6 +18191,21 @@ def numbers_held(body, readers):
     return all(any((n, w) in list(zip(toks(t), toks(t)[1:])) for t in readers) for n, w in found) and reader_equals(body, readers)
 
 
+#: COUNT_LABEL: the word-count label a count may carry ("(two words-6.6)", "(three words\u2014 3, 2, 5)": the 1930s-50s Telegraph's way
+#: of printing a phrase's count), before the figures. One owner for CROP_END and the close-up's gate.
+COUNT_LABEL = r"[a-z]{2,5}\s+w[a-z]{3,4}\s*[-,.:\u2013\u2014]*\s*"
+#: LABELLED_COUNT (read-time; the close-up's reread and its readers, no scan, solution or key reads it). The gate read a count as
+#: figures alone, so a reread ending "(two words\u20148, 5)" had no count ("no count, and two readers' lines do not end as it does") and
+#: a reader's line kept the label as words the reread lacked ("no OCR reader's words equal it"). The label is no word of the clue:
+#: it is taken off both before they are judged; the figures, the words and every test are as they were.
+LABELLED_COUNT = re.compile(r"(\(\s*)" + COUNT_LABEL + r"(?=\d{1,2}(?:\s*[,\-]\s*\d{1,2})*\s*\))", re.I)
+
+
+def unlabelled(text):
+    """`text` with each count's word-count label taken off ("(two words-4, 2)" is "(4, 2)")."""
+    return LABELLED_COUNT.sub(r"\1", str(text or ""))
+
+
 def garbled_accept(text, lid, cells, printed, theirs, readers=(), vouched=None, exact=False, refused=None):
     """(body, count) of reread `text` of clue `lid` (a light of `cells` squares) when it is whole, clean and like `theirs`, else None.
     The reread is cut to the clue's own lines (garbled_own). With `readers` (the OCR readers' texts of the clue) a flagged word an
@@ -18202,6 +18217,7 @@ def garbled_accept(text, lid, cells, printed, theirs, readers=(), vouched=None, 
             refused.append(test)
         return None
 
+    text, theirs, readers = unlabelled(text), unlabelled(theirs), [unlabelled(r) for r in readers]
     text = re.sub(r"\s+", " ", str(garbled_own(text, lid, cells) or "")).strip()
     if not re.match(rf"\W{{0,3}}0?{lid.split('-')[0]}\b", text):
         return no("reply does not open on the number")
@@ -18501,6 +18517,82 @@ def finder_blind(row):
         blank, why = v.get("blank") or {}, v.get("lostWhy") or {}
         if len(blank) <= LOST_LINE_MOST and any((why.get(lid) or {}).get("close-up") in UNFOUND_NOTES for lid in blank):
             return True
+    return False
+
+
+#: {stamp of the asks' log: {(edition, light): [ask key prefix]}, plus {prefix: reply's file}} of the band close-ups, for label_due
+_KEPT_ASKS = {}
+
+
+def kept_replies(edition, lid):
+    """The model's kept replies to the band close-up of light `lid` of ledger `edition` (vlm_asks.log names
+    the ask, the reader's cache holds its reply), as vlm.read gave them. Local disk only; the log and the cache's names are read
+    once a process (again when the log changes)."""
+    log = Path(os.path.expanduser(os.environ.get("CT_VLM_ASK_LOG") or "~/.cache/corpus_queue/vlm_asks.log"))
+    stamp = (str(log), str(vlm.CACHE), _stat_stamp(log))
+    if _KEPT_ASKS.get("stamp") != stamp:
+        asks, names = {}, {}
+        ask = re.compile(rb" vlm ask (\S+) \S+ ([0-9a-f]{12}) why=garbled:(\S+)")
+        try:
+            with open(log, "rb") as f:
+                for raw in f:
+                    if b"why=garbled:" in raw and (m := ask.search(raw)):
+                        unit, key, light = (g.decode(errors="replace") for g in m.groups())
+                        asks.setdefault((unit.split("/", 1)[-1], light), []).append(key)  # the unit: "paper/edition"
+            with os.scandir(vlm.CACHE) as it:
+                names = {e.name[:12]: e.name for e in it if e.name.endswith(".txt")}
+        except OSError:
+            pass
+        _KEPT_ASKS.update(stamp=stamp, asks=asks, names=names)
+    out = []
+    for key in _KEPT_ASKS["asks"].get((edition, lid), ()):
+        try:
+            text = vlm.unhyphen((vlm.CACHE / _KEPT_ASKS["names"][key]).read_text().strip())
+        except (KeyError, OSError, ValueError):
+            continue
+        if text not in out:
+            out.append(text)
+    return out
+
+
+def label_takes(edition, lid, why, windows):
+    """Whether the gate now takes a kept reply to light `lid` (blank for `why`) with a count's label in it or in a reader's lines
+    (LABELLED_COUNT), judged against the lines of each of the page's kept `windows` (LOST_TEXT's records: a reader's text is its
+    column's lines in reading order, so garbled_readers reads them as one column)."""
+    replies = kept_replies(edition, lid)
+    if not replies:
+        return False
+    for window in windows:
+        cells = (window.get("lengths") or {}).get(lid)
+        cols = {r: [[(i * 20, i * 20 + 18, 0, 400, line) for i, line in enumerate(t.split("\n"))]]
+                for r, t in (window.get("texts") or {}).items() if r != "vlm" and t}
+        readers = garbled_readers(cols, lid) if cells and cols else []
+        for reply in replies if readers else ():
+            if any(LABELLED_COUNT.search(t) for t in (reply, *readers)) and garbled_accept(
+                    reply, lid, cells, (), readers[0], readers, None, not garbled_blank(why)):
+                return True
+    return False
+
+
+def label_due(row):
+    """LABELLED_COUNT's due: an unfiled verdict of `row` whose every blank light (as many as are asked at most) had its close-up's
+    reply refused and has a kept reply the gate now takes (label_takes). Band close-ups only: a strip's second reader is its own
+    Tesseract read, which is not kept."""
+    edition = str((row or {}).get("edition") or "")
+    for v in (row or {}).get("verdicts") or ():
+        blank, why, number = v.get("blank"), v.get("lostWhy") or {}, v.get("number")
+        if number is None or v.get("refused") or not v.get("unfiled") or not isinstance(blank, dict) \
+                or not 0 < len(blank) <= LOST_LINE_MOST \
+                or not all(str((why.get(lid) or {}).get("close-up") or "").startswith("reply refused: ") for lid in blank):
+            continue
+        try:
+            key = v.get("readKey") or f"{Path(edition).name}_{number}"
+            with gzip.open(CROPS / LOST_TEXT_DIR / f"{key}.json.gz", "rt") as f:
+                windows = list(json.load(f).values())
+            if all(label_takes(edition, lid, blank[lid], windows) for lid in blank):
+                return True
+        except (OSError, ValueError, EOFError, KeyError, TypeError, AttributeError, IndexError):
+            continue
     return False
 
 
@@ -30154,7 +30246,7 @@ def solo_vlm_laid(img, cols, texts, laid, blank, lengths, plain, verdict):
 CROP_COUNTED = 0.5
 #: The count may carry the print's own word-count label ("(two words-6.6)", "(three words-3, 2, 5)": the 1930s-50s Telegraph's
 #: way of printing a phrase's count): the figures after it are the count, as clue_text.WORDS_COUNT reads the label the other way.
-CROP_END = re.compile(r"\(\s*(?:[a-z]{2,5}\s+w[a-z]{3,4}\s*[-,.:]?\s*)?(\d{1,2}(?:\s*[,.\-]\s*\d{1,2})*)\s*\)\W*$", re.I)
+CROP_END = re.compile(r"\(\s*(?:" + COUNT_LABEL + r")?(\d{1,2}(?:\s*[,.\-]\s*\d{1,2})*)\s*\)\W*$", re.I)
 
 
 #: CROP_CUT (crop_laid, any paper; read-time only: no scan, solution or key reads it): the recogniser's boxes join a line of one print
