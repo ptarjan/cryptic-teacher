@@ -65,7 +65,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1143,14 +1144,40 @@
    },
    "length": 8,
    "clue": {
-    "text": "Crucial date for the newspapers, word?",
+    "text": "Crucial date for the newspapers, in a word?",
     "enumeration": "8"
    },
    "solution": "PRESIDES",
-   "annotationWithheld": {
-    "why": "Held as 'Crucial date for the newspapers, word?': the words before 'word' are lost, and PRESS + IDES gives one S more than PRESIDES, so whatever joined or trimmed the two is missing.",
-    "clue": "Crucial date for the newspapers, word?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PRESIDES",
+     "indicators": [
+      {
+       "text": "in a word",
+       "at": 33,
+       "note": "run the phrase together and say it as one word, going by the sound"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Crucial date for the newspapers",
+       "at": 0,
+       "gives": "PRESSIDES",
+       "note": "newspapers are the press, and Caesar's crucial date was the Ides of March; put the two together"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Editors have a deadline that can be summed up briefly.",
+     "walkthrough": "The fateful date is Julius Caesar's, the Ides of March. The clue has no definition; the answer means takes the chair at a meeting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "date"
+    }
    }
   }
  ]

@@ -54,7 +54,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1276,14 +1277,45 @@
    },
    "length": 7,
    "clue": {
-    "text": "Post war guardians",
+    "text": "Post-war guardians",
     "enumeration": "7"
    },
    "solution": "DRESSES",
-   "annotationWithheld": {
-    "why": "'Post war guardians': the paper's DRESSES fits the crossings, but no reading of the held clue defines or builds it; the clue may be misread.",
-    "clue": "Post war guardians",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Post",
+       "at": 0,
+       "note": "post means after, so only what comes after the next piece is kept"
+      }
+     ],
+     "parts": [
+      {
+       "words": "guardians",
+       "at": 9,
+       "gives": "WARDRESSES",
+       "note": "wardresses are women who guard prisoners"
+      },
+      {
+       "words": "war",
+       "at": 5,
+       "gives": "WAR",
+       "note": "the word war itself, which is taken off the front"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is protecting the peace once the fighting is over.",
+     "walkthrough": "The clue is all wordplay: find a word for guardians that starts with 'war', and keep what comes after it. The answer is a set of women's garments."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Post"
+    }
    }
   }
  ]
