@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -236,9 +237,39 @@
     "countFrom": "grid"
    },
    "solution": "NETTLE",
-   "annotationWithheld": {
-    "why": "'This ship was a celebrated painter of animals.' does not fit the answer as held: it suggests the animal painter Landseer, and no clue word defines or builds a stinging plant; the clue appears misplaced",
-    "clue": "This ship was a celebrated painter of animals."
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "This",
+       "at": 0,
+       "note": "'This' stands for the word you want, which needs the next clue word added to it, so that word is taken off the full name"
+      }
+     ],
+     "parts": [
+      {
+       "words": "was a celebrated painter of animals",
+       "at": 10,
+       "gives": "NETTLESHIP",
+       "note": "John Trivett Nettleship (1841-1902) was an English artist known for his lions and tigers"
+      },
+      {
+       "words": "ship",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vessel is said, oddly, to have been a famous artist.",
+     "walkthrough": "'This ship' is not a vessel: it is the answer with 'ship' written after it, making the painter's surname. The answer itself is a stinging plant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ship"
+    }
    }
   },
   {
@@ -435,15 +466,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "Answer, what should unite.",
+    "text": "Answer.",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "RESPOND",
-   "annotationWithheld": {
-    "why": "'Answer, what should unite.' is garbled as held: 'Answer' could define it, but 'what should unite' (AND, used in 21-across) builds no part of it and nothing gives RESP",
-    "clue": "Answer, what should unite.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Answer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Answer",
+       "at": 0,
+       "note": "here it is a verb, meaning to say or do something in return"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain synonym with no wordplay; take 'Answer' as a verb.",
+     "definitionFit": "To reply to a question or a call is to react to it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -460,9 +511,52 @@
     "countFrom": "grid"
    },
    "solution": "TROOPER",
-   "annotationWithheld": {
-    "why": "'There is nothing in the report, and it is reversed.' has no definition as held: O in REPORT reversed gives the letters, but no clue word defines a cavalry soldier",
-    "clue": "There is nothing in the report, and it is reversed."
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "and it is reversed",
+       "at": 32,
+       "note": "to reverse something is to turn it round, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 17,
+         "note": "in says that one piece sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the report",
+         "at": 20,
+         "gives": "REPORT",
+         "note": "the word report, used as it stands"
+        },
+        {
+         "words": "There is nothing",
+         "at": 0,
+         "gives": "O",
+         "note": "nothing is zero, written as the letter O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An official document turns out to be empty, and its ruling is overturned.",
+     "walkthrough": "'Nothing in the report' sounds like an empty document. The clue gives no definition; the word sought is a cavalry soldier."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {
@@ -534,15 +628,34 @@
    },
    "length": 10,
    "clue": {
-    "text": "Vehicle that might'",
+    "text": "Vehicle that might supply instruction by degrees (two words).",
     "enumeration": "10",
     "countFrom": "grid"
    },
    "solution": "STAGECOACH",
-   "annotationWithheld": {
-    "why": "'Vehicle that might'' is cut short as held: 'Vehicle' defines it, but the rest of the clue is missing",
-    "clue": "Vehicle that might'",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vehicle",
+      "at": 0,
+      "meaning": "a horse-drawn public carriage that changed horses along its route"
+     },
+     {
+      "text": "that might supply instruction by degrees",
+      "at": 8,
+      "meaning": "read the two words separately: a teacher or trainer who works one step at a time"
+     }
+    ],
+    "explanation": {
+     "surface": "Some kind of transport offers lessons, a little at a time.",
+     "walkthrough": "'Degrees' hints at a university, but 'by degrees' means step by step.",
+     "definitionFit": "It was a horse-drawn carriage, and its two halves also suggest a step and a tutor."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "degrees"
+    }
    }
   },
   {
@@ -722,15 +835,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "Which will you do, fused stay by the luggage or get the tickets? hidden",
+    "text": "Which will you do, stay by the luggage or get the tickets? (hidden).",
     "enumeration": "6",
     "countFrom": "grid"
    },
    "solution": "GEORGE",
-   "annotationWithheld": {
-    "why": "'Which will you do, fused stay by the luggage or get the tickets? hidden (6)' is garbled as held: 'luggage or get' holds the letters, but 'fused' and 'hidden' are stray OCR words and no clue word defines the answer",
-    "clue": "Which will you do, fused stay by the luggage or get the tickets? hidden",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "hidden",
+       "at": 60,
+       "note": "the setter says outright that the word is concealed in the sentence as printed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Which will you do, stay by the luggage or get the tickets",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two travellers at a station are deciding who minds the bags and who queues.",
+     "walkthrough": "The clue gives no definition; the sentence is there only to carry the word, which is a man's name."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -786,9 +920,59 @@
     "countFrom": "grid"
    },
    "solution": "FANDANGO",
-   "annotationWithheld": {
-    "why": "'Go after an enthusiast divided by what should unite.' has no definition as held: FAN split by AND, then GO, gives the letters, but no clue word defines the dance",
-    "clue": "Go after an enthusiast divided by what should unite."
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 3,
+       "note": "after says this piece comes behind the rest"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "divided by",
+         "at": 23,
+         "note": "something divided is split apart, with the divider standing in the gap"
+        }
+       ],
+       "parts": [
+        {
+         "words": "an enthusiast",
+         "at": 9,
+         "gives": "FAN",
+         "note": "a fan is a keen follower of something"
+        },
+        {
+         "words": "what should unite",
+         "at": 34,
+         "gives": "AND",
+         "note": "and is the word that joins two others, so uniting is its job"
+        }
+       ]
+      },
+      {
+       "words": "Go",
+       "at": 0,
+       "gives": "GO",
+       "note": "the word go, used as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to chase a fanatic who is torn apart by a supposed bond.",
+     "walkthrough": "The paradox is the point: a conjunction exists to join words, yet here it splits one. The clue gives no definition; the word sought is a lively Spanish dance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "unite"
+    }
    }
   },
   {
@@ -1045,15 +1229,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "Gassed, by a divinity.",
+    "text": "Gassed.",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "AERATED",
-   "annotationWithheld": {
-    "why": "'Gassed, by a divinity.' is garbled as held: 'Gassed' defines it, but 'by a divinity' belongs to 12-across and nothing builds the answer",
-    "clue": "Gassed, by a divinity.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gassed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gassed",
+       "at": 0,
+       "note": "here it means charged with a gas, as fizzy drinks are"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain definition with no wordplay. 'Gassed' suggests poisoning or chattering, but it is the soda-water sense.",
+     "definitionFit": "A fizzy drink has been treated in this way, with carbon dioxide forced into it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Gassed"
+    }
    }
   },
   {
@@ -1147,15 +1352,35 @@
    },
    "length": 10,
    "clue": {
-    "text": "Or I sat idle anag down",
+    "text": "Or I sat idle (anag.).",
     "enumeration": "10",
     "countFrom": "grid"
    },
    "solution": "EDITORIALS",
-   "annotationWithheld": {
-    "why": "'Or I sat idle anag down (10)' has no definition as held: OR I SAT IDLE rearranges to the answer, but 'down' is stray and no clue word defines newspaper leaders",
-    "clue": "Or I sat idle anag down",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 15,
+       "note": "this is the standard short form of anagram, telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Or I sat idle",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Early Times puzzles sometimes gave just the letters and the label, with no definition. The word sought means a newspaper's opinion pieces."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]
