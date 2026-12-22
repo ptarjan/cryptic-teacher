@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -407,9 +408,33 @@
     "enumeration": "4"
    },
    "solution": "DADO",
-   "annotationWithheld": {
-    "why": "Clue held as 'Father love.' gives DAD + O but has no definition of DADO, every word being used by the wordplay",
-    "clue": "Father love."
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Father",
+       "at": 0,
+       "gives": "DAD",
+       "note": "dad is an informal word for a father"
+      },
+      {
+       "words": "love",
+       "at": 7,
+       "gives": "O",
+       "note": "love is a score of nothing in tennis, written as the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The affection felt by a male parent.",
+     "walkthrough": "Both words are wordplay, so nothing defines the answer: it is the lower part of a room's wall when decorated differently from the upper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    }
    }
   },
   {
@@ -907,9 +932,31 @@
     "enumeration": "7"
    },
    "solution": "ESPARTO",
-   "annotationWithheld": {
-    "why": "Clue held as 'Rap toes (anag.)' gives the anagram of RAPTOES but has no definition of ESPARTO",
-    "clue": "Rap toes (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 10,
+       "note": "anag. is the short form of anagram, a plain instruction to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rap toes",
+       "at": 0,
+       "note": "these two words are the letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Nothing defines the answer: it is a tough grass of Spain and North Africa, used for making paper and rope."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1305,10 +1352,32 @@
     "enumeration": "6"
    },
    "solution": "OSTEND",
-   "annotationWithheld": {
-    "why": "Clue held as 'Stoned harbour' is an anagram of STONED with no separate anagram indicator, so 'Stoned' would be fodder and signal at once",
-    "clue": "Stoned harbour",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "harbour",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Stoned",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A port has had rocks thrown at it.",
+     "walkthrough": "'Stoned' seems to describe the harbour, but it gives only its letters. The harbour is in Belgium.",
+     "definitionFit": "It is a Belgian port on the North Sea, long served by ferries from England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stoned"
+    }
    }
   }
  ]
