@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -902,7 +903,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Live, corn, among trifolium",
+    "text": "Live corn among trifolium",
     "enumeration": "2,6",
     "separators": [
      {
@@ -912,11 +913,33 @@
     ]
    },
    "solution": "INCLOVER",
-   "annotationWithheld": {
-    "why": "Scan reads 'Live corn among trifolium': 'among trifolium' defines the answer and 'Live corn' is its exact anagram, but no printed word signals an anagram.",
-    "clue": "Live, corn, among trifolium",
-    "answer": "INCLOVER",
-    "recheck": "Anagrams with no signal word are now accepted for this source and year: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "among trifolium",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Live corn",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Growing cereal has come up in a field of another plant.",
+     "walkthrough": "Trifolium is the botanical name of a common three-leaved meadow plant, so the definition is a literal reading of an idiom for living in luxury.",
+     "definitionFit": "Trifolium is the genus name of clover, so anything standing among those plants is in clover."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "corn"
+    }
    }
   },
   {

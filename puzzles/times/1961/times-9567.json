@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -797,10 +798,32 @@
     "enumeration": "8"
    },
    "solution": "FRONDAGE",
-   "annotationWithheld": {
-    "why": "'Garden of fern leaves ?' (8): GARDEN OF rearranges to the answer and 'fern leaves' defines it, but no word of the clue signals an anagram",
-    "clue": "Garden of fern leaves ?",
-    "recheck": "Anagrams with no signal word are now accepted for this source and year: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fern leaves",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Garden of",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plot is planted entirely with ferns.",
+     "walkthrough": "'of' belongs with 'Garden' for its letters, not with the ferns.",
+     "definitionFit": "Fronds are the leaves of ferns, and frondage is a collective word for them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Garden"
+    }
    }
   },
   {
@@ -1018,10 +1041,33 @@
     "enumeration": "8"
    },
    "solution": "FANATICS",
-   "annotationWithheld": {
-    "why": "'In fact, as keen as mustard': the letters of 'In fact, as' rearrange to the answer, but no clue word signals the anagram, so the parse has no indicator",
-    "clue": "In fact, as keen as mustard",
-    "recheck": "Anagrams with no signal word are now accepted for this source and year: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "keen as mustard",
+      "at": 12,
+      "note": "the phrase is an adjective, a British saying for very eager, while the answer is a plural noun for people like that"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "In fact, as",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is truly full of enthusiasm.",
+     "walkthrough": "The first 'as' goes with 'In fact', not with the saying 'as keen as mustard', a British phrase for very enthusiastic.",
+     "definitionFit": "Fanatics are people of extreme enthusiasm, which is what the saying describes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fact"
+    }
    }
   },
   {
