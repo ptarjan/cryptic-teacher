@@ -98,7 +98,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1276,14 +1277,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "221In drowning my sorrows don't drink old port",
+    "text": "In drowning my sorrows I don't drink old port",
     "enumeration": "5"
    },
    "solution": "SIDON",
-   "annotationWithheld": {
-    "why": "Held as \"221In drowning my sorrows don't drink old port\": the OCR ran the clue number into 'In' and lost an 'I' before \"don't\", which the hidden word needs (sorrowS I DON't). Four characters to repair, over the limit, and no scan to confirm it.",
-    "clue": "221In drowning my sorrows don't drink old port",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old port",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in says that what is wanted lies inside the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drowning my sorrows I don't drink",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinker with troubles to forget avoids the vintage fortified wine.",
+     "walkthrough": "'Old port' looks like wine, but it is a harbour city: the ancient Phoenician one on the coast of modern Lebanon.",
+     "definitionFit": "It was a great Phoenician harbour in ancient times, now in Lebanon."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "port"
+    }
    }
   },
   {

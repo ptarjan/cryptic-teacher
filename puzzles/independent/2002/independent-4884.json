@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -816,15 +817,61 @@
    },
    "length": 5,
    "clue": {
-    "text": "Wading bird left when knocked over",
+    "text": "Wading bird left surrounded by other birds when knocked over",
     "enumeration": "5"
    },
    "solution": "STILT",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Wading bird left when knocked over'. 'Wading bird' defines STILT, but no sound wordplay gives the letters: L for left needs TITS reversed around it, and no word for TITS (such as 'birds') or container indicator is left once 'Wading bird' is the definition. The clue may have lost a word, and no scan or reprint was found.",
-    "clue": "Wading bird left when knocked over",
-    "answer": "STILT",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wading bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "when knocked over",
+       "at": 43,
+       "note": "something knocked over is turned about, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "surrounded by",
+         "at": 17,
+         "note": "surrounded by means that one part has another on both sides of it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "other birds",
+         "at": 31,
+         "gives": "TITS",
+         "note": "tits are small garden birds"
+        },
+        {
+         "words": "left",
+         "at": 12,
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wader is hemmed in by a flock after being toppled.",
+     "walkthrough": "'Left' looks like a verb, abandoned, but it is the direction.",
+     "definitionFit": "It is a long-legged black and white bird that feeds in shallow water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {

@@ -59,7 +59,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -111,14 +112,54 @@
    },
    "length": 7,
    "clue": {
-    "text": "Who's putting on fat? the medico",
+    "text": "Who's putting on fat? O the medico",
     "enumeration": "7"
    },
    "solution": "LOMBARD",
-   "annotationWithheld": {
-    "why": "Held as \"Who's putting on fat? the medico\". LARD (fat) round O + MB (medico) gives the letters, but no word held defines LOMBARD and nothing held gives the O; a word seems lost or misread ('fat o' the medico'?). No scan to confirm it.",
-    "clue": "Who's putting on fat? the medico",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Who's putting on",
+       "at": 0,
+       "note": "to put something on is to wear it, so one part is dressed in another, which goes round it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fat",
+       "at": 17,
+       "gives": "LARD",
+       "note": "lard is pig fat used in cooking"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "O",
+         "at": 22
+        },
+        {
+         "words": "the medico",
+         "at": 24,
+         "gives": "MB",
+         "note": "MB is the abbreviation for Bachelor of Medicine, a doctor's degree"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is getting plumper, and it turns out to be the doctor.",
+     "walkthrough": "No word defines the answer, an old Times habit. 'Putting on fat' is to be taken as wearing it like a coat, not as gaining weight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "putting"
+    }
    }
   },
   {
@@ -254,7 +295,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "foreign aircraft with a measure of food",
+    "text": "Across foreign aircraft with a measure of food",
     "enumeration": "14"
    },
    "solution": "TRANSMI",
@@ -262,10 +303,46 @@
     "5-down",
     "19-down"
    ],
-   "annotationWithheld": {
-    "why": "Held as \"foreign aircraft with a measure of food\", starting in lower case: the opening words are lost. MIG (foreign aircraft) + RATION (measure of food) fit TRANSMIGRATION, but the words defining it and giving TRANS are missing, with no scan to supply them.",
-    "clue": "foreign aircraft with a measure of food",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 24,
+       "note": "with sets one part next to another, so they are joined in a row"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Across",
+       "at": 0,
+       "gives": "TRANS",
+       "note": "trans- is the Latin prefix meaning across, as in transatlantic"
+      },
+      {
+       "words": "foreign aircraft",
+       "at": 7,
+       "gives": "MIG",
+       "note": "a MiG is a Soviet-designed fighter plane"
+      },
+      {
+       "words": "a measure of food",
+       "at": 29,
+       "gives": "RATION",
+       "note": "a ration is a fixed allowance of food"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plane from abroad is being crossed by someone carrying a portion of food.",
+     "walkthrough": "No word defines the answer, an old Times habit: every word goes into the building. The result is the passing of a soul into another body."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Across"
+    }
    }
   },
   {
@@ -1305,10 +1382,33 @@
     "enumeration": "9"
    },
    "solution": "TENNESSEE",
-   "annotationWithheld": {
-    "why": "Held as \"In postal district S.E.10 may it be?\". TENNESSEE is an anagram of S.E. + TEN + SEEN, so the clue probably ended 'may it be seen?', but SEEN is not in the clue as held and there is no scan or reprint to confirm it.",
-    "clue": "In postal district S.E.10 may it be?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In postal district S.E.10 may it be?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In postal district S.E.10 may it be?",
+       "at": 0,
+       "note": "say the number of the district first, then name its two letters one by one, and an American state is heard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether a place lies in a certain part of south-east London.",
+     "walkthrough": "S.E.10 is the London postal district of Greenwich. The place wanted is nowhere near it: it comes from pronouncing the address with its number first.",
+     "definitionFit": "The state's name, spoken, is the London district's number followed by its two compass letters."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "district"
+    }
    }
   }
  ]

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -838,14 +839,32 @@
    },
    "length": 4,
    "clue": {
-    "text": "Tarsi listed on the menu",
+    "text": "Tariff listed on the menu",
     "enumeration": "4"
    },
    "solution": "FARE",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Tarsi listed on the menu', is garbled OCR: 'Tarsi' gives nothing towards FARE and no repair within three letters is evident; no reprint found.",
-    "clue": "Tarsi listed on the menu",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tariff",
+      "at": 0,
+      "meaning": "a charge, such as the price of a bus or train ride"
+     },
+     {
+      "text": "listed on the menu",
+      "at": 7,
+      "meaning": "the food that a restaurant has to offer"
+     }
+    ],
+    "explanation": {
+     "surface": "A restaurant prints its scale of charges on the bill of food.",
+     "walkthrough": "It reads as one phrase about restaurant prices; cut it after the first word and each part means the same word.",
+     "definitionFit": "A passenger pays one kind, and a diner eats the other, the dishes on offer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tariff"
+    }
    }
   },
   {

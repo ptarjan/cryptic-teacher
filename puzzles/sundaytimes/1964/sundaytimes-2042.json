@@ -109,11 +109,17 @@
     "answer": "BUYAPIGINAPOKE",
     "sure": 99,
     "flag": false
+   },
+   "3-down": {
+    "answer": "NECESSARY",
+    "sure": 97,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -199,14 +205,32 @@
    },
    "length": 9,
    "clue": {
-    "text": "Money wanted here, it can't be done out.",
+    "text": "Money wanted here, it can't be done without.",
     "enumeration": "9"
    },
    "solution": "NECESSARY",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Money wanted here, it can't be done out.' The end is garbled, probably 'done without', more letters than an OCR repair may add, so the second definition is not in the clue.",
-    "clue": "Money wanted here, it can't be done out.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Money wanted here",
+      "at": 0,
+      "meaning": "in slang, 'the' followed by this word means the cash required for something"
+     },
+     {
+      "text": "it can't be done without",
+      "at": 19,
+      "meaning": "said of a thing that is essential"
+     }
+    ],
+    "explanation": {
+     "surface": "A business is short of funds and cannot go ahead until it gets them.",
+     "walkthrough": "It reads as one plea for funds; cut it at the comma and each part means the same word.",
+     "definitionFit": "It is slang for the cash needed, and the everyday word for something essential."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "done"
+    }
    }
   },
   {
@@ -645,14 +669,41 @@
    },
    "length": 6,
    "clue": {
-    "text": "Possibly is'a son for the old.",
+    "text": "Possibly is a son for the old Gaelic poet.",
     "enumeration": "6"
    },
    "solution": "OSSIAN",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Possibly is'a son for the old.' The anagram of 'is a son' is plain, but the noun after 'the old' (probably 'bard') is missing, so there is no definition.",
-    "clue": "Possibly is'a son for the old.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the old Gaelic poet",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Possibly",
+       "at": 0,
+       "note": "possibly means that the letters might be put in some other arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is a son",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly Highland writer may be about to have a boy.",
+     "definitionFit": "He is the legendary Gaelic bard whose supposed poems James Macpherson published in the 1760s."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "son"
+    }
    }
   },
   {
@@ -1047,9 +1098,9 @@
    },
    "solution": "WHAUP",
    "annotationWithheld": {
-    "why": "Clue as held: 'Scotch woodcock — an outsize helping!' WHAUP (Scots for curlew) fits the crossings, but nothing in the clue explains 'an outsize helping', so the parse is missing.",
+    "why": "The scan prints the clue as held, 'Scotch woodcock — an outsize helping! (5)'. WHAUP (Scots for a curlew) fits the crossings, but nothing explains 'an outsize helping', so the parse is missing.",
     "clue": "Scotch woodcock — an outsize helping!",
-    "recheck": "the page scan is now shown"
+    "answer": "WHAUP"
    }
   },
   {

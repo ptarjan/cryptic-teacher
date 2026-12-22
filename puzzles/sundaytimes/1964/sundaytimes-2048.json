@@ -88,7 +88,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -149,14 +150,47 @@
    },
    "length": 7,
    "clue": {
-    "text": "A bit, of egg for the meal — bun too.",
+    "text": "A bit of egg for the meal — bun needed too.",
     "enumeration": "7"
    },
    "solution": "ALBUMEN",
-   "annotationWithheld": {
-    "why": "Clue as held: 'A bit, of egg for the meal — bun too.' The answer is an anagram of MEAL BUN but no word as held signals one; 'too' is probably misread.",
-    "clue": "A bit, of egg for the meal — bun too.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bit of egg",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "needed too",
+       "at": 32,
+       "note": "said out loud, 'needed' is 'kneaded', what a baker does to dough, so the letters are worked into a new shape"
+      }
+     ],
+     "parts": [
+      {
+       "words": "meal",
+       "at": 21
+      },
+      {
+       "words": "bun",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A baker's list: some egg has to go into the meal, and a bun is wanted as well.",
+     "walkthrough": "The signal is a baker's pun: 'needed' is to be taken as 'kneaded'.",
+     "definitionFit": "The white is one part of an egg, the part surrounding the yolk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "needed"
+    }
    }
   },
   {

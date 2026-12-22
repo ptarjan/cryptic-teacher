@@ -50,7 +50,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -565,14 +566,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "Refer to another authority ate the glove",
+    "text": "Refer to another authority about the glove",
     "enumeration": "5"
    },
    "solution": "REMIT",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Refer to another authority ate the glove'. 'ate' is garbled (perhaps 're' or 'about', for RE) and no page image exists to read it; the glove would also be MITT, one T more than the answer has.",
-    "clue": "Refer to another authority ate the glove",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Refer to another authority",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 27,
+       "gives": "RE",
+       "note": "re means about, as at the head of a business letter"
+      },
+      {
+       "words": "the glove",
+       "at": 33,
+       "gives": "MIT",
+       "note": "mit is an old spelling of mitt, a glove without separate fingers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to take a question about a glove to a different office.",
+     "walkthrough": "The glove is usually spelt with a double T today; the single T is an old form.",
+     "definitionFit": "In law, to send a case back or on to another court or body for decision."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
