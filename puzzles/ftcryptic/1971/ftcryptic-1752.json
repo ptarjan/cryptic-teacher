@@ -83,7 +83,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -970,14 +971,55 @@
    },
    "length": 8,
    "clue": {
-    "text": "Giant company has to you and me",
+    "text": "Giant company has to ruin you and me",
     "enumeration": "8"
    },
    "solution": "COLOSSUS",
-   "annotationWithheld": {
-    "why": "Held as 'Giant company has to you and me': CO (company) and US (you and me) are there, but no word gives LOSS, which a word dropped from the scan ('has loss to') would supply; no scan to confirm it.",
-    "clue": "Giant company has to you and me",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Giant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 14,
+       "note": "has attaches the next piece to the one before it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "company",
+       "at": 6,
+       "gives": "CO"
+      },
+      {
+       "words": "ruin",
+       "at": 21,
+       "gives": "LOSS",
+       "note": "ruin as a noun is destruction or loss"
+      },
+      {
+       "words": "you and me",
+       "at": 26,
+       "gives": "US",
+       "note": "you and me together are us"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A huge corporation is bound to bankrupt the pair of us.",
+     "walkthrough": "'Giant company' reads as one huge firm; the definition is the first word alone. 'Ruin' looks like a verb but acts as a noun.",
+     "definitionFit": "The word means a huge statue, like the one at Rhodes, and so any giant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ruin"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -895,14 +896,33 @@
    },
    "length": 9,
    "clue": {
-    "text": "Was Prince Henry a labourer? 10.",
+    "text": "Was Prince Henry a labourer?",
     "enumeration": "9"
    },
    "solution": "NAVIGATOR",
-   "annotationWithheld": {
-    "why": "'Was Prince Henry a labourer? 10.' (9): the stray '10.' was run into the clue from the page, and there is no scan crop to read it off",
-    "clue": "Was Prince Henry a labourer? 10.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prince Henry",
+      "at": 4,
+      "meaning": "the fifteenth-century Portuguese prince who sponsored voyages of exploration is known by this title"
+     },
+     {
+      "text": "a labourer",
+      "at": 17,
+      "meaning": "the old full form of 'navvy', a workman who dug canals and railways"
+     }
+    ],
+    "explanation": {
+     "surface": "The question is whether a member of a royal family did manual work.",
+     "walkthrough": "Britain's canals were once called navigations, and the men who dug them took their name from that; 'navvy' is the short form.",
+     "definitionFit": "The Portuguese prince has this word as his title, and the canal digger's name 'navvy' is short for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "labourer"
+    }
    }
   },
   {
@@ -1265,10 +1285,32 @@
     "text": "Little land has been taken"
    },
    "solution": "INLET",
-   "annotationWithheld": {
-    "why": "'Little land has been taken' (no count): the clue is cut short; nothing in it defines an arm of the sea, and the remaining words are missing from the feed",
-    "clue": "Little land has been taken",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Little land has been taken",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Little land has been taken",
+       "at": 0,
+       "note": "the taker is the sea, which has bitten a small piece out of the coast"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An invading army has captured only a small amount of territory.",
+     "walkthrough": "It sounds like a military campaign or a property deal, but it is the sea that has done the taking.",
+     "definitionFit": "A narrow arm of the sea occupies a small space where the coast would otherwise be."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "taken"
+    }
    }
   },
   {
@@ -1290,10 +1332,48 @@
     ]
    },
    "solution": "REDROVERS",
-   "annotationWithheld": {
-    "why": "'Discover Russian team on the buses, perhaps' (3,6): RED + ROVERS uses 'Russian team', but 'Discover' has no job as definition, leaf or link, so the clue seems garbled",
-    "clue": "Discover Russian team on the buses, perhaps",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the buses, perhaps",
+      "at": 22,
+      "note": "these were all-day tickets for London's buses, and so the people who travelled with them"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Discover",
+       "at": 0,
+       "note": "discover tells the solver to find the pieces and set them side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Russian",
+       "at": 9,
+       "gives": "RED",
+       "note": "red stood for Russian in the Soviet era"
+      },
+      {
+       "words": "team",
+       "at": 17,
+       "gives": "ROVERS",
+       "note": "Rovers is part of the name of many football teams, such as Blackburn Rovers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A side from Moscow is found travelling by public transport.",
+     "walkthrough": "A Red Rover was a day ticket giving unlimited travel on London's red buses, popular with children exploring the city.",
+     "definitionFit": "Holders of London's old all-day bus ticket could be found travelling on the buses."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "team"
+    }
    }
   },
   {

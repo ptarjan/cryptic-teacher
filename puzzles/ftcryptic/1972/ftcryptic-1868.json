@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1170,14 +1171,46 @@
    },
    "length": 6,
    "clue": {
-    "text": "In mass enthusiasm Table.6. cern agreement",
+    "text": "In mass enthusiasm we discern agreement",
     "enumeration": "6"
    },
    "solution": "ASSENT",
-   "annotationWithheld": {
-    "why": "Held as 'In mass enthusiasm Table.6. cern agreement': OCR lost the words between 'enthusiasm' and '(dis)cern'. The answer is hidden in 'mass enthusiasm' and the definition is 'agreement', but the missing words are unknown.",
-    "clue": "In mass enthusiasm Table.6. cern agreement",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "agreement",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in says that what is wanted lies within the words that come next"
+      },
+      {
+       "text": "we discern",
+       "at": 19,
+       "note": "to discern is to make something out, so a word has to be spotted among the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mass enthusiasm",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "When a whole crowd is excited, it is clear that everyone thinks alike.",
+     "definitionFit": "Giving consent to a proposal is a formal way of agreeing to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "discern"
+    }
    }
   },
   {

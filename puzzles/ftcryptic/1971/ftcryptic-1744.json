@@ -93,7 +93,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -315,14 +316,54 @@
    },
    "length": 5,
    "clue": {
-    "text": "A father has the separately",
+    "text": "A father has the right separately",
     "enumeration": "5"
    },
    "solution": "APART",
-   "annotationWithheld": {
-    "why": "Held as 'A father has the separately': A + PA gives APA, but nothing in the clue gives RT; a word (perhaps 'right') is missing after 'the', and there is no scan to supply it.",
-    "clue": "A father has the separately",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "separately",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 9,
+       "note": "has attaches the next piece to the one before it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "father",
+       "at": 2,
+       "gives": "PA",
+       "note": "pa is an informal word for father"
+      },
+      {
+       "words": "the right",
+       "at": 13,
+       "gives": "RT",
+       "note": "Rt is an abbreviation for right, as in Rt Hon."
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A divorced dad is legally allowed to act on his own.",
+     "walkthrough": "'The right' sounds like a legal entitlement, but it is only an abbreviation, as in 'Rt Hon.' for Right Honourable.",
+     "definitionFit": "Things kept at a distance from each other are kept separately."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
