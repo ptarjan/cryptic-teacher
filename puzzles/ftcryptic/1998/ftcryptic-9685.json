@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -438,14 +439,53 @@
    },
    "length": 6,
    "clue": {
-    "text": "Deny agent trap the east",
+    "text": "Deny agent travelling to the east",
     "enumeration": "6"
    },
    "solution": "NEGATE",
-   "annotationWithheld": {
-    "why": "Held as 'Deny agent trap the east (6)': NEGATE is an anagram of AGENT plus E, but no word signals an anagram ('trap' does not), so the clue seems misread or cut and no source gives the printed words",
-    "clue": "Deny agent trap the east",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deny",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "travelling",
+         "at": 11,
+         "note": "travelling means on the move, so the letters shift about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "agent",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "words": "the east",
+       "at": 25,
+       "gives": "E",
+       "note": "E is the compass abbreviation for east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Orders are given to refuse a spy who is on his way to the Orient.",
+     "walkthrough": "The surface suggests a spy on the move; 'travelling' describes letters, not a person.",
+     "definitionFit": "To contradict a statement, or make it count for nothing, is to say that it is not so."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "travelling"
+    }
    }
   },
   {

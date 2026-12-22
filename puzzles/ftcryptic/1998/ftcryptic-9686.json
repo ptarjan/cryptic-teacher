@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1696,7 +1697,7 @@
    },
    "length": 6,
    "clue": {
-    "text": "hours in future?",
+    "text": "24 hours in future?",
     "enumeration": "3,3",
     "separators": [
      {
@@ -1706,10 +1707,28 @@
     ]
    },
    "solution": "ONEDAY",
-   "annotationWithheld": {
-    "why": "Clue held as 'hours in future? (3,3)': the opening number (probably '24') is cut off by OCR and no scan or reprint gives it",
-    "clue": "hours in future?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "24 hours",
+      "at": 0,
+      "meaning": "the time from one midnight to the next"
+     },
+     {
+      "text": "in future",
+      "at": 9,
+      "meaning": "at some unspecified time to come"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone wonders what the next twenty-four hours will bring.",
+     "walkthrough": "Read straight through, it is a single span of time; cut it after 'hours' and each half stands alone.",
+     "definitionFit": "Midnight to midnight is a single date on the calendar, and the same phrase promises that something will happen eventually."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "future"
+    }
    }
   }
  ]
