@@ -57,7 +57,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -159,14 +160,32 @@
    },
    "length": 9,
    "clue": {
-    "text": "A device to bring order (two words) into force",
+    "text": "A device to bring into force",
     "enumeration": "9"
    },
    "solution": "IMPLEMENT",
-   "annotationWithheld": {
-    "why": "Held as 'A device to bring order (two words) into force': the stray words 'order (two words)' ran in from the neighbouring 6-down, and there is no scan crop to read the clue from.",
-    "clue": "A device to bring order (two words) into force",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A device",
+      "at": 0,
+      "meaning": "a tool or utensil made for a particular job"
+     },
+     {
+      "text": "to bring into force",
+      "at": 9,
+      "meaning": "to carry out a plan or put a law into effect"
+     }
+    ],
+    "explanation": {
+     "surface": "A gadget is used for making a law take effect.",
+     "walkthrough": "The clue reads as one phrase about a gadget; cut it after 'device' and a noun is followed by a verb.",
+     "definitionFit": "As a noun it is a tool or utensil; as a verb it is to put a plan or law into effect."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "force"
+    }
    }
   },
   {
@@ -178,14 +197,48 @@
    },
    "length": 5,
    "clue": {
-    "text": "Tom cat's fraud written",
+    "text": "Tom cat's fraud",
     "enumeration": "5"
    },
    "solution": "CHEAT",
-   "annotationWithheld": {
-    "why": "Held as 'Tom cat's fraud written': the stray 'written' ran in from the neighbouring 7-down 'rewritten', and what is left has no anagram indicator for HE-CAT; no scan crop to read it from.",
-    "clue": "Tom cat's fraud written",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fraud",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "'s",
+       "at": 7,
+       "note": "'s is short for has, so one piece holds another within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cat",
+       "at": 4
+      },
+      {
+       "words": "Tom",
+       "at": 0,
+       "gives": "HE",
+       "note": "a tom is a male animal, a he"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The family pet has been caught in some deception.",
+     "walkthrough": "'Tom cat' looks like one animal; split it, and the apostrophe means 'has'.",
+     "definitionFit": "Both words can name a swindler, a person who deceives others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tom"
+    }
    }
   },
   {
@@ -245,14 +298,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Wine for the Navy many and navy?",
+    "text": "Wine for the Navy?",
     "enumeration": "7"
    },
    "solution": "SEAPORT",
-   "annotationWithheld": {
-    "why": "Held as 'Wine for the Navy many and navy?': the stray words 'many and navy' ran in from a neighbouring clue, and there is no scan crop to read the clue from.",
-    "clue": "Wine for the Navy many and navy?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wine for the Navy?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wine for the Navy?",
+       "at": 0,
+       "note": "think of a fortified wine and of where the Navy works; run together they name a place where ships call"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The sailors' mess is choosing something to drink.",
+     "walkthrough": "The question mark flags the pun: a fortified wine is treated as if it came in a special naval variety, while the word really means a harbour town.",
+     "definitionFit": "A harbour town suits the Navy, and its name ends in a fortified wine from Portugal."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Wine"
+    }
    }
   },
   {
@@ -1024,14 +1100,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "The islander seems down on their on the square",
+    "text": "The islander seems on the square",
     "enumeration": "5"
    },
    "solution": "CUBAN",
-   "annotationWithheld": {
-    "why": "Held as 'The islander seems down on their on the square': the stray words 'down on their' ran in from the neighbouring 17-down, and there is no scan crop to read the clue from.",
-    "clue": "The islander seems down on their on the square",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The islander seems on the square",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The islander seems on the square",
+       "at": 0,
+       "note": "'on the square' means honest, but here it points to a solid with six square faces, whose name this Caribbean person's nationality resembles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The man from the island appears to be honest.",
+     "walkthrough": "'On the square' means honest, but 'seems' points to the look of the word: it resembles an adjective from the solid with six square faces.",
+     "definitionFit": "This person is from a Caribbean island, and the nationality looks as if it came from 'cube'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "square"
+    }
    }
   },
   {
