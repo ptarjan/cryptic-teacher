@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -40,9 +41,38 @@
     ]
    },
    "solution": "SWINGLETREES",
-   "annotationWithheld": {
-    "why": "Revised version of \"Let Rees be hanged\" (7,5): pure wordplay (SWING + LET REES) with no clue word defining the answer, which the schema cannot hold",
-    "clue": "Revised version of \" Let Rees be hanged \""
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Revised version of",
+       "at": 0,
+       "note": "a revision may change the order of a text, so the last part of the quoted words is moved to the front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "be hanged",
+       "at": 30,
+       "gives": "SWING",
+       "note": "to swing is old slang for dying on the gallows"
+      },
+      {
+       "words": "Let Rees",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has rewritten a call for a man named Rees to be sent to the gallows.",
+     "walkthrough": "No word defines the answer, which is the set of pivoted crossbars that a horse's traces are fastened to."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Revised"
+    }
    }
   },
   {
@@ -58,9 +88,52 @@
     "enumeration": "7"
    },
    "solution": "SNOWDON",
-   "annotationWithheld": {
-    "why": "Reversed signs of assent about the present (7): pure wordplay (NOW inside SDON) with no clue word defining the answer",
-    "clue": "Reversed signs of assent about the present"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 25,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Reversed",
+         "at": 0,
+         "note": "reversed means turned back to front, so the letters are read the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "signs of assent",
+         "at": 9,
+         "gives": "NODS",
+         "note": "nods are movements of the head that say yes"
+        }
+       ]
+      },
+      {
+       "words": "the present",
+       "at": 31,
+       "gives": "NOW",
+       "note": "now is the present moment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People who had agreed about a gift have changed their minds.",
+     "walkthrough": "'The present' is a moment, not a gift. No word defines the answer, the highest mountain in Wales."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "present"
+    }
    }
   },
   {
@@ -123,9 +196,48 @@
     "enumeration": "9"
    },
    "solution": "GASOMETER",
-   "annotationWithheld": {
-    "why": "Great alteration about some (9): pure wordplay (SOME inside an anagram of GREAT) with no clue word defining the answer",
-    "clue": "Great alteration about some"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 17,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "alteration",
+         "at": 6,
+         "note": "an alteration is a change, so the letters beside it are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Great",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "some",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain people or things have been changed a great deal.",
+     "walkthrough": "No word defines the answer, the huge round tank that stored a town's fuel supply."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -218,9 +330,36 @@
     "enumeration": "5"
    },
    "solution": "EASED",
-   "annotationWithheld": {
-    "why": "Pleased in the singular (5): pure wordplay (PLEASED less PL) with no clue word defining the answer",
-    "clue": "Pleased in the singular"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "in the singular",
+       "at": 8,
+       "note": "singular means not plural, so the usual short form of 'plural' is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pleased",
+       "at": 0,
+       "note": "this word is used just as it is printed, before anything is taken from it"
+      },
+      {
+       "gives": "PL"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One person alone is happy.",
+     "walkthrough": "PL is the grammar-book abbreviation for plural. No word defines the answer, which means relieved or made less tight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "singular"
+    }
    }
   },
   {
@@ -236,10 +375,59 @@
     "enumeration": "7"
    },
    "solution": "ENTITLE",
-   "annotationWithheld": {
-    "why": "Ten mixed it with the French finish (7): pure wordplay (anagram of TEN IT + LE) with no clue word defining the answer",
-    "clue": "Ten mixed it with the French finish",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 13,
+       "note": "with sets one piece alongside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "mixed",
+           "at": 4,
+           "note": "mixed means stirred together, so the letters round about it are put in a new order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Ten",
+           "at": 0
+          }
+         ]
+        },
+        {
+         "words": "it",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "the French finish",
+       "at": 18,
+       "gives": "LE",
+       "note": "le is a French word for 'the', and it is placed at the finish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ten people fought with the French until the very end.",
+     "walkthrough": "'Mixed it' suggests a brawl, but the two words do separate jobs. No word defines the answer, a verb for giving someone a right or a book its name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "finish"
+    }
    }
   },
   {
@@ -293,9 +481,33 @@
     "enumeration": "9"
    },
    "solution": "OVERSTEPS",
-   "annotationWithheld": {
-    "why": "Six times what the bowler takes each time he delivers? (9): pure wordplay (OVER + STEPS) with no clue word defining the answer",
-    "clue": "Six times what the bowler takes each time he delivers?"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Six times",
+       "at": 0,
+       "gives": "OVER",
+       "note": "in cricket a bowler delivers the ball six times in one over"
+      },
+      {
+       "words": "what the bowler takes each time he delivers",
+       "at": 10,
+       "gives": "STEPS",
+       "note": "a bowler takes steps in the run-up to each delivery"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricket bowler is said to take something six times over.",
+     "walkthrough": "'Six times' looks like a multiplication, but it is cricket's unit of six deliveries. No word defines the answer, a verb for going beyond a limit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "times"
+    }
    }
   },
   {
@@ -350,9 +562,50 @@
     "enumeration": "6"
    },
    "solution": "DREAMS",
-   "annotationWithheld": {
-    "why": "Doctor with the same change (6): pure wordplay (DR + anagram of SAME) with no clue word defining the answer",
-    "clue": "Doctor with the same change"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with the",
+       "at": 7,
+       "note": "with sets one piece alongside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Doctor",
+       "at": 0,
+       "gives": "DR",
+       "note": "Dr is the usual abbreviation of the title"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "change",
+         "at": 21,
+         "note": "a change is an alteration, so the letters beside it are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "same",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A physician is undergoing an identical alteration.",
+     "walkthrough": "No word defines the answer, the scenes that pass through a sleeper's mind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
    }
   },
   {
@@ -368,9 +621,49 @@
     "enumeration": "8"
    },
    "solution": "OBEDIENT",
-   "annotationWithheld": {
-    "why": "Order to die at the ends of night (8): pure wordplay (OBE + DIE + NT) with no clue word defining the answer",
-    "clue": "Order to die at the ends of night"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Order",
+       "at": 0,
+       "gives": "OBE",
+       "note": "OBE is the Order of the British Empire, a British honour"
+      },
+      {
+       "words": "to die",
+       "at": 6,
+       "gives": "DIE",
+       "note": "this supplies the verb itself, die"
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "at the ends of",
+         "at": 13,
+         "note": "the ends of a word are its first and last letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "night",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is commanded to perish as darkness falls and lifts.",
+     "walkthrough": "'Order' is not a command here but an honour. No word defines the answer, a description of someone who does as they are told."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Order"
+    }
    }
   },
   {

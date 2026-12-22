@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -289,14 +290,68 @@
    },
    "length": 6,
    "clue": {
-    "text": "A shudder, mostly, when honour",
+    "text": "A shudder, mostly, when recalling criminal code of honour",
     "enumeration": "6"
    },
    "solution": "OMERTA",
-   "annotationWithheld": {
-    "why": "Clue as held, 'A shudder, mostly, when honour', has no reversal indicator for TREMO(R) and no full definition of the silent code; the OCR text appears cut short and no search found the printed words.",
-    "clue": "A shudder, mostly, when honour",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "criminal code of honour",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "when recalling",
+       "at": 19,
+       "note": "recalling is calling back, so the run of letters is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "mostly",
+           "at": 11,
+           "note": "mostly means not entirely, so the last letter is dropped"
+          }
+         ],
+         "parts": [
+          {
+           "words": "shudder",
+           "at": 2,
+           "gives": "TREMOR",
+           "note": "a tremor is a shaking movement"
+          },
+          {
+           "gives": "R"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone shivers at the memory of the rules that gangsters live by.",
+     "walkthrough": "'Recalling' looks like remembering, but it means calling back, and it applies to the opening 'A' as well as to the shudder.",
+     "definitionFit": "This is the Mafia's rule of silence, by which members never talk to the police."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "recalling"
+    }
    }
   },
   {
