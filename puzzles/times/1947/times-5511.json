@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -758,10 +759,36 @@
     "enumeration": "7"
    },
    "solution": "PISTOLS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Cool pistol shot' for PISTOLS: no parse found; 'pistol shot' does not rearrange to the answer and 'Cool' defines nothing, so the clue looks garbled by OCR and no reprint was found.",
-    "clue": "Cool pistol shot",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Cool",
+       "at": 0,
+       "note": "something cool has lost its heat, so the letters for high temperature are taken out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pistol shot",
+       "at": 5
+      },
+      {
+       "gives": "HOT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A marksman fires calmly.",
+     "walkthrough": "'Cool' looks like praise for the marksman, but it tells you to take the heat out of 'pistol shot'. No word defines the answer, a set of handguns."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Cool"
+    }
    }
   },
   {
