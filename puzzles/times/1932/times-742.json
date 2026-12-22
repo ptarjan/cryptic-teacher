@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -333,16 +334,33 @@
    },
    "length": 7,
    "clue": {
-    "text": "Old ships appropriately used in Fleet-street. 8 ee 17.",
+    "text": "Old ships appropriately used in Fleet-street.",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "GALLEYS",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Old ships appropriately used in Fleet-street. 8 ee 17.' The stray words '8 ee 17' are the next clue ('8 See 17') run into this one, and no scan exists to read the clue off.",
-    "clue": "Old ships appropriately used in Fleet-street. 8 ee 17.",
-    "answer": "GALLEYS",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old ships",
+      "at": 0,
+      "meaning": "low, flat vessels driven by banks of oars, often rowed by slaves or convicts"
+     },
+     {
+      "text": "appropriately used in Fleet-street",
+      "at": 10,
+      "meaning": "the long metal trays that held a printer's set type, and the proofs taken from them; Fleet Street was the home of London's newspapers"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Fleet Street is the London street where the national newspapers were based. 'Appropriately' nods to the pun: ships belong in a fleet.",
+     "definitionFit": "Both are everyday nouns in their fields: oared warships of the ancient Mediterranean, and the trays or proofs of a newspaper's printers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Fleet-street"
+    }
    }
   },
   {
@@ -849,10 +867,35 @@
    },
    "length": 7,
    "clue": {
-    "enumeration": "7",
-    "missing": true
+    "text": "but these use them.",
+    "enumeration": "7"
    },
-   "solution": "GOLFERS"
+   "solution": "GOLFERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "but these use them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "but these use them",
+       "at": 0,
+       "note": "the sentence carries on from the clue printed just before it, 14 down, 'Mother throws these clubs': 'them' are the clubs, and 'these' are the people who swing them"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue makes no sense alone: it finishes the sentence begun at 14 down, 'Mother throws these clubs'. The clubs are sporting ones, so ask who plays with them.",
+     "definitionFit": "People who play a round on the links are the ones who put such clubs to use."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -1372,7 +1415,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "It doesn't take an oculist to detect this or reply to it two words down",
+    "text": "It doesn't take an oculist to detect this — or reply to it",
     "enumeration": "4,3",
     "separators": [
      {
@@ -1382,11 +1425,32 @@
     ]
    },
    "solution": "GLADEYE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'It doesn't take an oculist to detect this or reply to it two words down (4,3)'. The stray word 'down' is the heading of the Down clues run into this one, and no scan exists to read the clue off.",
-    "clue": "It doesn't take an oculist to detect this or reply to it two words down",
-    "answer": "GLADEYE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It doesn't take an oculist to detect this — or reply to it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It doesn't take an oculist to detect this — or reply to it",
+       "at": 0,
+       "note": "an oculist is an eye doctor, but what is noticed here is no ailment: it is a flirtatious look, which anyone can spot and return"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Oculist' suggests a medical condition needing an expert. 'Reply to it' kills that idea: nobody answers a disease, but one can answer an inviting glance.",
+     "definitionFit": "To give someone this is to look at them flirtatiously, a signal needing no medical training to notice or return."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "oculist"
+    }
    }
   }
  ]
