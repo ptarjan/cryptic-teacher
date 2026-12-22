@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1250,14 +1251,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "High-placed woman fin-ern currency",
+    "text": "High-placed woman finished accumulating Eastern currency",
     "enumeration": "7"
    },
    "solution": "DOYENNE",
-   "annotationWithheld": {
-    "why": "High-placed woman fin-ern currency (7): 'fin-ern' is OCR garble; DOYENNE looks like YEN (currency) in DONE (finished), but the words around 'currency' cannot be recovered and no reprint was found",
-    "clue": "High-placed woman fin-ern currency",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "High-placed woman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accumulating",
+       "at": 27,
+       "note": "accumulating means gathering in, so one piece takes another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "finished",
+       "at": 18,
+       "gives": "DONE",
+       "note": "done means finished or completed"
+      },
+      {
+       "words": "Eastern currency",
+       "at": 40,
+       "gives": "YEN",
+       "note": "the yen is the money of Japan, in the Far East"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A powerful woman has stopped piling up foreign money.",
+     "walkthrough": "'Finished accumulating' reads as one phrase about stopping; split it, and each word has its own job.",
+     "definitionFit": "She is the senior or most respected woman in her group or profession."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "finished"
+    }
    }
   },
   {

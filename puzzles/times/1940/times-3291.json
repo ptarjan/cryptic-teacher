@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1098,14 +1099,61 @@
    },
    "length": 6,
    "clue": {
-    "text": "The lid's up middle",
+    "text": "The lid's up and it's in the middle",
     "enumeration": "6"
    },
    "solution": "DISTIL",
-   "annotationWithheld": {
-    "why": "Clue held as 'The lid's up middle' (6) for DISTIL: no parse gives DISTIL from these words; the clue appears cut or garbled by OCR, and no reprint or search found the full wording.",
-    "clue": "The lid's up middle",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 10,
+       "note": "up in a down clue means the letters are written from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "and",
+         "at": 13,
+         "note": "and joins a further instruction to the first one"
+        },
+        {
+         "text": "in the middle",
+         "at": 22,
+         "note": "in the middle means one piece sits within the other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The lid's",
+         "at": 0,
+         "gives": "LID",
+         "note": "the cover of a pot, taken as printed without its article and 's"
+        },
+        {
+         "words": "it's",
+         "at": 17,
+         "gives": "ITS",
+         "note": "the word is used for its own letters, without the apostrophe"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The cover has been raised and is stuck halfway.",
+     "walkthrough": "The whole assembled run is read upwards, not only the cover. Nothing in the clue defines the answer, which means to purify a liquid by boiling and condensing it; Times setters of 1940 allowed that."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {

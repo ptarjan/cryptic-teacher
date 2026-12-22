@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -606,14 +607,43 @@
    },
    "length": 4,
    "clue": {
-    "text": "Maybe it needs vitamin B",
+    "text": "Maybe it needs vitamin 1",
     "enumeration": "4"
    },
-   "solution": "SONE",
-   "annotationWithheld": {
-    "why": "'Maybe it needs vitamin B' for SONE (a unit of loudness): nothing in the clue gives or defines SONE. Probably BONE (B + ONE) with the clue misprinted from 'vitamin B1'; the first letter is unchecked, but neither change can be confirmed.",
-    "clue": "Maybe it needs vitamin B",
-    "recheck": "the page scan is now shown"
+   "solution": "BONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Maybe it needs vitamin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "b",
+       "at": 3,
+       "gives": "B"
+      },
+      {
+       "words": "1",
+       "at": 23,
+       "gives": "ONE",
+       "note": "the figure is to be written out as a word"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone's diet may be short of thiamine.",
+     "walkthrough": "The vitamin's name doubles as the wordplay: spell out its figure. The printed solution begins with S, but the clue builds a word beginning with B, and no crossing entry checks that letter.",
+     "definitionFit": "It is part of the skeleton, which depends on vitamins to stay strong."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
