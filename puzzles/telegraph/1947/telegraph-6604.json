@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -124,9 +125,33 @@
    },
    "length": 6,
    "clue": {
-    "missing": true
+    "text": "Voted and lost its head"
    },
-   "solution": "POLLED"
+   "solution": "POLLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Voted",
+      "at": 0,
+      "meaning": "took part in an election by casting a ballot"
+     },
+     {
+      "text": "lost its head",
+      "at": 10,
+      "meaning": "of a tree: had its top cut off so that it would grow new shoots"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody casts a ballot and then promptly panics.",
+     "walkthrough": "'Lost its head' looks like an order to drop a first letter, or a fit of panic; it is a second meaning, used of trees cut back to the trunk.",
+     "definitionFit": "It covers both casting a ballot and having the top lopped off, as is done to a willow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 4,
@@ -137,14 +162,36 @@
    },
    "length": 4,
    "clue": {
-    "text": "They are certainly not in"
+    "text": "They are certainly not in favour"
    },
    "solution": "NOES",
-   "annotationWithheld": {
-    "why": "'They are certainly not in' is cut short: the end of the clue and its count are missing, probably a word such as 'favour', and no copy of the page can be read",
-    "clue": "They are certainly not in",
-    "answer": "NOES",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are certainly not in favour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are certainly not in favour",
+       "at": 0,
+       "note": "not the unpopular, but the votes cast against a motion, or the people who cast them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some unlucky people have fallen badly out of favour.",
+     "walkthrough": "'Not in favour' suggests people who are disliked; take it as the language of a debate. In the British Parliament the votes on each side are counted and announced separately.",
+     "definitionFit": "In a parliamentary division these are the votes against, so they oppose the motion."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "favour"
+    }
    }
   },
   {
@@ -253,15 +300,36 @@
    },
    "length": 13,
    "clue": {
-    "text": "The quality that resists ment",
+    "text": "The quality that resists appeasement",
     "enumeration": "13"
    },
    "solution": "IMPLACABILITY",
-   "annotationWithheld": {
-    "why": "'The quality that resists ment' is cut short: a word ending in 'ment', probably 'appeasement', has lost its beginning, and no copy of the page can be read",
-    "clue": "The quality that resists ment",
-    "answer": "IMPLACABILITY",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The quality that resists appeasement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The quality that resists appeasement",
+       "at": 0,
+       "note": "a plain description of a trait: that of someone whose anger no concession will soothe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It recalls the 1930s argument over whether to make concessions to a dictator.",
+     "walkthrough": "There is no wordplay here. In 1947 'appeasement' would bring to mind Britain's pre-war policy towards Hitler, but it has its general sense of pacifying someone.",
+     "definitionFit": "A person with this trait cannot be pacified or won over, whatever is offered."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "appeasement"
+    }
    }
   },
   {
@@ -280,10 +348,9 @@
    },
    "solution": "METEOROLOGIST",
    "annotationWithheld": {
-    "why": "'To get more sell\" (ana' is cut short and misread: the anagram needs 'To get more soil', and no word in what is held defines the answer",
+    "why": "The scan prints the whole clue as '\"To get more soil\" (anag.) (13)': the anagram of 'To get more soil' is sound, but no word of the clue defines the answer.",
     "clue": "To get more sell\" (ana",
-    "answer": "METEOROLOGIST",
-    "recheck": "the page scan is now shown"
+    "answer": "METEOROLOGIST"
    }
   },
   {
@@ -459,15 +526,55 @@
    },
    "length": 7,
    "clue": {
-    "text": "The stone that is all a fe a dowry",
+    "text": "The stone that is all a fairy has for a dowry",
     "enumeration": "7"
    },
    "solution": "PERIDOT",
-   "annotationWithheld": {
-    "why": "'The stone that is all a fe a dowry' is cut short: words after 'fe' are missing at the line end, and no copy of the page can be read",
-    "clue": "The stone that is all a fe a dowry",
-    "answer": "PERIDOT",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The stone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "all",
+       "at": 18,
+       "note": "all says there is nothing more to come, so the two pieces make up the whole"
+      },
+      {
+       "text": "has for",
+       "at": 30,
+       "note": "has for says one thing is accompanied by another, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a fairy",
+       "at": 22,
+       "gives": "PERI",
+       "note": "a peri is a fairy of Persian mythology"
+      },
+      {
+       "words": "a dowry",
+       "at": 38,
+       "gives": "DOT",
+       "note": "dot is an old word, from French, for the property a bride brings to her marriage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poor fairy bride brings only a single jewel to her marriage.",
+     "walkthrough": "Both pieces are rare words: one comes from Persian legend, the other from French marriage law.",
+     "definitionFit": "This is a gem, the pale green variety of olivine used in jewellery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "all"
+    }
    }
   },
   {
@@ -824,7 +931,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Some have a superstition this",
+    "text": "Some have a superstitious fear of this",
     "enumeration": "4,3",
     "separators": [
      {
@@ -834,11 +941,31 @@
     ]
    },
    "solution": "EVILEYE",
-   "annotationWithheld": {
-    "why": "'Some have a superstition this' is cut short: at least one word before 'this' is missing at the line end, and no copy of the page can be read",
-    "clue": "Some have a superstition this",
-    "answer": "EVILEYE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some have a superstitious fear of this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Some have a superstitious fear of this",
+       "at": 0,
+       "note": "a plain description of something dreaded in folklore: a look believed to bring harm"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain people are frightened by an unnamed thing of ill omen.",
+     "walkthrough": "There is no wordplay here: 'this' stands for the thing feared, and the (4,3) count is the main help. Charms and amulets are worn in many countries to ward it off.",
+     "definitionFit": "In folklore a malicious glare can bring bad luck or illness, so believers dread it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -943,7 +1070,7 @@
    },
    "length": 6,
    "clue": {
-    "text": "Packed in cardboard, another",
+    "text": "Packed in cardboard, one upon another",
     "enumeration": "4,2",
     "separators": [
      {
@@ -953,11 +1080,38 @@
     ]
    },
    "solution": "DONEUP",
-   "annotationWithheld": {
-    "why": "'Packed in cardboard, another' is cut short: the words after 'another' are missing, so the rest of the clue cannot be read",
-    "clue": "Packed in cardboard, another",
-    "answer": "DONEUP",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Packed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in means inside, so the letters lie within the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cardboard, one upon another",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Goods are boxed in cartons and stacked in a pile.",
+     "walkthrough": "The comma and the word breaks disguise the run of letters, and the picture of stacked boxes makes 'in cardboard' look like part of the definition.",
+     "definitionFit": "A parcel that has been wrapped and fastened is ready to send."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -1064,15 +1218,57 @@
    },
    "length": 4,
    "clue": {
-    "text": "Voted and lost its head",
+    "text": "This is out of order in 13 down",
     "enumeration": "4"
    },
    "solution": "URGE",
-   "annotationWithheld": {
-    "why": "'Voted and lost its head (4)' does not lead to the answer here: it fits the answer at 3 down, whose own clue is blank, so the real clue for 28 down is missing",
-    "clue": "Voted and lost its head",
-    "answer": "URGE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is out of order in 13 down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out of order",
+       "at": 8,
+       "note": "out of order means not in the proper sequence, so the letters need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 21,
+         "note": "in means inside, so only a run of letters within the word is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "13 down",
+         "at": 24,
+         "gives": "ROGUERY",
+         "note": "the number points to another light of this puzzle, whose answer supplies the letters"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Something at 13 down seems to have broken down or been misplaced.",
+     "walkthrough": "Solve 13 down first. The clue has no separate definition: 'This' is the answer itself, and the whole sentence states where its letters can be found.",
+     "definitionFit": "The whole sentence is true of the word: its four letters stand together, jumbled, within the other entry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
    }
   },
   {
@@ -1205,15 +1401,47 @@
    },
    "length": 13,
    "clue": {
-    "text": "Put under rent, I give an effect",
+    "text": "Put under rent, I give an unbroken effect",
     "enumeration": "13"
    },
    "solution": "UNINTERRUPTED",
-   "annotationWithheld": {
-    "why": "'Put under rent, I give an effect' has lost a word between 'an' and 'effect': the anagram of 'Put under rent, I' is sound, but the defining adjective is missing",
-    "clue": "Put under rent, I give an effect",
-    "answer": "UNINTERRUPTED",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unbroken",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "give an",
+       "at": 18,
+       "note": "to give is to yield or change shape under pressure, so the letters shift about"
+      },
+      {
+       "text": "effect",
+       "at": 35,
+       "note": "an effect is a result, here what the letters produce once they have been rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Put under rent, I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody charged rent manages to create a smooth, continuous impression.",
+     "walkthrough": "The signal is a loose one, split round the definition: 'give an ... effect' says the opening words produce a new result.",
+     "definitionFit": "Something that continues without a pause or gap has had no break in it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rent"
+    }
    }
   }
  ]
