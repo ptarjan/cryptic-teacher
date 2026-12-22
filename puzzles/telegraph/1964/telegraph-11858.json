@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -193,9 +194,9 @@
    },
    "solution": "RISK",
    "annotationWithheld": {
-    "why": "'Danger is central': IS is in the centre of the answer, but no clue word gives the outer R and K, so the clue seems cut short.",
+    "why": "The scan prints 'Danger is central (4)' in full. IS sits in the centre of the answer, but no clue word gives the outer R and K, so the wordplay is incomplete as printed.",
     "clue": "Danger is central",
-    "recheck": "the page scan is now shown"
+    "answer": "RISK"
    }
   },
   {
@@ -674,14 +675,43 @@
    },
    "length": 7,
    "clue": {
-    "text": ". this, emerging from a dry or area",
+    "text": "… this, emerging from a dry area",
     "enumeration": "7"
    },
    "solution": "ARRAYED",
-   "annotationWithheld": {
-    "why": "'. this, emerging from a dry or area': DRY AREA is the anagram fodder, but 'a' and 'or' have no job (garbled), and the only definition is in 14 across.",
-    "clue": ". this, emerging from a dry or area",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this",
+      "at": 2,
+      "note": "'this' stands for the word that completes the previous clue, 'so that others may be . . .': how people are when they wear fine habits"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "emerging from a",
+       "at": 8,
+       "note": "what emerges from something has come out of it in a new form, so these letters are reworked"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dry area",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something or someone comes out of a parched region.",
+     "walkthrough": "The dots carry on from the clue before, about men who cut out habits 'so that others may be . . .'; 'this' fills that gap, and habits there are clothes.",
+     "definitionFit": "The previous clue's sentence needs a word for people dressed in fine clothes, and 'this' points to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "emerging"
+    }
    }
   },
   {
@@ -822,14 +852,33 @@
    },
    "length": 4,
    "clue": {
-    "text": "An aptitude for being crooked ne",
+    "text": "An aptitude for being crooked",
     "enumeration": "4"
    },
-   "solution": "GENT",
-   "annotationWithheld": {
-    "why": "'An aptitude for being crooked ne': the clue defines BENT (aptitude; crooked), not the answer held, GENT, and ends in stray letters 'ne'.",
-    "clue": "An aptitude for being crooked ne",
-    "recheck": "the page scan is now shown"
+   "solution": "BENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An aptitude",
+      "at": 0,
+      "meaning": "a natural leaning or talent, as in having one for music"
+     },
+     {
+      "text": "being crooked",
+      "at": 16,
+      "meaning": "not straight, or in slang dishonest"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone has a natural talent for crime.",
+     "walkthrough": "The surface wants one phrase, a gift for dishonesty; cut it at 'for' and each side means the same word.",
+     "definitionFit": "The noun is a natural inclination or talent; the adjective means twisted out of line, or corrupt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "crooked"
+    }
    }
   },
   {
