@@ -19,7 +19,8 @@
   "previousOrigin": "model"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -775,14 +776,42 @@
    },
    "length": 4,
    "clue": {
-    "text": "She appears to be without Worthing Telephone",
+    "text": "She appears to be without arms",
     "enumeration": "4"
    },
    "solution": "HEAP",
-   "annotationWithheld": {
-    "why": "Clue held as 'She appears to be without Worthing Telephone': HEAP is hidden in 'She appears', but 'Worthing Telephone' looks like text from a neighbouring advertisement and the definition is missing.",
-    "clue": "She appears to be without Worthing Telephone",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "to be without",
+       "at": 12,
+       "note": "being without something means lacking it, so those letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "She appears",
+       "at": 0
+      },
+      {
+       "words": "arms",
+       "at": 26,
+       "gives": "SPEARS",
+       "note": "spears are weapons, or arms"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman seems to have no arms, like the Venus de Milo.",
+     "walkthrough": "The clue is wordplay alone: no word in it means a pile. The letters to be removed are not all together, but they are in the right order."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arms"
+    }
    }
   },
   {
@@ -1457,14 +1486,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "They cannot be accused of being in",
+    "text": "They cannot be accused of being onesided",
     "enumeration": "8"
    },
    "solution": "POLYGONS",
-   "annotationWithheld": {
-    "why": "Clue held as 'They cannot be accused of being in': the sentence breaks off after 'in', so the words that give the pun on POLYGONS are missing.",
-    "clue": "They cannot be accused of being in",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They cannot be accused of being onesided",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They cannot be accused of being onesided",
+       "at": 0,
+       "note": "onesided usually means biased; here it is taken literally, of shapes that have several sides"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people are always fair and never biased.",
+     "walkthrough": "'Onesided' suggests prejudice; count the sides of a shape instead.",
+     "definitionFit": "These geometrical figures always have at least three sides, so none of them has only one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "onesided"
+    }
    }
   }
  ]

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -455,14 +456,59 @@
    },
    "length": 6,
    "clue": {
-    "text": "British bluejackets in border town in Holland",
+    "text": "British bluejackets in a border town in Holland",
     "enumeration": "6"
    },
    "solution": "ARNHEM",
-   "annotationWithheld": {
-    "why": "British bluejackets in border town in Holland: RN (bluejackets) in HEM (border) gives no A, and no clue word supplies it; a word such as 'A' seems lost from the OCR text",
-    "clue": "British bluejackets in border town in Holland",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "town in Holland",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "this places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 23
+        },
+        {
+         "words": "border",
+         "at": 25,
+         "gives": "HEM",
+         "note": "a hem is the border of a piece of cloth"
+        }
+       ]
+      },
+      {
+       "words": "British bluejackets",
+       "at": 0,
+       "gives": "RN",
+       "note": "bluejackets are naval sailors, and RN stands for Royal Navy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "British sailors are visiting a Dutch town near the frontier.",
+     "walkthrough": "'Border town' reads as one phrase, but the two words belong to different halves of the clue.",
+     "definitionFit": "This Dutch town on the Rhine is remembered for the airborne battle of 1944."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "border"
+    }
    }
   },
   {
