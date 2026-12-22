@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -868,7 +869,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Ask library for a volume which Crystal shows the state to the industry?",
+    "text": "Ask library for a volume which shows the state fo the industry?",
     "enumeration": "5-4",
     "separators": [
      {
@@ -878,10 +879,39 @@
     ]
    },
    "solution": "ORDERBOOK",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Ask library for a volume which Crystal shows the state to the industry?' The word 'Crystal' looks like a stray run in from a neighbouring column (and 'to' for 'of'); no scan to read it off.",
-    "clue": "Ask library for a volume which Crystal shows the state to the industry?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "which shows the state fo the industry",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ask library for",
+       "at": 0,
+       "gives": "ORDER",
+       "note": "to ask a library for a title it must fetch is to order it"
+      },
+      {
+       "words": "a volume",
+       "at": 16,
+       "gives": "BOOK",
+       "note": "a volume is a book"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reader requests a library title about how business is faring.",
+     "walkthrough": "The paper prints 'fo' for 'of'. The industry's state is not a subject to read up on here: it is measured by how many customers are waiting for goods.",
+     "definitionFit": "A firm's record of customers' requests still to be filled shows how healthy trade is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "volume"
+    }
    }
   },
   {
@@ -1244,14 +1274,53 @@
    },
    "length": 7,
    "clue": {
-    "text": "Rule out what's once badly clued 24.To",
+    "text": "Rule out what's once badly clued",
     "enumeration": "7"
    },
    "solution": "EXCLUDE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Rule out what's once badly clued 24.To'. The stray words '24.To' are the start of the next clue run in by the OCR; the clue is EX + anagram of CLUED, but no scan crop to repair it from.",
-    "clue": "Rule out what's once badly clued 24.To",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rule out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "what's once",
+       "at": 9,
+       "gives": "EX",
+       "note": "ex means former, that is, what was once so"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "badly",
+         "at": 21,
+         "note": "badly suggests something poorly put together, so the letters it touches need rearranging"
+        }
+       ],
+       "parts": [
+        {
+         "words": "clued",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A solver is told to dismiss a clue that was poorly written.",
+     "walkthrough": "'Badly clued' sounds like a setter's complaint about a poor clue, but 'clued' is simply raw material.",
+     "definitionFit": "To rule something out is to shut it off from being considered."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clued"
+    }
    }
   },
   {
