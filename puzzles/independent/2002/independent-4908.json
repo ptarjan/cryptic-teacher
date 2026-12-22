@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1110,14 +1111,45 @@
    },
    "length": 5,
    "clue": {
-    "text": "Time shown by audible this ye piece",
+    "text": "Time shown by audible piece",
     "enumeration": "5"
    },
    "solution": "NIGHT",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Time shown by audible this ye piece (5)'. 'this ye' is garbled OCR, probably 'chess' (KNIGHT heard as NIGHT), but there is no scan to read it off.",
-    "clue": "Time shown by audible this ye piece",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "NIGHT",
+     "indicators": [
+      {
+       "text": "audible",
+       "at": 14,
+       "note": "audible means able to be heard, so go by the sound and not the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "piece",
+       "at": 22,
+       "gives": "KNIGHT",
+       "note": "a knight is one of the chess pieces"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clock or watch that can be heard tells the hour.",
+     "walkthrough": "'Piece' next to 'time' suggests a timepiece, but it belongs on a chessboard.",
+     "definitionFit": "The hours of darkness are one stretch of every twenty-four."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "piece"
+    }
    }
   },
   {

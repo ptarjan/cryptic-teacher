@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -679,14 +680,58 @@
    },
    "length": 8,
    "clue": {
-    "text": "Engine component match",
+    "text": "Engine component damaged by half of safety match",
     "enumeration": "8"
    },
    "solution": "CAMSHAFT",
-   "annotationWithheld": {
-    "why": "Clue held as 'Engine component match (8)': only CAM + SHAFT could build it but no clue word gives CAM or SHAFT; the clue looks cut short in the OCR and no source found gives the rest.",
-    "clue": "Engine component match",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Engine component",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "damaged by",
+       "at": 17,
+       "note": "damaged things are knocked out of shape, so the letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half of",
+         "at": 28,
+         "note": "half of a word means only three of its six letters are used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "safety",
+         "at": 36
+        }
+       ]
+      },
+      {
+       "words": "match",
+       "at": 43
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Part of a motor has been harmed by a broken piece of a matchstick.",
+     "walkthrough": "'Safety match' is one everyday phrase, but it must be cut in two, since only its first word is halved.",
+     "definitionFit": "It is the rotating rod in a motor whose lobes open and close the valves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "match"
+    }
    }
   },
   {
@@ -772,10 +817,43 @@
     "enumeration": "4"
    },
    "solution": "QUIN",
-   "annotationWithheld": {
-    "why": "Clue held as 'A short stop, one of five (4)': 'one of five' defines it, but 'A short stop' gives no wordplay that builds the letters; the clue looks garbled in the OCR.",
-    "clue": "A short stop, one of five",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one of five",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "A short",
+       "at": 0,
+       "note": "something short lacks its full length, so the word loses its last letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stop",
+       "at": 8,
+       "gives": "QUINT",
+       "note": "a quint is an organ stop sounding a fifth above the note played"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brief halt on the way, the first or last of a handful.",
+     "walkthrough": "The stop is on a church organ, not on a journey.",
+     "definitionFit": "A baby born as part of a set of quintuplets has four siblings of the same birth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stop"
+    }
    }
   },
   {
@@ -1239,10 +1317,33 @@
     ]
    },
    "solution": "PINCENEZ",
-   "annotationWithheld": {
-    "why": "Clue held as 'You could see through them at pinch (5-3)': 'at pinch' gives no wordplay for the nose element; the clue looks cut short in the OCR and no source found gives the rest.",
-    "clue": "You could see through them at pinch",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You could see through them at pinch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You could see through them at pinch",
+       "at": 0,
+       "note": "see through suggests not being fooled, and at pinch suggests an emergency; taken literally, these are lenses held on by gripping the nose"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone could spot a deception if circumstances forced them to.",
+     "walkthrough": "The name is French for 'pinch nose': the glasses have no arms and stay on with a spring clip.",
+     "definitionFit": "These old-fashioned spectacles have no side arms and grip the bridge of the nose."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pinch"
+    }
    }
   },
   {

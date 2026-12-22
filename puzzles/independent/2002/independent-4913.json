@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1422,14 +1423,71 @@
    },
    "length": 10,
    "clue": {
-    "text": "Team member, if not person",
+    "text": "Team member, if not clever, rejected by senior person",
     "enumeration": "10"
    },
    "solution": "MIDFIELDER",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Team member, if not person (10)', gives no wordplay for MIDFIELDER: it looks garbled by OCR, and no reprint or search found the printed words.",
-    "clue": "Team member, if not person",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Team member",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 37,
+       "note": "by means next to, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rejected",
+         "at": 28,
+         "note": "something rejected is sent back, so the letters it governs are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "if",
+           "at": 13
+          },
+          {
+           "words": "not clever",
+           "at": 16,
+           "gives": "DIM",
+           "note": "dim is an informal word for not very bright"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "senior person",
+       "at": 40,
+       "gives": "ELDER",
+       "note": "an elder is an older person, often one with authority"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dull player finds the older man in charge has turned them down for the side.",
+     "walkthrough": "'If' looks like the start of a condition, but its two letters are part of what gets turned round.",
+     "definitionFit": "Someone playing in the centre of the pitch, between defence and attack, belongs to a football side."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "if"
+    }
    }
   },
   {
@@ -1678,14 +1736,50 @@
    },
    "length": 8,
    "clue": {
-    "text": "A bit of a fiddler for with sure patter",
+    "text": "A bit of a fiddler for instance showing energy with sure patter",
     "enumeration": "8"
    },
    "solution": "EYESTALK",
-   "annotationWithheld": {
-    "why": "Clue as held, 'A bit of a fiddler for with sure patter (8)': YES (sure) + TALK (patter) is plain, but no word supplies the leading E, so the clue looks misread by OCR and no print was found to repair it.",
-    "clue": "A bit of a fiddler for with sure patter",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bit of a fiddler for instance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "energy",
+       "at": 40,
+       "gives": "E",
+       "note": "E is the physics symbol for energy"
+      },
+      {
+       "words": "sure",
+       "at": 52,
+       "gives": "YES",
+       "note": "sure can be a casual way of agreeing, as in yes"
+      },
+      {
+       "words": "patter",
+       "at": 57,
+       "gives": "TALK",
+       "note": "patter is a salesman's or comedian's flow of chatter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small-time swindler demonstrates his lively and confident sales pitch.",
+     "walkthrough": "The fiddler is neither a violinist nor a cheat but the fiddler crab, whose eyes stand on long stems.",
+     "definitionFit": "Fiddler crabs carry their eyes on slender movable stems, so this is one part of such a creature."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fiddler"
+    }
    }
   }
  ]

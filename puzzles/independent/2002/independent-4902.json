@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -31,7 +32,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "New cheese, provided much",
+    "text": "New cheese, provided outside? That's not saying much",
     "enumeration": "2,5",
     "separators": [
      {
@@ -41,10 +42,58 @@
     ]
    },
    "solution": "INBRIEF",
-   "annotationWithheld": {
-    "why": "Clue held as 'New cheese, provided much (2,5)': N + BRIE inside IF gives the letters, but no word defines the answer and no word signals the container; the clue looks garbled by OCR and no search found the original.",
-    "clue": "New cheese, provided much",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That's not saying much",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 21,
+       "note": "outside means on either side of something, so one piece encloses the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "provided",
+       "at": 12,
+       "gives": "IF",
+       "note": "provided can mean on condition that, or if"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "New",
+         "at": 0,
+         "gives": "N",
+         "note": "N is the abbreviation for new, as in NY"
+        },
+        {
+         "words": "cheese",
+         "at": 4,
+         "gives": "BRIE",
+         "note": "Brie is a soft French cheese"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is unimpressed by a fresh cheese served outdoors.",
+     "walkthrough": "'That's not saying much' is normally a put-down; here it is meant literally, as using few words.",
+     "definitionFit": "Putting something this way means using few words."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "provided"
+    }
    }
   },
   {

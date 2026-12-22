@@ -83,7 +83,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -269,14 +270,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "Followed, Edward is found outside the",
+    "text": "Followed, Edward is found outside the bar",
     "enumeration": "7"
    },
    "solution": "TRAILED",
-   "annotationWithheld": {
-    "why": "Clue held as 'Followed, Edward is found outside the': the last word, defining RAIL inside TED for TRAILED, is cut off.",
-    "clue": "Followed, Edward is found outside the",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Followed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is found outside",
+       "at": 17,
+       "note": "being outside something means surrounding it, so one piece wraps round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Edward",
+       "at": 10,
+       "gives": "TED",
+       "note": "Ted is a short form of the name Edward"
+      },
+      {
+       "words": "the bar",
+       "at": 34,
+       "gives": "RAIL",
+       "note": "a rail is a horizontal bar, as on a fence or staircase"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man who has been tailed turns up on the pavement by the pub.",
+     "walkthrough": "The bar is not a pub but a length of wood or metal.",
+     "definitionFit": "To go after someone by their tracks, as a detective might, is to come along behind them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bar"
+    }
    }
   },
   {
@@ -288,14 +325,38 @@
    },
    "length": 7,
    "clue": {
-    "text": "Internal crises not provided for by can gangs?",
+    "text": "Internal crises not provided for by American gangs?",
     "enumeration": "7"
    },
    "solution": "OUTFITS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Internal crises not provided for by can gangs?': 'can' is the tail of a word cut at a line break, perhaps 'American', so the clue for OUTFITS is incomplete.",
-    "clue": "Internal crises not provided for by can gangs?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "American gangs",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "OUT FITS",
+     "parts": [
+      {
+       "words": "Internal crises not provided for",
+       "at": 0,
+       "note": "crises can be sudden attacks of illness, and if internal ones are not catered for, only those on the outside are left"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Organised criminals in the States have no plan for trouble within their own ranks.",
+     "walkthrough": "The crises are attacks or seizures, and 'internal ... not' puts them on the outside.",
+     "definitionFit": "In American slang a criminal organisation or crew goes by this word, as the Chicago Mafia did."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "crises"
+    }
    }
   },
   {

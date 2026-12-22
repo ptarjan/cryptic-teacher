@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -610,10 +611,42 @@
     "enumeration": "4"
    },
    "solution": "OWEL",
-   "annotationWithheld": {
-    "why": "Clue held as 'O well; there's only the 1.50 to the Irish lake': OWEL (Lough Owel) is O WELL with one L (50) dropped, but '1.50' is garbled OCR and the indicator wording cannot be recovered",
-    "clue": "O well; there's only the 1.50 to the Irish lake",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the Irish lake",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "there's only the 1.50",
+       "at": 8,
+       "note": "read 1.50 as one fifty: fifty is L in Roman numerals, and only a single one is allowed, so the spare one goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "O well",
+       "at": 0
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A resigned traveller finds just one train, at ten to two, going to the lough.",
+     "walkthrough": "The 1.50 looks like a train time, but it means 'one 50', a Roman numeral. Lough Owel is in County Westmeath.",
+     "definitionFit": "Lough Owel is a body of water near Mullingar in County Westmeath."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "1.50"
+    }
    }
   },
   {
@@ -630,9 +663,30 @@
     "countFrom": "grid"
    },
    "solution": "UNDERNEATH",
-   "annotationWithheld": {
-    "why": "Clue held as 'Dane hunter anag': the fodder is an anagram of the answer but the clue as held has no definition",
-    "clue": "Dane hunter anag"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 12,
+       "note": "short for anagram, so the setter tells you outright to reorder the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dane hunter",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is wordplay only: it is a bare anagram, and no word describes the answer, which means below or on the lower side."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -783,10 +837,33 @@
     "enumeration": "8"
    },
    "solution": "TARTUFFE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Hypocritical turf feat': the answer is an anagram of 'turf feat' but no word signals the anagram unless 'Hypocritical' is both definition and indicator",
-    "clue": "Hypocritical turf feat",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hypocritical",
+      "at": 0,
+      "note": "an adjective in the clue, while the answer is the name of a man who is the type of that fault"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "turf feat",
+       "at": 13,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A racecourse triumph that was not all it claimed to be.",
+     "walkthrough": "The answer is the title character of Molière's comedy, a swindler who pretends to be pious.",
+     "definitionFit": "Molière's pious fraud gave his name to anyone who pretends to virtues they lack."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turf"
+    }
    }
   },
   {
