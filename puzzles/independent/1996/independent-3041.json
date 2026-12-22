@@ -74,7 +74,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -837,14 +838,42 @@
    },
    "length": 9,
    "clue": {
-    "text": "Ear-piercing is feeding an 5 affectation",
+    "text": "Ear-piercing is feeding an affectation",
     "enumeration": "9"
    },
    "solution": "DEAFENING",
-   "annotationWithheld": {
-    "why": "Held as 'Ear-piercing is feeding an 5 affectation': the answer is an anagram of FEEDING AN, but the '5' is an OCR misread of an unknown word (5 down makes no sense there), so the anagram indicator is not known.",
-    "clue": "Ear-piercing is feeding an 5 affectation",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ear-piercing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "affectation",
+       "at": 27,
+       "note": "affectation is something put on or artificial, so the letters take on an assumed arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "feeding an",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Having one's ears pierced only encourages a person's vanity.",
+     "walkthrough": "'Ear-piercing' looks like the jeweller's service, a noun; here it is an adjective describing a noise.",
+     "definitionFit": "Ear-piercing noise is so loud that it hurts and drowns out everything else."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ear-piercing"
+    }
    }
   },
   {
@@ -1378,14 +1407,66 @@
    },
    "length": 8,
    "clue": {
-    "text": "People who lose weight mineral resort",
+    "text": "People who lose weight stick together endlessly at mineral resort",
     "enumeration": "8"
    },
    "solution": "SPACEMEN",
-   "annotationWithheld": {
-    "why": "Held as 'People who lose weight mineral resort': the definition gives astronauts and 'mineral resort' gives SPA, but no words remain for CEMEN, so the clue looks cut short or garbled.",
-    "clue": "People who lose weight mineral resort",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "People who lose weight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 48,
+       "note": "at places one piece next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mineral resort",
+       "at": 51,
+       "gives": "SPA",
+       "note": "a spa is a resort with mineral springs"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endlessly",
+         "at": 38,
+         "note": "without its end, so the last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "stick together",
+         "at": 23,
+         "gives": "CEMENT",
+         "note": "to cement things is to bond them"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Slimmers keep each other company for ever at a health resort.",
+     "walkthrough": "'Lose weight' suggests dieters at a health farm, but these people lose it by leaving the pull of gravity.",
+     "definitionFit": "Astronauts become weightless in orbit, so they lose weight without dieting."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "weight"
+    }
    }
   }
  ]

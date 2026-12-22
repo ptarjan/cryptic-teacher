@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -326,7 +327,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Conceited indulgences con-tige, mostly",
+    "text": "Conceited indulgences contribute nothing to rocky prestige, mostly",
     "enumeration": "3-5",
     "separators": [
      {
@@ -336,10 +337,77 @@
     ]
    },
    "solution": "EGOTRIPS",
-   "annotationWithheld": {
-    "why": "Held as 'Conceited indulgences con-tige, mostly': words are lost in the middle of 'con-tige'. The answer is an anagram of PRESTIG(e) plus O, so the print probably ended 'prestige, mostly', but the indicator and the source of the O are missing.",
-    "clue": "Conceited indulgences con-tige, mostly",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conceited indulgences",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "contribute",
+       "at": 22,
+       "note": "to contribute is to put something in, so a piece is added inside"
+      },
+      {
+       "text": "to",
+       "at": 41,
+       "note": "to completes the instruction, pointing at what receives the addition"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rocky",
+         "at": 44,
+         "note": "rocky means unsteady, so the letters are shaken into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "mostly",
+           "at": 60,
+           "note": "mostly means not quite all, so the last letter is left off"
+          }
+         ],
+         "parts": [
+          {
+           "words": "prestige",
+           "at": 50,
+           "gives": "PRESTIGE"
+          },
+          {
+           "gives": "E"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "nothing",
+       "at": 33,
+       "gives": "O",
+       "note": "nothing is zero, written as the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Vain self-indulgence does no good for a shaky reputation.",
+     "walkthrough": "'Contribute nothing' sounds like a failure to help, but the nothing really is contributed.",
+     "definitionFit": "They are things done chiefly to boost one's own sense of importance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {
