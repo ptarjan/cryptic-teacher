@@ -25,8 +25,8 @@ with tempfile.TemporaryDirectory() as tmp:
         (root / "puzzles" / pid / "index.html").write_bytes(body)
     (root / page_cache.STORE.name).write_bytes(pickle.dumps({"key": ("entry",)}))
     # The deploy's own packing, so a change to it that this cannot read is seen here.
-    subprocess.run(["bash", str(REPO / "tools" / "cache_tar.sh"), "pack", "pages", "p.tar"], cwd=root, check=True,
-                   capture_output=True)
+    subprocess.run(["env", f"CACHE_TAR_ROOT={tmp}", "bash", str(REPO / "tools" / "cache_tar.sh"), "pack", "pages", "p.tar"],
+                   cwd=root, check=True, capture_output=True)
     subprocess.run(["rm", "-r", "puzzles"], cwd=root, check=True)
     puzzle_paths.PUZZLE_DIR = root / "puzzles"
     puzzle_paths.PUZZLE_DIR.mkdir()

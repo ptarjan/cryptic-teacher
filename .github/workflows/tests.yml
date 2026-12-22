@@ -71,7 +71,7 @@ jobs:
         shell: bash .github/offline.sh {0}
     steps:
       # A job writes ~8 GB of small files (the tree, the puzzle shims, the index) and is gone when it
-      # ends: the checkout's stay in memory until it is done (its last line says why not longer). It took
+      # ends: the checkout's stay in memory until it is done (the step after says why not longer). It took
       # 9 s so, not 16; nothing is lost but on a crash, which has no use for them.
       - &late-writes
         name: Let the disk writes wait
@@ -122,9 +122,14 @@ jobs:
           git -c checkout.workers=0 checkout -q --force -B master refs/remotes/origin/master
           git update-ref refs/ct/base HEAD
           echo "git store: $(du -sm .git/objects | cut -f1)MB"
-          # The tree is 4 GB of disk blocks, and held unwritten they leave the later steps too little memory to hold
-          # theirs: from here the disk is given them as it can take them, behind the steps that wait on the network.
-          sudo sysctl -q vm.dirty_background_bytes=268435456 vm.dirty_expire_centisecs=100 vm.dirty_writeback_centisecs=100
+      # The tree is 4 GB of disk blocks, and held unwritten they leave the later steps too little memory to hold
+      # theirs: from here the disk is given them as it can take them, behind the steps that wait on the network.
+      - &write-behind
+        name: Let the disk write the checkout
+        shell: bash
+        run: >-
+          sudo sysctl -q vm.dirty_background_bytes=268435456
+          vm.dirty_expire_centisecs=100 vm.dirty_writeback_centisecs=100
       - uses: ./.github/actions/setup
         with:
           pip: ruff
@@ -276,6 +281,7 @@ jobs:
             "$py/bin/python3" "$log" > "$log" 2>&1 < /dev/null &
       - *restore-git
       - *checkout
+      - *write-behind
       # The index's two stores, restored beside the steps below as pages.yml does it
       # (tools/cache_bg.sh). The credentials that takes are blanked again before any
       # later step runs repo code.
@@ -314,7 +320,7 @@ jobs:
           bash tools/cache_bg.sh wait restore rows
           export CT_SHIMS_WAIT="bash tools/cache_bg.sh wait restore shims"
           # index.html as the page build leaves it, written beside the index.
-          CT_INDEX_HOME=1 bash tools/ci_corpus_index.sh 2>&1 | tee "$RUNNER_TEMP/index.log"
+          CT_INDEX_BESIDE=build_seo_pages.write_home bash tools/ci_corpus_index.sh 2>&1 | tee "$RUNNER_TEMP/index.log"
       # A push that moves the code the index's rows are keyed by leaves every job that builds the index to
       # make all ~111,000 (7 minutes), and the next push's too, until a deploy saves them, which waits for
       # its own checks: so this job saves them as soon as it has made them.
@@ -382,6 +388,7 @@ jobs:
       - *early-pip
       - *restore-git
       - *checkout
+      - *write-behind
       # The deploy's four big stores, as the smoke job restores its two.
       - uses: ./.github/actions/cache-env
       - name: Start the cache restores
@@ -436,7 +443,8 @@ jobs:
           fails=()
           before=$(git status --porcelain)   # the index build restamped index.html
           node tests/test_og_tags.js > "$RUNNER_TEMP/og.log" 2>&1 & og=$!
-          CT_PAGE_ARCHIVE=.page-cache.tar CT_SMOKE_PART=pages node tools/smoke_test.js || fails+=("tools/smoke_test.js, the built pages")
+          export CT_PAGE_ARCHIVE=.page-cache.tar   # a page the build left packed is read from there
+          CT_SMOKE_PART=pages node tools/smoke_test.js || fails+=("tools/smoke_test.js, the built pages")
           wait "$og" || fails+=("tests/test_og_tags.js")
           cat "$RUNNER_TEMP/og.log"
           if [ "$(git status --porcelain)" != "$before" ]; then git status --short | head -20; fails+=("a test left the working tree dirty"); fi
@@ -468,6 +476,7 @@ jobs:
       - *early-pip
       - *restore-git
       - *checkout
+      - *write-behind
       # The deploy's stores, restored beside the setup as the smoke job does it: the index's two, the
       # clue index (tools/clue_index.py: without it each script that asks which puzzles share a clue
       # read all ~111k files first, test_scan_reread 134 s), and two these shards save below, each by
