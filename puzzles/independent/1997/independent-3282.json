@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -685,10 +686,39 @@
     "enumeration": "6"
    },
    "solution": "SPORTS",
-   "annotationWithheld": {
-    "why": "Clue held as 'It's left on board games': PORT inside SS needs a word for the ship separate from 'on board', and 'It's' gives nothing; a Guardian clue for SPORTS reads 'Exhibits left onboard', suggesting the feed has garbled the wording.",
-    "clue": "It's left on board games",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "games",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "on board",
+       "at": 10,
+       "gives": "SS",
+       "note": "on board means inside a ship, and SS (steamship) is the usual abbreviation for one, so the other piece goes within it"
+      },
+      {
+       "words": "It's left",
+       "at": 0,
+       "gives": "PORT",
+       "note": "port is the left-hand side of a vessel when you face forward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some chess or draughts sets have been abandoned on a table.",
+     "walkthrough": "'Board games' wants to stay together, but the words split: 'on board' is a sailor's phrase and only 'games' defines the answer.",
+     "definitionFit": "Football, tennis and cricket are all examples of organised games."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {

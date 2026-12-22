@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -103,7 +104,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Kiss mostly greeting exam success mark of 60 or",
+    "text": "Kiss mostly greeting exam success — mark of 60 or 65?",
     "enumeration": "3,4",
     "separators": [
      {
@@ -113,11 +114,56 @@
     ]
    },
    "solution": "BUSPASS",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Kiss mostly greeting exam success mark of 60 or (3,4)'. BUS(s) + PASS is clear, but the definition 'mark of 60 or' is cut short after 'or' (perhaps 'over'), and no scan or search gives the missing words",
-    "clue": "Kiss mostly greeting exam success mark of 60 or",
-    "answer": "BUSPASS",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mark of 60 or 65?",
+      "at": 36,
+      "note": "60 or 65 is an age here, and the mark is a sign that somebody has reached it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 5,
+         "note": "mostly means not quite all, so the last letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Kiss",
+         "at": 0,
+         "gives": "BUSS",
+         "note": "buss is an old word for a kiss"
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      },
+      {
+       "words": "exam success",
+       "at": 21,
+       "gives": "PASS",
+       "note": "a pass is a successful result in an examination"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student is kissed in celebration of an exam result of 60 or 65 per cent.",
+     "walkthrough": "'Mark of 60 or 65' looks like the exam score, but the numbers are ages: British women and men then became pensioners at 60 and 65, and got free or cheap travel.",
+     "definitionFit": "In Britain a card for free or cheap local travel came with pension age, 60 for women and 65 for men."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mark"
+    }
    }
   },
   {
