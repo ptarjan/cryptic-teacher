@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -629,14 +630,52 @@
    },
    "length": 7,
    "clue": {
-    "text": "What's. got over Ned? \"The Broken Road \"",
+    "text": "What's got over Ned? \"The Broken Road\"",
     "enumeration": "7"
    },
    "solution": "ADORNED",
-   "annotationWithheld": {
-    "why": "Clue held as 'What's. got over Ned? \"The Broken Road \"': ROAD broken plus NED gives the letters, but '. got over' leaves no definition that can stand for the answer; the clue looks garbled in the OCR.",
-    "clue": "What's. got over Ned? \"The Broken Road \"",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "What's got over",
+       "at": 0,
+       "note": "in a down answer, what has got over something is written above it, so it comes first"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Broken",
+         "at": 26,
+         "note": "something broken is in pieces, so the letters are put together in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Road",
+         "at": 33
+        }
+       ]
+      },
+      {
+       "words": "Ned",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ned has recovered from something, or read a book called The Broken Road.",
+     "walkthrough": "No word defines the answer: the clue only says what stands above 'Ned' in the down column."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
    }
   },
   {

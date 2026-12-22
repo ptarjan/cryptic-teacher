@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -35,10 +36,65 @@
     "enumeration": "8"
    },
    "solution": "HOOLIGAN",
-   "annotationWithheld": {
-    "why": "Ted's at home stopping me playing in goal (8): HO (home) + an anagram of IN GOAL gives the answer, but 'stopping' and 'me' then have no job (no M in the answer, nothing inserted); the clue looks misprinted and no other print was found",
-    "clue": "Ted's at home stopping me playing in goal",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "stopping",
+         "at": 14,
+         "note": "stopping something means keeping it out, so those letters are barred from the word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "home",
+         "at": 9,
+         "gives": "HOME",
+         "note": "at home means in the place where one lives, home"
+        },
+        {
+         "words": "me",
+         "at": 23
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "playing",
+         "at": 26,
+         "note": "playing suggests moving about freely, so the letters shift into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "in goal",
+         "at": 34
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ted will not let the speaker be goalkeeper at his house.",
+     "walkthrough": "Ted looks like a friend's name, but he is a Teddy boy, one of the British youths of the 1950s who dressed in Edwardian style and were known for brawling.",
+     "definitionFit": "Teddy boys had a reputation as young street ruffians in 1950s Britain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ted"
+    }
    }
   },
   {

@@ -62,7 +62,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -932,14 +933,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "French and German articles from across",
+    "text": "French and German articles from 1 across",
     "enumeration": "5"
    },
    "solution": "UNDER",
-   "annotationWithheld": {
-    "why": "French and German articles from across: UN + DER give UNDER, but no words define it: 'from across' does not mean 'under', so a word of the clue looks misread or misprinted",
-    "clue": "French and German articles from across",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from 1 across",
+      "at": 27,
+      "note": "a pointer rather than a synonym: the solution at 1 across opens with this very word"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "French",
+       "at": 0,
+       "gives": "UN",
+       "note": "un is a French indefinite article"
+      },
+      {
+       "words": "German articles",
+       "at": 11,
+       "gives": "DER",
+       "note": "der is a German definite article; 'articles' covers this one and the French one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Goods from France and Germany have been brought over from somewhere.",
+     "walkthrough": "'Articles' suggests goods or newspaper pieces, but they are words for 'a' and 'the'. The rest is a cross-reference: the same five letters start the solution at 1 across.",
+     "definitionFit": "The word can be lifted whole from the start of the solution at 1 across."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "articles"
+    }
    }
   },
   {

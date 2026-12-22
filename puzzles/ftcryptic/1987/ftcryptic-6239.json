@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -644,11 +645,41 @@
     "text": "Go back as creatures of the night",
     "enumeration": "4"
    },
-   "solution": "STAR",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Go back as creatures of the night', gives RATS reversed for STAR but no word defines STAR; 'Go' cannot mean star, so the clue appears garbled with no scan to check",
-    "clue": "Go back as creatures of the night",
-    "recheck": "the page scan is now shown"
+   "solution": "STAB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back as",
+       "at": 3,
+       "note": "back tells you to read the word from its end to its start"
+      }
+     ],
+     "parts": [
+      {
+       "words": "creatures of the night",
+       "at": 11,
+       "gives": "BATS",
+       "note": "bats are flying animals that come out after dark"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People come home again as vampires or other nocturnal beings.",
+     "walkthrough": "'Go' looks like part of 'Go back', but it stands alone as a noun meaning an attempt, as in 'have a go'.",
+     "definitionFit": "To have a go at something is to make an attempt at it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Go"
+    }
    }
   },
   {
@@ -890,11 +921,41 @@
     "text": "What's left live to hunt?",
     "enumeration": "7"
    },
-   "solution": "REQUEST",
-   "annotationWithheld": {
-    "why": "Clue as held, 'What's left live to hunt?', gives no parse for REQUEST: 'to hunt' gives QUEST but no word gives RE and no word defines the answer; likely an OCR or setting error with no scan to check",
-    "clue": "What's left live to hunt?",
-    "recheck": "the page scan is now shown"
+   "solution": "BEQUEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What's left",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "live",
+       "at": 12,
+       "gives": "BE",
+       "note": "to live is to be, to exist"
+      },
+      {
+       "words": "to hunt",
+       "at": 17,
+       "gives": "QUEST",
+       "note": "to quest is to go in search of something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hunter asks which animals are still alive to be chased.",
+     "walkthrough": "'What's left' suggests what remains, but the leaving is done in a will.",
+     "definitionFit": "Something left to an heir in a will is a legacy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "left"
+    }
    }
   },
   {

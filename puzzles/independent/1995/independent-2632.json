@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1099,10 +1100,28 @@
     ]
    },
    "solution": "TOPUP",
-   "annotationWithheld": {
-    "why": "Uncovered extra drink (3,2): 'extra drink' defines TOP UP, but no reading of 'Uncovered' gives TOP UP; the clue looks cut short in the feed and no other print was found",
-    "clue": "Uncovered extra drink",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Uncovered",
+      "at": 0,
+      "meaning": "with its lid lifted, a box or jar is open to view"
+     },
+     {
+      "text": "extra drink",
+      "at": 10,
+      "meaning": "a further helping poured into a glass that is partly empty"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first half describes a container whose lid has been raised; the second is what a host offers when a glass is running low.",
+     "definitionFit": "With the lid raised a thing is uncovered, and a refill of a glass is an extra drink."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Uncovered"
+    }
    }
   },
   {
@@ -1172,14 +1191,59 @@
    },
    "length": 7,
    "clue": {
-    "text": "Greek character wrong",
+    "text": "Greek character wrong to replace old entertainer",
     "enumeration": "7"
    },
    "solution": "PIERROT",
-   "annotationWithheld": {
-    "why": "Greek character wrong (7): PI (Greek character) and ERR (wrong) give PIERR, but nothing in the clue as held gives the final OT; the clue appears cut short",
-    "clue": "Greek character wrong",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old entertainer",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Greek character",
+       "at": 0,
+       "gives": "PI",
+       "note": "pi is a letter of the Greek alphabet"
+      },
+      {
+       "words": "wrong",
+       "at": 16,
+       "gives": "ERR",
+       "note": "to err is to do wrong"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "replace",
+         "at": 25,
+         "note": "read as 're-place': the letters are to be placed again, in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dishonest Greek is brought in instead of a veteran performer.",
+     "walkthrough": "'To replace' looks like a swap of one thing for another; read 're-place', and 'to' is what gets moved.",
+     "definitionFit": "The white-faced clown of old French pantomime and seaside shows entertained audiences of the past."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "replace"
+    }
    }
   },
   {
