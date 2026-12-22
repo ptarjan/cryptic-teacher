@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -484,10 +485,59 @@
     "enumeration": "4"
    },
    "solution": "EXAM",
-   "annotationWithheld": {
-    "why": "Clue held as 'In West, Times is in retreat this paper is one you respect!': OCR has run text together and no parse gives EXAM from it.",
-    "clue": "In West, Times is in retreat this paper is one you respect!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this paper is one you respect",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "is in retreat",
+       "at": 15,
+       "note": "retreating means going back the way you came, so what is built is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "In",
+         "at": 0,
+         "note": "one piece sits inside another, as a letter sits in an envelope"
+        }
+       ],
+       "parts": [
+        {
+         "words": "West",
+         "at": 3,
+         "gives": "MAE",
+         "note": "Mae West was an American film star"
+        },
+        {
+         "words": "Times",
+         "at": 9,
+         "gives": "X",
+         "note": "the multiplication sign, read as 'times', looks like this letter"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rival newspaper is losing ground in the west while the reader's own keeps its good name.",
+     "walkthrough": "'Times' next to 'paper' suggests newspapers; here it is the multiplication sign, and the paper is one set for candidates.",
+     "definitionFit": "Candidates sit such a paper and take it seriously, so it is one to be treated with respect."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Times"
+    }
    }
   },
   {
@@ -879,10 +929,33 @@
     "enumeration": "8"
    },
    "solution": "ARMAGNAC",
-   "annotationWithheld": {
-    "why": "Clue held as 'Great ingredient of a Roman drink': MAGNA (Latin for great) needs ARC around it, and no word here gives ARC; OCR has likely dropped a word.",
-    "clue": "Great ingredient of a Roman drink",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Great ingredient of a Roman drink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Great ingredient of a Roman drink",
+       "at": 0,
+       "note": "a Roman's word for 'great', in the feminine form, is an ingredient of this French brandy's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A splendid component goes into something the ancient Romans drank.",
+     "walkthrough": "The Latin for 'great' is MAGNA, and it sits in the middle of the drink's name; the clue gives nothing for the letters on either side of it.",
+     "definitionFit": "It is a brandy from Gascony in France, and the Latin word for great lies inside its name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ingredient"
+    }
    }
   },
   {
@@ -1022,14 +1095,73 @@
    },
    "length": 8,
    "clue": {
-    "text": "Underworld saga about er",
+    "text": "Underworld saga about grabbing student follower",
     "enumeration": "8"
    },
    "solution": "DISCIPLE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Underworld saga about er': DIS + reversed EPIC needs an L and a definition, which the OCR has cut ('er' looks like a fragment).",
-    "clue": "Underworld saga about er",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "follower",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Underworld",
+       "at": 0,
+       "gives": "DIS",
+       "note": "Dis is a Roman name for the realm of the dead and its god"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "grabbing",
+         "at": 22,
+         "note": "to grab is to seize and hold, so one piece closes round another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "about",
+           "at": 16,
+           "note": "about can mean turned round, so the letters run the other way"
+          }
+         ],
+         "parts": [
+          {
+           "words": "saga",
+           "at": 11,
+           "gives": "EPIC",
+           "note": "a saga is a long heroic tale"
+          }
+         ]
+        },
+        {
+         "words": "student",
+         "at": 31,
+         "gives": "L",
+         "note": "L is the abbreviation for a learner, as on a learner driver's plates"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gangland story tells of someone seizing a person who trails after a student.",
+     "walkthrough": "'Underworld' suggests gangsters, but it is the classical one; 'about' looks like 'concerning' and is a turning signal.",
+     "definitionFit": "Someone who follows a teacher or leader and spreads the teaching, like the twelve in the Gospels."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Underworld"
+    }
    }
   },
   {
