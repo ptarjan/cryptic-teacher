@@ -51,7 +51,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -925,14 +926,70 @@
    },
    "length": 9,
    "clue": {
-    "text": "Prime Minister is a in Opposition leader",
+    "text": "Prime Minister is a cheat, dishonestly taking in Opposition leader",
     "enumeration": "9"
    },
    "solution": "TAOISEACH",
-   "annotationWithheld": {
-    "why": "Held as 'Prime Minister is a in Opposition leader': a word is missing between 'a' and 'in', and IS, A and O leave T, E, A, C, H with no clue word to give them.",
-    "clue": "Prime Minister is a in Opposition leader",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prime Minister",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taking in",
+       "at": 39,
+       "note": "taking in means absorbing, so one part swallows another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "dishonestly",
+         "at": 27,
+         "note": "dishonestly means in a crooked way, so the letters it goes with are bent out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is a cheat",
+         "at": 15
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 60,
+         "note": "the leader is the one at the front, so only the opening letter is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Opposition",
+         "at": 49
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A head of government is accused of tricking the head of the rival party.",
+     "walkthrough": "'Taking in' reads as fooling someone. The office is the one held in Dublin.",
+     "definitionFit": "This is the Irish title for the head of the government in Dublin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "taking"
+    }
    }
   },
   {
