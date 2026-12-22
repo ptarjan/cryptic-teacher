@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1410,16 +1411,38 @@
    },
    "length": 8,
    "clue": {
-    "text": "Stuart, ay as at.",
+    "text": "Stuart, ay as at Charing Cross",
     "enumeration": "8",
     "countFrom": "grid"
    },
    "solution": "STATUARY",
-   "annotationWithheld": {
-    "why": "The scan prints 'Stuart, ay as at Charing Cross (8)': STUART AY rearranges to STATUARY, defined by the statue of Charles I at Charing Cross, but no word of the clue signals an anagram.",
-    "clue": "Stuart, ay as at.",
-    "answer": "STATUARY",
-    "recheck": "Anagrams with no signal word are now accepted for this source and year: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "as at Charing Cross",
+      "at": 11,
+      "note": "the phrase points to an example of the thing: a king on horseback in bronze stands at this London junction"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Stuart, ay",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone agrees that a Stuart king is to be found at Charing Cross.",
+     "walkthrough": "Charing Cross is a junction in central London where a bronze of Charles I, a Stuart king, sits on horseback, so the surface is literally true.",
+     "definitionFit": "Charing Cross has a famous bronze of Charles I on horseback, an example of sculpture."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ay"
+    }
    }
   }
  ]
