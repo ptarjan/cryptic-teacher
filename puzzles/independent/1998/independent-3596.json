@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -366,14 +367,62 @@
    },
    "length": 5,
    "clue": {
-    "text": "Do very well to put up shelter accommodating",
+    "text": "Do very well to put up shelter accommodating 90",
     "enumeration": "5"
    },
    "solution": "EXCEL",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Do very well to put up shelter accommodating (5)'. EXCEL is LEE reversed (EEL) holding XC (ninety), but no clue word gives XC: the word after 'accommodating' appears lost in OCR, and no reprint was found.",
-    "clue": "Do very well to put up shelter accommodating",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do very well",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accommodating",
+       "at": 31,
+       "note": "to accommodate something is to have room for it inside, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "put up",
+         "at": 16,
+         "note": "in a down clue, putting something up means writing it from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "shelter",
+         "at": 23,
+         "gives": "LEE",
+         "note": "the lee is the side sheltered from the wind"
+        }
+       ]
+      },
+      {
+       "words": "90",
+       "at": 45,
+       "gives": "XC",
+       "note": "XC is ninety in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A builder is praised for erecting a refuge with room for ninety people.",
+     "walkthrough": "'Put up shelter' sounds like pitching a tent, but 'put up' is an instruction that works because this is a down clue.",
+     "definitionFit": "To be outstanding at something is to do it very well."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "accommodating"
+    }
    }
   },
   {

@@ -59,7 +59,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -491,13 +492,50 @@
    },
    "length": 5,
    "clue": {
-    "text": "Holda foolback",
+    "text": "Hold a fool back",
     "enumeration": "5"
    },
    "solution": "ALOOF",
-   "annotationWithheld": {
-    "why": "'Holda foolback' as held: read as 'Hold a fool back', A + LOOF gives the letters, but no word is left to define the answer",
-    "clue": "Holda foolback"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 5
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Hold",
+         "at": 0,
+         "note": "the first half of the instruction to hold back, completed by the clue's last word"
+        },
+        {
+         "text": "back",
+         "at": 12,
+         "note": "back tells you to read a word from its end to its beginning"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fool",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to restrain an idiot before he does something silly.",
+     "walkthrough": "'Hold back' is one instruction split round its object. No word describes the answer, though a person who holds back may be called this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hold"
+    }
    }
   },
   {
@@ -1093,13 +1131,40 @@
    },
    "length": 5,
    "clue": {
-    "text": "Extremes of to ache",
+    "text": "Extremes of toothache",
     "enumeration": "5"
    },
    "solution": "TACHE",
-   "annotationWithheld": {
-    "why": "'Extremes of to ache' as held: TO's extremes give T and O, but the answer is T + ACHE, and nothing defines the answer",
-    "clue": "Extremes of to ache"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Extremes of",
+       "at": 0,
+       "note": "only the two ends of the word are kept, so a run in the middle drops out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "toothache",
+       "at": 12
+      },
+      {
+       "gives": "OOTH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sufferer describes the very worst that a bad molar can do.",
+     "walkthrough": "The two ends kept are unequal, one letter at the front and four at the back. No word describes the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Extremes"
+    }
    }
   },
   {
@@ -1152,14 +1217,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "Hut for; the",
+    "text": "Hut for the two",
     "enumeration": "5"
    },
    "solution": "BOTHY",
-   "annotationWithheld": {
-    "why": "'Hut for; the' as held: 'Hut' defines the answer but the rest of the clue is garbled and gives no wordplay",
-    "clue": "Hut for; the",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hut for the two",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hut for the two",
+       "at": 0,
+       "note": "the hut's name starts with the word for two taken together, as if it had been built for a pair"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The hut is a plain Scottish one, for farm workers or hill walkers. Its name has nothing to do with pairs; the clue plays on how it begins.",
+     "definitionFit": "A simple Scottish hut or shelter, whose name begins as if it were meant for both of a couple."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "two"
+    }
    }
   },
   {

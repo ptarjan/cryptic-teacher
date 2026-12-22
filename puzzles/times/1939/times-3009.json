@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -548,9 +549,33 @@
     "enumeration": "5"
    },
    "solution": "THEIR",
-   "annotationWithheld": {
-    "why": "Clue as held 'Found in the Irish Free State' : the run THE IR is in 'the Irish', but no word defines the answer; the definition seems lost",
-    "clue": "Found in the Irish Free State"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Found in",
+       "at": 0,
+       "note": "being found in something means lying inside it, so look within the letters of the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Irish Free State",
+       "at": 9,
+       "gives": "THEIR"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something turns up in the country that became the Republic of Ireland.",
+     "walkthrough": "The Irish Free State was the name of independent Ireland from 1922 to 1937. The clue has no word meaning the answer, which is a possessive."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Found"
+    }
    }
   },
   {
@@ -1026,9 +1051,46 @@
     "enumeration": "5"
    },
    "solution": "BEACH",
-   "annotationWithheld": {
-    "why": "Clue as held 'Be a champion? Not half' : BE + A + CH can be seen but no word defines the answer and 'Not half' fits no part of it",
-    "clue": "Be a champion? Not half"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Be",
+       "at": 0
+      },
+      {
+       "words": "a",
+       "at": 3
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Not half",
+         "at": 15,
+         "note": "less than half of a word is wanted, so only its opening letters are kept"
+        }
+       ],
+       "parts": [
+        {
+         "words": "champion",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone urged to become a winner replies with an emphatic yes.",
+     "walkthrough": "'Not half!' is British slang for 'very much so', but here it is meant literally: two letters out of eight, less than half. No word describes the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "half"
+    }
    }
   },
   {
@@ -1254,9 +1316,9 @@
    },
    "solution": "HADES",
    "annotationWithheld": {
-    "why": "Clue as held 'Another name for the end of next' : garbled; it seems to mean the next world, but no reading builds or defines the answer from these words",
+    "why": "Scan prints exactly 'Another name for the end of next (5)', as held: 'the end of next' seems to hint at the next world, but the words neither define HADES nor build it, and no word is misread.",
     "clue": "Another name for the end of next",
-    "recheck": "the page scan is now shown"
+    "answer": "HADES"
    }
   },
   {

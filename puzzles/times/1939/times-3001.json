@@ -83,11 +83,27 @@
     "answer": "EXAM",
     "sure": 88,
     "flag": false
+   },
+   "6-across": {
+    "answer": "CHUB",
+    "sure": 95,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "TERRAPIN",
+    "sure": 96,
+    "flag": false
+   },
+   "30-across": {
+    "answer": "HEADSTRONG",
+    "sure": 97,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -395,14 +411,36 @@
    },
    "length": 4,
    "clue": {
-    "text": "A rather bonny the",
+    "text": "A rather bonny fish",
     "enumeration": "4"
    },
    "solution": "CHUB",
-   "annotationWithheld": {
-    "why": "'A rather bonny the': the OCR clue ends mid-phrase, with a stray 'the' and the noun apparently missing; CHUB fits the crossings but the clue as held is incomplete",
-    "clue": "A rather bonny the",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A rather bonny fish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A rather bonny fish",
+       "at": 0,
+       "note": "bonny can mean plump and healthy, as of a baby, and this fish's name is the start of a word for plump"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Add two letters to the fish and you have 'chubby', which is where the bonny look comes from.",
+     "definitionFit": "A thick-bodied river fish of the carp family, whose name suggests plumpness."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bonny"
+    }
    }
   },
   {
@@ -500,14 +538,36 @@
    },
    "length": 8,
    "clue": {
-    "text": "It probably avoids hand is not quite sitting on its tail completed",
+    "text": "It probably avoids sitting on its tail",
     "enumeration": "8"
    },
    "solution": "TERRAPIN",
-   "annotationWithheld": {
-    "why": "'It probably avoids hand is not quite sitting on its tail completed': the words 'hand is not quite' and 'completed' ran in from 4 down's clue, more letters than a misread can drop",
-    "clue": "It probably avoids hand is not quite sitting on its tail completed",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It probably avoids sitting on its tail",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It probably avoids sitting on its tail",
+       "at": 0,
+       "note": "the tail is the end of the creature's name, which spells something small and sharp"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The tail is in the spelling, not on the animal: the last three letters name something painful to sit on.",
+     "definitionFit": "This freshwater turtle's name ends in 'pin', and nobody would choose to sit on one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tail"
+    }
    }
   },
   {
@@ -904,14 +964,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "Fasten round half london' a score",
+    "text": "Fasten round half a score",
     "enumeration": "7"
    },
    "solution": "LATENCE",
-   "annotationWithheld": {
-    "why": "'Fasten round half london' a score': a stray 'london'' has run in from 26 down's clue, more letters than a misread can drop (LACE round TEN)",
-    "clue": "Fasten round half london' a score",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 7,
+       "note": "one part goes round another, so the second sits inside the first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fasten",
+       "at": 0,
+       "gives": "LACE",
+       "note": "to lace a shoe or a bodice is to fasten it"
+      },
+      {
+       "words": "half a score",
+       "at": 13,
+       "gives": "TEN",
+       "note": "a score is twenty, so half of it is ten"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to tie something about ten objects.",
+     "walkthrough": "'Score' is the old word for twenty. No word describes the answer, the state of lying undeveloped."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "score"
+    }
    }
   },
   {
@@ -1244,14 +1334,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "Wherein to see a the wrong way one sail",
+    "text": "Wherein to see a sail",
     "enumeration": "5"
    },
    "solution": "AILSA",
-   "annotationWithheld": {
-    "why": "'Wherein to see a the wrong way one sail': the words 'the wrong way one' ran in from 17 across's clue, more letters than a misread can drop (A SAIL rearranged)",
-    "clue": "Wherein to see a the wrong way one sail",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Wherein to see",
+       "at": 0,
+       "note": "says that the letters which follow can be made out in the answer, in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a sail",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone looks for a good spot to watch a yacht go by.",
+     "walkthrough": "The answer is best known from Ailsa Craig, a rocky island off the west coast of Scotland. The clue does not describe it, beyond hinting at the sea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wherein"
+    }
    }
   },
   {
@@ -1304,14 +1416,36 @@
    },
    "length": 10,
    "clue": {
-    "text": "What the wearer of long been a black a tin hat requires to out be, perhaps",
+    "text": "What the wearer of a tin hat requires to be, perhaps",
     "enumeration": "10"
    },
    "solution": "HEADSTRONG",
-   "annotationWithheld": {
-    "why": "'What the wearer of long been a black a tin hat requires to out be, perhaps': the words 'long been a black' and 'out' ran in from 21 across's clue, more letters than a misread can drop",
-    "clue": "What the wearer of long been a black a tin hat requires to out be, perhaps",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the wearer of a tin hat requires to be, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What the wearer of a tin hat requires to be, perhaps",
+       "at": 0,
+       "note": "a steel helmet is heavy, so its wearer needs power above the neck; the usual sense of the word is obstinate"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A tin hat is a soldier's steel helmet, much in the news in October 1939. The answer normally means wilful; here it is taken literally.",
+     "definitionFit": "A steel helmet weighs on the skull, so its wearer needs a strong head; the word usually means wilful."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "requires"
+    }
    }
   }
  ]
