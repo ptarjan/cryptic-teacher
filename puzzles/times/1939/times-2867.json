@@ -51,16 +51,30 @@
    "27-across": "LASTTRAIN",
    "28-across": "SIRED"
   },
+  "corrected": [
+   {
+    "entry": "6-down",
+    "was": "ELECT",
+    "now": "EXEAT",
+    "date": "2026-12-22"
+   }
+  ],
   "looked": {
    "3-down": {
     "answer": "PEARDROPS",
     "sure": 97,
     "flag": false
+   },
+   "6-down": {
+    "answer": "EVENT",
+    "sure": 25,
+    "flag": true
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -351,14 +365,34 @@
    },
    "length": 5,
    "clue": {
-    "text": "Same as",
+    "text": "Same as 22",
     "enumeration": "5"
    },
-   "solution": "ELECT",
-   "annotationWithheld": {
-    "why": "The clue is held as 'Same as' and nothing more: the rest (probably a reference to another light) is missing, no answer is printed, and the crossings E?E?T allow several words.",
-    "clue": "Same as",
-    "recheck": "the page scan is now shown"
+   "solution": "EXEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Same as 22",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Same as 22",
+       "at": 0,
+       "note": "a cross-reference: this entry is identical to the one at 22 down, whose clue is 'Leave to leave'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue only sends you to 22 down, 'Leave to leave', where the first 'leave' means permission and the second means to go away.",
+     "definitionFit": "Both entries are the formal permission for a pupil to be absent from school or college."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1013,7 +1047,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Continue flirt (two words)",
+    "text": "The head-dress is brown",
     "enumeration": "5,2",
     "separators": [
      {
@@ -1023,10 +1057,38 @@
     ]
    },
    "solution": "CAPSTAN",
-   "annotationWithheld": {
-    "why": "Held as 'Continue flirt (two words)', which is the clue of 20-across repeated; the real clue for CAPSTAN is missing.",
-    "clue": "Continue flirt (two words)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The head-dress",
+       "at": 0,
+       "gives": "CAP",
+       "note": "a cap is something worn on the head"
+      },
+      {
+       "words": "is",
+       "at": 15,
+       "gives": "S",
+       "note": "is shortens to 's, as in 'it's'"
+      },
+      {
+       "words": "brown",
+       "at": 18,
+       "gives": "TAN",
+       "note": "tan is a light brown colour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody notes the colour of a hat.",
+     "walkthrough": "No word here defines the answer, as Times clues of the 1930s sometimes allowed: the pieces alone give it, a ship's winding machine for cables."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
