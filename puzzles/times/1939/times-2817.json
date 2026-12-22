@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -137,10 +138,32 @@
     "enumeration": "9"
    },
    "solution": "EXCLAIMED",
-   "annotationWithheld": {
-    "why": "\"Mixed lace,\" it's said: the anagram of MIXED LACE gives the answer, but 'Mixed' must be both fodder and the anagram signal, one word doing two jobs",
-    "clue": "\"Mixed lace,\" it's said",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's said",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Mixed lace",
+       "at": 1,
+       "note": "no word signals the shuffle; setters of the day left that out, and here both words supply letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is reported to have talked of assorted lace.",
+     "walkthrough": "The first word looks like the signal for a shuffle, but its own letters are needed too, so the clue has no separate signal.",
+     "definitionFit": "It is a past-tense verb for words spoken suddenly and loudly, so something was said."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mixed"
+    }
    }
   },
   {
@@ -234,14 +257,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "Concern which one direction",
+    "text": "Concern which goes with spirit in one direction",
     "enumeration": "6"
    },
    "solution": "ENGINE",
-   "annotationWithheld": {
-    "why": "Held as 'Concern which one direction': words are missing or garbled, and as held neither a definition of ENGINE nor wordplay giving its letters can be read; no scan or reprint found.",
-    "clue": "Concern which one direction",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Concern which goes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "one piece is placed within the other, splitting it in two"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one direction",
+       "at": 34,
+       "gives": "ENE",
+       "note": "ENE is east-north-east, a compass direction"
+      },
+      {
+       "words": "spirit",
+       "at": 24,
+       "gives": "GIN",
+       "note": "gin is a spirit flavoured with juniper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lively business is moving steadily one way.",
+     "walkthrough": "'Concern' looks like a business. Here it is a loose word for a contraption, one that runs.",
+     "definitionFit": "It is a machine that runs, so a contrivance that goes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spirit"
+    }
    }
   },
   {
@@ -376,14 +435,37 @@
    },
    "length": 9,
    "clue": {
-    "text": "Get dagger window gazers to count the cost",
+    "text": "This enables window-gazers to count the cost",
     "enumeration": "9"
    },
    "solution": "TICKETING",
-   "annotationWithheld": {
-    "why": "Get dagger window gazers to count the cost: 'Get dagger' belongs to 21-across and is spliced in by the OCR; what is left cannot be shown to be the full clue",
-    "clue": "Get dagger window gazers to count the cost",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This enables window-gazers to count the cost",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This enables window-gazers to count the cost",
+       "at": 0,
+       "note": "the gazers are window-shoppers, and the cost is the price they can read on each item in the display"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People staring out of windows are made to regret what they have done.",
+     "walkthrough": "To 'count the cost' usually means to suffer for something; here it is literal, adding up prices seen through the shop window.",
+     "definitionFit": "It is the putting of price labels on goods, so people looking in a shop window know what they would pay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cost"
+    }
    }
   },
   {

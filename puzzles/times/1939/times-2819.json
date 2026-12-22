@@ -81,11 +81,17 @@
     "answer": "PUNTPOLE",
     "sure": 90,
     "flag": false
+   },
+   "6-down": {
+    "answer": "ROOKS",
+    "sure": 96,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -97,14 +103,60 @@
    },
    "length": 8,
    "clue": {
-    "text": "Sweet girl in some",
+    "text": "Sweet girl in some disorder",
     "enumeration": "8"
    },
    "solution": "MOLASSES",
-   "annotationWithheld": {
-    "why": "Held as 'Sweet girl in some': LASS goes in an anagram of SOME, but the anagram indicator is missing (the column OCR seems to have moved 'disorder' into 20 across).",
-    "clue": "Sweet girl in some",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sweet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "one piece is placed within the other, splitting it in two"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disorder",
+         "at": 19,
+         "note": "disorder is a state of confusion, so the letters lose their proper sequence"
+        }
+       ],
+       "parts": [
+        {
+         "words": "some",
+         "at": 14
+        }
+       ]
+      },
+      {
+       "words": "girl",
+       "at": 6,
+       "gives": "LASS",
+       "note": "lass is a word for a girl, common in Scotland and northern England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A charming young woman is in a bit of a mess.",
+     "walkthrough": "'Sweet girl' reads as one person; cut it after the first word, which is a noun here.",
+     "definitionFit": "It is thick dark syrup left from refining sugar, a sweet substance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sweet"
+    }
    }
   },
   {
@@ -116,14 +168,36 @@
    },
    "length": 4,
    "clue": {
-    "text": "The mineral, not They are cornered the prophet",
+    "text": "The mineral, not the prophet",
     "enumeration": "4"
    },
    "solution": "MICA",
-   "annotationWithheld": {
-    "why": "Held as 'The mineral, not They are cornered the prophet': the words 'They are cornered' have strayed in from 6 down.",
-    "clue": "The mineral, not They are cornered the prophet",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The mineral, not the prophet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The mineral, not the prophet",
+       "at": 0,
+       "note": "an Old Testament prophet's name sounds just like this mineral's; the clue warns you off the spelling with a final H"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to choose a rock rather than a holy man.",
+     "walkthrough": "The second half is only there to separate two words that sound the same: one is a rock-forming mineral, the other a book of the Bible.",
+     "definitionFit": "It is the shiny mineral that splits into thin sheets, once used for lamp and stove windows."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "prophet"
+    }
    }
   },
   {
@@ -160,7 +234,6 @@
      "definitionFit": "A baby calmed by a soft song is sent towards sleep, so both verbs mean to quieten gently."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -215,7 +288,6 @@
      "definitionFit": "The ancient Silk Road city lies in Uzbekistan, in the middle of the continent."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "left"
     }
@@ -255,7 +327,6 @@
      "definitionFit": "In the Second Book of Kings this prophet inherits the mantle of the one carried to heaven in a whirlwind."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -294,7 +365,6 @@
      "definitionFit": "Botanists use this Latin-based adjective for a leaf split into a trio of lobes."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -308,14 +378,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "They are cornered before they can soothe come into action",
+    "text": "They are cornered before they can come into action",
     "enumeration": "5"
    },
    "solution": "ROOKS",
-   "annotationWithheld": {
-    "why": "Held as 'They are cornered before they can soothe come into action': 'soothe' has strayed in from 2 down, so the clue as held is garbled.",
-    "clue": "They are cornered before they can soothe come into action",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are cornered before they can come into action",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are cornered before they can come into action",
+       "at": 0,
+       "note": "cornered is literal: these stand on the corner squares of a chessboard when a game begins"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fighters are trapped by the enemy before they can start to fight.",
+     "walkthrough": "The battle is a game of chess. These pieces start in the corners, and usually wait there until the others have moved out of their way.",
+     "definitionFit": "At the start of a chess game these castle-shaped pieces occupy the four corners of the board."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cornered"
+    }
    }
   },
   {
@@ -351,7 +444,6 @@
      ]
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -365,14 +457,37 @@
    },
    "length": 10,
    "clue": {
-    "text": "It takes effect in it, in Asia",
+    "text": "It takes effect in any case",
     "enumeration": "10"
    },
    "solution": "DECLENSION",
-   "annotationWithheld": {
-    "why": "Held as 'It takes effect in it, in Asia': the end is lost and 'it, in Asia' belongs to 3 down; the missing words (perhaps about grammatical cases) cannot be recovered.",
-    "clue": "It takes effect in it, in Asia",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It takes effect in any case",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It takes effect in any case",
+       "at": 0,
+       "note": "the case is a grammatical one, such as the nominative or genitive, not a phrase meaning anyhow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some rule will come into force whatever happens.",
+     "walkthrough": "'In any case' looks like 'anyway'; it is about Latin grammar, where nouns have a set of cases.",
+     "definitionFit": "It is the grammatical pattern by which a noun changes its ending from case to case."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "case"
+    }
    }
   },
   {
@@ -409,7 +524,6 @@
      "definitionFit": "'Hail, Columbia' is an American patriotic song, its second word a poetic name for the United States."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "hail"
     }
@@ -464,7 +578,6 @@
      "definitionFit": "'This' is the word itself, the jumble that results; a pattern of small mixed pieces suits the muddle."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "so"
     }
@@ -479,14 +592,46 @@
    },
    "length": 5,
    "clue": {
-    "text": "Dr. Spooner said he had a dutiful across",
+    "text": "Dr. Spooner said he had a dutiful one",
     "enumeration": "5"
    },
    "solution": "BREAM",
-   "annotationWithheld": {
-    "why": "Held as 'Dr. Spooner said he had a dutiful across': 'across' has strayed in from 4 down and the word it replaced is missing.",
-    "clue": "Dr. Spooner said he had a dutiful across",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "spoonerism",
+     "spelt": "BREAM",
+     "indicators": [
+      {
+       "text": "Dr. Spooner said",
+       "at": 0,
+       "note": "Spooner was famed for swapping the opening sounds of two words, so the sounds here change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "he had",
+       "at": 17,
+       "gives": "DREAM",
+       "note": "what a sleeper has in the night is a dream"
+      },
+      {
+       "words": "a dutiful one",
+       "at": 24,
+       "gives": "BEAUTIFUL",
+       "note": "undo the slip and 'dutiful' was meant to be 'beautiful', describing what was had"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dr. Spooner boasts of someone or something that always does its duty.",
+     "walkthrough": "Spooner meant 'a beautiful dream'. His slip gives 'a dutiful' and then the word wanted, a freshwater fish, which the clue replaces with 'one'. Nothing else in the clue defines it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dutiful"
+    }
    }
   },
   {
@@ -523,7 +668,6 @@
      "definitionFit": "A bowman has to draw back the string for every arrow he shoots."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "drawbacks"
@@ -575,7 +719,6 @@
      "definitionFit": "The soft napped leather is a material for shoes and gloves."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "controlled"
     }
@@ -615,7 +758,6 @@
      "definitionFit": "Jane Austen's last completed novel has this title, and influencing people by argument is what the word means."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "influence"
@@ -655,7 +797,6 @@
      ]
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -694,7 +835,6 @@
      "definitionFit": "The prophet taken up in a chariot of fire passed his mantle to his disciple."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -726,7 +866,6 @@
      ]
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -766,7 +905,6 @@
      "definitionFit": "The word sounds like market trade, yet it means decorative inlay of wood veneers."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "buying"
@@ -782,14 +920,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "No ace in the her influence",
+    "text": "No ace in the water",
     "enumeration": "5"
    },
    "solution": "OCEAN",
-   "annotationWithheld": {
-    "why": "Held as 'No ace in the her influence': an anagram of NO ACE, but 'her influence' has strayed in from 14 down and the definition and indicator are missing.",
-    "clue": "No ace in the her influence",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the water",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "No ace",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "No crack swimmer or top card is to be found in the sea.",
+     "walkthrough": "Nothing in the clue says the letters are rearranged, which was allowed in Times puzzles of the 1930s.",
+     "definitionFit": "It is the vast body of salt water covering most of the Earth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ace"
+    }
    }
   },
   {
@@ -801,14 +961,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "Fruit containing disorder two fish",
+    "text": "Fruit containing two fish",
     "enumeration": "8"
    },
    "solution": "SHADDOCK",
-   "annotationWithheld": {
-    "why": "Held as 'Fruit containing disorder two fish': 'disorder' has strayed in, apparently from 1 across, and the two fish (SHAD and HADDOCK) overlap.",
-    "clue": "Fruit containing disorder two fish",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruit containing two fish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fruit containing two fish",
+       "at": 0,
+       "note": "the fruit's name has two fish names in it that overlap: one is its first four letters, the other its last seven"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone cuts open a fruit and finds a couple of fish inside.",
+     "walkthrough": "The two fish share letters, so they cannot simply be joined end to end. The fruit is a large citrus, also called the pomelo.",
+     "definitionFit": "It is a big citrus fruit like a grapefruit, and a herring-like fish and a cod-like one can be read in its name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "containing"
+    }
    }
   },
   {
@@ -845,7 +1028,6 @@
      "definitionFit": "'Please remember the grotto' was the cry of London children begging each year beside their oyster-shell shrines."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -884,7 +1066,6 @@
      "definitionFit": "The Victorian who wrote Self-Help had this first name before his cheerful surname."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Smiles"
@@ -925,7 +1106,6 @@
      "definitionFit": "The South American mountains form the longest chain on land."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "range"
     }
@@ -944,10 +1124,33 @@
     "enumeration": "5"
    },
    "solution": "SCULL",
-   "annotationWithheld": {
-    "why": "Held as 'One of Charon's suitably': the noun after Charon's is missing and 'suitably' has no job, so the clue is garbled.",
-    "clue": "One of Charon's suitably",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of Charon's suitably",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of Charon's suitably",
+       "at": 0,
+       "note": "Charon rowed the dead across the Styx, so he needed an oar whose name sounds like a part of a skeleton"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something belonging to the ferryman of the underworld fits him well.",
+     "walkthrough": "In Greek myth Charon is the ferryman of the dead. 'Suitably' points to the pun: his oar sounds like a bony head.",
+     "definitionFit": "It is a light oar for a boatman, and it sounds the same as the emblem of death."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "suitably"
+    }
    }
   },
   {
@@ -984,7 +1187,6 @@
      "definitionFit": "The frame of sliding beads is an ancient aid to arithmetic."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "reckon"
     }
@@ -1021,9 +1223,37 @@
     "enumeration": "4"
    },
    "solution": "VERE",
-   "annotationWithheld": {
-    "why": "Held as 'Extremes of 15 down': VERE is V plus ERE from the ends of VIVANDIERE, but the clue does not say how many letters and has no definition; the answer is not confirmed.",
-    "clue": "Extremes of 15 down"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Extremes of",
+       "at": 0,
+       "note": "the extremes are the two far ends, so everything between them is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "15 down",
+       "at": 12,
+       "gives": "VIVANDIERE",
+       "note": "the solution at 15 down is a woman who sold provisions to French soldiers"
+      },
+      {
+       "gives": "IVANDI"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone points to the far ends of another entry in the grid.",
+     "walkthrough": "The clue does not say how much to keep at each end: it is one letter from the front and three from the back. No word defines the answer, a surname and first name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Extremes"
+    }
    }
   },
   {
@@ -1078,7 +1308,6 @@
      "definitionFit": "A boatman shoves it against the river bed and the flat-bottomed boat moves off."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Push"
@@ -1094,14 +1323,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "Should be con it would seem constant up to a point",
+    "text": "It should be constant up to a point",
     "enumeration": "6"
    },
    "solution": "NEEDLE",
-   "annotationWithheld": {
-    "why": "Held as 'Should be con it would seem constant up to a point': two lines are run together, with 'it would seem' strayed in from 13 across.",
-    "clue": "Should be con it would seem constant up to a point",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It should be constant up to a point",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It should be constant up to a point",
+       "at": 0,
+       "note": "the point can be a sharp tip or one of the marks on a compass, towards which this steadily turns"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is expected to stay the same, though only to a certain degree.",
+     "walkthrough": "'Up to a point' looks like 'partly', but the point is real: think of a compass, where this always settles towards north.",
+     "definitionFit": "The magnetic one in a compass holds steadily to the north, and any of them ends in a sharp tip."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "point"
+    }
    }
   },
   {
@@ -1146,7 +1398,6 @@
      "definitionFit": "The Scottish Highlander's great two-edged sword is a weapon, the other sense of the word."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "arm"
     }
