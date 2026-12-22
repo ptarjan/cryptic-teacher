@@ -67,7 +67,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -657,15 +658,51 @@
    },
    "length": 4,
    "clue": {
-    "text": "This king was in a oats brown study.",
+    "text": "This king was in a brown study.",
     "enumeration": "4",
     "countFrom": "grid"
    },
    "solution": "THIN",
-   "annotationWithheld": {
-    "why": "Held as 'This king was in a oats brown study.': the OCR has a stray 'oats' in it; the clue reads soundly (THIN + king = thinking, in a brown study) once the print is confirmed.",
-    "clue": "This king was in a oats brown study.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "This",
+       "at": 0,
+       "note": "this stands for the letters wanted, which are completed by what comes next in the clue"
+      },
+      {
+       "text": "was",
+       "at": 10,
+       "note": "was equates the completed word with its meaning, so the extra piece has to be taken off to get back"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in a brown study",
+       "at": 14,
+       "gives": "THINKING",
+       "note": "to be in a brown study is to be deep in thought"
+      },
+      {
+       "words": "king",
+       "at": 5,
+       "gives": "KING",
+       "note": "the word king is used as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch sits brooding, lost in gloomy thought.",
+     "walkthrough": "The clue has no separate definition: put the answer before 'king' and you have the meaning of 'in a brown study', an old idiom for being lost in thought."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "study"
+    }
    }
   },
   {
@@ -1428,15 +1465,39 @@
    },
    "length": 11,
    "clue": {
-    "text": "It sounds as if the barber has been talking shop to get tools for",
+    "text": "It sounds as if the barber has been talking shop to get tools for 17.",
     "enumeration": "11",
     "countFrom": "grid"
    },
    "solution": "SPOKESHAVES",
-   "annotationWithheld": {
-    "why": "Held as 'It sounds as if the barber has been talking shop to get tools for': the clue is cut short after 'for', so the end of its definition is missing.",
-    "clue": "It sounds as if the barber has been talking shop to get tools for",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tools for 17",
+      "at": 56
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SPOKE SHAVES",
+     "parts": [
+      {
+       "words": "It sounds as if the barber has been talking shop",
+       "at": 0,
+       "note": "a barber's trade is taking off beards, so his shop talk would consist of the word for that work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chatty barber discusses his trade in order to obtain some equipment.",
+     "walkthrough": "To talk shop is to discuss your work off duty. The 17 points to 17 across, WOODWORKING, which names the craft the tools belong to.",
+     "definitionFit": "They are small two-handled planes, used by carpenters for smoothing curved pieces such as wheel parts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shop"
+    }
    }
   },
   {
@@ -1488,15 +1549,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "Odd pens",
+    "text": "Odd pens (anag.).",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "DESPOND",
-   "annotationWithheld": {
-    "why": "Held as 'Odd pens': all its letters are anagram fodder for DESPOND, so the indicator is missing; the OCR has probably lost the '(anag.)' label.",
-    "clue": "Odd pens",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 10,
+       "note": "anag. is short for anagram, a direct instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Odd pens",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Odd' could itself signal an anagram, but it is part of the letters here; the printed label does that job, and there is no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Odd"
+    }
    }
   }
  ]

@@ -87,7 +87,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -182,15 +183,46 @@
    },
    "length": 5,
    "clue": {
-    "text": "Dandies Used by the dentist on a, police-sergeant.",
+    "text": "Used by the dentist on a police-sergeant.",
     "enumeration": "5",
     "countFrom": "grid"
    },
    "solution": "FORCE",
-   "annotationWithheld": {
-    "why": "Held as 'Dandies Used by the dentist on a, police-sergeant': the 1-down clue 'Dandies' is run into it; the print is probably 'Used by the dentist on a police-sergeant' (add PS).",
-    "clue": "Dandies Used by the dentist on a, police-sergeant.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 20,
+       "note": "on says the wanted letters are attached to another piece, so that piece must be taken off the longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Used by the dentist",
+       "at": 0,
+       "gives": "FORCEPS",
+       "note": "forceps are the pincers a dentist uses to pull teeth"
+      },
+      {
+       "words": "a police-sergeant",
+       "at": 23,
+       "gives": "PS",
+       "note": "PS is the abbreviation for police sergeant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dentist tries out an instrument on an unlucky policeman.",
+     "walkthrough": "The clue has no separate definition: it tells you what the answer becomes once the sergeant's initials are attached."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "on"
+    }
    }
   },
   {
@@ -1116,15 +1148,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "I repass",
+    "text": "I repass (anag.).",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "ASPIRES",
-   "annotationWithheld": {
-    "why": "Held as 'I repass', a bare anagram of the answer with no indicator: the '(anag.)' label seen on 34-across looks to have been cut off in the feed.",
-    "clue": "I repass",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 10,
+       "note": "anag. is short for anagram, a direct instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I repass",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only letters and a label, a form The Times allowed in its early years, so there is no definition to look for."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1336,15 +1388,45 @@
    },
    "length": 6,
    "clue": {
-    "text": "An emmet would should be serious make it sharp, for, the under- 31",
+    "text": "An emmet would make it sharp.",
     "enumeration": "6",
     "countFrom": "grid"
    },
    "solution": "TRENCH",
-   "annotationWithheld": {
-    "why": "Held as 'An emmet would should be serious make it sharp, for, the under- 31': words of the 12-across clue are run into it; the print is probably 'An emmet would make it sharp' (add ANT).",
-    "clue": "An emmet would should be serious make it sharp, for, the under- 31",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "would make it",
+       "at": 9,
+       "note": "the clue says what the wanted letters turn into with an extra piece, so that piece is taken off the longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sharp",
+       "at": 23,
+       "gives": "TRENCHANT",
+       "note": "trenchant means sharp or cutting, as in a trenchant remark"
+      },
+      {
+       "words": "An emmet",
+       "at": 0,
+       "gives": "ANT",
+       "note": "emmet is an old and dialect English word for an ant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small insect is supposed to put an edge on something.",
+     "walkthrough": "The clue has no separate definition: 'it' is the answer, which becomes a word for 'sharp' when the insect is added to the end."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sharp"
+    }
    }
   },
   {
