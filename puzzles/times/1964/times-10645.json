@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -236,10 +237,30 @@
     "enumeration": "7"
    },
    "solution": "SPLAYED",
-   "annotationWithheld": {
-    "why": "Clue held as 'Spread out' (7): a bare definition with no wordplay, apparently cut short in the OCR, and no scan or reprint gives the rest",
-    "clue": "Spread out",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spread out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Spread out",
+       "at": 0,
+       "note": "opened wide, as fingers or legs may be"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a bare definition with no wordplay; the answer is often said of legs, feet or fingers.",
+     "definitionFit": "Fingers or legs set wide apart are spread out."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1186,14 +1207,61 @@
    },
    "length": 5,
    "clue": {
-    "text": "Fade out about chel; that's filched",
+    "text": "Fade out about Köchel; that's filched",
     "enumeration": "5"
    },
    "solution": "FAKED",
-   "annotationWithheld": {
-    "why": "Clue held as 'Fade out about chel; that's filched' (5): 'chel' is garbled OCR and the letter it should supply cannot be recovered without the scan",
-    "clue": "Fade out about chel; that's filched",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that's filched",
+      "at": 23,
+      "note": "stolen, a sense from old thieves' slang"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 9,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 5,
+         "note": "out can mean wrong or dislocated, so the letters need putting in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Fade",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "Köchel",
+       "at": 15,
+       "gives": "K",
+       "note": "K is the abbreviation for Köchel, whose catalogue numbers Mozart's works"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Music by Mozart dies away because somebody has stolen it.",
+     "walkthrough": "Ludwig von Köchel catalogued Mozart's works, which is why they carry K numbers. The definition uses an old thieves' slang sense of the answer.",
+     "definitionFit": "In old thieves' slang the verb meant to steal or rob, so its past form means filched."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {

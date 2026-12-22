@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1159,14 +1160,54 @@
    },
    "length": 6,
    "clue": {
-    "text": "Disgrace is potentially the end of 8 bigamist",
+    "text": "Disgrace is potentially the end of a bigamist",
     "enumeration": "6"
    },
    "solution": "STIGMA",
-   "annotationWithheld": {
-    "why": "Held as 'Disgrace is potentially the end of 8 bigamist': '8' is likely an OCR misread of 'a', and no wordplay in the held words gives STIGMA; without the printed text the parse cannot be confirmed.",
-    "clue": "Disgrace is potentially the end of 8 bigamist",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disgrace",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "potentially",
+       "at": 12,
+       "note": "potentially says the letters could become something else, once put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "the end of",
+         "at": 24,
+         "note": "the end of a word is its closing stretch, here more than one letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bigamist",
+         "at": 37
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Marrying twice may finish in ruin for the offender.",
+     "walkthrough": "'The end of' takes in more than a single letter here: only the opening two of the word are left out.",
+     "definitionFit": "A mark of shame attached to a person is a disgrace."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "end"
+    }
    }
   },
   {
@@ -1268,9 +1309,9 @@
    },
    "solution": "FLOTILLA",
    "annotationWithheld": {
-    "why": "Held as 'Ships' make many sick inside': LOT (many) and ILL (sick) account for LOTILL, but nothing in the held words gives the outer F...A, so the OCR text appears garbled and no reprint was found.",
+    "why": "The scan reads 'Ships make many sick inside' (8): ILL (sick) inside FLOTA (a Spanish fleet) would need 'Ships' both as definition and as FLOTA, and 'many' has no job; with LOT for 'many' nothing gives the F and the final A",
     "clue": "Ships' make many sick inside",
-    "recheck": "the page scan is now shown"
+    "answer": "FLOTILLA"
    }
   },
   {

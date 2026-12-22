@@ -52,7 +52,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1311,14 +1312,48 @@
    },
    "length": 6,
    "clue": {
-    "text": "Over the sea to… *\"? Not quite, but by air",
+    "text": "\"Over the sea to …\"? Not quite, but by air",
     "enumeration": "6"
    },
    "solution": "SKYWAY",
-   "annotationWithheld": {
-    "why": "Over the sea to… *\"? Not quite, but by air (6): the OCR garbles the quotation after 'to', where 'Skye' must stand for SKY(E) to be read; the page text is not available to repair it",
-    "clue": "Over the sea to… *\"? Not quite, but by air",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "by air",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Not quite",
+       "at": 21,
+       "note": "not quite the whole thing is wanted, so a letter has to be dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Over the sea to",
+       "at": 1,
+       "gives": "SKYEWAY",
+       "note": "the Skye Boat Song runs 'over the sea to Skye', so this is the Skye way, run together"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller to a Scottish island flies instead of taking the boat in the old song.",
+     "walkthrough": "The quotation is from the Skye Boat Song, about Bonnie Prince Charlie's escape to the Scottish island of Skye; the unfinished line leaves you to supply the island.",
+     "definitionFit": "A route followed by aircraft is a way of travelling by air."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "quite"
+    }
    }
   },
   {
