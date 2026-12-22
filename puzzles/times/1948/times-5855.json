@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -74,9 +75,54 @@
     "enumeration": "9"
    },
    "solution": "ELABORATE",
-   "annotationWithheld": {
-    "why": "American work in a scattered tee: LABOR inside an anagram of A TEE gives the letters, but no clue word is left to define the answer",
-    "clue": "American work in a scattered tee"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "scattered",
+         "at": 19,
+         "note": "scattered things are strewn about, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a",
+         "at": 17
+        },
+        {
+         "words": "tee",
+         "at": 29
+        }
+       ]
+      },
+      {
+       "words": "American work",
+       "at": 0,
+       "gives": "LABOR",
+       "note": "labor is the American spelling of labour, work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An American piece of work lies in a golf tee that has been strewn about.",
+     "walkthrough": "\"American\" signals the spelling without a U. No word defines the answer, as was common in Times clues of the period."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "American"
+    }
    }
   },
   {
@@ -92,9 +138,37 @@
     "enumeration": "3"
    },
    "solution": "SKI",
-   "annotationWithheld": {
-    "why": "Ruskin has decamped: RUSKIN less RUN (or SKI in 'Ruskin') gives the letters, but no word is left to define the answer",
-    "clue": "Ruskin has decamped"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "has decamped",
+       "at": 7,
+       "note": "to have decamped is to have run, so the letters of RUN go away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ruskin",
+       "at": 0,
+       "note": "the name of the Victorian critic John Ruskin, used for its letters"
+      },
+      {
+       "gives": "RUN"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Victorian art critic has slipped away without warning.",
+     "walkthrough": "\"Has decamped\" both names the letters that go and says that they go. No word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "decamped"
+    }
    }
   },
   {
@@ -417,9 +491,36 @@
     "enumeration": "7"
    },
    "solution": "COMPUTE",
-   "annotationWithheld": {
-    "why": "Come, put in it: PUT inside COME gives the letters, but no word is left to define the answer",
-    "clue": "Come, put in it"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in it",
+       "at": 10,
+       "note": "in it tells you to place one word within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Come",
+       "at": 0
+      },
+      {
+       "words": "put",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to come along and place something inside.",
+     "walkthrough": "The comma splits the two words: the first is the 'it' that the second goes into. No word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Come"
+    }
    }
   },
   {
@@ -666,14 +767,36 @@
    },
    "length": 9,
    "clue": {
-    "text": "Cop it as in craftsmen'",
+    "text": "Cop it as in craftsmen",
     "enumeration": "9"
    },
    "solution": "OPTICIANS",
-   "annotationWithheld": {
-    "why": "Cop it as in craftsmen': COP IT AS IN is an anagram of the answer, but the clue as held has no anagram indicator and the trailing mark looks garbled",
-    "clue": "Cop it as in craftsmen'",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "craftsmen",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Cop it as in",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Take your punishment in the way that skilled workers do.",
+     "walkthrough": "Nothing in the clue announces the anagram, a habit of Times setters in the 1940s.",
+     "definitionFit": "People who make and fit spectacles practise a skilled trade."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cop"
+    }
    }
   },
   {
@@ -809,9 +932,52 @@
     "enumeration": "7"
    },
    "solution": "LORETTA",
-   "annotationWithheld": {
-    "why": "An abstainer turns up with tradition: LORE plus A TT reversed gives the letters, but no clue word is left to define the girl's name",
-    "clue": "An abstainer turns up with tradition"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 22,
+       "note": "with means alongside, so the two pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tradition",
+       "at": 27,
+       "gives": "LORE",
+       "note": "lore is a body of traditional knowledge"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns up",
+         "at": 13,
+         "note": "in a down clue turning up means reading from bottom to top, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "An abstainer",
+         "at": 0,
+         "gives": "ATT",
+         "note": "A plus TT, short for teetotal, one who drinks no alcohol"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A teetotaller arrives, bringing the old customs.",
+     "walkthrough": "\"Turns up\" is literal in a down clue. No word defines the answer, a woman's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
    }
   },
   {
@@ -873,9 +1039,47 @@
     "enumeration": "5"
    },
    "solution": "MOTTO",
-   "annotationWithheld": {
-    "why": "What is Tom up to?: TOM reversed plus TO gives the letters, but no clue word is left to define the answer",
-    "clue": "What is Tom up to?"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "What is",
+         "at": 0,
+         "note": "the question asks the solver what the turned letters become"
+        },
+        {
+         "text": "up",
+         "at": 12,
+         "note": "in a down clue up means reading from bottom to top, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tom",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "to",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders what mischief Tom is making.",
+     "walkthrough": "\"Up\" is literal in a down clue, though the phrase reads as a question about mischief. No word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "up"
+    }
    }
   },
   {

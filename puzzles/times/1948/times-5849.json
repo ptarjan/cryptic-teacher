@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -405,10 +406,40 @@
     "enumeration": "6"
    },
    "solution": "TREATY",
-   "annotationWithheld": {
-    "why": "'Attempt to take food in' as held: EAT in TRY gives TREATY, but no clue word is left to define a pact, so the definition appears to be missing from the OCR text",
-    "clue": "Attempt to take food in",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in means inside, so one piece is placed within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Attempt",
+       "at": 0,
+       "gives": "TRY",
+       "note": "a try is an attempt"
+      },
+      {
+       "words": "to take food",
+       "at": 8,
+       "gives": "EAT",
+       "note": "to eat is to take food"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tries to get provisions indoors.",
+     "walkthrough": "\"To take food in\" runs together as one phrase, but its last word stands apart. No word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {

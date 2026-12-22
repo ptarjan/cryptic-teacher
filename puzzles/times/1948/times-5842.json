@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -62,7 +63,6 @@
      "definitionFit": "A theatrical remark spoken audibly to the house but supposedly unheard by the others on stage is exactly a player's aside."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -102,7 +102,6 @@
      "definitionFit": "Meadowsweet was formerly placed in the rose-family genus of shrubs and herbs bearing feathery flower clusters, so it is one kind of it."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -142,7 +141,6 @@
      "definitionFit": "A representative or broker acting for a firm deals in its line of goods, a trade sense of line."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "line"
     }
@@ -161,10 +159,34 @@
     "enumeration": "9"
    },
    "solution": "EXECRATED",
-   "annotationWithheld": {
-    "why": "'Devon stream packed in a box' gives EXE + CRATED but no clue word defines EXECRATED (cursed); the definition seems missing from the OCR feed and no reprint was found.",
-    "clue": "Devon stream packed in a box",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Devon stream",
+       "at": 0,
+       "gives": "EXE",
+       "note": "the Exe is the river that flows through Exeter in Devon, south-west England"
+      },
+      {
+       "words": "packed in a box",
+       "at": 13,
+       "gives": "CRATED",
+       "note": "goods packed in a box for transport are crated"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A West Country brook has been boxed up for delivery.",
+     "walkthrough": "No word defines the answer, as was common in Times clues of the period."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "stream"
+    }
    }
   },
   {
@@ -180,9 +202,32 @@
     "enumeration": "4"
    },
    "solution": "HEAR",
-   "annotationWithheld": {
-    "why": "'Incorporated, like 24, in the articles of association' hides HEAR in 'the articles' but no clue word defines HEAR; the clue seems to rely on the hiding alone.",
-    "clue": "Incorporated, like 24, in the articles of association"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Incorporated, like 24, in",
+       "at": 0,
+       "note": "incorporated in means made part of, so look for a run of letters within the words; 24 down is found the same way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the articles of association",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clause is written into a company's founding rules.",
+     "walkthrough": "\"Articles of association\" are a British company's rules. Another entry lies in the same phrase, and no word defines either."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Incorporated"
+    }
    }
   },
   {
@@ -204,10 +249,40 @@
     ]
    },
    "solution": "SETFORTH",
-   "annotationWithheld": {
-    "why": "'Strong place encompassed by a patriarch' gives FORT inside SETH but no clue word defines SET FORTH; the definition seems missing from the OCR feed.",
-    "clue": "Strong place encompassed by a patriarch",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "encompassed by",
+       "at": 13,
+       "note": "encompassed by means surrounded by, so one piece goes inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a patriarch",
+       "at": 28,
+       "gives": "SETH",
+       "note": "Seth was the third son of Adam and Eve, counted among the biblical patriarchs"
+      },
+      {
+       "words": "Strong place",
+       "at": 0,
+       "gives": "FORT",
+       "note": "a fort is a strong place built for defence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Old Testament father has thrown his arms round a castle.",
+     "walkthrough": "No word defines the answer, as was common in Times clues of the period."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "encompassed"
+    }
    }
   },
   {
@@ -244,7 +319,6 @@
      "definitionFit": "When something is over it has finished, a plain synonym in the past-participle sense."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Over"
     }
@@ -315,7 +389,6 @@
      "definitionFit": "Vexation at failure or humiliation is the sense shared by both words, a straightforward synonym."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -356,7 +429,6 @@
      "definitionFit": "John Fletcher, Jacobean dramatist and Mermaid regular, bears the name of an arrow-maker, who works with feathers."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -406,7 +478,6 @@
      "definitionFit": "Lacking grace or polish, awkward and clumsy, a direct synonym."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -445,7 +516,6 @@
      "definitionFit": "The triangular alluvial ground at a river mouth is named from the triangular Greek capital letter."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -486,7 +556,6 @@
      "definitionFit": "Jaques calls all men and women merely players, so in his view everybody is a stage performer."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -526,7 +595,6 @@
      "definitionFit": "An open sporty car designed for the highway would not be taken across fields, so it is a vehicle for paved routes."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -567,7 +635,6 @@
      "definitionFit": "The adjective means shrill and penetrating in sound, which piercing cries always are."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -614,7 +681,6 @@
      "definitionFit": "To deny or contradict a claim is the meaning of the old verb, so the definition describes that action."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Obtains"
     }
@@ -656,7 +722,6 @@
      "definitionFit": "The name belongs to a stock pastoral shepherd, so he literally lived in Arcadia."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -705,7 +770,6 @@
      "definitionFit": "Sweet briar is a wild rose, so it is a plant of the rose family."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -744,7 +808,6 @@
      "definitionFit": "Francis Beaumont wrote plays in partnership with John Fletcher, so he was that dramatist's co-writer."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -805,7 +868,6 @@
      "definitionFit": "Something superficial reaches only the surface layer, so it goes no deeper than the outer covering."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "ooze"
     }
@@ -847,7 +909,6 @@
      "definitionFit": "Shakespeare's line reads 'strange screams of death', so the gap is filled by loud piercing cries."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -888,7 +949,6 @@
      "definitionFit": "Johnson named the red wine of Bordeaux as the liquor fit for boys."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -929,7 +989,6 @@
      "definitionFit": "The paint's alternative name is shared with an illness that troubles dogs."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "upsetting"
@@ -972,7 +1031,6 @@
      "definitionFit": "What is left after removal or subtraction is the remainder, reached by deducting."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "deduction"
@@ -1015,7 +1073,6 @@
      "definitionFit": "To reside somewhere is to live there, a direct synonym."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "prosperously"
     }
@@ -1063,7 +1120,6 @@
      "definitionFit": "A choral work or national song is a type of musical composition."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "compose"
     }
@@ -1139,7 +1195,6 @@
      "definitionFit": "A business or commercial concern is a company, a direct synonym."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Company"
     }
@@ -1181,7 +1236,6 @@
      "definitionFit": "An actor's remark heard by the audience but not by the others on stage is a speech made apart."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "team"
@@ -1222,7 +1276,6 @@
      "definitionFit": "As a verb, spring means to arise or have a source, the same as to start."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Spring"
     }
@@ -1241,9 +1294,32 @@
     "enumeration": "12"
    },
    "solution": "CLYTEMNESTRA",
-   "annotationWithheld": {
-    "why": "'Scent a myrtle might exude' is an anagram of SCENT A MYRTLE but no clue word defines CLYTEMNESTRA; the definition seems missing.",
-    "clue": "Scent a myrtle might exude"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might exude",
+       "at": 15,
+       "note": "to exude is to give out, so the letters might come out in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Scent a myrtle",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A perfume drifts from an evergreen shrub.",
+     "walkthrough": "No word defines the answer, the wife who murdered Agamemnon in Greek legend."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "exude"
+    }
    }
   }
  ]

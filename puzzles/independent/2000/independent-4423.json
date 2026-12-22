@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -474,15 +475,59 @@
    },
    "length": 9,
    "clue": {
-    "text": "Number involved in hectic right",
+    "text": "Number involved in hectic race give cause for complaint",
     "enumeration": "9"
    },
    "solution": "GRIEVANCE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Number involved in hectic right (9)' for GRIEVANCE. Words are missing: an anagram (hectic) needs eight more letters beside N for number, such as 'race give', and 'right' alone does not define the answer. No scan, and a search of the text found no other print.",
-    "clue": "Number involved in hectic right",
-    "answer": "GRIEVANCE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cause for complaint",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "involved in",
+       "at": 7,
+       "note": "involved in means caught up inside, so one piece goes within the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "hectic",
+         "at": 19,
+         "note": "hectic means in frantic disorder, so the letters are thrown into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "race give",
+         "at": 26
+        }
+       ]
+      },
+      {
+       "words": "Number",
+       "at": 0,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A runner in a frantic race has something to protest about.",
+     "walkthrough": "\"Give cause for complaint\" reads as one phrase, but its first word belongs with \"race\".",
+     "definitionFit": "It is a wrong, real or imagined, that someone feels entitled to protest about."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "give"
+    }
    }
   },
   {
@@ -1428,15 +1473,71 @@
    },
    "length": 5,
    "clue": {
-    "text": "Composer showing depth major rugby-playing nation in anger veryupset",
+    "text": "Composer showing depth in anger, very upset",
     "enumeration": "5"
    },
    "solution": "VERDI",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Composer showing depth major rugby-playing nation in anger veryupset (5)' for VERDI. D (depth) in IRE + V reversed gives the answer, but 'major rugby-playing nation' are stray words with no job, run in from another clue. No scan, and a search of the text found no other print.",
-    "clue": "Composer showing depth major rugby-playing nation in anger veryupset",
-    "answer": "VERDI",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Composer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 38,
+       "note": "in a down clue upset means turned upside down, so the letters read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "container",
+         "indicators": [
+          {
+           "text": "in",
+           "at": 23,
+           "note": "in means inside, so one piece is placed within the other"
+          }
+         ],
+         "parts": [
+          {
+           "words": "anger",
+           "at": 26,
+           "gives": "IRE",
+           "note": "ire is a literary word for anger"
+          },
+          {
+           "words": "depth",
+           "at": 17,
+           "gives": "D"
+          }
+         ]
+        },
+        {
+         "words": "very",
+         "at": 33,
+         "gives": "V"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician reveals profound feeling while furious and distressed.",
+     "walkthrough": "\"Very upset\" reads as one phrase about mood, but the two words do separate jobs.",
+     "definitionFit": "He wrote the operas Aida, Rigoletto and La Traviata."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
