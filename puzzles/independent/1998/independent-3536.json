@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -681,14 +682,66 @@
    },
    "length": 5,
    "clue": {
-    "text": "Wife backed vehicle to",
+    "text": "Wife backed vehicle to take on a kilo of seaweed",
     "enumeration": "5"
    },
    "solution": "WRACK",
-   "annotationWithheld": {
-    "why": "Clue as held is 'Wife backed vehicle to', cut short: W + CAR reversed leaves the final K and the definition without any words; no scan crop and a search found no copy.",
-    "clue": "Wife backed vehicle to",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "seaweed",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to take on",
+       "at": 20,
+       "note": "taking something on means adding it, so another piece joins the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wife",
+       "at": 0,
+       "gives": "W"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backed",
+         "at": 5,
+         "note": "backed means sent backwards, so the piece is written from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "vehicle",
+         "at": 12,
+         "gives": "CAR",
+         "note": "a car is a vehicle"
+        }
+       ]
+      },
+      {
+       "words": "a kilo",
+       "at": 31,
+       "gives": "K",
+       "note": "K is the abbreviation for kilo"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman reversed the van to load up with a kilogram of kelp.",
+     "definitionFit": "The word covers marine plants such as kelp that are cast up on the shore."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "backed"
+    }
    }
   },
   {
@@ -953,14 +1006,54 @@
    },
    "length": 7,
    "clue": {
-    "text": "ed?",
+    "text": "Hard to starve if it's yielded?",
     "enumeration": "7"
    },
    "solution": "HARVEST",
-   "annotationWithheld": {
-    "why": "Clue as held is only 'ed?', the tail of a longer clue: the definition and wordplay are both missing, and there is no scan crop to read them from.",
-    "clue": "ed?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hard to starve if it's yielded?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Hard",
+       "at": 0,
+       "gives": "H",
+       "note": "H is the abbreviation for hard, as marked on pencils"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "if it's yielded",
+         "at": 15,
+         "note": "to yield is to give way, so the letters shift out of their usual places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "starve",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Nobody need go hungry once the crops have come in.",
+     "walkthrough": "The whole clue also serves as the definition: a crop has been yielded, so there is food to eat.",
+     "definitionFit": "When the crops have been gathered in there is food for everyone, so going hungry is difficult."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "yielded"
+    }
    }
   },
   {

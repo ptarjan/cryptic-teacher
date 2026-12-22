@@ -43,16 +43,35 @@
    "28-across": "FINNAN",
    "29-across": "ADDENDUM"
   },
+  "corrected": [
+   {
+    "entry": "16-down",
+    "was": "SHORNOFF",
+    "now": "KHARKOFF",
+    "date": "2026-12-22"
+   }
+  ],
   "looked": {
    "5-across": {
     "answer": "BACKUP",
     "sure": 93,
     "flag": false
+   },
+   "16-down": {
+    "answer": "KHARKOFF",
+    "sure": 96,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "NOBLE",
+    "sure": 99,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -597,14 +616,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "One of those times that are bad for origin is breathed the Frenchman's upon by hope's pocket",
+    "text": "One of those times that are bad for the Frenchman's pocket",
     "enumeration": "5"
    },
    "solution": "EPOCH",
-   "annotationWithheld": {
-    "why": "Clue as held: 'One of those times that are bad for origin is breathed the Frenchman's upon by hope's pocket'. The stray words 'origin is breathed ... upon by hope's' have run in from 25-across, and there is no scan crop to read the true clue from.",
-    "clue": "One of those times that are bad for origin is breathed the Frenchman's upon by hope's pocket",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of those times",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "that are bad for",
+       "at": 19,
+       "note": "bad can mean spoiled or out of order, so the letters are upset"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Frenchman's pocket",
+       "at": 36,
+       "gives": "POCHE",
+       "note": "poche is the French word for pocket"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In some periods a man from France finds himself short of money.",
+     "definitionFit": "It is a period of history, one of the ages into which the past is divided."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bad"
+    }
    }
   },
   {
@@ -768,14 +816,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "Bronchial motor in in",
+    "text": "Bronchial motor in Russia",
     "enumeration": "8"
    },
-   "solution": "SHORNOFF",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Bronchial motor in in'. The words are garbled ('in in' is stray and a '(two words)' has slid to 18-down), no scan crop exists, and the answer filed is only a guess that fits the crossings.",
-    "clue": "Bronchial motor in in",
-    "recheck": "the page scan is now shown"
+   "solution": "KHARKOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bronchial motor in Russia",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bronchial motor in Russia",
+       "at": 0,
+       "note": "a motor with a bad chest would have a car's cough, and those two words said together sound like a place in what was then Soviet Russia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An engine wheezes its way across Russia.",
+     "walkthrough": "The pun is on sound. The city, now usually spelt Kharkiv, is in Ukraine; in 1939 British papers loosely called the whole Soviet Union 'Russia'.",
+     "definitionFit": "This is an older English spelling of the big industrial city in the Soviet Union, whose name sounds like a wheezing vehicle."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bronchial"
+    }
    }
   },
   {
@@ -1103,14 +1174,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "\"Every gift of — origin Is breathed the frenchman's upon by Hope's pocket perpetual breath\" (Wordsworth)",
+    "text": "\"Every gift of —— origin Is breathed upon by Hope's perpetual breath\" (Wordsworth)",
     "enumeration": "5"
    },
    "solution": "NOBLE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Every gift of — origin Is breathed the frenchman's upon by Hope's pocket perpetual breath'. The stray words 'the frenchman's' and 'pocket' have run in from 12-across, and there is no scan crop to read the true clue from.",
-    "clue": "\"Every gift of — origin Is breathed the frenchman's upon by Hope's pocket perpetual breath\" (Wordsworth)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Every gift of —— origin Is breathed upon by Hope's perpetual breath\" (Wordsworth)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Every gift of —— origin Is breathed upon by Hope's perpetual breath\" (Wordsworth)",
+       "at": 0,
+       "note": "a quotation with a blank to fill: the missing adjective describes a high or worthy origin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet says that hope keeps fine gifts alive.",
+     "walkthrough": "The lines come from a Wordsworth sonnet of the Napoleonic years.",
+     "definitionFit": "Wordsworth means gifts that spring from a lofty, honourable source."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
