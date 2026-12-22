@@ -59,7 +59,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -846,14 +847,49 @@
    },
    "length": 9,
    "clue": {
-    "text": "Delicious drink quarter of fruit",
+    "text": "Delicious drink contained quarter of fruit",
     "enumeration": "9"
    },
    "solution": "NECTARINE",
-   "annotationWithheld": {
-    "why": "Held as 'Delicious drink quarter of fruit' (9) for NECTARINE: NECTAR (delicious drink) + IN + E (quarter) needs an 'in' that the clue as held does not print, and no scan is available to confirm a dropped word.",
-    "clue": "Delicious drink quarter of fruit",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fruit",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Delicious drink",
+       "at": 0,
+       "gives": "NECTAR",
+       "note": "nectar is the drink of the gods, and so any delicious drink"
+      },
+      {
+       "words": "contained",
+       "at": 16,
+       "gives": "IN",
+       "note": "something contained is in"
+      },
+      {
+       "words": "quarter",
+       "at": 26,
+       "gives": "E",
+       "note": "E is east, one of the four quarters of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tasty beverage was one-fourth juice.",
+     "walkthrough": "'Quarter' looks like a fraction, but it is a point of the compass.",
+     "definitionFit": "It is a smooth-skinned kind of peach."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quarter"
+    }
    }
   },
   {
