@@ -84,7 +84,11 @@ def try_wp(puzzle, eid, wp):
     except wordplay.WordplayError as err:
         return f"{eid} {answer}: {err}"
     said = f"{eid} {answer}: ok, the letters come out\n" + json.dumps(tree, ensure_ascii=False, indent=1)
-    if refused := _redo_gate(puzzle, e, wp):
+    import apply_annotations
+    _, moved, cut = apply_annotations.cut_letter_gate({"wordplay": tree}, e, puzzle["entries"], puzzle)
+    if moved:
+        said += f"\n\napply will rewrite: {', '.join(moved)}"
+    if refused := cut or _redo_gate(puzzle, e, wp):
         # Logged like apply's own refusal: a run that tried its trees here and then kept the old hint (null) left
         # no trace, and the ledger said "each new hint came out as the old one" (12-05, toughie-231 and others).
         import apply_annotations

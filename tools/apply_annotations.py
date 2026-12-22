@@ -75,10 +75,11 @@ import validate_annotations
 import validate_annotations as V
 from validate_shape_ops import puzzle_solutions, settle_unsignalled, stamp_device_ops
 import style_profile
+import validate_cut_letters
 import wordplay
 from validate_annotations import committed_entries
 from validate_committed import committed_clue_row
-from fetch_puzzle import (WITHHELD, withheld_note, corrected_clue, read_puzzle_file, reconstructed_clue, resolve_puzzle,
+from fetch_puzzle import (WITHHELD, load_source_table, withheld_note, corrected_clue, read_puzzle_file, reconstructed_clue, resolve_puzzle,
                           source_clue, withheld_recorded, write_puzzle_file)
 
 yield_cpu.yield_autogroup()  # idempotent; the import already did it
@@ -584,6 +585,28 @@ def landed(ann, entry, entries, eid, errors, puzzle=None, fired=None):
     return None
 
 
+def cut_letter_gate(new, entry, entries, puzzle, was=None, relisted=None):
+    """(`new`, what was mended, why it is refused or None): validate_cut_letters on a new tree, one that
+    differs from the annotation `was` on file or answers a shape re-annotation row. Anagram fodder is left
+    alone where something else changes it: a preamble's gimmick, a genius or listener puzzle, a declared
+    setter's error."""
+    wp = new.get("wordplay") if isinstance(new, dict) else None
+    old = ((was or {}).get("annotation") or {}).get("wordplay")
+    if not isinstance(wp, dict) or sourced(new, entry) \
+            or (old and not relisted and wordplay.render(old) == wordplay.render(wp)):
+        return new, [], None
+    if isinstance(new.get("alteration"), dict):
+        entry = {**entry, "alteration": new["alteration"]}
+    pid = str((puzzle or {}).get("id", ""))
+    answer = whole_answer(entry, entries)
+    fodder = not ((puzzle or {}).get("preamble") or pid.startswith(("genius-", "listener-"))
+                  or new.get("setterError") or (pid, entry_id(entry)) in load_source_table("setter_error"))
+    tree, done = validate_cut_letters.mended(wp, answer, fodder)
+    found = validate_cut_letters.findings(tree, answer, fodder)
+    why = validate_cut_letters.messages(found) if found else None
+    return ({**new, "wordplay": tree} if done else new), done, why
+
+
 def sourced(new, entry):
     """Whether the wordplay of annotation `new` quotes another clue than `entry`'s own
     (a `wordplaySource`, on the entry or still on the annotation)."""
@@ -945,6 +968,13 @@ def apply(path, annotations, by=None, only=None, partial=False):
             new = landed(ann, entry, puzzle["entries"], entry_id(entry), errors, puzzle, mended)
             if new is not None:
                 keep_spelling(new, entry, was)
+                new, moved, why = cut_letter_gate(new, entry, puzzle["entries"], puzzle, was,
+                                                  relisted.get(entry_id(entry)))
+                if moved:
+                    mended.setdefault("cutLetters", []).append(f"{entry_id(entry)} ({', '.join(moved)})")
+                if why:
+                    errors.append(f"{entry_id(entry)}: {why}")
+                    new = None
             if new is not None and (why := redo_refusal(entry, new, relisted, puzzle.get("id"))):
                 errors.append(f"{entry_id(entry)}: {why}")
                 new = None
