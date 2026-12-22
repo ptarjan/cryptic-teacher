@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -40,10 +41,63 @@
     ]
    },
    "solution": "SAUSAGEROLLS",
-   "annotationWithheld": {
-    "why": "Clue as held 'Get wise about the States and lists (two words)' gives SA(USA)GE + ROLLS but has no definition; 'Get' is stray OCR text and the defining words are lost",
-    "clue": "Get wise about the States and lists (two words)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Get",
+       "at": 0,
+       "note": "this tells the solver to obtain the pieces and put them together"
+      },
+      {
+       "text": "and",
+       "at": 26,
+       "note": "and joins the next piece on at the end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 9,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "wise",
+         "at": 4,
+         "gives": "SAGE",
+         "note": "sage means wise"
+        },
+        {
+         "words": "the States",
+         "at": 15,
+         "gives": "USA",
+         "note": "the States is a common name for the USA"
+        }
+       ]
+      },
+      {
+       "words": "lists",
+       "at": 30,
+       "gives": "ROLLS",
+       "note": "rolls are lists of names, as in electoral rolls"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to learn about America and its lists.",
+     "walkthrough": "'Get wise about' reads as one phrase, meaning find out about; split it. No part of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {

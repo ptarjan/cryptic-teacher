@@ -49,7 +49,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -106,7 +107,6 @@
      "walkthrough": "'Chap' wants to define a man, but early Times clues could omit a definition altogether; 'gets confused' and 'about' are both instructions."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "about"
     }
@@ -146,7 +146,6 @@
      "definitionFit": "This junior army rank starts with CORP, nearly the whole of 'corps', so the soldier is almost a body of troops."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "body"
     }
@@ -186,7 +185,6 @@
      "definitionFit": "Sir Edwin, the Victorian animal painter, has a surname that suggests someone who sees the shore rather than the ocean."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "marine"
@@ -227,7 +225,6 @@
      "definitionFit": "Longfellow's Evangeline opens with this line, and the missing adjective after 'forest' means ancient and untouched."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -262,7 +259,6 @@
      "definitionFit": "To appraise is to judge value; the second sense is a mock feminine plural for foolish women, on the pattern of lioness."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "silly"
@@ -309,7 +305,6 @@
      "definitionFit": "Radio broadcasts over long distances use these high-frequency signals, and a brief greeting is made with quick flaps of the hand."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "salutation"
@@ -325,14 +320,46 @@
    },
    "length": 6,
    "clue": {
-    "text": "Offending? Only rested in marine if you get off with subjects.",
+    "text": "Offending? Only if you get off with this",
     "enumeration": "6"
    },
    "solution": "ENDING",
-   "annotationWithheld": {
-    "why": "Held as 'Offending? Only rested in marine if you get off with subjects.': words of 2-down ('rested in marine', 'subjects') have bled in, and the end after 'get off with' may be cut; OFFENDING less OFF gives the answer but the true wording is not known.",
-    "clue": "Offending? Only rested in marine if you get off with subjects.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Only if you get",
+       "at": 11,
+       "note": "this sets a condition: the longer word appears only when a piece is supplied, so take that piece away"
+      },
+      {
+       "text": "with this",
+       "at": 31,
+       "note": "this stands for the entry itself, which joins the supplied piece to make the longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Offending",
+       "at": 0
+      },
+      {
+       "words": "off",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether they are causing offence, and whether they will escape punishment.",
+     "walkthrough": "Nothing defines the answer. 'Get off with' suggests a light sentence or a flirtation, but 'off' is just the piece to remove."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "off"
+    }
    }
   },
   {
@@ -344,14 +371,44 @@
    },
    "length": 6,
    "clue": {
-    "text": "The path of the sun the murmur in Scotland?",
+    "text": "The path of the sun in Scotland?",
     "enumeration": "6"
    },
    "solution": "SOLWAY",
-   "annotationWithheld": {
-    "why": "Held as \"The path of the sun the murmur in Scotland?\": words of 3-down (the murmur) have bled into the OCR from the next column, and there is no scan to confirm the printed wording.",
-    "clue": "The path of the sun the murmur in Scotland?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Scotland",
+      "at": 20,
+      "note": "this tells you only where the place is, and leaves its name to the wordplay"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the sun",
+       "at": 12,
+       "gives": "SOL",
+       "note": "Sol is the Roman sun god, and a name for the sun itself"
+      },
+      {
+       "words": "The path",
+       "at": 0,
+       "gives": "WAY",
+       "note": "a path is a way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody asks how the sun travels across the Scottish sky.",
+     "walkthrough": "The two pieces come in the opposite order to the clue: the sun's path, as it were.",
+     "definitionFit": "It is a firth on the border with England, whose northern shore is Scottish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "path"
+    }
    }
   },
   {
@@ -395,7 +452,6 @@
      "walkthrough": "There is no definition: the clue points at its own kind of puzzle, CROSSWORDS, and keeps the last six letters."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "end"
     }
@@ -438,7 +494,6 @@
      "walkthrough": "There is no definition: the two pieces alone make the word."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -452,14 +507,35 @@
    },
    "length": 8,
    "clue": {
-    "text": "Who would, said Browning, might thing is not plain hear his story told sailing",
+    "text": "Who would, said Browning, might hear his story told",
     "enumeration": "8"
    },
    "solution": "SORDELLO",
-   "annotationWithheld": {
-    "why": "Held as \"Who would, said Browning, might thing is not plain hear his story told sailing\": words of 24-across (thing is not plain, sailing) have bled into the OCR from the next column, and there is no scan to confirm the printed wording.",
-    "clue": "Who would, said Browning, might thing is not plain hear his story told sailing",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Who would, said Browning, might hear his story told",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Who would, said Browning, might hear his story told",
+       "at": 0,
+       "note": "this echoes the opening line of a long poem by Robert Browning, which names the man whose story it is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Browning invites anyone who cares to listen to a man's tale.",
+     "walkthrough": "This is a test of reading: Browning's 1840 poem opens 'Who will, may hear' and then names its hero.",
+     "definitionFit": "He is the Italian troubadour in Browning's notoriously obscure narrative poem of 1840."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -471,14 +547,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "No. need to tell adopted an uncle him to shut up",
+    "text": "No. need to tell him to shut up",
     "enumeration": "6"
    },
    "solution": "OYSTER",
-   "annotationWithheld": {
-    "why": "Held as \"No. need to tell adopted an uncle him to shut up\": words of 25-across (adopted an uncle) have bled into the OCR from the next column, and there is no scan to confirm the printed wording.",
-    "clue": "No. need to tell adopted an uncle him to shut up",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No. need to tell him to shut up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No. need to tell him to shut up",
+       "at": 0,
+       "note": "'shut up' is meant literally, as closing tight, and this creature does it by nature"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is already so quiet that nobody has to silence him.",
+     "walkthrough": "'Him' suggests a person, but it is a shellfish. The full stop after 'No' is a misprint in the paper.",
+     "definitionFit": "This mollusc clamps its two shells together, and is a byword for someone who says nothing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shut"
+    }
    }
   },
   {
@@ -524,7 +623,6 @@
      "definitionFit": "A regiment's colour is its flag, as in trooping the colour, and such a flag is carried on a pole as an emblem."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Colour"
     }
@@ -563,7 +661,6 @@
      ]
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -608,7 +705,6 @@
      "definitionFit": "Newspaper editorials claim to speak for the typical citizen, so he supposedly shares each columnist's opinions."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "leader"
     }
@@ -655,7 +751,6 @@
      "walkthrough": "There is no definition: the answer is a saint's name and the word for an innkeeper."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -697,7 +792,6 @@
      "walkthrough": "There is no definition: 'in' belongs with 'Arrest' as letters, and 'a disorderly condition' signals the anagram."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Arrest"
     }
@@ -734,7 +828,6 @@
      "walkthrough": "There is no definition: a seasick person would say 'sea's hell', with 's short for is."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Bad"
@@ -775,7 +868,6 @@
      "definitionFit": "It is a large buzzing fly, and chemists once sold poisons in coloured glass containers of that description."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Poisonous"
@@ -791,14 +883,38 @@
    },
    "length": 6,
    "clue": {
-    "text": "The result of anti-card aircraft activity?",
+    "text": "The result of anti-aircraft activity?",
     "enumeration": "6"
    },
    "solution": "UPSHOT",
-   "annotationWithheld": {
-    "why": "Held as \"The result of anti-card aircraft activity?\": a word of 15-down (card) have bled into the OCR from the next column, and there is no scan to confirm the printed wording.",
-    "clue": "The result of anti-card aircraft activity?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The result",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "UP SHOT",
+     "parts": [
+      {
+       "words": "anti-aircraft activity",
+       "at": 14,
+       "note": "gunners defending against planes fire into the sky, which gives a direction and a firing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People ask what the guns firing at enemy planes achieved.",
+     "walkthrough": "Read the wartime activity as two short words, a direction and a firing.",
+     "definitionFit": "Both mean the final outcome of a series of events."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "activity"
+    }
    }
   },
   {
@@ -810,14 +926,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "Country of the first orderly condition tough guys",
+    "text": "Country of the first tough guys",
     "enumeration": "6"
    },
    "solution": "SPARTA",
-   "annotationWithheld": {
-    "why": "Held as \"Country of the first orderly condition tough guys\": words of 16-down (orderly condition) have bled into the OCR from the next column, and there is no scan to confirm the printed wording.",
-    "clue": "Country of the first orderly condition tough guys",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Country of the first tough guys",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Country of the first tough guys",
+       "at": 0,
+       "note": "the tough guys are not film gangsters but ancient Greek soldiers known for harsh training"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It sounds like the homeland of the original Hollywood hard men.",
+     "walkthrough": "'Tough guys' is American film slang of the day; go back to ancient Greece for the first of them.",
+     "definitionFit": "This ancient Greek state raised its boys as soldiers, under a discipline that is still proverbial."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "guys"
+    }
    }
   },
   {
@@ -867,7 +1005,6 @@
      "walkthrough": "The clue has no definition, as early Times clues sometimes did not: 'Put' and 'in' are the whole instruction."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "cash"
     }
@@ -907,7 +1044,6 @@
      "definitionFit": "In the rhyme 'pop' goes the weasel, and corns are what a foot doctor treats; together they name burst maize kernels."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "absurd",
      "misdirectedWord": "weasel"
@@ -951,7 +1087,6 @@
      "walkthrough": "There is no definition: find the synonym VIANDS first, and 'Broken' rearranges it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -990,7 +1125,6 @@
      "definitionFit": "Severe difficulty is the opposite of plain sailing, and the word splits into a tough vessel, one not easy to sail."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "sailing"
@@ -1031,7 +1165,6 @@
      "definitionFit": "A pawnbroker is called 'uncle', so this could be a party to his trade, and it names a Native American people."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "uncle"
@@ -1047,14 +1180,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "Does this fit one only for a job on leader writer the railway?",
+    "text": "Does this fit one only for a job on the railway?",
     "enumeration": "8"
    },
    "solution": "TRAINING",
-   "annotationWithheld": {
-    "why": "Held as \"Does this fit one only for a job on leader writer the railway?\": words of 14-across (leader writer) have bled into the OCR from the next column, and there is no scan to confirm the printed wording.",
-    "clue": "Does this fit one only for a job on leader writer the railway?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does this fit one only for a job on the railway",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does this fit one only for a job on the railway",
+       "at": 0,
+       "note": "to fit someone for a job is to prepare them for it, and the word for doing so starts with something that runs on rails"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether a course leads only to work on the railway.",
+     "walkthrough": "'Fit' means prepare. The question plays on the vehicle at the front of the word.",
+     "definitionFit": "Instruction prepares a person for any work, though its name suggests engines and carriages."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fit"
+    }
    }
   },
   {
@@ -1091,7 +1247,6 @@
      "definitionFit": "Motor spirit is an old name for the fuel, called gasoline in America, that drives cars and so most travel."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "spirit"
