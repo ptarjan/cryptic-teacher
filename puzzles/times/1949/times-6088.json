@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -270,14 +271,49 @@
    },
    "length": 3,
    "clue": {
-    "text": "Nan from the island is in Oes-hai-net",
+    "text": "Nan from the island is in Wei-hai-wei",
     "enumeration": "3"
    },
    "solution": "HAI",
-   "annotationWithheld": {
-    "why": "'Nan from the island is in Oes-hai-net': HAI is HAINAN less Nan and is also printed inside 'Oes-hai-net', but the clue has no definition beside these two routes and 'Oes-hai-net' looks garbled.",
-    "clue": "Nan from the island is in Oes-hai-net",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "is in Wei-hai-wei",
+      "at": 20,
+      "note": "the word wanted is printed as the middle part of this Chinese place name"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 4,
+       "note": "from tells you that something is taken away out of a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the island",
+       "at": 9,
+       "gives": "HAINAN",
+       "note": "Hainan is a large island off the south coast of China"
+      },
+      {
+       "words": "Nan",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl who comes from an island is staying in a Chinese port.",
+     "walkthrough": "'Nan from the island' looks like a girl and her birthplace; it is an instruction to take her name off the island's. Wei-hai-wei was a port in China leased to Britain until 1930.",
+     "definitionFit": "The middle syllable of the Chinese port's name is what the clue asks for."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "from"
+    }
    }
   },
   {

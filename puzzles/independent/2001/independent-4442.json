@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -602,14 +603,55 @@
    },
    "length": 4,
    "clue": {
-    "text": "Bring back fuel for ingredient",
+    "text": "Bring back fuel for cooking egg and pudding ingredient",
     "enumeration": "4"
    },
    "solution": "SAGO",
-   "annotationWithheld": {
-    "why": "Clue held as 'Bring back fuel for ingredient': reversing fuel (GAS) gives SAG but nothing supplies the final O, so a word appears lost in the OCR; no reprint found.",
-    "clue": "Bring back fuel for ingredient",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pudding ingredient",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Bring back",
+         "at": 0,
+         "note": "to bring something back is to return it, so the letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fuel for cooking",
+         "at": 11,
+         "gives": "GAS",
+         "note": "gas is the fuel burned in many kitchen stoves"
+        }
+       ]
+      },
+      {
+       "words": "egg",
+       "at": 28,
+       "gives": "O",
+       "note": "O looks like an egg, so the shape stands for the letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is sent to fetch what is needed to heat the stove, with an egg and something for dessert.",
+     "walkthrough": "The words fall together as a shopping list, 'egg and pudding ingredient', but the egg belongs to the wordplay and only the pudding to the definition.",
+     "definitionFit": "These starchy pearls, taken from a palm, are boiled with milk to make a traditional British pudding."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "egg"
+    }
    }
   },
   {

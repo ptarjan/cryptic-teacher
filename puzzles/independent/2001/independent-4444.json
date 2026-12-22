@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -495,10 +496,57 @@
     "enumeration": "9"
    },
    "solution": "MEYERBEER",
-   "annotationWithheld": {
-    "why": "Man with drink about to study (9) for MEYERBEER: M + EYE + BEER fits but no clue word gives the R ('about' gives RE or C), so the parse is incomplete",
-    "clue": "Man with drink about to study German composer",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "German composer",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 15,
+         "note": "about can mean surrounding, so one part of the wordplay is wrapped round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Man",
+         "at": 0,
+         "gives": "MR",
+         "note": "Mr is the title put before a man's name"
+        },
+        {
+         "words": "to study",
+         "at": 21,
+         "gives": "EYE",
+         "note": "to eye something is to look at it closely"
+        }
+       ]
+      },
+      {
+       "words": "drink",
+       "at": 9,
+       "gives": "BEER",
+       "note": "beer is an alcoholic drink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man holding a glass is getting ready to look into the life of a composer from Germany.",
+     "walkthrough": "'About to study' reads as 'on the point of studying'; split it, because 'about' belongs to the man and his drink together, not to the man alone.",
+     "definitionFit": "Giacomo Meyerbeer, born near Berlin in 1791, wrote grand operas such as Les Huguenots."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {

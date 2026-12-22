@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -436,9 +437,9 @@
    },
    "solution": "FILIBEG",
    "annotationWithheld": {
-    "why": "Clue held as 'Ask for a young mare in a aSTER kilt': 'aSTER' is OCR garble for a missing word, and no scan or reprint gives it.",
+    "why": "The scan reads 'Ask for a young mare in a kilt (7)': BEG is 'ask for' and 'a young mare' is FILLY, but the answer has FILI, and no word in the clue signals a sound-alike or a change of spelling.",
     "clue": "Ask for a young mare in a aSTER kilt",
-    "recheck": "the page scan is now shown"
+    "answer": "FILIBEG"
    }
   },
   {
@@ -1126,10 +1127,32 @@
     "enumeration": "5"
    },
    "solution": "INSET",
-   "annotationWithheld": {
-    "why": "Clue held as 'To be seen in a bird in settling': INSET runs through 'in settling', but no word in 'To be seen in a bird' defines it, so a word is likely misread and no scan or reprint gives it.",
-    "clue": "To be seen in a bird in settling",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "To be seen in",
+       "at": 0,
+       "note": "what is to be seen in some words can be found there by reading along their letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a bird in settling",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something can be glimpsed inside a bird as it comes down to perch.",
+     "walkthrough": "No word here defines the answer, as old Times clues sometimes allowed. 'A bird' only sets the scene; the letters wanted run across the last two words. The result can be a small picture placed within a larger one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "settling"
+    }
    }
   },
   {
@@ -1308,7 +1331,7 @@
    },
    "length": 14,
    "clue": {
-    "text": "No horologist should be so barns, RNER old-fashioned",
+    "text": "No horologist should be so old-fashioned",
     "enumeration": "6,3,5",
     "separators": [
      {
@@ -1322,10 +1345,32 @@
     ]
    },
    "solution": "BEHINDTHETIMES",
-   "annotationWithheld": {
-    "why": "Clue held as 'No horologist should be so barns, RNER old-fashioned': 'barns, RNER' is OCR garble for missing words, and no scan or reprint gives them.",
-    "clue": "No horologist should be so barns, RNER old-fashioned",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No horologist should be so old-fashioned",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No horologist should be so old-fashioned",
+       "at": 0,
+       "note": "a horologist makes or studies clocks, so a phrase for being out of date would be a professional disgrace if taken literally"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A horologist is an expert on clocks. The phrase wanted means out of date, and taken literally it describes a clock that is running slow.",
+     "definitionFit": "The phrase means out of date, and a clock expert whose clocks were running late would be exactly that."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "old-fashioned"
+    }
    }
   }
  ]
