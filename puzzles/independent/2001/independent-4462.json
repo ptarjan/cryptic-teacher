@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -551,14 +552,66 @@
    },
    "length": 8,
    "clue": {
-    "text": "Material found in Gare du Nerd, before T'est?",
+    "text": "Material found in Gare du Nord, before L'Est?",
     "enumeration": "8"
    },
    "solution": "DUNGAREE",
-   "annotationWithheld": {
-    "why": "The clue as held, 'Material found in Gare du Nerd, before T'est?', is garbled OCR: no reading of 'Nerd' or 'T'est' gives the letters, and no reprint was found.",
-    "clue": "Material found in Gare du Nerd, before T'est?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Material",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 32,
+       "note": "the pieces already made stand ahead of the one that follows"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "found in",
+         "at": 9,
+         "note": "the material is to be found among these letters, so they are rearranged to discover it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Gare du",
+         "at": 18
+        },
+        {
+         "words": "Nord",
+         "at": 26,
+         "gives": "N",
+         "note": "Nord is French for north, abbreviated as on a compass"
+        }
+       ]
+      },
+      {
+       "words": "L'Est",
+       "at": 39,
+       "gives": "E",
+       "note": "Est is French for east, abbreviated as on a compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some fabric turns up at one Paris railway station before it reaches another.",
+     "walkthrough": "The Gare du Nord and the Gare de l'Est are neighbouring Paris stations; here the French compass points shrink to single letters.",
+     "definitionFit": "A coarse cotton cloth, originally from India and used for overalls."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Material"
+    }
    }
   },
   {

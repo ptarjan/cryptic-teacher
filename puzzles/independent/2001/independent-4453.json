@@ -51,7 +51,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -204,14 +205,48 @@
    },
    "length": 6,
    "clue": {
-    "text": "Priest getting extra",
+    "text": "Priest getting extra money for church work",
     "enumeration": "6"
    },
    "solution": "PRAISE",
-   "annotationWithheld": {
-    "why": "Held clue 'Priest getting extra' looks cut short: PR (priest) could start PRAISE, or P + RAISE (extra), but then no word defines the answer.",
-    "clue": "Priest getting extra",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "church work",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "getting",
+       "at": 7,
+       "note": "the first piece acquires the next, which is added to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Priest",
+       "at": 0,
+       "gives": "P"
+      },
+      {
+       "words": "extra money",
+       "at": 15,
+       "gives": "RAISE",
+       "note": "a raise is an increase in pay, the American word for a rise"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman is paid a bonus for his parish duties.",
+     "definitionFit": "Glorifying God in hymns and prayers is part of what a congregation does at a service."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "work"
+    }
    }
   },
   {
