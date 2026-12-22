@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -551,10 +552,32 @@
     "enumeration": "6"
    },
    "solution": "ENSEAL",
-   "annotationWithheld": {
-    "why": "Clue as held, 'It occurs in the present tense always', gives the hidden run ENSEAL in 'tense always' but has no word left to define to seal up; a defining word appears to have been lost.",
-    "clue": "It occurs in the present tense always",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "It occurs in",
+       "at": 0,
+       "note": "this says that what you want is found inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the present tense always",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grammar teacher describes something found only in the present tense.",
+     "walkthrough": "The grammar is a distraction: ignore the meaning of 'tense' and look at its spelling. The word is an old one for putting a seal on something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tense"
+    }
    }
   },
   {
@@ -570,10 +593,52 @@
     "enumeration": "8"
    },
    "solution": "TRUMPETS",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Let it stand back about steak', is all wordplay (STET reversed round RUMP) with no definition of the answer; a defining word appears to have been lost.",
-    "clue": "Let it stand back about steak",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 18,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 13,
+         "note": "back says that the letters it applies to run in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Let it stand",
+         "at": 0,
+         "gives": "STET",
+         "note": "stet is the proof-reader's mark meaning 'let it stand', cancelling a correction"
+        }
+       ]
+      },
+      {
+       "words": "steak",
+       "at": 24,
+       "gives": "RUMP",
+       "note": "rump is a cut of beef, sold as a steak"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook is told to leave the steak to rest at the back.",
+     "walkthrough": "'Let it stand' sounds like a cook's advice on resting meat, but it is a printer's instruction in Latin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stand"
+    }
    }
   },
   {

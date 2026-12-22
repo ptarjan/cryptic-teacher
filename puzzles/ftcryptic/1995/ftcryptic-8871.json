@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1145,14 +1146,33 @@
    },
    "length": 6,
    "clue": {
-    "text": "V Working in Cambridge, possibly, for the time being?",
+    "text": "Working in Cambridge, possibly, for the time being?",
     "enumeration": "6"
    },
    "solution": "ACTING",
-   "annotationWithheld": {
-    "why": "Clue held as 'V Working in Cambridge, possibly, for the time being?': the stray 'V' suggests OCR garble and no parse of 'in Cambridge, possibly' gives ACTING; no reprint found.",
-    "clue": "V Working in Cambridge, possibly, for the time being?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Working in Cambridge, possibly",
+      "at": 0,
+      "meaning": "the Cambridge is a London theatre, so someone employed there may be on the stage"
+     },
+     {
+      "text": "for the time being",
+      "at": 32,
+      "meaning": "holding a post temporarily, until someone permanent is appointed"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone has a temporary job in a university city.",
+     "walkthrough": "'Cambridge' looks like the university city, but the Cambridge is also a theatre in London's West End; 'possibly' marks it as one example.",
+     "definitionFit": "A performer at the Cambridge Theatre is on stage, and a temporary manager holds the job only for now."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Cambridge"
+    }
    }
   },
   {

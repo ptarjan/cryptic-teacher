@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1110,13 +1111,49 @@
    },
    "length": 4,
    "clue": {
-    "text": "Francs, when in"
+    "text": "Francs, when in Switzerland?"
    },
    "solution": "CASH",
-   "annotationWithheld": {
-    "why": "Francs, when in (4): clue cut short as held; CASH suggests AS (when) in CH (Switzerland), but the closing words are missing and no scan or reprint was found",
-    "clue": "Francs, when in",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Francs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Switzerland",
+       "at": 16,
+       "gives": "CH",
+       "note": "CH is the international code for Switzerland, from its Latin name Confoederatio Helvetica"
+      },
+      {
+       "words": "when",
+       "at": 8,
+       "gives": "AS",
+       "note": "as can mean when, as in 'as I was leaving'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller wonders whether francs are the money to use in Switzerland.",
+     "walkthrough": "The whole clue also describes the answer, since the Swiss still pay in francs; the question mark shows it is only an example.",
+     "definitionFit": "Francs are an example of ready money, the notes and coins used in Switzerland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "when"
+    }
    }
   },
   {

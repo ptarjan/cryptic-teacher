@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -550,15 +551,64 @@
    },
    "length": 8,
    "clue": {
-    "text": "Blending ceramic ware mostly",
+    "text": "Blending ceramic ware on either side of fireplace, mostly",
     "enumeration": "8"
    },
    "solution": "MINGLING",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Blending ceramic ware mostly'. 'Blending' defines MINGLING and ceramic ware gives MING, but nothing gives LING and 'mostly' has no job; the clue looks cut short, and a search found no other print.",
-    "clue": "Blending ceramic ware mostly",
-    "answer": "MINGLING",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blending",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "on either side of",
+       "at": 22,
+       "note": "being on either side means standing at both ends, so one piece is split round the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ceramic ware",
+       "at": 9,
+       "gives": "MING",
+       "note": "Ming is Chinese porcelain from the dynasty of that name"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 51,
+         "note": "mostly means not quite all, so the final letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fireplace",
+         "at": 40,
+         "gives": "INGLE",
+         "note": "an ingle is an old word for a fireplace, as in inglenook"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone matches the pottery that stands at both ends of the hearth.",
+     "definitionFit": "Both mean mixing together, as flavours do in a sauce or guests at a party."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Blending"
+    }
    }
   },
   {
@@ -867,7 +917,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Type of dressing found",
+    "text": "Type of dressing found all over Canterbury?",
     "enumeration": "4,5",
     "separators": [
      {
@@ -877,11 +927,32 @@
     ]
    },
    "solution": "MINTSAUCE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Type of dressing found'. 'Type of dressing' defines MINT SAUCE, but 'found' is left with no job and no wordplay follows; the clue looks cut short, and a search found no other print.",
-    "clue": "Type of dressing found",
-    "answer": "MINTSAUCE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Type of dressing found all over Canterbury",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Type of dressing found all over Canterbury",
+       "at": 0,
+       "note": "Canterbury is a name for New Zealand lamb, so think of what is poured over the roast"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Canterbury looks like the English cathedral city and 'dressing' like clothes, but Canterbury lamb comes from New Zealand, and the British traditionally eat lamb with this.",
+     "definitionFit": "It is the herb and vinegar condiment that the British pour over roast lamb, such as Canterbury lamb."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Canterbury"
+    }
    }
   },
   {
@@ -893,7 +964,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Unusually wide dots",
+    "text": "Unusually wide dots printed on both surfaces",
     "enumeration": "3-5",
     "separators": [
      {
@@ -903,11 +974,37 @@
     ]
    },
    "solution": "TWOSIDED",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Unusually wide dots'. 'Unusually' makes an anagram of 'wide dots' for TWO-SIDED, but no word defines the answer; the definition looks cut off, and a search found no other print.",
-    "clue": "Unusually wide dots",
-    "answer": "TWOSIDED",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "printed on both surfaces",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Unusually",
+       "at": 0,
+       "note": "unusually means not in the normal way, so the letters appear in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wide dots",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fabric or paper has a pattern of very broad spots on its front and back.",
+     "definitionFit": "A sheet with print on its front and its back uses each face of the paper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Unusually"
+    }
    }
   },
   {
@@ -1280,16 +1377,72 @@
    },
    "length": 5,
    "clue": {
-    "text": "In bed most of husbands",
+    "text": "In bed most of husbands wanted heavenly body",
     "enumeration": "5",
     "countFrom": "grid"
    },
    "solution": "COMET",
-   "annotationWithheld": {
-    "why": "Clue as held: 'In bed most of husbands'. Most of MEN in COT gives COMET, but no word defines the answer; the definition looks cut off, and a search found no other print.",
-    "clue": "In bed most of husbands",
-    "answer": "COMET",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "heavenly body",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in puts one piece inside another"
+      },
+      {
+       "text": "wanted",
+       "at": 24,
+       "note": "wanted says that this is where the piece is required to be"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bed",
+       "at": 3,
+       "gives": "COT",
+       "note": "a cot is a small bed"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "most of",
+         "at": 7,
+         "note": "most of a word is all but its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "husbands",
+         "at": 15,
+         "gives": "MEN",
+         "note": "husbands are men, as in 'man and wife'"
+        },
+        {
+         "gives": "N"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Between the sheets, the majority of married men desired a gorgeous figure.",
+     "walkthrough": "'Heavenly body' suggests a beautiful figure, but the heavens here are the night sky.",
+     "definitionFit": "It is an icy object with a bright tail that travels round the sun, so it belongs to the heavens."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "body"
+    }
    }
   },
   {

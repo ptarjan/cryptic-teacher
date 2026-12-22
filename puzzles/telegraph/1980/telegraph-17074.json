@@ -73,7 +73,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -606,14 +607,60 @@
    },
    "length": 8,
    "clue": {
-    "text": "Wild rush of ratings nation in troubled deeps",
+    "text": "Wild rush of ratings' organisation in troubled deeps",
     "enumeration": "8"
    },
    "solution": "STAMPEDE",
-   "annotationWithheld": {
-    "why": "Held as 'Wild rush of ratings nation in troubled deeps': DEEPS rearranged round TAM gives the answer, and TAM (Television Audience Measurement) suits 'ratings organisation', but the held word 'nation' looks cut short and there is no scan to confirm it.",
-    "clue": "Wild rush of ratings nation in troubled deeps",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wild rush",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 35,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "troubled",
+         "at": 38,
+         "note": "troubled means disturbed, so the letters are stirred into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "deeps",
+         "at": 47
+        }
+       ]
+      },
+      {
+       "words": "ratings' organisation",
+       "at": 13,
+       "gives": "TAM",
+       "note": "Television Audience Measurement, known by its initials, produced viewing figures for British television"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sailors crowd together in a panic on stormy seas.",
+     "walkthrough": "'Ratings' look like sailors, given the 'deeps', but they are viewing figures. TAM measured British television audiences in the 1950s and 1960s.",
+     "definitionFit": "It is the headlong charge of frightened cattle, or of a panicking crowd."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ratings'"
+    }
    }
   },
   {

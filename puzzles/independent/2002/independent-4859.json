@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -99,7 +100,6 @@
      "definitionFit": "Fontainebleau is a celebrated French royal château south-east of Paris."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "European"
     }
@@ -147,7 +147,6 @@
      "definitionFit": "An oven glove is the padded mitt worn to take hot dishes from the oven."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "hand"
@@ -207,7 +206,6 @@
      "definitionFit": "A thole is a peg set in a boat's side as a fulcrum for an oar, a kind of pin."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "fix"
     }
@@ -269,7 +267,6 @@
      "definitionFit": "An issue is a matter under discussion, a topic or subject."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "raised"
     }
@@ -288,10 +285,97 @@
     "enumeration": "9"
    },
    "solution": "ENDOCRINE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Like certain glands, number probed by doctor having to cut under edge of bone': E + N(DOC)INE leaves an R unaccounted for, and no reading of 'having to cut' gives it; likely an OCR or setter slip not confirmable.",
-    "clue": "Like certain glands, number probed by doctor having to cut under edge of bone",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like certain glands",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "under",
+       "at": 59,
+       "note": "in a down entry the piece that is under comes later, below the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "edge of",
+         "at": 65,
+         "note": "the edge of a word is a letter at its end, here the final one"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bone",
+         "at": 73
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "probed by",
+         "at": 28,
+         "note": "to probe is to poke inside, so one piece goes into the other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "number",
+         "at": 21,
+         "gives": "NINE",
+         "note": "nine is a number"
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "having",
+           "at": 45,
+           "note": "having says that the word before it is the one that suffers the loss"
+          },
+          {
+           "text": "cut",
+           "at": 55,
+           "note": "cut tells you to remove some letters"
+          }
+         ],
+         "parts": [
+          {
+           "words": "doctor",
+           "at": 38,
+           "gives": "DOCTOR",
+           "note": "the word itself is used here, before letters are taken from it"
+          },
+          {
+           "words": "to",
+           "at": 52,
+           "gives": "TO",
+           "note": "these two letters are what is removed"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A surgeon examines glands and must cut beneath a bone.",
+     "walkthrough": "'Having to cut' looks like a surgeon's duty; read it as 'having \"to\" cut', which tells you which letters the doctor loses.",
+     "definitionFit": "It describes glands such as the thyroid, which release hormones straight into the blood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "to"
+    }
    }
   },
   {
@@ -303,14 +387,60 @@
    },
    "length": 9,
    "clue": {
-    "text": "Day alien creature turned",
+    "text": "Day alien creature turned up with protective covering",
     "enumeration": "9"
    },
    "solution": "LAMINATED",
-   "annotationWithheld": {
-    "why": "Clue held as 'Day alien creature turned': rev(D + ET + ANIMAL) gives the letters, but every word is wordplay and no word defines the answer, so the definition seems lost in the OCR.",
-    "clue": "Day alien creature turned",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with protective covering",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turned up",
+       "at": 19,
+       "note": "in a down entry, letters turned up read from the bottom to the top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Day",
+         "at": 0,
+         "gives": "D"
+        },
+        {
+         "words": "alien",
+         "at": 4,
+         "gives": "ET",
+         "note": "ET is short for extraterrestrial, as in Spielberg's film"
+        },
+        {
+         "words": "creature",
+         "at": 10,
+         "gives": "ANIMAL",
+         "note": "an animal is a creature"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "On the day, a being from space arrived wearing armour.",
+     "walkthrough": "'Turned up' looks like 'arrived', but it applies to all three pieces together.",
+     "definitionFit": "A card or document sealed in plastic film has a layer that protects it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -374,7 +504,6 @@
      "definitionFit": "An aster is a daisy-like flowering plant, so it blooms."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "bloomer"
@@ -458,7 +587,6 @@
      "definitionFit": "The moment of truth is the decisive instant when something is tested."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "trap"
     }
@@ -510,7 +638,6 @@
      "definitionFit": "To procrastinate is to put off action, to delay."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "prepared"
     }
@@ -584,7 +711,6 @@
      "definitionFit": "An onerous task is burdensome, weighing heavily on someone."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Heavy"
     }
@@ -640,7 +766,6 @@
      "definitionFit": "Demeter is the Greek goddess of the harvest and agriculture."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -695,7 +820,6 @@
      "definitionFit": "An eagre is a tidal bore, a wave surging up a river estuary."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "bore"
@@ -764,7 +888,6 @@
      "definitionFit": "An eccentric person is odd and capricious, much like whimsical."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "set"
     }
@@ -832,7 +955,6 @@
      "definitionFit": "A creature in the sense of a puppet or stooge is someone's tool."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Creatures"
     }
@@ -898,7 +1020,6 @@
      "definitionFit": "A schlemiel is a Yiddish-derived word for a clumsy, unlucky fool."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "without"
     }
@@ -986,7 +1107,6 @@
      "definitionFit": "A scintilla is a tiny trace or trifle, like a hint."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "opener"
     }
@@ -1071,7 +1191,6 @@
      "definitionFit": "A fielding position level with the batsman's wicket, and so the name for the player standing there."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "second"
     }
@@ -1154,7 +1273,6 @@
      "definitionFit": "Levitical relates to the Levites, the hereditary priestly tribe of Israel."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "league"
     }
@@ -1202,7 +1320,6 @@
      "definitionFit": "A free house is a pub that may sell any brewer's drinks, so spirits are stocked there."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -1268,7 +1385,6 @@
      "definitionFit": "A divot is a chunk of grass gouged out, typically by a golf club."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "see"
     }
@@ -1347,7 +1463,6 @@
      "definitionFit": "Rotten Row is the broad bridleway along the south side of Hyde Park."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1399,7 +1514,6 @@
      "definitionFit": "Tripe is slang for nonsense or worthless stuff."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Band"
@@ -1480,7 +1594,6 @@
      "definitionFit": "Wiser is the comparative of wise, showing better judgment."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1528,7 +1641,6 @@
      "definitionFit": "A piton is a metal peg hammered into rock by climbers."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1575,7 +1687,6 @@
      "definitionFit": "A pylon is a tall tower carrying electricity cables, a supporting framework."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "supportive"
     }
@@ -1641,7 +1752,6 @@
      "definitionFit": "Trivial means trifling, petty, unimportant."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1703,7 +1813,6 @@
      "definitionFit": "To solicit is to ask for or try to obtain something."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1787,7 +1896,6 @@
      "definitionFit": "Belligerently means aggressively, in a combative or hostile manner."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
