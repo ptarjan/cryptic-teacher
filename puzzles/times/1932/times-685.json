@@ -65,7 +65,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -77,15 +78,51 @@
    },
    "length": 5,
    "clue": {
-    "text": "Tea in party.",
+    "text": "Tea in musical surroundings for a party.",
     "enumeration": "5",
     "countFrom": "grid"
    },
    "solution": "BATCH",
-   "annotationWithheld": {
-    "why": "Held as 'Tea in party.' for BATCH: 'party' defines it and 'tea' gives T, but no word gives the BACH that T would sit in, so the clue looks cut short.",
-    "clue": "Tea in party.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "party",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 4,
+       "note": "in shows that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "musical surroundings",
+       "at": 7,
+       "gives": "BACH",
+       "note": "Bach is the composer who supplies the music"
+      },
+      {
+       "words": "Tea",
+       "at": 0,
+       "gives": "T",
+       "note": "tea is said just like the letter T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group is served tea while music plays around them.",
+     "walkthrough": "'Party' looks like a social occasion, but it means a number of people taken together.",
+     "definitionFit": "A party of visitors is a number of them dealt with together as one group."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "party"
+    }
    }
   },
   {
@@ -823,15 +860,38 @@
    },
    "length": 5,
    "clue": {
-    "text": "She would seem to have been under",
+    "text": "She would seem to have been under the influence of 28.",
     "enumeration": "5",
     "countFrom": "grid"
    },
    "solution": "NIOBE",
-   "annotationWithheld": {
-    "why": "Held as 'She would seem to have been under': the sentence stops after 'under', so the words that point to NIOBE are missing.",
-    "clue": "She would seem to have been under",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She would seem to have been under the influence of 28",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She would seem to have been under the influence of 28",
+       "at": 0,
+       "note": "28 across is a vapour that makes the eyes stream, and this woman of Greek myth could not stop crying"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman appears to have been drunk, or in someone's power.",
+     "walkthrough": "In Greek myth she wept for her slain children until she was turned to stone, and the stone still wept. The clue pretends a modern riot weapon was the cause.",
+     "definitionFit": "Her endless weeping in Greek myth is just how someone affected by 28 across would look."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "influence"
+    }
    }
   },
   {
@@ -1651,15 +1711,38 @@
    },
    "length": 5,
    "clue": {
-    "text": "It's not well to be out of them down.",
+    "text": "It's not well to be out of them.",
     "enumeration": "5",
     "countFrom": "grid"
    },
    "solution": "SORTS",
-   "annotationWithheld": {
-    "why": "Held as \"It's not well to be out of them down.\": the last word is the Down heading run on by the OCR, and no scan is held to confirm the printed clue.",
-    "clue": "It's not well to be out of them down.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's not well to be out of them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's not well to be out of them",
+       "at": 0,
+       "note": "'not well' means ill, and there is an idiom for feeling ill that begins 'out of'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A warning that running short of certain supplies is unwise.",
+     "walkthrough": "'It's not well' reads as 'it's not wise', but it is about health: the answer completes a phrase for feeling slightly ill.",
+     "definitionFit": "Put 'out of' in front and you have the idiom for being slightly unwell."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "well"
+    }
    }
   }
  ]

@@ -65,7 +65,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -117,14 +118,42 @@
    },
    "length": 7,
    "clue": {
-    "text": "An ice shop may",
+    "text": "An ice shop may make a satisfactory lodging.",
     "enumeration": "7"
    },
    "solution": "HOSPICE",
-   "annotationWithheld": {
-    "why": "The clue as held reads 'An ice shop may (7)' and is cut short: ICE SHOP is the anagram fodder, but the rest of the sentence, with the anagram signal and the definition, is missing.",
-    "clue": "An ice shop may",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a satisfactory lodging",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may make",
+       "at": 12,
+       "note": "may make says the letters can be made into something else, so they are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ice shop",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Premises that sell ices could be a decent place to stay.",
+     "walkthrough": "The answer is meant in its older sense, a house of rest for travellers, often kept by monks.",
+     "definitionFit": "It was originally a house where travellers and pilgrims were given shelter for the night."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shop"
+    }
    }
   },
   {
