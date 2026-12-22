@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -30,7 +31,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "It did not occur in the maison Wars of the Roses",
+    "text": "It did not occur in the Wars of the Roses",
     "enumeration": "6,2,7",
     "separators": [
      {
@@ -44,10 +45,33 @@
     ]
    },
    "solution": "BATTLEOFFLOWERS",
-   "annotationWithheld": {
-    "why": "Clue as held, 'It did not occur in the maison Wars of the Roses', carries the stray OCR word 'maison'; the printed wording cannot be recovered.",
-    "clue": "It did not occur in the maison Wars of the Roses",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It did not occur in the Wars of the Roses",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It did not occur in the Wars of the Roses",
+       "at": 0,
+       "note": "roses are blooms, so take the name as a fight waged with blooms: that is a carnival event, not a medieval campaign"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A history lesson rules out some engagement from the fifteenth-century struggle between York and Lancaster.",
+     "walkthrough": "The Wars of the Roses were England's York and Lancaster conflict, each side having a rose badge. The clue wants a festival procession where people pelt each other with blooms.",
+     "definitionFit": "It is a carnival parade in which blossoms are thrown, so it was no part of the medieval conflict despite the floral name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Roses"
+    }
    }
   },
   {
@@ -213,14 +237,54 @@
    },
    "length": 9,
    "clue": {
-    "text": "Give me raw, edges in a fork",
+    "text": "Give me raw edges in a fork",
     "enumeration": "9"
    },
    "solution": "FRAMEWORK",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Give me raw, edges in a fork', yields FRAMEWORK as ME RAW shuffled inside FORK, but no clue word defines the answer; the definition seems lost in OCR.",
-    "clue": "Give me raw, edges in a fork",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "edges in",
+       "at": 12,
+       "note": "to edge in is to squeeze sideways into a gap, so one piece slips inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a fork",
+       "at": 21,
+       "gives": "FORK",
+       "note": "the clue names the table or garden tool outright; its article adds nothing"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Give",
+         "at": 0,
+         "note": "to give is to yield or bend out of shape, so the letters lose their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "me raw",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks to be handed uncooked trimmings on the end of a fork.",
+     "walkthrough": "'Raw edges' looks like a noun with its adjective, but 'edges' is a verb here. No word defines the answer: the clue is wordplay throughout, as old Times clues sometimes were."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "edges"
+    }
    }
   },
   {
@@ -276,10 +340,49 @@
     "enumeration": "7"
    },
    "solution": "ENDORSE",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Last runner home which, however, couldn't have won by a head', suggests END + (H)ORSE but leaves no clear definition word; likely garbled.",
-    "clue": "Last runner home which, however, couldn't have won by a head",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Last",
+       "at": 0,
+       "gives": "END",
+       "note": "the last of something is its finish or close"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "which, however, couldn't have won by a head",
+         "at": 17,
+         "note": "a runner with no head cannot win by one, so the opening letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "runner home",
+         "at": 5,
+         "gives": "HORSE",
+         "note": "the runner coming home in a race is a racing animal"
+        },
+        {
+         "gives": "H"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A racing report on the straggler that came in at the back, nowhere near a narrow win.",
+     "walkthrough": "Winning 'by a head' is a narrow racing margin; here it is taken literally, as something the runner lacks. No word defines the answer: the clue is wordplay throughout."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -295,9 +398,30 @@
     "enumeration": "10"
    },
    "solution": "SALUTATION",
-   "annotationWithheld": {
-    "why": "Clue as held, 'No taut sail (anag.)', is an old-style anagram-only clue: the letters give SALUTATION but no clue word defines it, and there is no preamble to supply the definition.",
-    "clue": "No taut sail (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "the usual short form of anagram, telling you outright to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No taut sail",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "No word defines the answer: old Times puzzles sometimes printed only the letters and the label."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -361,9 +485,30 @@
     "enumeration": "7"
    },
    "solution": "APSIDAL",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Ida's lap (anag.)', is an old-style anagram-only clue: the letters give APSIDAL but no clue word defines it, and there is no preamble to supply the definition.",
-    "clue": "Ida's lap (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "the usual short form of anagram, telling you outright to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ida's lap",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "No word defines the answer, an astronomer's adjective for the extreme points of an orbit, or an architect's for the rounded east end of a church."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -416,14 +561,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "Greet the white heron disguised they are disguised",
+    "text": "Greet the white heron disguised",
     "enumeration": "5"
    },
    "solution": "EGRET",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Greet the white heron disguised they are disguised', repeats 'disguised' with a stray phrase from OCR; the printed wording cannot be recovered.",
-    "clue": "Greet the white heron disguised they are disguised",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the white heron",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disguised",
+       "at": 22,
+       "note": "something in disguise has had its appearance altered, so the letters appear in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Greet",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone says hello to a wading bird that is wearing a costume.",
+     "walkthrough": "'Greet' reads as an instruction to be polite to the bird, but it only supplies letters.",
+     "definitionFit": "This wading bird belongs to the heron family and is known for its snowy plumage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Greet"
+    }
    }
   },
   {
@@ -609,7 +783,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Retrogressive aspect of tails 5 playing ball",
+    "text": "Retrogressive aspect of playing ball",
     "enumeration": "5,4",
     "separators": [
      {
@@ -618,11 +792,34 @@
      }
     ]
    },
-   "solution": "THROWRACK",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Retrogressive aspect of tails 5 playing ball', has a stray '5' and the held answer THROWRACK is not a word (THROWBACK meant); too garbled to parse.",
-    "clue": "Retrogressive aspect of tails 5 playing ball",
-    "recheck": "the page scan is now shown"
+   "solution": "THROWBACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Retrogressive aspect of playing ball",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Retrogressive aspect of playing ball",
+       "at": 0,
+       "note": "in a ball game, returning the ball by hand sends it the way it came; as one word the same phrase means a reversion to an earlier type"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A commentator grumbles that some part of a ball game is going downhill.",
+     "walkthrough": "'Retrogressive' suggests getting worse, but it also describes the ball's direction of travel. The printed (5,4) points to the fielder's action; joined up, the words name a reversion to an ancestral type.",
+     "definitionFit": "Returning the ball to where it came from is the backward-going part of a game, and the same term names a reversion to type."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Retrogressive"
+    }
    }
   },
   {
@@ -726,10 +923,38 @@
     "enumeration": "5"
    },
    "solution": "ROLLO",
-   "annotationWithheld": {
-    "why": "Clue as held, 'He begins to roll out the barrel', gives ROLL but no clear indicator or word for the final O; likely garbled.",
-    "clue": "He begins to roll out the barrel",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "begins to",
+       "at": 3,
+       "note": "only the beginning of what follows is wanted, so read from its start and stop early"
+      }
+     ],
+     "parts": [
+      {
+       "words": "roll out the barrel",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man at a party starts bringing out the beer.",
+     "walkthrough": "'Roll out the barrel' is from the popular drinking song 'Beer Barrel Polka'. Its opening letters, taken across the word gap, are all you need.",
+     "definitionFit": "It is a man's name, borne by the Viking who became the first ruler of Normandy, so 'he' points to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "begins"
+    }
    }
   },
   {
@@ -791,9 +1016,30 @@
     "enumeration": "7"
    },
    "solution": "LOCARNO",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Ran cool (anag.)', is an old-style anagram-only clue: the letters give LOCARNO but no clue word defines it, and there is no preamble to supply the definition.",
-    "clue": "Ran cool (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 10,
+       "note": "the usual short form of anagram, telling you outright to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ran cool",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "No word defines the answer, a Swiss resort on Lake Maggiore known for the 1925 peace treaties."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -805,14 +1051,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Mad dog? Nomad dog all",
+    "text": "Mad dog? Nomad dog",
     "enumeration": "5"
    },
    "solution": "ROVER",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Mad dog? Nomad dog all', is garbled OCR; the printed wording cannot be recovered.",
-    "clue": "Mad dog? Nomad dog all",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mad dog? Nomad dog",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mad dog? Nomad dog",
+       "at": 0,
+       "note": "'Nomad' can be split to deny that the dog is mad; whole, it means a wanderer, and one word for a wanderer is also a traditional name for a dog"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether a dog is rabid and is told it is just a wandering one.",
+     "walkthrough": "'Nomad' also reads as 'no mad', answering the question. What remains is a wanderer whose name is a stock one for a dog, like Fido.",
+     "definitionFit": "It means a wanderer, as a nomad is, and is a familiar name for a pet dog."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Nomad"
+    }
    }
   },
   {
@@ -983,14 +1252,47 @@
    },
    "length": 7,
    "clue": {
-    "text": "Hear the cat? It's coming-back",
+    "text": "Hear the cat? It's coming back",
     "enumeration": "7"
    },
    "solution": "STIRRUP",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Hear the cat? It's coming-back', gives STIRRUP as PURR + ITS turned round, but no clue word defines the answer; the definition seems lost in OCR.",
-    "clue": "Hear the cat? It's coming-back",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "coming back",
+       "at": 19,
+       "note": "something coming back travels the opposite way, so everything is read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Hear the cat",
+         "at": 0,
+         "gives": "PURR",
+         "note": "what you hear from a contented cat is this low rumble"
+        },
+        {
+         "words": "It's",
+         "at": 14
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone listens for a pet that is on its way home.",
+     "walkthrough": "No word defines the answer, a rider's foot support: the clue is wordplay throughout, as old Times clues sometimes were."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coming"
+    }
    }
   },
   {
@@ -1002,7 +1304,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "Lighter yet less light, it meat in would seem, is the out versions come here",
+    "text": "Lighter yet less light, it would seem, is the outcome here",
     "enumeration": "8,3,4",
     "separators": [
      {
@@ -1016,10 +1318,33 @@
     ]
    },
    "solution": "SHEDDINGTHELOAD",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Lighter yet less light, it meat in would seem, is the out versions come here', is garbled OCR; the printed wording cannot be recovered.",
-    "clue": "Lighter yet less light, it meat in would seem, is the out versions come here",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lighter yet less light, it would seem, is the outcome here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lighter yet less light, it would seem, is the outcome here",
+       "at": 0,
+       "note": "'lighter' is about weight and 'light' about lamps: putting down a burden makes you weigh less, while cutting electricity demand leaves homes dark"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A puzzled observer finds that something has become both brighter and dimmer at once.",
+     "walkthrough": "The puzzle appeared in February 1950, when Britain's power stations often cut off districts at times of peak demand. That practice supplies the 'less light'; dropping a burden supplies 'lighter'.",
+     "definitionFit": "Dropping a burden leaves you lighter, and the same phrase describes power cuts, which leave people with fewer lamps on."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Lighter"
+    }
    }
   }
  ]
