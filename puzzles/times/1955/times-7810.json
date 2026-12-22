@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -269,14 +270,55 @@
    },
    "length": 6,
    "clue": {
-    "text": "The turn 'of art in 'rising moisture.",
+    "text": "The turn of art in rising moisture",
     "enumeration": "6"
    },
    "solution": "SATRAP",
-   "annotationWithheld": {
-    "why": "The turn 'of art in 'rising moisture. (OCR): the wordplay gives TRA (art turned) inside SAP (rising moisture), but no word is left to define a provincial governor; the definition appears lost from the feed",
-    "clue": "The turn 'of art in 'rising moisture.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in says that one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rising moisture",
+       "at": 19,
+       "gives": "SAP",
+       "note": "sap is the fluid that rises through a plant"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "The turn of",
+         "at": 0,
+         "note": "a turn sends something back the other way, so the letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "art",
+         "at": 12,
+         "note": "the clue's own word, used letter for letter"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter's skill changes direction amid the damp.",
+     "walkthrough": "'Rising' describes how the fluid climbs a stem; it does not signal a turnaround. No word defines the provincial governor, as old Times clues sometimes allow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rising"
+    }
    }
   },
   {
@@ -749,9 +791,31 @@
     "enumeration": "8"
    },
    "solution": "ASCETICS",
-   "annotationWithheld": {
-    "why": "Cat's ices (anag.): the anagram of CAT'S ICES gives the letters, but nothing in the clue defines the answer",
-    "clue": "Cat's ices (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "the setter's plain label for an anagram, telling the solver to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cat's ices",
+       "at": 0,
+       "note": "two of the clue's own words, used letter for letter"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a bare anagram with its label, a type old Times puzzles allowed; no word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -763,14 +827,36 @@
    },
    "length": 12,
    "clue": {
-    "text": "I. bid it turn so. :(anag.)",
+    "text": "I bid it turn so (anag.)",
     "enumeration": "12"
    },
    "solution": "DISTRIBUTION",
-   "annotationWithheld": {
-    "why": "I. bid it turn so. :(anag.) (OCR): the anagram of I BID IT TURN SO gives the letters, but nothing in the clue defines the answer",
-    "clue": "I. bid it turn so. :(anag.)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 18,
+       "note": "the setter's plain label for an anagram, telling the solver to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I bid it turn so",
+       "at": 0,
+       "note": "five of the clue's own words, used letter for letter"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a bare anagram with its label, a type old Times puzzles allowed; no word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -787,8 +873,9 @@
    },
    "solution": "RACCOON",
    "annotationWithheld": {
-    "why": "Motor, overturned on a man of colour: CAR reversed plus a racial slur gives the letters, but no word is left to define the animal",
-    "clue": "Motor, overturned on a man of colour"
+    "why": "Clue held as 'Motor overturned on a man of colour': the second half of the wordplay is a racial slur, which a teaching hint should not spell out or explain as a synonym.",
+    "clue": "Motor, overturned on a man of colour",
+    "answer": "RACCOON"
    }
   },
   {
@@ -887,14 +974,44 @@
    },
    "length": 6,
    "clue": {
-    "text": "Tee in' cunning, surroundings",
+    "text": "Tee in cunning surroundings",
     "enumeration": "6"
    },
    "solution": "STEELY",
-   "annotationWithheld": {
-    "why": "Tee in' cunning, surroundings (OCR): TEE inside SLY gives the letters, but no word is left to define the answer",
-    "clue": "Tee in' cunning, surroundings",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 4,
+       "note": "in says that one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cunning surroundings",
+       "at": 7,
+       "gives": "SLY",
+       "note": "sly means cunning, and its letters are what surrounds the rest"
+      },
+      {
+       "words": "Tee",
+       "at": 0,
+       "gives": "TEE",
+       "note": "the clue's own golfing word, used letter for letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A golfer starts a hole amid craftily designed scenery.",
+     "walkthrough": "Old Times clues sometimes give wordplay alone: no word here defines the hard, determined quality."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tee"
+    }
    }
   },
   {
@@ -948,14 +1065,44 @@
    },
    "length": 6,
    "clue": {
-    "text": "I'd get out of a.. mishap.",
+    "text": "I'd get out of a mishap",
     "enumeration": "6"
    },
    "solution": "ACCENT",
-   "annotationWithheld": {
-    "why": "I'd get out of a.. mishap. (OCR): ACCIDENT less ID gives the letters, but no word is left to define the answer",
-    "clue": "I'd get out of a.. mishap.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "get out of",
+       "at": 4,
+       "note": "to get out of something is to leave it, so these letters are removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a mishap",
+       "at": 15,
+       "gives": "ACCIDENT",
+       "note": "an accident is an unlucky event"
+      },
+      {
+       "words": "I'd",
+       "at": 0,
+       "gives": "ID",
+       "note": "the clue's own contraction, its apostrophe ignored"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker would escape from a spot of trouble.",
+     "walkthrough": "Old Times clues sometimes give wordplay alone: no word here defines the stress or manner of speaking."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "get"
+    }
    }
   },
   {

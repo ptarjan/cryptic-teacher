@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -267,14 +268,45 @@
    },
    "length": 6,
    "clue": {
-    "text": "It makes a donkey.20\" talk about a vessel",
+    "text": "It makes a donkey talk about a vessel",
     "enumeration": "6"
    },
    "solution": "BRASSY",
-   "annotationWithheld": {
-    "why": "Clue as held 'It makes a donkey.20\" talk about a vessel' is garbled by OCR; BRAY around SS gives the letters but no defining word for BRASSY can be identified",
-    "clue": "It makes a donkey.20\" talk about a vessel",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 23,
+       "note": "about can mean surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It makes a donkey talk",
+       "at": 0,
+       "gives": "BRAY",
+       "note": "to bray is to make a donkey's noise, the nearest the animal comes to speech"
+      },
+      {
+       "words": "a vessel",
+       "at": 29,
+       "gives": "SS",
+       "note": "SS stands for steamship, a common crossword vessel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something persuades a donkey to chat on the subject of a ship.",
+     "walkthrough": "'About' looks like 'on the subject of', but it is a container. No word defines the answer, as old Times clues sometimes allow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -286,13 +318,55 @@
    },
    "length": 9,
    "clue": {
-    "text": "It's vague what harm there is' about the other",
+    "text": "It's vague what harm there is about the other",
     "enumeration": "9"
    },
    "solution": "ROTHERHAM",
-   "annotationWithheld": {
-    "why": "Clue as held 'It's vague what harm there is' about the other' gives an anagram of HARM around OTHER, but no word defines the town ROTHERHAM",
-    "clue": "It's vague what harm there is' about the other"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "there is about",
+       "at": 21,
+       "note": "about can mean surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "It's vague what",
+         "at": 0,
+         "note": "if something is vague its exact form is uncertain, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "harm",
+         "at": 16,
+         "note": "the clue's own word, used letter for letter"
+        }
+       ]
+      },
+      {
+       "words": "the other",
+       "at": 36,
+       "gives": "OTHER",
+       "note": "the clue's own word, its article idle, used letter for letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody can say what damage the second person might do.",
+     "walkthrough": "Old Times clues sometimes give wordplay alone: no word here says that a Yorkshire town is wanted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {

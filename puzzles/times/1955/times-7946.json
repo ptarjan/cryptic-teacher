@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -203,9 +204,46 @@
     "enumeration": "8"
    },
    "solution": "ALPHABET",
-   "annotationWithheld": {
-    "why": "A wager under the sacred river: ALPH (Coleridge's sacred river) + A + BET builds the answer, but no clue word defines it",
-    "clue": "A wager under the sacred river"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "under",
+       "at": 8,
+       "note": "in a down entry, a piece under another is written below it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the sacred river",
+       "at": 14,
+       "gives": "ALPH",
+       "note": "in Coleridge's 'Kubla Khan', Alph is the sacred river that runs through Xanadu"
+      },
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A",
+       "note": "the clue's own article, used as a single letter"
+      },
+      {
+       "words": "wager",
+       "at": 2,
+       "gives": "BET",
+       "note": "a bet is a wager"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has staked money beneath the holy waters.",
+     "walkthrough": "Old Times clues sometimes give wordplay alone: no word here defines the set of letters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "river"
+    }
    }
   },
   {
@@ -217,14 +255,50 @@
    },
    "length": 8,
    "clue": {
-    "text": "In gin?. O my! Hence this",
+    "text": "In gin ? O my ! Hence this",
     "enumeration": "8"
    },
    "solution": "IGNOMINY",
-   "annotationWithheld": {
-    "why": "In gin?. O my! Hence this: anagram of IN GIN O MY gives the answer, but no clue word signals the anagram and the OCR text is garbled",
-    "clue": "In gin?. O my! Hence this",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In gin ? O my ! Hence this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Hence this",
+       "at": 16,
+       "note": "hence means from here, so the entry is to be made out of the letters just given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "In gin",
+       "at": 0,
+       "note": "two of the clue's own words, used letter for letter"
+      },
+      {
+       "words": "O my",
+       "at": 9,
+       "note": "the clue's own exclamation, used letter for letter"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone found the worse for drink is met with shocked cries.",
+     "walkthrough": "The whole clue serves twice: its opening words supply the letters, and the full sentence describes the disgrace that drunkenness brings.",
+     "definitionFit": "Public disgrace is what follows from being discovered drunk on gin."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Hence"
+    }
    }
   },
   {
@@ -705,9 +779,51 @@
     "enumeration": "8"
    },
    "solution": "CONFLICT",
-   "annotationWithheld": {
-    "why": "A century, before the ruins of Clifton: C + anagram of CLIFTON builds the answer, but no clue word defines it",
-    "clue": "A century, before the ruins of Clifton"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 11,
+       "note": "before fixes the order, so this piece comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A century",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "the ruins of",
+         "at": 18,
+         "note": "ruins are a thing broken into pieces, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Clifton",
+         "at": 31,
+         "note": "the clue's own place name, used letter for letter"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hundred years earlier than the remains of a Bristol suburb.",
+     "walkthrough": "Old Times clues sometimes give wordplay alone: no word here defines the clash."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "century"
+    }
    }
   },
   {
@@ -813,8 +929,9 @@
    },
    "solution": "OSSA",
    "annotationWithheld": {
-    "why": "Return of a Manx donkey: reversal of A + ASS + O would give the answer, but no clue word gives the O, and there is no definition",
-    "clue": "Return of a Manx donkey"
+    "why": "Clue held as 'Return of a Manx donkey' and the scan prints exactly that: the reversal needs A + ASS + O or similar, and nothing in the clue supplies the letter O, while 'Manx' (tailless) then has no job.",
+    "clue": "Return of a Manx donkey",
+    "answer": "OSSA"
    }
   },
   {
@@ -869,9 +986,31 @@
     "enumeration": "6"
    },
    "solution": "ERBIUM",
-   "annotationWithheld": {
-    "why": "I rub 'em (anag.): an anagram of I RUB EM gives the answer, but the clue has no definition",
-    "clue": "I rub 'em (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "the setter's plain label for an anagram, telling the solver to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I rub 'em",
+       "at": 0,
+       "note": "three of the clue's own words, used letter for letter"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a bare anagram with its label, a type old Times puzzles allowed; no word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {

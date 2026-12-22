@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -373,14 +374,60 @@
    },
    "length": 5,
    "clue": {
-    "text": "to buckle in wind",
+    "text": "Upper part of wall starting to buckle in wind",
     "enumeration": "5"
    },
    "solution": "GABLE",
-   "annotationWithheld": {
-    "why": "Clue held as 'to buckle in wind (5)' is cut short: GA(B)LE needs a word giving B before 'to buckle', and the definition is missing.",
-    "clue": "to buckle in wind",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Upper part of wall",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 38,
+       "note": "in says that one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wind",
+       "at": 41,
+       "gives": "GALE",
+       "note": "a gale is a strong wind"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "starting to",
+         "at": 19,
+         "note": "starting to points to how a word starts, so only its opening letter is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "buckle",
+         "at": 31
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The top of a brickwork structure begins to give way in a storm.",
+     "walkthrough": "'Starting to' reads as 'beginning to', but it only picks a letter.",
+     "definitionFit": "It is the triangular top section of a house's end wall, beneath a pitched roof."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "starting"
+    }
    }
   },
   {
@@ -953,14 +1000,64 @@
    },
    "length": 9,
    "clue": {
-    "text": "Country once wrongly initially",
+    "text": "Country once wrongly placed in Asia by schoolboy initially",
     "enumeration": "9"
    },
    "solution": "ABYSSINIA",
-   "annotationWithheld": {
-    "why": "Clue held as 'Country once wrongly initially (9)' is garbled: no wordplay for ABYSSINIA can be built from these words, so part of the clue is missing.",
-    "clue": "Country once wrongly initially",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Country once",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wrongly placed",
+       "at": 13,
+       "note": "letters that are wrongly placed are out of their proper order and must be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in Asia",
+       "at": 28,
+       "note": "two of the clue's own words, used letter for letter"
+      },
+      {
+       "words": "by",
+       "at": 36,
+       "note": "the clue's own word, used letter for letter"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 49,
+         "note": "initially means at the start, so only the opening letter is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "schoolboy",
+         "at": 39
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pupil's first geography homework puts an old nation on the wrong continent.",
+     "walkthrough": "The surface is a fair joke, as the country really lies in Africa.",
+     "definitionFit": "This was the former name of Ethiopia, so it is a country only in the past."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "initially"
+    }
    }
   },
   {

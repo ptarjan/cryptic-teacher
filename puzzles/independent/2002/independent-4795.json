@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -678,15 +679,76 @@
    },
    "length": 9,
    "clue": {
-    "text": "into April outing, very early",
+    "text": "Irish girl almost inveigled into April outing, very early",
     "enumeration": "9"
    },
    "solution": "PRIMAEVAL",
-   "annotationWithheld": {
-    "why": "The clue as held, 'into April outing, very early', starts in lower case and has lost its opening: an anagram of APRIL gives PRI...AL, but the word or words supplying MAEV are missing, and no scan or reprint gives them",
-    "clue": "into April outing, very early",
-    "answer": "PRIMAEVAL",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very early",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inveigled into",
+       "at": 18,
+       "note": "to be inveigled into something is to be lured inside it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "outing",
+         "at": 39,
+         "note": "an outing takes things out of their usual place, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "April",
+         "at": 33,
+         "note": "the clue's own month, used letter for letter"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 11,
+         "note": "almost means not quite all, so the last letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Irish girl",
+         "at": 0,
+         "gives": "MAEVE",
+         "note": "Maeve is an Irish girl's name, borne by a legendary queen of Connacht"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman from Ireland was nearly tempted along on a spring excursion.",
+     "walkthrough": "'Almost' looks as though it belongs with 'inveigled', but it trims the girl's name.",
+     "definitionFit": "It describes the first ages of the world, as early as time gets."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outing"
+    }
    }
   },
   {

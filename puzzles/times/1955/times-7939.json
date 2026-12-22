@@ -61,7 +61,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -254,10 +255,52 @@
     "enumeration": "8"
    },
    "solution": "CANBERRA",
-   "annotationWithheld": {
-    "why": "Can B go astray, A follows (8): the wordplay builds CAN + B + ERR (go astray) + A, but no word of the clue defines the city",
-    "clue": "Can B go astray, A follows",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follows",
+       "at": 19,
+       "note": "something that follows comes next, so this piece goes at the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Can",
+       "at": 0,
+       "gives": "CAN",
+       "note": "the clue's own verb, used letter for letter"
+      },
+      {
+       "words": "B",
+       "at": 4,
+       "gives": "B",
+       "note": "the letter as printed in the clue"
+      },
+      {
+       "words": "go astray",
+       "at": 6,
+       "gives": "ERR",
+       "note": "to err is to stray or go wrong"
+      },
+      {
+       "words": "A",
+       "at": 17,
+       "gives": "A",
+       "note": "the letter as printed in the clue"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "If B were to get lost, A would be close behind.",
+     "walkthrough": "Old Times clues sometimes give wordplay alone: no word here says that a capital city is wanted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "astray"
+    }
    }
   },
   {

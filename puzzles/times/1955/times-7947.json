@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -664,9 +665,31 @@
     "enumeration": "9"
    },
    "solution": "RESPECTED",
-   "annotationWithheld": {
-    "why": "'Ted creeps (anag.)' rearranges to RESPECTED, but no word of the clue defines it",
-    "clue": "Ted creeps (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "the setter's plain label for an anagram, telling the solver to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ted creeps",
+       "at": 0,
+       "note": "two of the clue's own words, used letter for letter"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a bare anagram with its label, a type old Times puzzles allowed; no word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1181,10 +1204,51 @@
     "enumeration": "5"
    },
    "solution": "EGRET",
-   "annotationWithheld": {
-    "why": "'For example, return without the Ashes' gives EG + RET(URN), the Ashes urn removed, but no word defines the heron EGRET; the definition appears lost from the OCR text",
-    "clue": "For example, return without the Ashes",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "For example",
+       "at": 0,
+       "gives": "EG",
+       "note": "e.g. is the Latin abbreviation meaning for example"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 20,
+         "note": "without means lacking, so some letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "return",
+         "at": 13,
+         "gives": "RETURN",
+         "note": "the clue's own word, used letter for letter before it is cut"
+        },
+        {
+         "words": "the Ashes",
+         "at": 28,
+         "gives": "URN",
+         "note": "the cricket trophy contested by England and Australia is a small urn"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricket team comes home having failed to win the series trophy.",
+     "walkthrough": "The Ashes are the prize in England v Australia cricket, kept in a tiny pot. No word defines the wading bird, as old Times clues sometimes allow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ashes"
+    }
    }
   },
   {
