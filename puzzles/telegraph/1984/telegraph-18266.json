@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1109,10 +1110,54 @@
     "enumeration": "7"
    },
    "solution": "OPTIMUM",
-   "annotationWithheld": {
-    "why": "'I choose mother out the very best': OPT (choose) + I + MUM (mother) = OPTIMUM, the very best, but 'out' has no job: only an indirect anagram of I + OPT would use it, and it may be an OCR misread (e.g. of 'but')",
-    "clue": "I choose mother out the very best",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the very best",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "move",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 16,
+         "note": "out can mean out of position, so a letter leaves its place and goes elsewhere"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I choose",
+         "at": 0,
+         "gives": "IOPT",
+         "note": "to opt is to choose, and the pronoun stands in front of it"
+        },
+        {
+         "gives": "I"
+        }
+       ]
+      },
+      {
+       "words": "mother",
+       "at": 9,
+       "gives": "MUM",
+       "note": "mum is a British child's word for a mother"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone picks out the finest possible mother.",
+     "walkthrough": "'Choose ... out' looks like a single phrase for selecting, but 'out' is the instruction to shift a letter.",
+     "definitionFit": "It is the most favourable level or condition that can be reached."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -403,15 +404,60 @@
    },
    "length": 4,
    "clue": {
-    "text": "Order is the first to in drunk",
+    "text": "Order is the first to rein in drunk",
     "enumeration": "4"
    },
    "solution": "SORT",
-   "annotationWithheld": {
-    "why": "The clue as held, 'Order is the first to in drunk', has lost a word after 'to': SOT (drunk) round R needs a word beginning with R for 'the first to' to pick from, and no scan or reprint supplies it",
-    "clue": "Order is the first to in drunk",
-    "answer": "SORT",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Order",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "note": "in says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drunk",
+       "at": 30,
+       "gives": "SOT",
+       "note": "a sot is a habitual drunkard"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "the first to",
+         "at": 9,
+         "note": "the first to arrive leads the rest, so an opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rein",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Discipline is the best way to control a boozer.",
+     "walkthrough": "'Drunk' is a noun here, and 'rein in' has to be split.",
+     "definitionFit": "To put things in order is to arrange them by kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drunk"
+    }
    }
   },
   {

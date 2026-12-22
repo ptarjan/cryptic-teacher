@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -620,14 +621,74 @@
    },
    "length": 6,
    "clue": {
-    "text": "Amount of money I'd love to turn in for",
+    "text": "Amount of money I'd love to turn in for a 20",
     "enumeration": "6"
    },
    "solution": "SODIUM",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Amount of money I'd love to turn in for'. SUM round I'D + O reversed gives SODIUM, but no word defines it: the end of the clue after 'for' is missing.",
-    "clue": "Amount of money I'd love to turn in for",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a 20",
+      "at": 40,
+      "note": "the number points to the answer at 20 down, hidden in 'walk a little', a chemical base"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 33,
+       "note": "in says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Amount of money",
+       "at": 0,
+       "gives": "SUM",
+       "note": "a sum is a quantity of money"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to turn",
+         "at": 25,
+         "note": "to turn is to face the other way, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "I'd",
+           "at": 16,
+           "gives": "ID",
+           "note": "the two letters of I'd, without the apostrophe"
+          },
+          {
+           "words": "love",
+           "at": 20,
+           "gives": "O",
+           "note": "love is a score of nothing in tennis, written as O"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone would happily hand over some cash for twenty of something.",
+     "walkthrough": "'20' is not a number of pounds: it sends you to the answer at 20 down, 'A base from which we walk a little way'.",
+     "definitionFit": "It is one of the metals in the group named after the answer at 20 down."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "20"
+    }
    }
   },
   {

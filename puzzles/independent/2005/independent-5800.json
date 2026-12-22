@@ -39,11 +39,17 @@
     "answer": "SQUARE",
     "sure": 98,
     "flag": false
+   },
+   "16-down": {
+    "answer": "SINGLETON",
+    "sure": 96,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -420,14 +426,57 @@
    },
    "length": 5,
    "clue": {
-    "text": "Margot surprisingly A FA REWE H E W has no time for a D Welsh lady",
+    "text": "Margot surprisingly has no time for a Welsh lady",
     "enumeration": "5"
    },
    "solution": "MORAG",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Margot surprisingly A FA REWE H E W has no time for a D Welsh lady', has stray OCR letters from the grid mixed into it, and no scan shows the printed wording",
-    "clue": "Margot surprisingly A FA REWE H E W has no time for a D Welsh lady",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a Welsh lady",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "surprisingly",
+       "at": 7,
+       "note": "surprisingly suggests an unexpected order, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "has no",
+         "at": 20,
+         "note": "having no something means it is missing, so it is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Margot",
+         "at": 0
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Margot, against expectation, is too busy to see a woman from Wales.",
+     "walkthrough": "The name is better known as a Scottish one, though it is also found in Wales.",
+     "definitionFit": "It is a woman's first name, used in Wales as well as Scotland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "time"
+    }
    }
   },
   {
@@ -830,14 +879,33 @@
    },
    "length": 9,
    "clue": {
-    "text": "One not in long-term relationship… lonely OIMIU heart?",
+    "text": "One not in long-term relationship … lonely heart?",
     "enumeration": "9"
    },
    "solution": "SINGLETON",
-   "annotationWithheld": {
-    "why": "Clue as held, 'One not in long-term relationship… lonely OIMIU heart?', has the stray OCR letters 'OIMIU' inside it, and no scan shows the printed wording",
-    "clue": "One not in long-term relationship… lonely OIMIU heart?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One not in long-term relationship",
+      "at": 0,
+      "meaning": "a person without a partner"
+     },
+     {
+      "text": "lonely heart",
+      "at": 36,
+      "meaning": "in bridge, a heart that is the only card of its suit in the hand"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone without a partner is feeling sad about it.",
+     "walkthrough": "Both halves seem to describe the same unattached person, but the second is about cards: a hand dealt just one heart.",
+     "definitionFit": "The word covers both an unattached person and the only card held in a suit."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "heart"
+    }
    }
   },
   {
@@ -896,14 +964,71 @@
    },
    "length": 7,
    "clue": {
-    "text": "Prime Minister, Riel initially angry, resigned in silence!",
+    "text": "Prime Minister, initially angry, resigned in silence!",
     "enumeration": "7"
    },
    "solution": "ASQUITH",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Prime Minister, Riel initially angry, resigned in silence!', has 'Riel', which has no job in the wordplay and looks like stray OCR; no scan shows the printed wording",
-    "clue": "Prime Minister, Riel initially angry, resigned in silence!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prime Minister",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 16,
+         "note": "initially means at the start, so only an opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "angry",
+         "at": 26
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 42,
+         "note": "in says that one piece sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "silence",
+         "at": 45,
+         "gives": "SH",
+         "note": "sh is what you say to demand silence"
+        },
+        {
+         "words": "resigned",
+         "at": 33,
+         "gives": "QUIT",
+         "note": "to have quit is to have left a job"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A furious premier steps down without saying a word.",
+     "walkthrough": "The exclamation mark matters: 'silence!' is an order. H. H. Asquith led Britain from 1908 to 1916.",
+     "definitionFit": "He was the Liberal who led the British government from 1908 to 1916."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "silence"
+    }
    }
   },
   {

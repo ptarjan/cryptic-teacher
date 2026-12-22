@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -86,10 +87,57 @@
     "enumeration": "8"
    },
    "solution": "DEFIANCE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Leaving the country, duke intended refusing to comply'. D (duke) + FIANCE (intended) gives all but one E, and no parse lets 'Leaving the country' supply that E alone without a word doing two jobs; the clue may be misread.",
-    "clue": "Leaving the country, duke intended refusing to comply",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "refusing to comply",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Leaving",
+         "at": 0,
+         "note": "something that leaves goes away, so a run of letters is taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "duke",
+         "at": 21,
+         "gives": "DUKE",
+         "note": "taken here as its own four letters, not as an abbreviation"
+        },
+        {
+         "words": "the country",
+         "at": 8,
+         "gives": "UK",
+         "note": "UK is the abbreviation for the United Kingdom"
+        }
+       ]
+      },
+      {
+       "words": "intended",
+       "at": 26,
+       "gives": "FIANCE",
+       "note": "a person's intended is the man they are engaged to marry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A duke going abroad meant to disobey orders.",
+     "walkthrough": "'Duke' wants to be the single letter D, but all four letters are needed before the country goes.",
+     "definitionFit": "Open disobedience is the act of declining to do as one is told."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "intended"
+    }
    }
   },
   {
@@ -426,17 +474,61 @@
    },
    "length": 7,
    "clue": {
-    "text": "Called up diver about Tuesday's soluti one shipping hazard",
-    "enumeration": "7",
-    "asPrinted": [
-     "soluti"
-    ]
+    "text": "Called up diver about one shipping hazard",
+    "enumeration": "7"
    },
    "solution": "ICEBERG",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Called up diver about Tuesday's soluti one shipping hazard'. The parse rev(GREBE + C + I) works, but 'Tuesday's soluti' is stray OCR text that no wordplay uses and no scan shows how to remove.",
-    "clue": "Called up diver about Tuesday's soluti one shipping hazard",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shipping hazard",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Called up",
+       "at": 0,
+       "note": "called up suggests being summoned upwards, so in a down clue the letters run from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "diver",
+         "at": 10,
+         "gives": "GREBE",
+         "note": "a grebe is a water bird that dives for its food"
+        },
+        {
+         "words": "about",
+         "at": 16,
+         "gives": "C",
+         "note": "C is the abbreviation for circa, meaning about"
+        },
+        {
+         "words": "one",
+         "at": 22,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone telephones an underwater worker to discuss a danger to vessels.",
+     "walkthrough": "The diver is a bird, not a person in a wetsuit.",
+     "definitionFit": "A floating frozen mass is a famous danger to vessels, as the Titanic found."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "diver"
+    }
    }
   },
   {
