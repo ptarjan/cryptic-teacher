@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -130,9 +131,47 @@
     "enumeration": "5"
    },
    "solution": "MEMEL",
-   "annotationWithheld": {
-    "why": "'I'm beside myself at not having passed the driving test' gives ME + ME + L but no clue word defines the Baltic port, so the clue has no definition",
-    "clue": "I'm beside myself at not having passed the driving test"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "beside",
+       "at": 4,
+       "note": "beside means next to, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I'm",
+       "at": 0,
+       "gives": "ME",
+       "note": "the speaker, I, is 'me'"
+      },
+      {
+       "words": "myself",
+       "at": 11,
+       "gives": "ME",
+       "note": "myself is again 'me'"
+      },
+      {
+       "words": "at not having passed the driving test",
+       "at": 18,
+       "gives": "L",
+       "note": "L is the letter on the plates a British learner driver must display"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A candidate is distraught after failing behind the wheel.",
+     "walkthrough": "'Beside myself' is an idiom for being frantic, but here it is literal: the speaker stands next to the speaker. Nothing defines the answer, a Baltic port now called Klaipeda."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "beside"
+    }
    }
   },
   {
@@ -541,10 +580,33 @@
     "enumeration": "7"
    },
    "solution": "SALERNO",
-   "annotationWithheld": {
-    "why": "'Real son of Italy' rearranges REAL SON into the Italian port, but no clue word signals the anagram, so 'Real son' would be fodder with no indicator",
-    "clue": "Real son of Italy",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of Italy",
+      "at": 9,
+      "note": "a loose definition: it says which country the place belongs to and leaves out 'a port'"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Real son",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patriotic man is a true child of his Mediterranean homeland.",
+     "walkthrough": "'Son of Italy' reads as one phrase; split it after 'son'.",
+     "definitionFit": "It is a port south of Naples, where the Allies landed in 1943."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "son"
+    }
    }
   },
   {
@@ -1144,10 +1206,33 @@
     "enumeration": "4"
    },
    "solution": "GOER",
-   "annotationWithheld": {
-    "why": "'O Reg is not staid' rearranges O REG, but no clue word signals the anagram apart from words needed as the definition, so 'is not staid' does two jobs",
-    "clue": "O Reg is not staid",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "is not staid",
+      "at": 6,
+      "note": "a loose definition: it describes such a person and does not name one"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "O Reg",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Reg is being teased for his lively ways.",
+     "walkthrough": "The cry to Reg is there only for its letters.",
+     "definitionFit": "Such a person is lively and energetic, the opposite of sedate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Reg"
+    }
    }
   },
   {
@@ -1290,13 +1375,56 @@
    },
    "length": 5,
    "clue": {
-    "text": "Comprehending the alphabet 30 seconds backwards",
+    "text": "Comprehending the alphabet in 30 seconds backwards",
     "enumeration": "5"
    },
    "solution": "NIZAM",
-   "annotationWithheld": {
-    "why": "'Comprehending the alphabet 30 seconds backwards' gives AZ in MIN reversed, but 30 seconds is not a minute and no word defines the Indian ruler",
-    "clue": "Comprehending the alphabet 30 seconds backwards"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "backwards",
+       "at": 41,
+       "note": "backwards means in the opposite direction, so the letters are read from the far end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "Comprehending",
+         "at": 0,
+         "note": "comprehending can mean including, so one piece takes in another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "30 seconds",
+         "at": 30,
+         "gives": "MIN",
+         "note": "half a minute, taken as the first half of the letters of 'minute'"
+        },
+        {
+         "words": "the alphabet",
+         "at": 14,
+         "gives": "AZ",
+         "note": "the alphabet runs from A to Z"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prodigy masters all the letters in reverse in half a minute.",
+     "walkthrough": "Thirty seconds is half a 'minute', and the setter halves the word. Nothing defines the answer, the title of the old rulers of Hyderabad in India."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Comprehending"
+    }
    }
   },
   {

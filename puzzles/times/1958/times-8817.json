@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -350,9 +351,41 @@
     "enumeration": "3"
    },
    "solution": "ELL",
-   "annotationWithheld": {
-    "why": "No hydrant where the fire is fiercest: HELL less H (hydrant) gives the letters, but no clue word defines the answer",
-    "clue": "No hydrant where the fire is fiercest"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "No",
+       "at": 0,
+       "note": "no says that something is absent, so it has to be taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "where the fire is fiercest",
+       "at": 11,
+       "gives": "HELL",
+       "note": "hell is traditionally the place of the hottest flames"
+      },
+      {
+       "words": "hydrant",
+       "at": 3,
+       "gives": "H",
+       "note": "H marks a hydrant on British street signs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Firemen find no water supply at the very heart of the blaze.",
+     "walkthrough": "British fire hydrants are marked by a yellow sign with a large H. Nothing in the clue defines the answer, an old measure of cloth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fire"
+    }
    }
   },
   {
@@ -545,10 +578,34 @@
     "enumeration": "4"
    },
    "solution": "LOKI",
-   "annotationWithheld": {
-    "why": "A kilo of evil: KILO rearranged gives the letters, but no clue word signals an anagram",
-    "clue": "A kilo of evil",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of evil",
+      "at": 7,
+      "note": "a loose definition: it names what this god stood for, not the god himself"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "kilo",
+       "at": 2,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wickedness is being weighed out like groceries.",
+     "walkthrough": "'A kilo of' looks like a quantity, but the weight is only there for its letters.",
+     "definitionFit": "This Norse god was the maker of mischief and wickedness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "kilo"
+    }
    }
   },
   {
@@ -1001,10 +1058,32 @@
     "enumeration": "5"
    },
    "solution": "DELHI",
-   "annotationWithheld": {
-    "why": "City I held: I HELD rearranged gives the letters, but no clue word signals an anagram",
-    "clue": "City I held",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "City",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "I held",
+       "at": 5,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A commander recalls the town he managed to defend.",
+     "walkthrough": "'City I held' reads as one phrase; split it after the first word.",
+     "definitionFit": "It is the Indian capital, a large urban centre."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "held"
+    }
    }
   },
   {
@@ -1020,9 +1099,44 @@
     "enumeration": "10"
    },
    "solution": "PANTAGRUEL",
-   "annotationWithheld": {
-    "why": "Puff at a porridge: PANT + A + GRUEL gives the letters, but no clue word defines the answer",
-    "clue": "Puff at a porridge"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 5,
+       "note": "at can mean right beside, so one piece stands next to the following one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Puff",
+       "at": 0,
+       "gives": "PANT",
+       "note": "to pant is to puff, breathing in short gasps"
+      },
+      {
+       "words": "a",
+       "at": 8
+      },
+      {
+       "words": "porridge",
+       "at": 10,
+       "gives": "GRUEL",
+       "note": "gruel is a thin kind of porridge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody blows on a bowl of hot breakfast oats.",
+     "walkthrough": "Nothing in the clue defines the answer, the giant in Rabelais who was the son of Gargantua."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Puff"
+    }
    }
   },
   {
