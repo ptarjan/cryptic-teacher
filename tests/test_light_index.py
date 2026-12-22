@@ -180,6 +180,9 @@ def main(tmp):
     rc, said = run(tree, rows, "check", str(tar))
     check("a full checkout finds it to be its own", rc == 0 and "are the ones this checkout's files make" in said, said)
     check("and is left as it was", built(tree) == want)
+    late = tmp / "late.tar"
+    rc, said = run(tree, rows, "check", str(late), CT_LIGHT_WAIT=f"cp '{tar}' '{late}'")
+    check("one that comes while it builds is the one it is held to", rc == 0 and "are the ones this checkout's files make" in said, said)
     index = unpacked / "puzzles/index.json"
     marred = json.loads(index.read_text(encoding="utf-8"))
     marred["puzzles"][0]["name"] += " (marred)"

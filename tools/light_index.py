@@ -27,6 +27,7 @@ import hashlib
 import json
 import multiprocessing
 import os
+import signal
 import subprocess
 import sys
 import tempfile
@@ -45,6 +46,10 @@ import shim_record
 ROOT = puzzle_paths.PUZZLE_DIR.parent
 #: The folder tools/light_puzzles.sh watches: it has the network and the credentials, and this has neither.
 ASK = "CT_PUZZLE_ASK"
+#: The command `check` waits for TAR with, beside its own build: that build needs nothing of it (it waited 20 s to begin).
+WAIT = "CT_LIGHT_WAIT"
+#: Where that build leaves its rows for the comparison.
+ROWS = "rows.json"
 #: {git blob id: blog_store.hashes()'s hash of those bytes}, kept from run to run.
 HASHES = Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "cryptic-teacher" / "sidecar-hashes.json"
 #: More files than this and a full checkout is as quick.
@@ -231,37 +236,69 @@ def build(tar):
 _write_index = fetch_puzzle.write_index
 
 
-def check(tar):
-    """Build the index from this full checkout, beside it and not in it, and compare."""
+def _theirs(tar, theirs):
+    """`tar` unpacked in `theirs`: what it says of itself, or None when there is no index in it to check."""
     if not tar.is_file():
         print("::warning title=No early index::none came to be checked; every job built its own")
-        return
+        return None
+    theirs.mkdir()
+    subprocess.run(["tar", "--zstd", "-xf", tar, "-C", theirs], check=True)
+    told = json.loads((theirs / handed_index.MANIFEST).read_text())
+    if "none" in told:
+        print(f"light index: none was built ({told['none']}); every job built its own")
+        return None
+    return told
+
+
+def _make(mine):
+    """Build this checkout's index under `mine`, and leave its rows in mine/ROWS."""
+    os.setsid()   # check() stops it with all it started
+
+    def written(index):
+        here, puzzle_paths.PUZZLE_DIR = puzzle_paths.PUZZLE_DIR, mine / "puzzles"
+        try:
+            _write_index(index)
+        finally:
+            puzzle_paths.PUZZLE_DIR = here
+
+    shim_record.reader = lambda: lambda name: None
+    fetch_puzzle.index_deps_now, fetch_puzzle.write_index = _row_deps_now, written
+    index = fetch_puzzle.reindex()
+    (mine / ROWS).write_text(json.dumps({p["file"]: p for p in index["puzzles"] + index["unlisted"]}))
+
+
+def check(tar):
+    """Build the index from this full checkout, beside it and not in it, and compare. The build does not wait for the
+    one it is held to, and is stopped when there is none: every row may be to make then, as it is in the other jobs."""
     with tempfile.TemporaryDirectory() as tmp:
         mine, theirs = Path(tmp) / "mine", Path(tmp) / "theirs"
         (mine / "puzzles").mkdir(parents=True)
-        theirs.mkdir()
-        subprocess.run(["tar", "--zstd", "-xf", tar, "-C", theirs], check=True)
-        told = json.loads((theirs / handed_index.MANIFEST).read_text())
-        if "none" in told:
-            print(f"light index: none was built ({told['none']}); every job built its own")
+        build = multiprocessing.get_context("fork").Process(target=_make, args=(mine,))
+        build.start()
+        told = None
+        try:
+            if os.environ.get(WAIT):
+                subprocess.run(os.environ[WAIT], shell=True)   # its failing leaves no file, which is said
+            told = _theirs(tar, theirs)
+        finally:
+            if told is None:
+                build.terminate()
+                try:
+                    os.killpg(build.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass   # not a group of its own yet, or over
+            build.join()
+        if told is None:
             return
+        if build.exitcode:
+            sys.exit(f"light index: this checkout's own build failed (exit {build.exitcode})")
+        rows = json.loads((mine / ROWS).read_text())
+        (mine / ROWS).unlink()
         if told["commit"] != handed_index.head(ROOT):
             sys.exit(f"light index: built at {told['commit']}, and this is {handed_index.head(ROOT)}")
-
-        def written(index):
-            here, puzzle_paths.PUZZLE_DIR = puzzle_paths.PUZZLE_DIR, mine / "puzzles"
-            try:
-                _write_index(index)
-            finally:
-                puzzle_paths.PUZZLE_DIR = here
-
-        shim_record.reader = lambda: lambda name: None
-        fetch_puzzle.index_deps_now, fetch_puzzle.write_index = _row_deps_now, written
-        index = fetch_puzzle.reindex()
         files = {p.relative_to(mine).as_posix() for p in mine.rglob("*") if p.is_file()}
         sent = {f for f in told["files"] if f == "puzzles/index.json" or f.startswith("puzzles/idx/")}
         bad = sorted(files ^ sent) + sorted(f for f in files & sent if (mine / f).read_bytes() != (theirs / f).read_bytes())
-        rows = {p["file"]: p for p in index["puzzles"] + index["unlisted"]}
         if bad or told["hashes"] != {n: p["v"] for n, p in rows.items()}:
             sent = json.loads((theirs / "puzzles/index.json").read_text(encoding="utf-8"))
             sent = {p["file"]: p for p in sent["puzzles"] + sent["unlisted"]}

@@ -153,7 +153,7 @@ assert(/CB_KEY="\$LIGHT" CB_PATH='~\/light-index\.tar' bash tools\/bg_job\.sh st
   "each job that takes the early index looks for it under that name, and gives up in the end"));
 assert([smokeJob, pagesJob, testShards].every((job) => /CT_INDEX_LIGHT=['"]\$HOME\/light-index\.tar['"]/.test(job)) && smokeJob.includes("CT_INDEX_HOME=1"),
   "the jobs that read the index take the early one first");
-assert(/^\s*check index env -u CT_ROWS_STORE bash -c 'bash tools\/cache_bg\.sh wait restore rows light && python3 tools\/light_index\.py check ~\/light-index\.tar'$/m.test(generatedJob) &&
+assert(/^\s*check index env -u CT_ROWS_STORE CT_LIGHT_WAIT="bash tools\/cache_bg\.sh wait restore light" \\\n\s*bash -c 'bash tools\/cache_bg\.sh wait restore rows && python3 tools\/light_index\.py check ~\/light-index\.tar'$/m.test(generatedJob) &&
   /for name in schema code prompt integrity index; do/.test(generatedJob), "every push holds the early index to one built from the puzzle files");
 // The smoke job builds no pages and leaves out the checks that read them (onPages,
 // tools/smoke/harness.js); the pages job runs those. One without the other drops checks in silence.

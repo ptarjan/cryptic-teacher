@@ -201,7 +201,8 @@ jobs:
           check integrity env CT_VIEW_SPOOL=1 CT_ROWS_STORE="$HOME/.cache/cryptic-teacher/judged-rows.sqlite" \
             python3 tools/puzzle_integrity.py --quiet
           # The index every other job takes was made without the puzzle files: it is the one these files make.
-          check index env -u CT_ROWS_STORE bash -c 'bash tools/cache_bg.sh wait restore rows light && python3 tools/light_index.py check ~/light-index.tar'
+          check index env -u CT_ROWS_STORE CT_LIGHT_WAIT="bash tools/cache_bg.sh wait restore light" \
+            bash -c 'bash tools/cache_bg.sh wait restore rows && python3 tools/light_index.py check ~/light-index.tar'
           fails=(); times=()
           for name in schema code prompt integrity index; do
             rc=0; wait "${pid[$name]}" || rc=$?
