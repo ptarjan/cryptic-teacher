@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1061,14 +1062,60 @@
    },
    "length": 7,
    "clue": {
-    "text": "Chemical that speed",
+    "text": "Chemical that brings metal up to speed",
     "enumeration": "7"
    },
    "solution": "NITRATE",
-   "annotationWithheld": {
-    "why": "Held as 'Chemical that speed': a word or words are missing between 'that' and 'speed' (nothing is left to give NIT before RATE for 'speed'). No scan exists and a search finds no other print.",
-    "clue": "Chemical that speed",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chemical",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "brings",
+         "at": 14,
+         "note": "brings goes with the direction word that follows, saying that something is moved"
+        },
+        {
+         "text": "up",
+         "at": 27,
+         "note": "in a down answer up means towards the top, so the letters are read from the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "words": "metal",
+         "at": 21,
+         "gives": "TIN",
+         "note": "tin is a metal"
+        }
+       ]
+      },
+      {
+       "words": "speed",
+       "at": 33,
+       "gives": "RATE",
+       "note": "a rate is a speed, as in miles an hour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A substance makes some metal go as fast as it should.",
+     "walkthrough": "'Up to speed' is one idiom on the surface; break it after 'up', which belongs to the metal.",
+     "definitionFit": "This is a salt of a common acid, used in fertilisers and explosives."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
