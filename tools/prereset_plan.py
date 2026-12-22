@@ -98,6 +98,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 import awake
+import batch_hold
 import check_slot
 import mem_gate
 import mem_pressure
@@ -1758,6 +1759,11 @@ def width(arg=None, floor=1):
         # overnight cap binds the rush too.
         if night is not None and night[0] < runs_needed:
             runs_needed = night[0]
+    limit = batch_hold.burn_limit(pct, time.time())
+    if limit is not None and (runs_needed is None or limit < runs_needed):
+        runs_needed = limit
+    else:
+        limit = None  # in force or not, it does not bind
     w = width_for(runs_needed, mem, cpu, current, floor)
     busy = load_cap(read_load1(), os.cpu_count(), w)
     if busy is not None and w > busy:
@@ -1767,6 +1773,7 @@ def width(arg=None, floor=1):
         w = held
     detail = mem_detail(meminfo, rss)
     why = ("the weekly meter could not be read" if pct is None and w == 0 else
+           "limited by hand while other work has first call" if limit is not None and w >= limit else
            why_width(w, runs_needed, mem, cpu, busy, held, night, detail))
     publish(home / mem_gate.BURN_STATE, runs_needed, mem, cpu, w, why)
     shown = (f"{bridge:.1f} pts/h" if bridge is not None else "unread")
@@ -2426,7 +2433,7 @@ def renewal_self_test():
                "_read": lambda path, real=_read: "" if str(path) == str(weekly_usage.SAMPLE_CSV_PATH) else real(path)}
     meter = {}
     saved = {k: getattr(weekly_usage, k) for k in stand_ins}, {k: globals()[k] for k in planner}
-    env = {k: os.environ.get(k) for k in ("CT_MAIN_CHECKOUT", "RESET_ANCHOR", "OWNER_AWAY")}
+    env = {k: os.environ.get(k) for k in ("CT_MAIN_CHECKOUT", "RESET_ANCHOR", "OWNER_AWAY", "CT_PRERESET_PAUSE")}
     clock, load = time.time, awake.load
     with tempfile.TemporaryDirectory() as tmp:
         os.environ.update(CT_MAIN_CHECKOUT=tmp, RESET_ANCHOR=str(Path(tmp) / "anchor.json"),
@@ -2455,6 +2462,20 @@ def renewal_self_test():
                 if got != need or words not in err.getvalue():
                     fail(f"width() {(at - renews) / hour:g}h from the renewal at {pct}% needs {got} "
                          f"(want {need}, {words!r}): {err.getvalue()}")
+            # The burn limit (tools/batch_hold.py limit): 4 runs of need held to 2, to 0 from its
+            # percentage, and to nothing once its time is up.
+            os.environ["CT_PRERESET_PAUSE"] = str(Path(tmp) / "prereset.pause")
+            away_path().write_text(json.dumps({"until": 0}))
+            for pct, ends, need in [(19, now + hour, 2), (65, now + hour, 0), (19, now, 4)]:
+                batch_hold.limit_path().write_text(json.dumps({"runs": 2, "from_pct": 65, "until": ends}))
+                meter.update(now=now, pct=pct, short=0.3, mean=2.2)
+                time.time = lambda: now
+                err = io.StringIO()
+                with contextlib.redirect_stderr(err):
+                    width("5", 0)
+                got = json.loads((Path(tmp) / mem_gate.BURN_STATE).read_text())["need"]
+                if got != need:
+                    fail(f"width() at {pct}% under a burn limit of 2 needs {got} (want {need}): {err.getvalue()}")
         finally:
             time.time, awake.load = clock, load
             for k, v in saved[0].items():

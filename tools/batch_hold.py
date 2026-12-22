@@ -21,8 +21,17 @@ The usage hold is its dated twin, for a stretch when Claude usage must last:
 It stands in usage.hold beside the batch hold (one epoch second) and ends by
 itself at that time. Until then the burn does not start, whatever the week's
 usage reads or however it was reset. The nightly's units, model ones too, go on.
+
+The burn limit lets the burn go on, but narrow, while other work has first call:
+
+    python3 tools/batch_hold.py limit 2 65 "2026-12-22 14:00"   # at most 2 runs, none from 65% weekly
+    python3 tools/batch_hold.py limit off                       # release early
+
+It stands in burn.limit.json beside the batch hold and ends by itself at that time.
+tools/prereset_plan.py width() reads it at every checkpoint, so a running burn obeys it.
 """
 import datetime
+import json
 import os
 import sys
 import time
@@ -43,6 +52,23 @@ def held():
 
 def usage_path():
     return path().with_name("usage.hold")
+
+
+def limit_path():
+    return path().with_name("burn.limit.json")
+
+
+def burn_limit(pct, now):
+    """The runs the burn limit allows at `pct` weekly use, or None when none is in force.
+    An unread meter (None) keeps the run count; a file that does not parse limits nothing."""
+    try:
+        spec = json.loads(limit_path().read_text())
+        runs, from_pct, until = int(spec["runs"]), float(spec["from_pct"]), float(spec["until"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    if now >= until:
+        return None
+    return 0 if pct is not None and pct >= from_pct else runs
 
 
 def say_once(who):
@@ -74,5 +100,16 @@ if __name__ == "__main__":
             sys.exit(f"{end:%F %H:%M %Z} has passed")
         usage_path().write_text(f"{int(end.timestamp())}\n")
         print(f"usage hold until {end:%F %H:%M %Z}")
+    elif sys.argv[1:] == ["limit", "off"]:
+        limit_path().unlink(missing_ok=True)
+    elif len(sys.argv) == 5 and sys.argv[1] == "limit":
+        runs, from_pct = int(sys.argv[2]), float(sys.argv[3])
+        end = datetime.datetime.fromisoformat(sys.argv[4]).replace(tzinfo=OWNER_TZ)
+        if end.timestamp() <= time.time():
+            sys.exit(f"{end:%F %H:%M %Z} has passed")
+        part = limit_path().with_suffix(".part")
+        part.write_text(json.dumps({"runs": runs, "from_pct": from_pct, "until": int(end.timestamp())}) + "\n")
+        part.replace(limit_path())
+        print(f"burn limit {runs} runs, none from {from_pct:g}% weekly, until {end:%F %H:%M %Z}")
     else:
         sys.exit(__doc__)
