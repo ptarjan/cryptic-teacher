@@ -122,11 +122,22 @@
     "answer": "THREEPENNYBIT",
     "sure": 97,
     "flag": false
+   },
+   "1-across": {
+    "answer": "BOOTANDSADDLE",
+    "sure": 97,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "DOFF",
+    "sure": 95,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -138,15 +149,33 @@
    },
    "length": 13,
    "clue": {
-    "text": "Two requisites of the horseman or appears to his call to action",
+    "text": "Two requisites of the horseman or his call to action.",
     "enumeration": "13",
     "countFrom": "grid"
    },
    "solution": "BOOTANDSADDLE",
-   "annotationWithheld": {
-    "why": "Held as 'Two requisites of the horseman or appears to his call to action': the OCR spliced 'appears to' in from 19-across, and no scan shows the printed line.",
-    "clue": "Two requisites of the horseman or appears to his call to action",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Two requisites of the horseman",
+      "at": 0,
+      "meaning": "two things a rider needs, one worn on the foot and one to sit on"
+     },
+     {
+      "text": "his call to action",
+      "at": 34,
+      "meaning": "the cavalry trumpet signal ordering riders to get ready and mount"
+     }
+    ],
+    "explanation": {
+     "surface": "A rider needs two things, or a summons to battle.",
+     "walkthrough": "The cavalry call is said to come from the French 'boute-selle', 'put on the saddle', which English ears turned into two pieces of riding gear.",
+     "definitionFit": "The phrase lists footwear and a seat for riding, and it is also the old cavalry trumpet signal to mount."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "call"
+    }
    }
   },
   {
@@ -322,15 +351,38 @@
    },
    "length": 4,
    "clue": {
-    "text": "Take itself be-stock markets, to harbours and headed, sometimes.",
+    "text": "Take itself beheaded.",
     "enumeration": "4",
     "countFrom": "grid"
    },
    "solution": "DOFF",
-   "annotationWithheld": {
-    "why": "Held as 'Take itself be-stock markets, to harbours and headed, sometimes.': the OCR has shuffled lines of 15-across's neighbour 15-down into it, and no scan shows the printed clue.",
-    "clue": "Take itself be-stock markets, to harbours and headed, sometimes.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take itself beheaded",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Take itself beheaded",
+       "at": 0,
+       "note": "'itself' is the word you are looking for; cut off its first letter, put 'Take' in front, and the phrase has the same meaning as the whole word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is to be carried away after an execution.",
+     "walkthrough": "The clue refers to its own answer: remove that word's head, say 'take' first, and you have its meaning, used especially of a hat.",
+     "definitionFit": "Without its first letter the word is 'off', and to take off a garment is what the verb means."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "beheaded"
+    }
    }
   },
   {

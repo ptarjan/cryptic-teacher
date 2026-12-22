@@ -61,7 +61,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -115,14 +116,33 @@
    },
    "length": 5,
    "clue": {
-    "text": "Custom: dispensed",
+    "text": "Custom dispensed with by Lady Godiva.",
     "enumeration": "5"
    },
    "solution": "HABIT",
-   "annotationWithheld": {
-    "why": "Held as 'Custom: dispensed': the clue looks cut short or garbled. 'Custom' defines HABIT, but nothing in 'dispensed' gives the answer or a second sense, and no scan is available.",
-    "clue": "Custom: dispensed",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Custom",
+      "at": 0,
+      "meaning": "a settled practice, something a person regularly does"
+     },
+     {
+      "text": "dispensed with by Lady Godiva",
+      "at": 7,
+      "meaning": "she rode through Coventry naked, so she went without riding dress"
+     }
+    ],
+    "explanation": {
+     "surface": "Lady Godiva seems to have done away with some old tradition.",
+     "walkthrough": "Lady Godiva is the legendary noblewoman who rode naked through Coventry, in the English Midlands. 'Custom' looks like a tradition she abolished, but what she gave up was clothing.",
+     "definitionFit": "A regular practice is one sense; the other is the outfit a horsewoman wears, which Godiva famously left off."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Custom"
+    }
    }
   },
   {
