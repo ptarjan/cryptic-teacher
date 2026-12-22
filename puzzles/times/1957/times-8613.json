@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -56,7 +57,6 @@
      "definitionFit": "Appointments fixed for a particular day are called this, and they summon a person at a set time."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "man"
     }
@@ -103,7 +103,6 @@
      "definitionFit": "Speedway and motorcycle races are run on loose cinder or earth circuits, where riders end up filthy."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "clean"
@@ -140,7 +139,6 @@
      "definitionFit": "A bird of prey's hooked nail; also, in card games, the stock of undealt cards left after the deal."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -158,9 +156,33 @@
     "enumeration": "9"
    },
    "solution": "SACKCLOTH",
-   "annotationWithheld": {
-    "why": "'Dismiss the clergy' is pure wordplay, SACK + CLOTH, with no word defining the answer",
-    "clue": "Dismiss the clergy"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Dismiss",
+       "at": 0,
+       "gives": "SACK",
+       "note": "to sack someone is to dismiss them from a job"
+      },
+      {
+       "words": "the clergy",
+       "at": 8,
+       "gives": "CLOTH",
+       "note": "the cloth is a traditional name for the clergy, from their distinctive dress"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Every vicar and priest is to be sent packing.",
+     "walkthrough": "No word defines the answer, a coarse fabric worn with ashes as a sign of mourning or penitence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clergy"
+    }
    }
   },
   {
@@ -176,9 +198,48 @@
     "enumeration": "9"
    },
    "solution": "FACSIMILE",
-   "annotationWithheld": {
-    "why": "'Mac is confused in the file' is pure wordplay, an anagram of MAC IS inside FILE, with no word defining the answer",
-    "clue": "Mac is confused in the file"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in the",
+       "at": 16,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "file",
+       "at": 23
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confused",
+         "at": 7,
+         "note": "confused means muddled, so letters lose their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Mac is",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scotsman cannot make sense of the folder of papers.",
+     "walkthrough": "No word defines the answer, which is an exact copy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "file"
+    }
    }
   },
   {
@@ -216,7 +277,6 @@
      "definitionFit": "The adverb means candidly, and splits as the name of the old Germanic people of France plus the adverb ending."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Frenchman"
@@ -265,7 +325,6 @@
      "definitionFit": "French for Gold Coast, the colonial name of Ghana; it is also a French wine-growing department."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "French"
     }
@@ -307,7 +366,6 @@
      "definitionFit": "The country gave its name to the Indiaman, a merchant sailing ship of the East India Company."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "man"
@@ -327,9 +385,30 @@
     "enumeration": "9"
    },
    "solution": "INCEPTION",
-   "annotationWithheld": {
-    "why": "'Nice in top (anag.)' is an anagram instruction only, with no word defining the answer",
-    "clue": "Nice in top (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "the printed abbreviation for anagram, a plain instruction to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nice in top",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Times puzzles of the period often gave a bare anagram with no definition; here the result means a beginning."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -345,9 +424,35 @@
     "enumeration": "5"
    },
    "solution": "EARED",
-   "annotationWithheld": {
-    "why": "'Feared to be beheaded' is pure wordplay, FEARED less its first letter, with no word defining the answer",
-    "clue": "Feared to be beheaded"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "to be beheaded",
+       "at": 7,
+       "note": "losing the head means a word loses its first letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Feared",
+       "at": 0
+      },
+      {
+       "gives": "F"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody was dreading execution by the axe.",
+     "walkthrough": "No word defines the answer, which describes something with organs of hearing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "beheaded"
+    }
    }
   },
   {
@@ -385,7 +490,6 @@
      "definitionFit": "The adjective in the title of Grahame's story means unwilling, describing a dragon that refuses to fight."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "dragon"
     }
@@ -426,7 +530,6 @@
      "definitionFit": "One who chops vegetables into small cubes, or a gambler throwing dice, deals in cubes."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Cubist"
@@ -468,7 +571,6 @@
      "definitionFit": "A close-fitting uniform jacket, as worn by soldiers and bandsmen, whose first syllable sounds like a melody."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "bandsman"
@@ -510,7 +612,6 @@
      "definitionFit": "Stevenson's adventure novel of David Balfour bears this title, meaning seized and carried off by force."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Novel"
     }
@@ -574,7 +675,6 @@
      "definitionFit": "A man's first name, so 'He' stands for any male bearer of it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "keeps"
     }
@@ -625,7 +725,6 @@
      "definitionFit": "An imitative word for the tinkling ring of a small bell."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Sound"
@@ -645,10 +744,31 @@
     "enumeration": "7"
    },
    "solution": "REALISM",
-   "annotationWithheld": {
-    "why": "'A miler's doctrine' has an anagram of A MILER'S with no word signalling the anagram",
-    "clue": "A miler's doctrine",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "doctrine",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "A miler's",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An athlete who runs the mile has a creed of his own.",
+     "definitionFit": "In philosophy it is the belief that things exist independently of our minds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "miler's"
+    }
    }
   },
   {
@@ -686,7 +806,6 @@
      "definitionFit": "Tumblers are gymnasts who turn somersaults, so they must be agile like a circus performer."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "tumbler"
@@ -738,7 +857,6 @@
      "definitionFit": "To treat roughly or deal with badly; 'were ill-treated' is the passive of the same verb."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "daughter"
@@ -780,7 +898,6 @@
      "definitionFit": "Blood relationship between family members, which splits into kin's hip, a relative's joint."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "joint"
@@ -822,7 +939,6 @@
      "definitionFit": "The lowest army rank, whose name also means confidential, closed to outsiders."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "exclusive"
@@ -864,7 +980,6 @@
      "definitionFit": "Thin strips peeled off fruit or vegetables are just the outer skin."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "skin-deep"
@@ -906,7 +1021,6 @@
      "definitionFit": "Hawkers who travel about selling small goods, so their trade is literally on the move."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "going"
@@ -949,7 +1063,6 @@
      "definitionFit": "Thomas, the fact-obsessed utilitarian schoolmaster in Dickens's Hard Times."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -967,9 +1080,41 @@
     "enumeration": "5"
    },
    "solution": "GREED",
-   "annotationWithheld": {
-    "why": "'Agreed to a removal' is pure wordplay, AGREED less A, with no word defining the answer",
-    "clue": "Agreed to a removal"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 7,
+       "note": "to joins the word being cut to the cut that it undergoes"
+      },
+      {
+       "text": "removal",
+       "at": 12,
+       "note": "a removal is a taking away, so something is taken out of a word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Agreed",
+       "at": 0
+      },
+      {
+       "words": "a",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone consented to moving house.",
+     "walkthrough": "'Removal' suggests a house move, but it is a letter that goes. No word defines the answer, one of the seven deadly sins."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "removal"
+    }
    }
   },
   {
@@ -985,9 +1130,40 @@
     "enumeration": "5"
    },
    "solution": "GUSTO",
-   "annotationWithheld": {
-    "why": "'Wind-up over nothing' is pure wordplay, GUST over O, with no word defining the answer",
-    "clue": "Wind-up over nothing"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 8,
+       "note": "in a down entry, over means that one piece stands above another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wind-up",
+       "at": 0,
+       "gives": "GUST",
+       "note": "a gust is a wind getting up suddenly"
+      },
+      {
+       "words": "nothing",
+       "at": 13,
+       "gives": "O",
+       "note": "O looks like a zero, so it stands for nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has got into a panic about something trivial.",
+     "walkthrough": "'To have the wind up' is British slang for being frightened. No word defines the answer, which means zest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wind-up"
+    }
    }
   },
   {
@@ -1040,7 +1216,6 @@
      "definitionFit": "Botanists use the Latin word for a berry, a fleshy fruit with seeds."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "rat"
     }
@@ -1081,7 +1256,6 @@
      "definitionFit": "Hippolyta recalls the Greek island where hounds bayed a bear in the woods."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1128,7 +1302,6 @@
      "definitionFit": "Long narrative poems about heroes are a class of verse; the plural stands for the genre."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "spice"
     }
@@ -1169,7 +1342,6 @@
      "definitionFit": "South Africa's policy of racial segregation kept the races apart."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "race"
@@ -1224,7 +1396,6 @@
      "definitionFit": "People devoted to canine pets; 'them' points to the people the phrase becomes."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "glovers"
@@ -1274,7 +1445,6 @@
      "definitionFit": "The Cheshire railway junction town is the place reached, the 'there' of the clue."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Sailors"
     }

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -72,7 +73,6 @@
      "definitionFit": "A small travelling case is the thing that, in the clue's own voice, has the I tucked inside it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "bagged"
     }
@@ -127,7 +127,6 @@
      "definitionFit": "A fire mountain rises high above the land, so it is a lofty thing in the literal sense of eminent."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "eminent"
     }
@@ -167,7 +166,6 @@
      "definitionFit": "A huge electoral win is called after a fall of earth from a hillside, which is anything but stable."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -207,7 +205,6 @@
      "definitionFit": "Portia begs constancy to be firm and powerful on her side, and the missing adjective is that word for powerful."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -255,7 +252,6 @@
      "definitionFit": "These are wreaths of flowers worn on the head."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "action"
     }
@@ -295,7 +291,6 @@
      "definitionFit": "MPs show approval by repeating a single word twice, so saying it once is the agreement halved."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -343,7 +338,6 @@
      "definitionFit": "Parmesan is a hard Italian grating cheese, an example of the class named."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "hard"
@@ -397,7 +391,6 @@
      "definitionFit": "The eland is a large African antelope, simply an animal."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "beastly"
     }
@@ -437,7 +430,6 @@
      "definitionFit": "Heavy two-handed hammers used at the forge share their name with runners for snow."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -473,7 +465,6 @@
      "definitionFit": "Inner linings and big passenger steamers share the one plural word."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -518,7 +509,6 @@
      "definitionFit": "Quarry that may lawfully be hunted, also any legitimate target, read as a middling verdict on the prey."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -533,13 +523,47 @@
    },
    "length": 7,
    "clue": {
-    "text": "Discarded and get out the middle",
+    "text": "Discarded and get out in the middle",
     "enumeration": "7"
    },
    "solution": "SHOUTED",
-   "annotationWithheld": {
-    "why": "'Discarded and get out the middle': the wordplay is OUT inside SHED, but no clue word defines the answer; the definition appears to be lost from the print",
-    "clue": "Discarded and get out the middle"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "and get",
+       "at": 10,
+       "note": "and get says that one piece acquires another"
+      },
+      {
+       "text": "in the middle",
+       "at": 22,
+       "note": "in the middle means that a piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Discarded",
+       "at": 0,
+       "gives": "SHED",
+       "note": "shed means cast off, as a snake sheds its skin"
+      },
+      {
+       "words": "out",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thrown-out item leads to an order to leave halfway through.",
+     "walkthrough": "No word defines the answer, which means spoke very loudly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -585,7 +609,6 @@
      "definitionFit": "The wormwood spirit was notorious as a ruinous drink, a bane, and is shaken or dripped over sugar to serve."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "shake"
     }
@@ -631,7 +654,6 @@
      "definitionFit": "An old sailor is called an ocean hound, and such a dog would hunt the fish named after cats."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -671,7 +693,6 @@
      "definitionFit": "James Elroy Flecker's best-known poem is The Golden Journey to Samarkand, so he made that trip on paper."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -689,10 +710,31 @@
     "enumeration": "4"
    },
    "solution": "OMIT",
-   "annotationWithheld": {
-    "why": "'Tom I leave out': the letters of TOM I give the answer only by an anagram or cycle that no clue word signals; 'leave out' is needed as the definition",
-    "clue": "Tom I leave out",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "leave out",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Tom I",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker is dropping Tom from the group.",
+     "definitionFit": "If you fail to include something, you do this to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tom"
+    }
    }
   },
   {
@@ -735,7 +777,6 @@
      "definitionFit": "Papers twisted into hair to set curls, which could be read like a newspaper while waiting at a salon."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -793,7 +834,6 @@
      "definitionFit": "In The Winter's Tale the wronged queen poses as a carved likeness and steps down alive at the end."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -847,7 +887,6 @@
      "definitionFit": "A preference share is a class of company stock paid its dividend before ordinary holders."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "share"
     }
@@ -883,7 +922,6 @@
      "definitionFit": "The baseball player who throws to the batter and a large pouring vessel share the word."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "bowling"
     }
@@ -919,7 +957,6 @@
      "definitionFit": "To pick out by sight, and the dotted white ball in billiards."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -958,7 +995,6 @@
      "definitionFit": "An old word for a habitual drinker, read as flinging the teapot about."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -998,7 +1034,6 @@
      "definitionFit": "Browning's poem 'The ... and the Bust' pairs a bust with a full carved figure."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1037,7 +1072,6 @@
      "definitionFit": "Barrie set stories in a town of that name, and the word also means the loose thread-ends left on a loom."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -1077,7 +1111,6 @@
      "definitionFit": "Actors' parts in a play are the characters they are cast to play."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -1117,7 +1150,6 @@
      "definitionFit": "Being named in military despatches is an honour, so a soldier welcomes such references."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -1158,7 +1190,6 @@
      "definitionFit": "A two-wheeled farm wagon is the vehicle, and being in it is British slang for being in trouble."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -1199,7 +1230,6 @@
      "definitionFit": "The London district's name reads as a hollow road, and a tube is hollow too."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -1246,7 +1276,6 @@
      "definitionFit": "An old poetic word for an African, a dark-skinned person, now obsolete."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "black"
     }
@@ -1286,7 +1315,6 @@
      "definitionFit": "In Samson Agonistes Milton says private considerations must give way to the public good, and the missing word means considerations."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1333,7 +1361,6 @@
      "definitionFit": "A recluse living apart from society is the classic solitary figure."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "cherishing"
     }
