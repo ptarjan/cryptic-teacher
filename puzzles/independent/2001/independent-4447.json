@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1421,15 +1422,47 @@
    },
    "length": 5,
    "clue": {
-    "text": "Toy initially arm",
+    "text": "Toy initially concealed in arm",
     "enumeration": "5"
    },
    "solution": "RIFLE",
-   "annotationWithheld": {
-    "why": "The clue as held is 'Toy initially arm'. 'Arm' defines RIFLE and 'Toy' suggests TRIFLE, but no word says that the T is dropped, and 'Toy initially' can only supply an unwanted T. A word seems to be missing; no scan or other print was found.",
-    "clue": "Toy initially arm",
-    "answer": "RIFLE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "arm",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "initially concealed",
+       "at": 4,
+       "note": "something concealed at its start has its first letter kept out of sight"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Toy",
+       "at": 0,
+       "gives": "TRIFLE",
+       "note": "to toy with something is to trifle with it, treating it without seriousness"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A child's plaything starts off hidden up somebody's sleeve.",
+     "walkthrough": "'Toy' reads as a plaything, but here it is a verb, as in toying with someone's affections. The limb is a weapon.",
+     "definitionFit": "An arm can be a weapon, and this one is a long-barrelled gun fired from the shoulder."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arm"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -185,9 +186,9 @@
    },
    "solution": "EMOTIONS",
    "annotationWithheld": {
-    "why": "'There's a confused noise about 8 witty remark.' ('8' is OCR for 'a'): NOISE rearranged around MOT gives the letters, but no word of the clue defines the answer",
+    "why": "The scan reads 'There's a confused noise about a witty remark.': NOISE rearranged about MOT gives the letters, but those words use up the whole clue and nothing in it defines EMOTIONS.",
     "clue": "There's a confused noise about 8 witty remark.",
-    "recheck": "the page scan is now shown"
+    "answer": "EMOTIONS"
    }
   },
   {
@@ -998,14 +999,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "But this too was not a game.",
+    "text": "But this loo was not a game.",
     "enumeration": "5"
    },
    "solution": "PETER",
-   "annotationWithheld": {
-    "why": "'But this too was not a game.' no parse found: the clue refers back to another clue's sense and nothing in it gives or defines the answer",
-    "clue": "But this too was not a game.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But this loo was not a game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But this loo was not a game",
+       "at": 0,
+       "note": "loo is an old card game; put the right name in front of those three letters and you have a massacre at Manchester in 1819"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Loo was a card game popular in the eighteenth and nineteenth centuries. The clue wants what goes before 'loo' to name a cavalry charge on a Manchester crowd in 1819.",
+     "definitionFit": "Peterloo was the 1819 killing of reform protesters in Manchester, so this word before 'loo' gives something far from a card game."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "loo"
+    }
    }
   },
   {

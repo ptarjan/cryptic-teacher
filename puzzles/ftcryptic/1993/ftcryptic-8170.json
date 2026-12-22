@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -446,14 +447,61 @@
    },
    "length": 5,
    "clue": {
-    "text": "Raised first on fifth of August",
+    "text": "F raised first on fifth of August",
     "enumeration": "5"
    },
    "solution": "GUAVA",
-   "annotationWithheld": {
-    "why": "Clue held as 'Raised first on fifth of August' after the OCR fix: the defining 'F' (fruit) printed before 'raised' is no longer in the clue, so nothing defines GUAVA; wordplay rev(A + V + AUG)",
-    "clue": "Raised first on fifth of August",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "F",
+      "at": 0,
+      "note": "the puzzle's instructions say that F stands for the same word in every clue, and that word is fruit"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "raised",
+       "at": 2,
+       "note": "in a down clue raised means lifted, so the letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "first",
+         "at": 9,
+         "gives": "A",
+         "note": "A is the first letter of the alphabet"
+        },
+        {
+         "words": "fifth",
+         "at": 18,
+         "gives": "V",
+         "note": "V is the Roman numeral for five, used here for the fifth"
+        },
+        {
+         "words": "August",
+         "at": 27,
+         "gives": "AUG"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something called F was first lifted up on a summer's day.",
+     "walkthrough": "F stands for one word throughout this puzzle, and here that word is used in its plain sense.",
+     "definitionFit": "It is a tropical fruit with pink or white flesh and many seeds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "raised"
+    }
    }
   },
   {
