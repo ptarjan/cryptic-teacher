@@ -15,8 +15,48 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-22",
+  "check": "36 entries, 64 crossings, 0 conflicts, agrees with the 32 answers the paper printed",
+  "printed": {
+   "1-across": "BENEDICTINE",
+   "2-down": "EDAM",
+   "3-down": "ETTY",
+   "4-down": "ISSUE",
+   "5-down": "TWIST",
+   "6-down": "NOISE",
+   "7-down": "CONSIGNMENT",
+   "8-down": "CANDLESTICK",
+   "9-across": "SOFA",
+   "10-across": "PARTYSPIRIT",
+   "11-across": "USED",
+   "12-down": "LEADINGLADY",
+   "13-down": "SPEEDOMETER",
+   "14-across": "SETTLED",
+   "15-down": "LEAVE",
+   "16-down": "DISRUPT",
+   "17-across": "EXPEL",
+   "18-across": "INGLE",
+   "19-across": "CLASS",
+   "19-down": "CLAIM",
+   "20-across": "DREAM",
+   "21-across": "REMIT",
+   "23-across": "NOOSE",
+   "24-across": "PANIC",
+   "25-across": "RAMPANT",
+   "26-down": "ATONE",
+   "27-down": "PEKOE",
+   "28-down": "NOTCH",
+   "30-down": "COMA",
+   "32-across": "POCKETMONEY",
+   "33-across": "DEEP",
+   "34-across": "LEVELHEADED"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +70,31 @@
     "text": "A liqueur, or an order for some",
     "enumeration": "11"
    },
-   "solution": "BENEDICTINE"
+   "solution": "BENEDICTINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A liqueur",
+      "at": 0,
+      "meaning": "a sweet herbal spirit from Normandy, in France"
+     },
+     {
+      "text": "an order for some",
+      "at": 14,
+      "meaning": "a community of monks and nuns living under one saint's rule"
+     }
+    ],
+    "explanation": {
+     "surface": "A drinker asks the bar for an after-dinner liqueur.",
+     "walkthrough": "At the bar, 'order' sounds like a request for a drink; here it is a religious order, which only some people join.",
+     "definitionFit": "The French herbal spirit shares its name with members of a monastic community, said to have invented the recipe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +108,40 @@
     "text": "Made-up cheese",
     "enumeration": "4"
    },
-   "solution": "EDAM"
+   "solution": "EDAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cheese",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 5,
+       "note": "in a down clue, up means the letters are read from the bottom to the top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Made",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cheese that has been invented or artificially concocted.",
+     "walkthrough": "'Made-up' reads as one word meaning invented; split at the hyphen, it is a word and an instruction for a down entry.",
+     "definitionFit": "This is the mild Dutch variety sold in balls coated with red wax."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 3,
@@ -58,7 +155,46 @@
     "text": "The artist who lost a letter from young Elizabeth",
     "enumeration": "4"
    },
-   "solution": "ETTY"
+   "solution": "ETTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The artist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "who lost a letter from",
+       "at": 11,
+       "note": "losing a letter means one character is dropped from the word that follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "young Elizabeth",
+       "at": 34,
+       "gives": "BETTY",
+       "note": "Betty is a pet form of Elizabeth, apt for a girl"
+      },
+      {
+       "gives": "B"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter has mislaid some correspondence sent by a girl called Elizabeth.",
+     "walkthrough": "The 'letter' is a letter of the alphabet, not one in the post. William Etty was a 19th-century English painter known for his nudes.",
+     "definitionFit": "William, a York-born painter of the 19th century, bore this surname."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 4,
@@ -72,7 +208,39 @@
     "text": "Is a girl the point in question?",
     "enumeration": "5"
    },
-   "solution": "ISSUE"
+   "solution": "ISSUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the point in question",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Is",
+       "at": 0
+      },
+      {
+       "words": "a girl",
+       "at": 3,
+       "gives": "SUE",
+       "note": "Sue is a girl's name, short for Susan"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether a girl is what the argument is about.",
+     "walkthrough": "'Is' looks like the verb that opens a question, but it supplies its own two letters.",
+     "definitionFit": "The matter being argued over or decided in a debate is what this noun names."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Is"
+    }
+   }
   },
   {
    "number": 5,
@@ -86,7 +254,30 @@
     "text": "The boy who wanted more to take a turn!",
     "enumeration": "5"
    },
-   "solution": "TWIST"
+   "solution": "TWIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The boy who wanted more",
+      "at": 0,
+      "meaning": "Oliver, the workhouse orphan in Dickens's novel, who asked for a second helping of gruel"
+     },
+     {
+      "text": "to take a turn",
+      "at": 24,
+      "meaning": "to bend or rotate, as a winding road does"
+     }
+    ],
+    "explanation": {
+     "surface": "A greedy boy is keen to have his go.",
+     "walkthrough": "The 'turn' is a bend or rotation, not a go in a game. The boy is known here by his surname.",
+     "definitionFit": "It is the surname of Dickens's hungry workhouse orphan, and also a verb for bending or winding."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 6,
@@ -100,7 +291,35 @@
     "text": "A modern menace to peace",
     "enumeration": "5"
    },
-   "solution": "NOISE"
+   "solution": "NOISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A modern menace to peace",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A modern menace to peace",
+       "at": 0,
+       "note": "peace here is peace and quiet, which traffic, aircraft and radios threaten"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some new weapon or aggressor threatens to bring about a war.",
+     "walkthrough": "In 1960 a modern menace to peace suggested the atom bomb; the peace meant is only quiet.",
+     "definitionFit": "Loud sound from engines and machines destroys quiet, the sort of peace meant here."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "peace"
+    }
+   }
   },
   {
    "number": 7,
@@ -114,7 +333,33 @@
     "text": "Goods which should be delivered",
     "enumeration": "11"
    },
-   "solution": "CONSIGNMENT"
+   "solution": "CONSIGNMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goods which should be delivered",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Goods which should be delivered",
+       "at": 0,
+       "note": "these are articles handed to a carrier to be taken to a customer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Items have been ordered and ought to reach the customer.",
+     "walkthrough": "This is close to a plain description: the goods are a batch entrusted to a carrier.",
+     "definitionFit": "A batch of merchandise sent off by carrier is due to arrive with whoever ordered it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -128,7 +373,35 @@
     "text": "It provides support for a light giver…",
     "enumeration": "11"
    },
-   "solution": "CANDLESTICK"
+   "solution": "CANDLESTICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It provides support for a light giver",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It provides support for a light giver",
+       "at": 0,
+       "note": "the giver of light is a stick of wax with a wick, and the support is physical, holding it upright"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Help is offered to someone who gives only a little.",
+     "walkthrough": "'Light giver' could be a person who donates little; it is a thing that gives light, and it needs holding up.",
+     "definitionFit": "This is a holder that keeps a burning wax taper upright, so it props up a source of illumination."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "giver"
+    }
+   }
   },
   {
    "number": 9,
@@ -142,7 +415,48 @@
     "text": "Where one may sit when one leaves the capital",
     "enumeration": "4"
    },
-   "solution": "SOFA"
+   "solution": "SOFA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where one may sit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "leaves",
+       "at": 27,
+       "note": "leaving means going away, so something departs from the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the capital",
+       "at": 34,
+       "gives": "SOFIA",
+       "note": "Sofia is the capital of Bulgaria"
+      },
+      {
+       "words": "one",
+       "at": 23,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller departing from London wonders where there will be a seat.",
+     "walkthrough": "The two uses of 'one' differ: the first is a person sitting down, the second is a numeral.",
+     "definitionFit": "A couch is a piece of furniture for sitting on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leaves"
+    }
+   }
   },
   {
    "number": 10,
@@ -162,7 +476,31 @@
      }
     ]
    },
-   "solution": "PARTYSPIRIT"
+   "solution": "PARTYSPIRIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The social mood",
+      "at": 0,
+      "meaning": "the cheerful frame of mind of people enjoying a celebration"
+     },
+     {
+      "text": "that inspires both sides of the House",
+      "at": 16,
+      "meaning": "the loyalty to their own political group that moves MPs, on the Government and Opposition benches alike"
+     }
+    ],
+    "explanation": {
+     "surface": "Members on both sides of Parliament are cheered by the prevailing public mood.",
+     "walkthrough": "The House is the House of Commons, where rival groups of MPs sit facing each other.",
+     "definitionFit": "One sense is the festive feeling at a celebration; the other is loyalty to a political group, which drives MPs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "social"
+    }
+   }
   },
   {
    "number": 11,
@@ -176,7 +514,48 @@
     "text": "Not new employment to many",
     "enumeration": "4"
    },
-   "solution": "USED"
+   "solution": "USED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not new",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 19,
+       "note": "one thing added to another is attached to it, so the pieces are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "employment",
+       "at": 8,
+       "gives": "USE",
+       "note": "use is the employment of something for a purpose"
+      },
+      {
+       "words": "many",
+       "at": 22,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500, a large number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The same old kind of job is familiar to plenty of people.",
+     "walkthrough": "'New employment' reads as a fresh job; the definition stops after 'new'.",
+     "definitionFit": "Something second-hand has already had an owner, so it is no longer new."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "employment"
+    }
+   }
   },
   {
    "number": 12,
@@ -196,7 +575,31 @@
      }
     ]
    },
-   "solution": "LEADINGLADY"
+   "solution": "LEADINGLADY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "she may have a lot to do in the theatre",
+      "at": 6,
+      "meaning": "the actress in the principal role has the most lines and scenes"
+     },
+     {
+      "text": "have a light job in the cinema",
+      "at": 49,
+      "meaning": "an usherette showed people to their seats with a torch, so her work involved a light"
+     }
+    ],
+    "explanation": {
+     "surface": "A busy stage actress takes an undemanding job at a cinema.",
+     "walkthrough": "'Light job' suggests easy work, but the light is a torch: cinema usherettes used one while guiding people to their seats in the dark.",
+     "definitionFit": "The star actress has the biggest part, while an usherette is a woman who guides filmgoers by torchlight."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "light"
+    }
+   }
   },
   {
    "number": 13,
@@ -207,10 +610,37 @@
    },
    "length": 11,
    "clue": {
-    "text": "In. some areas it should indicate 30 or under",
+    "text": "In some areas it should indicate 30 or under",
     "enumeration": "11"
    },
-   "solution": "SPEEDOMETER"
+   "solution": "SPEEDOMETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In some areas it should indicate 30 or under",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In some areas it should indicate 30 or under",
+       "at": 0,
+       "note": "the figure is miles an hour, the usual limit on British roads in built-up areas"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In certain regions something ought to show a temperature or an age no higher than thirty.",
+     "walkthrough": "The figure could be a temperature or an age; it is 30 miles an hour, Britain's limit in built-up areas.",
+     "definitionFit": "The dashboard dial showing how fast a car goes ought to read no more than the legal limit in towns."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "areas"
+    }
+   }
   },
   {
    "number": 14,
@@ -224,7 +654,49 @@
     "text": "The Bench takes a penny and all's decided",
     "enumeration": "7"
    },
-   "solution": "SETTLED"
+   "solution": "SETTLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "all's decided",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 10,
+       "note": "taking something on means having it added, so the next piece is attached"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The Bench",
+       "at": 0,
+       "gives": "SETTLE",
+       "note": "a settle is a long wooden bench with a high back"
+      },
+      {
+       "words": "a penny",
+       "at": 16,
+       "gives": "D",
+       "note": "D is the abbreviation for an old penny, from the Latin denarius"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The magistrates accept a tiny bribe and the case is over.",
+     "walkthrough": "'The Bench' suggests magistrates in court; it is an old piece of furniture. The old British penny was written 'd'.",
+     "definitionFit": "When a dispute is resolved or an arrangement fixed, everything has been decided."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bench"
+    }
+   }
   },
   {
    "number": 14,
@@ -237,6 +709,58 @@
    "clue": {
     "text": "A doctor has broken rules about sleep",
     "enumeration": "7"
+   },
+   "solution": "SLUMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sleep",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 26,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 13,
+         "note": "something broken is in pieces, so the letters no longer keep their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rules",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "words": "A doctor",
+       "at": 0,
+       "gives": "MB",
+       "note": "MB is Bachelor of Medicine, a doctor's degree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A physician has ignored the regulations on getting enough rest.",
+     "walkthrough": "'Rules about sleep' reads as one phrase, but 'about' does not mean concerning here.",
+     "definitionFit": "To be in a peaceful doze is to be asleep."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -251,7 +775,35 @@
     "text": "There's no authorisation for taking the French variety",
     "enumeration": "5"
    },
-   "solution": "LEAVE"
+   "solution": "LEAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There's no authorisation for taking the French variety",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There's no authorisation for taking the French variety",
+       "at": 0,
+       "note": "going absent without permission is commonly named after the French"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A certain type of thing from France may not be taken without a permit.",
+     "walkthrough": "The idiom for slipping away without permission puts 'French' in front of this word. The word alone means permission, which is just what the French sort lacks.",
+     "definitionFit": "Time off normally needs permission, but the kind called French is taken without asking."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "variety"
+    }
+   }
   },
   {
    "number": 16,
@@ -265,7 +817,30 @@
     "text": "Shatter and put the base out of order",
     "enumeration": "7"
    },
-   "solution": "DISRUPT"
+   "solution": "DISRUPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shatter",
+      "at": 0,
+      "meaning": "to break something apart"
+     },
+     {
+      "text": "put the base out of order",
+      "at": 12,
+      "meaning": "to throw the working of a place, such as a military station, into confusion"
+     }
+    ],
+    "explanation": {
+     "surface": "Attackers smash up a military base and leave it unusable.",
+     "walkthrough": "'Out of order' looks like an anagram signal, but no fodder here gives the answer; it describes the confusion caused.",
+     "definitionFit": "Both senses are of breaking up: splitting a thing apart, or throwing an operation into disarray."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 17,
@@ -279,7 +854,34 @@
     "text": "Turn out but not equipage",
     "enumeration": "5"
    },
-   "solution": "EXPEL"
+   "solution": "EXPEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turn out but not equipage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Turn out but not equipage",
+       "at": 0,
+       "note": "a turn-out can be a carriage with its horses, so the clue rules that sense out and leaves the verb"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is told to appear, but without a carriage and horses.",
+     "walkthrough": "As a noun, a turn-out is an equipage, meaning a carriage with its horses and servants. The clue excludes that and wants the verb.",
+     "definitionFit": "To throw somebody out of a school or club is to turn them out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Turn"
+    }
+   }
   },
   {
    "number": 18,
@@ -293,7 +895,49 @@
     "text": "Fire in a leg break",
     "enumeration": "5"
    },
-   "solution": "INGLE"
+   "solution": "INGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fire",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 5
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "break",
+         "at": 14,
+         "note": "breaking something up puts its parts out of order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "leg",
+         "at": 10
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fire breaks out in the middle of a leg break at cricket.",
+     "walkthrough": "A leg break is a cricket delivery that turns after bouncing; here the two words do separate jobs.",
+     "definitionFit": "An old, chiefly Scottish word for a blaze burning in a hearth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "break"
+    }
+   }
   },
   {
    "number": 19,
@@ -307,7 +951,48 @@
     "text": "Many a girl joins this set",
     "enumeration": "5"
    },
-   "solution": "CLASS"
+   "solution": "CLASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this set",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "joins",
+       "at": 12,
+       "note": "joining means being connected, so the pieces are attached to each other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Many",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the Roman numeral for 100, a large number"
+      },
+      {
+       "words": "a girl",
+       "at": 5,
+       "gives": "LASS",
+       "note": "lass is a word for a girl, common in Scotland and northern England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Plenty of girls become members of a fashionable crowd.",
+     "walkthrough": "'Many a girl' reads as one phrase meaning lots of girls, but each half gives its own piece.",
+     "definitionFit": "A group of pupils taught together, or a social group, is a set."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Many"
+    }
+   }
   },
   {
    "number": 19,
@@ -321,7 +1006,41 @@
     "text": "Think of a number, halve it and the object is right!",
     "enumeration": "5"
    },
-   "solution": "CLAIM"
+   "solution": "CLAIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "right",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Think of a number, halve it",
+       "at": 0,
+       "gives": "CL",
+       "note": "take 300 as the number; half of it is 150, which is CL in Roman numerals"
+      },
+      {
+       "words": "the object",
+       "at": 32,
+       "gives": "AIM",
+       "note": "an aim is an object in the sense of a goal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody performs a number trick and the thing it produces is correct.",
+     "walkthrough": "The clue never says which number to think of: the crossing letters settle that it is 300. 'Right' is a noun here, not 'correct'.",
+     "definitionFit": "To have an entitlement to something, such as land or a title, is to have a right to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 20,
@@ -335,7 +1054,60 @@
     "text": "A vision which changes colour by morning",
     "enumeration": "5"
    },
-   "solution": "DREAM"
+   "solution": "DREAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A vision",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 30,
+       "note": "by means next to, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "changes",
+         "at": 15,
+         "note": "changing means altering, so the letters are put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "colour",
+         "at": 23,
+         "gives": "RED",
+         "note": "red is a colour"
+        }
+       ]
+      },
+      {
+       "words": "morning",
+       "at": 33,
+       "gives": "AM",
+       "note": "AM marks the hours before noon, from the Latin ante meridiem"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something seen in the night takes on a new shade at dawn.",
+     "walkthrough": "The clue does not name the colour whose letters are rearranged, so the crossing letters help here.",
+     "definitionFit": "Images seen in sleep are a vision of a kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "changes"
+    }
+   }
   },
   {
    "number": 21,
@@ -349,7 +1121,60 @@
     "text": "Defer the old-timer's return, no longer old",
     "enumeration": "5"
    },
-   "solution": "REMIT"
+   "solution": "REMIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Defer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "return",
+       "at": 22,
+       "note": "a return is a journey back, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "no longer",
+         "at": 30,
+         "note": "no longer means that something has gone, so it is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "old-timer's",
+         "at": 10,
+         "gives": "OLDTIMER",
+         "note": "old-timer supplies its own letters, without the possessive ending"
+        },
+        {
+         "words": "old",
+         "at": 40,
+         "gives": "OLD",
+         "note": "this is the word itself, to be struck out"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Postpone the veteran's comeback, now that he has been rejuvenated.",
+     "walkthrough": "The veteran is only a source of letters: 'no longer old' says which part of 'old-timer' to lose.",
+     "definitionFit": "To put a matter off or send it back for later consideration is an older, formal sense of this verb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "old-timer's"
+    }
+   }
   },
   {
    "number": 22,
@@ -362,6 +1187,41 @@
    "clue": {
     "text": "A pair suitable to toss the caber?",
     "enumeration": "5"
+   },
+   "solution": "BRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A pair",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "suitable to toss",
+       "at": 7,
+       "note": "tossing throws things about, so the letters land in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "caber",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two strong men look right for a Highland Games event.",
+     "walkthrough": "Tossing the caber, a heavy tree trunk, is a Scottish Highland Games event; here it is only the word that gets thrown about.",
+     "definitionFit": "Two game birds, such as pheasants or grouse, are counted as this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "toss"
+    }
    }
   },
   {
@@ -376,7 +1236,48 @@
     "text": "A feature taking in a ring or loop",
     "enumeration": "5"
    },
-   "solution": "NOOSE"
+   "solution": "NOOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "loop",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taking in",
+       "at": 10,
+       "note": "taking something in means admitting it, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A feature",
+       "at": 0,
+       "gives": "NOSE",
+       "note": "a nose is a feature of the face"
+      },
+      {
+       "words": "a ring",
+       "at": 20,
+       "gives": "O",
+       "note": "the letter O is shaped like a ring"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some design feature includes a circle or a loop.",
+     "walkthrough": "'Ring or loop' reads as a pair of synonyms, but the first is part of the wordplay and the second is the definition.",
+     "definitionFit": "A rope tied with a running knot forms one of these, as in a lasso."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "feature"
+    }
+   }
   },
   {
    "number": 24,
@@ -390,7 +1291,40 @@
     "text": "In this ship an iceberg causes alarm",
     "enumeration": "5"
    },
-   "solution": "PANIC"
+   "solution": "PANIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "alarm",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In this",
+       "at": 0,
+       "note": "in this means the letters are to be found within the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ship an iceberg",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Passengers on a liner are terrified when an iceberg appears.",
+     "walkthrough": "The picture recalls the Titanic, but the ship and the iceberg only supply a run of letters.",
+     "definitionFit": "Sudden fright that spreads through a crowd is a form of alarm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "In"
+    }
+   }
   },
   {
    "number": 25,
@@ -404,7 +1338,47 @@
     "text": "Painter, politician, and worker, all fierce!",
     "enumeration": "7"
    },
-   "solution": "RAMPANT"
+   "solution": "RAMPANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "all fierce",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Painter",
+       "at": 0,
+       "gives": "RA",
+       "note": "RA is the abbreviation for Royal Academician, a member of Britain's Royal Academy of Arts"
+      },
+      {
+       "words": "politician",
+       "at": 9,
+       "gives": "MP",
+       "note": "MP is the abbreviation for Member of Parliament"
+      },
+      {
+       "words": "worker",
+       "at": 25,
+       "gives": "ANT",
+       "note": "an ant is a worker insect"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist, a statesman and a labourer are all in a savage mood.",
+     "walkthrough": "The list reads as three angry people, with 'all fierce' describing them; it is the definition of the whole word.",
+     "definitionFit": "A beast rearing up in fury, like the lion on a coat of arms, is wild and violent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "worker"
+    }
+   }
   },
   {
    "number": 26,
@@ -418,7 +1392,35 @@
     "text": "Agreed to make amends?",
     "enumeration": "5"
    },
-   "solution": "ATONE"
+   "solution": "ATONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make amends",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "AT ONE",
+     "parts": [
+      {
+       "words": "Agreed to",
+       "at": 0,
+       "note": "people who have agreed are united in opinion, which a two-word phrase says"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has consented to put right a wrong.",
+     "walkthrough": "'Agreed to make' runs together as consent to do something. Split the answer in two and it describes people in harmony.",
+     "definitionFit": "To do something to compensate for a sin or wrong is what this verb means."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Agreed"
+    }
+   }
   },
   {
    "number": 27,
@@ -432,7 +1434,35 @@
     "text": "The kind of tea which packs a knock-out",
     "enumeration": "5"
    },
-   "solution": "PEKOE"
+   "solution": "PEKOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The kind of tea which packs a knock-out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The kind of tea which packs a knock-out",
+       "at": 0,
+       "note": "a boxing knock-out is a KO, and this tea has those two letters packed in its name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cup of tea is strong enough to lay out a boxer.",
+     "walkthrough": "'Packs a knock-out' is literal: the boxing abbreviation KO sits inside the name. The letters round it get no wordplay of their own.",
+     "definitionFit": "It is a high-quality black variety made from young leaves, and its name contains the boxing abbreviation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "packs"
+    }
+   }
   },
   {
    "number": 28,
@@ -446,7 +1476,40 @@
     "text": "Not a great honour for Nick, surely",
     "enumeration": "5"
    },
-   "solution": "NOTCH"
+   "solution": "NOTCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nick, surely",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Not",
+       "at": 0
+      },
+      {
+       "words": "a great honour",
+       "at": 4,
+       "gives": "CH",
+       "note": "CH is the abbreviation for Companion of Honour, a high British award"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Nick has received a rather minor award.",
+     "walkthrough": "Nick with a capital looks like a man's name; it is a small cut. The Order of the Companions of Honour is a select British award.",
+     "definitionFit": "A small V-shaped cut in an edge is a nick."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Nick"
+    }
+   }
   },
   {
    "number": 29,
@@ -459,6 +1522,48 @@
    "clue": {
     "text": "The shelter is to the south, but quite useless",
     "enumeration": "4"
+   },
+   "solution": "LEES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quite useless",
+      "at": 33,
+      "note": "the clue describes the thing by its quality, though the answer is a noun: worthless leftovers"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is to the",
+       "at": 12,
+       "note": "being to something means standing next to it, so the pieces are placed side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The shelter",
+       "at": 0,
+       "gives": "LEE",
+       "note": "the lee is the side sheltered from the wind"
+      },
+      {
+       "words": "south",
+       "at": 22,
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A refuge lies to the south, but it is no good to anyone.",
+     "walkthrough": "The definition is loose, an adjective describing a noun: this is what remains at the bottom of a wine cask, fit only to throw away.",
+     "definitionFit": "The dregs left at the bottom of a barrel of wine are of no use to a drinker."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shelter"
+    }
    }
   },
   {
@@ -473,7 +1578,60 @@
     "text": "Almost come to a finish? True enough of this state",
     "enumeration": "4"
    },
-   "solution": "COMA"
+   "solution": "COMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "True enough of this state",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "finish",
+       "at": 17,
+       "note": "a finish is an ending, so what is named here goes last"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Almost",
+         "at": 0,
+         "note": "almost means not quite all, so the word stops short of its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "come",
+         "at": 7
+        },
+        {
+         "gives": "E",
+         "note": "this is the final letter, which is lost"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is nearly at the end of a task, or so it is said.",
+     "walkthrough": "'True enough' comments on the first part: a person in this state has almost come to a finish, meaning death.",
+     "definitionFit": "Deep unconsciousness is a condition in which a person is close to the end of life."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "finish"
+    }
+   }
   },
   {
    "number": 31,
@@ -486,6 +1644,40 @@
    "clue": {
     "text": "A cup-bearer in the beer-parlour",
     "enumeration": "4"
+   },
+   "solution": "HEBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A cup-bearer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in means that the letters lie within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the beer-parlour",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bartender carries drinks round a pub.",
+     "walkthrough": "The pub setting suggests a barmaid; the one wanted served nectar to the gods of Olympus.",
+     "definitionFit": "The Greek goddess of youth poured nectar for the gods on Olympus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cup-bearer"
+    }
    }
   },
   {
@@ -506,7 +1698,40 @@
      }
     ]
    },
-   "solution": "POCKETMONEY"
+   "solution": "POCKETMONEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "occasional expenses",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Put away",
+       "at": 0,
+       "gives": "POCKET",
+       "note": "to pocket something is to put it away on one's person"
+      },
+      {
+       "words": "the cash",
+       "at": 9,
+       "gives": "MONEY",
+       "note": "money is cash"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone saves up to cover the odd bill.",
+     "walkthrough": "The whole clue also reads as a fair description, since this is cash kept handy for small spending.",
+     "definitionFit": "A small sum carried or allowed for minor spending covers these odd costs."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 33,
@@ -520,7 +1745,35 @@
     "text": "Mainly hard to fathom?",
     "enumeration": "4"
    },
-   "solution": "DEEP"
+   "solution": "DEEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mainly hard to fathom",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mainly hard to fathom",
+       "at": 0,
+       "note": "the main is the open sea, and to fathom is to measure how far down water goes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is, for the most part, difficult to understand.",
+     "walkthrough": "'Mainly' hints at the main, an old word for the sea; a fathom is six feet, used for measuring water. Both words have a nautical second meaning.",
+     "definitionFit": "A profound idea is hard to understand, and the ocean is hard to plumb, being so far to the bottom."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Mainly"
+    }
+   }
   },
   {
    "number": 34,
@@ -540,7 +1793,35 @@
      }
     ]
    },
-   "solution": "LEVELHEADED"
+   "solution": "LEVELHEADED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Descriptive of a well-balanced person, and even he makes the most of it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Descriptive of a well-balanced person, and even he makes the most of it",
+       "at": 0,
+       "note": "a synonym of 'even' followed by 'he' supplies seven of the eleven letters, the most of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sensible, steady person takes full advantage of life.",
+     "walkthrough": "'Makes the most of it' is literal: a synonym of 'even', then 'he', makes most of the word but not all. The last four letters get no wordplay.",
+     "definitionFit": "Someone calm and sensible keeps their judgment steady, as if the skull were perfectly horizontal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "even"
+    }
+   }
   }
  ]
 }
