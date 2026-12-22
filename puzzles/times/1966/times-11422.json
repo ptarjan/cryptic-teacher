@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -848,11 +849,42 @@
     "enumeration": "8"
    },
    "solution": "ADJOINED",
-   "annotationWithheld": {
-    "why": "Scan prints 'Ned, Jo and Ida were neighbours' exactly as held: NED, JO and IDA are the anagram fodder and 'were neighbours' the definition, so no clue word signals the anagram.",
-    "clue": "Ned, Jo and Ida were neighbours",
-    "answer": "ADJOINED",
-    "recheck": "Anagrams with no signal word are now accepted for this source and year: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "were neighbours",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Ned",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      },
+      {
+       "words": "Jo",
+       "at": 5,
+       "note": "the second of three names whose letters are pooled"
+      },
+      {
+       "words": "Ida",
+       "at": 12,
+       "note": "the last of three names whose letters are pooled"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Three people lived next door to one another.",
+     "walkthrough": "The word 'and' only joins the list of names; it supplies no letters.",
+     "definitionFit": "Properties that shared a boundary lay next to each other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "neighbours"
+    }
    }
   },
   {
