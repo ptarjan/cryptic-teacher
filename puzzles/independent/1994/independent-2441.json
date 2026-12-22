@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -83,7 +84,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Good player gets trophy given S by old King Edward?",
+    "text": "Good player gets trophy given by old King Edward?",
     "enumeration": "4-6",
     "separators": [
      {
@@ -93,10 +94,63 @@
     ]
    },
    "solution": "SEEDPOTATO",
-   "annotationWithheld": {
-    "why": "Held as 'Good player gets trophy given S by old King Edward?': SEED + POT gives SEEDPOT, but nothing in 'given S by old' gives ATO; the clue looks garbled by OCR and no print was found",
-    "clue": "Good player gets trophy given S by old King Edward?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "King Edward?",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 12,
+       "note": "getting something means having it added on, so another piece is joined"
+      },
+      {
+       "text": "given",
+       "at": 24,
+       "note": "something given is handed over, so more is added after what came before"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Good player",
+       "at": 0,
+       "gives": "SEED",
+       "note": "a seed is a player ranked among the best in a tournament draw"
+      },
+      {
+       "words": "trophy",
+       "at": 17,
+       "gives": "POT",
+       "note": "a pot is informal for a cup won as a prize"
+      },
+      {
+       "words": "by",
+       "at": 30,
+       "gives": "AT",
+       "note": "by can mean at, as in by the door"
+      },
+      {
+       "words": "old",
+       "at": 33,
+       "gives": "O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A former monarch presents a cup to a tennis champion.",
+     "walkthrough": "'Old King Edward' looks like a dead monarch, but 'old' belongs to the wordplay. King Edward is a British variety of potato.",
+     "definitionFit": "King Edward is a variety of spud, and one kept for planting would be an example; the question mark flags the example."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "King"
+    }
    }
   },
   {
