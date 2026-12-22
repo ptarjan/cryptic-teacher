@@ -31,14 +31,19 @@
  "solutions": {
   "origin": "model",
   "model": "opus",
-  "date": "2026-12-05",
-  "check": "32 entries, 86 crossings, 0 conflicts, 20-across left blank (its definition is mid-clue)",
-  "partial": [
-   "20-across"
-  ]
+  "date": "2026-12-22",
+  "check": "32 entries, 86 crossings, 0 conflicts",
+  "looked": {
+   "26-down": {
+    "answer": "MULE",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -105,14 +110,45 @@
    },
    "length": 5,
    "clue": {
-    "text": "Series of clues transmitted",
+    "text": "Series of clues transmitted in speech",
     "enumeration": "5"
    },
    "solution": "SCENT",
-   "annotationWithheld": {
-    "why": "Clue held as 'Series of clues transmitted': the answer sounds like SENT (transmitted), but no word says it is heard, so the clue appears to be cut short.",
-    "clue": "Series of clues transmitted",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Series of clues",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SCENT",
+     "indicators": [
+      {
+       "text": "in speech",
+       "at": 28,
+       "note": "in speech means spoken, so go by how a word sounds and not by how it is written"
+      }
+     ],
+     "parts": [
+      {
+       "words": "transmitted",
+       "at": 16,
+       "gives": "SENT",
+       "note": "transmitted means sent, as a signal or message is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone broadcasts a set of hints during a talk.",
+     "walkthrough": "'Clues' looks like crossword clues; think of a bloodhound or a detective following a trail.",
+     "definitionFit": "Detectives or hounds follow a trail of traces left behind, and that trail goes by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clues"
+    }
    }
   },
   {
@@ -205,9 +241,46 @@
     "enumeration": "4"
    },
    "solution": "ONCE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Former weight, not universal with middle removed': 'with middle removed' belongs to 17-across and has no job here; OUNCE less U already gives the answer.",
-    "clue": "Former weight, not universal with middle removed"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Former",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not",
+       "at": 15,
+       "note": "not rules something out, so a piece has to be left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "weight",
+       "at": 7,
+       "gives": "OUNCE",
+       "note": "an ounce is a unit of weight, a sixteenth of a pound"
+      },
+      {
+       "words": "universal",
+       "at": 19,
+       "gives": "U",
+       "note": "U is the abbreviation for universal, as in the British film certificate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old unit of measurement was never adopted worldwide.",
+     "walkthrough": "'Former weight' looks like one phrase, an obsolete measure; split it, because the weight is still in use in some countries.",
+     "definitionFit": "Both can describe what used to be, as in 'the former champion' and 'the then or sometime champion'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Former"
+    }
    }
   },
   {
@@ -594,14 +667,94 @@
    },
    "length": 12,
    "clue": {
-    "text": "Composer mostly in",
+    "text": "Composer mostly in repose, certainly lacking energy to be absorbed in worldly affairs",
     "enumeration": "12"
    },
    "solution": "CARNALMINDED",
-   "annotationWithheld": {
-    "why": "Clue held as 'Composer mostly in': cut short. The definition and the wordplay after ARN(e) are missing; some of it seems to be printed inside 28-across.",
-    "clue": "Composer mostly in",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "absorbed in worldly affairs",
+      "at": 58
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 16,
+         "note": "in places one piece within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "repose",
+         "at": 19,
+         "gives": "CALM",
+         "note": "repose is a state of calm"
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "mostly",
+           "at": 9,
+           "note": "mostly means not completely, so a word stops one letter short"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Composer",
+           "at": 0,
+           "gives": "ARNE",
+           "note": "Thomas Arne was the 18th-century English composer of 'Rule, Britannia!'"
+          },
+          {
+           "gives": "E"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "lacking",
+         "at": 37,
+         "note": "lacking means being without, so something is missing from a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "certainly",
+         "at": 27,
+         "gives": "INDEED",
+         "note": "certainly means indeed, as in 'yes, indeed'"
+        },
+        {
+         "words": "energy",
+         "at": 45,
+         "gives": "E",
+         "note": "E is the physics symbol for energy"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician lounges about, too listless to get involved with everyday business.",
+     "walkthrough": "Thomas Arne wrote 'Rule, Britannia!'. 'Absorbed in' looks like an instruction to put one piece inside another, but it belongs to the definition.",
+     "definitionFit": "Someone whose thoughts are on the flesh and earthly concerns, not the spirit, is taken up with worldly things."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "absorbed"
+    }
    }
   },
   {
@@ -617,10 +770,78 @@
     "enumeration": "7"
    },
    "solution": "EXACTLY",
-   "annotationWithheld": {
-    "why": "Clue held as 'Just soft earth around outside court, unknown quantity': text from a neighbouring clue is mixed in, and 'soft earth around' and 'quantity' have no sound part in building the answer.",
-    "clue": "Just soft earth around outside court, unknown quantity",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "outside",
+         "at": 23,
+         "note": "outside says that one part surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "around",
+           "at": 16,
+           "note": "around can mean turned about, so the letters it governs run backwards"
+          }
+         ],
+         "parts": [
+          {
+           "op": "charade",
+           "parts": [
+            {
+             "words": "soft",
+             "at": 5,
+             "gives": "LAX",
+             "note": "soft can mean lax, as in being soft on crime"
+            },
+            {
+             "words": "earth",
+             "at": 10,
+             "gives": "E"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "words": "court",
+         "at": 31,
+         "gives": "CT"
+        }
+       ]
+      },
+      {
+       "words": "unknown quantity",
+       "at": 38,
+       "gives": "Y",
+       "note": "y is a standard algebraic symbol for an unknown quantity"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Loose soil of uncertain amount lies about the edge of a tennis court.",
+     "walkthrough": "'Soft earth' looks like clay or peat, but the two words are separate pieces, and one 'around' turns both of them.",
+     "definitionFit": "'Just' here is precisely, as in 'that is just what I wanted'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Just"
+    }
    }
   },
   {
@@ -996,10 +1217,51 @@
     "enumeration": "7"
    },
    "solution": "SPATULA",
-   "annotationWithheld": {
-    "why": "Clue held as 'Quarrel over chip in spoon': SPAT is the quarrel, but nothing in 'over chip in' soundly gives the remaining ULA, and text in this puzzle's clues is mixed up.",
-    "clue": "Quarrel over chip in spoon",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "spoon",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Quarrel",
+       "at": 0,
+       "gives": "SPAT",
+       "note": "a spat is a petty quarrel"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "over",
+         "at": 8,
+         "note": "over can mean turned over, so what it governs is written the other way round"
+        }
+       ],
+       "parts": [
+        {
+         "words": "chip",
+         "at": 13,
+         "gives": "ALU",
+         "note": "ALU stands for arithmetic logic unit, a computing circuit made as a chip or as part of one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two diners fall out about a piece of fried potato on the cutlery.",
+     "walkthrough": "The chip is electronic, not potato: an arithmetic logic unit does a computer's sums, and it has been sold as a chip in its own right.",
+     "definitionFit": "It is a broad, flat-bladed utensil, and the word has also been used for a spoon-shaped tool."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "chip"
+    }
    }
   },
   {
@@ -1090,9 +1352,61 @@
     "text": "Playing part, guy securing gold in intense discomfort",
     "enumeration": "9"
    },
-   "annotationWithheld": {
-    "why": "Clue held as 'Playing part, guy securing gold in intense orthodox doctor': the anagram of PART GUY round OR gives the answer, but the definition is cut off after 'intense' and the end belongs to 5-down.",
-    "clue": "Playing part, guy securing gold in intense orthodox doctor"
+   "solution": "PURGATORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "intense discomfort",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "securing",
+       "at": 18,
+       "note": "securing means holding fast, so one piece is held inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Playing",
+         "at": 0,
+         "note": "playing suggests moving about freely, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "part",
+         "at": 8
+        },
+        {
+         "words": "guy",
+         "at": 14
+        }
+       ]
+      },
+      {
+       "words": "gold",
+       "at": 27,
+       "gives": "OR",
+       "note": "or is the heraldic word for gold"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor who wins a gold medal does so in great pain.",
+     "walkthrough": "'Playing part' suggests an actor, but 'playing' works on both of the words that follow it.",
+     "definitionFit": "By extension from the place where souls suffer before heaven, it is any state of misery or torment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Playing"
+    }
    }
   },
   {
@@ -1108,9 +1422,46 @@
     "enumeration": "4"
    },
    "solution": "ALOO",
-   "annotationWithheld": {
-    "why": "Clue held as 'Potato withdrawn fishing boat, large without force': 'fishing boat, large' belongs to 6-down and has no job here; 'Potato withdrawn without force' would be ALOOF less F.",
-    "clue": "Potato withdrawn fishing boat, large without force"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Potato",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 17,
+       "note": "without means lacking, so something is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "withdrawn",
+       "at": 7,
+       "gives": "ALOOF",
+       "note": "withdrawn means aloof, keeping apart from other people"
+      },
+      {
+       "words": "force",
+       "at": 25,
+       "gives": "F",
+       "note": "F is the physics symbol for force"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gently takes a potato off the table.",
+     "walkthrough": "'Withdrawn' looks like a verb about taking the potato away; it is an adjective for a distant, unsociable person.",
+     "definitionFit": "It is the Hindi and Urdu word for the vegetable, familiar from Indian restaurant menus, as in the dish with gobi (cauliflower)."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "withdrawn"
+    }
    }
   },
   {
@@ -1228,9 +1579,54 @@
     "enumeration": "6"
    },
    "solution": "TANACH",
-   "annotationWithheld": {
-    "why": "Clue held as 'Impression about of course giving up time for holy books': NATCH less T gives NACH, but 'Impression about' does not soundly give the remaining TA, and text in this puzzle's clues is mixed up.",
-    "clue": "Impression about of course giving up time for holy books"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "holy books",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Volunteers",
+       "at": 0,
+       "gives": "TA",
+       "note": "the TA was the Territorial Army, Britain's volunteer reserve force"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "giving up",
+         "at": 21,
+         "note": "giving up means parting with something, so a letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "of course",
+         "at": 11,
+         "gives": "NATCH",
+         "note": "natch is slang for naturally, or of course"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Helpers on a training course sacrifice their spare hours to study scripture.",
+     "walkthrough": "'Volunteers of course' looks like people on a course, but 'of course' is a phrase by itself, meaning naturally. The TA was Britain's part-time volunteer army.",
+     "definitionFit": "It is the Hebrew Bible, the Jewish scriptures made up of the Law, the Prophets and the Writings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "course"
+    }
    }
   },
   {
@@ -1403,9 +1799,62 @@
     "enumeration": "12"
    },
    "solution": "LEPIDOMELANE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Black mineral in pile repose, certainly lacking untidily building beside energy to be absorbed in road': 'repose, certainly lacking' and 'energy to be absorbed in' belong to 10-across and have no job here.",
-    "clue": "Black mineral in pile repose, certainly lacking untidily building beside energy to be absorbed in road"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Black mineral",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "beside",
+       "at": 40,
+       "note": "beside means next to, so two pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "untidily",
+         "at": 22,
+         "note": "untidily means in a disordered way, so the letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pile",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "words": "building",
+       "at": 31,
+       "gives": "DOME",
+       "note": "a dome can be a whole building, such as a stadium with a rounded roof"
+      },
+      {
+       "words": "road",
+       "at": 47,
+       "gives": "LANE",
+       "note": "a lane is a narrow road"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heap of coal is being stacked messily at the roadside.",
+     "walkthrough": "'Building' looks like a verb, piling something up; it is a noun. The mineral is not coal, though the picture suggests it.",
+     "definitionFit": "It is an iron-rich mica, dark in colour, whose name comes from the Greek for scale and black."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "building"
+    }
    }
   },
   {
@@ -1482,9 +1931,49 @@
     "enumeration": "7"
    },
    "solution": "GERENUK",
-   "annotationWithheld": {
-    "why": "Clue held as 'Antelope in fresh quantity green country': 'quantity' belongs to another clue and has no job here; 'fresh green country' would be an anagram of GREEN plus UK.",
-    "clue": "Antelope in fresh quantity green country"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Antelope",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "fresh",
+         "at": 12,
+         "note": "fresh means new, so the letters take on a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "green",
+         "at": 18
+        }
+       ]
+      },
+      {
+       "words": "country",
+       "at": 24,
+       "gives": "UK",
+       "note": "the UK is a country"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grazing animal stands in lush countryside.",
+     "walkthrough": "'Fresh green country' reads as one lush landscape, but 'country' is a nation, separate from the other two words.",
+     "definitionFit": "It is a long-necked gazelle of East Africa, known for standing on its hind legs to browse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "country"
+    }
    }
   }
  ]
