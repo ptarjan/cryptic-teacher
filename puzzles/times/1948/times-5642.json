@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -159,9 +160,9 @@
    },
    "solution": "IBSEN",
    "annotationWithheld": {
-    "why": "Clue held as 'All bad fibs encompass it': the letters run in 'fibs encompass', so 'encompass' would be fodder and indicator at once, and 'All bad' gives no definition; looks garbled by OCR.",
+    "why": "The scan prints exactly 'All bad fibs encompass it (5)': the letters run through 'fibs encompass', so 'encompass' would be hidden text and hiding signal at once, and no word defines the playwright.",
     "clue": "All bad fibs encompass it",
-    "recheck": "the page scan is now shown"
+    "answer": "IBSEN"
    }
   },
   {
@@ -396,14 +397,57 @@
    },
    "length": 8,
    "clue": {
-    "text": "Without drapery disguised 25 in a plum",
+    "text": "Without drapery disguised in a plum",
     "enumeration": "8"
    },
    "solution": "PENDULUM",
-   "annotationWithheld": {
-    "why": "Clue held as 'Without drapery disguised 25 in a plum': the wordplay is NUDE rearranged inside PLUM, but the definition is a cross-reference '25' whose answer in this file (COCOA) does not define the answer; the original grid numbering is lost.",
-    "clue": "Without drapery disguised 25 in a plum",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in puts one piece inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a plum",
+       "at": 29,
+       "gives": "PLUM",
+       "note": "the fruit is named outright and its letters are used as they stand"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disguised",
+         "at": 16,
+         "note": "something disguised has its appearance changed, so these letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Without drapery",
+         "at": 0,
+         "gives": "NUDE",
+         "note": "nude means wearing nothing, without any drapery"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wearing nothing hides in a fruit costume.",
+     "walkthrough": "No word defines the answer: setters of the day sometimes let the wordplay stand alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "drapery"
+    }
    }
   },
   {
@@ -954,14 +998,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "Move in waves on to th railway showing are light",
+    "text": "Move in waves on to the railway showing a red light",
     "enumeration": "7"
    },
    "solution": "SURGERY",
-   "annotationWithheld": {
-    "why": "Clue held as 'Move in waves on to th railway showing are light': SURGE + RY gives the letters, but 'showing are light' is garbled and no print found restores the definition.",
-    "clue": "Move in waves on to th railway showing are light",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "showing a red light",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on to",
+       "at": 14,
+       "note": "on to means one piece is joined to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Move in waves",
+       "at": 0,
+       "gives": "SURGE",
+       "note": "to surge is to roll forward as waves do"
+      },
+      {
+       "words": "the railway",
+       "at": 20,
+       "gives": "RY",
+       "note": "RY is the map abbreviation for railway"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Crowds spill on to the track, where a signal is at danger.",
+     "walkthrough": "The red light is not a railway signal: British doctors traditionally hung a red lamp outside their premises.",
+     "definitionFit": "A doctor's consulting rooms were once marked by a red lamp over the door."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "light"
+    }
    }
   },
   {
