@@ -22,7 +22,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -118,14 +119,56 @@
    },
    "length": 5,
    "clue": {
-    "text": "Veteran if rising after feer 12",
+    "text": "Veteran if rising after 12",
     "enumeration": "5"
    },
    "solution": "REMIT",
-   "annotationWithheld": {
-    "why": "The clue as held reads 'Veteran if rising after feer 12': 'feer' is an OCR garble of unknown words. The idea is OLD (12) + TIMER, risen to REMIT, but the missing text cannot be recovered.",
-    "clue": "Veteran if rising after feer 12",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "if rising",
+       "at": 8,
+       "note": "in a down answer, rising letters climb the column, so they are read from the bottom"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "after",
+         "at": 18,
+         "note": "the wanted part comes after another word in a longer phrase, so that other word is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Veteran",
+         "at": 0,
+         "gives": "OLDTIMER",
+         "note": "a veteran is an old-timer, someone of long experience"
+        },
+        {
+         "words": "12",
+         "at": 24,
+         "gives": "OLD",
+         "note": "the number points to the word entered at 12 across"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An experienced man is getting out of bed past noon.",
+     "walkthrough": "'12' looks like noon but it is another clue's number. Nothing here defines the word: put it upside down after that other entry and you have a veteran."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "12"
+    }
    }
   },
   {

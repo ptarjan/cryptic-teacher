@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -523,14 +524,63 @@
    },
    "length": 5,
    "clue": {
-    "text": "A cream top for the girl personal outside",
+    "text": "A cream top for the girl outside",
     "enumeration": "5"
    },
    "solution": "IVORY",
-   "annotationWithheld": {
-    "why": "Held as 'A cream top for the girl personal outside': IVY (girl) round OR fits IVORY but no clue word plainly gives OR and 'top' and 'personal' have no job; the clue looks garbled by OCR and no reprint was found.",
-    "clue": "A cream top for the girl personal outside",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A cream",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 25,
+       "note": "being outside means standing around something, so one piece wraps another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the girl",
+       "at": 16,
+       "gives": "IVY",
+       "note": "Ivy is a girl's name"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "top",
+         "at": 8,
+         "note": "to top something is to cut off its head, so a first letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "for",
+         "at": 12
+        },
+        {
+         "gives": "F"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl is offered a cream-coloured top to wear outdoors.",
+     "walkthrough": "'Top' looks like a garment, but it is a verb here, as in topping a plant: take the head off the next word.",
+     "definitionFit": "It is a creamy off-white colour, named after elephant tusks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "top"
+    }
    }
   },
   {
@@ -971,9 +1021,9 @@
    },
    "solution": "KIDNAPPED",
    "annotationWithheld": {
-    "why": "Held as 'Turning in, slept &and was abducted': NAPPED is 'slept' but nothing in 'Turning in' gives KID; the clue looks garbled by OCR and no reprint was found.",
+    "why": "Scan reads 'Turning in, slept and was abducted (9)': 'was abducted' defines it and 'slept' gives NAPPED, but nothing in 'Turning in' gives KID, so the printed clue has no sound parse.",
     "clue": "Turning in, slept &and was abducted",
-    "recheck": "the page scan is now shown"
+    "answer": "KIDNAPPED"
    }
   },
   {
