@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -207,14 +208,63 @@
    },
    "length": 8,
    "clue": {
-    "text": "On the South show a man in theatrical make-up",
+    "text": "These publications show a man in theatrical make-up",
     "enumeration": "8"
    },
    "solution": "ALMANACS",
-   "annotationWithheld": {
-    "why": "'On the South show a man in theatrical make-up' as held: no parse gives the answer from these words; the clue looks garbled or misplaced in the OCR feed",
-    "clue": "On the South show a man in theatrical make-up",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These publications",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 30,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "make-up",
+         "at": 44,
+         "note": "in a down clue, up means towards the top, so this piece is made to run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "theatrical",
+         "at": 33,
+         "gives": "SCALA",
+         "note": "La Scala is the famous opera house in Milan, and London had a Scala Theatre too"
+        }
+       ]
+      },
+      {
+       "words": "a man",
+       "at": 24,
+       "gives": "MAN",
+       "note": "the man is used as the plain word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some magazines print a picture of an actor wearing greasepaint.",
+     "walkthrough": "'Make-up' suggests greasepaint, but the hyphen is a disguise: this is a down clue, so 'up' gives a direction.",
+     "definitionFit": "They are yearly books of calendars, tides and forecasts, such as Old Moore's."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "make-up"
+    }
    }
   },
   {
@@ -1186,14 +1236,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "A bird, obviously",
+    "text": "A bird, obviously wild",
     "enumeration": "5"
    },
    "solution": "RABID",
-   "annotationWithheld": {
-    "why": "'A bird, obviously' as held: an anagram of A BIRD gives the letters, but no word defines the answer and 'obviously' is no anagram signal; the clue looks cut short",
-    "clue": "A bird, obviously",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "obviously wild",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "A bird",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some feathered creature is plainly untamed.",
+     "walkthrough": "'Wild' would do to signal a rearrangement, but it is needed in the definition, so the letters are simply given.",
+     "definitionFit": "A creature with hydrophobia is visibly furious and out of control."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bird"
+    }
    }
   },
   {
@@ -1205,14 +1277,43 @@
    },
    "length": 4,
    "clue": {
-    "text": "Led off highly words",
+    "text": "Led off highly amused",
     "enumeration": "4"
    },
    "solution": "TICK",
-   "annotationWithheld": {
-    "why": "'Led off highly words' as held: garbled in the OCR feed, no parse gives the answer",
-    "clue": "Led off highly words",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "off",
+       "at": 4,
+       "note": "off means taken away, so a piece is removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "highly amused",
+       "at": 8,
+       "gives": "TICKLED",
+       "note": "tickled, or tickled pink, means very much amused"
+      },
+      {
+       "words": "Led",
+       "at": 0,
+       "note": "the first word is used just as it is spelt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People were guided away, laughing heartily.",
+     "walkthrough": "'Led off' reads as one verb, but the two words do separate jobs. Nothing defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Led"
+    }
    }
   },
   {

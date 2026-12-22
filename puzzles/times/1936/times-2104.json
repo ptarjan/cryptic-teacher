@@ -57,7 +57,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -633,14 +634,43 @@
    },
    "length": 10,
    "clue": {
-    "text": "Put milk to rice in a sort of",
+    "text": "Put milk to rice in a sort of measure",
     "enumeration": "10"
    },
    "solution": "KILOMETRIC",
-   "annotationWithheld": {
-    "why": "'Put milk to rice in a sort of' is cut short: KILOMETRIC is an anagram of MILK TO RICE, but the word or words after 'a sort of' are missing.",
-    "clue": "Put milk to rice in a sort of",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in a sort of measure",
+      "at": 17,
+      "note": "the phrase works as an adjective, describing something reckoned in a particular unit"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Put",
+       "at": 0,
+       "note": "put can mean arranged or placed, so the letters are set out afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "milk to rice",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook making a pudding pours milk on the rice using some kind of measuring jug.",
+     "walkthrough": "'Measure' suggests a kitchen jug, but it is a measure of distance.",
+     "definitionFit": "The adjective describes distances reckoned in units of a thousand metres."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "measure"
+    }
    }
   },
   {
@@ -1084,10 +1114,31 @@
     "enumeration": "4"
    },
    "solution": "OPUS",
-   "annotationWithheld": {
-    "why": "'but this means work' starts in mid-sentence with a small letter: 'work' defines OPUS, but the start of the clue is missing.",
-    "clue": "but this means work",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "but this means work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "but this means work",
+       "at": 0,
+       "note": "the clue runs on from 22 down, where the answer is a dance: after the fun comes a Latin word for labour"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The small 'but' is as printed: this clue continues 22 down, 'To a scholar drink is a dance'. 'Means' is literal here, giving the translation of a Latin noun.",
+     "definitionFit": "The Latin noun translates as labour, and in English it is a numbered composition by a musician."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "means"
+    }
    }
   },
   {

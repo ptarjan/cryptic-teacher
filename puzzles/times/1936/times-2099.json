@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -502,14 +503,45 @@
    },
    "length": 6,
    "clue": {
-    "text": "A pig has his place telling the future in the sun",
+    "text": "A pig has his place in the sun",
     "enumeration": "6"
    },
    "solution": "SHOGUN",
-   "annotationWithheld": {
-    "why": "Clue held as 'A pig has his place telling the future in the sun': HOG in SUN gives the letters, but no word defines a Japanese military ruler and 'telling the future' appears to be OCR spill from 29-across.",
-    "clue": "A pig has his place telling the future in the sun",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "has his place in",
+       "at": 6,
+       "note": "having a place in something means sitting within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the sun",
+       "at": 23,
+       "gives": "SUN",
+       "note": "the sun is used as the plain word"
+      },
+      {
+       "words": "A pig",
+       "at": 0,
+       "gives": "HOG",
+       "note": "a hog is a farmyard pig"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A contented farm animal lies in a warm spot of its own.",
+     "walkthrough": "Nothing defines the answer, a military ruler of old Japan. 'A place in the sun' is a stock phrase for a favourable position, here taken at its word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sun"
+    }
    }
   },
   {
@@ -837,14 +869,60 @@
    },
    "length": 10,
    "clue": {
-    "text": "It is noisy to back out in",
+    "text": "It is noisy to back out in a barrow",
     "enumeration": "10"
    },
    "solution": "TUMULTUOUS",
-   "annotationWithheld": {
-    "why": "Clue held as 'It is noisy to back out in': 'noisy' defines the answer but no reading of 'to back out in' builds the letters; probably OCR garble.",
-    "clue": "It is noisy to back out in",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "noisy",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a barrow",
+       "at": 27,
+       "gives": "TUMULUS",
+       "note": "a barrow is an ancient burial mound, and archaeologists call one a tumulus"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 15,
+         "note": "back means the word it governs is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "out",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody makes a racket while manoeuvring a handcart the wrong way.",
+     "walkthrough": "The sentence runs on into the next clue printed, 24 across, which supplies 'a barrow'. That barrow is a grave mound, not a handcart.",
+     "definitionFit": "Both describe an uproar, such as the din of an excited crowd."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "barrow"
+    }
    }
   },
   {
@@ -1241,14 +1319,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "Team with a woman inside-half hound?",
+    "text": "Team with a woman inside-half",
     "enumeration": "6"
    },
    "solution": "ELEVEN",
-   "annotationWithheld": {
-    "why": "Clue held as 'Team with a woman inside-half hound?': 'Team' defines it and EVE is the woman inside, but no reading of 'half hound' gives the outer EL...N; probably OCR garble.",
-    "clue": "Team with a woman inside-half hound?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Team with a woman inside-half",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Team with a woman inside-half",
+       "at": 0,
+       "note": "a cricket or football side whose name has the first woman, Eve, inside it, and she makes up half of its letters"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Inside-half' sounds like a position on the rugby or football field. It has to be split: she is inside, and she is three letters of the six.",
+     "definitionFit": "A cricket or association football side is known by its number of players."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "inside-half"
+    }
    }
   }
  ]
