@@ -106,6 +106,11 @@ try:
     check("audit: book and paper alike", puzzle_integrity.reprints_agree("book-4", "times-4"), True)
     check("audit: two papers", puzzle_integrity.reprints_agree("times-5", "telegraph-5"), False)
     check("audit: a pair not held", puzzle_integrity.reprints_agree("book-4", "times-99"), False)
+    # A sparse checkout (check.yml) lacks the other copy's file: not judged there.
+    check("sparse: a book beside a paper not on disk", puzzle_integrity.unread_reprint("book-4", "times-99"), True)
+    check("sparse: either order", puzzle_integrity.unread_reprint("times-99", "book-4"), True)
+    check("sparse: both on disk are judged", puzzle_integrity.unread_reprint("book-4", "times-4"), False)
+    check("sparse: two papers are judged on their clues", puzzle_integrity.unread_reprint("times-5", "telegraph-99"), False)
 finally:
     puzzle_paths.PUZZLE_DIR = real_dir
     fetch_puzzle._CLUE_INDEX = None

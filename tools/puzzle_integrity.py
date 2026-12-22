@@ -2806,6 +2806,14 @@ def reprints_agree(a, b):
         return False
 
 
+def unread_reprint(a, b):
+    """Whether ids `a` and `b` are a book and a newspaper puzzle one of whose files is not on disk (the
+    burn push check's sparse checkout holds only the folders a push changed). Their answers decide
+    whether they are one print (one_puzzle), so such a pair is left to the whole-corpus run."""
+    kinds = {series_meta.parse_id(i)[0] == series_meta.BOOK_SERIES for i in (a, b)}
+    return kinds == {True, False} and None in [puzzle_paths.find(i) for i in (a, b)]
+
+
 def one_puzzle(a, b):
     """Whether held ids `a` and `b` are one puzzle printed twice, not a copy filed under a wrong id:
     reprints_agree, or a book file with no answer and no annotation beside the newspaper's own copy of
@@ -2913,6 +2921,10 @@ def audit(files, paths, today, only=None, cache_only=False):
     # twice (reprints.same_print), as a clue_index.REPRINTS row would say.
     # An unsolved book beside its newspaper copy of every answer gives way too (one_puzzle).
     pairs = [p for p in pairs if not one_puzzle(p[0], p[1])]
+    if cache_only and (unread := [p for p in pairs if unread_reprint(p[0], p[1])]):
+        print("puzzle_integrity: not on disk here, left to the whole-corpus run: "
+              + ", ".join(f"{p[0]} beside {p[1]}" for p in unread), file=sys.stderr)
+        pairs = [p for p in pairs if p not in unread]
     for a, b, k, na, nb in pairs:
         cross.append(("NEARDUP", a, f"{k} of {na} clues are the same as {b}'s ({nb}) "
                                     "— one is another's copy filed under a wrong id"))
