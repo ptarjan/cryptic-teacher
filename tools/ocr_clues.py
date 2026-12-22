@@ -5128,6 +5128,36 @@ def one_letter_off(word):
 #: The reasons suspect() gives for a name the lexicon lacks, which printed_alike(names=True) may take.
 NAME_WHYS = ("a word misread as a name", "a letter lost from a name")
 
+#: The (read, printed) swaps that make look_alikes() beyond CONFUSED's single letters: the runs a reader
+#: joins or splits ("charnber") and worn type's ONE_WAY letters, both ways ("censervative", "animesity").
+_LOOK_RUNS = _SLIP_RUNS + ONE_WAY + tuple((b, a) for a, b in ONE_WAY)
+
+
+@functools.lru_cache(maxsize=1 << 14)
+def look_alikes(word):
+    """The known words one look-alike swap from the unknown `word` (or from a hyphened half of it):
+    "centre" for "eentre", "animosity" for "animesity", "chamber" for "charnber"."""
+    out = set()
+    for low in plain(word).strip(EDGE).lower().split("-"):
+        if not low.isalpha() or len(low) < 2 or known(low):
+            continue
+        got = confused(low)
+        for a, b in _LOOK_RUNS:
+            got |= {low[:m.start()] + b + low[m.start() + len(a):] for m in re.finditer("(?=" + a + ")", low)}
+        out |= {w for w in got if w != low and known(w)}
+    return frozenset(out)
+
+
+def ocr_alone(word, seen=()):
+    """Whether OCR readings agreeing on the unknown `word` do not make it the print's own (LOOK_ALIKE): a
+    look-alike swap makes it a known word, and no line of `seen` (the vision model's own readings of the
+    clue) spells it. Readers that share a detector share its slips ("animesity", "suecinctly", "eentre");
+    the model does not. A genuine one the model spells too ("Tully", "darkie") stands; a clue where it
+    reads the known word is left to its reading."""
+    low = word.strip(EDGE).lower()
+    at = re.compile(r"(?<![a-z])" + re.escape(low) + r"(?![a-z])")
+    return bool(look_alikes(low)) and not any(at.search(plain(r).lower()) or at.search(r.lower()) for r in seen if r)
+
 
 def printed_in(text, printed):
     """`printed` (a clue's asPrinted tokens) less every token that is no token of the clue `text`, and each
@@ -5139,7 +5169,7 @@ def printed_in(text, printed):
     return list(dict.fromkeys(t for t in printed or () if t in held))
 
 
-def printed_alike(text, readings, unanimous=False, every=False, names=False):
+def printed_alike(text, readings, unanimous=False, every=False, names=False, seen=None):
     """The tokens of a voted clue `text` that suspect() would refuse, which
     the print itself spells so: each word suspect() flags as no word that at
     least two of `readings` (each reading's own text for the light, None
@@ -5158,7 +5188,11 @@ def printed_alike(text, readings, unanimous=False, every=False, names=False):
     it, the one-letter test applying only when fewer than UNANIMOUS_READINGS
     do ("Nil nisi bonum", "Mobile sitz ?", "Mens sana": not "memt" where one
     reads "meml"), and no reading prints it after a hyphen, a line end's
-    half ("Shake- speare", "Wim- bledon")."""
+    half ("Shake- speare", "Wim- bledon").
+    With `seen`, the vision model's readings of the clue (empty when it has
+    none yet), a word a look-alike swap makes a known one (ocr_alone) stands
+    in no mode unless one of them spells it. None: a reader with no model to
+    ask (the Listener's vote), judged on its readings alone."""
     own = [r for r in readings if r]
     if len(own) < (UNANIMOUS_READINGS if unanimous else 2):
         return []
@@ -5169,6 +5203,8 @@ def printed_alike(text, readings, unanimous=False, every=False, names=False):
         holds = sum(bool(re.search(r"(?<![a-z])" + re.escape(word) + r"(?![a-z])", r)) for r in low)
         # A mark the print sets inside a word ("(under)world", "kissin'-cousin": marked_word) stands as a
         # word no lexicon has does: the readings must hold it so.
+        if seen is not None and ocr_alone(word, seen):
+            continue
         if names and why in NAME_WHYS:
             # An unlisted name every OCR reading (UNANIMOUS_READINGS at least) spells alike, no one letter's
             # change making a known word (not "Tonstant" for "Constant"): the print's own.

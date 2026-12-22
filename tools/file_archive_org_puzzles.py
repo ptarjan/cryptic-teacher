@@ -18186,7 +18186,7 @@ def garbled_readers(cols, lid):
     return out
 
 
-def garbled_vouched(body, readers, enum, cells, printed):
+def garbled_vouched(body, readers, enum, cells, printed, model=True):
     """(why, vouched): unfit_held()'s refusal of `body` (None when it passes) once each flagged word GARBLED_VOUCH names, which an
     OCR reader of `readers` (their texts of the clue) spells letter for letter as often as `body` does, is taken as printed;
     `vouched` the words so taken. suspect() reads no `printed` for a repeated word, so the other checks are made again without it."""
@@ -18210,6 +18210,8 @@ def garbled_vouched(body, readers, enum, cells, printed):
         if not flag or flag.group(3) not in (*GARBLED_VOUCH, *GARBLED_CONTEXT) or len(vouched) > 4 or flag.group(2) in vouched:
             return why, vouched
         key = flag.group(2).strip(ocr_clues.EDGE).lower()
+        if not model and flag.group(3) != REPEATED and ocr_clues.ocr_alone(key):
+            return why, vouched  # LOOK_ALIKE: a CPU reread and an OCR reader are OCR both; the VLM's reread (`model`) is not
         if flag.group(3) in GARBLED_CONTEXT:
             if not any(context_alike(mine, key, ours(t)) for t in readers) or not reader_equals(body, readers):
                 return why, vouched
@@ -18261,7 +18263,7 @@ def unlabelled(text):
     return LABELLED_COUNT.sub(r"\1", str(text or ""))
 
 
-def garbled_accept(text, lid, cells, printed, theirs, readers=(), vouched=None, exact=False, refused=None):
+def garbled_accept(text, lid, cells, printed, theirs, readers=(), vouched=None, exact=False, refused=None, model=True):
     """(body, count) of reread `text` of clue `lid` (a light of `cells` squares) when it is whole, clean and like `theirs`, else None.
     The reread is cut to the clue's own lines (garbled_own). With `readers` (the OCR readers' texts of the clue) a flagged word an
     OCR reader prints just so stands (garbled_vouched), and the words so taken are appended to the `vouched` list given.
@@ -18293,7 +18295,7 @@ def garbled_accept(text, lid, cells, printed, theirs, readers=(), vouched=None, 
         body = joined
     if len(re.findall(r"[A-Za-z]{2,}", body)) < 2 or (re.search(CLUE_NUMBER_WORD, body) and not numbers_held(body, readers)):
         return no("fewer than two words, or a number before a word no reader holds")  # a number before a word is a neighbour's clue run in, unless an OCR reader holds it so too (a reference: "with 13 expression")
-    why, taken = garbled_vouched(body, readers, enum, cells, printed)
+    why, taken = garbled_vouched(body, readers, enum, cells, printed, model)
     if why or not body or not ocr_clues.tokens(body) or ocr_clues.merged(body) or ocr_clues.spaced_runs(body.split()):
         return no(f"word check: {why}" if why else "merged or letter-spaced words")  # a letter-spaced word ("A m p h i b i a n") is respaced, never filed as it stands
     if SequenceMatcher(None, words_of(body), words_of(clue_text.head_off(str(theirs)))).ratio() < AGREE_SIMILAR:
@@ -18509,7 +18511,7 @@ def garbled_lines(img, cols, laid, blank, lengths, printed, ask=False, notes=Non
             text = lost_line_text(img, band, lid, cells)
             if text:
                 read = garbled_accept(f"{lid.split('-')[0]} {text[0]} ({text[1]})", lid, cells, printed.get(lid, ()), theirs,
-                                      readers, vouched, exact)
+                                      readers, vouched, exact, model=False)  # a CPU reread: OCR, as the readers are
             if not read and ask:
                 box = (max(0, int(band[2]) - ocr_retry.PAD_X), max(0, int(band[0]) - ocr_retry.PAD_Y),
                        int(band[3]) + ocr_retry.PAD_X, int(band[1]) + ocr_retry.PAD_Y)
@@ -29546,11 +29548,13 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         # A word no lexicon knows, or a bracket never shut, that the readings
         # print alike is the print's own ("ignis"): filed as its asPrinted.
         alike = {lid: got for lid, (t, _, g) in laid.items() if t and lid not in blank and (
-            got := ocr_clues.printed_alike(t, [r for r, _ in ocr_clues.readings_for(read, lid, parse)])
+            got := ocr_clues.printed_alike(t, [r for r, _ in ocr_clues.readings_for(read, lid, parse)],
+                                           seen=vlm_lines(read, lid, parse))
             + held_strays(t, [r for r, _ in ocr_clues.readings_for(read, lid, parse)])
             + torn_count_held(t, sum(lengths.get(i, 0) for i in g or [lid]))
             + agreed_tokens(t, {who: [r for r, _ in ocr_clues.readings_for({who: tx}, lid, parse)] for who, tx in read.items()})
-            or (name_held(t, [r for r, _ in ocr_clues.readings_for(read, lid, parse)]) if lid in quoted else []))}
+            or (name_held(t, [r for r, _ in ocr_clues.readings_for(read, lid, parse)],
+                          vlm_lines(read, lid, parse)) if lid in quoted else []))}
         laid, blank = unfit_blanked(laid, blank, lengths, alike, read)
         alike = {lid: got for lid, got in alike.items() if lid not in blank}
         if paper.four:
@@ -33982,6 +33986,8 @@ def agreed_tokens(text, keyed):
                     agree.add(who)
         if not agree or len(vote - agree) > (1 if len(agree) >= 4 else 0):
             continue
+        if why in ocr_clues.NAME_WHYS and "vlm" not in agree and ocr_clues.ocr_alone(tok):
+            continue  # LOOK_ALIKE: OCR readers alone do not make a name one swap from a word ("Pouitry")
         if len(agree) >= AGREED_TOKEN or ("vlm" in agree and len(agree) >= 2):
             out.append(tok)
     return out
@@ -34172,6 +34178,11 @@ def capital_held(text, theirs):
     return out
 
 
+def vlm_lines(read, lid, parse):
+    """The vision model's own readings of light `lid`'s clue among the readings `read` (ocr_clues.ocr_alone's `seen`)."""
+    return [r for r, _ in ocr_clues.readings_for({"vlm": read["vlm"]}, lid, parse)] if "vlm" in read else []
+
+
 def shared_printed(laid, blank, read, parse):
     """(laid, printed) for the vote's own unfit_blanked(): each laid clue
     with a word suspect() finds no word has the word gaps put back where a
@@ -34204,7 +34215,7 @@ def shared_printed(laid, blank, read, parse):
         if apart != text:
             laid[lid] = (apart, enum, group)
             text = apart
-        if got := ocr_clues.printed_alike(text, theirs, every=True):
+        if got := ocr_clues.printed_alike(text, theirs, every=True, seen=vlm_lines(read, lid, parse)):
             printed[lid] = got + printed.get(lid, [])
     return laid, printed
 
@@ -34231,7 +34242,7 @@ def quote_spaced(text):
     return " ".join(out)
 
 
-def name_held(text, readings):
+def name_held(text, readings, seen=()):
     """The names of `text` (a clue quote_spaced mended) that suspect() refuses only as a name, when every reading
     that has the clue (two at least) holds each word: the print's own ("Ingoldsby" in 'Author of "The Ingoldsby
     Legends"', DOWN_HALF); else []."""
@@ -34240,6 +34251,8 @@ def name_held(text, readings):
     if not sus or len(theirs) < 2 or any(why not in ocr_clues.NAME_WHYS for _, why in sus):
         return []
     words = [raw.strip(ocr_clues.EDGE).lower() for raw, _ in sus]
+    if any(ocr_clues.ocr_alone(w, seen) for w in words):
+        return []
     if any(len(w) < ocr_clues.EVERY_SHORTEST or not all(re.search(r"(?<![a-z])" + re.escape(w) + r"(?![a-z])", r) for r in theirs)
            for w in words):
         return []
