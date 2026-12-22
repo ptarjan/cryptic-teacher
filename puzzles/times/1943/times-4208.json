@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -156,10 +157,28 @@
     "enumeration": "8"
    },
    "solution": "ASSASSIN",
-   "annotationWithheld": {
-    "why": "'Who's in? two donkeys': ASS + ASS + IN builds the letters, but no word defines the killer and 'Who's' has no job; the clue as held looks garbled",
-    "clue": "Who's in? two donkeys",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "ASS ASS IN",
+     "parts": [
+      {
+       "words": "Who's in? two donkeys",
+       "at": 0,
+       "note": "the question and its reply together say which two animals are at home"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody asks who is at home and hears that it is a pair of donkeys.",
+     "walkthrough": "No word defines the answer, a hired or political killer. Name the animal twice, then say where the pair are."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -218,9 +237,9 @@
    },
    "solution": "HAGS",
    "annotationWithheld": {
-    "why": "'Tobacco women': women gives HAGS, but 'Tobacco' (SHAG) has no indicator turning it into HAGS; the clue as held looks cut short",
+    "why": "The scan prints the clue exactly as held, 'Tobacco women': women are HAGS and tobacco is SHAG, the same letters in another order, but no clue word signals the rearrangement of a synonym",
     "clue": "Tobacco women",
-    "recheck": "the page scan is now shown"
+    "answer": "HAGS"
    }
   },
   {
@@ -618,7 +637,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Dicasts",
+    "text": "Dieastes",
     "enumeration": "4,6",
     "separators": [
      {
@@ -628,10 +647,25 @@
     ]
    },
    "solution": "EASTINDIES",
-   "annotationWithheld": {
-    "why": "'Dicasts': a single word that gives no parse to EAST INDIES as held; the clue looks garbled",
-    "clue": "Dicasts",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reverse",
+     "reading": "EAST + IN + DIES",
+     "parts": [
+      {
+       "words": "Dieastes",
+       "at": 0,
+       "note": "a made-up word: a compass point stands within a word meaning expires"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is not a real word but a picture. Find the compass point and say what surrounds it. The answer is the old name for the islands of south-east Asia."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -723,10 +757,34 @@
     "enumeration": "4"
    },
    "solution": "GAPE",
-   "annotationWithheld": {
-    "why": "'Fold the page': PAGE rearranged gives GAPE, but no word is left to define it; the clue as held looks garbled",
-    "clue": "Fold the page",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Fold",
+       "at": 0,
+       "note": "folding something bends it into a new shape, so the letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the page",
+       "at": 5,
+       "gives": "PAGE",
+       "note": "the word itself, used letter for letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reader turns down the corner of a leaf in a book.",
+     "walkthrough": "No word defines the answer, which is to stare with the mouth open."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fold"
+    }
    }
   },
   {

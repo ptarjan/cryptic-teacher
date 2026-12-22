@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -118,14 +119,44 @@
    },
    "length": 6,
    "clue": {
-    "text": "Not a synonym for'\"\" zero height \"",
+    "text": "Not a synonym for \" zero height \"",
     "enumeration": "6"
    },
    "solution": "ORANGE",
-   "annotationWithheld": {
-    "why": "Clue as held: Not a synonym for'\"\" zero height \" — OCR has garbled the quotation marks and there is no definition; the reading O + RANGE needs 'height' to give RANGE, which it does not do honestly.",
-    "clue": "Not a synonym for'\"\" zero height \"",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Not a synonym for",
+       "at": 0,
+       "note": "a warning that the two pieces, set side by side, make a word that does not mean what they mean"
+      }
+     ],
+     "parts": [
+      {
+       "words": "zero",
+       "at": 20,
+       "gives": "O",
+       "note": "the figure nought looks like the letter O"
+      },
+      {
+       "words": "height",
+       "at": 25,
+       "gives": "RANGE",
+       "note": "a range is a line of mountains, or high ground"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dictionary-maker rejects a phrase for ground level.",
+     "walkthrough": "No word defines the answer, and the clue admits it: nought and high ground give the letters, not the meaning."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "synonym"
+    }
    }
   },
   {
@@ -883,14 +914,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Our share 'takes all the horse's menu",
+    "text": "Our share takes all the horse's menu",
     "enumeration": "7"
    },
    "solution": "OATMEAL",
-   "annotationWithheld": {
-    "why": "Clue as held: Our share 'takes all the horse's menu — OCR punctuation stray, and no parse of 'Our share takes all' gives OATMEAL; the text appears garbled.",
-    "clue": "Our share 'takes all the horse's menu",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Our share takes all the horse's menu",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Our share takes all the horse's menu",
+       "at": 0,
+       "note": "what people eat for breakfast is made by grinding the very cereal that is fed to horses"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Greedy people leave nothing for the horse to eat.",
+     "walkthrough": "The horse's menu is oats, and porridge for humans is made from the whole of it, ground up.",
+     "definitionFit": "Porridge is made from ground oats, so the human helping uses up the food a horse lives on."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "share"
+    }
    }
   },
   {
@@ -1039,14 +1093,60 @@
    },
    "length": 7,
    "clue": {
-    "text": "I'm not in time in the hun:",
+    "text": "I'm not in time in the hunt",
     "enumeration": "7"
    },
    "solution": "HUTMENT",
-   "annotationWithheld": {
-    "why": "Clue as held: I'm not in time in the hun: — OCR has garbled the end ('hun:'), and no honest parse gives HUTMENT from the held words.",
-    "clue": "I'm not in time in the hun:",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "pick": 2,
+       "note": "says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the hunt",
+       "at": 19,
+       "gives": "HUNT",
+       "note": "the word for the chase, used as it stands"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "I'm not in",
+         "at": 0,
+         "note": "the speaker says he is absent, so his letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "time",
+         "at": 11,
+         "gives": "TIME",
+         "note": "the word is used as it stands before anything goes missing"
+        },
+        {
+         "gives": "I"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rider with the hounds is late, or out of step with the rest.",
+     "walkthrough": "No word defines the answer, an encampment of huts such as soldiers lived in. 'I'm not in' is a statement about a letter, not about a person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "time"
+    }
    }
   },
   {

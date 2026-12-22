@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -301,10 +302,40 @@
     "enumeration": "4"
    },
    "solution": "POOP",
-   "annotationWithheld": {
-    "why": "'There is nothing in pledge' (4): wordplay is O (nothing) in POP (pledge) for POOP, but no clue word defines the answer ('There is' gives no sense of the stern deck), so the defining word looks lost in OCR and no scan is held",
-    "clue": "There is nothing in pledge",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pledge",
+       "at": 20,
+       "gives": "POP",
+       "note": "to pop something is old slang for pawning it, leaving it as a pledge for a loan"
+      },
+      {
+       "words": "There is nothing",
+       "at": 0,
+       "gives": "O",
+       "note": "nothing is the figure nought, which looks like the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A promise has been made that is worth nothing at all.",
+     "walkthrough": "No word defines the answer, the stern of a ship. A pledge here is an article left with a pawnbroker."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pledge"
+    }
    }
   },
   {
