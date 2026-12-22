@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -248,14 +249,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "And the cartoonist used overseas",
+    "text": "And the cartoonist perhaps",
     "enumeration": "5"
    },
    "solution": "SWEET",
-   "annotationWithheld": {
-    "why": "Clue as held, 'And the cartoonist used overseas', is garbled by OCR (the tail 'used overseas' belongs to 17-down) and gives neither definition nor wordplay for SWEET",
-    "clue": "And the cartoonist used overseas",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "And the cartoonist perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "And the cartoonist perhaps",
+       "at": 0,
+       "note": "the cartoonist is David Low, and 'And' plus that surname finishes the title of a Tennyson lullaby, so the word that comes before them is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone adds a newspaper artist to a list of people, a little doubtfully.",
+     "walkthrough": "The clue is the tail of a title, not a description. David Low was the best-known newspaper cartoonist in Britain in 1939, and his surname doubles as an adjective meaning quiet.",
+     "definitionFit": "Tennyson's lullaby from 'The Princess' opens with this word, followed by 'and low', which puns on the cartoonist's surname."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cartoonist"
+    }
    }
   },
   {
@@ -357,11 +381,43 @@
     "text": "Not quite the best ruins",
     "enumeration": "6"
    },
-   "solution": "THERES",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Not quite the best ruins', is garbled: 'the rest' less its last letter would give THERES but no word defines it, and 'ruins' fits nothing",
-    "clue": "Not quite the best ruins",
-    "recheck": "the page scan is now shown"
+   "solution": "THEBES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ruins",
+      "at": 19,
+      "note": "a plural for one place: an ancient city now known for its remains"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Not quite",
+       "at": 0,
+       "note": "not quite means falling just short, so the last letter is left off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the best",
+       "at": 10
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The remains on show are good, though a visitor has seen finer ones.",
+     "walkthrough": "'Not quite the best' reads as faint praise for the ruins, but it is an instruction about the letters of 'the best'. The published solution seems to have a misprint, R for B.",
+     "definitionFit": "The ancient Egyptian city, with its temples at Luxor and Karnak, survives as famous remains; a Greek city shares the name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "best"
+    }
    }
   },
   {
@@ -377,10 +433,32 @@
     "enumeration": "6"
    },
    "solution": "SHOULD",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Cut from the shoulder', gives SHOULD as SHOULDER cut short but holds no definition and no word giving the ER removed; the clue appears cut short",
-    "clue": "Cut from the shoulder",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Cut from",
+       "at": 0,
+       "note": "something cut from a larger whole is a portion of it, so a run of letters is taken out of the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the shoulder",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A butcher describes a joint of meat.",
+     "walkthrough": "No word here defines the answer: the whole clue is an instruction, which The Times allowed in the 1930s. The joint of meat is a false trail."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cut"
+    }
    }
   },
   {
@@ -433,14 +511,54 @@
    },
    "length": 6,
    "clue": {
-    "text": "Fabulous vehicle mists with no back",
+    "text": "Fabulous vehicle with no back",
     "enumeration": "6"
    },
    "solution": "DRAGON",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Fabulous vehicle mists with no back', is garbled: DRAG (a coach) suggests the start, but nothing held gives ON",
-    "clue": "Fabulous vehicle mists with no back",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fabulous",
+      "at": 0,
+      "note": "an adjective used for a creature: it means belonging to fable, not wonderful"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "vehicle",
+       "at": 9,
+       "gives": "DRAG",
+       "note": "a drag is a private coach drawn by four horses"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 25,
+         "note": "back means going the other way, so the letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "no",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A marvellous car turns out to be missing its rear end.",
+     "walkthrough": "'With no back' sounds like an instruction to cut off a last letter, but 'no' is itself the word being treated.",
+     "definitionFit": "The fire-breathing beast exists only in myths and fables, which is the literal sense of the adjective."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fabulous"
+    }
    }
   },
   {
@@ -491,14 +609,37 @@
    },
    "length": 9,
    "clue": {
-    "text": "Such a thing is in bound to turn up the field words",
+    "text": "Such a thing is bound to turn up",
     "enumeration": "9"
    },
    "solution": "RETROUSSE",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Such a thing is in bound to turn up the field words', is garbled by OCR and gives no definition or wordplay for RETROUSSE",
-    "clue": "Such a thing is in bound to turn up the field words",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such a thing is bound to turn up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such a thing is bound to turn up",
+       "at": 0,
+       "note": "to turn up is taken literally, as pointing upwards at the tip, instead of appearing by chance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lost item is sure to be found sooner or later.",
+     "walkthrough": "The comforting phrase about lost property is taken literally: the thing in question is a nose, and it is its tip that turns up.",
+     "definitionFit": "The word, from French, describes a nose that tilts upwards at the tip."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -591,14 +732,42 @@
    },
    "length": 6,
    "clue": {
-    "text": "One sound product of made of pigskin of ulster",
+    "text": "One sound product of Ulster",
     "enumeration": "6"
    },
    "solution": "RUSTLE",
-   "annotationWithheld": {
-    "why": "Clue as held, 'One sound product of made of pigskin of ulster', is garbled by OCR (fragments from 3-down) and gives no definition or wordplay for RUSTLE",
-    "clue": "One sound product of made of pigskin of ulster",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One sound",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "product of",
+       "at": 10,
+       "note": "a product is something made out of raw material, so the letters are worked into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ulster",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Northern Ireland turns out something of reliable quality.",
+     "walkthrough": "'Sound' looks like an adjective praising the product, but it is a noun, something heard.",
+     "definitionFit": "It is a particular noise, the soft crackle of dry leaves, paper or silk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
    }
   },
   {
@@ -778,14 +947,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "One third venom of your Tennyson title",
+    "text": "One third of a Tennyson title",
     "enumeration": "5"
    },
    "solution": "BREAK",
-   "annotationWithheld": {
-    "why": "Clue as held, 'One third venom of your Tennyson title', is garbled by OCR (fragment from 1-across) and gives no definition or wordplay for BREAK",
-    "clue": "One third venom of your Tennyson title",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One third of a Tennyson title",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One third of a Tennyson title",
+       "at": 0,
+       "note": "the title of the poem is a single word written three times, so one of the three is a third of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has part of the name of a Victorian poem.",
+     "walkthrough": "The fraction is exact: Tennyson's sea elegy for Arthur Hallam is named from its first line, which says one word three times over.",
+     "definitionFit": "Tennyson's poem is called 'Break, Break, Break', so a single use of the word is a third of the name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "third"
+    }
    }
   },
   {
@@ -844,9 +1035,9 @@
    },
    "solution": "QUILTS",
    "annotationWithheld": {
-    "why": "Clue as held, 'Although well covered, the French beds need making', is garbled and gives no wordplay that builds QUILTS",
+    "why": "Clue as held, 'Although well covered, the French beds need making', matches the page scan. 'French beds' (LITS) with 'need making' as the shuffle gives only ILTS: nothing in the clue supplies the letters QU, and 'Although well covered' has no job in the wordplay.",
     "clue": "Although well covered, the French beds need making",
-    "recheck": "the page scan is now shown"
+    "answer": "QUILTS"
    }
   },
   {
@@ -858,14 +1049,51 @@
    },
    "length": 9,
    "clue": {
-    "text": "Does it mean that twin singers are de",
+    "text": "Does it mean that twin singers are deceitful?",
     "enumeration": "9"
    },
    "solution": "EQUIVOCAL",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Does it mean that twin singers are de', is cut short by OCR; EQUI + VOCAL is suggested but the clue ends mid-word",
-    "clue": "Does it mean that twin singers are de",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "deceitful",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Does it mean that",
+       "at": 0,
+       "note": "the question asks whether a word could be taken this way, so its parts are read side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "twin",
+       "at": 18,
+       "gives": "EQUI",
+       "note": "equi- is a prefix meaning equal, as twins are"
+      },
+      {
+       "words": "singers",
+       "at": 23,
+       "gives": "VOCAL",
+       "note": "vocal means to do with singing, used loosely here for the people who sing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether a pair of identical vocalists can be trusted.",
+     "walkthrough": "The question proposes a mock derivation, as if the word described two matching voices. The real Latin roots do mean 'equal voice', which is why it came to mean saying two things at once.",
+     "definitionFit": "Speech with a deliberate double meaning is meant to mislead."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "twin"
+    }
    }
   },
   {
@@ -877,14 +1105,51 @@
    },
    "length": 5,
    "clue": {
-    "text": "The prospect is clearly defined, rise thanks to force",
+    "text": "The prospect is clearly defined, thanks to force",
     "enumeration": "5"
    },
    "solution": "VISTA",
-   "annotationWithheld": {
-    "why": "Clue as held, 'The prospect is clearly defined, rise thanks to force', is garbled: VIS + TA from 'thanks to force' fits, but 'is clearly defined, rise' does no job",
-    "clue": "The prospect is clearly defined, rise thanks to force",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The prospect is clearly defined",
+      "at": 0,
+      "note": "a whole sentence standing for a noun: it describes a view with definite limits"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 40,
+       "note": "to can mean up against, so the two pieces stand next to each other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "force",
+       "at": 43,
+       "gives": "VIS",
+       "note": "vis is the Latin word for force, found in 'vis inertiae'"
+      },
+      {
+       "words": "thanks",
+       "at": 33,
+       "gives": "TA",
+       "note": "ta is an informal British word of thanks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Military strength has settled what the future holds.",
+     "walkthrough": "'Prospect' suggests what lies ahead in time, but it is something to look at. 'Thanks to' looks like 'because of'; split it.",
+     "definitionFit": "It is a view, strictly one framed by something such as an avenue of trees, hence clearly defined."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "prospect"
+    }
    }
   },
   {
@@ -896,14 +1161,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Such men don't take it sitting down making all the time",
+    "text": "Such men don't take it sitting down all the time",
     "enumeration": "5"
    },
    "solution": "CHAIR",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Such men don't take it sitting down making all the time', is garbled with a stray tail and gives no clear parse for CHAIR",
-    "clue": "Such men don't take it sitting down making all the time",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such men don't take it sitting down all the time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such men don't take it sitting down all the time",
+       "at": 0,
+       "note": "the word wanted goes in front of 'men' to name people who preside at meetings, and who must sometimes stand to speak"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some fellows refuse to put up with bad treatment.",
+     "walkthrough": "'Such men' asks for the word that joins on to 'men'. The idiom for refusing to submit is then taken literally, about people named after a seat.",
+     "definitionFit": "Joined to 'men' it names those who run meetings, and who rise from their seat to address them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sitting"
+    }
    }
   },
   {
