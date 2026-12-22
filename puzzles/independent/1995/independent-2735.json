@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1032,14 +1033,73 @@
    },
    "length": 5,
    "clue": {
-    "text": "Lizard is all right, say, on ed",
+    "text": "Lizard is all right, say, on return, about to be injected",
     "enumeration": "5"
    },
    "solution": "GECKO",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Lizard is all right, say, on ed' (5), GECKO. The end is cut short by OCR; the parse looks like GEC plus OK reversed, but the words supplying GEC and the reversal indicator are missing and no reprint was found.",
-    "clue": "Lizard is all right, say, on ed",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lizard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to be injected",
+       "at": 43,
+       "note": "something injected is put inside, so one piece goes into the middle of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "on return",
+         "at": 26,
+         "note": "a return is a journey back, so the letters run the opposite way"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "all right",
+           "at": 10,
+           "gives": "OK",
+           "note": "OK means all right"
+          },
+          {
+           "words": "say",
+           "at": 21,
+           "gives": "EG",
+           "note": "EG, for example, is what 'say' can mean"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "about",
+       "at": 37,
+       "gives": "C",
+       "note": "C is short for circa, meaning about"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pet reptile is well again but faces a jab when it gets back.",
+     "walkthrough": "'Is all right' and 'about to be injected' read as a vet's report; 'about' is the Latin abbreviation, not part of 'about to'.",
+     "definitionFit": "This is a small climbing reptile of warm countries, known for clinging to walls."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {

@@ -52,7 +52,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -254,14 +255,41 @@
    },
    "length": 4,
    "clue": {
-    "text": "To be found in the heroine of tragic left shoe but not story watson the right",
+    "text": "To be found in the left shoe but not the right",
     "enumeration": "4"
    },
    "solution": "EFTS",
-   "annotationWithheld": {
-    "why": "Held as 'To be found in the heroine of tragic left shoe but not story watson the right': stray words 'heroine of tragic' and 'story watson' have run in from 1 down.",
-    "clue": "To be found in the heroine of tragic left shoe but not story watson the right",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "To be found in the",
+       "at": 0,
+       "note": "what is to be found in something lies inside it, among its letters"
+      },
+      {
+       "text": "but not the right",
+       "at": 29,
+       "note": "this rules out the other one of the pair, confirming that the letters come only from the words printed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "left shoe",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something, perhaps a pebble, has got into one item of footwear only.",
+     "walkthrough": "It sounds like a stone or a hole in a shoe, but it is the words themselves that hold the letters. Nothing in the clue says that the answer is small newts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -351,14 +379,61 @@
    },
    "length": 8,
    "clue": {
-    "text": "It's all up in France journey before about part of morning South Africa",
+    "text": "It's all up in France about part of South Africa",
     "enumeration": "8"
    },
    "solution": "TURANDOT",
-   "annotationWithheld": {
-    "why": "Held as 'It's all up in France journey before about part of morning South Africa': stray words 'journey before' and 'morning' have run in from 2 down.",
-    "clue": "It's all up in France journey before about part of morning South Africa",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 22,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 9,
+         "note": "in a down clue, up means the letters are read from the bottom"
+        },
+        {
+         "text": "in France",
+         "at": 12,
+         "note": "this says that the word being turned is a French one"
+        }
+       ],
+       "parts": [
+        {
+         "words": "It's all",
+         "at": 0,
+         "gives": "TOUT",
+         "note": "tout is the French for all"
+        }
+       ]
+      },
+      {
+       "words": "part of South Africa",
+       "at": 28,
+       "gives": "RAND",
+       "note": "the Rand, short for Witwatersrand, is the gold-mining district around Johannesburg"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The French are finished over some South African territory.",
+     "walkthrough": "'It's all up' sounds like defeat, but 'all' must be put into French and then climb the column. Nothing in the clue says that the answer is Puccini's last opera."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -700,14 +775,34 @@
    },
    "length": 12,
    "clue": {
-    "text": "A gangster? I go! (myrtle)",
+    "text": "A gangster? I go! (anag.)",
     "enumeration": "12"
    },
    "solution": "AGGREGATIONS",
-   "annotationWithheld": {
-    "why": "Held as 'A gangster? I go! (myrtle)': the stray word 'myrtle' has run in from 28 across, and whatever the bracket really printed is missing.",
-    "clue": "A gangster? I go! (myrtle)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 19,
+       "note": "the standard abbreviation telling the solver to rearrange the letters printed before it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A gangster? I go!",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only a set of letters and a label; nothing in it defines the answer, which means collections gathered into a whole."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -729,10 +824,33 @@
     ]
    },
    "solution": "CASHBOOK",
-   "annotationWithheld": {
-    "why": "Held as 'The accountant's favourite horse (two words)': nothing in CASH BOOK accounts for 'horse', and the same words have run into 21 down, so the printed wording is in doubt.",
-    "clue": "The accountant's favourite horse (two words)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The accountant's favourite horse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The accountant's favourite horse",
+       "at": 0,
+       "note": "a favourite horse suggests a hobby-horse, a pet subject, and also betting; for an accountant the pet subject is a record of money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man who does the accounts has a racehorse he always backs.",
+     "walkthrough": "The horse is not a real one: a hobby-horse is a pet subject. Racing also suggests money and bookmakers, which the two words of the answer echo.",
+     "definitionFit": "An accountant's pet subject would be the ledger in which receipts and payments are entered."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "horse"
+    }
    }
   },
   {
@@ -915,14 +1033,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "Where people get favourite horse landed",
+    "text": "Where people get landed",
     "enumeration": "6"
    },
    "solution": "STAGES",
-   "annotationWithheld": {
-    "why": "Held as 'Where people get favourite horse landed': stray words 'favourite horse' have run in from 16 down.",
-    "clue": "Where people get favourite horse landed",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where people get landed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where people get landed",
+       "at": 0,
+       "note": "to be landed here is to be put ashore from a boat, not left with a problem or given an estate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People find themselves stuck with something unwanted.",
+     "walkthrough": "'Get landed' suggests being saddled with a burden; take it literally, as passengers coming off a boat.",
+     "definitionFit": "Passengers step ashore from boats at these platforms, called landing places in full."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "landed"
+    }
    }
   },
   {

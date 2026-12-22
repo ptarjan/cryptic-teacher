@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -480,15 +481,57 @@
    },
    "length": 7,
    "clue": {
-    "text": "Apart from a great lighting red",
+    "text": "Apart from a great light turning red",
     "enumeration": "7"
    },
    "solution": "ASUNDER",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Apart from a great lighting red'. A + SUN + DER needs a word turning 'red' round, and 'lighting' looks like 'light turn-ing' with a piece lost (more than 3 letters); no scan or reprint found to supply it.",
-    "clue": "Apart from a great lighting red",
-    "answer": "ASUNDER",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Apart",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 11
+      },
+      {
+       "words": "great light",
+       "at": 13,
+       "gives": "SUN",
+       "note": "in Genesis the greater light is the one that rules the day"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning",
+         "at": 25,
+         "note": "turning round makes the letters face the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "red",
+         "at": 33
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is separate from a big lamp that is changing colour.",
+     "walkthrough": "'Apart from' reads as one phrase meaning 'except for', but only its first word is the definition.",
+     "definitionFit": "Things torn apart are separated into pieces, as in the wedding service's 'let no man put' this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turning"
+    }
    }
   },
   {
@@ -1508,7 +1551,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "The sort of magazine put circulation before ent denunciation?",
+    "text": "The sort of magazine which put circulation before vehement denunciation?",
     "enumeration": "4,4,3,4",
     "separators": [
      {
@@ -1526,11 +1569,33 @@
     ]
    },
    "solution": "BLOODANDTHUNDER",
-   "annotationWithheld": {
-    "why": "Clue as held: 'The sort of magazine put circulation before ent denunciation?'. The word before 'denunciation' is cut to 'ent' (vehement or violent) and a word seems lost before 'put'; the loss is over 3 letters and no scan or reprint was found.",
-    "clue": "The sort of magazine put circulation before ent denunciation?",
-    "answer": "BLOODANDTHUNDER",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sort of magazine which put circulation before vehement denunciation?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The sort of magazine which put circulation before vehement denunciation?",
+       "at": 0,
+       "note": "circulation is copies sold, but also what flows round the body; put that ahead of a word for loud, angry condemnation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A periodical cared more for its sales than for fierce criticism.",
+     "walkthrough": "'Circulation' means sales on the surface and what flows in the veins underneath. The whole phrase describes sensational, melodramatic adventure fiction.",
+     "definitionFit": "Sensational story papers full of violence and melodrama were described by this phrase."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "circulation"
+    }
    }
   }
  ]

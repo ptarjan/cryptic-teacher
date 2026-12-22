@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -831,14 +832,62 @@
    },
    "length": 9,
    "clue": {
-    "text": "Regrets having taken in cal ties",
+    "text": "Regrets having taken in retired soldier with physical ties",
     "enumeration": "9"
    },
    "solution": "LIGAMENTS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Regrets having taken in cal ties': LAMENTS (regrets) must take in IG to give the answer, and 'cal' cannot supply IG; the original word is lost in OCR and no reprint was found.",
-    "clue": "Regrets having taken in cal ties",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "physical ties",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "having taken in",
+       "at": 8,
+       "note": "taking something in means holding it inside, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Regrets",
+       "at": 0,
+       "gives": "LAMENTS",
+       "note": "to regret something deeply is to mourn or bewail it"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "retired",
+         "at": 24,
+         "note": "to retire is to withdraw or go back, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "soldier",
+         "at": 32,
+         "gives": "GI",
+         "note": "a GI is an American soldier"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is sorry they gave a home to an old serviceman with bodily bonds.",
+     "walkthrough": "'Retired soldier' suggests a veteran, but the word is an instruction and the soldier is American.",
+     "definitionFit": "These are the bands of tough tissue in the body that join bone to bone."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "ties"
+    }
    }
   },
   {

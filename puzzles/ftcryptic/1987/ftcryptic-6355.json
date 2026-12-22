@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1298,14 +1299,55 @@
    },
    "length": 5,
    "clue": {
-    "text": "Some Europeans take soft drinks outside ide",
+    "text": "Some Europeans take soft drinks outside",
     "enumeration": "5"
    },
    "solution": "LAPPS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Some Europeans take soft drinks outside ide': the stray 'ide' was run into the clue and there is no scan crop to read it off.",
-    "clue": "Some Europeans take soft drinks outside ide",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some Europeans",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "take",
+       "at": 15,
+       "note": "to take something is to receive it, so one piece accepts another"
+      },
+      {
+       "text": "outside",
+       "at": 32,
+       "note": "being outside means standing around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drinks",
+       "at": 25,
+       "gives": "LAPS",
+       "note": "a cat drinks by scooping up liquid with its tongue"
+      },
+      {
+       "words": "soft",
+       "at": 20,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning soft"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A few people from the Continent carry their lemonade into the open air.",
+     "walkthrough": "'Soft drinks' looks like lemonade; split it into a musical instruction and a verb.",
+     "definitionFit": "This is an older name for the Sami, a people of northern Scandinavia, Finland and Russia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "soft"
+    }
    }
   },
   {
