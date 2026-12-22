@@ -43,7 +43,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1166,14 +1167,60 @@
    },
    "length": 6,
    "clue": {
-    "text": "Isolated area? Help RI Oiler initially within reach",
+    "text": "Isolated area? Help initially within reach",
     "enumeration": "6"
    },
    "solution": "GHETTO",
-   "annotationWithheld": {
-    "why": "Held as \"Isolated area? Help RI Oiler initially within reach\": the stray RI Oiler is OCR noise of more than 3 letters, and no scan is cached to confirm the printed clue.",
-    "clue": "Isolated area? Help RI Oiler initially within reach",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Isolated area?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "within",
+       "at": 30,
+       "note": "within means inside, so one piece is placed in another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "reach",
+       "at": 37,
+       "gives": "GETTO",
+       "note": "to reach a place is to get to it"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 20,
+         "note": "initially means at the start, so only the opening letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Help",
+         "at": 15
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in a remote spot wonders whether assistance is close at hand at first.",
+     "walkthrough": "'Within reach' reads as one phrase meaning nearby; split it and each word does its own job.",
+     "definitionFit": "A quarter of a city where a minority lives cut off from the rest is isolated."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reach"
+    }
    }
   },
   {

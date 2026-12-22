@@ -88,7 +88,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -755,14 +756,68 @@
    },
    "length": 10,
    "clue": {
-    "text": "A public school man entering is the Civil Service in winter je",
+    "text": "A public school man entering the Civil Service in winter",
     "enumeration": "10"
    },
    "solution": "WINCHESTER",
-   "annotationWithheld": {
-    "why": "Held as 'A public school man entering is the Civil Service in winter je': the 'is' and 'je' look like scraps of the next column (four letters, over the OCR limit) and no scan is cached. Likely clue 'A public school man entering the Civil Service in winter', HE in CS in WINTER.",
-    "clue": "A public school man entering is the Civil Service in winter je",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A public school",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 47,
+       "note": "in says that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "winter",
+       "at": 50,
+       "gives": "WINTER",
+       "note": "used just as it is printed"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "entering",
+         "at": 20,
+         "note": "entering means going in, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Civil Service",
+         "at": 33,
+         "gives": "CS",
+         "note": "CS is the abbreviation for the Civil Service, Britain's government staff"
+        },
+        {
+         "words": "man",
+         "at": 16,
+         "gives": "HE",
+         "note": "he is the pronoun for a man"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A privately educated chap joins the government's staff during the cold months.",
+     "walkthrough": "'Public school man' reads as one phrase, but only the first part is the definition. In Britain a public school is an old fee-paying one.",
+     "definitionFit": "The college in this Hampshire city, founded in 1382, is among England's oldest fee-paying schools."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "man"
+    }
    }
   },
   {
