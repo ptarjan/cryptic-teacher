@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -908,14 +909,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "1.500 times three?",
+    "text": "1,500 times three?",
     "enumeration": "7"
    },
    "solution": "TREBLED",
-   "annotationWithheld": {
-    "why": "Clue held as '1.500 times three? (7)': TREBLE plus D (500) fits, but the leading '1.' looks like OCR garble and no definition can be separated with confidence.",
-    "clue": "1.500 times three?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "times three",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "1,500",
+       "at": 0,
+       "gives": "TREBLE",
+       "note": "1,500 is three lots of 500, and this word says how many lots there are"
+      },
+      {
+       "words": "1,500",
+       "at": 0,
+       "gives": "D",
+       "note": "the lot being counted is 500, which is D in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sum in arithmetic asks for 4,500.",
+     "walkthrough": "Do not work out the sum. The figure is itself three times 500, which is written with a Roman numeral.",
+     "definitionFit": "A quantity made three times as large has been multiplied by three."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "times"
+    }
    }
   },
   {
@@ -1316,14 +1346,36 @@
    },
    "length": 9,
    "clue": {
-    "text": "The one that could have LAX sent Miss Muffet dancing 1 mad?",
+    "text": "The one that could have sent Miss Muffet dancing mad?",
     "enumeration": "9"
    },
    "solution": "TARANTULA",
-   "annotationWithheld": {
-    "why": "Clue held as 'The one that could have LAX sent Miss Muffet dancing 1 mad? (9)': 'LAX' and '1' look like OCR garble; the spider that frightened Miss Muffet and the tarantella dance are clear, but the wording cannot be parsed honestly.",
-    "clue": "The one that could have LAX sent Miss Muffet dancing 1 mad?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The one that could have sent Miss Muffet dancing mad?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The one that could have sent Miss Muffet dancing mad?",
+       "at": 0,
+       "note": "a creature like the one in the nursery rhyme, whose bite was once said to cause a frenzy of dancing"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In the nursery rhyme a spider frightened Miss Muffet away. In southern Italy the bite of one kind was believed to cause wild dancing, which gave the tarantella its name.",
+     "definitionFit": "It is a large spider whose bite was once blamed for a dancing mania in Italy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "mad"
+    }
    }
   },
   {

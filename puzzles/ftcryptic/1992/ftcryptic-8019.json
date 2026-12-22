@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -469,14 +470,43 @@
    },
    "length": 6,
    "clue": {
-    "text": "Show the symptoms of a set end winter in France?",
+    "text": "Show the symptoms of a second winter in France?",
     "enumeration": "6"
    },
    "solution": "SHIVER",
-   "annotationWithheld": {
-    "why": "Clue held as 'Show the symptoms of a set end winter in France?': HIVER is French winter, but nothing in 'a set end' gives the S; the clue seems misread.",
-    "clue": "Show the symptoms of a set end winter in France?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Show the symptoms",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "second",
+       "at": 23,
+       "gives": "S",
+       "note": "S is the abbreviation for second, the unit of time"
+      },
+      {
+       "words": "winter in France",
+       "at": 30,
+       "gives": "HIVER",
+       "note": "the French word for winter is hiver"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor might ask about somebody who has spent two cold seasons abroad.",
+     "walkthrough": "'Second' looks like an ordinal number, but it is the unit of time. The cold season in France hints at why anyone would do this.",
+     "definitionFit": "To tremble is to show that one is cold or has a fever."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "second"
+    }
    }
   },
   {

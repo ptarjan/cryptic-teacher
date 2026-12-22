@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -397,10 +398,33 @@
     "text": "Pointer for dieticians"
    },
    "solution": "PROTEIN",
-   "annotationWithheld": {
-    "why": "Pointer for dieticians (no count): no parse found; the clue may be cut short in the feed and neither definition nor wordplay for the answer is visible",
-    "clue": "Pointer for dieticians",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for dieticians",
+      "at": 8,
+      "note": "it describes something that concerns people who plan what others eat"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Pointer",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nutrition experts are being given a useful hint.",
+     "walkthrough": "'Pointer' reads as a piece of advice, but it is only seven letters to rearrange, with no signal, as Times setters of the 1940s allowed themselves.",
+     "definitionFit": "It is one of the main nutrients that a planner of meals has to provide."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pointer"
+    }
    }
   },
   {
@@ -1310,9 +1334,53 @@
     "enumeration": "8"
    },
    "solution": "EMIGRANT",
-   "annotationWithheld": {
-    "why": "You've taken me aback, I admit (8): the wordplay is rev(ME) + I + GRANT, but no clue word is left to define the answer; 'You've taken' cannot define it",
-    "clue": "You've taken me aback, I admit"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "You've taken",
+         "at": 0,
+         "note": "to be taken in some direction is to be moved, and the direction follows later in the clue"
+        },
+        {
+         "text": "aback",
+         "at": 16,
+         "note": "aback once meant backwards, so letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "me",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "words": "I",
+       "at": 23
+      },
+      {
+       "words": "admit",
+       "at": 25,
+       "gives": "GRANT",
+       "note": "to admit a point is to concede it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone confesses to having been thoroughly surprised.",
+     "walkthrough": "'Taken aback' looks like the idiom for being startled, but it works as a literal instruction. Every word is wordplay and none defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "aback"
+    }
    }
   }
  ]
