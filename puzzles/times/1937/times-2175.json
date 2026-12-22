@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -67,7 +68,6 @@
      "definitionFit": "Benvenuto Cellini was a famous sixteenth-century Italian metalworker in gold, author of a celebrated autobiography."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -107,7 +107,6 @@
      "definitionFit": "Mr Collins, the obsequious rector in Pride and Prejudice, owes his parish to Lady Catherine and flatters her constantly."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -147,7 +146,6 @@
      "definitionFit": "The idiom 'break a lance with' means to argue or compete, taken from knights' spears splintering in a tournament."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Broken"
@@ -189,7 +187,6 @@
      "definitionFit": "Ivan IV, first tsar of all Russia, is known in English by the nickname 'the Terrible'."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -229,7 +226,6 @@
      "definitionFit": "In arithmetic a whole number has no fractional part, so it is a quantity left unbroken."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -285,7 +281,6 @@
      "definitionFit": "Dawlish is a resort town on the south coast of the county, between Exeter and Teignmouth."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Bore"
     }
@@ -323,7 +318,6 @@
      "definitionFit": "A beloved favourite is someone petted and fussed over; Joe Darling was a leading Australian batsman and captain."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "petted"
     }
@@ -361,7 +355,6 @@
      "definitionFit": "Plants droop when they lack water, which is flagging; the archaic 'thou ...' verb form expresses future intention."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "flag"
@@ -400,7 +393,6 @@
      "definitionFit": "Something complicated, with many interwoven parts, is hard to understand and therefore obscure."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "bridge"
@@ -451,7 +443,6 @@
      "walkthrough": "The clue has no definition: the wordplay alone gives a captive held as security, with 'round' signalling the garden work enclosing the animal."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -491,7 +482,6 @@
      "walkthrough": "Old Times puzzles sometimes printed a bare anagram with no definition; here the fodder makes the name of the English city and royal house."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -505,14 +495,38 @@
    },
    "length": 5,
    "clue": {
-    "text": "Something knocked inlay down to us",
+    "text": "Something knocked down to us",
     "enumeration": "5"
    },
    "solution": "LOTUS",
-   "annotationWithheld": {
-    "why": "Held as 'Something knocked inlay down to us': 'inlay' appears to be stray text (from 23-across) in the OCR; the clue reads LOT + US without it, and no source gives the printed words",
-    "clue": "Something knocked inlay down to us",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Something knocked down",
+       "at": 0,
+       "gives": "LOT",
+       "note": "a lot at an auction is knocked down to the buyer when the hammer falls"
+      },
+      {
+       "words": "to us",
+       "at": 23,
+       "gives": "US",
+       "note": "the pronoun is used as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An object has been bowled over in our direction.",
+     "walkthrough": "Nothing in the clue defines the answer. 'Knocked down' is the auctioneer's phrase for sold."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "knocked"
+    }
    }
   },
   {
@@ -555,7 +569,6 @@
      "definitionFit": "Ilex is the botanical genus of holly, and the name of the holm oak."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "law"
     }
@@ -593,7 +606,6 @@
      "definitionFit": "Doing a thing once more is doing it a second time; split, the word is an article and a profit, which is an asset."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -643,7 +655,6 @@
      "walkthrough": "'leaves' removes VOCE from VIVA VOCE. Bill Voce bowled for England in the Bodyline series of 1932-33; a bowler delivers the ball in cricket."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "leaves"
     }
@@ -662,10 +673,47 @@
     "enumeration": "5"
    },
    "solution": "SKILL",
-   "annotationWithheld": {
-    "why": "Held as 'Puss abandons mountaineering but the ability remains': no word for puss removed from a mountaineering term gives SKILL, so a word appears to be misread, and no source gives the printed clue",
-    "clue": "Puss abandons mountaineering but the ability remains",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the ability",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "abandons",
+       "at": 5,
+       "note": "to abandon something is to leave it, so one piece goes out of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mountaineering",
+       "at": 14,
+       "gives": "CATSKILL",
+       "note": "the Catskill Mountains are a range in New York State; the clue word only points loosely to mountains"
+      },
+      {
+       "words": "Puss",
+       "at": 0,
+       "gives": "CAT",
+       "note": "puss is a pet name for a cat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cat gives up climbing peaks although it is still able to do it.",
+     "walkthrough": "'Mountaineering' is a loose pointer to an American range, the setting of Rip Van Winkle's long sleep, not to the sport.",
+     "definitionFit": "Being able to do something well is a matter of expertise."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mountaineering"
+    }
    }
   },
   {
@@ -713,7 +761,6 @@
      "definitionFit": "A viand is an item of food, especially a choice dish."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -727,14 +774,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "For nautical chas",
+    "text": "For nautical chastisement?",
     "enumeration": "7"
    },
    "solution": "SPANKER",
-   "annotationWithheld": {
-    "why": "Held as 'For nautical chas': the clue is cut short (likely a sail definition plus 'chastiser'), and no source gives the rest",
-    "clue": "For nautical chas",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For nautical chastisement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "For nautical chastisement",
+       "at": 0,
+       "note": "a sail on the aftermost mast has a name that sounds like someone or something giving a smacking"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sailors are to be punished at sea.",
+     "walkthrough": "The nautical object is a fore-and-aft sail set on the mast nearest the stern; its name also suggests a slap on the behind.",
+     "definitionFit": "It is a sail near the stern of a ship, and its name suggests a tool for smacking."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "chastisement"
+    }
    }
   },
   {
@@ -746,7 +816,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Not to be found in future a cockney skeleton (two words)",
+    "text": "Not to be found in a cockney skeleton (two words)",
     "enumeration": "5,4",
     "separators": [
      {
@@ -756,10 +826,33 @@
     ]
    },
    "solution": "AITCHBONE",
-   "annotationWithheld": {
-    "why": "Held as 'Not to be found in future a cockney skeleton': 'in future' appears to be stray OCR text, so the clue as held does not read, and no source gives the printed words",
-    "clue": "Not to be found in future a cockney skeleton (two words)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not to be found in a cockney skeleton",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not to be found in a cockney skeleton",
+       "at": 0,
+       "note": "a cockney drops the letter H, so a part of the body whose name starts with that letter's name would be missing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Londoner's remains lack some part of the anatomy.",
+     "walkthrough": "Cockneys, working-class Londoners, are known for dropping their aitches. The part is a rump bone in cattle, and the cut of beef over it.",
+     "definitionFit": "Londoners who drop their aitches would have to do without this rump bone."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cockney"
+    }
    }
   },
   {
@@ -799,7 +892,6 @@
      "walkthrough": "There is no definition: the two pieces alone give a twisted facial expression."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -839,7 +931,6 @@
      "definitionFit": "The poem guesses the reaper's song recalls past sorrows and armed conflicts of long ago."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -879,7 +970,6 @@
      "definitionFit": "A soap film enclosing air bursts and leaves nothing to see when pricked."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "punctured"
     }
@@ -894,14 +984,51 @@
    },
    "length": 7,
    "clue": {
-    "text": "He's expected to stick it, and certainly would were absent",
+    "text": "He's expected to stick it, and certainly would were I absent",
     "enumeration": "7"
    },
    "solution": "SOLDIER",
-   "annotationWithheld": {
-    "why": "Held as 'He's expected to stick it, and certainly would were absent': the wordplay needs 'were I absent' (SOLDIER less I is SOLDER, which sticks), but the I is missing from the text, and no source gives the printed words",
-    "clue": "He's expected to stick it, and certainly would were absent",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's expected to stick it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "were",
+       "at": 47,
+       "note": "it sets up a supposition contrary to fact: the piece said to be missing is really there, inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "certainly would",
+       "at": 31,
+       "gives": "SOLDER",
+       "note": "solder would certainly stick, being the metal alloy that joins pieces together"
+      },
+      {
+       "words": "I absent",
+       "at": 52,
+       "gives": "I",
+       "note": "the pronoun is the letter whose absence is only imagined, so the answer still has it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man must endure something, and surely would if the speaker were away.",
+     "walkthrough": "'Stick it' means endure it, then literally adhere. The second half describes the answer without its pronoun, so put that letter back.",
+     "definitionFit": "A military man is supposed to endure hardship without complaint, which is to 'stick it'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stick"
+    }
    }
   },
   {
@@ -936,7 +1063,6 @@
      "definitionFit": "Performers who use their voices are vocalists; people who scorch things on the surface singe them."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "burners"
@@ -952,14 +1078,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "It makes music in and get single",
+    "text": "It makes music in Messina",
     "enumeration": "7"
    },
    "solution": "SAMISEN",
-   "annotationWithheld": {
-    "why": "Held as 'It makes music in and get single': the end ('and get single') is copied from 27-down in the OCR, so the clue for this Japanese instrument is garbled, and no source gives the printed words",
-    "clue": "It makes music in and get single",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It makes music",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Messina",
+       "at": 18,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is producing tunes in a Sicilian port.",
+     "walkthrough": "The Sicilian setting is a decoy: the instrument is Japanese, a kind of three-stringed lute.",
+     "definitionFit": "This Japanese instrument has three strings and is plucked like a banjo."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Messina"
+    }
    }
   },
   {
@@ -998,7 +1146,6 @@
      "definitionFit": "Shakespeare's Master Slender is a weak, foolish gentleman, and the word itself means thin and lacking robustness."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -1038,7 +1185,6 @@
      "definitionFit": "Boulle work, also spelt with the German form, is marquetry of brass and tortoiseshell set into furniture."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1075,7 +1221,6 @@
      "definitionFit": "A rounded, fleshy figure is clearly not slimmed; casting every vote for one candidate is an old electoral sense."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "reduced"
@@ -1124,7 +1269,6 @@
      "walkthrough": "There is no definition: the pieces alone give the highest point or peak."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1180,7 +1324,6 @@
      "definitionFit": "Caleb is a male given name, borne by Moses' spy in the Bible."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "beer"
     }
@@ -1233,7 +1376,6 @@
      "definitionFit": "To revise or prepare a text is the action the clue points at with 'this'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "single"
     }
@@ -1248,14 +1390,45 @@
    },
    "length": 4,
    "clue": {
-    "text": "A word in which the last letter is characters",
+    "text": "A word in which the last letter is incorporated",
     "enumeration": "4"
    },
    "solution": "ZINC",
-   "annotationWithheld": {
-    "why": "Held as 'A word in which the last letter is characters': the clue is garbled in the OCR and does not say what the metal is, and no source gives the printed words",
-    "clue": "A word in which the last letter is characters",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "A word in which",
+       "at": 0,
+       "note": "the pieces that follow are to be put together to make a single word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the last letter",
+       "at": 16,
+       "gives": "Z",
+       "note": "Z is the last letter of the alphabet"
+      },
+      {
+       "words": "is incorporated",
+       "at": 32,
+       "gives": "INC",
+       "note": "Inc. is the abbreviation for incorporated, seen after American company names"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The final character of some word has been absorbed into it.",
+     "walkthrough": "The last letter is that of the alphabet, not of the word. Nothing in the clue defines the answer, a metal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "incorporated"
+    }
    }
   },
   {
@@ -1301,7 +1474,6 @@
      "definitionFit": "Lloyd is a Welsh surname and given name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1341,7 +1513,6 @@
      "walkthrough": "A bare anagram with no definition, as old Times puzzles sometimes set; the fodder makes a word for gradually implanted."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1381,7 +1552,6 @@
      "definitionFit": "Spelter is the traditional commercial name for that metal, especially in ingots."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1421,7 +1591,6 @@
      "definitionFit": "The Nicobars lie in the Bay of Bengal and form an Indian territory with the Andaman group."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
