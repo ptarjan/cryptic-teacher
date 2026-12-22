@@ -465,7 +465,8 @@ def tree_view(puzzle):
                           f"word from the clue")
         for msg in phrase_recut(ann.get("wordplay"), (held.get("clue") or {}).get("enumeration"), ann.get("definitions") or ()):
             errors.append(f"{_tag_of(puzzle, where)}: wordplay: {msg}")
-        warnings += shape_warnings(_tag_of(puzzle, where), shape_ann, shape_clue, whole)
+        warnings += shape_warnings(_tag_of(puzzle, where), shape_ann, shape_clue, whole,
+                                   style_profile.of(puzzle).level("anagram.unsignalled") != "error")
         warnings += lesson_warnings(_tag_of(puzzle, where), ann, held)
         warnings += follow_warnings(_tag_of(puzzle, where), ann, held, puzzle)
     return viewed, errors, warnings
@@ -1423,8 +1424,9 @@ def backlog_errors(stem, warnings, allowed=None, style=None):
         cap = allowed[field].get(stem, 0)
         if n > cap:
             ms = BACKLOG_MARKERS[field]
-            named = [w.split(": ", 1)[1].split(". ", 1)[0] for w in warnings
-                     if any(m in w for m in ms) and ": " in w][:4]
+            # noIndicator's whole finding: it may quote the leaf to write ("O.B.E. dress"), periods and all
+            named = [w.split(": ", 1)[1] if field == "wordplay.noIndicator" else w.split(": ", 1)[1].split(". ", 1)[0]
+                     for w in warnings if any(m in w for m in ms) and ": " in w][:4]
             errors.append(
                 f"{n} clue(s) missing {field}, and this puzzle is allowed {cap} — "
                 f"{field} is required on everything annotated since it was added. "

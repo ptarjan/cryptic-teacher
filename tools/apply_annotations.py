@@ -73,7 +73,8 @@ import preamble_grants
 import repairs
 import validate_annotations
 import validate_annotations as V
-from validate_shape_ops import puzzle_solutions, stamp_device_ops
+from validate_shape_ops import puzzle_solutions, settle_unsignalled, stamp_device_ops
+import style_profile
 import wordplay
 from validate_annotations import committed_entries
 from validate_committed import committed_clue_row
@@ -569,6 +570,9 @@ def landed(ann, entry, entries, eid, errors, puzzle=None, fired=None):
         # that word was another route's (listener-2284 22-down: "comic" of "Greek comic").
         grants = preamble_grants.of_entry(puzzle, eid or entry_id(entry)) if puzzle else []
         new = stamp_device_ops(normalize(ann, entry, entries), grants, puzzle_solutions(puzzle))
+        if (isinstance(new, dict) and new.get("wordplay") and puzzle
+                and style_profile.of(puzzle).level("anagram.unsignalled") != "error"):
+            new = {**new, "wordplay": settle_unsignalled(new["wordplay"])}
         new = drop_spare_preamble_flag(carry_indicators(mend_rules(new, entry, entries, rules), entry), puzzle)
         new = stamp_device_ops(new, grants, puzzle_solutions(puzzle))
         if fired is not None:

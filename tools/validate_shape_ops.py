@@ -472,6 +472,61 @@ def _phrase_signed(tree):
 _NO_SIGNAL = re.compile(r"\b(?:no word (?:in the clue |of the clue )?signals|nothing (?:in the clue )?signals|unsignalled)\b", re.I)
 
 
+#: The note that declares an anagram unsignalled, as the grammar (tools/wordplay.py) words it.
+NO_SIGNAL_NOTE = "no word signals the shuffle; setters of the day left that out"
+
+
+def printed_fodder(tree):
+    """The parts of a bare whole-answer anagram as the clue's words as printed, the form unsignalled_anagrams
+    takes: a leaf's `gives` that only repeats its letters ("[O.B.E.]OBE") goes, and one that only leaves off a
+    possessive ("[This orc's]THISORC") cuts the words to match. None for any other tree, or where a leaf gives
+    letters its words do not print ("[Sir Christopher]WREN")."""
+    if not isinstance(tree, dict) or tree.get("op") != "anagram" or tree.get("indicators") or tree.get("unchecked"):
+        return None
+    out = []
+    for p in tree.get("parts") or []:
+        if not isinstance(p, dict) or "op" in p or not p.get("words"):
+            return None
+        if p.get("gives"):
+            gives, words = wordplay.letters(p["gives"]), p["words"]
+            if gives != wordplay.letters(words):
+                words = re.sub(r"['\u2019]s$", "", words)
+                if gives != wordplay.letters(words):
+                    return None
+            p = {k: v for k, v in p.items() if k != "gives"} | {"words": words}
+        out.append(p)
+    return out or None
+
+
+def settle_unsignalled(tree):
+    """`tree` in the form unsignalled_anagrams takes, where the model itself declared it unsignalled (the note
+    is on one of its leaves) and only the leaves' shape kept the rule from reading that; else `tree`. Never adds
+    the declaration: a bare anagram without it is as often a signal word the model missed."""
+    parts = printed_fodder(tree)
+    if parts is None or parts == tree["parts"] or not any(_NO_SIGNAL.search(str(p.get("note") or "")) for p in parts):
+        return tree
+    return {**tree, "parts": parts}
+
+
+def no_signal_hint(tree, clue):
+    """What a bare whole-answer anagram's noIndicator finding adds where the era may print no signal: the leaf and
+    note to write, or why this fodder cannot be declared so. "" for any other tree."""
+    if not isinstance(tree, dict) or tree.get("op") != "anagram" or tree.get("indicators"):
+        return ""
+    parts = printed_fodder(tree)
+    if parts is None:
+        return ("; this one cannot be filed as unsignalled, as its fodder is not the clue's words as printed: "
+                "name the indicator word, or withhold the clue")
+    first, last = parts[0], parts[-1]
+    fodder = first["words"]
+    if len(parts) > 1 and first.get("at") is not None and last.get("at") is not None:
+        span = (clue or "")[first["at"]:last["at"] + len(last["words"])]
+        if wordplay.letters(span) == "".join(wordplay.letters(p["words"]) for p in parts):
+            fodder = span
+    return (f"; only if the clue prints no signal word at all, write wp `ana([{fodder}])` with notes "
+            f"{{{json.dumps(fodder, ensure_ascii=False)}: \"{NO_SIGNAL_NOTE}\"}}")
+
+
 def unsignalled_anagrams(tree):
     """ids of the one whole-answer anagram the setter printed with no signal ("Dry aim of many" MYRIAD, "I'm Mona,
     my friend, across the water" MON AMI), where the fodder's note says so ("no word signals the shuffle").
