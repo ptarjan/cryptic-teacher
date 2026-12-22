@@ -48,7 +48,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -187,10 +188,46 @@
     "enumeration": "4"
    },
    "solution": "TREE",
-   "annotationWithheld": {
-    "why": "Nurse leaves dish of chestnut? (4): TREE is a guess from 'chestnut' and crossings T_E_; no dish less a nurse (EN, RN, SEN, RGN, SRN) gives it (TUREEN less EN is TURE), so the wordplay is missing.",
-    "clue": "Nurse leaves dish of chestnut?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "chestnut?",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "leaves",
+       "at": 6,
+       "note": "someone who leaves goes away, so these letters are taken out of the longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dish",
+       "at": 13,
+       "gives": "ENTREE",
+       "note": "an entree is a dish, served before or as the main course"
+      },
+      {
+       "words": "Nurse",
+       "at": 0,
+       "gives": "EN",
+       "note": "EN is short for Enrolled Nurse, a former British nursing grade"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nurse walks off without finishing a plate of nuts.",
+     "walkthrough": "'Dish of chestnut' wants to be read together, as food. Split it: the dish is a course on a menu, and the chestnut is something that grows.",
+     "definitionFit": "A chestnut is one example of this kind of tall woody plant, as the question mark admits."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leaves"
+    }
    }
   },
   {

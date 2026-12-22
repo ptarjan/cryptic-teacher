@@ -38,7 +38,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -234,14 +235,53 @@
    },
    "length": 5,
    "clue": {
-    "text": "Film actress teaching er initially",
+    "text": "Film actress teaching newcomer initially",
     "enumeration": "5"
    },
    "solution": "LOREN",
-   "annotationWithheld": {
-    "why": "Held as 'Film actress teaching er initially': the OCR has lost the start of the word ending 'er', whose initial gives the final N after LORE (teaching).",
-    "clue": "Film actress teaching er initially",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Film actress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "teaching",
+       "at": 13,
+       "gives": "LORE",
+       "note": "lore is a body of traditional teaching or knowledge"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 31,
+         "note": "initially means at the beginning, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "newcomer",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A screen star is starting out by giving lessons to a beginner.",
+     "walkthrough": "'Teaching' reads as a verb with the newcomer as its object, but it is a noun here.",
+     "definitionFit": "Sophia, the Italian star of Two Women, is known the world over for her screen roles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "teaching"
+    }
    }
   },
   {
