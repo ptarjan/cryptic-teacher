@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -241,15 +242,56 @@
    },
    "length": 7,
    "clue": {
-    "text": "This vegetable starts pace at a normal price, but is finally a bargain seems to be",
+    "text": "This vegetable starts off at a normal price, but is finally a bargain.",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "PARSNIP",
-   "annotationWithheld": {
-    "why": "printed 'This vegetable starts pace at a normal price, but is finally a bargain seems to be': PAR + SNIP fits, but the stray words 'pace' and 'seems to be' ran into the clue and cannot be parsed",
-    "clue": "This vegetable starts pace at a normal price, but is finally a bargain seems to be",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This vegetable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "starts off at",
+       "at": 15,
+       "note": "starts off at says which part of the word comes first"
+      },
+      {
+       "text": "finally",
+       "at": 52,
+       "note": "finally says which part of the word comes at the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a normal price",
+       "at": 29,
+       "gives": "PAR",
+       "note": "par is the face or standard value of a share, so its normal price"
+      },
+      {
+       "words": "a bargain",
+       "at": 60,
+       "gives": "SNIP",
+       "note": "a snip is an informal British word for something bought cheaply"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A greengrocer's stock is marked down from its usual price by the end of the day.",
+     "walkthrough": "The clue reads like a day of falling prices on a market stall, but it is describing the word itself, from its opening to its close.",
+     "definitionFit": "It is a pale root eaten cooked, often roasted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "starts"
+    }
    }
   },
   {
@@ -831,15 +873,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "A ratline is to be",
+    "text": "A ratline is to be depended on.",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "RELIANT",
-   "annotationWithheld": {
-    "why": "printed 'A ratline is to be (7)': RATLINE rearranged fits, but the clue is cut short and has no definition",
-    "clue": "A ratline is to be",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to be depended on",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "ratline",
+       "at": 2,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor trusts his weight to a rope in the rigging.",
+     "walkthrough": "A ratline is one of the small ropes that make a ladder in a ship's rigging. The definition is loose: today the word describes the one who depends, not the thing depended on.",
+     "definitionFit": "The setter uses it as trustworthy; strictly it means leaning on someone or something else."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ratline"
+    }
    }
   },
   {
@@ -973,15 +1037,33 @@
    },
    "length": 7,
    "clue": {
-    "text": "A drink might enable you to see valid reasons, re:",
+    "text": "A drink might enable you to see valid reasons.",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "GROUNDS",
-   "annotationWithheld": {
-    "why": "printed 'A drink might enable you to see valid reasons, re: (7)': coffee dregs and reasons fit, but the stray 're:' ran into the clue and the parse cannot be fixed",
-    "clue": "A drink might enable you to see valid reasons, re:",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A drink might enable you to see",
+      "at": 0,
+      "meaning": "the dregs left in the bottom of a cup when the coffee is finished"
+     },
+     {
+      "text": "valid reasons",
+      "at": 32,
+      "meaning": "a sound basis for a claim or action, as when someone has cause for complaint"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as if a drink clears the head for argument; in fact the first half is about what lies at the bottom of an empty coffee cup.",
+     "definitionFit": "Coffee leaves these dregs in the cup, and a good case or complaint has these as its basis."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "see"
+    }
    }
   },
   {

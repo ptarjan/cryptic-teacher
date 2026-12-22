@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -30,13 +31,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "rent in the post-17 script."
+    "text": "A rent in the postscript."
    },
    "solution": "PARENTS",
-   "annotationWithheld": {
-    "why": "Held as 'rent in the post-17 script.': words are lost or garbled ('17'), so neither the definition nor the full wordplay (A RENT inside PS?) can be read honestly",
-    "clue": "rent in the post-17 script.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in says that one part sits within another, with letters on both sides of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the postscript",
+       "at": 10,
+       "gives": "PS",
+       "note": "PS is the usual abbreviation for a postscript, the note added after a letter is signed"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "rent",
+         "at": 2
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has torn the note at the foot of a letter.",
+     "walkthrough": "No word here defines the answer: the clue only builds it, as some early Times clues did. 'Rent' looks like a tear or a payment, but it is used letter for letter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rent"
+    }
    }
   },
   {
@@ -546,13 +584,33 @@
    },
    "length": 5,
    "clue": {
-    "text": "\"The the thing.\""
+    "text": "\"The — the thing.\""
    },
    "solution": "PLAYS",
-   "annotationWithheld": {
-    "why": "Held as 'The the thing.': a word of the quotation (The play's the thing) is lost, leaving no clue to annotate",
-    "clue": "\"The the thing.\"",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The — the thing",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The — the thing",
+       "at": 1,
+       "note": "a line of Hamlet's with a gap: he plans to catch the king's conscience by what the actors will perform"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Hamlet says it in Shakespeare: 'The ... the thing wherein I'll catch the conscience of the king'. In the full line the missing word carries an apostrophe, short for 'is'.",
+     "definitionFit": "The missing word, given its apostrophe, completes Hamlet's remark about the drama he will stage before Claudius."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -776,9 +834,9 @@
    },
    "solution": "NOISOME",
    "annotationWithheld": {
-    "why": "Held as 'Inverted A meri can comment on uproar.': garbled ('A meri can', 'Inverted'), so the wordplay (NOISE + SOME?) cannot be read honestly",
+    "why": "Held as 'Inverted A meri can comment on uproar.' (American): the comment 'Some noise!' turned about gives NOISE SOME, nine letters and not the seven of NOISOME; no clue word removes the extra S and E, and none defines the answer.",
     "clue": "Inverted A meri can comment on uproar.",
-    "recheck": "the page scan is now shown"
+    "answer": "NOISOME"
    }
   },
   {
@@ -1379,13 +1437,34 @@
    },
    "length": 7,
    "clue": {
-    "text": "Why was the bride not esc or ted by her father? (hidden)."
+    "text": "Why was the bride not escorted by her father? (hidden)."
    },
    "solution": "DENOTES",
-   "annotationWithheld": {
-    "why": "Held as 'Why was the bride not esc or ted by her father? (hidden).': the run is hidden in 'bride not esc(orted)', but no word defines the answer, and 'esc or ted' is split by OCR",
-    "clue": "Why was the bride not esc or ted by her father? (hidden).",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "hidden",
+       "at": 47,
+       "note": "hidden says outright that the letters stand in order inside the words of the question"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Why was the bride not escorted by her father",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wedding guest wonders why the bride came up the aisle without her father.",
+     "walkthrough": "The question needs no reply and nothing in it defines the answer: it is there only for its letters, as in some early Times clues."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]

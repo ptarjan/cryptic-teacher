@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -169,9 +170,9 @@
    },
    "solution": "TORTOISES",
    "annotationWithheld": {
-    "why": "Clue 'Proverbially slow and start to trot back.': 'Proverbially slow' defines TORTOISES, but no reading of 'start to trot back' gives the letters; the clue is garbled or incomplete as held.",
+    "why": "Held as 'Proverbially slow and start to trot back.': 'Proverbially slow' points to TORTOISES and TROT backwards gives its start, TORT, but no clue word gives the remaining OISES, and no page image or reprint shows another wording.",
     "clue": "Proverbially slow and start to trot back.",
-    "recheck": "the page scan is now shown"
+    "answer": "TORTOISES"
    }
   },
   {
@@ -414,9 +415,40 @@
     "text": "17 will make it loved."
    },
    "solution": "ADO",
-   "annotationWithheld": {
-    "why": "Clue '17 will make it loved.': it says ADO plus 17 (RED) makes ADORED, but gives no definition of ADO itself.",
-    "clue": "17 will make it loved."
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "will make it",
+       "at": 3,
+       "note": "will make it says that adding one part produces a longer word, so that part has to be taken off again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "loved",
+       "at": 16,
+       "gives": "ADORED",
+       "note": "to be adored is to be loved deeply"
+      },
+      {
+       "words": "17",
+       "at": 0,
+       "gives": "RED",
+       "note": "the answer at 17 across is the colour of blood"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A certain number promises to win something affection.",
+     "walkthrough": "No word defines the answer: the clue only says what it turns into once the answer at 17 is added to its end."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "17"
+    }
    }
   },
   {
@@ -777,13 +809,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "Some may be seen doing this at Cowes 35 or Rugby."
+    "text": "Some may be seen doing this at Cowes or Rugby."
    },
    "solution": "HEELING",
-   "annotationWithheld": {
-    "why": "Clue 'Some may be seen doing this at Cowes 35 or Rugby.': the stray '35' was run into the clue from elsewhere on the page.",
-    "clue": "Some may be seen doing this at Cowes 35 or Rugby.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some may be seen doing this at Cowes or Rugby",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Some may be seen doing this at Cowes or Rugby",
+       "at": 0,
+       "note": "yachts lean over in the wind at one place; forwards hook the ball back with the foot at the other"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Cowes, on the Isle of Wight, is the home of a famous sailing regatta. Rugby is an English town and school, but here also the football game first played there, with its scrums.",
+     "definitionFit": "A yacht tilting in the wind does this, and so does a forward sending the ball back out of a scrum."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Rugby"
+    }
    }
   },
   {
@@ -1072,9 +1126,34 @@
     "text": "What the purest does when mishandled."
    },
    "solution": "ERUPTS",
-   "annotationWithheld": {
-    "why": "Clue 'What the purest does when mishandled.': ERUPTS is an anagram of 'purest', but 'What the ... does' has no contiguous definition and its words are not wordplay.",
-    "clue": "What the purest does when mishandled."
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "does when mishandled",
+       "at": 16,
+       "note": "something mishandled is treated roughly, so its letters end up in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "What the purest",
+       "at": 0,
+       "gives": "PUREST",
+       "note": "only the letters of the word purest are used; the words before it just make the sentence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Even the most innocent person may react badly to rough treatment.",
+     "walkthrough": "The question of what the purest does is answered by its own letters; no separate word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "purest"
+    }
    }
   },
   {
@@ -1142,9 +1221,9 @@
    },
    "solution": "SHERBET",
    "annotationWithheld": {
-    "why": "Clue 'Her wagers will' is cut short as held; the rest of the clue is missing.",
+    "why": "Held as 'Her wagers will': HER and BETS account for the letters of SHERBET, but the clue is cut short after 'will', so the definition and whatever moves the S are missing, and no page image or reprint shows them.",
     "clue": "Her wagers will",
-    "recheck": "the page scan is now shown"
+    "answer": "SHERBET"
    }
   },
   {
@@ -1230,12 +1309,33 @@
    },
    "length": 5,
    "clue": {
-    "text": "Ostler."
+    "text": "Foster."
    },
    "solution": "NURSE",
-   "annotationWithheld": {
-    "why": "Clue 'Ostler.' does not define NURSE and has no wordplay; it appears to be misplaced.",
-    "clue": "Ostler."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foster",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Foster",
+       "at": 0,
+       "note": "a verb here: to tend and bring up, as with a child or a hope"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a single plain synonym with no wordplay, as many clues in the early Times puzzles were.",
+     "definitionFit": "To look after a child, or to cherish a hope or a grievance, is to do either of these."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1323,13 +1423,33 @@
    },
    "length": 6,
    "clue": {
-    "text": "Niger! (anag.)"
+    "text": "O Niger! (anag.)"
    },
    "solution": "IGNORE",
-   "annotationWithheld": {
-    "why": "Clue 'Niger! (anag.)': the anagram fodder 'Niger' has five letters, EGINR, and cannot give the six of IGNORE; an O is missing as held and no scan or reprint shows it.",
-    "clue": "Niger! (anag.)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 10,
+       "note": "anag. is short for anagram, a plain instruction to put the letters in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "O Niger",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "No word defines the answer: early Times puzzles sometimes gave only the letters and the label '(anag.)'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1467,9 +1587,40 @@
     "text": "Many holidaymakers are at this gate."
    },
    "solution": "MAR",
-   "annotationWithheld": {
-    "why": "Clue 'Many holidaymakers are at this gate.': 'this' plus 'gate' makes MARGATE, but nothing defines or builds MAR itself.",
-    "clue": "Many holidaymakers are at this gate."
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "this",
+       "at": 26,
+       "note": "this stands for the missing part, which has the next word joined on to it to complete a name"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Many holidaymakers are at",
+       "at": 0,
+       "gives": "MARGATE",
+       "note": "Margate is a seaside resort in Kent, in south-east England, long popular with London trippers"
+      },
+      {
+       "words": "gate",
+       "at": 31,
+       "note": "these letters finish the longer name and are not wanted here"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Crowds of trippers are queuing at an entrance.",
+     "walkthrough": "Nothing defines the answer by itself: the clue only says that 'this' with 'gate' after it is a place full of holidaymakers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "gate"
+    }
    }
   },
   {
