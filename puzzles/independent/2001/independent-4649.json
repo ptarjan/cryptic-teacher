@@ -20,7 +20,8 @@
  },
  "annotatedBy": [
   "claude-opus-5-5",
-  "claude-sonnet-5-5"
+  "claude-sonnet-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -723,14 +724,68 @@
    },
    "length": 10,
    "clue": {
-    "text": "Unusual note foreign this sea currency on island over Last here",
+    "text": "Unusual note — foreign currency on island over here",
     "enumeration": "10"
    },
    "solution": "REMARKABLE",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Unusual note foreign this sea currency on island over Last here', is garbled: 'this sea' splits 'foreign currency' and 'Last here' is stray; parse would be RE + MARK + rev(ELBA)",
-    "clue": "Unusual note foreign this sea currency on island over Last here",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unusual",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 32,
+       "note": "on sets one part against the next, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "note",
+       "at": 8,
+       "gives": "RE",
+       "note": "re is a note of the sol-fa scale"
+      },
+      {
+       "words": "foreign currency",
+       "at": 15,
+       "gives": "MARK",
+       "note": "the mark was the currency of Germany before the euro"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "over here",
+         "at": 42,
+         "note": "over can mean turned the other way, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "island",
+         "at": 35,
+         "gives": "ELBA",
+         "note": "Elba is the Italian island where Napoleon was exiled"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strange banknote from abroad turns up on this island.",
+     "walkthrough": "'Note' and 'foreign currency' look like one banknote, but the note is a musical one.",
+     "definitionFit": "Something unusual is worth commenting on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
    }
   },
   {
@@ -903,14 +958,43 @@
    },
    "length": 8,
    "clue": {
-    "text": "German mug for and bac physicist",
+    "text": "A German mug for physicist",
     "enumeration": "8"
    },
    "solution": "EINSTEIN",
-   "annotationWithheld": {
-    "why": "Clue as held, 'German mug for and bac physicist', is garbled: nothing printed gives EIN beside STEIN (mug), and 'for and bac' is unreadable",
-    "clue": "German mug for and bac physicist",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "physicist",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A German",
+       "at": 0,
+       "gives": "EIN",
+       "note": "ein is the German word for a"
+      },
+      {
+       "words": "mug",
+       "at": 9,
+       "gives": "STEIN",
+       "note": "a stein is a large beer mug"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scientist is given a beer mug from Germany.",
+     "walkthrough": "'A German' looks like a person or a description of the mug; it asks for the German word for 'a'.",
+     "definitionFit": "He was the scientist who devised the theory of relativity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "German"
+    }
    }
   },
   {
@@ -976,14 +1060,43 @@
    },
    "length": 6,
    "clue": {
-    "text": "Try and Priest, for one, will do this",
+    "text": "Priest, for one, will do this",
     "enumeration": "6"
    },
    "solution": "PREACH",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Try and Priest, for one, will do this', gives P (priest) but no clue word supplies REACH; a word appears lost in OCR",
-    "clue": "Try and Priest, for one, will do this",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Priest, for one, will do this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Priest",
+       "at": 0,
+       "gives": "PR"
+      },
+      {
+       "words": "for one",
+       "at": 8,
+       "gives": "EACH",
+       "note": "a price for one is the price of every single item, as in ten pence apiece"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A clergyman is offered as an example of someone who does a certain job.",
+     "walkthrough": "The whole clue is the definition, while 'Priest, for one' also supplies the letters. 'For one' reads as 'for example', but the wordplay wants its price-tag sense.",
+     "definitionFit": "Giving sermons is part of a clergyman's work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
    }
   },
   {

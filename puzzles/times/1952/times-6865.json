@@ -59,7 +59,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -256,14 +257,53 @@
    },
    "length": 8,
    "clue": {
-    "text": "Eegin less",
+    "text": "Begin less less",
     "enumeration": "8"
    },
    "solution": "STARTLES",
-   "annotationWithheld": {
-    "why": "Held as 'Eegin less': 'Begin' gives START and 'less' perhaps a cut-short LES, but no definition of STARTLES and no word to cut 'less' survive in the scanned text; the clue looks cut short.",
-    "clue": "Eegin less",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Begin",
+       "at": 0,
+       "gives": "START",
+       "note": "to begin is to start"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "less",
+         "at": 6,
+         "pick": 1,
+         "note": "less means with something taken away, so what comes after it is cut short"
+        }
+       ],
+       "parts": [
+        {
+         "words": "less",
+         "at": 11,
+         "gives": "LESS",
+         "note": "this one is simply the word as printed, before it is cut"
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It sounds like advice to take on fewer things.",
+     "walkthrough": "The clue has no definition: every word is wordplay. The word 'less' appears twice, once as an instruction and once as the thing it acts on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "less"
+    }
    }
   },
   {

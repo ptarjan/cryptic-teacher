@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -783,9 +784,31 @@
     "enumeration": "6"
    },
    "solution": "CANDIA",
-   "annotationWithheld": {
-    "why": "Clue '101 A' is pure wordplay (CI = C and I, + A) with no defining word for CANDIA; the rebus form refuses the reading C AND I A and no preamble defines it",
-    "clue": "101 A"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "101",
+       "at": 0,
+       "gives": "CANDI",
+       "note": "in Roman numerals 101 is written as a hundred and a one, and the joining word is spelt out between the two numerals"
+      },
+      {
+       "words": "A",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It looks like a house or flat number.",
+     "walkthrough": "The clue has no definition: the answer is an old name for Crete and for its chief city, now Heraklion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "101"
+    }
    }
   },
   {
@@ -1155,11 +1178,34 @@
     "text": "Trade's looking up, one hears",
     "enumeration": "4"
    },
-   "solution": "ROOM",
-   "annotationWithheld": {
-    "why": "Clue 'Trade's looking up, one hears' gives no parse for ROOM (it suggests BOOM); likely OCR or setter slip with no source to confirm",
-    "clue": "Trade's looking up, one hears",
-    "recheck": "the page scan is now shown"
+   "solution": "BOOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trade's looking up, one hears",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Trade's looking up, one hears",
+       "at": 0,
+       "note": "business that is looking up is thriving, and the word for that is also a deep, loud noise, which is something one hears"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody passes on a rumour that business is improving.",
+     "walkthrough": "'One hears' looks like 'so rumour has it', but it also points to a noise. The solution as printed has a different first letter, which no other answer crosses.",
+     "definitionFit": "The word names both a spell of thriving business and a deep resounding noise."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hears"
+    }
    }
   },
   {

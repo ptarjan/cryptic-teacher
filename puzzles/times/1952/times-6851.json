@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -569,10 +570,50 @@
     "enumeration": "9"
    },
    "solution": "ANTARCTIC",
-   "annotationWithheld": {
-    "why": "'Frolic about a broken cart' as held: ANTIC round ARCT (anagram of CART) gives ANTARCTIC, but no word defines the answer and 'a' is spare; a defining word seems lost in OCR and no reprint was found",
-    "clue": "Frolic about a broken cart",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 7,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Frolic",
+       "at": 0,
+       "gives": "ANTIC",
+       "note": "an antic is a playful trick or caper"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a broken",
+         "at": 13,
+         "note": "something broken is in pieces, so the letters no longer stand in their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cart",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Children play around a wrecked wagon.",
+     "walkthrough": "The clue has no definition: every word is wordplay, and the answer is a region at the bottom of the globe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
