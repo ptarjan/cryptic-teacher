@@ -15,8 +15,62 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-22",
+  "check": "34 entries, 58 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
+  "printed": {
+   "1-down": "MEDAL",
+   "2-down": "BANKNOTE",
+   "4-down": "HIDDEN",
+   "5-down": "ANONYM",
+   "6-down": "FILLET",
+   "7-down": "BARBER",
+   "8-across": "SEPARATION",
+   "9-across": "PISA",
+   "10-across": "JACKLONDON",
+   "11-across": "CLUB",
+   "12-across": "RINGMASTER",
+   "13-down": "IRONY",
+   "14-down": "GYRAL",
+   "15-down": "AUNT",
+   "16-down": "EXIT",
+   "19-down": "SCAR",
+   "20-across": "ECHO",
+   "21-across": "RUNG",
+   "22-down": "GOODNAME",
+   "23-across": "TOOTH",
+   "24-across": "MOTORCYCLE",
+   "25-down": "TOMBOY",
+   "26-down": "CERISE",
+   "27-down": "CRUTCH",
+   "28-down": "EXHALE",
+   "29-down": "BISON",
+   "30-across": "LIMP",
+   "31-across": "ROUGHINGIT",
+   "32-across": "DOOM"
+  },
+  "looked": {
+   "3-down": {
+    "answer": "LABOUR",
+    "sure": 95,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "BOOTS",
+    "sure": 95,
+    "flag": false
+   },
+   "33-across": {
+    "answer": "SICKLEMOON",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +84,58 @@
     "text": "If the boy turns up after me here's some reward",
     "enumeration": "5"
    },
-   "solution": "MEDAL"
+   "solution": "MEDAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some reward",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 20,
+       "note": "after says that this piece comes later than the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "me",
+       "at": 26
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns up",
+         "at": 11,
+         "note": "in a down answer, turning up means the letters climb from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the boy",
+         "at": 3,
+         "gives": "LAD",
+         "note": "a lad is a boy"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prize is offered if a boy arrives later than the speaker.",
+     "walkthrough": "'Turns up' reads as 'arrives', but in a down clue it describes direction.",
+     "definitionFit": "It is a prize given for bravery or for winning."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +149,48 @@
     "text": "Money here is something tied up in poison",
     "enumeration": "8"
    },
-   "solution": "BANKNOTE"
+   "solution": "BANKNOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Money",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 32,
+       "note": "in says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "poison",
+       "at": 35,
+       "gives": "BANE",
+       "note": "bane is an old word for poison, as in the plant name henbane"
+      },
+      {
+       "words": "something tied up",
+       "at": 14,
+       "gives": "KNOT",
+       "note": "a knot is what you make by tying string or rope"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Funds are locked away in something toxic.",
+     "walkthrough": "'Tied up' suggests money that cannot be spent, but it is about string.",
+     "definitionFit": "This is a piece of paper currency."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tied"
+    }
+   }
   },
   {
    "number": 3,
@@ -56,6 +202,31 @@
    "length": 6,
    "clue": {
     "text": "Work for the government"
+   },
+   "solution": "LABOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Work",
+      "at": 0,
+      "meaning": "toil, especially hard physical toil"
+     },
+     {
+      "text": "the government",
+      "at": 9,
+      "meaning": "the party in power in Britain when the puzzle appeared in March 1947, under Clement Attlee"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody has a job in the civil service.",
+     "walkthrough": "The clue sounds like a civil servant's job. Split it at 'for': the second half depends on the date, 1947, when Attlee's party was in office.",
+     "definitionFit": "It means toil, and it is the name of the British party that governed in 1947."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "government"
+    }
    }
   },
   {
@@ -67,10 +238,51 @@
    },
    "length": 6,
    "clue": {
-    "text": "It is not now apparent, but after century would be subjected to een sure",
+    "text": "It is not now apparent, but after a century would be subjected to censure",
     "enumeration": "6"
    },
-   "solution": "HIDDEN"
+   "solution": "HIDDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not now apparent",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 28,
+       "note": "the clue says what the answer becomes when it stands after something extra, so that extra is taken off again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "subjected to censure",
+       "at": 53,
+       "gives": "CHIDDEN",
+       "note": "chidden is the old past participle of chide, to scold"
+      },
+      {
+       "words": "a century",
+       "at": 34,
+       "gives": "C",
+       "note": "C is the Roman numeral for 100"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is out of sight today but will be condemned in a hundred years.",
+     "walkthrough": "'Century' seems to be a stretch of time, but it is a numeral. The clue describes a longer word, the answer with that numeral in front.",
+     "definitionFit": "Something out of sight cannot be seen at present."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "century"
+    }
+   }
   },
   {
    "number": 5,
@@ -81,10 +293,43 @@
    },
    "length": 6,
    "clue": {
-    "text": "He is not identified changes",
+    "text": "He is not identified on many changes",
     "enumeration": "6"
    },
-   "solution": "ANONYM"
+   "solution": "ANONYM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He is not identified",
+      "at": 0,
+      "note": "the clue describes the person in a sentence, where the noun simply names him"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changes",
+       "at": 29,
+       "note": "a change is an alteration, so the letters are put into another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "on many",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is not recognised although he has altered many times.",
+     "definitionFit": "This is a rare noun for a person whose name is not given."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "changes"
+    }
+   }
   },
   {
    "number": 6,
@@ -98,7 +343,31 @@
     "text": "It may go to a lady's head, make no bones about it!",
     "enumeration": "6"
    },
-   "solution": "FILLET"
+   "solution": "FILLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may go to a lady's head",
+      "at": 0,
+      "meaning": "a ribbon or band worn round the hair"
+     },
+     {
+      "text": "make no bones about it",
+      "at": 28,
+      "meaning": "to take the skeleton out of a fish or a piece of meat"
+     }
+    ],
+    "explanation": {
+     "surface": "Success may make a lady conceited, and there is no denying it.",
+     "walkthrough": "Both halves are idioms to be taken literally: something put on the head, and a fishmonger's work.",
+     "definitionFit": "One sense is a hair ribbon; the other is to cut the bones out of fish."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bones"
+    }
+   }
   },
   {
    "number": 7,
@@ -111,7 +380,35 @@
    "clue": {
     "text": "For a customer to refuse to pay him may be barefaced robbery"
    },
-   "solution": "BAREER"
+   "solution": "BARBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For a customer to refuse to pay him may be barefaced robbery",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "For a customer to refuse to pay him may be barefaced robbery",
+       "at": 0,
+       "note": "'barefaced' means shameless, but it also describes a customer who has just been shaved"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shameless customer cheats a tradesman out of his money.",
+     "walkthrough": "'Barefaced robbery' is an idiom for shameless theft. Here the thief really does have a bare face, thanks to the man he has not paid.",
+     "definitionFit": "He shaves men, so a client who leaves without paying does so with a smooth chin."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "barefaced"
+    }
+   }
   },
   {
    "number": 8,
@@ -125,7 +422,54 @@
     "text": "Animals retreating with one's ration doesn't help to keep things together",
     "enumeration": "10"
    },
-   "solution": "SEPARATION"
+   "solution": "SEPARATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "doesn't help to keep things together",
+      "at": 37,
+      "note": "the clue gives a verb phrase describing what the noun does"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "retreating",
+         "at": 8,
+         "note": "retreating means going back the way you came, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Animals",
+         "at": 0,
+         "gives": "APES",
+         "note": "apes are animals, the tailless primates"
+        }
+       ]
+      },
+      {
+       "words": "one's ration",
+       "at": 24,
+       "gives": "RATION",
+       "note": "a ration is the fixed share allowed to one person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Beasts slink away with somebody's food allowance, and the group falls apart.",
+     "walkthrough": "Rationing was still in force in Britain when this appeared in 1947, so 'ration' sounded like everyday grumbling.",
+     "definitionFit": "Parting things is the opposite of keeping them united."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retreating"
+    }
+   }
   },
   {
    "number": 9,
@@ -139,7 +483,43 @@
     "text": "Think of an exotic leaning to knock back a little drink!",
     "enumeration": "4"
    },
-   "solution": "PISA"
+   "solution": "PISA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Think of an exotic leaning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "to knock back",
+       "at": 27,
+       "note": "to knock something back is to send it the other way, so the letters are read from the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a little drink",
+       "at": 41,
+       "gives": "ASIP",
+       "note": "a sip is a small mouthful of drink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with foreign tastes fancies downing a small tipple.",
+     "walkthrough": "'Leaning' looks like a fondness or tendency; it is physical, and belongs to a famous tower.",
+     "definitionFit": "The Italian city is where a foreign tower famously tilts."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "leaning"
+    }
+   }
   },
   {
    "number": 10,
@@ -159,7 +539,35 @@
      }
     ]
    },
-   "solution": "JACKLONDON"
+   "solution": "JACKLONDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "American writer considered capital, in part",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "American writer considered capital, in part",
+       "at": 0,
+       "note": "'capital' means a seat of government as well as first-rate, and only part of the writer's name is one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Critics think some of an American author's work is first-rate.",
+     "walkthrough": "'Capital' reads as old-fashioned praise, and 'in part' as a reservation about it; the surname alone is a capital city.",
+     "definitionFit": "He wrote The Call of the Wild, and his surname is also a British city."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 11,
@@ -173,7 +581,35 @@
     "text": "Some women complain their husbands get too struck with it!",
     "enumeration": "4"
    },
-   "solution": "CLUE"
+   "solution": "CLUB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some women complain their husbands get too struck with it!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Some women complain their husbands get too struck with it!",
+       "at": 0,
+       "note": "'struck with' means charmed by, but it also suggests being hit with a heavy stick"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wives grumble that their husbands are besotted with something.",
+     "walkthrough": "'Struck with' plays two ways: a man may be too fond of his social haunt, and a person may be struck with a cudgel.",
+     "definitionFit": "It is both a members' society where men spend their evenings and a weapon for hitting people."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "struck"
+    }
+   }
   },
   {
    "number": 12,
@@ -187,7 +623,35 @@
     "text": "He has the whip hand, and the show revolves around him",
     "enumeration": "10"
    },
-   "solution": "RINGMASTER"
+   "solution": "RINGMASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He has the whip hand, and the show revolves around him",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He has the whip hand, and the show revolves around him",
+       "at": 0,
+       "note": "'whip hand' and 'revolves around' are figures of speech for being in charge, and here both are literally true"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A domineering star controls everyone in the production.",
+     "walkthrough": "Take both idioms literally: he holds a real whip, and horses really do circle him.",
+     "definitionFit": "A circus presenter cracks a whip in the centre while the acts go round."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "whip"
+    }
+   }
   },
   {
    "number": 13,
@@ -201,7 +665,31 @@
     "text": "Rather metallic form of expression",
     "enumeration": "5"
    },
-   "solution": "IRONY"
+   "solution": "IRONY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rather metallic",
+      "at": 0,
+      "meaning": "somewhat like a common metal, by adding a letter to the metal's name as in 'silvery'"
+     },
+     {
+      "text": "form of expression",
+      "at": 16,
+      "meaning": "saying the opposite of what you mean"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone's voice or look has a tinny quality.",
+     "walkthrough": "The first half is a playful adjective made from the metal's name.",
+     "definitionFit": "One sense is 'like iron'; the other is a figure of speech in which the words mean their opposite."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "metallic"
+    }
+   }
   },
   {
    "number": 14,
@@ -212,10 +700,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "Depicted in foggy R.A.landscape as on the turn",
+    "text": "Depicted in foggy R.A. landscape as on the turn",
     "enumeration": "5"
    },
-   "solution": "GYRAL"
+   "solution": "GYRAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the turn",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Depicted in",
+       "at": 0,
+       "note": "something depicted in a picture is found there, so look for the letters within the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "foggy R.A. landscape",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A misty painting by a Royal Academician shows the weather changing.",
+     "walkthrough": "'R.A.' stands for Royal Academician, a member of London's Royal Academy of Arts. It is there only for its letters.",
+     "definitionFit": "Something moving in a circle or spiral is turning."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "landscape"
+    }
+   }
   },
   {
    "number": 15,
@@ -226,10 +747,38 @@
    },
    "length": 4,
    "clue": {
-    "text": "With Sally she is fair game for any one",
+    "text": "With Sally she is fair game for anyone",
     "enumeration": "4"
    },
-   "solution": "AUNT"
+   "solution": "AUNT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With Sally she is fair game for anyone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "With Sally she is fair game for anyone",
+       "at": 0,
+       "note": "'fair game' is literal: a game at a fair, in which people throw things at a wooden figure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman out with her friend Sally is open to attack from all.",
+     "walkthrough": "At British fairs, players throw sticks or balls at a dummy of an old woman. Put this family word before 'Sally' to name the stall.",
+     "definitionFit": "The relative's title comes before 'Sally' in the name of a fairground throwing stall."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fair"
+    }
+   }
   },
   {
    "number": 16,
@@ -240,10 +789,39 @@
    },
    "length": 4,
    "clue": {
-    "text": "What it used to be, apparently, one has this to go by",
+    "text": "What it used to be, apparently, if one has this to go by",
     "enumeration": "4"
    },
-   "solution": "EXIT"
+   "solution": "EXIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one has this to go by",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "EX IT",
+     "parts": [
+      {
+       "words": "What it used to be, apparently",
+       "at": 0,
+       "note": "'ex' means former, so a former 'it' is what the thing used to be"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is judged only by what it was in the past.",
+     "walkthrough": "'To go by' seems to mean 'to judge from', but it is about leaving a building.",
+     "definitionFit": "It is the way out, by which people leave."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "go"
+    }
+   }
   },
   {
    "number": 17,
@@ -256,6 +834,35 @@
    "clue": {
     "text": "He polishes himself in pairs",
     "enumeration": "5"
+   },
+   "solution": "BOOTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He polishes himself in pairs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He polishes himself in pairs",
+       "at": 0,
+       "note": "the servant is known by the name of the footwear he cleans, which comes two at a time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vain man seems to be buffing himself up twice over.",
+     "walkthrough": "An old British hotel employed a servant to clean guests' footwear, and he was called by the plural name of the things he shined.",
+     "definitionFit": "The hotel servant who shines shoes shares his name with the footwear, which is worn in twos."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "himself"
+    }
    }
   },
   {
@@ -269,6 +876,45 @@
    "clue": {
     "text": "A card game comes to town",
     "enumeration": "4"
+   },
+   "solution": "OSLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "town",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "move",
+     "indicators": [
+      {
+       "text": "comes to",
+       "at": 12,
+       "note": "to come to a place is to travel there, so a letter makes a journey within the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A card game",
+       "at": 0,
+       "gives": "SOLO",
+       "note": "solo is solo whist, a card game for four"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A card tournament arrives in the neighbourhood.",
+     "walkthrough": "Solo whist was a favourite British card game of the period. 'Comes to' is a loose signal: only the first letter moves.",
+     "definitionFit": "The Norwegian capital is a place where people live, so it is an example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "comes"
+    }
    }
   },
   {
@@ -283,7 +929,34 @@
     "text": "The proof of injury, perhaps",
     "enumeration": "4"
    },
-   "solution": "SCAR"
+   "solution": "SCAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The proof of injury, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The proof of injury, perhaps",
+       "at": 0,
+       "note": "'proof' suggests papers for a court, but this evidence ... ... on the body"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A claimant must produce evidence of being hurt.",
+     "walkthrough": "The clue sounds like a legal claim for damages, but the evidence is on the skin.",
+     "definitionFit": "A mark left on the skin shows that there was once a wound."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "proof"
+    }
+   }
   },
   {
    "number": 20,
@@ -297,7 +970,35 @@
     "text": "This is not speaking after reflection, but just the reverse",
     "enumeration": "4"
    },
-   "solution": "ECHO"
+   "solution": "ECHO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is not speaking after reflection, but just the reverse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This is not speaking after reflection, but just the reverse",
+       "at": 0,
+       "note": "'reflection' is thought, but also sound bouncing back, and that reflection comes after the speaking"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody blurts things out without thinking first.",
+     "walkthrough": "'Reflection' seems to be careful thought. Here it is sound thrown back, so the speaking comes first and the reflection follows.",
+     "definitionFit": "It is a sound reflected back after somebody has spoken."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "reflection"
+    }
+   }
   },
   {
    "number": 21,
@@ -308,10 +1009,38 @@
    },
    "length": 4,
    "clue": {
-    "text": "This Is past the first part of 12 across",
+    "text": "This is past the first part of 12 across",
     "enumeration": "4"
    },
-   "solution": "RUNG"
+   "solution": "RUNG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is past the first part of 12 across",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This is past the first part of 12 across",
+       "at": 0,
+       "note": "'past' is a matter of grammar here: take the first word of that answer as a verb and put it in a past form"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something lies beyond the opening section of another answer.",
+     "walkthrough": "'Past' looks like a position, further along than something; it is a tense. The first part of 12 across is also a verb, for what bells do.",
+     "definitionFit": "It is the past participle of the verb for sounding a bell."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "past"
+    }
+   }
   },
   {
    "number": 22,
@@ -322,7 +1051,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Excellent means of identity that I bound up with honour",
+    "text": "Excellent means of identity that is bound up with honour",
     "enumeration": "4,4",
     "separators": [
      {
@@ -331,7 +1060,41 @@
      }
     ]
    },
-   "solution": "GOODNAME"
+   "solution": "GOODNAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that is bound up with honour",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Excellent",
+       "at": 0,
+       "gives": "GOOD",
+       "note": "good can stand for excellent, as in praise for fine work"
+      },
+      {
+       "words": "means of identity",
+       "at": 10,
+       "gives": "NAME",
+       "note": "a name is what identifies a person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fine identity papers are tied up with a person's integrity.",
+     "walkthrough": "'Means of identity' suggests the identity cards that Britons still carried in 1947.",
+     "definitionFit": "A person's reputation depends on being thought honourable."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "identity"
+    }
+   }
   },
   {
    "number": 23,
@@ -345,7 +1108,35 @@
     "text": "It is sound if curtailed, but has a bite to it",
     "enumeration": "5"
    },
-   "solution": "TOOTH"
+   "solution": "TOOTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is sound if curtailed, but has a bite to it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is sound if curtailed, but has a bite to it",
+       "at": 0,
+       "note": "'curtailed' means docked of its last letter, which leaves the noise of a horn, and the 'bite' is literal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An argument is solid when cut short, though it has a sharp edge.",
+     "walkthrough": "'Sound' looks like 'reliable', but it is a noise: remove the last letter and a horn's blast is left. The bite is a real one.",
+     "definitionFit": "It does the biting in the mouth, and loses its last letter to leave a noise."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 24,
@@ -356,7 +1147,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Cry to, comet!\" (anag.)(T.T. winner?)",
+    "text": "\"Cry 'lo, comet!\" (anag.) (T.T. winner?)",
     "enumeration": "5,5",
     "separators": [
      {
@@ -365,7 +1156,40 @@
      }
     ]
    },
-   "solution": "MOTORCYCLE"
+   "solution": "MOTORCYCLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "T.T. winner?",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 19,
+       "note": "this is the standard short form of 'anagram', printed openly in older puzzles"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cry 'lo, comet",
+       "at": 1
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hails a passing comet.",
+     "walkthrough": "The T.T. is the Tourist Trophy, the famous races held on the Isle of Man. ''Lo' is short for 'hello'.",
+     "definitionFit": "The Tourist Trophy is a road race for these two-wheeled machines, so one of them wins it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "T.T."
+    }
+   }
   },
   {
    "number": 24,
@@ -378,6 +1202,48 @@
    "clue": {
     "text": "The sort of indisposition a young man gets in Spring",
     "enumeration": "6"
+   },
+   "solution": "MALADY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sort of indisposition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "gets in",
+       "at": 38,
+       "note": "to get in is to enter, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Spring",
+       "at": 46,
+       "gives": "MAY",
+       "note": "May is a spring month in Britain"
+      },
+      {
+       "words": "a young man",
+       "at": 26,
+       "gives": "LAD",
+       "note": "a lad is a young man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young man falls lovesick when spring arrives.",
+     "walkthrough": "The clue recalls Tennyson's line that in the spring a young man's fancy lightly turns to thoughts of love.",
+     "definitionFit": "An illness or ailment is a state of being unwell."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spring"
+    }
    }
   },
   {
@@ -392,7 +1258,35 @@
     "text": "Lively girl who made a grave start",
     "enumeration": "6"
    },
-   "solution": "TOMBOY"
+   "solution": "TOMBOY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lively girl who made a grave start",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lively girl who made a grave start",
+       "at": 0,
+       "note": "'grave' is a burial place here, and the word for her starts with another word for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cheerful girl began life in a very solemn way.",
+     "walkthrough": "'Grave' looks like 'serious', the opposite of 'lively'. It is a noun, and its synonym makes up the first four letters.",
+     "definitionFit": "She is an energetic girl who enjoys rough games."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "grave"
+    }
+   }
   },
   {
    "number": 26,
@@ -406,7 +1300,33 @@
     "text": "Fruity colour",
     "enumeration": "6"
    },
-   "solution": "CERISE"
+   "solution": "CERISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruity colour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fruity colour",
+       "at": 0,
+       "note": "the shade takes its name from the French word for a small red fruit"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The word is French for 'cherry'.",
+     "definitionFit": "This shade of bright red is named after the cherry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fruity"
+    }
+   }
   },
   {
    "number": 27,
@@ -417,10 +1337,38 @@
    },
    "length": 6,
    "clue": {
-    "text": "Yield a foot and you may well ned this",
+    "text": "Yield a foot and you may well need this",
     "enumeration": "6"
    },
-   "solution": "CRUTCH"
+   "solution": "CRUTCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yield a foot and you may well need this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Yield a foot and you may well need this",
+       "at": 0,
+       "note": "'a foot' is a measure of ground, but it is also part of the body"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Give up a little ground and you will need help.",
+     "walkthrough": "'Yield a foot' sounds like retreating twelve inches. Lose the other kind of foot, and you need help with walking.",
+     "definitionFit": "It is a support for someone who cannot walk on both legs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "foot"
+    }
+   }
   },
   {
    "number": 28,
@@ -431,10 +1379,38 @@
    },
    "length": 6,
    "clue": {
-    "text": "Do this to reduce the chest measure ment",
+    "text": "Do this to reduce the chest measurement",
     "enumeration": "6"
    },
-   "solution": "EXHALE"
+   "solution": "EXHALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do this to reduce the chest measurement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Do this to reduce the chest measurement",
+       "at": 0,
+       "note": "the reduction takes a moment and needs no diet, because the chest shrinks as air leaves it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice is offered to someone who wants to slim.",
+     "walkthrough": "It sounds like a slimming tip, but one breath is enough.",
+     "definitionFit": "Breathing out empties the lungs, so the ribs draw in."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "reduce"
+    }
+   }
   },
   {
    "number": 29,
@@ -445,10 +1421,49 @@
    },
    "length": 5,
    "clue": {
-    "text": "Is. in good French, an animal",
+    "text": "Is, in good French, an animal",
     "enumeration": "5"
    },
-   "solution": "BISON"
+   "solution": "BISON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an animal",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 4,
+       "note": "in says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "good French",
+       "at": 7,
+       "gives": "BON",
+       "note": "bon is the French word for good"
+      },
+      {
+       "words": "Is",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An animal is said to speak French well.",
+     "walkthrough": "'In good French' sounds like fluent speech, but it asks for the French word for 'good'.",
+     "definitionFit": "This is a large, shaggy wild ox."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "good"
+    }
+   }
   },
   {
    "number": 30,
@@ -462,7 +1477,31 @@
     "text": "May be due to stiff 17 across, but it's not stiff really",
     "enumeration": "4"
    },
-   "solution": "LIME"
+   "solution": "LIMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "May be due to stiff 17 across",
+      "at": 0,
+      "meaning": "a way of walking unevenly, which hard new footwear can cause"
+     },
+     {
+      "text": "it's not stiff really",
+      "at": 35,
+      "meaning": "floppy, with no firmness"
+     }
+    ],
+    "explanation": {
+     "surface": "Something blamed on stiff footwear turns out not to be stiff.",
+     "walkthrough": "One half wants a noun and the other an adjective: tight, hard footwear makes you hobble, while the same word describes a wilted lettuce.",
+     "definitionFit": "A hobble can come from hard boots, and the adjective means floppy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stiff"
+    }
+   }
   },
   {
    "number": 31,
@@ -482,7 +1521,40 @@
      }
     ]
    },
-   "solution": "ROUGHINGIT"
+   "solution": "ROUGHINGIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "living hard",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to come to",
+       "at": 13,
+       "note": "one thing comes to another when it turns into it, so the letters settle into a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "In tough rig",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody in rugged clothes is about to start a harsh life.",
+     "walkthrough": "'Rig' suggests an outfit, such as tough clothing for the outdoors, but it is only there for its letters.",
+     "definitionFit": "Someone doing this, on a camping trip perhaps, goes without comforts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rig"
+    }
+   }
   },
   {
    "number": 32,
@@ -496,7 +1568,41 @@
     "text": "Fate reverses one's state of mind",
     "enumeration": "4"
    },
-   "solution": "DOOM"
+   "solution": "DOOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "reverses",
+       "at": 5,
+       "note": "to reverse is to go the opposite way, so the letters are taken back to front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one's state of mind",
+       "at": 14,
+       "gives": "MOOD",
+       "note": "a mood is how a person feels at the time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Destiny changes how a person feels.",
+     "definitionFit": "Both words name an unavoidable destiny, usually a grim one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reverses"
+    }
+   }
   },
   {
    "number": 33,
@@ -515,6 +1621,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SICKLEMOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The harvest moon is this at first, of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The harvest moon is this at first, of course",
+       "at": 0,
+       "note": "'at first' means early in its monthly cycle, when it is a thin curve shaped like a reaper's tool"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The full moon of autumn is being described in its early days.",
+     "walkthrough": "The harvest moon is the full one nearest the autumn equinox. When new it is a crescent, and the curved blade it resembles is itself used at harvest.",
+     "definitionFit": "Every full moon starts as a thin crescent, the shape of a reaping blade."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "harvest"
+    }
    }
   }
  ]
