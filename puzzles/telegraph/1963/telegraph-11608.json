@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-16",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed; printed-crossing fills: 30-across",
+  "model": "opus",
+  "date": "2026-12-22",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-down": "EGRETS",
    "2-down": "MEETING",
@@ -49,8 +49,18 @@
    "28-across": "VISTA",
    "29-across": "WINNING",
    "31-across": "ESTATE"
+  },
+  "looked": {
+   "25-down": {
+    "answer": "STANDS",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,10 +71,43 @@
    },
    "length": 6,
    "clue": {
-    "text": "Possibly greets the fliers.",
+    "text": "Possibly greets the fliers …",
     "enumeration": "6"
    },
-   "solution": "EGRETS"
+   "solution": "EGRETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the fliers",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Possibly",
+       "at": 0,
+       "note": "possibly suggests another arrangement could exist, so the letters are reordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "greets",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone may be welcoming airmen as they land.",
+     "walkthrough": "'Fliers' suggests air crew or passengers, but these have feathers: they are white wading birds of the heron family.",
+     "definitionFit": "These are white herons, birds that fly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fliers"
+    }
+   }
   },
   {
    "number": 2,
@@ -78,7 +121,45 @@
     "text": "… coming together as is suitable in a string",
     "enumeration": "7"
    },
-   "solution": "MEETING"
+   "solution": "MEETING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "coming together",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "as is suitable",
+       "at": 18,
+       "gives": "MEET",
+       "note": "meet is an old adjective for fitting or proper, as in 'it is meet and right'"
+      },
+      {
+       "words": "in",
+       "at": 33
+      },
+      {
+       "words": "a string",
+       "at": 36,
+       "gives": "G",
+       "note": "G is one of the strings of a violin or guitar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Things gather neatly, threaded along a line.",
+     "walkthrough": "'In' looks like a container signal, but it simply supplies its own letters.",
+     "definitionFit": "People coming together at one place are doing exactly this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "string"
+    }
+   }
   },
   {
    "number": 3,
@@ -89,7 +170,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Heavens above! \"he may exclaim, as he stares fascinated at the-screen",
+    "text": "\"Heavens above!\" he may exclaim, as he stares fascinated at the screen",
     "enumeration": "4-5",
     "separators": [
      {
@@ -98,7 +179,35 @@
      }
     ]
    },
-   "solution": "STARGAZER"
+   "solution": "STARGAZER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Heavens above!\" he may exclaim, as he stares fascinated at the screen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Heavens above!\" he may exclaim, as he stares fascinated at the screen",
+       "at": 0,
+       "note": "the exclamation is meant literally, as the sky overhead, and the screen can show celebrities of the cinema"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A startled viewer cries out at something shocking on the television.",
+     "walkthrough": "'Heavens above' sounds like mere surprise, but it is what an astronomer watches. The screen brings in the film kind of celebrity.",
+     "definitionFit": "An astronomer looks up at the heavens, while a cinema fan looks in wonder at famous actors."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Heavens"
+    }
+   }
   },
   {
    "number": 4,
@@ -112,7 +221,40 @@
     "text": "American adaptability conceals a neighbour",
     "enumeration": "6"
    },
-   "solution": "CANADA"
+   "solution": "CANADA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a neighbour",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "conceals",
+       "at": 22,
+       "note": "to conceal is to keep something out of sight within, so look inside the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "American adaptability",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A flexible attitude in the United States masks the person next door.",
+     "walkthrough": "The neighbour is a country, not a person, and 'American' tells you whose neighbour it is.",
+     "definitionFit": "This country shares a long land border with the United States."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "neighbour"
+    }
+   }
   },
   {
    "number": 5,
@@ -126,7 +268,31 @@
     "text": "An order to pay? It has sometimes been obeyed only at great cost",
     "enumeration": "6"
    },
-   "solution": "CHARGE"
+   "solution": "CHARGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An order to pay",
+      "at": 0,
+      "meaning": "to bill someone is to require money from them, and the sum demanded shares the name"
+     },
+     {
+      "text": "It has sometimes been obeyed only at great cost",
+      "at": 17,
+      "meaning": "the battlefield command to rush at the enemy, as given to the Light Brigade at Balaclava"
+     }
+    ],
+    "explanation": {
+     "surface": "A bill arrives, and settling it has sometimes proved ruinously expensive.",
+     "walkthrough": "'Cost' looks like money, continuing from 'pay', but here it is counted in lives: think of the Light Brigade, cut down at Balaclava in 1854 after a disastrous command.",
+     "definitionFit": "A demand for money, and a military command to attack that can cost many soldiers their lives."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cost"
+    }
+   }
   },
   {
    "number": 5,
@@ -140,7 +306,41 @@
     "text": "Study the hackneyed, and become penitent",
     "enumeration": "8"
    },
-   "solution": "CONTRITE"
+   "solution": "CONTRITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "penitent",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Study",
+       "at": 0,
+       "gives": "CON",
+       "note": "to con is an old verb meaning to study or learn by heart"
+      },
+      {
+       "words": "the hackneyed",
+       "at": 6,
+       "gives": "TRITE",
+       "note": "trite means hackneyed, worn out by overuse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Reading clichés is enough to make anyone feel remorse.",
+     "walkthrough": "'Con' in this sense is now rare outside crosswords and has nothing to do with swindling.",
+     "definitionFit": "A penitent person is full of remorse for having done wrong."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Study"
+    }
+   }
   },
   {
    "number": 6,
@@ -154,7 +354,35 @@
     "text": "It may contain quite a snappy collection!",
     "enumeration": "5"
    },
-   "solution": "ALBUM"
+   "solution": "ALBUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may contain quite a snappy collection!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It may contain quite a snappy collection!",
+       "at": 0,
+       "note": "snappy is taken from snaps, meaning informal photographs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some container holds a set of bad-tempered or stylish things.",
+     "walkthrough": "'Snappy' suggests smart, or likely to bite, but the collection is of snaps, meaning photographs.",
+     "definitionFit": "It is a book in which a family keeps its photographs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "snappy"
+    }
+   }
   },
   {
    "number": 7,
@@ -174,7 +402,35 @@
      }
     ]
    },
-   "solution": "GOLDRING"
+   "solution": "GOLDRING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Given in marriage, it implies joining a precious circle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Given in marriage, it implies joining a precious circle",
+       "at": 0,
+       "note": "the circle is an object worn on the finger, made of a precious metal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bride is given away and enters an exclusive social set.",
+     "walkthrough": "'Given in marriage' suggests the bride, and 'circle' a group of friends, but the thing given is worn on the finger.",
+     "definitionFit": "A wedding band is a circle of precious metal, given as a sign that two people are joined."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "circle"
+    }
+   }
   },
   {
    "number": 8,
@@ -185,7 +441,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Ay.\", Der Tag\" could be its German equivalent",
+    "text": "Ay, \"Der Tag\" could be its German equivalent",
     "enumeration": "5,3",
     "separators": [
      {
@@ -194,7 +450,41 @@
      }
     ]
    },
-   "solution": "GREATDAY"
+   "solution": "GREATDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ay, \"Der Tag\" could be its German equivalent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could be",
+       "at": 14,
+       "note": "could be says these letters are capable of taking another form, so they are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ay, \"Der Tag",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone agrees that a German phrase would translate the expression.",
+     "walkthrough": "'Der Tag' is German for 'the day', once a toast to a long-awaited day of triumph, so the whole clue also describes the answer.",
+     "definitionFit": "'Der Tag' named an eagerly awaited, momentous occasion, so it serves as a German version of the English phrase."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ay"
+    }
+   }
   },
   {
    "number": 9,
@@ -208,7 +498,35 @@
     "text": "Low joints of this description have often been exposed by cool men!",
     "enumeration": "7"
    },
-   "solution": "KNOBBLY"
+   "solution": "KNOBBLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Low joints of this description have often been exposed by cool men!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Low joints of this description have often been exposed by cool men!",
+       "at": 0,
+       "note": "the joints are in the legs, seen when men wear shorts to keep cool; the word wanted describes them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Seedy dives are being unmasked by unflappable fellows.",
+     "walkthrough": "'Low joints' suggests disreputable bars, but these are knees, low on the body, and the men are cool because they are in shorts.",
+     "definitionFit": "The adjective is the stock description of lumpy, bony knees, the sort shown off below a pair of shorts."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "joints"
+    }
+   }
   },
   {
    "number": 10,
@@ -222,7 +540,39 @@
     "text": "Gain admission in forbidden territory",
     "enumeration": "5"
    },
-   "solution": "ENTER"
+   "solution": "ENTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gain admission",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in says that what is wanted lies within the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "forbidden territory",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gets into a place that is strictly off limits.",
+     "definitionFit": "To gain admission to a place is to go in."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 11,
@@ -242,7 +592,35 @@
      }
     ]
    },
-   "solution": "DRYREMARK"
+   "solution": "DRYREMARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A far from sloppy comment!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A far from sloppy comment!",
+       "at": 0,
+       "note": "sloppy is taken as wet or watery, so its opposite describes a comment made with deadpan wit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has made a careful, precise observation.",
+     "walkthrough": "'Sloppy' suggests careless, but it also means watery. Something far from watery gives the everyday name for a quietly ironic observation.",
+     "definitionFit": "Something far from sloppy has no moisture in it, and a comment of that kind is quietly ironic."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sloppy"
+    }
+   }
   },
   {
    "number": 12,
@@ -256,7 +634,41 @@
     "text": "A vintage port, so to speak, in merry England",
     "enumeration": "3"
    },
-   "solution": "RYE"
+   "solution": "RYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A vintage port, so to speak",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 29,
+       "note": "in says that the thing wanted lies within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "merry England",
+       "at": 32
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fine fortified wine is enjoyed in the good old days.",
+     "walkthrough": "'Vintage port' suggests wine, but this port is a harbour town: an old one in Sussex, on England's south coast, linked with the medieval Cinque Ports.",
+     "definitionFit": "It is a historic harbour town in Sussex, so a port of great age."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "port"
+    }
+   }
   },
   {
    "number": 13,
@@ -276,7 +688,40 @@
      }
     ]
    },
-   "solution": "SENTAWAY"
+   "solution": "SENTAWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Given marching orders",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "devious route",
+       "at": 40,
+       "note": "a devious route wanders off the straight path, so the letters take a roundabout order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "went, say, a",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dismissed person leaves, supposedly by a winding road.",
+     "walkthrough": "'Say' looks like an aside meaning 'for example', but it supplies letters.",
+     "definitionFit": "Someone given marching orders has been dismissed and told to go."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
+   }
   },
   {
    "number": 14,
@@ -290,7 +735,39 @@
     "text": "Gives guidance in arts, perhaps",
     "enumeration": "6"
    },
-   "solution": "TRAINS"
+   "solution": "TRAINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gives guidance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 24,
+       "note": "perhaps suggests that this is only one possible arrangement, so the letters may be reordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in arts",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tutor may be teaching the humanities.",
+     "definitionFit": "To give guidance to someone learning a skill is to coach or teach them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arts"
+    }
+   }
   },
   {
    "number": 15,
@@ -304,7 +781,35 @@
     "text": "To say he's not a regular fellow is not to 26 across him",
     "enumeration": "9"
    },
-   "solution": "RESERVIST"
+   "solution": "RESERVIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To say he's not a regular fellow is not to 26 across him",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "To say he's not a regular fellow is not to 26 across him",
+       "at": 0,
+       "note": "regular is meant in the army sense, a full-time professional soldier"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Calling a man a bit odd is, supposedly, no insult.",
+     "walkthrough": "'Not a regular fellow' sounds like a slight on his character, but a regular is a full-time soldier, so it is a plain statement of his military status.",
+     "definitionFit": "He is a part-time soldier called up when needed, as opposed to a member of the regular army."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "regular"
+    }
+   }
   },
   {
    "number": 16,
@@ -318,7 +823,34 @@
     "text": "As a career it can lead to a top job in State management",
     "enumeration": "8"
    },
-   "solution": "POLITICS"
+   "solution": "POLITICS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As a career it can lead to a top job in State management",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "As a career it can lead to a top job in State management",
+       "at": 0,
+       "note": "State management is running a country, so the top job is that of prime minister or president"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A careers adviser describes the way to a senior post in a nationalised industry.",
+     "walkthrough": "'State management' suggests running a nationalised industry, but the thing managed is the nation itself.",
+     "definitionFit": "This is the profession of those who seek to govern, and its highest post is leader of the country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "management"
+    }
+   }
   },
   {
    "number": 17,
@@ -332,7 +864,12 @@
     "text": "Feel rather quieter",
     "enumeration": "3"
    },
-   "solution": "EEL"
+   "solution": "EEL",
+   "annotationWithheld": {
+    "why": "'Feel rather quieter' (3), as the scan prints it: the wordplay is FEEL without F (loud), which uses every word, and no word defines EEL.",
+    "clue": "Feel rather quieter",
+    "answer": "EEL"
+   }
   },
   {
    "number": 18,
@@ -346,7 +883,40 @@
     "text": "Set anger in its right perspective, yet alienate all the same",
     "enumeration": "8"
    },
-   "solution": "ESTRANGE"
+   "solution": "ESTRANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "alienate",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in its right perspective",
+       "at": 10,
+       "note": "putting something in its right perspective means arranging it correctly, so the letters need reordering"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Set anger",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Even anger that is sensibly kept in proportion can drive people away.",
+     "walkthrough": "'Set' looks like an instruction to place the anger somewhere, but it is part of the raw material.",
+     "definitionFit": "To alienate people is to make them unfriendly or distant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Set"
+    }
+   }
   },
   {
    "number": 19,
@@ -359,6 +929,52 @@
    "clue": {
     "text": "Tributary that flows back out of the Tweed? Hardly",
     "enumeration": "3"
+   },
+   "solution": "DEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tributary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "flows back",
+       "at": 15,
+       "note": "something flowing back runs in the opposite direction, so the letters are read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "out of",
+         "at": 26,
+         "note": "out of says that what is wanted is taken from within the words that follow"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the Tweed? Hardly",
+         "at": 33
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stream is doubted to run backwards from a river on the Scottish border.",
+     "walkthrough": "The Tweed is a river of the Scottish borders. 'Hardly' admits the geography is untrue: the river wanted has no connection with it.",
+     "definitionFit": "It is the name of several British rivers, among them a tributary of the Lune in northern England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flows"
+    }
    }
   },
   {
@@ -373,7 +989,46 @@
     "text": "They specialise in exerting power, or in witty sayings",
     "enumeration": "6"
    },
-   "solution": "MOTORS"
+   "solution": "MOTORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They specialise in exerting power",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 38,
+       "note": "in shows that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "witty sayings",
+       "at": 41,
+       "gives": "MOTS",
+       "note": "mots are witty remarks, as in bons mots, from French"
+      },
+      {
+       "words": "or",
+       "at": 35
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain people are experts at either wielding authority or making clever quips.",
+     "walkthrough": "'They' sounds like people, but the specialists are machines. 'Or' looks like a mere conjunction, yet it supplies letters.",
+     "definitionFit": "These are machines whose whole job is to supply driving force."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "or"
+    }
+   }
   },
   {
    "number": 21,
@@ -387,7 +1042,41 @@
     "text": "Get up, woolly-head!",
     "enumeration": "3"
    },
-   "solution": "TEG"
+   "solution": "TEG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "woolly-head",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 4,
+       "note": "up in a down clue means the letters climb the column, so they are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Get",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A muddle-headed sleeper is told to get out of bed.",
+     "walkthrough": "'Woolly-head' sounds like an insult for a vague thinker, but it is a sheep in its second year.",
+     "definitionFit": "This is a young sheep, a creature with a woolly coat from the head down."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "woolly-head"
+    }
+   }
   },
   {
    "number": 22,
@@ -401,7 +1090,45 @@
     "text": "The hot drinks are mixed so steps around for some",
     "enumeration": "7"
    },
-   "solution": "POSSETS"
+   "solution": "POSSETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The hot drinks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mixed",
+       "at": 19,
+       "note": "mixed means stirred together, so the letters lose their original order"
+      },
+      {
+       "text": "around for some",
+       "at": 34,
+       "note": "around suggests moving about, so it adds to the sense of letters changing places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "so steps",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drinks have been prepared, so someone is handing them round.",
+     "walkthrough": "'So' looks like a joining word, but it is part of the material to be rearranged.",
+     "definitionFit": "They are old bedtime drinks of hot milk curdled with ale or wine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "so"
+    }
+   }
   },
   {
    "number": 23,
@@ -415,7 +1142,41 @@
     "text": "Mere pro's, properly relegated to obscurity, most of them",
     "enumeration": "8"
    },
-   "solution": "EMPERORS"
+   "solution": "EMPERORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "relegated to obscurity, most of them",
+      "at": 21,
+      "note": "a description of a class of rulers, most of whose thrones have been abolished or forgotten"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "properly",
+       "at": 12,
+       "note": "properly means in the correct manner, so the letters have to be put into their right order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mere pro's",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lowly professionals are rightly consigned to oblivion.",
+     "walkthrough": "The definition is loose: it describes what has become of most such rulers and does not say what they are.",
+     "definitionFit": "Most of history's imperial rulers are now forgotten, and few such thrones survive."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "properly"
+    }
+   }
   },
   {
    "number": 24,
@@ -429,7 +1190,35 @@
     "text": "Yet he who acts so is surely well below average!",
     "enumeration": "6"
    },
-   "solution": "MEANLY"
+   "solution": "MEANLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yet he who acts so is surely well below average!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Yet he who acts so is surely well below average!",
+       "at": 0,
+       "note": "the word for average also describes someone stingy or unkind, so the clue plays one sense against the other"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poor actor is being written off by a critic.",
+     "walkthrough": "'Average' is the hint: its mathematical name is also an adjective for a miserly or nasty person, whose behaviour falls well short of the norm.",
+     "definitionFit": "Someone who acts so behaves in a miserly or unkind way, which is worse than ordinary conduct."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "average"
+    }
+   }
   },
   {
    "number": 25,
@@ -442,6 +1231,35 @@
    "clue": {
     "text": "Contradictorily, they are usually well supplied with seats",
     "enumeration": "6"
+   },
+   "solution": "STANDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Contradictorily, they are usually well supplied with seats",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Contradictorily, they are usually well supplied with seats",
+       "at": 0,
+       "note": "the contradiction is that the name suggests being on your feet, yet spectators sit there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people, oddly, have more than enough chairs.",
+     "walkthrough": "'They' are places, not people: the structures for spectators at a sports ground, whose name suggests there is nowhere to sit.",
+     "definitionFit": "These are the tiered structures at a sports ground where spectators sit, despite what the name suggests."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Contradictorily"
+    }
    }
   },
   {
@@ -453,10 +1271,57 @@
    },
    "length": 9,
    "clue": {
-    "text": "Give Pluto quite average years, from but play it down",
+    "text": "Give Pluto quite average years, but play it down",
     "enumeration": "9"
    },
-   "solution": "DISPARAGE"
+   "solution": "DISPARAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "play it down",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Give",
+       "at": 0,
+       "note": "Give hands the first item the things that follow, so the pieces are joined in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pluto",
+       "at": 5,
+       "gives": "DIS",
+       "note": "Dis is another name for Pluto, Roman god of the underworld"
+      },
+      {
+       "words": "quite average",
+       "at": 11,
+       "gives": "PAR",
+       "note": "par is the average or normal standard"
+      },
+      {
+       "words": "years",
+       "at": 25,
+       "gives": "AGE",
+       "note": "a person's years are their age"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to award Pluto middling marks but keep quiet about it.",
+     "walkthrough": "'Pluto' could be the planet or Disney's dog, but it is the Roman god of the underworld.",
+     "definitionFit": "To play something down is to belittle it or make it seem less important."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pluto"
+    }
+   }
   },
   {
    "number": 27,
@@ -470,7 +1335,44 @@
     "text": "Given help and agility, one can get the creature out",
     "enumeration": "5"
    },
-   "solution": "PANDA"
+   "solution": "PANDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the creature",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "one can get",
+       "at": 24,
+       "note": "one can get says that something is there to be obtained from the words"
+      },
+      {
+       "text": "out",
+       "at": 49,
+       "note": "out signals taking something from within the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Given help and agility",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "With assistance and nimbleness, a trapped animal can be rescued.",
+     "definitionFit": "It is a black-and-white, bamboo-eating animal from China."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 28,
@@ -484,7 +1386,12 @@
     "text": "Is it poetical within, seen through the trees?",
     "enumeration": "5"
    },
-   "solution": "VISTA"
+   "solution": "VISTA",
+   "annotationWithheld": {
+    "why": "'Is it poetical within, seen through the trees?' (5), as the scan prints it: 'Is it poetical' gives IST (is't) within VISTA, but no clue word supplies the V and the A round it.",
+    "clue": "Is it poetical within, seen through the trees?",
+    "answer": "VISTA"
+   }
   },
   {
    "number": 29,
@@ -498,7 +1405,30 @@
     "text": "Beguiling, with considerable success?",
     "enumeration": "7"
    },
-   "solution": "WINNING"
+   "solution": "WINNING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beguiling",
+      "at": 0,
+      "meaning": "charming, as in a smile that gains people over"
+     },
+     {
+      "text": "with considerable success",
+      "at": 11,
+      "meaning": "coming first, as a team on a good run keeps doing"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is charming people and doing very well at it.",
+     "walkthrough": "The clue reads as one description of a successful charmer; cut at the comma, each half defines the answer.",
+     "definitionFit": "A smile that charms can be so described, and so can a team or player who keeps coming first."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Beguiling"
+    }
+   }
   },
   {
    "number": 30,
@@ -512,7 +1442,40 @@
     "text": "Although well hidden, managed to distribute doles, etc.",
     "enumeration": "8"
    },
-   "solution": "CLOSETED"
+   "solution": "CLOSETED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Although well hidden",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "managed to distribute",
+       "at": 22,
+       "note": "to distribute things is to scatter them about, so the letters are dealt out afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "doles, etc.",
+       "at": 44
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in hiding still contrived to hand out welfare payments and the like.",
+     "walkthrough": "'Etc.' looks like a throwaway, but its three letters are needed. 'Doles' are handouts, the dole being British unemployment benefit.",
+     "definitionFit": "Someone shut away in a private room is well concealed from view."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "etc."
+    }
+   }
   },
   {
    "number": 31,
@@ -526,7 +1489,43 @@
     "text": "For the most part testate, one bequeaths it",
     "enumeration": "6"
    },
-   "solution": "ESTATE"
+   "solution": "ESTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one bequeaths it",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "For the most part",
+       "at": 0,
+       "note": "for the most part means nearly all of it, so a letter at one edge is lost"
+      }
+     ],
+     "parts": [
+      {
+       "words": "testate",
+       "at": 18
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person who has made most of a will leaves something behind.",
+     "walkthrough": "'Testate' means having made a valid will, so the wordplay and the definition share a subject.",
+     "definitionFit": "What a person bequeaths in a will is all the property they leave at death."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
+   }
   }
  ]
 }
