@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -300,10 +301,43 @@
     "enumeration": "4"
    },
    "solution": "EFTS",
-   "annotationWithheld": {
-    "why": "The rights of man? Four-fifths on the other hand (4): LEFTS less a fifth gives the letters, but no clue word defines newts ('of man' does not), so the definition is missing or misread in the OCR feed",
-    "clue": "The rights of man? Four-fifths on the other hand",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Four-fifths",
+       "at": 19,
+       "note": "four-fifths of a five-letter word is that word with one letter gone"
+      },
+      {
+       "text": "on the other hand",
+       "at": 31,
+       "note": "switching to the other hand swaps one side for its opposite"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The rights of man?",
+       "at": 0,
+       "gives": "LEFTS",
+       "note": "taken as sides or punches, rights have lefts as their opposites"
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A debater weighs up human liberties, then looks at the other side.",
+     "walkthrough": "No word defines the answer, which is a plural name for newts. 'Rights' are not liberties but the right-hand side, about to change hands."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rights"
+    }
    }
   },
   {

@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -631,14 +632,61 @@
    },
    "length": 7,
    "clue": {
-    "text": "Denied removing son for untrue",
+    "text": "Denied removing son for short time — proved to be untrue",
     "enumeration": "7"
    },
    "solution": "REFUTED",
-   "annotationWithheld": {
-    "why": "Clue held as 'Denied removing son for untrue (7)': REFUSED with S swapped for T fits, but no clue word gives T ('untrue' does not), so a word is likely misread and no print was found.",
-    "clue": "Denied removing son for untrue",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "proved to be untrue",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "removing",
+       "at": 7,
+       "note": "removing means taking away, so one letter has to leave the word"
+      },
+      {
+       "text": "for",
+       "at": 20,
+       "note": "for can mean in exchange for, so something else fills the gap"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Denied",
+       "at": 0,
+       "gives": "REFUSED",
+       "note": "denied someone something, as in turned down a request"
+      },
+      {
+       "words": "son",
+       "at": 16,
+       "gives": "S",
+       "note": "S is the abbreviation for son in family trees"
+      },
+      {
+       "words": "short time",
+       "at": 24,
+       "gives": "T",
+       "note": "T is the shortened form of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone denies having taken a son away briefly, and is shown to have lied.",
+     "walkthrough": "'Denied' looks like the definition, since it is close in sense to the answer, but it supplies the starting word.",
+     "definitionFit": "To show by evidence that a claim is false is to disprove it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Denied"
+    }
    }
   },
   {

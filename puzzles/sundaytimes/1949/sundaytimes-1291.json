@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -638,14 +639,37 @@
    },
    "length": 9,
    "clue": {
-    "text": "Not.B. good",
+    "text": "Not a passing good fellow",
     "enumeration": "9"
    },
    "solution": "SAMARITAN",
-   "annotationWithheld": {
-    "why": "Clue held as 'Not.B. good (9)' is garbled OCR (perhaps 'N.T. good'); no scan or reprint gives the printed words",
-    "clue": "Not.B. good",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a passing good fellow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a passing good fellow",
+       "at": 0,
+       "note": "passing good can mean very good, but here passing is what the priest and the Levite did, on the other side of the road"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man's character is judged to be less than excellent.",
+     "walkthrough": "In the parable in Luke's gospel two travellers pass by an injured man, and a third stops to help.",
+     "definitionFit": "In the parable he was the kind traveller who stopped to help instead of passing by."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "passing"
+    }
    }
   },
   {
@@ -914,14 +938,66 @@
    },
    "length": 6,
    "clue": {
-    "text": "A match (9) '.cut short by. a piece in chess.",
+    "text": "A match cut short by a piece in chess",
     "enumeration": "6"
    },
    "solution": "GAMBIT",
-   "annotationWithheld": {
-    "why": "Clue held as 'A match (9) '.cut short by. a piece in chess. (6)' has a stray '(9)' run into it; GAM(e) + BIT with 'in chess' as definition cannot be confirmed",
-    "clue": "A match (9) '.cut short by. a piece in chess.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in chess",
+      "at": 29,
+      "note": "the clue only says where the answer belongs: it is a term from the board"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 18,
+       "note": "by can mean beside, so one part stands next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "cut short",
+         "at": 8,
+         "note": "cut short means ended early, so the last letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A match",
+         "at": 0,
+         "gives": "GAME",
+         "note": "a match is a sporting contest"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "a piece",
+       "at": 21,
+       "gives": "BIT",
+       "note": "a piece of something is a small part of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An encounter over the board ends early because of one chessman.",
+     "walkthrough": "'Piece in chess' wants to be read together as a chessman; split it, and the piece is only a fragment.",
+     "definitionFit": "It is an opening move that offers a pawn or more to gain an advantage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "piece"
+    }
    }
   },
   {

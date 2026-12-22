@@ -54,7 +54,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1011,7 +1012,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "one part of rocket?",
+    "text": "Reportedly is aware about one part of rocket?",
     "enumeration": "4,4",
     "separators": [
      {
@@ -1021,10 +1022,58 @@
     ]
    },
    "solution": "NOSECONE",
-   "annotationWithheld": {
-    "why": "The clue as held is 'one part of rocket?' starting in lower case: its opening words are missing, so only ONE and the definition can be seen and nothing gives NOSEC",
-    "clue": "one part of rocket?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of rocket",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "NOSE",
+       "indicators": [
+        {
+         "text": "Reportedly",
+         "at": 0,
+         "note": "reportedly means a word is taken as it is heard, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is aware",
+         "at": 11,
+         "gives": "KNOWS",
+         "note": "to be aware of something is to know it"
+        }
+       ]
+      },
+      {
+       "words": "about",
+       "at": 20,
+       "gives": "C",
+       "note": "C stands for circa, Latin for about, used with dates"
+      },
+      {
+       "words": "one",
+       "at": 26,
+       "gives": "ONE",
+       "note": "the number is simply written out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is said to know of a component in a spacecraft.",
+     "walkthrough": "'About one' reads as a phrase meaning 'concerning a single'; split it, and each word does its own job.",
+     "definitionFit": "It is the pointed front end of the vehicle, shaped to cut through the air."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
