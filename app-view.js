@@ -895,6 +895,7 @@
     byId = {};
     entries.forEach((e) => { byId[entryId(e)] = e; });
     leaderOf = buildLeaderOf(entries);
+    holders = new Map(entries.map((e) => [e, byId[leaderOf[entryId(e)]] || e]));
     legs = {};
     entries.forEach((e) => { (legs[entryKey(e)] = legs[entryKey(e)] || []).push(e); });
     entries.forEach((e) => {

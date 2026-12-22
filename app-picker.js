@@ -439,8 +439,9 @@
   function pickerHaystack(p, i, saves) {
     if (!saves[p.reprintOf || p.id]) return staticHays[i] || (staticHays[i] = pickerStaticHay(p));
     const st = pickerStatus(p);
-    return pickerStaticHay(p) + (st.done ? " solved done" : " started unfinished");
+    return pickerStaticHay(p) + " " + STATUS_WORDS[st.done ? 0 : 1] + " " + STATUS_WORDS[st.done ? 2 : 3];
   }
+  const STATUS_WORDS = ["solved", "started", "done", "unfinished"];
   // What the panel offers as you type. Only the terms a solver could not be
   // expected to have spelled right from memory — setters and weekdays — plus the
   // two status filters. Papers and bands have menus of their own. Numbers are
@@ -648,12 +649,18 @@
       const matchers = terms.map((t) => (/^\d+$/.test(t)
         ? new RegExp("(^|[^\\d])" + t) : null));
       const saves = savedProgress();
+      // Only a term inside one of a saved puzzle's status words can match those and not its fixed text (no
+      // term holds a space, and no digit is in them): without one, no row is asked whether it is saved.
+      const byStatus = terms.some((t) => STATUS_WORDS.some((w) => w.includes(t)));
       const hits = pickerPuzzles().filter((p, i) => {
         if (keep && !keep(p)) return false;
         if (heldOnly && !heldOnly(p)) return false;
-        const hay = pickerHaystack(p, i, saves);
+        const hay = byStatus ? pickerHaystack(p, i, saves) : staticHays[i] || (staticHays[i] = pickerStaticHay(p));
         // includes first: it is the cheap test, and most rows fail it.
-        return terms.every((t, n) => hay.includes(t) && (!matchers[n] || matchers[n].test(hay)));
+        for (let n = 0; n < terms.length; n++) {
+          if (!hay.includes(terms[n]) || (matchers[n] && !matchers[n].test(hay))) return false;
+        }
+        return true;
       });
       // Taught first, and the index's own order within each half. The default
       // view lists only annotated puzzles, so a filtered view that buries them

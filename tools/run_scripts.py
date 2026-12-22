@@ -162,6 +162,15 @@ def index_checked():
         return {}   # no answer: each script asks
 
 
+def core_seconds():
+    """(busy, idle, waiting on the disk) core-seconds of this machine since it started; None where /proc has no such file."""
+    try:
+        now = [int(x) / os.sysconf("SC_CLK_TCK") for x in Path("/proc/stat").read_text().split("\n", 1)[0].split()[1:9]]
+    except OSError:
+        return None
+    return sum(now) - now[3] - now[4], now[3], now[4]
+
+
 def page_bytes():
     page = ROOT / "index.html"
     return page.read_bytes() if page.exists() else None
@@ -224,13 +233,16 @@ def main():
                 if status:
                     why[item] = why_failed(out)
 
-    began = time.monotonic()
+    began, cores = time.monotonic(), core_seconds()
     workers = [threading.Thread(target=work) for _ in range(args.jobs)]
     for one in workers:
         one.start()
     for one in workers:
         one.join()
     print(f"({len(passed) + len(failed)} script(s) in {time.monotonic() - began:.0f}s, {args.jobs} at a time)")
+    if cores:  # idle cores while scripts still wait their turn: they sleep, and --jobs is too low
+        print("(core-seconds meanwhile: {:.0f} busy, {:.0f} idle, {:.0f} waiting on the disk)".format(
+            *(b - a for a, b in zip(cores, core_seconds()))))
     lost = sorted({*items, *late} - {*passed, *failed} - ({*turns.late} if turns.broken else set()))
     failed += [f"{item} (never ran to an end: see the error above)" for item in lost]
     if args.build:

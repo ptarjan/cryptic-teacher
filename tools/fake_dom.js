@@ -19,7 +19,31 @@
 const fs = require("fs");
 const path = require("path");
 const { reindex } = require("./reindex.js");
-const idxBundles = {};
+// The index's rows as idx.js expands them, once per process for one set of its files (110,000 rows, a quarter of a
+// second a boot). Each boot gets copies of its own: a test edits rows, and the app's own edits must not reach the next.
+const idxRows = { key: null, puzzles: [], unlisted: [], deep: [] };
+const ownCopy = (v) => (Array.isArray(v) ? v.map(ownCopy)
+  : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, ownCopy(x)])) : v);
+const copyRows = (rows, deep) => rows.map((r) => {
+  const out = { ...r };
+  for (const k of deep) if (typeof out[k] === "object" && out[k]) out[k] = ownCopy(out[k]);
+  return out;
+});
+function fullIndex(ctIdx, stat, live, liveText, bundleFile) {
+  const key = liveText + "\n" + JSON.stringify(stat) + "\n" + ctIdx.source;
+  if (idxRows.key !== key) {
+    const made = ctIdx.full(stat, live, JSON.parse(fs.readFileSync(bundleFile, "utf8")));
+    const deep = new Set();
+    for (const r of made.puzzles.concat(made.unlisted || [])) for (const k in r) if (typeof r[k] === "object" && r[k]) deep.add(k);
+    Object.assign(idxRows, { key, puzzles: made.puzzles, unlisted: made.unlisted, deep: [...deep] });
+  }
+  const index = ctIdx.compose(stat, live);   // the tables, from this boot's own heads
+  index.puzzles = copyRows(idxRows.puzzles, idxRows.deep);
+  if (idxRows.unlisted) index.unlisted = copyRows(idxRows.unlisted, idxRows.deep);
+  index.partial = false;   // as ctIdx.full leaves it
+  delete index.idx;
+  return index;
+}
 const ROOT = path.join(__dirname, "..");
 const NATIVE_FETCH = global.fetch;
 // Node's own timers, taken once. A boot that read global.setTimeout instead
@@ -600,7 +624,8 @@ function bootApp(opts) {
     global.window, document, navigator);
   // idx.js the same way: the progressive index's decoder, which app.js's
   // loadShards calls (window.ctIdx) to turn a fetched shard back into rows.
-  new Function("window", fs.readFileSync(path.join(ROOT, "idx.js"), "utf8"))(global.window);
+  const idxSource = fs.readFileSync(path.join(ROOT, "idx.js"), "utf8");
+  new Function("window", idxSource)(global.window);
   // The manifest is generated and untracked, so it is rebuilt from the puzzle
   // files before it is read — in a fresh clone there is no puzzles/idx at all, and
   // in a working tree there is whatever the last rebuild left. Memoised, so
@@ -612,12 +637,10 @@ function bootApp(opts) {
   // read off the head's cut points).
   const idxDir = path.join(ROOT, "puzzles/idx");
   {
-    const live = JSON.parse(fs.readFileSync(path.join(idxDir, "head-live.json"), "utf8"));
+    const liveText = fs.readFileSync(path.join(idxDir, "head-live.json"), "utf8"), live = JSON.parse(liveText);
     new Function("window", fs.readFileSync(path.join(idxDir, live.static), "utf8"))(global.window);
-    // Parsed once per process: boot() runs many times and only reads it.
-    const bundle = idxBundles[live.bundle] || (idxBundles[live.bundle] =
-      JSON.parse(fs.readFileSync(path.join(idxDir, live.bundle), "utf8")));
-    global.window.CRYPTIC_INDEX = global.window.ctIdx.full(global.window.CRYPTIC_INDEX_STATIC, live, bundle);
+    global.window.CRYPTIC_INDEX = fullIndex({ ...global.window.ctIdx, source: idxSource }, global.window.CRYPTIC_INDEX_STATIC,
+      live, liveText, path.join(idxDir, live.bundle));
   }
   global.CRYPTIC_INDEX = global.window.CRYPTIC_INDEX;
   // options.index edits the index BEFORE app.js reads it, for a shape the

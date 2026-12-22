@@ -14,11 +14,21 @@
   const OWN = new Set(["n", "d", "v", "s", "id", "file", "name", "a", "h", "u", "df", "nodf", "k"]);
 
   // A name template with its number put back: "{n}" plain, "{n:,}" with commas.
+  // The number goes into the pieces between its marks, cut once per template: a list is 100,000 names in a
+  // few hundred templates.
+  const CUT = new Map();   // template -> its text around each mark, at even places; the mark at odd ones
+  function commas(number) {
+    if (typeof number !== "number" || !Number.isInteger(number)) return String(number);
+    if (number >= 0 && number < 1000) return String(number);
+    if (number >= 1000 && number < 1000000) return Math.floor(number / 1000) + "," + String(number % 1000).padStart(3, "0");
+    return number.toLocaleString("en-US");
+  }
   function render(template, number) {
-    return template
-      .split("{n}").join(String(number))
-      .split("{n:,}").join(typeof number === "number" && Number.isInteger(number)
-        ? number.toLocaleString("en-US") : String(number));
+    let cut = CUT.get(template);
+    if (!cut) CUT.set(template, cut = String(template).split(/(\{n\}|\{n:,\})/));
+    let out = cut[0];
+    for (let i = 1; i < cut.length; i += 2) out += (cut[i] === "{n}" ? String(number) : commas(number)) + cut[i + 1];
+    return out;
   }
 
   // The percentile of a difficulty index: the highest k whose cut point is at
@@ -100,7 +110,9 @@
   // fetch_puzzle.py's order: newest day first, the daily cryptic first on a tie, then the larger number.
   const day = (p) => (p.year !== undefined ? p.year + "-01-01" : (p.date || ""));
   function order(a, b) {
-    const da = day(a), db = day(b);
+    return byDay(day(a), a, day(b), b);
+  }
+  function byDay(da, a, db, b) {
     if (da !== db) return da < db ? 1 : -1;
     const ca = a.series === "cryptic", cb = b.series === "cryptic";
     if (ca !== cb) return ca ? -1 : 1;
@@ -117,7 +129,8 @@
       if (r.unlisted) unlisted.push(r);
       else if (!seen.has(r.id)) { seen.add(r.id); index.puzzles.push(r); }
     }
-    index.puzzles.sort(order);
+    // order(), with each row's day read once and not at every comparison.
+    index.puzzles = index.puzzles.map((p) => ({ d: day(p), p })).sort((a, b) => byDay(a.d, a.p, b.d, b.p)).map((x) => x.p);
     if (unlisted.length) index.unlisted = unlisted;
     index.partial = false;
     delete index.idx;

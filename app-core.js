@@ -1222,6 +1222,7 @@
   let byId = {};
   let unclued = [];      // per P.unclued light, its cells in reading order
   let leaderOf = {};     // continuation id -> its linked group's leader id (buildLeaderOf)
+  let holders = new Map();   // entry -> the entry whose clue it is (holderOf)
   let legs = {};         // entryKey -> the entries of that clue, one or a linked group (buildModel)
   let cur = { x: 0, y: 0, dir: "across" };
   let leadPick = null;   // a virtual lead's id picked off the list (expandEntries)
@@ -1383,7 +1384,8 @@
     }));
     return out;
   };
-  const holderOf = (e) => byId[leaderOf[entryId(e)]] || e;
+  // Kept for the open puzzle's entries (holders, set with byId): every redraw asks it of every clue, many times over.
+  const holderOf = (e) => holders.get(e) || byId[leaderOf[entryId(e)]] || e;
   const entryKey = (e) => entryId(holderOf(e));
   // An annotation explains the clue's own word; an entry the preamble or clue
   // alters before entry (`alteration`) holds other letters in the grid, so the

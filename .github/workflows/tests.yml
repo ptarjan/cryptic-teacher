@@ -4,7 +4,7 @@
 #   generated   the corpus-wide checks: schema, integrity, code lint, prompt text
 #   smoke       tools/smoke_test.js, but for its checks of the built pages
 #   pages       builds the site's pages, then those checks and tests/test_og_tags.js
-#   test        every other script, four at a time on each runner
+#   test        every other script, six at a time on each runner
 #   tests-passed  the one verdict, reported on every run: the red-CI alarm keys on it
 #
 # No job waits for another's output. Unchanged work is cached, not skipped: the
@@ -546,7 +546,9 @@ jobs:
           else
             export CT_INDEX_BUILDING=1   # tools/reindex.js: one that wants it fails and says so, and never builds its own
           fi
-          python3 tools/run_scripts.py "${index[@]}" < "$RUNNER_TEMP/early"
+          # More than the four cores: the longest scripts (the queue's, the pool's) wait on clocks and processes
+          # for half their time.
+          python3 tools/run_scripts.py --jobs 6 "${index[@]}" < "$RUNNER_TEMP/early"
       # One save an hour of each (a save whose key is taken is skipped), by a shard that wrote it.
       - name: Say what this shard has to save
         id: made
