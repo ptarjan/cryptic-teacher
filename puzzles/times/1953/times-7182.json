@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -164,10 +165,51 @@
     "enumeration": "8"
    },
    "solution": "ARRAIGNS",
-   "annotationWithheld": {
-    "why": "Clue 'Mixed gin in the arras. (8)' is all wordplay (IGN, anagram of GIN, inside ARRAS) with no word defining ARRAIGNS",
-    "clue": "Mixed gin in the arras.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the arras",
+       "at": 13,
+       "gives": "ARRAS",
+       "note": "the word 'arras', a wall tapestry, supplies its own letters, and 'the' only introduces it"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Mixed",
+         "at": 0,
+         "note": "things that are mixed are out of their usual order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gin",
+         "at": 6
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is secretly preparing a drink behind the wall-hanging.",
+     "walkthrough": "The print matches our text, and no word defines the answer, which means 'brings before a court'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Mixed"
+    }
    }
   },
   {
@@ -179,13 +221,42 @@
    },
    "length": 5,
    "clue": {
-    "text": "Hindered after getting ip",
+    "text": "Hindered after getting in",
     "enumeration": "5"
    },
    "solution": "INLET",
-   "annotationWithheld": {
-    "why": "Clue 'Hindered after getting ip (5)' (scan 'in') gives LET after IN but no word defines INLET",
-    "clue": "Hindered after getting ip"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after getting",
+       "at": 9,
+       "note": "one piece comes later than the other, so it stands second"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in",
+       "at": 23
+      },
+      {
+       "words": "Hindered",
+       "at": 0,
+       "gives": "LET",
+       "note": "let is an old word for hindered, as in 'without let or hindrance'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is held up once through the door.",
+     "walkthrough": "No word defines the answer, a narrow arm of the sea. The old sense of 'let' survives in tennis, where a let is a hindered serve."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hindered"
+    }
    }
   },
   {
@@ -275,13 +346,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "Emmet short 'of honey",
+    "text": "Emmet short of honey",
     "enumeration": "7"
    },
    "solution": "ANTHONY",
-   "annotationWithheld": {
-    "why": "Clue 'Emmet short of honey (7)' is all wordplay (ANT + HONEY less E) with no word defining ANTHONY",
-    "clue": "Emmet short 'of honey"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Emmet",
+       "at": 0,
+       "gives": "ANT",
+       "note": "emmet is an old dialect word for an ant"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "short of",
+         "at": 6,
+         "note": "to be short of something is to lack some of it, so a letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "honey",
+         "at": 15
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fellow called Emmet has run out of something for his toast.",
+     "walkthrough": "No word defines the answer, a man's name. 'Emmet' looks like a man's name too, but it is an insect. The clue does not say which letter goes missing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Emmet"
+    }
    }
   },
   {
@@ -1022,9 +1130,38 @@
     "enumeration": "5"
    },
    "solution": "TAKER",
-   "annotationWithheld": {
-    "why": "Clue 'Careless 8 (5)' gives CARETAKER less CARE but no word defines TAKER",
-    "clue": "Careless 8"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Careless",
+       "at": 0,
+       "note": "split it as 'care-less', lacking care, so those four letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "8",
+       "at": 9,
+       "gives": "CARETAKER",
+       "note": "the number sends you to the entry at 8 down, a person who looks after a building"
+      },
+      {
+       "gives": "CARE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has been negligent about a number.",
+     "walkthrough": "No word defines the answer, one who accepts an offer. The clue at 8 down only says 'See 25', so the two have to be solved together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Careless"
+    }
    }
   },
   {

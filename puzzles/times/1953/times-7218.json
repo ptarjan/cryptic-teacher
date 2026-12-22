@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -468,10 +469,32 @@
     "enumeration": "8"
    },
    "solution": "CUSTOMER",
-   "annotationWithheld": {
-    "why": "Tom cures an upset condition (8): CUSTOMER is an anagram of TOM CURES, so 'Tom' is fodder and no other clue word defines the answer; 'condition' does not mean customer",
-    "clue": "Tom cures an upset condition",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "an upset condition",
+       "at": 10,
+       "note": "letters in an upset condition are in disorder, so they need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tom cures",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Tom heals somebody's stomach trouble.",
+     "walkthrough": "The print matches our text, and no word defines the answer, a person who buys from a shop. 'Condition' looks like an ailment but describes the state of the letters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "condition"
+    }
    }
   },
   {
