@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -887,9 +888,9 @@
    },
    "solution": "RELAXED",
    "annotationWithheld": {
-    "why": "Loosened: the clue as held is a bare definition, with no wordplay or second definition; the rest seems lost in OCR",
+    "why": "The scan prints just 'Loosened (7)', as held: a bare definition of RELAXED with no wordplay, second definition or cryptic reading to explain.",
     "clue": "Loosened",
-    "recheck": "the page scan is now shown"
+    "answer": "RELAXED"
    }
   },
   {
@@ -1312,14 +1313,53 @@
    },
    "length": 4,
    "clue": {
-    "text": "Turn up with 2 to draw",
+    "text": "Turn up with £2 to draw",
     "enumeration": "4"
    },
    "solution": "PULL",
-   "annotationWithheld": {
-    "why": "Turn up with 2 to draw: 'up' turned gives PU, but '2' gives no LL; a word is lost in OCR",
-    "clue": "Turn up with 2 to draw",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to draw",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Turn",
+         "at": 0,
+         "note": "to turn something is to make it face the other way, so the letters are read in reverse"
+        }
+       ],
+       "parts": [
+        {
+         "words": "up",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "words": "£2",
+       "at": 13,
+       "gives": "LL",
+       "note": "L stands for a pound (from the Latin libra), so two pounds are two of them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone arrives with a couple of pounds to take part in a draw.",
+     "walkthrough": "'Turn up' reads as one phrase meaning arrive, but only the first word is an instruction.",
+     "definitionFit": "To draw something, such as a cart, is to tug it along."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Turn"
+    }
    }
   },
   {
