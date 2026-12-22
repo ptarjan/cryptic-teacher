@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -931,15 +932,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "Rat must be in a bed",
+    "text": "Tar must be in a bed",
     "enumeration": "7"
    },
    "solution": "STRATUM",
-   "annotationWithheld": {
-    "why": "The scan prints 'Tar must be in a bed (7)'. TAR + MUST is an anagram of STRATUM, defined by 'a bed', but no clue word signals the anagram, and TAR is not a run inside the answer.",
-    "clue": "Rat must be in a bed",
-    "answer": "STRATUM",
-    "recheck": "Anagrams with no signal word are now accepted for this source and year: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bed",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Tar must",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor is under orders to be tucked up for the night.",
+     "walkthrough": "The bed is a geologist's, not a sailor's bunk.",
+     "definitionFit": "In geology a bed is a single layer of rock, lying flat between others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bed"
+    }
    }
   },
   {
