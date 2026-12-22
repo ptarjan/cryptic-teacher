@@ -8,7 +8,7 @@ import json
 import tempfile
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
 import _path  # puzzles tools/ on sys.path
 import fetch_puzzle
@@ -102,6 +102,14 @@ rc, said, puzzle = run(column(PRINTED))
 assert rc == 1 and puzzle is None and "disagrees with the grid" in said[-1], said
 rc, said, puzzle = run("Entries are welcome from readers of this paper.\n" + column(PRINTED))
 assert rc == 1 and puzzle is None, said
+
+# A dash and a short blank the reader left as holes are put back from the page's strokes.
+page = Image.new("L", (300, 40), 255)
+draw = ImageDraw.Draw(page)
+for box in ((10, 8, 60, 32), (75, 20, 88, 21), (103, 8, 150, 32), (165, 30, 200, 31), (215, 8, 260, 32)):
+    draw.rectangle(box, fill=0)
+assert t.with_strokes(page, [(0, 0, 299, 39, "city  her  be")], 25)[0][4] == "city \u2013 her \u2014\u2014 be"
+assert t.with_strokes(page, [(0, 0, 299, 39, "city  her be")], 25)[0][4] == "city  her be", "a count of holes unlike the strokes'"
 
 # A count the reader could not make out is not guessed where the note says counts may differ.
 rc, said, puzzle = run(NOTE_ROWS + "\n" + column({**PRINTED, (2, "down"): "?"}))

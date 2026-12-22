@@ -255,6 +255,44 @@ def printed_lines(words):
     return [(min(w[0] for w in r), min(w[1] for w in r), max(w[2] for w in r), max(w[3] for w in r)) for r in rows]
 
 
+#: The hole a reading leaves where it drops a glyph: the recogniser's two spaces.
+HOLE = re.compile(r" {2,}")
+
+
+def strokes(ink, h):
+    """The widths of the thin level strokes standing alone in `ink` (a boolean array of one
+    reading box), left to right: ink a fifth of `h` tall at most and two fifths wide at least,
+    with clear columns beside it. A printed dash or short blank; no letter or stop."""
+    thin, gap = max(3, 0.2 * h), max(2, round(0.12 * h))
+    out = []
+    for s, e in runs(ink.any(axis=0)):
+        rows = ink[:, s:e].any(axis=1).nonzero()[0]
+        clear = s >= gap and e + gap <= ink.shape[1] \
+            and not ink[:, s - gap:s].any() and not ink[:, e:e + gap].any()
+        if clear and e - s >= 0.4 * h and rows[-1] - rows[0] + 1 <= thin:
+            out.append(e - s)
+    return out
+
+
+def with_strokes(crop, words, h):
+    """`words` with each hole (HOLE) filled by the stroke printed there: en5 reads TLS's
+    spaced en dash and its short "___" blank as nothing (1626's 11, 13 and 28). A stroke as
+    wide as a word is high is a blank. A box whose strokes do not match its holes in number
+    is left as read."""
+    import numpy as np
+    ink = np.asarray(crop.convert("L")) < ocr_clues.BLANK_INK
+    out = []
+    for w in words:
+        holes = len(HOLE.findall(w[4]))
+        if holes:
+            found = strokes(ink[max(int(w[1]), 0):int(w[3]) + 1, max(int(w[0]), 0):int(w[2]) + 1], h)
+            if len(found) == holes:
+                marks = iter(found)
+                w = (*w[:4], HOLE.sub(lambda m: f" {ocr_clues.BLANK if next(marks) >= h else chr(0x2013)} ", w[4]))
+        out.append(w)
+    return out
+
+
 def lines_in(img, box):
     """The words READER reads in `box` of the page, row by row, each printed
     blank (24 down's "__ brillig") put in as ocr_clues.BLANK."""
@@ -264,6 +302,8 @@ def lines_in(img, box):
     if words and heights:
         blanks = ocr_clues.blank_strokes(crop, printed_lines(words), words, heights[len(heights) // 2])
         words = ocr_clues.with_blanks(words, blanks)
+    if heights:
+        words = with_strokes(crop, words, heights[len(heights) // 2])
     return ocr_clues.lines_of(words)
 
 
