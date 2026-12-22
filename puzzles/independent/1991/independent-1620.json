@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -307,9 +308,9 @@
    },
    "solution": "FATHERS",
    "annotationWithheld": {
-    "why": "Clue as held, 'It's fitted with safety device American's passed round', repeats the words of 5-down's clue, defines nothing like FATHERS and gives no wordplay for it: the print's 5-across is lost.",
+    "why": "The page scan matches our text, 'It's fitted with safety device American's passed round (7)': it is a second version of the 5-down clue printed at this light, and nothing in it defines or builds FATHERS.",
     "clue": "It's fitted with safety device American's passed round",
-    "recheck": "the page scan is now shown"
+    "answer": "FATHERS"
    }
   },
   {
@@ -326,9 +327,9 @@
    },
    "solution": "FUSED",
    "annotationWithheld": {
-    "why": "Clue as held, 'Fitted with safety device for which American's paid out', looks run together with 5-across: US in FED is likely, but 'for which' has no job and the container wording is missing.",
+    "why": "The page scan matches our text, 'Fitted with safety device for which American's paid out (5)': US inside FED gives FUSED, but 'for which' has no job, and 'paid out' would have to supply both FED and the container signal.",
     "clue": "Fitted with safety device for which American's paid out",
-    "recheck": "the page scan is now shown"
+    "answer": "FUSED"
    }
   },
   {
@@ -386,14 +387,62 @@
    },
    "length": 7,
    "clue": {
-    "text": "Military Intelligence material's under",
+    "text": "Military Intelligence material's turned up about people seeking asylum",
     "enumeration": "7"
    },
    "solution": "EMIGRES",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Military Intelligence material's under', is cut short: MI inside SERGE turned up gives the letters, but there is no container indicator and no word defining EMIGRES.",
-    "clue": "Military Intelligence material's under",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "people seeking asylum",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 43,
+       "note": "about can mean surrounding, so one piece is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned up",
+         "at": 33,
+         "note": "in a down entry, something turned up is read from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "material",
+         "at": 22,
+         "gives": "SERGE",
+         "note": "serge is a hard-wearing woollen cloth, often used for uniforms"
+        }
+       ]
+      },
+      {
+       "words": "Military Intelligence",
+       "at": 0,
+       "gives": "MI",
+       "note": "MI is the abbreviation for Military Intelligence, as in MI5 and MI6"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Secret-service papers have come to light concerning refugees.",
+     "walkthrough": "'Material' reads as documents and 'about' as concerning; the material is cloth.",
+     "definitionFit": "Those who leave their country for political reasons, often looking for refuge abroad."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "material"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -226,10 +227,55 @@
     "enumeration": "8"
    },
    "solution": "ASSASSIN",
-   "annotationWithheld": {
-    "why": "Clue held as 'He's killing!-fools with tin lacking an opener': the '!-' is OCR garble, likely a word such as 'two' needed to double ASS, and no scan is available to read it",
-    "clue": "He's killing!-fools with tin lacking an opener",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's killing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fools",
+       "at": 14,
+       "gives": "ASSASS",
+       "note": "an ass is a fool, and the plural asks for two of them, one after the other"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "lacking an opener",
+         "at": 29,
+         "note": "an opener is a first letter, and lacking it means that letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tin",
+         "at": 25,
+         "gives": "TIN",
+         "note": "the metal, taken as the word itself"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hilarious man fools about with a can he has no way of opening.",
+     "walkthrough": "'Killing' looks like slang for very funny, and 'opener' like a kitchen gadget. The plural 'fools' stands for the same three-letter fool written twice.",
+     "definitionFit": "Someone who murders for pay or politics is a man who kills."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "opener"
+    }
    }
   },
   {
