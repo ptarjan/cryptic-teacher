@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1031,14 +1032,44 @@
    },
    "length": 4,
    "clue": {
-    "text": "All in Germany backer",
+    "text": "All in Germany back her",
     "enumeration": "4"
    },
    "solution": "ELLA",
-   "annotationWithheld": {
-    "why": "'All in Germany backer': ALLE (German 'all') reversed by 'backer' gives ELLA, but no word is left to define it; the OCR may have misread 'back her' or lost a word, and neither search nor reprint confirms it",
-    "clue": "All in Germany backer",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "her",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 15,
+       "note": "back tells you to read the letters in the opposite direction"
+      }
+     ],
+     "parts": [
+      {
+       "words": "All in Germany",
+       "at": 0,
+       "gives": "ALLE",
+       "note": "alle is the German word for all"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The whole of Germany supports a certain woman.",
+     "walkthrough": "'Back her' reads as 'support her', but the two words do separate jobs.",
+     "definitionFit": "The pronoun stands for any woman, so a girl's name can replace it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {

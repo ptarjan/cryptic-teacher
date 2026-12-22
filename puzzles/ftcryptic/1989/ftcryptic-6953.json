@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -783,10 +784,51 @@
     "enumeration": "4"
    },
    "solution": "IRIS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Lady teacher, first person to retire' for MRIS: no parse gives MRIS, and the clue has no word defining MRI scans, so a word seems lost or misread in the OCR",
-    "clue": "Lady teacher, first person to retire",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lady",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "to retire",
+       "at": 27,
+       "note": "to retire is to go back, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "teacher",
+         "at": 5,
+         "gives": "SIR",
+         "note": "British pupils call a male teacher sir"
+        },
+        {
+         "words": "first person",
+         "at": 14,
+         "gives": "I",
+         "note": "I is the first person singular pronoun in grammar"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman who teaches is the earliest member of staff to stop work.",
+     "walkthrough": "'Lady teacher' looks like one person, but the comma after it hides a split between the two words.",
+     "definitionFit": "It is a woman's name, so it can stand for a lady."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retire"
+    }
    }
   },
   {

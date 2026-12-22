@@ -83,7 +83,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -280,7 +281,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Lethal weapon we'd take round a capital shopping dis spirit",
+    "text": "Lethal weapon we'd take round a capital shopping district",
     "enumeration": "4,3",
     "separators": [
      {
@@ -290,10 +291,46 @@
     ]
    },
    "solution": "WESTEND",
-   "annotationWithheld": {
-    "why": "held as [Lethal weapon we'd take round a capital shopping dis spirit]: the OCR garbled the end of the definition (probably district); STEN in WE'D gives WEST END, but no scan is held to confirm the wording",
-    "clue": "Lethal weapon we'd take round a capital shopping dis spirit",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a capital shopping district",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "take round",
+       "at": 19,
+       "note": "to take round something is to surround it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "we'd",
+       "at": 14,
+       "gives": "WED",
+       "note": "the letters are used as written, without the apostrophe"
+      },
+      {
+       "words": "Lethal weapon",
+       "at": 0,
+       "gives": "STEN",
+       "note": "a Sten is a British submachine gun of the Second World War"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We would carry a deadly weapon through the shops of a splendid district.",
+     "walkthrough": "'Capital' seems to mean excellent, but it points to London, whose Oxford Street and Regent Street shops are here.",
+     "definitionFit": "It is the part of central London famous for its shops and theatres."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
    }
   },
   {

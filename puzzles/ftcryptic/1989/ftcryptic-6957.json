@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -171,9 +172,9 @@
    },
    "solution": "OFFENSIVE",
    "annotationWithheld": {
-    "why": "Clue as held, 'Unpleasant and offensive assault', prints the answer itself as a clue word; the feed has likely garbled one word, and no parse gives both definitions without 'offensive' doing two jobs.",
+    "why": "The scan prints 'Unpleasant and offensive assault (9)', exactly as held. The clue contains its own answer, OFFENSIVE; 'Unpleasant' and 'assault' each define it, but 'offensive' is then left over with no job.",
     "clue": "Unpleasant and offensive assault",
-    "recheck": "the page scan is now shown"
+    "answer": "OFFENSIVE"
    }
   },
   {
@@ -478,10 +479,39 @@
     "enumeration": "9"
    },
    "solution": "CONQUESTS",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Girl searches for romantic victims', gives QUESTS for 'searches' but no girl's name gives CON; the first word looks misread and no other print was found.",
-    "clue": "Girl searches for romantic victims",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "romantic victims",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "CON",
+       "note": "Con is a short form of the girl's name Constance"
+      },
+      {
+       "words": "searches",
+       "at": 5,
+       "gives": "QUESTS",
+       "note": "quests are long searches"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman goes looking for people hurt in love.",
+     "walkthrough": "The short name is more often a man's (Cornelius, Conor), but it serves for Constance too.",
+     "definitionFit": "People won over by a seducer are spoken of as if captured in war."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "searches"
+    }
    }
   },
   {
