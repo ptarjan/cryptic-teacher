@@ -72,7 +72,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1461,10 +1462,39 @@
     "enumeration": "5"
    },
    "solution": "SAIRS",
-   "annotationWithheld": {
-    "why": "AIR (breeze) goes inside SS (steamship), but 'aboard' is the only word for both the SS and the container indicator, so it does two jobs",
-    "clue": "A breeze aboard gives an Aberdonian sores!",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aberdonian sores",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "aboard",
+       "at": 9,
+       "gives": "SS",
+       "note": "aboard means in an SS, the abbreviation for steamship"
+      },
+      {
+       "words": "A breeze",
+       "at": 0,
+       "gives": "AIR",
+       "note": "an air can be a light wind"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wind on the deck of a ship chafes the skin of a man from Aberdeen.",
+     "walkthrough": "Aberdeen is a city in Scotland, so 'Aberdonian' tells you that a Scots dialect word is wanted.",
+     "definitionFit": "It is the Scots form of the word for painful places on the skin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Aberdonian"
+    }
    }
   },
   {

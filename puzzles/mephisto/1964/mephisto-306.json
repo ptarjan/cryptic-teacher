@@ -62,7 +62,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1900,10 +1901,39 @@
     "countFrom": "grid"
    },
    "solution": "SKILLS",
-   "annotationWithheld": {
-    "why": "The clue as held is 'Crafts fascinate when aboard!'. KILL (fascinate) goes inside SS (a ship), but 'aboard' is the only word for both the SS and the container, so it does two jobs.",
-    "clue": "Crafts fascinate when aboard!",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crafts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "when aboard",
+       "at": 17,
+       "gives": "SS",
+       "note": "when aboard means in an SS, the abbreviation for steamship"
+      },
+      {
+       "words": "fascinate",
+       "at": 7,
+       "gives": "KILL",
+       "note": "to kill can mean to overwhelm with charm or delight, as in 'dressed to kill'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Boats are captivating once you are on them.",
+     "walkthrough": "'Aboard' makes 'Crafts' look like boats, but these are the crafts of a trained worker.",
+     "definitionFit": "Crafts such as weaving or carpentry are abilities learned by practice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Crafts"
+    }
    }
   }
  ]

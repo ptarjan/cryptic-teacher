@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -458,10 +459,39 @@
     "enumeration": "6"
    },
    "solution": "CURATE",
-   "annotationWithheld": {
-    "why": "Minister wants radiocative material boxed (6): CURATE reads as U (radioactive material) in CRATE, but 'boxed' must give both CRATE and the containment, a word doing two jobs",
-    "clue": "Minister wants radiocative material boxed",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Minister",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "boxed",
+       "at": 36,
+       "gives": "CRATE",
+       "note": "boxed means in a crate"
+      },
+      {
+       "words": "radiocative material",
+       "at": 15,
+       "gives": "U",
+       "note": "U is the chemical symbol for uranium; the clue misspells 'radioactive'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician asks for nuclear waste to be packed safely away.",
+     "walkthrough": "'Minister' looks like a member of the government, but this one works in a church.",
+     "definitionFit": "A minister of the church may be a junior member of the clergy who assists a vicar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Minister"
+    }
    }
   },
   {

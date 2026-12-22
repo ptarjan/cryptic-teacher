@@ -22,7 +22,8 @@
   "check": "grid rebuilt from the blog's light list (unique); every answer written into it with each crossing agreeing"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1321,10 +1322,39 @@
     "enumeration": "4"
    },
    "solution": "SPAS",
-   "annotationWithheld": {
-    "why": "Dad's embarked for health resorts (4): only parse is PA inside SS, where 'embarked' both supplies SS (on a ship) and signals the container, one word doing two jobs",
-    "clue": "Dad's embarked for health resorts",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "health resorts",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "embarked",
+       "at": 6,
+       "gives": "SS",
+       "note": "embarked means in an SS, the abbreviation for steamship"
+      },
+      {
+       "words": "Dad's",
+       "at": 0,
+       "gives": "PA",
+       "note": "pa is an informal word for a father; the 's is short for 'is'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Father has set sail for places where he can recover his fitness.",
+     "walkthrough": "'Embarked for' reads as setting out towards somewhere, but it means only that he has gone on board a ship.",
+     "definitionFit": "They are places with mineral springs, such as Bath, where people went to improve their health."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "embarked"
+    }
    }
   },
   {

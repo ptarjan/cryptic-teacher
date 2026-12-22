@@ -23,7 +23,8 @@
   "check": "grid and clues read from the FT's printable PDF, its numbering matching the clue list; every fifteensquared answer written into it with each crossing agreeing"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -233,10 +234,40 @@
     "enumeration": "6"
    },
    "solution": "CANCAN",
-   "annotationWithheld": {
-    "why": "African politicians imprisoned for dance? (6): ANC inside CAN needs 'imprisoned' to be both the container CAN (prison) and the insertion signal; one word doing two jobs.",
-    "clue": "African politicians imprisoned for dance?",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dance",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "imprisoned",
+       "at": 20,
+       "gives": "CAN",
+       "note": "imprisoned means in the can, slang for jail"
+      },
+      {
+       "words": "African politicians",
+       "at": 0,
+       "gives": "ANC",
+       "note": "the ANC is the African National Congress, the South African party once led by Nelson Mandela"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Members of an African government were sent to jail merely for dancing.",
+     "walkthrough": "'For' seems to give the reason for the jail sentence, but it only joins the wordplay to the definition.",
+     "definitionFit": "It is the high-kicking number performed by a chorus line in Parisian music halls."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "for"
+    }
    }
   },
   {

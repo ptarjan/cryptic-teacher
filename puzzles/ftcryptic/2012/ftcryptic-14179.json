@@ -23,7 +23,8 @@
   "check": "grid rebuilt from the blog's light list (unique); every answer written into it with each crossing agreeing"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -793,10 +794,39 @@
     "enumeration": "6"
    },
    "solution": "SCREEN",
-   "annotationWithheld": {
-    "why": "Vet's tinned Indian? (6): the only parse puts CREE inside SN, with 'tinned' giving SN and also signalling the insertion, one word doing two jobs",
-    "clue": "Vet's tinned Indian?",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "tinned",
+       "at": 6,
+       "gives": "SN",
+       "note": "tinned means in SN, the chemical symbol for tin"
+      },
+      {
+       "words": "Indian",
+       "at": 13,
+       "gives": "CREE",
+       "note": "the Cree are a Native American people, called Indians in older usage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An animal doctor is wondering about a curry that came in a can.",
+     "walkthrough": "'Vet' looks like an animal doctor and 'Indian' like a takeaway curry; the first is a verb and the second a Native American.",
+     "definitionFit": "To vet candidates is to check them for suitability, as with security tests."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Vet"
+    }
    }
   },
   {

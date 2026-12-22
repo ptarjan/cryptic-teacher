@@ -55,7 +55,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -576,10 +577,54 @@
     "enumeration": "7"
    },
    "solution": "CALIBAN",
-   "annotationWithheld": {
-    "why": "Held as '29 9's excuse falling short — imprisoned?': ALIB(i) in CAN gives the answer, but 'imprisoned' has to supply both CAN and the container instruction, so one word does two jobs.",
-    "clue": "29 9's excuse falling short — imprisoned?",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "29 9",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "imprisoned",
+       "at": 30,
+       "gives": "CAN",
+       "note": "imprisoned means in the can, slang for jail"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "falling short",
+         "at": 14,
+         "note": "something that falls short does not reach its full length, so the end is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "excuse",
+         "at": 7,
+         "gives": "ALIBI",
+         "note": "an alibi is, loosely, an excuse"
+        },
+        {
+         "gives": "I"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's feeble excuse did not convince, and may have landed them in jail.",
+     "walkthrough": "The two numbers are not a sum: put the answers to those clues side by side and they describe him.",
+     "definitionFit": "He is the enslaved islander who serves Prospero in Shakespeare's play."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
    }
   },
   {

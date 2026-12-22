@@ -51,7 +51,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -528,10 +529,55 @@
     "enumeration": "7"
    },
    "solution": "STAGERS",
-   "annotationWithheld": {
-    "why": "Held as 'Old ones could be great aboard, or on the boards': the only parse is an anagram of 'great' inside SS, where 'aboard' must both give SS and signal the container",
-    "clue": "Old ones could be great aboard, or on the boards",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old ones",
+      "at": 0,
+      "meaning": "'old' goes in front of the word in a set phrase for people of long experience"
+     },
+     {
+      "text": "on the boards",
+      "at": 35,
+      "meaning": "to be on the boards is to act in a theatre, and the word once meant actors"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "aboard",
+       "at": 24,
+       "gives": "SS",
+       "note": "aboard means in an SS, the abbreviation for steamship"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "could be",
+         "at": 9,
+         "note": "could be suggests another possible form, so the letters are to be rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "great",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Elderly people might have a wonderful time on a cruise or in the theatre.",
+     "walkthrough": "'Aboard' and 'on the boards' look like a matching pair, but the first is on a ship and the second is in a theatre.",
+     "definitionFit": "Veterans are 'old' ones of these, and the word was once used for people who act in the theatre."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "aboard"
+    }
    }
   },
   {

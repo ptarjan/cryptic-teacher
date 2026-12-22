@@ -23,7 +23,8 @@
   "check": "grid rebuilt from the blog's light list (unique); every answer written into it with each crossing agreeing"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -509,10 +510,39 @@
     "enumeration": "6"
    },
    "solution": "SHAKEN",
-   "annotationWithheld": {
-    "why": "Stunned fish, tinned? (6): S(HAKE)N, but 'tinned' both supplies SN (tin's chemical symbol) and signals the container, one word doing two jobs",
-    "clue": "Stunned fish, tinned?",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stunned",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "tinned",
+       "at": 14,
+       "gives": "SN",
+       "note": "tinned means in SN, the chemical symbol for tin"
+      },
+      {
+       "words": "fish",
+       "at": 8,
+       "gives": "HAKE",
+       "note": "a hake is an edible sea fish related to the cod"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dazed fish has perhaps ended up in a can.",
+     "walkthrough": "'Tinned' suggests a can from the supermarket, but the tin here is the metal, written as its chemical symbol.",
+     "definitionFit": "Someone stunned by bad news is badly upset or shocked by it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tinned"
+    }
    }
   },
   {

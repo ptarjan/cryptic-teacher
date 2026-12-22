@@ -63,7 +63,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -741,10 +742,39 @@
     "enumeration": "7"
    },
    "solution": "BEMUSED",
-   "annotationWithheld": {
-    "why": "Held as 'Halfdrunk, one of the nine sisters has retired': MUSE inside BED, but 'has retired' must be both the word for BED and the container indicator",
-    "clue": "Halfdrunk, one of the nine sisters has retired",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Halfdrunk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "has retired",
+       "at": 35,
+       "gives": "BED",
+       "note": "has retired means in bed"
+      },
+      {
+       "words": "one of the nine sisters",
+       "at": 11,
+       "gives": "MUSE",
+       "note": "the nine Muses of Greek myth were sisters, goddesses of the arts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One of nine siblings, rather tipsy, has gone off to sleep.",
+     "walkthrough": "The nine sisters are not nuns or nurses but the Greek goddesses of the arts.",
+     "definitionFit": "Someone half drunk is muddled and dazed, not quite able to think straight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retired"
+    }
    }
   },
   {

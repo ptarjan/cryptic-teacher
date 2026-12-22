@@ -25,7 +25,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -176,10 +177,39 @@
     "enumeration": "5"
    },
    "solution": "CAUSE",
-   "annotationWithheld": {
-    "why": "'Reason radioactive substance is boxed': U in CASE, but 'boxed' is the only word for both CASE and the container indicator, so one word does two jobs",
-    "clue": "Reason radioactive substance is boxed",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reason",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "boxed",
+       "at": 32,
+       "gives": "CASE",
+       "note": "boxed means in a case"
+      },
+      {
+       "words": "radioactive substance",
+       "at": 7,
+       "gives": "U",
+       "note": "U is the chemical symbol for uranium"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone explains why dangerous nuclear material has been put in a container.",
+     "walkthrough": "'Reason' seems to introduce the rest, as in 'the reason why'; it stands alone as the definition.",
+     "definitionFit": "Both words name why something happens: the grounds for complaint, say."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Reason"
+    }
    }
   },
   {

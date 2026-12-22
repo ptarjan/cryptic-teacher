@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -603,10 +604,39 @@
     "enumeration": "5"
    },
    "solution": "SATES",
-   "annotationWithheld": {
-    "why": "Is satisfying to have had a meal aboard (5): ATE inside SS, but the only word for SS is 'aboard', which is also the container indicator, so one word does two jobs",
-    "clue": "Is satisfying to have had a meal aboard",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is satisfying",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "aboard",
+       "at": 33,
+       "gives": "SS",
+       "note": "aboard means in an SS, the abbreviation for steamship"
+      },
+      {
+       "words": "to have had a meal",
+       "at": 14,
+       "gives": "ATE",
+       "note": "someone who has had a meal ate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dining on a ship is a pleasant experience.",
+     "walkthrough": "'Is satisfying' looks like a description of the meal, but it is a verb with an object: it is satisfying someone's appetite.",
+     "definitionFit": "To satisfy an appetite completely is to fill it until no more is wanted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "satisfying"
+    }
    }
   },
   {

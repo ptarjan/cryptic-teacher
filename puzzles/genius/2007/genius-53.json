@@ -38,7 +38,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -654,10 +655,49 @@
     "enumeration": "5"
    },
    "solution": "SNACK",
-   "annotationWithheld": {
-    "why": "Quick bite? A bit of nosh is bagged (5): the parse is N (a bit of nosh) inside SACK, but 'bagged' has to supply SACK and also be the container indicator, so one word does two jobs.",
-    "clue": "Quick bite? A bit of nosh is bagged",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quick bite",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "bagged",
+       "at": 29,
+       "gives": "SACK",
+       "note": "bagged means in a sack"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "A bit of",
+         "at": 12,
+         "note": "a bit of a word is a small part of it, here just its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nosh",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little food has been popped into a bag for eating on the go.",
+     "walkthrough": "The whole clue seems to be about a packed lunch, but only the opening two words define; 'nosh' is there for its spelling, not its meaning.",
+     "definitionFit": "It is a small amount of food eaten in a hurry between meals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bagged"
+    }
    }
   },
   {

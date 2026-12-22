@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -769,10 +770,50 @@
     ]
    },
    "solution": "SWISSROLLS",
-   "annotationWithheld": {
-    "why": "'Engineer Will Ross aboard finding jammed cylinders': the anagram of WILL ROSS goes inside SS, and 'aboard' is both the container signal and the only word for SS (steamship), one word doing two jobs, which the check refuses",
-    "clue": "Engineer Will Ross aboard finding jammed cylinders",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "jammed cylinders",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "aboard",
+       "at": 19,
+       "gives": "SS",
+       "note": "aboard means in an SS, the abbreviation for steamship"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Engineer",
+         "at": 0,
+         "note": "to engineer something is to contrive or rework it, so these letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Will Ross",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship's mechanic called Will Ross discovers that part of the engine is stuck.",
+     "walkthrough": "'Engineer' looks like Will's job but is an instruction, and the cylinders are jammed in the teatime sense.",
+     "definitionFit": "They are cylindrical sponge cakes, spread with jam and rolled up."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "jammed"
+    }
    }
   },
   {

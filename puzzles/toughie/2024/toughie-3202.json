@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -83,7 +84,6 @@
      "definitionFit": "Pesto is the Genoese basil-and-pine-nut paste served as a pasta sauce."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "ready"
     }
@@ -132,7 +132,6 @@
      "definitionFit": "Pygmalion is George Bernard Shaw's play, and the name also labels a psychological complex of falling for one's own creation."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Complex"
@@ -189,7 +188,6 @@
      "definitionFit": "A surge is a sudden rise or welling-up, as of water or a crowd."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "leg"
     }
@@ -248,7 +246,6 @@
      "definitionFit": "Otalgia is the medical word for earache, and nagging is what gives a person earache."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Poles"
@@ -316,7 +313,6 @@
      "definitionFit": "An itchy, inflamed patch on fingers or toes caused by cold."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Bill"
     }
@@ -383,7 +379,6 @@
      "definitionFit": "A cohort can mean a supporter or companion, as in a crony or sidekick."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "bed"
     }
@@ -438,7 +433,6 @@
      "definitionFit": "A theatrical angel is a financial backer who funds a show, so a backer of money."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "Angel"
     }
@@ -512,7 +506,6 @@
      "definitionFit": "Bayern Munich is a football club in Munich, the capital of the German state of Bavaria."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Sheepish"
@@ -583,7 +576,6 @@
      "definitionFit": "The globe artichoke is a thistle-like plant whose flower head is eaten as a vegetable."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "soup"
     }
@@ -636,7 +628,6 @@
      "definitionFit": "Nylon is a synthetic fibre used to make fabric, so it is a material."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Material"
@@ -686,7 +677,6 @@
      "definitionFit": "Mikhail Gorbachev was the leader instrumental in ending the Cold War and the Soviet Union."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "instrumental"
@@ -706,10 +696,39 @@
     "enumeration": "5"
    },
    "solution": "VITAL",
-   "annotationWithheld": {
-    "why": "Invigorating bottled Tango: T in VIAL, where 'bottled' has to be both the VIAL and the only signal that T goes inside it.",
-    "clue": "Invigorating bottled Tango",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Invigorating",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "bottled",
+       "at": 13,
+       "gives": "VIAL",
+       "note": "bottled means in a vial, a small glass bottle"
+      },
+      {
+       "words": "Tango",
+       "at": 21,
+       "gives": "T",
+       "note": "Tango stands for T in the NATO phonetic alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fizzy orange drink sold in bottles perks you up.",
+     "walkthrough": "Tango is a British brand of fizzy orange drink, which makes the bottle seem natural; here it is the radio alphabet's word for a letter.",
+     "definitionFit": "Something that gives life or energy is invigorating, an older sense of the word from the Latin for life."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tango"
+    }
    }
   },
   {
@@ -785,7 +804,6 @@
      "definitionFit": "Iron Man is a member of the Avengers, the Marvel superhero team, so he is an example of one."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "misdirectedWord": "reviewed"
     }
@@ -841,7 +859,6 @@
      "definitionFit": "Saracen was the medieval European name for an Arab or Muslim, especially at the time of the Crusades."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "career"
     }
@@ -908,7 +925,6 @@
      "definitionFit": "Not half! is British slang for emphatic agreement, the same exclamation as an enthusiastic you bet."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "misdirectedWord": "malt"
     }
@@ -981,7 +997,6 @@
      "definitionFit": "A lap record is the fastest circuit ever driven on a racetrack, a feat of speed."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "misdirectedWord": "my"
     }
@@ -1047,7 +1062,6 @@
      "definitionFit": "Polaroid cameras produce self-developing prints within minutes, so the result is a picture taken and printed instantly."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "misdirectedWord": "Christian"
     }
@@ -1131,7 +1145,6 @@
      "definitionFit": "A dunce's cap was a cone-shaped paper hat put on a slow pupil as a mark of stupidity."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "fitted"
@@ -1182,7 +1195,6 @@
      "definitionFit": "A Spanish tortilla is a thick potato omelette served as a dish."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "course"
@@ -1248,7 +1260,6 @@
      "definitionFit": "Napoleon was banished to Elba and then St Helena, the most famous exile in history."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "flying"
     }
@@ -1320,7 +1331,6 @@
      "definitionFit": "A lampoon is a mocking piece of writing ridiculing someone, a form of satire."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "familiarly"
@@ -1398,7 +1408,6 @@
      "definitionFit": "Potholing is the British pastime of exploring underground caves, so a large cave is a natural draw."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "misdirectedWord": "time"
     }
@@ -1464,7 +1473,6 @@
      "definitionFit": "Adamant means unyielding, from the old word for an unbreakably hard stone."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "upset"
     }
@@ -1535,7 +1543,6 @@
      "definitionFit": "Apathy is a lack of interest or concern, the same as not caring."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "served"
     }
@@ -1607,7 +1614,6 @@
      "definitionFit": "To pre-empt something is to act first so as to forestall it, which is to anticipate it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "popping"
     }
@@ -1667,7 +1673,6 @@
      "definitionFit": "Samuel Pepys was the 17th-century English diarist famous for his account of the Great Fire of London."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "City"
     }
@@ -1730,7 +1735,6 @@
      "definitionFit": "To prattle is to talk at length in a foolish or inconsequential way, the same as babbling."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "about"
     }
@@ -1767,7 +1771,6 @@
      "definitionFit": "The word means both stingy with money and slightly drunk."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "squiffy"
@@ -1817,7 +1820,6 @@
      "definitionFit": "A snap is an informal word for a quick photograph, as in a holiday snapshot."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "wraps"
     }
@@ -1866,7 +1868,6 @@
      "definitionFit": "A slug is slow and sluggish, so it is drowsy, torpid and lacking energy."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "slug"
@@ -1945,7 +1946,6 @@
      "definitionFit": "Sedentary describes someone sitting down a lot, so it fits a posture rather than an activity."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Sun"
     }
@@ -2005,7 +2005,6 @@
      "definitionFit": "To tot up is a British phrasal verb for adding numbers, so to calculate a sum."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "regular"
     }

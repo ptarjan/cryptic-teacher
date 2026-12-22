@@ -77,7 +77,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -716,10 +717,39 @@
     "enumeration": "7"
    },
    "solution": "SLIVERS",
-   "annotationWithheld": {
-    "why": "Clue as held: 'He enjoys life aboard but shivers!' The parse is LIVER (he enjoys life) inside SS, defined by 'shivers' (splinters), but 'aboard' alone has to give both the letters SS and the insertion, so one word does two jobs.",
-    "clue": "He enjoys life aboard but shivers!",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shivers",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "aboard",
+       "at": 15,
+       "gives": "SS",
+       "note": "aboard means in an SS, the abbreviation for steamship"
+      },
+      {
+       "words": "He enjoys life",
+       "at": 0,
+       "gives": "LIVER",
+       "note": "a liver is one who lives, and a good liver enjoys life to the full"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is having a wonderful time on a cruise despite feeling the cold.",
+     "walkthrough": "'Shivers' looks like a verb about trembling with cold, but it is a plural noun: a shiver is also a splinter, as in 'shiver my timbers'.",
+     "definitionFit": "Shivers are thin splinters or fragments, a sense quite apart from trembling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shivers"
+    }
    }
   },
   {

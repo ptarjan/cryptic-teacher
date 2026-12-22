@@ -20,7 +20,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1036,10 +1037,50 @@
     "enumeration": "7"
    },
    "solution": "GASOHOL",
-   "annotationWithheld": {
-    "why": "Fuel thus with hydrogen locked up? (7): SO + H inside GAOL, but 'locked up' must give both GAOL and the insertion, one word doing two jobs",
-    "clue": "Fuel thus with hydrogen locked up?",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fuel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "locked up",
+       "at": 24,
+       "gives": "GAOL",
+       "note": "locked up means in gaol, the older British spelling of jail"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "thus",
+         "at": 5,
+         "gives": "SO",
+         "note": "so can mean thus, in this way"
+        },
+        {
+         "words": "hydrogen",
+         "at": 15,
+         "gives": "H",
+         "note": "H is the chemical symbol for hydrogen"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hydrogen is stored in this way to power something.",
+     "walkthrough": "'Locked up' sounds like gas trapped in a chemical store, but it is the fate of a convict.",
+     "definitionFit": "It is a blend of petrol and alcohol burned in car engines."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "locked"
+    }
    }
   },
   {

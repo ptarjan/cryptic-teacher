@@ -90,7 +90,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1739,10 +1740,39 @@
     "enumeration": "6"
    },
    "solution": "CREASE",
-   "annotationWithheld": {
-    "why": "Feature of trousers about to be packed? The parse is RE (about) in CASE, but 'packed' has to give both the letters CASE and the instruction to put RE inside, so one word does two jobs.",
-    "clue": "Feature of trousers about to be packed?",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feature of trousers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "to be packed",
+       "at": 26,
+       "gives": "CASE",
+       "note": "to be packed means in a case"
+      },
+      {
+       "words": "about",
+       "at": 20,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the head of a business letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Trousers are on the point of going into the luggage, and something about them is noticed.",
+     "walkthrough": "'About to be' looks like one phrase meaning 'on the point of being'; split it, and 'about' means 'concerning'.",
+     "definitionFit": "Smart trousers have a sharp pressed line down the front of each leg."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
