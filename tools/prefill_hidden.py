@@ -4,7 +4,7 @@
     python3 tools/prefill_hidden.py                 # dry run over every puzzle: counts
     python3 tools/prefill_hidden.py -v PUZZLE.json  # the annotations, in the model's shape
     python3 tools/prefill_hidden.py --out DIR       # one DIR/<puzzle id>.json per puzzle
-    python3 tools/prefill_hidden.py --write [--slice K/N] [--limit M] [FILES]
+    python3 tools/prefill_hidden.py --write --by WHO [--slice K/N] [--limit M] [FILES]
 
 For each clue annotate_check.to_write would send to the annotator, the clue is
 read by tools/hidden_mechanical.py; when it parses as a hidden word the model's
@@ -34,9 +34,6 @@ import wordplay
 from groups import entry_id
 
 ROOT = Path(__file__).resolve().parent.parent
-
-#: Credited in annotatedBy for --write: the model that ran the tool.
-WRITER = provenance.ANNOTATOR_MODEL
 
 HIDDEN_NOTE = "{} says the answer is a run of letters hidden inside the words that follow"
 REVERSAL_NOTE = "{} says the hidden letters are read backwards"
@@ -136,9 +133,13 @@ def main(argv):
     ap.add_argument("-v", action="store_true", help="print each annotation")
     ap.add_argument("--write", action="store_true",
                     help="write the annotations into the puzzle files (apply_annotations, annotateOnly)")
+    ap.add_argument("--by", help="who --write credits in annotatedBy: the exact id of the model running this, "
+                                 "or a provenance.ANNOTATORS name")
     ap.add_argument("--slice", metavar="K/N", help="only the Kth of N interleaved slices of the file list")
     ap.add_argument("--limit", type=int, help="stop after this many puzzles are prefilled")
     args = ap.parse_args(argv)
+    if args.write and not (args.by in provenance.ANNOTATORS or provenance.MODEL_ID.fullmatch(args.by or "")):
+        ap.error("--write needs --by: an exact model id (claude-...) or one of " + ", ".join(sorted(provenance.ANNOTATORS)))
     import fetch_puzzle
     paths = [Path(p) for p in args.paths] or sorted((ROOT / "puzzles").rglob("*.json"))
     if args.slice:
@@ -172,7 +173,7 @@ def main(argv):
                 total -= len(got)
                 continue
             try:
-                apply_annotations.apply(path, got, by=WRITER, only=list(got))
+                apply_annotations.apply(path, got, by=args.by, only=list(got))
             except SystemExit as err:   # a refusal leaves the file as it was
                 print(f"{path.name}: refused: {err}", file=sys.stderr)
                 puzzles -= 1

@@ -35,7 +35,9 @@
 #      retrieval channel in the corpus; walking all ~43,000 files (or the whole
 #      git history, as backfill_provenance.py does without --only) is minutes,
 #      and a test runs in seconds.
+import contextlib
 import copy
+import io
 import json
 import os
 import re
@@ -49,6 +51,7 @@ import _path  # puts tools/ on sys.path
 
 import fetch_puzzle
 import file_archive_org_puzzles as f
+import prefill_hidden
 import provenance as p
 import puzzle_integrity
 import series as series_table
@@ -291,6 +294,24 @@ stripped = copy.deepcopy(hinted)
 for e in stripped["entries"]:
     e.pop("annotation", None)
 dropped_with_hints = "annotatedBy" in p.stamp(stripped, "tools/fetch_puzzle.py")
+
+# The model a tool asks for by default is not the model that wrote a hint: the constant went stale the
+# day the alias moved (2026-12-21). Its users are listed, and none of them credits anybody.
+got = subprocess.run(["git", "grep", "-n", "ANNOTATOR_MODEL", "--", "tools/*.py", "tools/*.sh", ".github"],
+                     cwd=REPO, capture_output=True, text=True, check=True).stdout.splitlines()
+users = sorted({line.split(":")[0] for line in got})
+same("only these read the default model", users,
+     ["tools/author_trial.py", "tools/grade_clues_judge.sh", "tools/provenance.py", "tools/token_prices.py"])
+same("...and no line of theirs credits it", [line for line in got if "by=" in line or "annotated-by" in line
+                                              or "finish(" in line or "credit_annotator(" in line], [])
+for label, extra in (("nobody", []), ("an alias", ["--by", "opus"])):
+    try:
+        with contextlib.redirect_stderr(io.StringIO()):
+            prefill_hidden.main(["--write", *extra, os.devnull])
+        refused = False
+    except SystemExit as err:
+        refused = err.code == 2
+    same(f"prefill_hidden --write crediting {label} is refused", refused, True)
 
 same("an annotated puzzle with its credit passes", hinted_pristine, 0)
 same("hints with no annotatedBy are one finding", no_credit, 1)

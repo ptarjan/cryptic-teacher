@@ -87,7 +87,7 @@ def validate_set(clues):
     try:
         puzzle = build_authored_puzzle.build(FILL, f.name, 999, "trial", "trial",
                                              datetime.date(2026, 1, 1))
-        _, errors = build_authored_puzzle.finish(puzzle, provenance.ANNOTATOR_MODEL)
+        _, errors = build_authored_puzzle.finish(puzzle, "unknown")
     except SystemExit as err:            # build() exits on a mismatched answer
         errors = [str(err)]
     finally:

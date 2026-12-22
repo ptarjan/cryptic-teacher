@@ -135,9 +135,10 @@ ANNOTATORS = {
 # pointer that moves.
 MODEL_ID = re.compile(r"claude-[a-z]+(?:-\d+)+")
 
-# The model the annotation pipeline runs, credited in annotatedBy and priced by the audit.
-# The one place its id is written: scripts import it, workflows read it with
-# `python3 -c "import provenance; print(provenance.ANNOTATOR_MODEL)"` from tools/.
+# The model tools/author_trial.py and tools/grade_clues_judge.sh ask for unless told otherwise.
+# A request, never a record: nothing may credit hints with it (tests/test_provenance.py refuses a
+# new user), since the hint runs ask for an alias and the id behind it moves. The credit in
+# annotatedBy is read off the session that wrote the hints (apply_annotations.session_model).
 ANNOTATOR_MODEL = "claude-opus-5-5"
 assert MODEL_ID.fullmatch(ANNOTATOR_MODEL)
 

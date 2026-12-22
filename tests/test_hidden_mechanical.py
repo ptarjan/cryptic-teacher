@@ -77,7 +77,7 @@ with tempfile.TemporaryDirectory() as tmp:
     # --write holds back a puzzle the prefill alone would turn into a failing one
     # (no surface/features, 27 clues blank): nothing is written, the file is untouched.
     before = shutil_target.read_text()
-    P.main(["--write", str(shutil_target)])
+    P.main(["--write", "--by", "claude-opus-5-6", str(shutil_target)])
     check("--write holds back a puzzle that would fail validation", before, shutil_target.read_text())
     check("has_unannotated skips junk", False, P.has_unannotated(Path(tmp) / "in" / "junk.json"))
     check("the file holds annotations", True, bool(json.loads((out / "azed-2508.json").read_text())))
