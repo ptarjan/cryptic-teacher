@@ -139,17 +139,15 @@ class Wiring(unittest.TestCase):
             self.assertIn(j, needs)
         self.assertIn('.result == "success"', body)
 
-    def test_a_verdict_job_is_skipped_only_when_every_job_succeeded(self):
-        # Skipped, it takes no runner and the run ends green: right when all succeeded, and never else.
-        # The other three results a need can have each start it, past a failed need (always()).
+    def test_a_verdict_job_reports_on_every_run(self):
+        # The red-CI alarm is cleared by the job that went red succeeding: one skipped on a green run
+        # leaves it standing, so the condition is always() and nothing narrower.
         workflows = ROOT / ".github/workflows"
         for name, job in (("tests.yml", "tests-passed"), ("fast-tests.yml", "fast-passed")):
             text = (workflows / name).read_text(encoding="utf-8")
             body = text[text.index(f"\n  {job}:\n"):]
-            runs_if = re.search(r"^    if: \$\{\{ (.*) \}\}$", body, re.M).group(1)
-            wanted = " || ".join(f"contains(needs.*.result, '{r}')" for r in ("failure", "cancelled", "skipped"))
-            self.assertEqual(runs_if, f"always() && ({wanted})", name)
-            self.assertIn("|| { echo ", body)
+            self.assertEqual(re.search(r"^    if: (.*)$", body, re.M).group(1), "always()", name)
+            self.assertIn('.result == "success"', body)
             self.assertIn("exit 1", body)
 
     def test_two_pushes_in_a_row_run_side_by_side(self):

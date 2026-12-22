@@ -23,8 +23,8 @@
    list into — over the real file list at the real shard count and asserts the
    shards partition it: every file in one, none in two, no empty shard.
 
-   And a failure has to turn the run red: `tests-passed` does that for every
-   way a job can fail to succeed, so it must need every other job in the workflow.
+   And a failure has to reach a check name: `tests-passed` is the one job that
+   means the suite is green, so it must need every other job in the workflow.
 
    Usage: node tests/test_ci_coverage.js */
 "use strict";
@@ -203,25 +203,25 @@ if (shardIds.length >= 2) {
     `shard ${i} is dealt ${s.join(", ")}, which read the index, and builds none`));
 }
 
-/* --- one job turns the run red whatever happened --- */
-// `tests-passed` fails when any job did not succeed. A job it does not need is one that
-// can be cut off by its time limit and leave the run reading as cancelled, not red.
+/* --- one check name carries the verdict --- */
+// The red-CI alarm keys on `tests-passed`. A job it does not need is a job that can
+// go red without turning that check red.
 // Two-space keys under `jobs:` and nowhere else — `on:` has children indented
 // the same way, and `push` is not a job.
 const jobsBlock = body.slice(body.search(/^jobs:\s*$/m));
 const jobs = [...jobsBlock.matchAll(/^ {2}([A-Za-z0-9_-]+):$/gm)].map((m) => m[1]);
 assert(jobs.length >= 2, "tests.yml still declares jobs: " + jobs.join(", "));
 assert(jobs.includes("tests-passed"),
-  "tests.yml still has a `tests-passed` job, which turns the run red when any other " +
-  "did not succeed: " + jobs.join(", "));
+  "tests.yml still has a `tests-passed` job, the one check name that means the " +
+  "suite is green: " + jobs.join(", "));
 const needs = body.match(/^ {2}tests-passed:[\s\S]*?^\s*needs:\s*(\[[^\]]*\]|.*)$/m);
 assert(needs, "and it declares what it needs");
 const needed = needs ? needs[1].replace(/[[\]]/g, "").split(",").map((s) => s.trim()) : [];
 jobs.filter((j) => j !== "tests-passed").forEach((j) => assert(needed.includes(j),
   `job '${j}' can fail without failing tests-passed — add it to that job's needs`));
-// The rest of its condition is tests/test_ci_scope.py's.
-assert(/^ {2}tests-passed:[\s\S]*?^\s*if:\s*\$\{\{ always\(\) && /m.test(body),
-  "and its condition opens with always(), or a failed shard skips it too");
+assert(/^ {2}tests-passed:[\s\S]*?^\s*if:\s*always\(\)\s*$/m.test(body),
+  "and it runs with `if: always()`, or a failed shard skips it, and a green run " +
+  "that skips it leaves the red-CI alarm standing");
 
 console.log(failures
   ? `${failures} failure(s)`

@@ -5,7 +5,7 @@
 #   smoke       tools/smoke_test.js, but for its checks of the built pages
 #   pages       builds the site's pages, then those checks and tests/test_og_tags.js
 #   test        every other script, four at a time on each runner
-#   tests-passed  red when any of them did not succeed; skipped, with no runner to wait for, when all did
+#   tests-passed  the one verdict, reported on every run: the red-CI alarm keys on it
 #
 # No job waits for another's output. Unchanged work is cached, not skipped: the
 # smoke test checks the puzzles with no standing pass (tools/ci_cache.js), the
@@ -531,16 +531,14 @@ jobs:
           path: ~/.cache/cryptic-teacher/formula-passes.json
           key: formula-passes-${{ steps.made.outputs.hour }}
 
-  # Turns the run red when a job did not succeed, whatever else it ended as: a job that ran out of time
-  # ends as cancelled, which alone would read as a superseded run. When every job succeeded there is
-  # nothing to say: it is skipped, which takes no runner, and the run ends green there and then (it waited
-  # 7 to 22 s for a runner on 21 Dec to print that). A skipped job counts as passed where a check is
-  # required. always(): without it a failed need would skip this too.
+  # The single check that means the suite is green, with a result of its own on every run, red or green:
+  # the red-CI alarm is cleared by this job succeeding, so skipping it on a green run to save its runner
+  # (b31d65a5c28) left the alarm standing.
   tests-passed:
     name: tests-passed
     runs-on: ubuntu-latest
     needs: [generated, smoke, pages, test]
-    if: ${{ always() && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped')) }}
+    if: always()
     timeout-minutes: 5
     steps:
       - name: Report what the other jobs concluded
