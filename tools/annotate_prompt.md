@@ -47,7 +47,7 @@ a clue not done yet, `{"withheld": "<why>"}` for one you cannot annotate honestl
   Words a column or page ran into the clue (a stray 'forces', 'Burnside', a dateline 'June 27,1966', 'Solution 11,292',
   grid letters 'R D N B') are not a misread: dropping them changes over 3 letters and is refused, so do not give
   `printedClue` for it; unless `tools/scan_crop.py <id>` gives a crop to read them off, withhold that clue at once, naming the stray words.
-- A `scan` is the printed page (one starting `none:` means no page image exists: do not ask `tools/scan_crop.py`; a page cut round the grid may miss part of the clues: the zoom its `scan` names shows the rest). For a clue that looks cut short, garbled, blank or wrong
+- A `scan` is the printed page (one starting `none:` means no page image exists: do not ask `tools/scan_crop.py`; a page cut round the grid may miss part of the clues: the zoom its `scan` names shows the rest; several crops or zooms go in one `tools/scan_crop.py` command, `ID x0 y0 x1 y1 ID2 x0 y0 x1 y1`, never a shell function or loop, which is refused). For a clue that looks cut short, garbled, blank or wrong
   for its answer, give `printedClue` as the page prints it, evidence
   `"Scan reads: <what the page shows>"`; any number of letters may differ.
   No scan shows it but a web page already in your search results lists the whole clue for this answer:
@@ -460,10 +460,14 @@ Generated from tools/wordplay.py, the parser `wp` must satisfy; do not read it t
                           indicator: no clue word signals it, the op is not there. Two
                           exceptions, each said in the leaf's note: a word that itself
                           means "in X" ("tinned" is in a CAN) is a bare ins([tinned]CAN, x),
-                          note "tinned means in a can"; and in Times puzzles to 1959 only,
+                          note "tinned means in a can" ('in', then the letters the leaf
+                          gives: [shipped]SS is "shipped means in an SS"); and in Times puzzles to 1959 only,
                           where every other clue word is the definition or a link, a bare
                           ana([the fodder]) for the whole answer, note "no word signals the
-                          shuffle; setters of the day left that out" ("Dry aim of many" MYRIAD)
+                          shuffle; setters of the day left that out" ("Dry aim of many" MYRIAD).
+                          That fodder is the clue's words as printed: a synonym, an
+                          abbreviation or a deletion's leftover with no signal word is
+                          `withheld`, never this note
     ana(x)                anagram of x's letters; ana(x + y + z) shuffles several
                           of the clue's own pieces as one pool. A single letter, a
                           pick at the answer's end, an abbreviation or a synonym

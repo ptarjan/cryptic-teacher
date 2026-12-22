@@ -21,12 +21,17 @@ the same way. A window that misses the clues is zoomed into by hand:
     python3 tools/scan_crop.py times-899 0.55 0.60 1.0 1.0   # x0 y0 x1 y1, fractions of page 0
 
 which cuts that region at the page's own resolution (long side at most ZOOM_MAX px) and prints its path.
+Several crops and zooms go in one call, each id followed by its four fractions or by none, one line
+each ("<id>: <path>"), so no run needs a shell function or loop (its permission check refuses those):
+
+    python3 tools/scan_crop.py times-899 0.55 0.60 1.0 1.0 times-901 times-902 0 0 0.5 0.5
 
 Prints why there is no crop (not filed off a scan, the edition or its reading
 no longer cached) on stdout and exits 0: "no scan to show" is an answer, and a
 non-zero exit made every annotation session that asked count a failed tool call.
 --help prints this and exits 0.
 """
+import collections
 import fnmatch
 import hashlib
 import json
@@ -667,9 +672,10 @@ def source_held(pid, cache=None, crops=None):
         return False
 
 
-def zoom(pid, fractions, crops=None):
+def zoom(pid, fractions, crops=None, nth=""):
     """The path of the PNG of the region `fractions` (x0, y0, x1, y1, each 0-1 of the page) of `pid`'s Gale
-    page PDF, at the scan's resolution (_cut); NoCrop says why not."""
+    page PDF, at the scan's resolution (_cut); NoCrop says why not. `nth` names a later zoom of the same id in one
+    call, which would else overwrite the first."""
     crops = crops or filer.CROPS
     puzzle = read_puzzle_file(resolve_puzzle(pid))
     x0, y0, x1, y1 = fractions
@@ -677,25 +683,44 @@ def zoom(pid, fractions, crops=None):
         raise NoCrop("a zoom is x0 y0 x1 y1, fractions of the page with x0 < x1 and y0 < y1")
     page = _page(gale_pdf(puzzle))
     r = page.rect
-    out = crops / "clues" / f"{pid}.zoom.png"
+    out = crops / "clues" / f"{pid}.zoom{nth}.png"
     _cut(page, (x0 * r.width, y0 * r.height, x1 * r.width, y1 * r.height), out)
     return out
 
 
+def _asked(argv):
+    """[(id, [x0, y0, x1, y1] or [])] for the arguments, None where they are not ids each with four numbers or none."""
+    out = []
+    for arg in argv:
+        try:
+            number = float(arg)
+        except ValueError:
+            if arg.startswith("-"):
+                return None
+            out.append((arg, []))
+            continue
+        if not out:
+            return None
+        out[-1][1].append(number)
+    return out if out and all(len(box) in (0, 4) for _, box in out) else None
+
+
 def main(argv):
-    if len(argv) not in (1, 5) or argv[0].startswith("-"):
+    asked = _asked(argv)
+    if asked is None:
         print(__doc__.strip())
         return 0
-    try:
-        if len(argv) == 5:
-            try:
-                print(zoom(argv[0], [float(a) for a in argv[1:]]))
-            except ValueError:
-                print(__doc__.strip())
-            return 0
-        print(crop(argv[0]))
-    except NoCrop as why:
-        print(f"scan_crop: no crop, nothing to read off a scan: {why}")
+    zooms = collections.Counter()
+    for pid, box in asked:
+        try:
+            if box:
+                zooms[pid] += 1
+                line = str(zoom(pid, box, nth=zooms[pid] if zooms[pid] > 1 else ""))
+            else:
+                line = str(crop(pid))
+        except NoCrop as why:
+            line = f"scan_crop: no crop, nothing to read off a scan: {why}"
+        print(f"{pid}: {line}" if len(asked) > 1 else line)
     return 0
 
 

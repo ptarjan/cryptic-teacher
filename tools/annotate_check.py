@@ -576,7 +576,8 @@ def write_view(path):
             more = scan_crop.more_tiles(puzzle["id"])
             view["scan"] += ("; the Gale page cut in tiles for reading" + (
                 f", this is the first, Read the others too: {', '.join(map(str, more))}" if more else "")
-                + f"; `python3 tools/scan_crop.py {puzzle['id']} x0 y0 x1 y1` (fractions of the page) prints the path of a zoom")
+                + f"; `python3 tools/scan_crop.py {puzzle['id']} x0 y0 x1 y1` (fractions of the page) prints the path of a zoom"
+                + " (several `ID x0 y0 x1 y1` groups go in that one command; a shell function or loop is refused)")
     elif none:  # not a path: the model would Read it, or ask tools/scan_crop.py and spend a turn on "no crop"
         view["scan"] = "none: no page image can be read for this puzzle, and tools/scan_crop.py finds no crop"
     view_path(path).write_text(json.dumps(view, indent=1, ensure_ascii=False) + "\n",

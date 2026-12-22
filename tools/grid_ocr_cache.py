@@ -383,7 +383,7 @@ CROP_EVERY = 3600
 CROP_STAMP = CROP_ROOT / ".crop_cap_stamp"
 #: A crop's companions (scan_crop's tiles after the first, and a hand zoom) go and stay with its <id>.png: a crop whose
 #: .png is there is not cut again, so a tile gone alone would stay gone.
-_CROP_COMPANION = re.compile(r"(\.t\d+|\.zoom)?\.png$")
+_CROP_COMPANION = re.compile(r"(\.t\d+|\.zoom\d*)?\.png$")
 
 
 def evict_crops(caps=None, keep=None, root=None, delete=True, now=None, min_age=CROP_MIN_AGE):
