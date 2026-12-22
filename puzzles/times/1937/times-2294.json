@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -30,14 +31,32 @@
    },
    "length": 6,
    "clue": {
-    "text": "What's Patrick in? malingerer It stops short of saying",
+    "text": "What's Patrick in? It stops short of saying",
     "enumeration": "6"
    },
    "solution": "PATINA",
-   "annotationWithheld": {
-    "why": "Clue held as 'What's Patrick in? malingerer It stops short of saying (6)': garbled OCR merging words from 4-down; no parse for PATINA recoverable",
-    "clue": "What's Patrick in? malingerer It stops short of saying",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "PAT IN A",
+     "parts": [
+      {
+       "words": "What's Patrick in? It stops short of saying",
+       "at": 0,
+       "note": "Patrick is shortened to his nickname, and a statement of where he is breaks off just after the article, before naming the thing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks where Patrick is and gets an unfinished reply.",
+     "walkthrough": "No word defines the answer: it is an unfinished sentence about Patrick, run together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "short"
+    }
    }
   },
   {
@@ -379,14 +398,32 @@
    },
    "length": 6,
    "clue": {
-    "text": "Curl in the wave, slogan or wave in the curl",
+    "text": "Curl in the wave, or wave in the curl",
     "enumeration": "6"
    },
    "solution": "RIPPLE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Curl in the wave, slogan or wave in the curl (6)': garbled OCR ('slogan' has no role); no reliable parse",
-    "clue": "Curl in the wave, slogan or wave in the curl",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Curl in the wave",
+      "at": 0,
+      "meaning": "a small curling movement on the surface of water"
+     },
+     {
+      "text": "wave in the curl",
+      "at": 21,
+      "meaning": "a slight undulation in a lock of hair"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two halves swap the same words round: one is about the sea, the other about hair.",
+     "definitionFit": "Both senses are a gentle undulation, first on water and then in someone's hair."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wave"
+    }
    }
   },
   {
@@ -402,10 +439,34 @@
     "enumeration": "8"
    },
    "solution": "MANDRILL",
-   "annotationWithheld": {
-    "why": "Clue held as '\"Baboon\" to whose activities we owe \"the open road\" (8)': the second half cannot be tied to the answer without guessing; likely misread",
-    "clue": "\"Baboon\" to whose activities we owe \"the open road\"",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Baboon",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "MAN DRILL",
+     "parts": [
+      {
+       "words": "to whose activities we owe \"the open road\"",
+       "at": 9,
+       "note": "roads are opened up by a workman with a pneumatic tool, so the words suggest him and what he uses"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A baboon is thanked for the freedom of the highway.",
+     "walkthrough": "'The open road' suggests carefree travel, but this road is open because workmen have dug it up.",
+     "definitionFit": "This is a large West African monkey with a brightly coloured face, long classed with the baboons."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "open"
+    }
    }
   },
   {
@@ -417,14 +478,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "Pussy helps a girl to make a chain come from",
+    "text": "Pussy helps a girl to make a chain",
     "enumeration": "6"
    },
    "solution": "CATENA",
-   "annotationWithheld": {
-    "why": "Clue held as 'Pussy helps a girl to make a chain come from (6)': CAT + ENA is clear but 'come from' is stray text (apparently from 26-across) with no job",
-    "clue": "Pussy helps a girl to make a chain come from",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a chain",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "helps",
+       "at": 6,
+       "note": "helping means lending support, so the two pieces are put side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pussy",
+       "at": 0,
+       "gives": "CAT",
+       "note": "pussy is a pet name for a feline"
+      },
+      {
+       "words": "a girl",
+       "at": 12,
+       "gives": "ENA",
+       "note": "Ena is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A kitten assists a young girl who is threading a necklace.",
+     "walkthrough": "The definition is ordinary, but the answer is rare: it is the Latin word for a chain.",
+     "definitionFit": "It is a technical word for a connected series, such as linked extracts from writers commenting on scripture."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "chain"
+    }
    }
   },
   {
@@ -651,14 +748,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "This city might well have been a strong of the nuts and egg",
+    "text": "This city might well have been a stronghold of the wets",
     "enumeration": "8"
    },
    "solution": "ATLANTIC",
-   "annotationWithheld": {
-    "why": "Clue held as 'This city might well have been a strong of the nuts and egg (8)': garbled OCR merging words from 19-down; no parse for ATLANTIC",
-    "clue": "This city might well have been a strong of the nuts and egg",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This city might well have been a stronghold of the wets",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This city might well have been a stronghold of the wets",
+       "at": 0,
+       "note": "wets were Americans who opposed Prohibition, the ban on alcohol; a city that shares its name with an ocean is wet in another way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An American town could have led the fight against the ban on alcohol.",
+     "walkthrough": "During Prohibition, from 1920 to 1933, the drys supported the ban on drink and the wets opposed it. The answer goes before 'City' in the name of a New Jersey resort.",
+     "definitionFit": "The New Jersey seaside resort is named after an ocean, and nothing is wetter than that."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wets"
+    }
    }
   },
   {
@@ -903,10 +1023,39 @@
     "enumeration": "6"
    },
    "solution": "LIGHTS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Slight gone bright (6)': SLIGHT rearranges to LIGHTS, but 'bright' does not define a noun and the clue appears cut short",
-    "clue": "Slight gone bright",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bright",
+      "at": 12,
+      "note": "an adjective, used loosely for the things that shine; the answer is a plural noun"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "gone",
+       "at": 7,
+       "note": "gone suggests that the letters have left their places, so they are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Slight",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something faint has turned vivid.",
+     "walkthrough": "The definition is a loose one: 'bright' describes the answer rather than replacing it, as older Times clues sometimes allowed.",
+     "definitionFit": "Lamps are bright when they are switched on, so the adjective points to them by their chief quality."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Slight"
+    }
    }
   },
   {
@@ -918,14 +1067,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "Sensational ex",
+    "text": "Sensational experience",
     "enumeration": "6"
    },
    "solution": "THRILL",
-   "annotationWithheld": {
-    "why": "Clue held as 'Sensational ex (6)': cut short by OCR; nothing gives THRILL",
-    "clue": "Sensational ex",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sensational experience",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sensational experience",
+       "at": 0,
+       "note": "sensational is taken literally, as belonging to the senses: a tingle of excitement that is felt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has been through an event fit for the headlines.",
+     "walkthrough": "'Sensational' suggests newspaper headlines, but here it means to do with bodily feeling.",
+     "definitionFit": "It is a sudden shiver of excitement, which is something felt and so literally a sensation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Sensational"
+    }
    }
   },
   {
@@ -1078,14 +1250,31 @@
    },
    "length": 8,
    "clue": {
-    "text": "A bit of Euclid motor the band",
+    "text": "A bit of Euclid in the band",
     "enumeration": "8"
    },
    "solution": "TRIANGLE",
-   "annotationWithheld": {
-    "why": "Clue held as 'A bit of Euclid motor the band (8)': 'motor' is garbled OCR (perhaps 'or of'), more than three letters off; no scan to confirm",
-    "clue": "A bit of Euclid motor the band",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bit of Euclid",
+      "at": 0,
+      "meaning": "Euclid was the ancient Greek geometer, and three-sided figures fill his first book"
+     },
+     {
+      "text": "in the band",
+      "at": 16,
+      "meaning": "a percussion instrument, a bent steel rod struck with a beater"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Euclid' was once the everyday name for school geometry, so a bit of it is a shape.",
+     "definitionFit": "One is a three-sided figure in geometry; the other is a percussion instrument of that shape."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "band"
+    }
    }
   }
  ]

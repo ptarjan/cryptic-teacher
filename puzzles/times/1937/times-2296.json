@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -764,14 +765,36 @@
    },
    "length": 8,
    "clue": {
-    "text": "At tiles I LAKE make",
+    "text": "At times I make it",
     "enumeration": "8"
    },
    "solution": "IMITATES",
-   "annotationWithheld": {
-    "why": "Clue held as 'At tiles I LAKE make': garbled OCR; an anagram of AT TILES I gives an L where IMITATES needs M, and 'LAKE' is not a word that can signal the swap, so no honest parse or definition survives.",
-    "clue": "At tiles I LAKE make",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "make it",
+       "at": 11,
+       "note": "to make it is to construct something, so these letters are the material to be built into a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "At times I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Now and then the speaker succeeds.",
+     "walkthrough": "No word defines the answer: the whole clue is wordplay, as sometimes happened in Times puzzles of the 1930s."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "make"
+    }
    }
   },
   {
@@ -783,14 +806,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "example",
+    "text": "Edwin Drood, for example",
     "enumeration": "7"
    },
    "solution": "MYSTERY",
-   "annotationWithheld": {
-    "why": "Clue held as 'example (7)': cut short in the OCR feed, with no definition or wordplay beyond one word.",
-    "clue": "example",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Edwin Drood, for example",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Edwin Drood, for example",
+       "at": 0,
+       "note": "Edwin Drood is the title character of the novel Dickens left unfinished at his death, so nobody knows for certain what became of him"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The clue offers a Dickens character as an example of something.",
+     "walkthrough": "The title of the novel, whose first words are missing here, says what kind of story it is.",
+     "definitionFit": "Dickens died before revealing who killed Drood, so the book is a puzzle twice over: a whodunit without its ending."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -841,14 +885,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "E U P R R puting them",
+    "text": "There's no disputing them",
     "enumeration": "6"
    },
    "solution": "AXIOMS",
-   "annotationWithheld": {
-    "why": "Clue held as 'E U P R R puting them': garbled OCR, apparently a letter picture plus a broken word, with nothing that can be read as wordplay or definition.",
-    "clue": "E U P R R puting them",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There's no disputing them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There's no disputing them",
+       "at": 0,
+       "note": "these are statements so plainly true that nobody argues with them, as at the start of Euclid's geometry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some stubborn people will not be argued with.",
+     "walkthrough": "'Them' sounds like obstinate people, but it means statements.",
+     "definitionFit": "They are self-evident truths, accepted without proof, so argument about them is pointless."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "them"
+    }
    }
   },
   {
@@ -1055,14 +1121,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "One result of putting a cross to a",
+    "text": "One result of putting a cross to a \"t\"",
     "enumeration": "6"
    },
    "solution": "AMULET",
-   "annotationWithheld": {
-    "why": "Clue held as 'One result of putting a cross to a (6)': cut short in the OCR feed; the wordplay evidently needs a word after 'a' (A MULE plus a cross for T) that the held text lacks.",
-    "clue": "One result of putting a cross to a",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "One result of putting",
+       "at": 0,
+       "note": "putting one thing to another sets the pieces side by side"
+      },
+      {
+       "text": "to",
+       "at": 30,
+       "note": "to brings the next piece up against the one before it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a cross",
+       "at": 22,
+       "gives": "AMULE",
+       "note": "a mule is a cross between a donkey and a horse, and the article comes with it"
+      },
+      {
+       "words": "a \"t\"",
+       "at": 33,
+       "gives": "T",
+       "note": "the letter t is given as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A careful writer puts the stroke across a letter t.",
+     "walkthrough": "Crossing your t's is the picture, but this cross is an animal of mixed parentage. No word defines the answer: it is all wordplay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cross"
+    }
    }
   },
   {

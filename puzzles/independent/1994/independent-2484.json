@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1475,14 +1476,66 @@
    },
    "length": 9,
    "clue": {
-    "text": "Living here, where household has to laugh endlessly in S France",
+    "text": "Living here, where household has to laugh endlessly in France",
     "enumeration": "9"
    },
    "solution": "MENAGERIE",
-   "annotationWithheld": {
-    "why": "Living here, where household has to laugh endlessly in S France (9): MENAGE (household) is clear, but no reading of 'laugh endlessly in S France' gives RIE as held; the clue looks garbled or depends on a word that cannot be confirmed",
-    "clue": "Living here, where household has to laugh endlessly in S France",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Living here",
+      "at": 0,
+      "note": "the clue names the place by what goes on there: creatures live in it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "has to",
+       "at": 29,
+       "note": "one thing having another puts the second piece next to the first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "household",
+       "at": 19,
+       "gives": "MENAGE",
+       "note": "a menage is a household, a word taken from French"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endlessly in France",
+         "at": 42,
+         "note": "in France calls for a French word, and endlessly takes off its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "laugh",
+         "at": 36,
+         "gives": "RIEZ",
+         "note": "riez is French for laugh, said to more than one person"
+        },
+        {
+         "gives": "Z"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A family in France is obliged to keep laughing for ever.",
+     "walkthrough": "'Endlessly' suggests laughter that never stops, but it only trims a French verb.",
+     "definitionFit": "It is a collection of wild animals kept in captivity, so a place where creatures live."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "endlessly"
+    }
    }
   },
   {
