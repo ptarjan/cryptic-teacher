@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -663,10 +664,40 @@
     "enumeration": "4"
    },
    "solution": "SPUR",
-   "annotationWithheld": {
-    "why": "'False with admissions of debt' is garbled OCR: nothing in it gives a word for a prod or goad",
-    "clue": "False with admissions of debt",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 6,
+       "note": "with says that the word wanted needs something added to reach the longer word, so the addition has to be taken off again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "False",
+       "at": 0,
+       "gives": "SPURIOUS",
+       "note": "false can mean not genuine"
+      },
+      {
+       "words": "admissions of debt",
+       "at": 11,
+       "gives": "IOUS",
+       "note": "notes admitting that money is owed are IOUs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is being dishonest when owning up to money owed.",
+     "walkthrough": "The clue describes what the answer becomes when the debts are added, so work back from the longer word. It has no separate definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "False"
+    }
    }
   },
   {

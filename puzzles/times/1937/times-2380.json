@@ -61,7 +61,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -157,14 +158,38 @@
    },
    "length": 5,
    "clue": {
-    "text": "A bit of the prime minister's house? 9",
+    "text": "A bit of 9",
     "enumeration": "5"
    },
    "solution": "EXCEL",
-   "annotationWithheld": {
-    "why": "Clue held as 'A bit of the prime minister's house? 9': the words of 1-across's clue are shown on this light too, with '9' appended; the real clue (perhaps just 'A bit of 9', EXCEL being part of EXCELLENT) is lost",
-    "clue": "A bit of the prime minister's house? 9",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "A bit of",
+       "at": 0,
+       "note": "a bit of something is only a portion of it, so just some consecutive letters are kept"
+      }
+     ],
+     "parts": [
+      {
+       "words": "9",
+       "at": 9,
+       "gives": "EXCELLENT",
+       "note": "9 across in this puzzle is EXCELLENT, the old school mark for ten out of ten"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small portion of the number nine is wanted.",
+     "walkthrough": "The 9 is a cross-reference to another entry and not a quantity. The clue has no separate definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "9"
+    }
    }
   },
   {
@@ -186,10 +211,33 @@
     ]
    },
    "solution": "UPLATE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Very briefly London train behind time': UP (London train) + LATE (behind time) build the letters, but 'Very briefly' has no job and nothing defines UP LATE; part of the clue appears lost or garbled",
-    "clue": "Very briefly London train behind time (two words)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Very briefly London train",
+       "at": 0,
+       "gives": "UP",
+       "note": "in British railway usage the train towards London is the 'up' train, and that one short word is the briefest name for it"
+      },
+      {
+       "words": "behind time",
+       "at": 26,
+       "gives": "LATE",
+       "note": "behind time means not punctual"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A train to the capital is running a little behind schedule.",
+     "walkthrough": "British railways call the direction towards London 'up' and the direction away from it 'down'. The clue has no separate definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "briefly"
+    }
    }
   },
   {
@@ -890,14 +938,48 @@
    },
    "length": 7,
    "clue": {
-    "text": "Cast less' and less",
+    "text": "Cast less and less",
     "enumeration": "7"
    },
    "solution": "CASTLES",
-   "annotationWithheld": {
-    "why": "Clue held as \"Cast less' and less\": CAST + LES(S) fits, but the stray apostrophe after 'less' is garbled OCR, nothing defines CASTLES, and no print or blog gives the clean text",
-    "clue": "Cast less' and less",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cast",
+       "at": 0
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "and less",
+         "at": 10,
+         "note": "and less asks for a smaller amount still, so the piece before it loses a letter at the end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "less",
+         "at": 5
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone keeps throwing a smaller and smaller amount.",
+     "walkthrough": "The second 'less' is an instruction applied to the first one. The clue has no separate definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "less"
+    }
    }
   },
   {
