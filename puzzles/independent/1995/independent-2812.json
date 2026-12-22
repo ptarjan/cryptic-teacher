@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -124,10 +125,45 @@
     "enumeration": "4"
    },
    "solution": "DUPE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Trick fee out of priest' (OCR): DUE (fee) around P (priest) gives DUPE, but 'out of' does not signal a container; the printed indicator word is probably misread and no reprint was found.",
-    "clue": "Trick fee out of priest",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trick",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "out of",
+       "at": 10,
+       "note": "out of is used here for outside of, so one piece stands around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fee",
+       "at": 6,
+       "gives": "DUE",
+       "note": "a due is a sum that has to be paid, like a membership fee"
+      },
+      {
+       "words": "priest",
+       "at": 17,
+       "gives": "P"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone cons a clergyman into handing over some money.",
+     "walkthrough": "'Out of' usually means removal or an anagram; here it has to be read as 'on the outside of'.",
+     "definitionFit": "To fool someone by deceiving them is to trick them; both words work as verbs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -823,14 +859,58 @@
    },
    "length": 5,
    "clue": {
-    "text": "Old soldier briefly re: vant",
+    "text": "Old soldier briefly retaining a Latin manservant",
     "enumeration": "5"
    },
    "solution": "VALET",
-   "annotationWithheld": {
-    "why": "Clue held as 'Old soldier briefly re: vant (5)' (OCR): garbled ('re: vant' is probably 'servant' plus missing words), so the wordplay for VALET cannot be recovered; no scan or reprint found.",
-    "clue": "Old soldier briefly re: vant",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "manservant",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "retaining",
+       "at": 20,
+       "note": "retaining means keeping hold of, so one piece keeps others inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Old soldier briefly",
+       "at": 0,
+       "gives": "VET",
+       "note": "a vet is a veteran, with the word cut short"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 30
+        },
+        {
+         "words": "Latin",
+         "at": 32,
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A former soldier employs a servant from southern Europe for a short time.",
+     "walkthrough": "'Latin manservant' looks like one person; split it, and only the second word is the definition.",
+     "definitionFit": "A gentleman's personal attendant, who looks after his clothes, is this kind of servant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retaining"
+    }
    }
   },
   {

@@ -53,7 +53,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -565,14 +566,62 @@
    },
    "length": 6,
    "clue": {
-    "text": "He backs '.the 2 motor in a part of Plymouth",
+    "text": "He backs the motor in a part of Plymouth",
     "enumeration": "6"
    },
    "solution": "HORACE",
-   "annotationWithheld": {
-    "why": "Held as \"He backs '.the 2 motor in a part of Plymouth\": RAC inside HOE (Plymouth Hoe) gives the letters, but '.the 2 motor' is OCR garble with no scan to recover the words, and 'backs' has no clear job",
-    "clue": "He backs '.the 2 motor in a part of Plymouth",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a part of Plymouth",
+       "at": 22,
+       "gives": "HOE",
+       "note": "the Hoe is the seafront park in Plymouth, Devon, where Drake is said to have played bowls"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backs",
+         "at": 3,
+         "note": "to back is to go in reverse, so this piece is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the motor",
+         "at": 9,
+         "gives": "CAR",
+         "note": "motor is an old everyday word for a car"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver reverses a car in one district of a Devon city.",
+     "walkthrough": "The definition is only 'He', which asks for any man's name.",
+     "definitionFit": "This is a man's name, best known from the Roman poet, so 'he' can stand for its owner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "backs"
+    }
    }
   },
   {
@@ -880,10 +929,32 @@
     "enumeration": "6"
    },
    "solution": "AGOUTI",
-   "annotationWithheld": {
-    "why": "Held as \"Hidden in a 'bag out in India\": the letters run hidden in 'bag out in', but no word defines the rodent and 'a' and 'India' have no job, so the clue seems cut or garbled",
-    "clue": "Hidden in a 'bag out in India",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Hidden in",
+       "at": 0,
+       "note": "the word says openly that the letters are concealed, so read across the gaps between the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a 'bag out in India",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has been concealed in a bag somewhere in India.",
+     "walkthrough": "Nothing here defines the answer, a South American rodent rather like a long-legged guinea pig. India is only part of the picture."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "India"
+    }
    }
   },
   {

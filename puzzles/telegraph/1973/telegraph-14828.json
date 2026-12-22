@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -209,14 +210,55 @@
    },
    "length": 6,
    "clue": {
-    "text": "Firmly established also backed across",
+    "text": "Firmly established also backed 11 across",
     "enumeration": "6"
    },
    "solution": "ROOTED",
-   "annotationWithheld": {
-    "why": "'Firmly established also backed across (6)' for ROOTED: 'also backed' gives OOT (TOO reversed), but no word in the clue as held gives the R...ED (RED) round it; a word seems to be lost or misread in the scan.",
-    "clue": "Firmly established also backed across",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Firmly established",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "11 across",
+       "at": 31,
+       "gives": "RED",
+       "note": "the entry at 11 across, about owing the bank, means in the red, so the other piece goes inside that colour"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backed",
+         "at": 24,
+         "note": "backed means turned to face the other way, so this piece is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "also",
+         "at": 19,
+         "gives": "TOO",
+         "note": "too means also, as in 'me too'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something long settled has also given its support to another clue.",
+     "walkthrough": "Solve 11 across first: its phrase is an instruction here, telling you to put the other piece in a colour.",
+     "definitionFit": "Something that has put down roots is fixed in place and hard to shift, like a long-held belief."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "backed"
+    }
    }
   },
   {

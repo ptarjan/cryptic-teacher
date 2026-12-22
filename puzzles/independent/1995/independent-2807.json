@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -934,14 +935,61 @@
    },
    "length": 7,
    "clue": {
-    "text": "Subsequently returning to formance",
+    "text": "Subsequently returning to hold Channel Islands performance",
     "enumeration": "7"
    },
    "solution": "RECITAL",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Subsequently returning to formance'. The end of a line is lost: LATER reversed gives RETAL, but the words for CI and the container indicator, and the start of 'performance', are missing. No scan crop, and a search found no copy.",
-    "clue": "Subsequently returning to formance",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "performance",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to hold",
+       "at": 23,
+       "note": "to hold something is to have it inside, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 13,
+         "note": "returning means coming back, so this piece is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Subsequently",
+         "at": 0,
+         "gives": "LATER",
+         "note": "later means subsequently, at a time after this"
+        }
+       ]
+      },
+      {
+       "words": "Channel Islands",
+       "at": 31,
+       "gives": "CI"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group will come back later to put on a show in Jersey or Guernsey.",
+     "walkthrough": "'Channel Islands performance' reads as a single event; only the last word is the definition.",
+     "definitionFit": "A concert by a solo musician or singer is a performance of this kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hold"
+    }
    }
   },
   {
