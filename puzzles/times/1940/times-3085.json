@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -183,9 +184,9 @@
    },
    "solution": "DATED",
    "annotationWithheld": {
-    "why": "Clue held as 'Entrusted with a arts (5)': OCR garble, no word gives DATED and the original wording is lost",
+    "why": "Scan reads 'Entrusted with a man (5)', not 'arts'. The crossings fix D-T-D, but the word 'Entrusted' has no job: 'a man' can be TED, and nothing in the clue supplies the remaining DA, nor is there an indicator.",
     "clue": "Entrusted with a arts",
-    "recheck": "the page scan is now shown"
+    "answer": "DATED"
    }
   },
   {
@@ -197,14 +198,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "They are particularly distressing to ness two words",
+    "text": "They are particularly distressing to use",
     "enumeration": "7"
    },
    "solution": "HARROWS",
-   "annotationWithheld": {
-    "why": "Clue held as 'They are particularly distressing to ness two words (7)': OCR garble with words missing, no parse gives HARROWS",
-    "clue": "They are particularly distressing to ness two words",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are particularly distressing to use",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are particularly distressing to use",
+       "at": 0,
+       "note": "'distressing' names a verb that is also the name of a farm tool, so using the tool is doing the distressing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain unnamed things are very upsetting to handle.",
+     "walkthrough": "The tool is a heavy spiked frame dragged over ploughed land; its name is also a verb meaning to torment, as in a disturbing story.",
+     "definitionFit": "They are frames for breaking up ploughed soil, and the same word as a verb means torments the feelings."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "distressing"
+    }
    }
   },
   {
@@ -302,9 +326,48 @@
     "enumeration": "5"
    },
    "solution": "IMAMS",
-   "annotationWithheld": {
-    "why": "Clue held as 'I have degrees of arts and surgery (5)': I + MA + MS gives IMAMS but no word defines the answer, and 'have' would be a link word in a wordplay-only clue",
-    "clue": "I have degrees of arts and surgery"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "have",
+       "at": 2,
+       "note": "having something means holding it alongside, so what follows is joined straight on"
+      },
+      {
+       "text": "and",
+       "at": 23,
+       "note": "this joins one more piece on at the end of the run"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I",
+       "at": 0
+      },
+      {
+       "words": "degrees of arts",
+       "at": 7,
+       "gives": "MA",
+       "note": "MA is Master of Arts"
+      },
+      {
+       "words": "surgery",
+       "at": 27,
+       "gives": "MS",
+       "note": "MS is Master of Surgery"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scholar boasts of being qualified in both the humanities and medicine.",
+     "walkthrough": "No word defines the answer: the wordplay is the whole clue, as Times setters then allowed."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -510,14 +573,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "They selves first",
+    "text": "They put themselves first",
     "enumeration": "7"
    },
    "solution": "EGOISTS",
-   "annotationWithheld": {
-    "why": "Clue held as 'They selves first (7)': OCR has dropped a word (probably 'put'), so the definition cannot be read as printed",
-    "clue": "They selves first",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They put themselves first",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They put themselves first",
+       "at": 0,
+       "note": "a plain hint at people whose own interests come ahead of everyone else's"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people push to the front of the queue.",
+     "definitionFit": "Self-centred people always place their own wishes ahead of those of others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
    }
   },
   {
@@ -570,14 +654,34 @@
    },
    "length": 7,
    "clue": {
-    "text": "Limit us (anag ever he can.)",
+    "text": "Limit us (anag.)",
     "enumeration": "7"
    },
    "solution": "STIMULI",
-   "annotationWithheld": {
-    "why": "Clue held as 'Limit us (anag ever he can.) (7)': the anagram of LIMIT US gives STIMULI but the rest is OCR garble and no definition can be read",
-    "clue": "Limit us (anag ever he can.)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "(anag.)",
+       "at": 9,
+       "note": "the setter's own label, short for anagram, telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Limit us",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Old Times puzzles sometimes printed a bare anagram with no definition at all, as here."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -589,14 +693,39 @@
    },
    "length": 9,
    "clue": {
-    "text": "Common hiding place for an in",
+    "text": "Common hiding place for an inferior",
     "enumeration": "9"
    },
    "solution": "UNDERLING",
-   "annotationWithheld": {
-    "why": "Clue held as 'Common hiding place for an in (9)': OCR has cut the clue short, so no parse gives UNDERLING",
-    "clue": "Common hiding place for an in",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an inferior",
+      "at": 24,
+      "note": "someone lower in rank who takes orders"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "UNDER LING",
+     "parts": [
+      {
+       "words": "Common hiding place",
+       "at": 0,
+       "note": "a common is open heathland, so someone hiding there might crouch beneath the heather"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lowly person has a favourite spot in which to conceal themselves.",
+     "walkthrough": "'Common' reads as 'usual', but here it is the noun, a stretch of open public land. Ling is another name for heather.",
+     "definitionFit": "It is a slightly scornful word for a subordinate, someone of lower rank."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Common"
+    }
    }
   },
   {
@@ -655,14 +784,34 @@
    },
    "length": 7,
    "clue": {
-    "text": "Shot by Napoleon two words",
+    "text": "Shot by Napoleon",
     "enumeration": "7"
    },
    "solution": "ENGHIEN",
-   "annotationWithheld": {
-    "why": "Clue held as 'Shot by Napoleon two words (7)': 'two words' is OCR debris in a one-word answer, so the clue is garbled as held",
-    "clue": "Shot by Napoleon two words",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shot by Napoleon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shot by Napoleon",
+       "at": 0,
+       "note": "a piece of history: think of a Bourbon duke whom Napoleon had seized and executed by firing squad in 1804"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Napoleon did not fire himself. He had the duke kidnapped from Baden and shot at Vincennes, which outraged the courts of Europe.",
+     "definitionFit": "The duke of that title was executed at Vincennes in 1804 on Bonaparte's orders."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -784,10 +933,32 @@
     "enumeration": "5"
    },
    "solution": "ISTLE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Fibrous substance in tiles (5)': ISTLE is an anagram of TILES but no word signals the anagram; an anagram note was probably lost in OCR",
-    "clue": "Fibrous substance in tiles",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fibrous substance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "tiles",
+       "at": 21,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some stringy material has been found in the roofing or flooring.",
+     "walkthrough": "The word is a rare one: a Mexican plant fibre used for cordage, brushes and carpets.",
+     "definitionFit": "It is a tough fibre taken from Mexican agave plants and used for rope and matting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tiles"
+    }
    }
   },
   {

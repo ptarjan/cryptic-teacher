@@ -133,7 +133,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1143,14 +1144,48 @@
    },
    "length": 7,
    "clue": {
-    "text": "The doctor came first after me st me",
+    "text": "The doctor came first after me",
     "enumeration": "7"
    },
    "solution": "MEDDLED",
-   "annotationWithheld": {
-    "why": "The clue as held reads 'The doctor came first after me st me': its end is garbled by the scan. ME + DD (doctor) + LED (came first) gives the answer, but the words 'st me' are unexplained and any definition is missing.",
-    "clue": "The doctor came first after me st me",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 22,
+       "note": "one thing after another: what stands before this word in the clue is written later in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "me",
+       "at": 28
+      },
+      {
+       "words": "The doctor",
+       "at": 0,
+       "gives": "DD",
+       "note": "DD is Doctor of Divinity"
+      },
+      {
+       "words": "came first",
+       "at": 11,
+       "gives": "LED",
+       "note": "to come first in a race is to have been in front"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A physician arrived ahead of everyone else, once the speaker had gone.",
+     "walkthrough": "The doctor is one of divinity, not medicine. No word defines the answer: the wordplay is the whole clue, as Times setters then allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "doctor"
+    }
    }
   },
   {
