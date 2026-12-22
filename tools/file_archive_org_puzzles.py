@@ -25034,10 +25034,14 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
         # behind it: the title-quarters windows are sorted ahead of the ringed one, the first of them alone can cost more than the
         # base read, and the loop ended there with the exempt ringed window unread (Gale Telegraph 1940-45: ACROSS over the grid,
         # DOWN in the column beside it, refused "no reading parses" with only "titlequarters" in windowsRefused).
-        if alt not in ((RING_ALT, None), (RING_RISEN, None)) and (
+        # NUMBERED_PAST: while no window read so far gives a puzzle (the page would be refused), the window on the clue lists' own
+        # heading row over the title ("numbered", appended last: NUMBERED_MISS) is exempt like the ringed one. It was built and then
+        # cut off: a Gale Telegraph weekday of the 1960s sets its title beside the grid, under both lists, so no other window holds them.
+        exempt = ((RING_ALT, None), (RING_RISEN, None)) + ((("numbered", None),) if best[2] is None else ())
+        if alt not in exempt and (
                 optional_spent(alt[0] == "grow")  # the share of the unit's limit optional windows may use is gone
                 or vlm_for is not False and VLM_WINDOWS and judged >= VLM_WINDOWS and alt not in dead):
-            if any(a in ((RING_ALT, None), (RING_RISEN, None)) for a in alts[i + 1:]):
+            if any(a in exempt for a in alts[i + 1:]):
                 continue
             break  # the best so far stands
         # A window the readers found no clue in at all (FT 1980-81: the cut right of the
