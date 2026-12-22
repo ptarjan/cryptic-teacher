@@ -38,7 +38,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -473,14 +474,71 @@
    },
    "length": 9,
    "clue": {
-    "text": "Wednesday's so Cascade's a worry SPONGE climbing in rock face",
+    "text": "Cascade's a worry climbing in rock face",
     "enumeration": "9"
    },
    "solution": "WATERFALL",
-   "annotationWithheld": {
-    "why": "Held as \"Wednesday's so Cascade's a worry SPONGE climbing in rock face\": the OCR ran a neighbouring heading and solution-grid letters (\"Wednesday's so\", \"SPONGE\") into the clue, and there is no scan to confirm the printed wording.",
-    "clue": "Wednesday's so Cascade's a worry SPONGE climbing in rock face",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cascade",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "note": "in says that one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rock face",
+       "at": 30,
+       "gives": "WALL",
+       "note": "a sheer rock face is a wall to a climber"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "climbing",
+         "at": 18,
+         "note": "in a down entry, climbing means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "a",
+           "at": 10
+          },
+          {
+           "words": "worry",
+           "at": 12,
+           "gives": "FRET",
+           "note": "to fret is to be anxious"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A torrent of water makes a mountaineer anxious on the way up a cliff.",
+     "walkthrough": "'Climbing in rock face' reads as one mountaineering phrase, but 'climbing' and 'in' give two separate instructions.",
+     "definitionFit": "Water tumbling over a steep drop in a river is called by either name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "climbing"
+    }
    }
   },
   {
@@ -953,14 +1011,42 @@
    },
    "length": 9,
    "clue": {
-    "text": "More impressive street WI DIES artist's workplace",
+    "text": "More impressive street artist's workplace",
     "enumeration": "9"
    },
    "solution": "STATELIER",
-   "annotationWithheld": {
-    "why": "Held as \"More impressive street WI DIES artist's workplace\": the OCR ran letters from a neighbouring solution grid (\"WI DIES\") into the clue, possibly over a lost link word, and there is no scan to confirm the printed wording.",
-    "clue": "More impressive street WI DIES artist's workplace",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More impressive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "street",
+       "at": 16,
+       "gives": "ST"
+      },
+      {
+       "words": "artist's workplace",
+       "at": 23,
+       "gives": "ATELIER",
+       "note": "an atelier is a studio, a word borrowed from French"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pavement painter's pitch is grander than the others.",
+     "walkthrough": "'Street artist' looks like a single person, but the first word stands alone.",
+     "definitionFit": "One building that is grander and more dignified than another is described with this comparative."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "street"
+    }
    }
   },
   {
