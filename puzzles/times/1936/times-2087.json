@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -66,7 +67,6 @@
      "definitionFit": "The phrase describes shoddy goods that are both low-priced and unpleasant, the exact opposites of nice and dear."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "dear"
@@ -82,14 +82,45 @@
    },
    "length": 5,
    "clue": {
-    "text": "Two less than",
+    "text": "Two less than 22",
     "enumeration": "5"
    },
-   "solution": "HEARS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Two less than (5)': cut short in the OCR feed, no definition or wordplay for HEARS survives",
-    "clue": "Two less than",
-    "recheck": "the page scan is now shown"
+   "solution": "HEADS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "less than",
+       "at": 4,
+       "note": "a quantity less than another has had something subtracted, so letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "22",
+       "at": 14,
+       "gives": "TWOHEADS",
+       "note": "22 points to the solution of 22 across, 'They are better than one'"
+      },
+      {
+       "words": "Two",
+       "at": 0,
+       "gives": "TWO",
+       "note": "the number is spelt out as a word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It looks like a simple subtraction sum with the answer twenty.",
+     "walkthrough": "The numbers invite arithmetic, but 22 is a cross-reference to another light. No part of the clue defines the answer. The answer first held for this light had one wrong letter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "22"
+    }
    }
   },
   {
@@ -121,7 +152,6 @@
      "definitionFit": "Around is a preposition meaning approximately or concerning; a golfer plays a round of eighteen holes, written as two words."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -140,10 +170,43 @@
     "enumeration": "4"
    },
    "solution": "AXIS",
-   "annotationWithheld": {
-    "why": "Clue held as 'A 6 turns up (4)': the cross-reference to 6 (ACCUSERS) gives nothing for AXIS; the clue is garbled in the OCR feed",
-    "clue": "A 6 turns up",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns up",
+         "at": 4,
+         "note": "in a down entry, turning up sends letters towards the top, so they are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "6",
+         "at": 2,
+         "gives": "SIX",
+         "note": "here the figure is simply the number, spelt out as a word"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone throws a die and gets the highest score.",
+     "walkthrough": "The 6 looks like a cross-reference to 6 down, but it is only the number spelt out. No part of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "6"
+    }
    }
   },
   {
@@ -159,10 +222,30 @@
     "enumeration": "10"
    },
    "solution": "DISTRACTED",
-   "annotationWithheld": {
-    "why": "Clue held as 'Mad (10)': a single word with no wordplay; the rest of the clue is lost from the OCR feed",
-    "clue": "Mad",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mad",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mad",
+       "at": 0,
+       "note": "read this in its old sense of out of one's wits, not as angry"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is one word and offers a synonym only, with no letters to build from. The older sense is the one wanted: Shakespeare's characters use the answer for people driven out of their minds.",
+     "definitionFit": "In older English the word described someone whose wits had been pulled apart by grief or frenzy, not just an inattentive person."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -174,14 +257,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "Their object is to carry conviction to with one? three",
+    "text": "Their object is to carry conviction to others",
     "enumeration": "8"
    },
    "solution": "ACCUSERS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Their object is to carry conviction to with one? three (8)': OCR has spliced fragments of another clue into it, so the printed words cannot be recovered",
-    "clue": "Their object is to carry conviction to with one? three",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Their object is to carry conviction to others",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Their object is to carry conviction to others",
+       "at": 0,
+       "note": "conviction is a guilty verdict here, not a firm belief, and the others are the people who would suffer it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Persuasive speakers hope to make other people share their beliefs.",
+     "walkthrough": "'Carry conviction' normally means to sound persuasive; here the conviction is the kind handed down in a court.",
+     "definitionFit": "People who bring charges in court want somebody else to be found guilty."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "conviction"
+    }
    }
   },
   {
@@ -225,7 +331,6 @@
      "definitionFit": "Plates, cups and cutlery are set out on top of the dining table's board, literally above it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "aboveboard"
@@ -267,7 +372,6 @@
      "definitionFit": "Dividing individual strands of hair is a very fine kind of parting, and quibbling over tiny distinctions is a pedantic form of debate."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "parting"
@@ -283,7 +387,7 @@
    },
    "length": 13,
    "clue": {
-    "text": "A case of imagination running away to with one? (three others)",
+    "text": "A case of imagination running away with one?",
     "enumeration": "6,2,5",
     "separators": [
      {
@@ -297,10 +401,33 @@
     ]
    },
    "solution": "FLIGHTOFFANCY",
-   "annotationWithheld": {
-    "why": "Clue held as 'A case of imagination running away to with one? (three others) (6,2,5)': OCR has inserted stray words, so the printed clue cannot be recovered",
-    "clue": "A case of imagination running away to with one? (three others)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A case of imagination running away with one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A case of imagination running away with one",
+       "at": 0,
+       "note": "running away suggests both being carried off by an idea and making an escape"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's imagination gets the better of them.",
+     "walkthrough": "To run away is also to flee, and the first word of the answer can mean an escape as well as a trip through the air.",
+     "definitionFit": "It is an idea so whimsical that the mind has soared off and left reality behind."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "running"
+    }
    }
   },
   {
@@ -339,7 +466,6 @@
      "definitionFit": "Comparisons drawn between like things are what the plural word names; the old clue gives only the anagram."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -380,7 +506,6 @@
      "definitionFit": "A secret political clique, the sense attached to Charles II's five ministers, whose initials spell the word."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -398,10 +523,41 @@
     "enumeration": "6"
    },
    "solution": "RISING",
-   "annotationWithheld": {
-    "why": "Clue held as 'Evil rigout (6)': garbled in the OCR feed; neither word gives RISING by any parse",
-    "clue": "Evil rigout",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 8,
+       "note": "out can mean on the outside, so one piece stands around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rig",
+       "at": 5,
+       "gives": "RIG",
+       "note": "these letters are used as they stand, once 'rigout' is cut in two"
+      },
+      {
+       "words": "Evil",
+       "at": 0,
+       "gives": "SIN",
+       "note": "evil as a noun is wickedness, a wrong against moral law"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is wearing a dreadful set of clothes.",
+     "walkthrough": "A rigout is an outfit, but the word has to be split into 'rig' and 'out' before it works. No part of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rigout"
+    }
    }
   },
   {
@@ -445,7 +601,6 @@
      "definitionFit": "A new-laid hen's product; 'egg on' means urge, so a new one jokes on urging afresh."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Urge"
@@ -487,7 +642,6 @@
      "definitionFit": "The three pieces stack to give an official who winds up a company and turns its assets into cash."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -501,14 +655,53 @@
    },
    "length": 4,
    "clue": {
-    "text": "The animal seems silence to back up mother",
+    "text": "The animal seems to back up mother",
     "enumeration": "4"
    },
    "solution": "PUMA",
-   "annotationWithheld": {
-    "why": "Clue held as 'The animal seems silence to back up mother (4)': OCR has inserted a stray word ('silence' or 'seems'); without the scan the printed clue cannot be fixed",
-    "clue": "The animal seems silence to back up mother",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "seems to back",
+         "at": 11,
+         "note": "to back is to go in reverse, so letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "up",
+         "at": 25
+        }
+       ]
+      },
+      {
+       "words": "mother",
+       "at": 28,
+       "gives": "MA",
+       "note": "ma is a familiar word for mother"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A loyal beast appears to be taking its mother's side.",
+     "walkthrough": "'Back up' reads as one phrase meaning support, but it splits: 'back' is an instruction and 'up' is what it acts on.",
+     "definitionFit": "It is a big cat of the Americas, also called the cougar or mountain lion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -546,7 +739,6 @@
      "definitionFit": "The Wesleyan church's name was given for its members' methodical devotion, so the name reads as belief in orderly procedure."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -565,10 +757,33 @@
     "enumeration": "10"
    },
    "solution": "DISCORDANT",
-   "annotationWithheld": {
-    "why": "Clue held as 'In a way a disagreeable sort of note (10)': fragments of 28-across appear spliced in by OCR; the printed clue cannot be recovered",
-    "clue": "In a way a disagreeable sort of note",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In a way a disagreeable sort of note",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In a way a disagreeable sort of note",
+       "at": 0,
+       "note": "the note is a musical one, and it is disagreeable because it fails to agree with the others"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has received a rather unpleasant letter.",
+     "walkthrough": "The note looks like a short letter, but it is a sound in music. 'Disagreeable' is taken literally: unable to agree.",
+     "definitionFit": "It describes a musical sound that clashes with those around it, so it will not agree with them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "note"
+    }
    }
   },
   {
@@ -620,9 +835,49 @@
     "enumeration": "4"
    },
    "solution": "SERF",
-   "annotationWithheld": {
-    "why": "Clue held as 'The head of 13 is turned (4)': no definition for SERF survives, and 'head' would have to mean the first four letters of FRESH EGG",
-    "clue": "The head of 13 is turned"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "is turned",
+       "at": 15,
+       "note": "something turned faces the other way, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "The head of",
+         "at": 0,
+         "note": "the head is the front part, here the whole first half and not just one letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "13",
+         "at": 12,
+         "gives": "FRESHEGG",
+         "note": "13 points to the solution of 13 across, 'Urge on anew, as it were'"
+        },
+        {
+         "gives": "HEGG"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The leader of a group of thirteen looks round.",
+     "walkthrough": "'Head' usually means a first letter only; here it has to be the first four of eight, which is loose. No part of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -638,10 +893,33 @@
     "enumeration": "6"
    },
    "solution": "TERROR",
-   "annotationWithheld": {
-    "why": "Clue held as 'Antarctic explorers know this peaky feeling (6)': 'peaky' is garbled in the OCR feed and the clue cannot be recovered",
-    "clue": "Antarctic explorers know this peaky feeling",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Antarctic explorers know this peaky feeling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Antarctic explorers know this peaky feeling",
+       "at": 0,
+       "note": "peaky points to a mountain as well as to looking pale, and the mountain shares its name with an emotion"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Polar travellers are familiar with feeling pale and unwell.",
+     "walkthrough": "'Peaky' usually means sickly, but here it hints at a peak. The mountain stands on Ross Island in Antarctica, next to Mount Erebus, and was named after one of James Clark Ross's ships.",
+     "definitionFit": "It is extreme fear, and also the name of an Antarctic volcano beside Mount Erebus."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "peaky"
+    }
    }
   },
   {
@@ -685,7 +963,6 @@
      "definitionFit": "The proverb holds that a pair thinking together beats one thinker alone."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -719,7 +996,6 @@
      "definitionFit": "One of the Iroquois nations of New York State; also the Roman Stoic philosopher who tutored Nero."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "sage"
@@ -762,7 +1038,6 @@
      "definitionFit": "A cricket run scored for the team without counting to the batsman's personal tally."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "credit"
@@ -798,7 +1073,6 @@
      "definitionFit": "As an old adjective the word means suitable or proper; as a noun it is an assembly of riders and hounds for a hunt."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "fit"
     }
@@ -839,7 +1113,6 @@
      "definitionFit": "Din is the absence of quiet, so no one can endure it in a hush."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "suffer"
@@ -873,7 +1146,7 @@
    },
    "length": 13,
    "clue": {
-    "text": "It is, no doubt, a agreeable sort of bit overfagged (two note)",
+    "text": "It is, no doubt, a bit overfagged",
     "enumeration": "7,6",
     "separators": [
      {
@@ -883,10 +1156,33 @@
     ]
    },
    "solution": "SMOKERSTHROAT",
-   "annotationWithheld": {
-    "why": "Clue held as 'It is, no doubt, a agreeable sort of bit overfagged (two note) (7,6)': garbled in the OCR feed with fragments of other clues",
-    "clue": "It is, no doubt, a agreeable sort of bit overfagged (two note)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is, no doubt, a bit overfagged",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is, no doubt, a bit overfagged",
+       "at": 0,
+       "note": "a fag is British slang for a cigarette, so the last word suggests too many of them, not tiredness"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something or someone is rather too tired.",
+     "walkthrough": "'Fagged' is British slang for tired out, and a 'fag' is a cigarette. The clue's 'overfagged' uses the second to describe a part of the body.",
+     "definitionFit": "It is the soreness that comes from too many cigarettes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "overfagged"
+    }
    }
   }
  ]
