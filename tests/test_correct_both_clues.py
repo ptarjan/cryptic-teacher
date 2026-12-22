@@ -42,6 +42,11 @@ check("a clue copied onto the wrong entry is still refused", "19-across" in copi
 onto = flagged(puzzle(FESTIVAL, BEAST), puzzle("Festival held by " + BEAST, BEAST))
 check("words newly copied from a clue held as it is are still refused", list(onto) == ["19-across"])
 
+LAKE = "A lake is bursting over road in town"
+for stray, want in (("8", ["19-across"]), ("Gay", ["19-across"]), ("Another", [])):
+    got = flagged(None, puzzle(f"{stray} {LAKE}", LAKE))
+    check(f"{stray!r} before the other clue's whole text: {want or 'a pair the setter wrote'}", list(got) == want)
+
 tmp = Path(tempfile.mkdtemp())
 A.TOOLS = tmp
 path = tmp / "times-1264.json"
