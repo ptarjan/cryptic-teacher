@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1629,14 +1630,65 @@
    },
    "length": 8,
    "clue": {
-    "text": "Sergeant perhaps in That's rare",
+    "text": "Sergeant perhaps in muster ignoring leader? That's rare",
     "enumeration": "8"
    },
    "solution": "UNCOMMON",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Sergeant perhaps in That's rare', is garbled: NCO (sergeant) is in the answer but no clue words give U and MMON; no scan, and searches of the exact text found nothing.",
-    "clue": "Sergeant perhaps in That's rare",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rare",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in puts one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "ignoring leader",
+         "at": 27,
+         "note": "to ignore the leader is to pay no attention to the letter at the front, so it goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "muster",
+         "at": 20,
+         "gives": "SUMMON",
+         "note": "to muster troops is to summon them"
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      },
+      {
+       "words": "Sergeant perhaps",
+       "at": 0,
+       "gives": "NCO",
+       "note": "a sergeant is one example of an NCO, a non-commissioned officer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sergeant on parade takes no notice of the officer in charge, which hardly ever happens.",
+     "walkthrough": "'Muster' looks like the noun for a parade, but here it is a verb, to call together.",
+     "definitionFit": "Something seldom met with is out of the ordinary."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leader"
+    }
    }
   },
   {

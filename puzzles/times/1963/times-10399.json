@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -534,9 +535,9 @@
    },
    "solution": "RENASCENT",
    "annotationWithheld": {
-    "why": "Clue held as 'Devious entrances (9)': 'Devious' signals an anagram of 'entrances', but no word defines RENASCENT (reborn), so the definition is missing.",
+    "why": "The scan prints the clue exactly as held, 'Devious entrances (9)': 'Devious' signals an anagram of 'entrances', but no word is left to define RENASCENT (being reborn).",
     "clue": "Devious entrances",
-    "recheck": "the page scan is now shown"
+    "answer": "RENASCENT"
    }
   },
   {
@@ -1146,14 +1147,50 @@
    },
    "length": 5,
    "clue": {
-    "text": "Hearing about this tendency: is quite sad",
+    "text": "Hearing about this tendency is quite sad",
     "enumeration": "5"
    },
    "solution": "TREND",
-   "annotationWithheld": {
-    "why": "Clue held as 'Hearing about this tendency: is quite sad (5)': no parse gives TREND from 'Hearing about' and 'quite sad'; the clue appears garbled in the OCR.",
-    "clue": "Hearing about this tendency: is quite sad",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tendency",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "about this",
+       "at": 8,
+       "note": "about this says one word stands on both sides of what you want, so take that word away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "quite sad",
+       "at": 31,
+       "gives": "HEARTRENDING",
+       "note": "something very sad is heartrending"
+      },
+      {
+       "words": "Hearing",
+       "at": 0,
+       "gives": "HEARING",
+       "note": "the clue's own word, used letter for letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "News of a regrettable drift in affairs makes a listener unhappy.",
+     "walkthrough": "The clue states a sum: 'Hearing' placed about the answer makes a word for 'quite sad'. Work backwards from the longer word.",
+     "definitionFit": "A general drift or inclination in one direction, as in fashion or prices."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hearing"
+    }
    }
   },
   {

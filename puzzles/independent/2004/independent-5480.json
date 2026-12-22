@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1180,14 +1181,59 @@
    },
    "length": 8,
    "clue": {
-    "text": "Petty aristocrat, old girl",
+    "text": "Petty aristocrat, old girl worried about name",
     "enumeration": "8"
    },
    "solution": "LORDLING",
-   "annotationWithheld": {
-    "why": "Clue held as 'Petty aristocrat, old girl' (8): OLD GIRL gives only seven of LORDLING's eight letters and no anagram indicator; the N and indicator are missing (likely OCR loss), and no source gives the full clue.",
-    "clue": "Petty aristocrat, old girl",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Petty aristocrat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 35,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "worried",
+         "at": 27,
+         "note": "something worried is shaken and pulled about, as by a dog, so its letters are disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "old girl",
+         "at": 18
+        }
+       ]
+      },
+      {
+       "words": "name",
+       "at": 41,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A minor noblewoman, getting on in years, frets over her reputation.",
+     "walkthrough": "The comma makes the old girl and the aristocrat seem one person. 'Worried about' also splits, each word giving its own instruction.",
+     "definitionFit": "The ending -ling makes a lesser or contemptible version of a peer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "worried"
+    }
    }
   },
   {

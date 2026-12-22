@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -420,7 +421,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "City curate upset about",
+    "text": "City curate upset about Latin painter",
     "enumeration": "8-7",
     "separators": [
      {
@@ -430,11 +431,61 @@
     ]
    },
    "solution": "TOULOUSELAUTREC",
-   "annotationWithheld": {
-    "why": "Held as 'City curate upset about (8-7)': city = TOULOUSE and an anagram of 'curate' gives AUTREC, but no word supplies the L between them and no word defines the painter, so the clue has lost words in print; no scan, and a web search found no other copy.",
-    "clue": "City curate upset about",
-    "answer": "TOULOUSELAUTREC",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "painter",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 18,
+       "note": "about can mean near, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "City",
+       "at": 0,
+       "gives": "TOULOUSE",
+       "note": "Toulouse is a city in south-west France"
+      },
+      {
+       "words": "Latin",
+       "at": 24,
+       "gives": "L"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 12,
+         "note": "something upset is knocked over and disordered, so its letters fall in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "curate",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A troubled London clergyman frets over an artist from Rome.",
+     "walkthrough": "'City curate' and 'Latin painter' look like two people; each pair splits. 'About' is not a container here, just a word for nearby.",
+     "definitionFit": "The French artist who made posters of the Moulin Rouge in the 1890s."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Latin"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -955,14 +956,54 @@
    },
    "length": 5,
    "clue": {
-    "text": "Robert turns to in a.. mechanical way",
+    "text": "Robert turns to in a mechanical way",
     "enumeration": "5"
    },
    "solution": "ROBOT",
-   "annotationWithheld": {
-    "why": "Clue held as 'Robert turns to in a.. mechanical way (5)': ROB + OT reversed gives the letters, but the garbled 'in a..' leaves no definition that a noun ROBOT can replace.",
-    "clue": "Robert turns to in a.. mechanical way",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in a mechanical way",
+      "at": 16,
+      "note": "the phrase describes how the thing behaves, where the answer names the thing itself"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Robert",
+       "at": 0,
+       "gives": "ROB",
+       "note": "Rob is a short form of the name Robert"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns",
+         "at": 7,
+         "note": "turns means goes round to face the other way, so read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 13
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Robert sets to work without thinking about it.",
+     "walkthrough": "'Turns to' is an idiom for setting to work, but the two words do separate jobs here. The definition is loose, giving the manner and not the machine.",
+     "definitionFit": "An automaton does its tasks like clockwork, with no thought or feeling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
    }
   },
   {
