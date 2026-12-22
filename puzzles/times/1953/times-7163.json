@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -76,9 +77,50 @@
     "enumeration": "9"
    },
    "solution": "PALESTINE",
-   "annotationWithheld": {
-    "why": "'Stale mixture in a tree' (9): PINE round an anagram of STALE gives PALESTINE, but every clue word is wordplay and no word defines the answer; the puzzle has no preamble to define it.",
-    "clue": "Stale mixture in a tree"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in places one set of letters inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a tree",
+       "at": 17,
+       "gives": "PINE",
+       "note": "a pine is an evergreen tree"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixture",
+         "at": 6,
+         "note": "a mixture is a jumble, so the letters beside it are stirred into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Stale",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old, dried-up concoction has been left up among the branches.",
+     "walkthrough": "The clue is wordplay from end to end: no word defines the answer, a region of the Middle East."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stale"
+    }
    }
   },
   {
@@ -505,10 +547,33 @@
     ]
    },
    "solution": "GASENGINE",
-   "annotationWithheld": {
-    "why": "'A nine eggs scramble' (3,6): an anagram of A NINE EGGS gives GAS ENGINE, but the clue is wordplay only with no defining word, and there is no preamble.",
-    "clue": "A nine eggs scramble",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "scramble",
+       "at": 12,
+       "note": "to scramble is to jumble up, so the letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A nine eggs",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An enormous breakfast dish is being made from the best part of a dozen eggs.",
+     "walkthrough": "Scrambling is what a cook does to eggs, and here it is done to the letters. No word defines the answer, a type of internal combustion motor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "scramble"
+    }
    }
   },
   {
@@ -647,9 +712,52 @@
     "enumeration": "7"
    },
    "solution": "SUSPEND",
-   "annotationWithheld": {
-    "why": "'The cat's confused before the finish' (7): PUSS rearranged plus END gives SUSPEND, but no clue word defines the answer and there is no preamble.",
-    "clue": "The cat's confused before the finish"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 19,
+       "note": "before means what has been built so far comes first and the next piece follows it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confused",
+         "at": 10,
+         "note": "confused means muddled, so the letters are put into a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The cat's",
+         "at": 0,
+         "gives": "PUSS",
+         "note": "puss is a pet name for a cat"
+        }
+       ]
+      },
+      {
+       "words": "the finish",
+       "at": 26,
+       "gives": "END",
+       "note": "the end is the finish of something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bewildered pet loses its way short of the finishing line.",
+     "walkthrough": "Every word goes into the wordplay and none defines the answer, which means to hang up or to halt for a time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "finish"
+    }
    }
   },
   {
@@ -665,9 +773,30 @@
     "enumeration": "9"
    },
    "solution": "ELEVATORS",
-   "annotationWithheld": {
-    "why": "'Tea lovers (anag.)' (9): the letters rearrange to ELEVATORS, but the clue gives fodder only with no definition, and there is no preamble.",
-    "clue": "Tea lovers (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "anag. is short for anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tea lovers",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Early puzzles sometimes gave only the letters and the label, with no definition. The answer names lifts, or places for storing grain."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -977,9 +1106,45 @@
     "enumeration": "5"
    },
    "solution": "MONET",
-   "annotationWithheld": {
-    "why": "'Ten rise to order' (5): TEN + OM (Order of Merit) reversed gives MONET, but no clue word defines the painter and there is no preamble.",
-    "clue": "Ten rise to order"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "rise to",
+       "at": 4,
+       "note": "in a down clue, rising means the letters run upwards, so the whole run is read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Ten",
+         "at": 0,
+         "gives": "TEN",
+         "note": "the word is taken just as it is printed"
+        },
+        {
+         "words": "order",
+         "at": 12,
+         "gives": "OM",
+         "note": "OM is the abbreviation for the Order of Merit, a British honour"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ten people get to their feet when commanded.",
+     "walkthrough": "'To order' looks like a command being obeyed; the order is a British honour. No word defines the answer, a French Impressionist painter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
    }
   },
   {
