@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -75,10 +76,41 @@
     "enumeration": "3"
    },
    "solution": "SIP",
-   "annotationWithheld": {
-    "why": "Clue held as 'This pet is often in the soup': no parse gives SIP from these words and no sound reading is found; the OCR text looks corrupt.",
-    "clue": "This pet is often in the soup",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "This",
+       "at": 0,
+       "note": "this stands for the entry itself, so the word printed next to it is an addition that has to come off again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is often in the soup",
+       "at": 9,
+       "gives": "SIPPET",
+       "note": "a sippet is a small piece of toast or fried bread served in soup"
+      },
+      {
+       "words": "pet",
+       "at": 5,
+       "gives": "PET",
+       "note": "pet is printed in the clue as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A favourite animal is always getting into trouble.",
+     "walkthrough": "Read 'This pet' as the entry with 'pet' written after it, which makes an old word for a crouton. Nothing defines the entry itself."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pet"
+    }
    }
   },
   {
@@ -315,10 +347,45 @@
     "enumeration": "8"
    },
    "solution": "ANEROIDS",
-   "annotationWithheld": {
-    "why": "Clue held as 'An old emperor within helps to make them': NERO inside AIDS gives ANEROIDS, but 'them' points to a definition lost from the OCR text, so no defining words remain.",
-    "clue": "An old emperor within helps to make them",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "within",
+       "at": 15,
+       "note": "within means inside, so one piece sits in the middle of another"
+      },
+      {
+       "text": "to make them",
+       "at": 28,
+       "note": "to make them says that the pieces are put together to form the thing wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "helps",
+       "at": 22,
+       "gives": "AIDS",
+       "note": "aids means helps, as a verb or as a noun"
+      },
+      {
+       "words": "An old emperor",
+       "at": 0,
+       "gives": "NERO",
+       "note": "Nero was the Roman emperor from AD 54 to 68"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A former ruler, working indoors, lends a hand with production.",
+     "walkthrough": "'Them' only points at the entry without defining it: they are barometers that work without liquid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "helps"
+    }
    }
   },
   {
@@ -1032,10 +1099,51 @@
     "enumeration": "3"
    },
    "solution": "ORE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Metal made in abundance by 14': the cross-reference to 14 (GAL) gives no sense for ORE; the OCR has scrambled this clue with 8 across.",
-    "clue": "Metal made in abundance by 14",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Metal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "made",
+       "at": 6,
+       "note": "made says that a longer word is completed by an addition, so that addition has to be removed"
+      },
+      {
+       "text": "by",
+       "at": 24,
+       "note": "by names the thing that does the completing, which is the part to take away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in abundance",
+       "at": 11,
+       "gives": "GALORE",
+       "note": "galore means in abundance, as in prizes galore"
+      },
+      {
+       "words": "14",
+       "at": 27,
+       "gives": "GAL",
+       "note": "the number sends you to the answer at 14 across, an informal word for a young woman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A factory numbered 14 turns out great quantities of metal.",
+     "walkthrough": "Work back from the phrase: 14 across placed before this entry makes a word meaning 'in abundance'.",
+     "definitionFit": "It is rock from which iron, tin and the like are extracted, used loosely for the metal itself."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "abundance"
+    }
    }
   },
   {
@@ -1257,10 +1365,34 @@
     ]
    },
    "solution": "INTURN",
-   "annotationWithheld": {
-    "why": "Clue held as 'Transpose it, if you want to go to bed (two words) (2,4)': TURN IN transposed gives IN TURN, but 'it, if you want' leaves no definition; the OCR text appears garbled.",
-    "clue": "Transpose it, if you want to go to bed (two words)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "cycling",
+     "indicators": [
+      {
+       "text": "Transpose it",
+       "at": 0,
+       "note": "to transpose is to make things change places, so the front part and the back part swap"
+      }
+     ],
+     "parts": [
+      {
+       "words": "if you want to go to bed",
+       "at": 14,
+       "gives": "TURNIN",
+       "note": "to turn in is an informal phrase for going to bed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is advised to rearrange a thing before retiring for the night.",
+     "walkthrough": "'It' is the entry: swap its two words and you have a phrase for going to bed. Nothing defines the entry itself, which means one after another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Transpose"
+    }
    }
   },
   {
@@ -1370,10 +1502,40 @@
     "enumeration": "3"
    },
    "solution": "NOR",
-   "annotationWithheld": {
-    "why": "Clue held as 'Country with no way to it': NORWAY less WAY gives NOR, but no definition of the word remains; the OCR text appears garbled.",
-    "clue": "Country with no way to it",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "with no",
+       "at": 8,
+       "note": "with no means lacking, so something is taken away from the longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Country",
+       "at": 0,
+       "gives": "NORWAY",
+       "note": "Norway is a country in Scandinavia"
+      },
+      {
+       "words": "way to it",
+       "at": 16,
+       "gives": "WAY",
+       "note": "a way to a place is the road or route that leads there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A land is so remote that no road leads there.",
+     "walkthrough": "Nothing in the clue defines the entry, a common conjunction; the early Times puzzles allowed that."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
    }
   },
   {
