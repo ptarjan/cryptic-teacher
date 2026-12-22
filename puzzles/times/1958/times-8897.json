@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1227,10 +1228,44 @@
     "enumeration": "5"
    },
    "solution": "EVENS",
-   "annotationWithheld": {
-    "why": "Clue 'Even so, you've nothing to lose' (EVENS): the letters of 'Even so' run together give the answer, but no clue word signals a hidden word, and a cryptic definition is refused because the clue holds its answer.",
-    "clue": "Even so, you've nothing to lose",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "you've",
+       "at": 9,
+       "note": "you've says that the solver holds the letters to work on"
+      },
+      {
+       "text": "to lose",
+       "at": 24,
+       "note": "something you have to lose must be taken out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Even so",
+       "at": 0
+      },
+      {
+       "words": "nothing",
+       "at": 16,
+       "gives": "O",
+       "note": "nothing is zero, written as O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nevertheless, there is no risk for you in trying.",
+     "walkthrough": "'Nothing to lose' reads as 'no risk', but here nothing is the very thing to be lost. No part of the clue defines the answer, which some old Times clues allow; the result is a betting price."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {

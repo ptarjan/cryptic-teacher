@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -77,7 +78,6 @@
      "definitionFit": "Racecourse signallers use their arm code to relay the betting prices between bookies."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Food"
     }
@@ -119,7 +119,6 @@
      "definitionFit": "The song thrush is a common bird, and thrush is also a bacterial infection in a horse's hoof."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -190,7 +189,6 @@
      "definitionFit": "Chiv is underworld slang for a blade, so the verb means to slash or knife someone."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Cut"
     }
@@ -231,7 +229,6 @@
      "definitionFit": "A head who holds a title but no real power is so in name only."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -272,7 +269,6 @@
      "definitionFit": "The bark used for fishing floats and stoppers floats, and the same name belongs to a city in southern Ireland."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "buoyant"
@@ -315,7 +311,6 @@
      "definitionFit": "Meredith's title tells us his hero's task was to cut off Shagpat's hair, so the novelist barbered him."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -362,7 +357,6 @@
      "definitionFit": "The botanical adjective, from Latin hasta (spear), describes leaves shaped like a spearhead."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -402,7 +396,6 @@
      "definitionFit": "Byron's line describes an eye that appears upright and good, a seemingly moral gaze."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -450,7 +443,6 @@
      "definitionFit": "A grade is a slope, and slopes on the way downhill are the ways down."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "down"
     }
@@ -537,7 +529,6 @@
      "definitionFit": "The ancient Egyptian god of the dead and rebirth was worshipped, so devotees turned to him."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "flag"
     }
@@ -579,7 +570,6 @@
      "definitionFit": "Fried bread cubes are toasted brown and served floating on soup."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "browned"
@@ -622,7 +612,6 @@
      "definitionFit": "Toffs and dandies are called swells, and so are long ocean waves."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "sea"
@@ -665,7 +654,6 @@
      "definitionFit": "Her catchphrase calls herself a lonely, forsaken being, Dickens spelling the noun as she speaks it."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -706,7 +694,6 @@
      "definitionFit": "The tradesman who shoes horses makes the horseshoes kept for good luck."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -753,7 +740,6 @@
      "definitionFit": "The paper-chase game of following clues to a hidden prize shares its name with hunting for a gem of a servant."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "domestic"
@@ -769,14 +755,56 @@
    },
    "length": 8,
    "clue": {
-    "text": "Newspapers muddled 'about the cup",
+    "text": "Newspapers muddled about the cup",
     "enumeration": "8"
    },
    "solution": "SCUPPERS",
-   "annotationWithheld": {
-    "why": "Newspapers muddled 'about the cup — wordplay S(CUP)PERS from PRESS muddled round CUP uses every word, leaving no definition; the clue as held seems cut short",
-    "clue": "Newspapers muddled 'about the cup",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 19,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "muddled",
+         "at": 11,
+         "note": "muddled means mixed up, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Newspapers",
+         "at": 0,
+         "gives": "PRESS",
+         "note": "the press is a collective name for newspapers"
+        }
+       ]
+      },
+      {
+       "words": "the cup",
+       "at": 25,
+       "gives": "CUP",
+       "note": "cup is taken straight from the clue"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Reporters have got their facts wrong about a sporting trophy.",
+     "walkthrough": "The word to be mixed is not printed: find it from 'Newspapers' first. No part of the clue defines the answer, which some old Times clues allow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -821,7 +849,6 @@
      "definitionFit": "The unit records the electricity one light consumes over sixty minutes of night use."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -862,7 +889,6 @@
      "definitionFit": "Compulsive talkers are nicknamed after a box that natters, which is what a gossip turns a phone kiosk into."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -903,7 +929,6 @@
      "definitionFit": "Shelley's figure goes forward shakily, staggering out in its veil."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -950,7 +975,6 @@
      "definitionFit": "To clear up a puzzle is to make it plain to others by setting out the reasons."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Axle-pin"
     }
@@ -991,7 +1015,6 @@
      "definitionFit": "Coiling a second time gives the word that also means to spring back after firing, as a gun does."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1034,7 +1057,6 @@
      "definitionFit": "Kipling's warrior carries a protective board for the body, coffin-shaped, beside his broad spear."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1075,7 +1097,6 @@
      "definitionFit": "Narrow glass tubes for measuring liquids have a name built like a diminutive of a smoker's pipe."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "smoker"
@@ -1118,7 +1139,6 @@
      "definitionFit": "A formal address gives its name to the annual school prize-giving day."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Call"
@@ -1161,7 +1181,6 @@
      "definitionFit": "A hobble is an uneven walk anyone may have, and floppy is the opposite of rigid."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "stiff"
@@ -1181,10 +1200,40 @@
     "enumeration": "6"
    },
    "solution": "EVOKES",
-   "annotationWithheld": {
-    "why": "Eve's all right at heart — wordplay EV(OK)ES uses every word, leaving no definition; the clue as held seems cut short",
-    "clue": "Eve's all right at heart",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "at heart",
+       "at": 16,
+       "note": "at heart means in the centre, so one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Eve's",
+       "at": 0,
+       "gives": "EVES",
+       "note": "the name with its s, the apostrophe ignored"
+      },
+      {
+       "words": "all right",
+       "at": 6,
+       "gives": "OK",
+       "note": "OK is an everyday way to say all right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The first woman is a good person underneath it all.",
+     "walkthrough": "No part of the clue defines the answer, which some old Times clues allow; the result means 'calls to mind'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heart"
+    }
    }
   },
   {
@@ -1223,7 +1272,6 @@
      "definitionFit": "Gilbert and Sullivan's opera bears the name of a girl's sleeveless overdress, which is an apron."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "apron"
@@ -1261,7 +1309,6 @@
      "definitionFit": "Strain or force on a material is pressure, and added after the word seam it makes a woman who sews."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "seam"
@@ -1303,7 +1350,6 @@
      "definitionFit": "Addison pictures the sky glittering, studded with stars like sequins."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }

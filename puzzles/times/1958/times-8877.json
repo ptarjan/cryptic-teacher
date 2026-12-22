@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1396,10 +1397,50 @@
     "enumeration": "8"
    },
    "solution": "FEASTERS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Fears about the set going wrong (8)': the wordplay FEARS around STE (set rearranged) gives the answer, but no word is left to define it, so the definition appears to be lost in OCR.",
-    "clue": "Fears about the set going wrong",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fears",
+       "at": 0,
+       "note": "this word is taken straight from the clue"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "going wrong",
+         "at": 20,
+         "note": "going wrong means getting out of order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "set",
+         "at": 16,
+         "note": "these three letters are the ones to be rearranged"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is worried that the television or stage scenery may break down.",
+     "walkthrough": "'Fears about' looks like one phrase for worrying; split it. No part of the clue defines the answer, which some old Times clues allow; the result is people at a banquet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   }
  ]

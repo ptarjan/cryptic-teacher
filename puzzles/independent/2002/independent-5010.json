@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1078,15 +1079,55 @@
    },
    "length": 9,
    "clue": {
-    "text": "carrier returned",
+    "text": "One taking back rubbish carrier returned",
     "enumeration": "9"
    },
    "solution": "RETRACTOR",
-   "annotationWithheld": {
-    "why": "The clue as held is only 'carrier returned (9)': its opening words are missing. CARTER reversed gives RETRAC, but the words for ROT (reversed TOR) and the definition are not printed, and there is no scan.",
-    "clue": "carrier returned",
-    "answer": "RETRACTOR",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One taking back",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returned",
+       "at": 32,
+       "note": "returned means sent back, so the whole run is read from the far end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "rubbish",
+         "at": 16,
+         "gives": "ROT",
+         "note": "rot is an informal word for nonsense, as rubbish is"
+        },
+        {
+         "words": "carrier",
+         "at": 24,
+         "gives": "CARTER",
+         "note": "a carter is a person who carries goods by cart"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A refuse collector has come back for another load.",
+     "walkthrough": "'Taking back rubbish' reads as one action; cut it after 'back', where the definition stops.",
+     "definitionFit": "A person who withdraws a statement takes it back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {

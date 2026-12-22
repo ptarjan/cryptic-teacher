@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -960,14 +961,71 @@
    },
    "length": 7,
    "clue": {
-    "text": "Post Office is engulfed Padraig by River Dee, as shown Goose!",
+    "text": "Post Office is engulfed by River Dee, as shown",
     "enumeration": "7"
    },
    "solution": "EXPOSED",
-   "annotationWithheld": {
-    "why": "'Post Office is engulfed Padraig by River Dee, as shown Goose!': the stray words 'Padraig' and 'Goose!' ran in from another column; the clue should read 'Post Office is engulfed by River Dee, as shown'",
-    "clue": "Post Office is engulfed Padraig by River Dee, as shown Goose!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "as shown",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "engulfed by",
+         "at": 15,
+         "note": "to be engulfed is to be swallowed up, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "River",
+         "at": 27,
+         "gives": "EXE",
+         "note": "the Exe is a river in Devon, in south-west England"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "Post Office",
+           "at": 0,
+           "gives": "PO"
+          },
+          {
+           "words": "is",
+           "at": 12,
+           "gives": "S",
+           "note": "is shortens to 's, as in 'it's'"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "Dee",
+       "at": 33,
+       "gives": "D",
+       "note": "dee is the name of a letter, D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mail branch is flooded by a river in Wales or Scotland, as a picture shows.",
+     "walkthrough": "The Dee is a real British river, so 'River Dee' looks like a single name. Split it: one word gives a different river and the other a letter.",
+     "definitionFit": "Something put on show is uncovered, open for everyone to see."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dee"
+    }
    }
   },
   {
@@ -979,14 +1037,64 @@
    },
    "length": 6,
    "clue": {
-    "text": "Scrub front of cart clean, Merit, maybe",
+    "text": "Scrub front of cart clean, maybe",
     "enumeration": "6"
    },
    "solution": "CANCEL",
-   "annotationWithheld": {
-    "why": "'Scrub front of cart clean, Merit, maybe': the stray word 'Merit,' ran in from another column; the clue should read roughly 'Scrub front of cart clean, maybe' (C + anagram of CLEAN)",
-    "clue": "Scrub front of cart clean, Merit, maybe",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scrub",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "front of",
+         "at": 6,
+         "note": "the front of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cart",
+         "at": 15
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "maybe",
+         "at": 27,
+         "note": "maybe suggests another possibility, so the letters may be put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "clean",
+         "at": 20,
+         "note": "these five letters are the ones to be rearranged"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to wash the forward part of a wagon.",
+     "walkthrough": "'Scrub' looks like washing because of 'clean', but it has its informal sense of calling something off.",
+     "definitionFit": "To scrub a plan or a launch, informally, is to call it off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Scrub"
+    }
    }
   },
   {
@@ -1111,14 +1219,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "The firs House worker, fired ending again, turned up",
+    "text": "House worker, fired again, turned up",
     "enumeration": "5"
    },
    "solution": "TILER",
-   "annotationWithheld": {
-    "why": "'The firs House worker, fired ending again, turned up': the stray words 'The firs' and 'ending' ran in from another column; the clue should read 'House worker, fired again, turned up' (RELIT reversed)",
-    "clue": "The firs House worker, fired ending again, turned up",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "House worker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turned up",
+       "at": 27,
+       "note": "in a down entry, turned up means the letters run from the bottom to the top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fired again",
+       "at": 14,
+       "gives": "RELIT",
+       "note": "a fire set burning once more has been relit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A domestic servant who had been sacked once more appeared at the door.",
+     "walkthrough": "'Fired' looks like 'sacked' beside 'worker', but it is about setting something alight.",
+     "definitionFit": "This tradesman works on houses, covering roofs, walls or floors."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fired"
+    }
    }
   },
   {

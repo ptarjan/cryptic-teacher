@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -708,10 +709,71 @@
     "enumeration": "9"
    },
    "solution": "PRISCILLA",
-   "annotationWithheld": {
-    "why": "After a crisp but ruffled start I get all rising: wordplay is ana(CRISP)+I+rev(ALL) but no clue word defines the name; a defining word appears lost from the OCR",
-    "clue": "After a crisp but ruffled start I get all rising",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "after says that what follows comes later in the entry"
+      },
+      {
+       "text": "get",
+       "at": 34,
+       "note": "get says that the next piece is picked up and added on"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ruffled start",
+         "at": 18,
+         "note": "ruffled means disturbed, so the letters are put in a new order, and they make the opening"
+        }
+       ],
+       "parts": [
+        {
+         "words": "crisp",
+         "at": 8,
+         "note": "these five letters are the ones to be rearranged"
+        }
+       ]
+      },
+      {
+       "words": "I",
+       "at": 32
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 42,
+         "note": "in a down entry, rising letters run from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "all",
+         "at": 38,
+         "note": "these three letters are taken straight from the clue"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speaker who began briskly but flustered has the whole audience standing.",
+     "walkthrough": "No part of the clue defines the answer, which some old Times clues allow; the result is a woman's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crisp"
+    }
    }
   },
   {
@@ -938,9 +1000,33 @@
     "enumeration": "8"
    },
    "solution": "ACCREDIT",
-   "annotationWithheld": {
-    "why": "Account short, but definitely not in the red: AC + CREDIT builds the letters, but no separate word defines the answer; 'definitely not in the red' would have to be both the CREDIT piece and the definition",
-    "clue": "Account short, but definitely not in the red"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Account short",
+       "at": 0,
+       "gives": "AC",
+       "note": "AC is a short form of the word account"
+      },
+      {
+       "words": "definitely not in the red",
+       "at": 19,
+       "gives": "CREDIT",
+       "note": "being in the red is owing money, and the opposite state is being in credit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bank balance is lower than expected, though it is not overdrawn.",
+     "walkthrough": "'Short' looks like 'lacking money', but it asks for an abbreviation. No part of the clue defines the answer, which some old Times clues allow; the result means to recognise officially."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
    }
   },
   {

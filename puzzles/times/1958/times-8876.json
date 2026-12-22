@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -210,10 +211,51 @@
     "enumeration": "8"
    },
    "solution": "VENDETTA",
-   "annotationWithheld": {
-    "why": "Clue as held 'The horse doctor gets round the end of it, thanks (8)': VET round END plus TA gives the letters, but no clue word is left to define a feud; the definition seems lost in OCR.",
-    "clue": "The horse doctor gets round the end of it, thanks",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "gets round",
+         "at": 17,
+         "note": "to get round something is to surround it, so one piece goes outside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The horse doctor",
+         "at": 0,
+         "gives": "VET",
+         "note": "a vet treats horses and other animals"
+        },
+        {
+         "words": "the end of it",
+         "at": 28,
+         "gives": "END",
+         "note": "end is taken straight from the clue"
+        }
+       ]
+      },
+      {
+       "words": "thanks",
+       "at": 43,
+       "gives": "TA",
+       "note": "ta is an informal British word for thanks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vet politely finds a way to avoid the last part of something.",
+     "walkthrough": "No part of the clue defines the answer, which some old Times clues allow; the result is a long-running feud."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -1108,10 +1150,31 @@
     "enumeration": "8"
    },
    "solution": "STAMPEDE",
-   "annotationWithheld": {
-    "why": "Clue as held 'Dame's pet (anag). (8)': the anagram of DAME'S PET gives the letters, but no word defines the answer; the definition seems lost in OCR.",
-    "clue": "Dame's pet (anag).",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 12,
+       "note": "the printed label is short for anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dame's pet",
+       "at": 0,
+       "note": "these eight letters are the ones to be rearranged, the apostrophe ignored"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only letters and a label, as some old Times clues are; the result is a headlong rush of frightened animals."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1233,10 +1296,32 @@
     "enumeration": "8"
    },
    "solution": "RECREANT",
-   "annotationWithheld": {
-    "why": "Clue as held 'A craven fellow who takes a mixed race to heart (8)': RACE mixed inside RENT gives the letters, but no clue word gives RENT; a word seems lost in OCR.",
-    "clue": "A craven fellow who takes a mixed race to heart",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A craven fellow who takes a mixed race to heart",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A craven fellow who takes a mixed race to heart",
+       "at": 0,
+       "note": "the word for this coward has the letters of 'race', in a different order, as its middle four"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A coward is deeply affected by a contest or a people of varied origins.",
+     "walkthrough": "The first three words describe the person plainly. 'Takes to heart' is about the word itself, whose central letters are a jumble of 'race'; the two letters at each side are not clued.",
+     "definitionFit": "It is an old word for a coward who gives in, or a person who betrays a cause."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heart"
+    }
    }
   },
   {
