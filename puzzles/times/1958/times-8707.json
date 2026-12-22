@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -83,10 +84,32 @@
     "enumeration": "5"
    },
    "solution": "METAL",
-   "annotationWithheld": {
-    "why": "Let ma have old-fashioned courage: METAL (old spelling of mettle) is an anagram of LET MA, but no clue word signals the anagram ('have' gives none)",
-    "clue": "Let ma have old-fashioned courage",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old-fashioned courage",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Let ma",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plea for mother to be allowed some traditional pluck.",
+     "walkthrough": "Courage is now spelt 'mettle', but the two spellings were once used for one and the same word, hence 'old-fashioned'.",
+     "definitionFit": "It is an obsolete spelling of 'mettle', meaning spirit or bravery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "old-fashioned"
+    }
    }
   },
   {
@@ -276,9 +299,40 @@
     "enumeration": "4"
    },
    "solution": "AMID",
-   "annotationWithheld": {
-    "why": "Friend, here's a penny: AMI (friend) + D (penny) gives AMID, but no clue word defines the answer",
-    "clue": "Friend, here's a penny"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "here's",
+       "at": 8,
+       "note": "presents the next item straight after the one before, so the two stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Friend",
+       "at": 0,
+       "gives": "AMI",
+       "note": "ami is the French word for a friend"
+      },
+      {
+       "words": "a penny",
+       "at": 15,
+       "gives": "D",
+       "note": "D is the abbreviation for an old penny, from the Latin denarius"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone kindly hands a small coin to a pal.",
+     "walkthrough": "No part of this clue defines the answer, as sometimes happened in old Times puzzles. Before 1971 a British penny was written 'd'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Friend"
+    }
    }
   },
   {
@@ -721,9 +775,32 @@
     "enumeration": "4"
    },
    "solution": "ITEM",
-   "annotationWithheld": {
-    "why": "Time for a change: ITEM is an anagram of TIME, but no clue word defines the answer",
-    "clue": "Time for a change"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for a change",
+       "at": 5,
+       "note": "asks for something to be altered, so the letters are put into a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Time",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone feels that things have stayed the same long enough.",
+     "walkthrough": "The everyday phrase is all wordplay: nothing in this clue defines the answer, as sometimes happened in old Times puzzles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
    }
   },
   {
@@ -1391,10 +1468,33 @@
     "enumeration": "10"
    },
    "solution": "RETROSPECT",
-   "annotationWithheld": {
-    "why": "Back view of a pert coster: RETROSPECT is an anagram of PERT COSTER, but no clue word signals the anagram",
-    "clue": "Back view of a pert coster",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Back view",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "pert coster",
+       "at": 15,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cheeky street trader is seen from behind.",
+     "walkthrough": "A coster, or costermonger, sold fruit and vegetables from a barrow in London. The view wanted looks back in time, not at anyone's rear.",
+     "definitionFit": "It is a survey of past events, a look behind in time."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Back"
+    }
    }
   }
  ]

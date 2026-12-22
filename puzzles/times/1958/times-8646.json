@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -343,10 +344,33 @@
     "enumeration": "5"
    },
    "solution": "ELENA",
-   "annotationWithheld": {
-    "why": "Clue as held is 'Miss Neale': 'Miss' is the definition and NEALE the anagram fodder, so no word is left to signal the anagram.",
-    "clue": "Miss Neale",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Miss",
+      "at": 0,
+      "note": "a title for a girl, here standing for a girl's name"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Neale",
+       "at": 5,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unmarried lady is introduced by her surname.",
+     "walkthrough": "The clue looks like one person's title and surname, but 'Miss' stands alone as a loose definition, asking for a girl's first name.",
+     "definitionFit": "It is a female given name, a form of Helen used in Italy and Spain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Miss"
+    }
    }
   },
   {
@@ -1030,10 +1054,31 @@
     "enumeration": "5"
    },
    "solution": "FLAIR",
-   "annotationWithheld": {
-    "why": "Clue as held is 'Aptitude of the frail': 'Aptitude' is the definition and FRAIL the anagram fodder, but no word signals the anagram ('of the' does not).",
-    "clue": "Aptitude of the frail",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aptitude",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "frail",
+       "at": 16,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Weak people are credited with a particular gift.",
+     "definitionFit": "Both words mean a natural talent for doing something well."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "frail"
+    }
    }
   },
   {
