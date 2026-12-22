@@ -61,7 +61,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1181,14 +1182,36 @@
    },
    "length": 4,
    "clue": {
-    "text": "Six-sided, but not 28 hexagonal",
+    "text": "Six-sided, but not hexagonal",
     "enumeration": "4"
    },
-   "solution": "CURE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Six-sided, but not 28 hexagonal' (4) for CURE. 28 is REVIVER, giving the sense of a remedy, and six-sided suggests CUBE, but no word in the held text turns the B into R; the clue appears garbled by OCR.",
-    "clue": "Six-sided, but not 28 hexagonal",
-    "recheck": "the page scan is now shown"
+   "solution": "CUBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Six-sided, but not hexagonal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Six-sided, but not hexagonal",
+       "at": 0,
+       "note": "the sides are to be counted as the faces of a solid, not the edges of a flat figure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shape with six sides is oddly said not to be a hexagon.",
+     "walkthrough": "'Six-sided' sends you to flat geometry, where only a hexagon would do; think in three dimensions, where a side can be a face.",
+     "definitionFit": "A die has this shape: six square faces, though none of them is a hexagon."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Six-sided"
+    }
    }
   },
   {
@@ -1204,10 +1227,40 @@
     "enumeration": "4"
    },
    "solution": "AVER",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Talk to a pal' (4) for AVER. AVER means to declare, but no parse of 'to a pal' gives the letters or a definition; the held clue appears garbled.",
-    "clue": "Talk to a pal",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 5,
+       "note": "to means joined on to, so one piece must be added before the longer word is complete"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Talk",
+       "at": 0,
+       "gives": "PALAVER",
+       "note": "palaver is long or idle talk"
+      },
+      {
+       "words": "a pal",
+       "at": 8,
+       "gives": "PAL",
+       "note": "pal is an informal word for a friend"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a chat with a friend.",
+     "walkthrough": "The clue tells you what the answer becomes when it is joined 'to a pal', so take the friend off the front of the longer word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "to"
+    }
    }
   },
   {
