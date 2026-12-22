@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -157,14 +158,61 @@
    },
    "length": 7,
    "clue": {
-    "text": "Conservative in the right er's heard",
+    "text": "Conservative in the right — church showing too much freedom?",
     "enumeration": "7"
    },
    "solution": "LICENCE",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Conservative in the right er's heard', looks garbled: 'Conservative in the right' gives LICEN (C in LIEN), but 'er's heard' cannot give CE, and no definition is clear.",
-    "clue": "Conservative in the right er's heard",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "too much freedom?",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 13,
+         "note": "in means that one part sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the right",
+         "at": 16,
+         "gives": "LIEN",
+         "note": "a lien is a legal right to keep someone's property until a debt is paid"
+        },
+        {
+         "words": "Conservative",
+         "at": 0,
+         "gives": "C",
+         "note": "C is the abbreviation for Conservative, the British political party"
+        }
+       ]
+      },
+      {
+       "words": "church",
+       "at": 28,
+       "gives": "CE",
+       "note": "CE is the abbreviation for the Church of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A right-wing politician finds the clergy far too permissive.",
+     "walkthrough": "'Conservative in the right' sounds like politics, but the right is a legal one: a creditor's hold over a debtor's goods.",
+     "definitionFit": "The word can mean liberty that is abused, as in licentious behaviour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -931,14 +979,39 @@
    },
    "length": 9,
    "clue": {
-    "text": "Lady won't want to who wants to wash up (using this)",
+    "text": "Lady won't want to —— who wants to wash up (using this)",
     "enumeration": "9"
    },
    "solution": "DETERGENT",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Lady won't want to who wants to wash up (using this)', has words missing after 'want to' (the DETER and GENT pieces), so no parse is possible.",
-    "clue": "Lady won't want to who wants to wash up (using this)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "using this",
+      "at": 44,
+      "note": "this stands for the thing the washer-up would use"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "DETER GENT",
+     "parts": [
+      {
+       "words": "Lady won't want to —— who wants to wash up",
+       "at": 0,
+       "note": "fill the blank with two words: what no lady would do to a man who offers to do the dishes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman is hardly going to stop a man from doing the dishes.",
+     "walkthrough": "The dash is a gap in the sentence. Fill it with a verb meaning 'discourage' and a short word for a man, then run the two together.",
+     "definitionFit": "It is the cleaning liquid that somebody doing the dishes puts in the water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Lady"
+    }
    }
   },
   {

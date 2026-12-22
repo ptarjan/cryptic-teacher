@@ -57,11 +57,17 @@
     "answer": "INNER",
     "sure": 93,
     "flag": false
+   },
+   "3-down": {
+    "answer": "EXTRACTION",
+    "sure": 98,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -148,14 +154,32 @@
    },
    "length": 10,
    "clue": {
-    "text": "Dentist's lineage words",
+    "text": "Dentist's lineage",
     "enumeration": "10"
    },
    "solution": "EXTRACTION",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Dentist's lineage words'. 'Dentist's lineage' gives EXTRACTION, but 'words' looks like a stray run in from a neighbouring '(two words)' and has no job.",
-    "clue": "Dentist's lineage words",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dentist's",
+      "at": 0,
+      "meaning": "the possessive points to the dentist's job of pulling out teeth"
+     },
+     {
+      "text": "lineage",
+      "at": 10,
+      "meaning": "a person's lineage is their descent or family origin"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Dentist's lineage' reads as one man's family tree. Split it: the first word points to his work in the surgery, the second to ancestry.",
+     "definitionFit": "Pulling a tooth is a dentist's work, and someone of noble or humble birth is said to be of that descent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "lineage"
+    }
    }
   },
   {
@@ -863,14 +887,56 @@
    },
    "length": 6,
    "clue": {
-    "text": "At home to the wolf on suggests steady on return",
+    "text": "At home to the wolf on return",
     "enumeration": "6"
    },
    "solution": "INFLOW",
-   "annotationWithheld": {
-    "why": "Clue as held: 'At home to the wolf on suggests steady on return'. IN + WOLF reversed gives INFLOW, but 'on suggests steady' holds stray words run in from 1 across ('suggests steady').",
-    "clue": "At home to the wolf on suggests steady on return",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 8,
+       "note": "to joins one thing on to the next, so the parts run on side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "At home",
+       "at": 0,
+       "gives": "IN",
+       "note": "in means at home, as when a visitor asks whether someone is in"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "on return",
+         "at": 20,
+         "note": "on return means coming back, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the wolf",
+         "at": 11,
+         "gives": "WOLF",
+         "note": "the animal is named outright, with no synonym needed"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is ready to receive the wild beast when it comes back.",
+     "walkthrough": "No word in the clue defines the answer, as sometimes happens in Times puzzles of the 1930s; the wordplay alone leads to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "home"
+    }
    }
   },
   {
@@ -1069,14 +1135,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "A bit of fun in",
+    "text": "A bit of fun in Ontario",
     "enumeration": "5"
    },
    "solution": "NINON",
-   "annotationWithheld": {
-    "why": "Clue as held: 'A bit of fun in'. NINON would be hidden in 'fun in on...', but the clue is cut short after 'in', so the last two letters and the definition are missing.",
-    "clue": "A bit of fun in",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "A bit of",
+       "at": 0,
+       "note": "a bit of something is a portion of it, so only some of the letters that follow are wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fun in Ontario",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is having a good time in a province of Canada.",
+     "walkthrough": "No word in the clue defines the answer, as sometimes happens in Times puzzles of the 1930s. It is a light, sheer fabric used for dresses and curtains."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bit"
+    }
    }
   },
   {
