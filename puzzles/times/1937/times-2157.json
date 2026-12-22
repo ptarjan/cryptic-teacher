@@ -49,10 +49,18 @@
    "27-down": "IGOR",
    "28-across": "THEAVERAGEMAN",
    "29-across": "CUTTHROATPRICES"
+  },
+  "looked": {
+   "14-down": {
+    "answer": "FAUNS",
+    "sure": 66,
+    "flag": true
+   }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -507,14 +515,32 @@
    },
    "length": 4,
    "clue": {
-    "text": "The clothes seem made possible by satisfactory",
+    "text": "The clothes seem satisfactory",
     "enumeration": "4"
    },
    "solution": "SUIT",
-   "annotationWithheld": {
-    "why": "Clue held as 'The clothes seem made possible by satisfactory': the words 'made possible by' have run in from 24 across, and no scan crop is available.",
-    "clue": "The clothes seem made possible by satisfactory",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The clothes",
+      "at": 0,
+      "meaning": "a jacket and trousers cut from the same cloth"
+     },
+     {
+      "text": "seem satisfactory",
+      "at": 12,
+      "meaning": "to be acceptable or convenient to someone"
+     }
+    ],
+    "explanation": {
+     "surface": "An outfit looks good enough to wear.",
+     "walkthrough": "It reads as one remark about an outfit; cut it after 'clothes' and each half means the same word.",
+     "definitionFit": "Matching jacket and trousers are one sense, and to be agreeable or convenient is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "seem"
+    }
    }
   },
   {
@@ -660,14 +686,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "They were not the",
+    "text": "They were not brownies",
     "enumeration": "5"
    },
    "solution": "FAUNS",
-   "annotationWithheld": {
-    "why": "Clue held as 'They were not the': it is cut short, no answer is printed, and no scan crop is available, so the answer FAUNS is only a guess from the crossings.",
-    "clue": "They were not the",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They were not brownies",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They were not brownies",
+       "at": 0,
+       "note": "brownies are kindly household goblins, and the creatures wanted belong to another country's legends, though their name sounds like a light brown"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Brownies are helpful goblins of Scottish folklore. The creatures here are Roman, and their name sounds like a word for a light brown colour.",
+     "definitionFit": "They were the goat-legged woodland spirits of Roman myth, not the goblins of Scottish tales."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "brownies"
+    }
    }
   },
   {
@@ -915,14 +963,36 @@
    },
    "length": 8,
    "clue": {
-    "text": "\"A woman moved tic service two is like a troubled, Muddy, ill-seeming, thick, gests of that\" (there)",
+    "text": "\"A woman moved is like a —— troubled, Muddy, ill-seeming, thick, bereft of beauty\" (Shakespeare)",
     "enumeration": "8"
    },
    "solution": "FOUNTAIN",
-   "annotationWithheld": {
-    "why": "The Shakespeare quotation is garbled: 'tic service two' and 'gests of that' have run in from other clues, and the end of the line is missing.",
-    "clue": "\"A woman moved tic service two is like a troubled, Muddy, ill-seeming, thick, gests of that\" (there)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A woman moved is like a —— troubled, Muddy, ill-seeming, thick, bereft of beauty",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A woman moved is like a —— troubled, Muddy, ill-seeming, thick, bereft of beauty",
+       "at": 1,
+       "note": "a quotation with one word left out: something that ought to run clear has been stirred up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angry woman is compared to something murky and unattractive.",
+     "walkthrough": "The lines are from Katharina's last speech in The Taming of the Shrew; 'moved' there means angry.",
+     "definitionFit": "Shakespeare's missing word is a spring of water, which turns muddy when it is disturbed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "moved"
+    }
    }
   },
   {
@@ -952,14 +1022,47 @@
    },
    "length": 4,
    "clue": {
-    "text": "Not quite a Euro Atkins making it pean drudge",
+    "text": "Not quite a European drudge",
     "enumeration": "4"
    },
    "solution": "SLAV",
-   "annotationWithheld": {
-    "why": "Clue held as 'Not quite a Euro Atkins making it pean drudge': the words 'Atkins making it' have run in from 17 down, and no scan crop is available.",
-    "clue": "Not quite a Euro Atkins making it pean drudge",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a European",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Not quite",
+       "at": 0,
+       "note": "not quite means falling just short, so the final letter is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drudge",
+       "at": 21,
+       "gives": "SLAVE",
+       "note": "a slave is someone who toils at dull, hard work"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is almost a servant from the Continent.",
+     "walkthrough": "'Not quite a European' reads as one phrase, but 'Not quite' belongs with 'drudge'.",
+     "definitionFit": "Russians, Poles and Czechs all belong to this group of peoples."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quite"
+    }
    }
   },
   {
@@ -1045,14 +1148,36 @@
    },
    "length": 4,
    "clue": {
-    "text": "A wintry greeting grown up",
+    "text": "A wintry greeting",
     "enumeration": "4"
    },
    "solution": "HAIL",
-   "annotationWithheld": {
-    "why": "Clue held as 'A wintry greeting grown up': the words 'grown up' have run in from 11 across, and no scan crop is available.",
-    "clue": "A wintry greeting grown up",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A wintry greeting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A wintry greeting",
+       "at": 0,
+       "note": "one word is both a call of welcome and a kind of frozen shower"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Wintry' suggests a chilly welcome from an unfriendly host; the weather is meant literally.",
+     "definitionFit": "The word is an old call of welcome as well as the name for falling pellets of ice."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wintry"
+    }
    }
   },
   {
@@ -1191,7 +1316,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "Fees of hired waifs assassins? (two words)",
+    "text": "Fees of hired assassins? (two words)",
     "enumeration": "9,6",
     "separators": [
      {
@@ -1201,10 +1326,32 @@
     ]
    },
    "solution": "CUTTHROATPRICES",
-   "annotationWithheld": {
-    "why": "Clue held as 'Fees of hired waifs assassins?': the word 'waifs' has run in from 16 across, and no scan crop is available.",
-    "clue": "Fees of hired waifs assassins? (two words)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fees of hired assassins?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fees of hired assassins?",
+       "at": 0,
+       "note": "a phrase for ruinously low charges is taken literally, as what a killer with a knife would ask"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The usual phrase describes charges so low that rival traders are ruined; here they are what a murderer would be paid.",
+     "definitionFit": "Fiercely competitive charges bear this name, which would suit the bill of a killer with a knife."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Fees"
+    }
    }
   }
  ]
