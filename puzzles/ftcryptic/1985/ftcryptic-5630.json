@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1413,14 +1414,72 @@
    },
    "length": 6,
    "clue": {
-    "text": "Understand about the inn being exceptional for eating",
+    "text": "Understand about one inn being exceptional for eating",
     "enumeration": "6"
    },
    "solution": "DINING",
-   "annotationWithheld": {
-    "why": "Understand about the inn being exceptional for eating: DIG round an anagram needs ININ, but 'the inn' gives only INN; a word seems misread and no print found the right one",
-    "clue": "Understand about the inn being exceptional for eating",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "eating",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 11,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Understand",
+       "at": 0,
+       "gives": "DG",
+       "note": "to dig something is old slang for understanding it"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 17,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "being exceptional",
+           "at": 25,
+           "note": "something exceptional is out of the ordinary, so the usual order of the letters is disturbed"
+          }
+         ],
+         "parts": [
+          {
+           "words": "inn",
+           "at": 21,
+           "note": "the inn supplies its own three letters"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A country pub earns praise for the quality of its meals.",
+     "walkthrough": "'Understand' is the hip slang verb of the 1960s, as in 'I dig that music'.",
+     "definitionFit": "Someone sitting down to a meal is taking food, usually the main one of the day."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {

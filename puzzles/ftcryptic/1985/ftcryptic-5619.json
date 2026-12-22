@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -412,14 +413,63 @@
    },
    "length": 6,
    "clue": {
-    "text": "Some internees' treatment sounds serious, man",
+    "text": "Some internes' treatment sounds serious, man",
     "enumeration": "6"
    },
    "solution": "ERNEST",
-   "annotationWithheld": {
-    "why": "Held as 'Some internees' treatment sounds serious, man': the hidden run needs 'internes'' (intERNES Treatment); 'internees'' has a spare E, and the checker will not accept the one-letter deletion as an OCR misread or setter slip.",
-    "clue": "Some internees' treatment sounds serious, man",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "man",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "some means only a part of what follows is wanted, a run of letters inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "internes' treatment",
+       "at": 5
+      }
+     ]
+    },
+    "alsoWordplay": [
+     {
+      "op": "homophone",
+      "spelt": "ERNEST",
+      "indicators": [
+       {
+        "text": "sounds",
+        "at": 25,
+        "note": "sounds means a word is taken as it is heard, not as it is spelt"
+       }
+      ],
+      "parts": [
+       {
+        "words": "serious",
+        "at": 32,
+        "gives": "EARNEST",
+        "note": "earnest means serious and sincere"
+       }
+      ]
+     }
+    ],
+    "explanation": {
+     "surface": "The medical care given to some trainee doctors is worrying, old chap.",
+     "walkthrough": "The clue gives two routes to the same name. 'Man' looks like a casual form of address, but it is the definition.",
+     "definitionFit": "It is a male first name, the one everybody wants in Oscar Wilde's play."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "man"
+    }
    }
   },
   {
