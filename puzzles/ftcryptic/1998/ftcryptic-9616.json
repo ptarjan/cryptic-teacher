@@ -55,7 +55,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -994,14 +995,66 @@
    },
    "length": 9,
    "clue": {
-    "text": "Sound start of year followed by fiasco at undesirable able dive",
+    "text": "Sound start of year followed by fiasco at undesirable dive",
     "enumeration": "9"
    },
    "solution": "BELLYFLOP",
-   "annotationWithheld": {
-    "why": "Held as 'Sound start of year followed by fiasco at undesirable able dive': the stray word 'able' is an OCR repeat of the end of 'undesirable', and there is no scan to read it off. The parse is BELL + Y + FLOP.",
-    "clue": "Sound start of year followed by fiasco at undesirable able dive",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "undesirable dive",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "followed by",
+       "at": 20,
+       "note": "what is followed by something else comes first, with the next piece straight after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sound",
+       "at": 0,
+       "gives": "BELL",
+       "note": "to bell can mean to ring or make a loud noise, as a bell or a rutting stag does"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start of",
+         "at": 6,
+         "note": "the start of a word is its opening letter, so only that one is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "year",
+         "at": 15
+        }
+       ]
+      },
+      {
+       "words": "fiasco",
+       "at": 32,
+       "gives": "FLOP",
+       "note": "a flop is a complete failure, such as a show that closes at once"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The year opens soundly, then goes wrong in some seedy bar.",
+     "walkthrough": "'Sound start of year' reads as one phrase about a solid January, but 'Sound' stands apart from 'start of year'. The dive is into a swimming pool, not a shabby bar.",
+     "definitionFit": "Landing flat on your front in the water stings, so no swimmer wants to enter the pool that way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sound"
+    }
    }
   },
   {
