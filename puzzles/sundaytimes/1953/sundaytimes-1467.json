@@ -15,8 +15,52 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-22",
+  "check": "28 entries, 58 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
+  "printed": {
+   "1-across": "MARTIN",
+   "1-down": "MOBCAP",
+   "2-down": "RHODA",
+   "3-down": "INDITES",
+   "4-across": "EMBRACES",
+   "5-down": "MARRIAGEMARKET",
+   "6-down": "RATTLER",
+   "7-down": "CARTRIDGE",
+   "8-down": "SULTAN",
+   "10-across": "BROADMOOR",
+   "11-across": "TYROL",
+   "12-across": "ALASTOR",
+   "13-across": "ILLYRIA",
+   "14-across": "BLUSHINGBRIDE",
+   "15-down": "LEITMOTIF",
+   "16-across": "VILLAGEMAIDEN",
+   "17-down": "LEISTER",
+   "18-down": "INDIANA",
+   "19-down": "STUMPS",
+   "20-down": "SKIRTS",
+   "21-across": "TAMPICO",
+   "22-across": "RUDDOCK",
+   "24-across": "MOTET",
+   "25-across": "POETASTER"
+  },
+  "looked": {
+   "9-down": {
+    "answer": "COURTINGCOUPLE",
+    "sure": 96,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "OCTET",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +74,30 @@
     "text": "Saintly bird.",
     "enumeration": "6"
    },
-   "solution": "MARTIN"
+   "solution": "MARTIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Saintly",
+      "at": 0,
+      "meaning": "points to a saint's name: the soldier who cut his cloak in two to share it with a beggar, and whose feast day is 11 November"
+     },
+     {
+      "text": "bird",
+      "at": 8,
+      "meaning": "a small bird of the swallow family that builds mud nests under eaves"
+     }
+    ],
+    "explanation": {
+     "surface": "A bird behaves with unusual holiness.",
+     "walkthrough": "'Saintly' is an adjective, but it stands for a saint by name: the fourth-century Bishop of Tours, whose feast is 11 November.",
+     "definitionFit": "One name belongs both to the Bishop of Tours who shared his cloak and to a relative of the swallow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Saintly"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +111,43 @@
     "text": "Under which a crowd takes cover?",
     "enumeration": "6"
    },
-   "solution": "MOBCAP"
+   "solution": "MOBCAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Under which a crowd takes cover?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "crowd",
+       "at": 14,
+       "gives": "MOB",
+       "note": "a mob is an unruly crowd"
+      },
+      {
+       "words": "cover",
+       "at": 26,
+       "gives": "CAP",
+       "note": "a cap is a cover, for a head or a bottle"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A mass of people run for shelter.",
+     "walkthrough": "The whole clue is also the definition: the item is a large, loose indoor bonnet worn by women in the 18th century.",
+     "definitionFit": "It is a loose bonnet that covers the head, and its name suggests headgear for a whole crowd."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cover"
+    }
+   }
   },
   {
    "number": 2,
@@ -55,10 +158,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Dahlia's'6 sister at Queen Anne's Farm.",
+    "text": "Dahlia's sister at Queen Anne's Farm.",
     "enumeration": "5"
    },
-   "solution": "RHODA"
+   "solution": "RHODA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dahlia's sister at Queen Anne's Farm",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dahlia's sister at Queen Anne's Farm",
+       "at": 0,
+       "note": "Dahlia is a character, not a flower: she and her sister are farmer Fleming's daughters in a novel of 1865 by George Meredith"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Flowers grow side by side at a country farm.",
+     "walkthrough": "'Dahlia' looks like a flower. She is Dahlia Fleming in a novel by George Meredith (1865), which is named after her sister.",
+     "definitionFit": "In George Meredith's novel of 1865 the Fleming sisters grow up at Queen Anne's Farm, and this is the other one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dahlia's"
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +202,12 @@
     "text": "Writes when the tide's in.",
     "enumeration": "7"
    },
-   "solution": "INDITES"
+   "solution": "INDITES",
+   "annotationWithheld": {
+    "why": "'Writes when the tide's in': INDITES is an anagram of TIDE'S IN, defined by 'Writes', but no clue word signals the anagram ('when the' does not, and 'in' is needed for its letters)",
+    "clue": "Writes when the tide's in.",
+    "answer": "INDITES"
+   }
   },
   {
    "number": 4,
@@ -86,7 +221,35 @@
     "text": "Roundabout attitudes for 9s.",
     "enumeration": "8"
    },
-   "solution": "EMBRACES"
+   "solution": "EMBRACES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Roundabout attitudes for 9s",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Roundabout attitudes for 9s",
+       "at": 0,
+       "note": "'attitudes' are bodily postures here, and 'roundabout' says that arms go round somebody; 9s are the people found at 9 down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain people take an indirect approach to life.",
+     "walkthrough": "'Roundabout attitudes' sounds like evasive opinions. An attitude is also a physical pose, and this one puts the arms round a sweetheart.",
+     "definitionFit": "Sweethearts hold each other in their arms, a posture that literally goes round about."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Roundabout"
+    }
+   }
   },
   {
    "number": 5,
@@ -97,7 +260,7 @@
    },
    "length": 14,
    "clue": {
-    "text": "In this the most selfish man likes his",
+    "text": "In this the most selfish man likes his 14 to have a good portion.",
     "enumeration": "8,6",
     "separators": [
      {
@@ -106,7 +269,35 @@
      }
     ]
    },
-   "solution": "MARRIAGEMARKET"
+   "solution": "MARRIAGEMARKET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In this the most selfish man likes his 14 to have a good portion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In this the most selfish man likes his 14 to have a good portion",
+       "at": 0,
+       "note": "a 'portion' is a dowry here, the money a woman brings to her husband, so 'this' is where such matches are made"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Even a very greedy man wants someone else to be served a generous helping.",
+     "walkthrough": "'Portion' suggests food. It is an old word for a dowry, so his wish for her to have a good one is as selfish as ever.",
+     "definitionFit": "It is the social scene in which people look for a husband or wife, often with an eye to money."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "portion"
+    }
+   }
   },
   {
    "number": 6,
@@ -117,10 +308,38 @@
    },
    "length": 7,
    "clue": {
-    "text": "It gives 8 striking warning.",
+    "text": "It gives a striking warning.",
     "enumeration": "7"
    },
-   "solution": "RATTLER"
+   "solution": "RATTLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It gives a striking warning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It gives a striking warning",
+       "at": 0,
+       "note": "'striking' looks like 'impressive', but a snake strikes when it bites, and this one makes a noise first"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something delivers a very impressive caution.",
+     "walkthrough": "'Striking' is meant literally: the snake shakes its tail to warn that it is about to strike.",
+     "definitionFit": "This American snake shakes the dry rings on its tail as a threat before it bites."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "striking"
+    }
+   }
   },
   {
    "number": 7,
@@ -134,7 +353,12 @@
     "text": "Highway for wheeled traffic?",
     "enumeration": "9"
    },
-   "solution": "CARTRIDGE"
+   "solution": "CARTRIDGE",
+   "annotationWithheld": {
+    "why": "'Highway for wheeled traffic?': the clue only puns on CART + RIDGE (a high way for carts), and no word defines a cartridge",
+    "clue": "Highway for wheeled traffic?",
+    "answer": "CARTRIDGE"
+   }
   },
   {
    "number": 8,
@@ -148,7 +372,30 @@
     "text": "Eastern monarch in the garden.",
     "enumeration": "6"
    },
-   "solution": "SULTAN"
+   "solution": "SULTAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eastern monarch",
+      "at": 0,
+      "meaning": "a Muslim sovereign, such as the ruler of the old Ottoman Empire"
+     },
+     {
+      "text": "in the garden",
+      "at": 16,
+      "meaning": "something found growing there: a sweet-scented annual flower related to the cornflower, usually called 'sweet' in full"
+     }
+    ],
+    "explanation": {
+     "surface": "A ruler from the East takes a stroll among the flower beds.",
+     "walkthrough": "'In the garden' looks like the monarch's whereabouts. It is a second definition, of the flower usually called 'sweet' in full.",
+     "definitionFit": "It is the title of a Muslim ruler and also the name of a scented garden flower related to the cornflower."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "garden"
+    }
+   }
   },
   {
    "number": 9,
@@ -167,6 +414,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "COURTINGCOUPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They walk out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They walk out",
+       "at": 0,
+       "note": "'walk out' suggests a strike, but to walk out with somebody is an old phrase for going steady"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Workers leave their jobs in protest.",
+     "walkthrough": "'Walk out' suggests strikers. In older British use, walking out with someone meant being in a steady romance.",
+     "definitionFit": "Sweethearts were once said to be 'walking out' together before they became engaged."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "walk"
+    }
    }
   },
   {
@@ -181,7 +457,42 @@
     "text": "A wide expanse but confining.",
     "enumeration": "9"
    },
-   "solution": "BROADMOOR"
+   "solution": "BROADMOOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "but confining",
+      "at": 15,
+      "note": "describes a place where people are locked up: a high-security psychiatric hospital in Berkshire, England"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "wide",
+       "at": 2,
+       "gives": "BROAD",
+       "note": "wide and broad are synonyms"
+      },
+      {
+       "words": "expanse",
+       "at": 7,
+       "gives": "MOOR",
+       "note": "a moor is a large stretch of open, uncultivated land"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Open country stretches away, yet it feels oddly restrictive.",
+     "walkthrough": "The name suggests open country, but the place is a high-security psychiatric hospital in Berkshire, England, which is why 'confining' defines it.",
+     "definitionFit": "The secure hospital in Berkshire keeps its patients locked in, so it is certainly a confining place."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "confining"
+    }
+   }
   },
   {
    "number": 11,
@@ -195,7 +506,40 @@
     "text": "Land, in need of a weighty roller.",
     "enumeration": "5"
    },
-   "solution": "TYROL"
+   "solution": "TYROL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Land",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in tells you to look inside the words that come next for a run of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "need of a weighty roller",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A field is so rough that it needs a heavy machine to flatten it.",
+     "walkthrough": "'Land' looks like a cricket pitch or a field to be flattened, but it means a region: this one is in the Alps, shared by Austria and Italy.",
+     "definitionFit": "It is an Alpine region, now split between Austria and Italy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Land"
+    }
+   }
   },
   {
    "number": 12,
@@ -209,7 +553,34 @@
     "text": "The spirit of solitude, said Shelley.",
     "enumeration": "7"
    },
-   "solution": "ALASTOR"
+   "solution": "ALASTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The spirit of solitude, said Shelley",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The spirit of solitude, said Shelley",
+       "at": 0,
+       "note": "this is the subtitle of a long poem that Shelley published in 1816; the clue asks for its main title"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The poet Shelley offers his thoughts on what it is to be alone.",
+     "walkthrough": "This is literary knowledge, not wordplay: Shelley's poem of 1816 has a one-word title followed by 'or, The Spirit of Solitude'.",
+     "definitionFit": "Shelley's 1816 poem bears this title, with 'The Spirit of Solitude' as its subtitle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "said"
+    }
+   }
   },
   {
    "number": 13,
@@ -223,7 +594,33 @@
     "text": "The Adriatic washed its shores.",
     "enumeration": "7"
    },
-   "solution": "ILLYRIA"
+   "solution": "ILLYRIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Adriatic washed its shores",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The Adriatic washed its shores",
+       "at": 0,
+       "note": "the past tense points to an ancient country, on the eastern side of the Adriatic Sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Waves break along a coast in the Mediterranean.",
+     "walkthrough": "The past tense 'washed' is the hint that the country has gone. Shakespeare set 'Twelfth Night' there.",
+     "definitionFit": "This ancient region lay along the eastern coast of the Adriatic, in the western Balkans."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -243,7 +640,34 @@
      }
     ]
    },
-   "solution": "BLUSHINGBRIDE"
+   "solution": "BLUSHINGBRIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She goes red when successful in the 5",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She goes red when successful in the 5",
+       "at": 0,
+       "note": "the answer to 5 down is where matches are made, so success there means a wedding, and going red shows her modesty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman is embarrassed by doing well.",
+     "walkthrough": "Look up 5 down first: success there means a wedding, and the red is in her cheeks.",
+     "definitionFit": "A woman who succeeds in finding a husband gets married, and tradition has her colouring modestly on the day."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "red"
+    }
+   }
   },
   {
    "number": 15,
@@ -263,7 +687,34 @@
      }
     ]
    },
-   "solution": "LEITMOTIF"
+   "solution": "LEITMOTIF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inspiration of a theme song?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Inspiration of a theme song?",
+       "at": 0,
+       "note": "in opera, especially Wagner's, a short tune returns whenever a certain character or idea does; the clue suggests that theme songs grew from it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something gave a songwriter the idea for a signature tune.",
+     "walkthrough": "The clue looks for the ancestor of the theme song: Wagner's practice of giving a character or idea its own recurring tune.",
+     "definitionFit": "It is a recurring musical phrase tied to a person or idea, much as a signature tune is tied to a show."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Inspiration"
+    }
+   }
   },
   {
    "number": 16,
@@ -283,7 +734,35 @@
      }
     ]
    },
-   "solution": "VILLAGEMAIDEN"
+   "solution": "VILLAGEMAIDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Charming result of stonewalling in rural cricket",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Charming result of stonewalling in rural cricket",
+       "at": 0,
+       "note": "a batsman who stonewalls only defends, so the over may pass with no runs scored; the cricket term for that is also an old word for a girl"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A country batsman's stubborn defence is a delight to watch.",
+     "walkthrough": "In cricket an over (six balls) from which no run is scored shares its name with an unmarried girl. 'Charming' points to the girl.",
+     "definitionFit": "A pretty country girl shares her name with a scoreless over bowled in a match on the local green."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Charming"
+    }
+   }
   },
   {
    "number": 17,
@@ -297,7 +776,40 @@
     "text": "Sterile as a spear.",
     "enumeration": "7"
    },
-   "solution": "LEISTER"
+   "solution": "LEISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "spear",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "as",
+       "at": 8,
+       "note": "as can mean in the form of, so the letters take on a different form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sterile",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A weapon is compared to something barren or perfectly clean.",
+     "walkthrough": "'As a' looks like a comparison, but the little word 'as' asks for a change of form. The spear is a pronged one for catching salmon.",
+     "definitionFit": "It is a pronged spear used for catching salmon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sterile"
+    }
+   }
   },
   {
    "number": 18,
@@ -308,10 +820,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "The goddess gets in state in state.",
+    "text": "The goddess gets in first in state.",
     "enumeration": "7"
    },
-   "solution": "INDIANA"
+   "solution": "INDIANA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "state",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "first",
+       "at": 20,
+       "note": "first tells you which piece stands at the front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in",
+       "at": 17,
+       "gives": "IN"
+      },
+      {
+       "words": "goddess",
+       "at": 4,
+       "gives": "DIANA",
+       "note": "Diana is the Roman goddess of hunting and the moon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A deity makes a grand entrance ahead of everybody else.",
+     "walkthrough": "'In state' reads as 'with great ceremony', but 'state' is a plain geographical one, in the American Midwest.",
+     "definitionFit": "It is one of the fifty that make up the USA, with Indianapolis as its capital."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "state"
+    }
+   }
   },
   {
    "number": 19,
@@ -325,7 +877,35 @@
     "text": "Drawn when the play ends.",
     "enumeration": "6"
    },
-   "solution": "STUMPE"
+   "solution": "STUMPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drawn when the play ends",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Drawn when the play ends",
+       "at": 0,
+       "note": "'drawn' suggests theatre curtains, but it means pulled out of the ground, and the play is in a cricket match"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The curtains close at the end of an evening at the theatre.",
+     "walkthrough": "It wants to be the theatre curtain. The play is cricket, where the upright sticks of the wicket are pulled up, or 'drawn', at the end of the day.",
+     "definitionFit": "In cricket the three upright sticks of the wicket are pulled out of the ground at close of play."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "play"
+    }
+   }
   },
   {
    "number": 20,
@@ -339,7 +919,30 @@
     "text": "Goes round dresses.",
     "enumeration": "6"
    },
-   "solution": "SKIRTS"
+   "solution": "SKIRTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goes round",
+      "at": 0,
+      "meaning": "passes along the edge of something instead of through it"
+     },
+     {
+      "text": "dresses",
+      "at": 11,
+      "meaning": "women's garments that hang from the waist, used loosely for clothes of that kind"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone tours the shops looking at frocks.",
+     "walkthrough": "'Dresses' could be a verb, but it is a plural noun here, for garments.",
+     "definitionFit": "As a verb it means to pass around the edge of something, and as a noun it names women's garments."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 21,
@@ -353,7 +956,32 @@
     "text": "Mexican port.",
     "enumeration": "7"
    },
-   "solution": "TAMPICO"
+   "solution": "TAMPICO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mexican port",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mexican port",
+       "at": 0,
+       "note": "a plain description with no wordplay: a harbour city on the Gulf of Mexico"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no trick here: 'port' really is a harbour, and the city is on the Gulf coast in the state of Tamaulipas.",
+     "definitionFit": "It is a harbour city on Mexico's Gulf coast, in the state of Tamaulipas."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -364,10 +992,63 @@
    },
    "length": 7,
    "clue": {
-    "text": "The bird m&akes a strange return among the also rans.",
+    "text": "The bird makes a strange return among the also rans.",
     "enumeration": "7"
    },
-   "solution": "RUDDOCK"
+   "solution": "RUDDOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 32,
+       "note": "among means in the middle of, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the also rans",
+       "at": 38,
+       "gives": "RUCK",
+       "note": "in racing, the ruck is the main body of runners left behind by the leaders"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 25,
+         "note": "return means go back, so a piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "strange",
+         "at": 17,
+         "gives": "ODD",
+         "note": "odd means strange"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A racing bird makes an unexpected comeback in the pack of losers.",
+     "walkthrough": "'Strange return' looks like one phrase, but only 'strange' supplies letters. The bird is an old and dialect name for the robin.",
+     "definitionFit": "It is an old and dialect name for the robin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
+   }
   },
   {
    "number": 23,
@@ -380,6 +1061,35 @@
    "clue": {
     "text": "Not what our ancestors called a piece of eight.",
     "enumeration": "5"
+   },
+   "solution": "OCTET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not what our ancestors called a piece of eight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not what our ancestors called a piece of eight",
+       "at": 0,
+       "note": "a piece of eight was an old Spanish silver dollar, worth eight reals; the clue rules out the coin and wants another kind of piece"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The clue remembers the Spanish silver coins of pirate stories.",
+     "walkthrough": "Pirates' pieces of eight were Spanish dollars. With the coin ruled out, 'piece' means a musical composition.",
+     "definitionFit": "A piece of music for eight performers is a different sort of 'piece of eight' from the old Spanish coin."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "piece"
+    }
    }
   },
   {
@@ -394,7 +1104,12 @@
     "text": "23 after the officer commanding has given way to the doctor.",
     "enumeration": "5"
    },
-   "solution": "MOTET"
+   "solution": "MOTET",
+   "annotationWithheld": {
+    "why": "'23 after the officer commanding has given way to the doctor': 23 is OCTET, and OC gives way to MO, which makes MOTET, but every word is used by the wordplay and no word defines the answer",
+    "clue": "23 after the officer commanding has given way to the doctor.",
+    "answer": "MOTET"
+   }
   },
   {
    "number": 25,
@@ -408,7 +1123,12 @@
     "text": "He samples the author of \"The Raven.\"",
     "enumeration": "9"
    },
-   "solution": "POETASTER"
+   "solution": "POETASTER",
+   "annotationWithheld": {
+    "why": "'He samples the author of \"The Raven.\"': POE + TASTER, a taster of Poe, uses every word of the clue and no word defines a poetaster (an inferior poet)",
+    "clue": "He samples the author of \"The Raven.\"",
+    "answer": "POETASTER"
+   }
   },
   {
    "number": 26,
@@ -427,6 +1147,12 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SOFTROES",
+   "annotationWithheld": {
+    "why": "'Certainly not hard harts': SOFT (not hard) + ROES (deer) uses the clue's words and no word defines soft roes, the milt of fish",
+    "clue": "Certainly not hard harts.",
+    "answer": "SOFTROES"
    }
   },
   {
@@ -438,8 +1164,44 @@
    },
    "length": 6,
    "clue": {
-    "text": "Thousand opponents said to pray.",
+    "text": "A thousand opponents said to pray.",
     "enumeration": "6"
+   },
+   "solution": "MANTIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "said to pray",
+      "at": 21,
+      "note": "describes an insect that holds its front legs together as if in prayer"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A thousand",
+       "at": 0,
+       "gives": "M",
+       "note": "M is the Roman numeral for a thousand"
+      },
+      {
+       "words": "opponents",
+       "at": 11,
+       "gives": "ANTIS",
+       "note": "antis are people who are against something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A large crowd of enemies are reported to be on their knees.",
+     "walkthrough": "'Said to' suggests a sound-alike, but it belongs to the definition: the insect is popularly called 'praying' because of how it holds its front legs.",
+     "definitionFit": "The insect is known as 'praying' because it holds its forelegs folded in front of it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "said"
+    }
    }
   }
  ]
