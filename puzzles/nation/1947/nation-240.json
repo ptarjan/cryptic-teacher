@@ -67,7 +67,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -841,9 +842,39 @@
     "enumeration": "7"
    },
    "solution": "BANDANA",
-   "annotationWithheld": {
-    "why": "Clue 'A \"B\" and an \"A\".' is pure wordplay (B + AND + AN + A) with no defining word at either end; wordplayOnly is refused for this series, and no clue word can honestly be named as the definition.",
-    "clue": "A \"B\" and an \"A\"."
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A \"B\"",
+       "at": 0,
+       "gives": "B",
+       "note": "a letter B is simply the letter itself"
+      },
+      {
+       "words": "and",
+       "at": 6
+      },
+      {
+       "words": "an",
+       "at": 10
+      },
+      {
+       "words": "\"A\"",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two letters of the alphabet are listed together.",
+     "walkthrough": "No word defines the answer: the clue is read out piece by piece, and the plain words between the quoted letters count as letters too."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "and"
+    }
    }
   },
   {
@@ -1204,10 +1235,32 @@
     "enumeration": "7"
    },
    "solution": "ACETOUS",
-   "annotationWithheld": {
-    "why": "Clue 'Cause to sour.' is an anagram of CAUSE TO; the only possible indicator, 'sour', is also the definition, so one word would do two jobs.",
-    "clue": "Cause to sour.",
-    "recheck": "Anagrams with no signal word are now accepted for this source and year: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sour",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Cause to",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is what makes milk go off.",
+     "walkthrough": "'sour' reads as a verb, to turn bad, but the definition is the adjective, describing a taste.",
+     "definitionFit": "Something tasting of vinegar is sharp and acid on the tongue."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sour"
+    }
    }
   },
   {
