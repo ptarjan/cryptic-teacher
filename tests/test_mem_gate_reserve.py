@@ -384,4 +384,19 @@ new_total = 2 * 664 * M + 284 * M + int(max(logged_joint, logged_unit) + logged_
 check("logged 12-17 14:49 numbers: the joint figure is under the two added (by 1.0 GB or more)", True,
       old_total - new_total >= 1000 * M)
 
+# The room's OOM kills (oom_after / room_oom_kills): a rise steps the ceiling down one from where it stood and holds step-ups.
+check("oom: first reading (nothing seen) changes nothing", (15, None, 0), mg.oom_after(15, 15, 8, None, 3, 100, None))
+check("oom: counter unchanged changes nothing", (15, 7, 0), mg.oom_after(15, 15, 8, 2, 2, 100, 7))
+check("oom: unreadable counter changes nothing", (15, 7, 0), mg.oom_after(15, 15, 8, 2, None, 100, 7))
+check("oom: two kills -> one unit down, cool-down SWAP_COOL from now", (14, 100 + mg.SWAP_COOL, 2), mg.oom_after(15, 15, 8, 0, 2, 100, None))
+check("oom: a step up in the same probe is cut back to cur - 1", (14, 100 + mg.SWAP_COOL, 1), mg.oom_after(15, 17, 8, 4, 5, 100, None))
+check("oom: a deeper step down already taken is kept", (12, 100 + mg.SWAP_COOL, 1), mg.oom_after(15, 12, 8, 4, 5, 100, None))
+check("oom: never under lo", (8, 100 + mg.SWAP_COOL, 1), mg.oom_after(8, 8, 8, 4, 5, 100, None))
+with tempfile.TemporaryDirectory() as root:
+    os.makedirs(f"{root}/rooms/r1")
+    with open(f"{root}/proc_cgroup", "w") as f: f.write("0::/rooms/r1\n")
+    with open(f"{root}/rooms/r1/memory.events", "w") as f: f.write("low 0\nhigh 5\nmax 2\noom 3\noom_kill 2\n")
+    check("room_oom_kills: reads oom_kill of the cgroup /proc/self/cgroup names", 2, mg.room_oom_kills(root, f"{root}/proc_cgroup"))
+    check("room_oom_kills: no memory.events -> None", None, mg.room_oom_kills(f"{root}/rooms", f"{root}/proc_cgroup"))
+
 sys.exit(1 if failed else 0)

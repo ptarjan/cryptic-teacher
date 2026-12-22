@@ -981,6 +981,7 @@ class CeilingController:
         self.lines = []
         self.swapped = None
         left = cool_left()  # (a cool-down the image before this one started goes on)
+        self.oom_seen = None  # the room's oom_kill counter at the last probe (oom_after)
         self.cool_until = time.monotonic() + left if left else None  # no step up before this (monotonic) after VM swap stepped down
         self.kinds = {}  # {pid: slot} of the unit children running, given to poll() (their sizes are the reserve's growth)
         self.running = None  # unit children running, given to poll() by the queue (None: unknown)
@@ -1106,6 +1107,13 @@ class CeilingController:
         now = time.monotonic()
         was = self.cool_until
         self.cool_until = cool_after(cur, new, swap, now, self.cool_until)
+        kills = room_oom_kills()
+        new, self.cool_until, killed = oom_after(cur, new, lo, self.oom_seen, kills, now, self.cool_until)
+        if kills is not None:
+            self.oom_seen = kills
+        if killed:
+            self.lines.append(f"ceiling: room OOM killer took {killed} unit(s) at {cur}; {cur} -> {new}, "
+                              f"step-ups held {SWAP_COOL} s")
         if self.cool_until is not None and self.cool_until != was:
             cool_store(self.cool_until - now)
         reserve = None
@@ -1328,16 +1336,9 @@ def room_limits(root="/sys/fs/cgroup", proc_cgroup="/proc/self/cgroup"):
     return _room_view(caps)[0]
 
 
-def room_caps(root="/sys/fs/cgroup", proc_cgroup="/proc/self/cgroup"):
-    """(high, max, current) bytes of this process's cgroup (None for a limit that is "max"/absent), or None
-    when memory.current is unreadable or no finite limit is found. memory.high is the throttle line, memory.max
-    the OOM line (no swap). (limit, current) bytes of this process's cgroup, or None. Headroom is limit - current: bytes this process's own cgroup (v2) can still grow before the kernel throttles it, or None: its
-    memory.high (memory.max when high is "max") less memory.current. The group is the one /proc/self/cgroup
-    names, under `root`; when that path does not exist, `root` itself. None when no finite limit is found
-    (then the VM's MemAvailable is the only figure). The host puts each room in a group, and the VM's
-    MemAvailable reads ~10 GB free while the room is already at its memory.high: its whole process tree stalls
-    there (PSI 48%). memory.current already counts the queue, its units and the plan child; current here is
-    memory.current less reclaimable() cache."""
+def room_path(root="/sys/fs/cgroup", proc_cgroup="/proc/self/cgroup"):
+    """This process's cgroup directory: the one /proc/self/cgroup names under `root`, else `root` itself.
+    The one place the room's group is found (room_caps and room_oom_kills read its files)."""
     rel = ""
     try:
         with open(proc_cgroup) as f:
@@ -1349,8 +1350,45 @@ def room_caps(root="/sys/fs/cgroup", proc_cgroup="/proc/self/cgroup"):
     except OSError:
         pass
     path = os.path.join(root, rel.lstrip("/"))
-    if not os.path.isdir(path):
-        path = root
+    return path if os.path.isdir(path) else root
+
+
+def room_oom_kills(root="/sys/fs/cgroup", proc_cgroup="/proc/self/cgroup"):
+    """The `oom_kill` counter of the room's memory.events (processes the kernel's memory-cgroup OOM killer has
+    taken, ever), or None when unreadable."""
+    try:
+        with open(os.path.join(room_path(root, proc_cgroup), "memory.events")) as f:
+            for line in f:
+                key, _, val = line.partition(" ")
+                if key == "oom_kill":
+                    return int(val)
+    except (OSError, ValueError):
+        pass
+    return None
+
+
+def oom_after(cur, new, lo, seen, kills, now, cool_until):
+    """(new ceiling, cool_until, kills since `seen`) after a probe that read the room's oom_kill counter as
+    `kills` (`seen`: the last reading, None at the first: nothing to compare). A rise means the reserve
+    under-sized the room's fall: the ceiling goes one unit under `cur` (where it stood at the kill; never under
+    `lo`, never above the step `new` already takes), and step-ups are held SWAP_COOL (the swap cool-down's span,
+    the same cool_until) from now. No rise: both unchanged."""
+    if seen is None or kills is None or kills <= seen:
+        return new, cool_until, 0
+    return min(new, max(lo, cur - 1)), now + SWAP_COOL, kills - seen
+
+
+def room_caps(root="/sys/fs/cgroup", proc_cgroup="/proc/self/cgroup"):
+    """(high, max, current) bytes of this process's cgroup (None for a limit that is "max"/absent), or None
+    when memory.current is unreadable or no finite limit is found. memory.high is the throttle line, memory.max
+    the OOM line (no swap). (limit, current) bytes of this process's cgroup, or None. Headroom is limit - current: bytes this process's own cgroup (v2) can still grow before the kernel throttles it, or None: its
+    memory.high (memory.max when high is "max") less memory.current. The group is the one /proc/self/cgroup
+    names, under `root`; when that path does not exist, `root` itself. None when no finite limit is found
+    (then the VM's MemAvailable is the only figure). The host puts each room in a group, and the VM's
+    MemAvailable reads ~10 GB free while the room is already at its memory.high: its whole process tree stalls
+    there (PSI 48%). memory.current already counts the queue, its units and the plan child; current here is
+    memory.current less reclaimable() cache."""
+    path = room_path(root, proc_cgroup)
 
     def read(name):
         try:
