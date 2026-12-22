@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -385,14 +386,44 @@
    },
    "length": 3,
    "clue": {
-    "text": "Refreshment from lat of 2",
+    "text": "Refreshment from last of 2",
     "enumeration": "3"
    },
    "solution": "TEA",
-   "annotationWithheld": {
-    "why": "Clue held as 'Refreshment from lat of 2': 'lat' is an OCR garble, and neither '1st of 2' nor 'last of 2' (2-down ABROGATE) gives TEA soundly.",
-    "clue": "Refreshment from lat of 2",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Refreshment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 12,
+       "note": "from says the letters are the raw material, to be made into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "last of 2",
+       "at": 17,
+       "gives": "ATE",
+       "note": "2 is the answer to 2 down, and these are its last three letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes refreshment from the second of two people or things.",
+     "walkthrough": "The 2 is a clue number, so 2 down must be solved first. 'From' alone has to signal that its last three letters change order, which is loose.",
+     "definitionFit": "It is a drink, or a light afternoon meal, that refreshes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "last"
+    }
    }
   },
   {

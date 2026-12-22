@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1391,14 +1392,68 @@
    },
    "length": 8,
    "clue": {
-    "text": "After Idaho, play's opening in Washington",
+    "text": "After Idaho, play's opening in Washington area — it's instructive",
     "enumeration": "8"
    },
    "solution": "DIDACTIC",
-   "annotationWithheld": {
-    "why": "Clue as held is 'After Idaho, play's opening in Washington (8)': the wordplay gives ID + ACT I inside DC, but no clue word defines the answer, so the definition appears cut off and no print was found.",
-    "clue": "After Idaho, play's opening in Washington",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "instructive",
+      "at": 54
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "in puts the other pieces inside this one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Washington area",
+       "at": 31,
+       "gives": "DC",
+       "note": "DC, the District of Columbia, is the area Washington occupies"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "After",
+         "at": 0,
+         "note": "after says this piece follows the other one"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Idaho",
+         "at": 6,
+         "gives": "ID",
+         "note": "ID is the postal abbreviation for the state of Idaho"
+        },
+        {
+         "words": "play's opening",
+         "at": 13,
+         "gives": "ACTI",
+         "note": "a play opens with Act I, its first act"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Having toured Idaho, a play has its first night around Washington, and people learn from it.",
+     "walkthrough": "'Play's opening' is not the letter P: it is the first section of the drama, with a Roman numeral.",
+     "definitionFit": "Writing of this kind sets out to teach its readers something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "opening"
+    }
    }
   }
  ]

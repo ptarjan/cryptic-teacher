@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -304,10 +305,54 @@
     "enumeration": "8"
    },
    "solution": "STRAIGHT",
-   "annotationWithheld": {
-    "why": "Clue held as 'Unfinished snare, visible apparently? True (8)': no parse of 'Unfinished snare' and 'visible apparently' builds STRAIGHT, so a word is probably misread and no scan or reprint gives the clue.",
-    "clue": "Unfinished snare, visible apparently? True",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "True",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "visible apparently",
+       "at": 18,
+       "gives": "SIGHT",
+       "note": "something visible is in sight, so the other piece goes inside that word; 'apparently' owns up to the play"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Unfinished",
+         "at": 0,
+         "note": "a thing left unfinished lacks its end, so the last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "snare",
+         "at": 11,
+         "gives": "TRAP",
+         "note": "a snare is a trap for catching animals"
+        },
+        {
+         "gives": "P"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A half-made snare can seemingly be seen, and someone confirms it.",
+     "walkthrough": "'Visible' has to be turned into a phrase, 'in' plus a noun, and the 'in' is then taken literally as an instruction.",
+     "definitionFit": "A line or edge that is true has no bend or lean in it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "visible"
+    }
    }
   },
   {

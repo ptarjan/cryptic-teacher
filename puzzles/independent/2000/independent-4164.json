@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -815,15 +816,72 @@
    },
    "length": 10,
    "clue": {
-    "text": "Showing bravery? Safer, perhaps, to ensnare the",
+    "text": "Showing bravery? Safer, perhaps, to ensnare the French with cunning",
     "enumeration": "10",
     "countFrom": "grid"
    },
    "solution": "FEARLESSLY",
-   "annotationWithheld": {
-    "why": "Clue held as 'Showing bravery? Safer, perhaps, to ensnare the' (10): it ends on 'the' with no closing word; the parse needs FEAR...SLY round LES (the, French) and no word gives the LY, so the clue is cut short and no search found the full text.",
-    "clue": "Showing bravery? Safer, perhaps, to ensnare the",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Showing bravery?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "to ensnare",
+         "at": 33,
+         "note": "to ensnare is to trap something, so one piece closes round another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "perhaps",
+           "at": 24,
+           "note": "perhaps suggests another possible arrangement, so the letters are reordered"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Safer",
+           "at": 17
+          }
+         ]
+        },
+        {
+         "words": "the French",
+         "at": 44,
+         "gives": "LE",
+         "note": "le is a French word for 'the'"
+        }
+       ]
+      },
+      {
+       "words": "cunning",
+       "at": 60,
+       "gives": "SLY",
+       "note": "someone sly is cunning"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It may be less risky, though hardly brave, to trap the French by trickery.",
+     "walkthrough": "'The French' looks like the enemy, but it is only the French word for 'the'.",
+     "definitionFit": "To act while showing bravery is to act without being afraid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {

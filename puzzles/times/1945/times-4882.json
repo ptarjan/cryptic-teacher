@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -297,10 +298,45 @@
     "enumeration": "6"
    },
    "solution": "TOFFEE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Get off in a heap of sand': OFF inside TEE (a sand heap for a golf ball) gives TOFFEE, but 'Get' cannot define a sweet; the definition word looks misread by OCR and no scan or reprint gives it.",
-    "clue": "Get off in a heap of sand",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Get",
+       "at": 0,
+       "note": "get tells you to put one piece where the next instruction says"
+      },
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in places one piece inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a heap of sand",
+       "at": 11,
+       "gives": "TEE",
+       "note": "golfers once drove the ball from a tee made of a small heap of sand"
+      },
+      {
+       "words": "off",
+       "at": 4,
+       "gives": "OFF",
+       "note": "these three letters are used just as they stand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An order to climb down into a pile of sand.",
+     "walkthrough": "Nothing in the clue defines the sweet: the whole clue is wordplay. Wooden pegs have long since replaced the golfer's little pile of sand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heap"
+    }
    }
   },
   {
@@ -1137,14 +1173,40 @@
    },
    "length": 4,
    "clue": {
-    "text": "Find overshoot",
+    "text": "Find overshort",
     "enumeration": "4"
    },
    "solution": "DISC",
-   "annotationWithheld": {
-    "why": "Clue held as 'Find overshoot': DISCOVER less OVER gives DISC, but 'shoot' does not define it and the clue looks garbled by OCR; no scan or reprint gives the printed words.",
-    "clue": "Find overshoot",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "overshort",
+       "at": 5,
+       "note": "split it in two: the word is short of 'over', so those letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Find",
+       "at": 0,
+       "gives": "DISCOVER",
+       "note": "to discover something is to find it"
+      },
+      {
+       "gives": "OVER"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Nothing in the clue defines the answer: the whole clue is wordplay. The trick is to read the last word as two."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "overshort"
+    }
    }
   },
   {
