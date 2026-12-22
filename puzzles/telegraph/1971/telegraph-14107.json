@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -325,14 +326,62 @@
    },
    "length": 9,
    "clue": {
-    "text": "Slaughter caused by cars crashing if ice is aise present?",
+    "text": "Slaughter caused by cars crashing if ice is also present?",
     "enumeration": "9"
    },
    "solution": "SACRIFICE",
-   "annotationWithheld": {
-    "why": "Clue as held reads 'Slaughter caused by cars crashing if ice is aise present?': 'aise' is garbled (likely 'also'), and with no scan the words that signal the added ICE cannot be quoted as printed",
-    "clue": "Slaughter caused by cars crashing if ice is aise present?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slaughter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is also present",
+       "at": 41,
+       "note": "something also present is there as well, so one more piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "crashing",
+         "at": 25,
+         "note": "a crash smashes things out of shape, so these letters are broken up and rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cars",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "words": "if",
+       "at": 34
+      },
+      {
+       "words": "ice",
+       "at": 37
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cars collide fatally on a frozen road.",
+     "walkthrough": "'If' looks like grammar only, but it is a piece in its own right, and so is the wintry hazard after it.",
+     "definitionFit": "Killing an animal as an offering to a god is a ritual slaughter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "if"
+    }
    }
   },
   {
@@ -1149,14 +1198,37 @@
    },
    "length": 4,
    "clue": {
-    "text": "They may be feathered by car",
+    "text": "They may be feathered by tar",
     "enumeration": "4"
    },
    "solution": "OARS",
-   "annotationWithheld": {
-    "why": "Clue as held reads 'They may be feathered by car (4)': 'by car' makes no sense for OARS and looks like an OCR misreading, with no scan to confirm the printed words",
-    "clue": "They may be feathered by car",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They may be feathered by tar",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They may be feathered by tar",
+       "at": 0,
+       "note": "a tar is an old word for a sailor, and feathering is turning a blade flat to the water between strokes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Victims are being tarred and feathered as a punishment.",
+     "walkthrough": "The clue borrows the mob punishment of tarring and feathering, but 'by tar' means 'by a sailor', and the feathering is done in a boat.",
+     "definitionFit": "A rower feathers these by turning the blades level as they come out of the water."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tar"
+    }
    }
   },
   {

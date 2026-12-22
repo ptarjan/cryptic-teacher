@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1051,14 +1052,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "Observed to hold credit check 12,608",
+    "text": "Observed to hold credit check",
     "enumeration": "6"
    },
    "solution": "SCREEN",
-   "annotationWithheld": {
-    "why": "Held as 'Observed to hold credit check 12,608': the stray figures '12,608' ran in from elsewhere on the page and no scan crop is available to confirm; the rest parses as CR in SEEN, definition 'check'.",
-    "clue": "Observed to hold credit check 12,608",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "check",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to hold",
+       "at": 9,
+       "note": "to hold a thing is to have it within your grasp, so one piece wraps round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Observed",
+       "at": 0,
+       "gives": "SEEN",
+       "note": "something observed has been noticed by the eye"
+      },
+      {
+       "words": "credit",
+       "at": 17,
+       "gives": "CR",
+       "note": "CR is the bookkeeping abbreviation for credit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is noticed putting a credit check on an account.",
+     "walkthrough": "'Credit check' looks like one banking phrase; split it, because each word has its own job.",
+     "definitionFit": "To check people for illness or security risk is to examine each one, as at a clinic or airport."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "credit"
+    }
    }
   },
   {

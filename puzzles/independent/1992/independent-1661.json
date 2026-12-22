@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -854,14 +855,72 @@
    },
    "length": 9,
    "clue": {
-    "text": "Valuers ordered round at home Fenlon allowed up without exception",
+    "text": "Valuers ordered round at home allowed up without exception",
     "enumeration": "9"
    },
    "solution": "UNIVERSAL",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Valuers ordered round at home Fenlon allowed up without exception'. The wordplay is an anagram of VALUERS round IN reversed; the words 'Fenlon allowed' look like stray text run into the clue.",
-    "clue": "Valuers ordered round at home Fenlon allowed up without exception",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "without exception",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 16,
+       "note": "being round something means surrounding it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ordered",
+         "at": 8,
+         "note": "to order things is to arrange them, so these letters are put in a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Valuers",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "allowed up",
+         "at": 30,
+         "note": "in a down light, being allowed up means the piece is written from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "at home",
+         "at": 22,
+         "gives": "IN",
+         "note": "in means at home, as opposed to out"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Assessors summoned to a house are all let upstairs.",
+     "walkthrough": "'Ordered round' looks like one phrase, valuers summoned to call; the two words do separate jobs.",
+     "definitionFit": "A rule that applies to every case, leaving nobody out, has this scope."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ordered"
+    }
    }
   },
   {
