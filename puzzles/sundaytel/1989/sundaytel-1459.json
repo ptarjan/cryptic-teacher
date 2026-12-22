@@ -78,7 +78,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1325,14 +1326,42 @@
    },
    "length": 7,
    "clue": {
-    "text": "Teach aboard?\" Struggles to hear the answer",
+    "text": "\"Teach aboard?\" Struggles to hear the answer",
     "enumeration": "7"
    },
    "solution": "STRAINS",
-   "annotationWithheld": {
-    "why": "Teach aboard? Struggles to hear the answer: TRAIN (teach) inside SS (ship), but 'aboard' is the only word for both SS and the containment, so it does two jobs",
-    "clue": "Teach aboard?\" Struggles to hear the answer",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Struggles to hear the answer",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "aboard",
+       "at": 7,
+       "gives": "SS",
+       "note": "aboard means in an SS, the abbreviation for steamship"
+      },
+      {
+       "words": "Teach",
+       "at": 1,
+       "gives": "TRAIN",
+       "note": "to train someone is to instruct them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether lessons are held on a ship, and the reply is hard to catch.",
+     "definitionFit": "Making a great effort to catch faint words is what a listener does with the ears."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "aboard"
+    }
    }
   },
   {

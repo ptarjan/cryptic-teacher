@@ -53,7 +53,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -111,14 +112,55 @@
    },
    "length": 9,
    "clue": {
-    "text": "They top up> the guards to carry the family aboard",
+    "text": "They top up the guards to carry the family aboard",
     "enumeration": "9"
    },
    "solution": "BEARSKINS",
-   "annotationWithheld": {
-    "why": "They top up the guards to carry the family aboard: BEAR (carry) + KIN (family) inside SS, but 'aboard' has to be both the container indicator and the only source of SS, so one word does two jobs.",
-    "clue": "They top up> the guards to carry the family aboard",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They top up the guards",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "carry",
+       "at": 26,
+       "gives": "BEAR",
+       "note": "to bear something is to carry it"
+      },
+      {
+       "op": "container",
+       "parts": [
+        {
+         "words": "aboard",
+         "at": 43,
+         "gives": "SS",
+         "note": "aboard means in an SS, the abbreviation for steamship"
+        },
+        {
+         "words": "the family",
+         "at": 32,
+         "gives": "KIN",
+         "note": "kin are a person's relatives"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Extra men join the guards to help get a family on to a ship.",
+     "walkthrough": "To 'top up' suggests adding more guards, but here it means going on top of them. The Guards are the soldiers seen outside Buckingham Palace.",
+     "definitionFit": "These are the tall black fur hats worn on the heads of Britain's Foot Guards."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "top"
+    }
    }
   },
   {

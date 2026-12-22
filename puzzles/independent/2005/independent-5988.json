@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -262,10 +263,38 @@
     "enumeration": "5"
    },
    "solution": "TRAMP",
-   "annotationWithheld": {
-    "why": "Disreputable woman ensnared male? (5): the wordplay is TRAP holding M, but 'ensnared' must give TRAP and also signal the containment, one word doing two jobs",
-    "clue": "Disreputable woman ensnared male?",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disreputable woman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "ensnared",
+       "at": 19,
+       "gives": "TRAP",
+       "note": "ensnared means in a trap"
+      },
+      {
+       "words": "male",
+       "at": 28,
+       "gives": "M"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman of bad reputation has caught herself a man.",
+     "walkthrough": "On the surface the woman does the catching; in the wordplay 'ensnared' describes the male.",
+     "definitionFit": "It is an old insulting term, chiefly American, for a woman thought promiscuous."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ensnared"
+    }
    }
   },
   {

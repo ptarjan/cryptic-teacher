@@ -25,7 +25,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -301,10 +302,65 @@
     "enumeration": "8"
    },
    "solution": "RESOUNDS",
-   "annotationWithheld": {
-    "why": "Rings about the cockney's dog being aboard (8): RE + 'OUND in SS, so 'aboard' alone has to give both the ship SS and the container indicator",
-    "clue": "Rings about the cockney's dog being aboard",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rings",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 6,
+       "gives": "RE",
+       "note": "re means concerning, as at the head of a business letter"
+      },
+      {
+       "op": "container",
+       "parts": [
+        {
+         "words": "being aboard",
+         "at": 30,
+         "gives": "SS",
+         "note": "being aboard means in an SS, the abbreviation for steamship"
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "the cockney's",
+           "at": 12,
+           "note": "a cockney, a Londoner of the East End, drops the aitch at the start of a word"
+          }
+         ],
+         "parts": [
+          {
+           "words": "dog",
+           "at": 26,
+           "gives": "HOUND",
+           "note": "a hound is a dog used for hunting"
+          },
+          {
+           "gives": "H"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone telephones to say that a Londoner's pet is on the ship.",
+     "walkthrough": "'Rings about' reads as a telephone call, but the two words do separate jobs.",
+     "definitionFit": "Both verbs describe a place filled with echoing noise, as a hall does with cheers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rings"
+    }
    }
   },
   {

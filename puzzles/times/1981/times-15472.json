@@ -51,7 +51,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1241,10 +1242,38 @@
     "enumeration": "5"
    },
    "solution": "BORAX",
-   "annotationWithheld": {
-    "why": "'Mineral an artist crated': RA inside BOX, but 'crated' is the only word both for the container BOX and for the insertion, so it does two jobs.",
-    "clue": "Mineral an artist crated",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mineral",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "crated",
+       "at": 18,
+       "gives": "BOX",
+       "note": "crated means in a box"
+      },
+      {
+       "words": "an artist",
+       "at": 8,
+       "gives": "RA",
+       "note": "RA is the abbreviation for Royal Academician, a member of Britain's Royal Academy of Arts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter or sculptor packed a rock specimen for transport.",
+     "definitionFit": "It is a white crystalline salt dug from dry lake beds, used in cleaning and glass-making."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crated"
+    }
    }
   },
   {

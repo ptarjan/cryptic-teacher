@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -535,10 +536,39 @@
     "enumeration": "6"
    },
    "solution": "TOXINS",
-   "annotationWithheld": {
-    "why": "Poisons from canned beef? (6): 'canned' gives TINS and is also the container indicator putting OX inside, one word doing two jobs",
-    "clue": "Poisons from canned beef?",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poisons",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "canned",
+       "at": 13,
+       "gives": "TINS",
+       "note": "canned means in tins, the British word for food cans"
+      },
+      {
+       "words": "beef",
+       "at": 20,
+       "gives": "OX",
+       "note": "an ox is an animal kept for its meat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Preserved meat may be the source of something harmful.",
+     "walkthrough": "The clue reads as a case of food poisoning; 'canned' tells you both what the containers are and that the animal sits in them.",
+     "definitionFit": "They are harmful substances produced by living organisms, such as bacteria."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "canned"
+    }
    }
   },
   {

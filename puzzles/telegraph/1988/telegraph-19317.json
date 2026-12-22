@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -30,15 +31,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "Danger from canned beef",
+    "text": "Danger from canned beef?",
     "enumeration": "5"
    },
    "solution": "TOXIN",
-   "annotationWithheld": {
-    "why": "Danger from canned beef: OX (beef) inside TIN, but 'canned' is the only word for both the container TIN and the instruction to put OX in it, so one word does two jobs",
-    "clue": "Danger from canned beef",
-    "answer": "TOXIN",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Danger",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "canned",
+       "at": 12,
+       "gives": "TIN",
+       "note": "canned means in a tin, the British word for a food can"
+      },
+      {
+       "words": "beef",
+       "at": 19,
+       "gives": "OX",
+       "note": "an ox is an animal kept for its meat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tinned meat may be a hazard to anyone who eats it.",
+     "walkthrough": "The clue reads as a food warning; 'canned' tells you both what the container is and that the animal sits in it.",
+     "definitionFit": "A poison made by a living organism is a hazard to health."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "canned"
+    }
    }
   },
   {

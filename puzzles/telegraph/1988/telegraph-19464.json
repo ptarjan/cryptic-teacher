@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1364,11 +1365,50 @@
     "enumeration": "6"
    },
    "solution": "SCONES",
-   "annotationWithheld": {
-    "why": "'Hundred and one aboard make cakes': C + ONE goes inside SS, but 'aboard' is the only word for both the ship (SS) and the container, so one word does two jobs",
-    "clue": "Hundred and one aboard make cakes",
-    "answer": "SCONES",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cakes",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "aboard",
+       "at": 16,
+       "gives": "SS",
+       "note": "aboard means in an SS, the abbreviation for steamship"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Hundred",
+         "at": 0,
+         "gives": "C",
+         "note": "C is the Roman numeral for 100"
+        },
+        {
+         "words": "one",
+         "at": 12,
+         "gives": "ONE",
+         "note": "the number is written out as a word"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship's company of a hundred and one gets busy baking.",
+     "walkthrough": "'Hundred and one' reads as a single number, but it is two separate items: a Roman numeral, then a number spelt out.",
+     "definitionFit": "These are the small plain bakes split and served with jam and cream at a British tea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "aboard"
+    }
    }
   },
   {

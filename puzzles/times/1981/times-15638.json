@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -636,10 +637,49 @@
     "enumeration": "4"
    },
    "solution": "CAEN",
-   "annotationWithheld": {
-    "why": "'English leader imprisoned in French town?': E inside CAN gives the answer, but CAN (prison) comes only from 'imprisoned' itself, which would also be the container indicator, one word doing two jobs",
-    "clue": "English leader imprisoned in French town?",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French town",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "imprisoned",
+       "at": 15,
+       "gives": "CAN",
+       "note": "imprisoned means in the can, slang for a jail"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 8,
+         "note": "a leader goes at the front, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "English",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician from England is held in jail somewhere in France.",
+     "walkthrough": "The 'English leader' looks like a person, but it is only a letter.",
+     "definitionFit": "It is a place in Normandy, known for its abbey and its links with William the Conqueror."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leader"
+    }
    }
   },
   {

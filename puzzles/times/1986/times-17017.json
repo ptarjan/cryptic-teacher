@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1202,11 +1203,40 @@
     "enumeration": "6"
    },
    "solution": "BRIBED",
-   "annotationWithheld": {
-    "why": "The page prints 'Woman, originally retired, becomes corrupted' as held. The only parse is RIB (the first woman's origin) in BED, where 'retired' must supply both BED and the containment, one word doing two jobs.",
-    "clue": "Woman, originally retired, becomes corrupted",
-    "answer": "BRIBED",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "corrupted",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "retired",
+       "at": 18,
+       "gives": "BED",
+       "note": "retired means in bed, having gone up for the night"
+      },
+      {
+       "words": "Woman, originally",
+       "at": 0,
+       "gives": "RIB",
+       "note": "in Genesis, Eve, the first woman, was made from Adam's rib"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman who had once given up work goes to the bad.",
+     "walkthrough": "'Woman, originally' is not an instruction to take a first letter: it asks what the first woman was made from.",
+     "definitionFit": "Someone paid to act dishonestly has been bought, and so led into corruption."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "originally"
+    }
    }
   },
   {

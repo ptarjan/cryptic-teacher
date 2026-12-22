@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -267,10 +268,38 @@
     "enumeration": "4"
    },
    "solution": "CAIN",
-   "annotationWithheld": {
-    "why": "One imprisoned as murderer: the wordplay is I (one) inside CAN (prison), but 'imprisoned' must both signal the insertion and supply CAN, a word doing two jobs",
-    "clue": "One imprisoned as murderer",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "murderer",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "imprisoned",
+       "at": 4,
+       "gives": "CAN",
+       "note": "imprisoned means in the can, slang for a jail"
+      },
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has been jailed for killing a person.",
+     "definitionFit": "In Genesis he killed his brother Abel, which makes him the first killer in the Bible."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "One"
+    }
    }
   },
   {

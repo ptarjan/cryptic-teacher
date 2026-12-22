@@ -60,7 +60,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1538,10 +1539,39 @@
     "text": "Tinned river bird among the 3"
    },
    "solution": "CAPON",
-   "annotationWithheld": {
-    "why": "Tinned river bird among the 3 (CAPON): PO (river) inside CAN, but 'Tinned' alone is both the container indicator and the only word for CAN, so one word does two jobs.",
-    "clue": "Tinned river bird among the 3",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bird among the 3",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "Tinned",
+       "at": 0,
+       "gives": "CAN",
+       "note": "tinned means in a can"
+      },
+      {
+       "words": "river",
+       "at": 7,
+       "gives": "PO",
+       "note": "the Po is the longest river in Italy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A water bird has been preserved in a can along with some others.",
+     "walkthrough": "'River bird' reads as one phrase, but the two words do separate jobs. The 3 sends you to the answer at 3 down, which names male fowl.",
+     "definitionFit": "It is a castrated cockerel, so it belongs with the male poultry named at 3 down."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tinned"
+    }
    }
   }
  ]

@@ -58,7 +58,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -74,11 +75,40 @@
     "enumeration": "6"
    },
    "solution": "HOLMES",
-   "annotationWithheld": {
-    "why": "Fifty housed in Baker Street: the scan prints the same words. L inside HOMES is the only parse, but 'housed' would have to be both the container signal and the source of HOMES.",
-    "clue": "Fifty housed in Baker Street",
-    "answer": "HOLMES",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Baker Street",
+      "at": 13,
+      "note": "the clue names a man by the London address where he lived"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "housed",
+       "at": 6,
+       "gives": "HOMES",
+       "note": "housed means in homes"
+      },
+      {
+       "words": "Fifty",
+       "at": 0,
+       "gives": "L",
+       "note": "L is the Roman numeral for 50"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fifty people have been given accommodation in a London street.",
+     "walkthrough": "Baker Street is a real road in London, best known for a detective of fiction who lodged at number 221B.",
+     "definitionFit": "Conan Doyle's detective had his lodgings at that London address."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "housed"
+    }
    }
   },
   {

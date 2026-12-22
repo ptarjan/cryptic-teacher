@@ -59,7 +59,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -655,10 +656,48 @@
     "enumeration": "9"
    },
    "solution": "PAROCHIAL",
-   "annotationWithheld": {
-    "why": "Is a legendary bird, bottled, of such local interest? A ROC inside PHIAL: 'bottled' is the only word for both PHIAL and the container indicator, so one word does two jobs.",
-    "clue": "Is a legendary bird, bottled, of such local interest?",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of such local interest",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "bottled",
+       "at": 21,
+       "gives": "PHIAL",
+       "note": "bottled means in a phial, a small glass bottle for medicine"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 3
+        },
+        {
+         "words": "legendary bird",
+         "at": 5,
+         "gives": "ROC",
+         "note": "the roc is the giant bird of the Arabian Nights"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether a mythical bird preserved in a bottle matters to people nearby.",
+     "definitionFit": "Literally it means belonging to one church district, so concerned only with matters close to home."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "bottled"
+    }
    }
   },
   {

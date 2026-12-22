@@ -73,7 +73,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -371,10 +372,39 @@
     "enumeration": "4"
    },
    "solution": "SAGS",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Sinks with silver aboard'. The wordplay is AG inside SS, but 'aboard' has to be both the ship SS and the container indicator, one word doing two jobs.",
-    "clue": "Sinks with silver aboard",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sinks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "aboard",
+       "at": 18,
+       "gives": "SS",
+       "note": "aboard means in an SS, the abbreviation for steamship"
+      },
+      {
+       "words": "silver",
+       "at": 11,
+       "gives": "AG",
+       "note": "Ag is the chemical symbol for silver"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vessel goes down carrying a cargo of precious metal.",
+     "walkthrough": "'Sinks' suggests a shipwreck, but the sense wanted is a gentler drooping, as of a shelf or a mattress.",
+     "definitionFit": "Both describe something drooping or settling lower in the middle under weight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sinks"
+    }
    }
   },
   {

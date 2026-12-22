@@ -54,7 +54,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -588,10 +589,50 @@
     "enumeration": "7"
    },
    "solution": "SOBERED",
-   "annotationWithheld": {
-    "why": "Quietened down like this, engineer retired: SO + RE in BED, but 'retired' must give both BED and the container ('in bed'), one word doing two jobs",
-    "clue": "Quietened down like this, engineer retired",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quietened down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "like this",
+       "at": 15,
+       "gives": "SO",
+       "note": "so means in this way"
+      },
+      {
+       "op": "container",
+       "parts": [
+        {
+         "words": "retired",
+         "at": 35,
+         "gives": "BED",
+         "note": "retired means in bed, having gone up for the night"
+        },
+        {
+         "words": "engineer",
+         "at": 26,
+         "gives": "RE",
+         "note": "RE is the abbreviation for the Royal Engineers, a British Army corps"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An engineer has stopped work and settled into a calmer life.",
+     "walkthrough": "'Retired' looks like the end of a career, but it is the nightly kind.",
+     "definitionFit": "A rowdy person who became serious and calm has settled, as a drinker does when the effects wear off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retired"
+    }
    }
   },
   {
