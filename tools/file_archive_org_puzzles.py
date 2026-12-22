@@ -23409,7 +23409,10 @@ def nation_checked(verdict, puzzle):
         if lid not in flags:
             continue
         words = flags[lid][1].split()
-        text = next((t for _, t in sorted((reads.get(lid) or {}).items()) if nation_key.clue_words(t) == words), None)
+        # "added" (nation_key.beside_print) says the window took in the print beside it: held, never mended clue by clue, since
+        # a clue the archive cannot show so (words lost from it as well) would keep the other print in a puzzle then whole.
+        text = None if flags[lid][0] == "added" else \
+            next((t for _, t in sorted((reads.get(lid) or {}).items()) if nation_key.clue_words(t) == words), None)
         try:
             if text is None:
                 raise ValueError("no reader holds the archive's words")

@@ -32,6 +32,7 @@ The puzzle is filed in puzzles/ with the key's answers as a partial key, the
 shape a scan that kept part of its answer grid gets: tools/solve_packet.py
 prints them as the paper's own and the backfill solves the rest around them.
 """
+import difflib
 import itertools
 import re
 from pathlib import Path
@@ -747,6 +748,27 @@ def _run_in(small, big):
     return bool(small) and any(big[i:i + len(small)] == small for i in range(len(big) - len(small) + 1))
 
 
+def added(ours, theirs):
+    """The runs of two words or more our clue holds beyond the archive's, where ours is all of the archive's words, in order,
+    with those runs set in; [] otherwise. A run holding a digit is a count or its label."""
+    ops = difflib.SequenceMatcher(None, theirs, ours, autojunk=False).get_opcodes()
+    if not theirs or any(tag not in ("equal", "insert") for tag, *_ in ops):
+        return []
+    return [ours[j1:j2] for tag, _, _, j1, j2 in ops
+            if tag == "insert" and j2 - j1 > 1 and not any(t.isdigit() for t in ours[j1:j2])]
+
+
+def beside_print(tails, text):
+    """Whether the print beside the clue column was read into the clues: what one light's clue runs on with past the archive's
+    words and what another's does stand one after the other in the volume `text`, as two lines of the next column (nation-131,
+    1945-10-20: a letter's lines, one to each down clue). `tails` is {light: those words}. One light's extra words prove
+    nothing: the archive loses words of a clue too ("When it sounds, comes back in" for "the Caledonian comes back")."""
+    if len(tails) < 2:
+        return False
+    volume = f" {' '.join(clue_words(text))} "
+    return any(one != two and f" {' '.join(a + b)} " in volume for one, a in tails.items() for two, b in tails.items())
+
+
 def compare_clue(ours, theirs, others_ours, others_theirs):
     """How our clue words `ours` stand to the archive's `theirs` (None when it has none): "same", "cut" (ours is the
     archive's with a run of words missing at its end), "dropped" (missing inside), "spliced" (ours swaps a run for the
@@ -826,7 +848,7 @@ def page_check(puzzle, texts=None):
 
 def check_puzzle(puzzle, text):
     """{"number-direction": (kind, archive words)} of the clues of filed `puzzle` that volume `text` shows cut or
-    spliced (compare_clue). Pointers are compared by their number alone."""
+    spliced (compare_clue), or holding the lines of other print beside them ("added": beside_print). Pointers are compared by their number alone."""
     numbers = {d: [e["number"] for e in puzzle["entries"] if e["direction"] == d] for d in ("across", "down")}
     theirs = {}
     for window in clue_windows(text, puzzle["number"]):
@@ -834,15 +856,23 @@ def check_puzzle(puzzle, text):
         if len(got) > len(theirs):
             theirs = got
     ours = {(e["number"], e["direction"]): clue_words(e["clue"].get("text")) for e in puzzle["entries"]}
-    out = {}
+    out, extra, tails = {}, {}, {}
     for e in puzzle["entries"]:
         key = (e["number"], e["direction"])
         if key not in theirs or groups.is_pointer(e["clue"].get("text"), counted=True):
             continue
+        if runs := added(ours[key], theirs[key]):
+            extra[key] = runs
+            if ours[key][:len(theirs[key])] == theirs[key]:
+                tails[key] = ours[key][len(theirs[key]):]
         kind = compare_clue(ours[key], theirs[key], [v for k, v in ours.items() if k != key],
                             [v for k, v in theirs.items() if k != key])
         if kind in ("cut", "dropped", "spliced"):
             out[groups.entry_id(e)] = (kind, " ".join(theirs[key]))
+    if beside_print(tails, text):
+        for e in puzzle["entries"]:
+            if (e["number"], e["direction"]) in extra:
+                out[groups.entry_id(e)] = ("added", " ".join(theirs[(e["number"], e["direction"])]))
     return out
 
 

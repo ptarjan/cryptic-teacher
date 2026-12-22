@@ -14,6 +14,7 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import _path  # puts tools/ on sys.path
 import nation_key as nk
+import ocr_clues
 
 fails = []
 
@@ -91,6 +92,33 @@ check("one missing word is no evidence (a stray token is the archive's noise)",
 check("words of another of our clues are the archive's columns running on, not our cut",
       nk.compare_clue(["a", "b", "c"], ["a", "b", "c", "d", "e"], [["x", "d", "e"]], []), None)
 check("a missing digit or stray letter is noise", nk.compare_clue(["a", "b"], ["a", "b", "5", "r"], [], []), None)
+
+# nation-131 (20 Oct 1945): a letter in the next column, one line of it run on to each down clue.
+BESIDE = """ACROSS
+1 The only legal game of dice
+
+DOWN
+
+1 A damp, moist, unpleasant day
+2 Time of year when the fairies dance
+3 Queerly
+4 Put to profitable use
+
+SOLUTION TO PUZZLE No. 130
+
+successful in Eire the Hare system
+of proportional representation used here
+"""
+printed = {(1, "across"): "The only legal game of dice", (1, "down"): "A damp, moist, unpleasant day",
+           (2, "down"): "Time of year when the fairies dance", (3, "down"): "Queerly", (4, "down"): "Put to profitable use"}
+letter = {**printed, (2, "down"): printed[(2, "down")] + " successful in Eire the Hare system",
+          (3, "down"): "Queerly of proportional representation"}
+check("lines of the column beside, one run on to each of two clues",
+      sorted(nk.check_puzzle({**puzzle(letter), "number": 131}, BESIDE)), ["2-down", "3-down"])
+check("one clue's extra words alone are no evidence (the archive loses words too)",
+      nk.check_puzzle({**puzzle({**printed, (3, "down"): letter[(3, "down")]}), "number": 131}, BESIDE), {})
+check("a half word closing a clue is never the print's",
+      ocr_clues.printed_alike("Free from the oligar-", ["Free from the oligar-", "Free from the oligar-"]), [])
 
 print(f"{len(fails)} failure(s)")
 sys.exit(1 if fails else 0)

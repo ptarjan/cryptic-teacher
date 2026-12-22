@@ -5130,6 +5130,8 @@ def printed_alike(text, readings, unanimous=False, every=False, names=False):
             continue
         if why != "not a word" and not (why == "a stray mark inside a word" and marked_word(raw)):
             continue
+        if raw.endswith("-") and text.rstrip().endswith(raw):
+            continue  # a line-end half that closes the clue ("from the oligar-"): the rest was lost, whoever read it
         if every:
             half = re.compile(r"[a-z]-\s*" + re.escape(word) + r"(?![a-z])")
             if holds == len(low) and len(word) >= EVERY_SHORTEST \
