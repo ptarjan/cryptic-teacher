@@ -24,7 +24,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -604,10 +605,39 @@
     "enumeration": "6"
    },
    "solution": "GAMBOL",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Medico imprisoned for harmless frolic'. The only parse is MB (medico) inside GAOL, and 'imprisoned' does two jobs: it supplies GAOL and is also the container indicator.",
-    "clue": "Medico imprisoned for harmless frolic",
-    "recheck": "the word means 'in X' (canned = in a tin, aboard = in SS), which the check allows as a bare ins() when the leaf's note spells that phrase"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "harmless frolic",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "imprisoned",
+       "at": 7,
+       "gives": "GAOL",
+       "note": "imprisoned means in gaol, so the word gives the container and says something sits inside it"
+      },
+      {
+       "words": "Medico",
+       "at": 0,
+       "gives": "MB",
+       "note": "MB is Bachelor of Medicine, a doctor's degree, so it stands for a doctor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor is jailed for nothing worse than a bit of innocent fun.",
+     "walkthrough": "GAOL is the older British spelling of jail.",
+     "definitionFit": "To skip and leap about playfully is innocent fun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "imprisoned"
+    }
    }
   },
   {

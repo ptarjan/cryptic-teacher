@@ -40,7 +40,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1480,10 +1481,39 @@
     "enumeration": "5"
    },
    "solution": "CADGE",
-   "annotationWithheld": {
-    "why": "'Try to get daughter imprisoned?' is sound as held, but 'imprisoned' does two jobs: it supplies CAGE and is also the only word saying that D (daughter) goes inside it",
-    "clue": "Try to get daughter imprisoned?",
-    "recheck": "the word means 'in X' (canned = in a tin, aboard = in SS), which the check allows as a bare ins() when the leaf's note spells that phrase"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Try to get",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "imprisoned",
+       "at": 20,
+       "gives": "CAGE",
+       "note": "imprisoned means in a cage, so the word gives the container and says something sits inside it"
+      },
+      {
+       "words": "daughter",
+       "at": 11,
+       "gives": "D",
+       "note": "D is the abbreviation for daughter, used in family trees"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heartless parent is working to have a daughter locked up.",
+     "walkthrough": "The surface runs 'Try to get' straight on into 'daughter'; stop after 'get' and the definition stands alone.",
+     "definitionFit": "Someone who begs or scrounges is trying to obtain things from others for nothing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "get"
+    }
    }
   },
   {

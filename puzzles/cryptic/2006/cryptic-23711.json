@@ -20,7 +20,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -705,10 +706,55 @@
     "enumeration": "8"
    },
    "solution": "SMACKERS",
-   "annotationWithheld": {
-    "why": "What most of the fish aboard may fetch (8): MACKER(el) inside SS, but 'aboard' must both supply SS (on a steamship) and signal the insertion, one word doing two jobs",
-    "clue": "What most of the fish aboard may fetch",
-    "recheck": "the word means 'in X' (canned = in a tin, aboard = in SS), which the check allows as a bare ins() when the leaf's note spells that phrase"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What most of the fish aboard may fetch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "aboard",
+       "at": 22,
+       "gives": "SS",
+       "note": "aboard means in a steamship, SS, so the word gives the container and says something sits inside it"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "most of",
+         "at": 5,
+         "note": "most of a word is the greater part of it, so its tail is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the fish",
+         "at": 13,
+         "gives": "MACKEREL",
+         "note": "a mackerel is an oily sea fish"
+        },
+        {
+         "gives": "EL"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A fishing boat's catch is on its way to market to be sold.",
+     "walkthrough": "The whole clue points to the answer: it is British slang for pounds, the money a catch earns.",
+     "definitionFit": "It is slang for pounds sterling, the cash a boat's catch would bring at market."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "fetch"
+    }
    }
   },
   {

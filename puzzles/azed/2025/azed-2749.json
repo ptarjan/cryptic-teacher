@@ -36,7 +36,8 @@
   "check": "grid and clues read from the Guardian's printable copy, its numbering matching the numbers printed in it and the clue list; every fifteensquared answer written into it with each crossing agreeing"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -604,10 +605,39 @@
     "enumeration": "5"
    },
    "solution": "BORAX",
-   "annotationWithheld": {
-    "why": "Lake-shore mineral artist crated? (5): BO(RA)X, where 'crated' must both supply BOX and signal putting RA inside it, one word doing two jobs",
-    "clue": "Lake-shore mineral artist crated?",
-    "recheck": "the word means 'in X' (canned = in a tin, aboard = in SS), which the check allows as a bare ins() when the leaf's note spells that phrase"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lake-shore mineral",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "crated",
+       "at": 26,
+       "gives": "BOX",
+       "note": "crated means in a box, so the word gives the container and says something sits inside it"
+      },
+      {
+       "words": "artist",
+       "at": 19,
+       "gives": "RA",
+       "note": "RA is a Royal Academician, a member of Britain's Royal Academy of Arts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist who works in minerals from the lake shore has been packed up for transport.",
+     "walkthrough": "'Lake-shore mineral artist' reads as one person; split it after 'mineral'. The question mark owns up to 'crated' standing for 'in a box'.",
+     "definitionFit": "This white salt is left behind on the shores of evaporating alkaline lakes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crated"
+    }
    }
   },
   {

@@ -79,7 +79,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1045,10 +1046,39 @@
     "enumeration": "8"
    },
    "solution": "RESTORED",
-   "annotationWithheld": {
-    "why": "Insolvent shop has been rehabilitated: the parse is STORE in RED ('in the red'), so 'Insolvent' is both the container indicator and the letters RED, one word doing two jobs",
-    "clue": "Insolvent shop has been rehabilitated",
-    "recheck": "the word means 'in X' (canned = in a tin, aboard = in SS), which the check allows as a bare ins() when the leaf's note spells that phrase"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rehabilitated",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "Insolvent",
+       "at": 0,
+       "gives": "RED",
+       "note": "insolvent means in the red, so the word gives the container and says something sits inside it"
+      },
+      {
+       "words": "shop",
+       "at": 10,
+       "gives": "STORE",
+       "note": "a shop is a store"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bankrupt shop has been put back on its feet.",
+     "walkthrough": "'Insolvent' describes the shop's finances in the surface; in the wordplay it says where the shop is.",
+     "definitionFit": "Something brought back to its former good condition has been returned to health or repute."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Insolvent"
+    }
    }
   },
   {

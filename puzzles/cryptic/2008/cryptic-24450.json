@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -625,10 +626,38 @@
     "enumeration": "6"
    },
    "solution": "STACKS",
-   "annotationWithheld": {
-    "why": "Lots of food on board (6): STACKS is S(TACK)S, but 'on board' must both give SS and signal the insertion, one phrase doing two jobs",
-    "clue": "Lots of food on board",
-    "recheck": "the word means 'in X' (canned = in a tin, aboard = in SS), which the check allows as a bare ins() when the leaf's note spells that phrase"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lots",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "on board",
+       "at": 13,
+       "gives": "SS",
+       "note": "on board means in a steamship, SS, so the phrase gives the container and says something sits inside it"
+      },
+      {
+       "words": "food",
+       "at": 8,
+       "gives": "TACK",
+       "note": "tack is an old sailors' word for food, as in hard tack, the ship's biscuit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The ship is well stocked with provisions.",
+     "definitionFit": "Informally, piles of something means a large amount of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "board"
+    }
    }
   },
   {

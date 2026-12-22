@@ -55,7 +55,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -562,10 +563,39 @@
     "enumeration": "7"
    },
    "solution": "SINUSES",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Cavities operative aboard'. The parse is IN USE (operative) inside SS (a ship), but 'aboard' is the only word for both the SS and the container indicator, so it does two jobs.",
-    "clue": "Cavities operative aboard",
-    "recheck": "the word means 'in X' (canned = in a tin, aboard = in SS), which the check allows as a bare ins() when the leaf's note spells that phrase"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cavities",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "aboard",
+       "at": 19,
+       "gives": "SS",
+       "note": "aboard means in a steamship, SS, so the word gives the container and says something sits inside it"
+      },
+      {
+       "words": "operative",
+       "at": 9,
+       "gives": "INUSE",
+       "note": "a thing that is operative is working, or in use"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worker on a ship seems to have holes, perhaps in the teeth.",
+     "walkthrough": "'Operative' looks like a noun, a worker on the ship; read it as an adjective.",
+     "definitionFit": "These are the hollow spaces in the bones of the face, behind the nose and forehead."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "operative"
+    }
    }
   },
   {

@@ -20,7 +20,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1359,10 +1360,39 @@
     "enumeration": "6"
    },
    "solution": "SEVERS",
-   "annotationWithheld": {
-    "why": "Cuts 23 on board (6): the only parse has 'on board' both giving SS (steamship) and signalling that EVER goes inside it, one phrase doing two jobs",
-    "clue": "Cuts 23 on board",
-    "recheck": "the word means 'in X' (canned = in a tin, aboard = in SS), which the check allows as a bare ins() when the leaf's note spells that phrase"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cuts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "on board",
+       "at": 8,
+       "gives": "SS",
+       "note": "on board means in a steamship, SS, so the phrase gives the container and says something sits inside it"
+      },
+      {
+       "words": "23",
+       "at": 5,
+       "gives": "EVER",
+       "note": "the number points to the answer at 23, which means for good or at all times; a shorter word with that sense is used here"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Twenty-three people on a ship lose their jobs.",
+     "walkthrough": "'23' looks like a head count, but it refers to another clue in the grid, and what goes in is a synonym of that answer, not the answer itself.",
+     "definitionFit": "To chop something right off, such as a limb or a link, is to separate it by a blade."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "23"
+    }
    }
   }
  ]

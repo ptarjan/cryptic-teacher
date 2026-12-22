@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -501,10 +502,50 @@
     "enumeration": "6"
    },
    "solution": "VENICE",
-   "annotationWithheld": {
-    "why": "European city's east and north clamped? — the parse puts E and N in VICE, so 'clamped' would be both the word for VICE and the containment indicator, one word doing two jobs",
-    "clue": "European city's east and north clamped?",
-    "recheck": "the word means 'in X' (canned = in a tin, aboard = in SS), which the check allows as a bare ins() when the leaf's note spells that phrase"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "European city",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "clamped",
+       "at": 31,
+       "gives": "VICE",
+       "note": "clamped means in a vice, so the word gives the container and says something sits inside it"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "east",
+         "at": 16,
+         "gives": "E",
+         "note": "E is the compass abbreviation for east"
+        },
+        {
+         "words": "north",
+         "at": 25,
+         "gives": "N",
+         "note": "N is the compass abbreviation for north"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drivers in two districts of a European city are finding their wheels immobilised.",
+     "walkthrough": "'Clamped' suggests parking enforcement, but it is the workshop tool; British spelling is VICE where Americans write 'vise'.",
+     "definitionFit": "The Italian port built on canals is a famous city of Europe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clamped"
+    }
    }
   },
   {

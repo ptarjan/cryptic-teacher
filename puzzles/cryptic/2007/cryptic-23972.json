@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -559,10 +560,39 @@
     "enumeration": "5"
    },
    "solution": "TOXIN",
-   "annotationWithheld": {
-    "why": "Poison from canned beef (5): TOXIN is OX inside TIN, but 'canned' must give TIN and also signal the insertion, one word doing two jobs",
-    "clue": "Poison from canned beef",
-    "recheck": "the word means 'in X' (canned = in a tin, aboard = in SS), which the check allows as a bare ins() when the leaf's note spells that phrase"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poison",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "canned",
+       "at": 12,
+       "gives": "TIN",
+       "note": "canned means in a tin, so the word gives the container and says something sits inside it"
+      },
+      {
+       "words": "beef",
+       "at": 19,
+       "gives": "OX",
+       "note": "beef is an old word for an ox, the animal and not just its meat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tin of beef has given somebody food poisoning.",
+     "walkthrough": "'Beef' can be the live animal as well as the meat, which is why its plural is 'beeves'.",
+     "definitionFit": "A harmful substance made by a living thing, such as a bacterium, is poisonous."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "beef"
+    }
    }
   },
   {
