@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1046,14 +1047,67 @@
    },
    "length": 8,
    "clue": {
-    "text": "of oregano and pepper",
+    "text": "Baked pie with mint, bit of oregano and pepper",
     "enumeration": "8"
    },
    "solution": "PIMIENTO",
-   "annotationWithheld": {
-    "why": "Clue as held reads only 'of oregano and pepper': the start of the clue is missing, so the wordplay giving PI and MIEN cannot be read; no scan or reprint was found.",
-    "clue": "of oregano and pepper",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pepper",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Baked",
+         "at": 0,
+         "note": "baking changes the state of the ingredients, so the letters are cooked into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pie",
+         "at": 6
+        },
+        {
+         "words": "mint",
+         "at": 15
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "bit of",
+         "at": 21,
+         "note": "a bit of a word is a small piece of it, here just its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "oregano",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A recipe: a pie from the oven seasoned with herbs and a spice.",
+     "walkthrough": "'Pepper' looks like the last seasoning in the recipe, but here it is a vegetable, not the ground spice.",
+     "definitionFit": "It is a sweet red capsicum, familiar as the stuffing in green olives."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pepper"
+    }
    }
   },
   {

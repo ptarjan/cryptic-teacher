@@ -50,7 +50,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -138,14 +139,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "Down the spirit of the NHS?",
+    "text": "The spirit of the NHS?",
     "enumeration": "8"
    },
    "solution": "SURGICAL",
-   "annotationWithheld": {
-    "why": "Held as 'Down the spirit of the NHS?': this is the first down clue, and 'Down' appears to be the column heading run into it. The cryptic definition (surgical spirit) uses only 'the spirit of the NHS?', and no scan exists to confirm the print.",
-    "clue": "Down the spirit of the NHS?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The spirit of the NHS?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The spirit of the NHS?",
+       "at": 0,
+       "note": "'spirit' is a liquid here, not a mood: the alcohol that nurses rub on skin, and the clue wants the word that goes before it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A question about the ethos of Britain's health service.",
+     "walkthrough": "The NHS is Britain's National Health Service. The answer is the adjective that names its kind of 'spirit', known elsewhere as rubbing alcohol.",
+     "definitionFit": "The alcohol used in hospitals to clean skin before an injection is named with this adjective, which also describes operations."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spirit"
+    }
    }
   },
   {
@@ -408,14 +432,71 @@
    },
    "length": 9,
    "clue": {
-    "text": "Vicar storming about din?",
+    "text": "Vicar storming about Hair, terribly discordant din?",
     "enumeration": "9"
    },
    "solution": "CHARIVARI",
-   "annotationWithheld": {
-    "why": "Held as 'Vicar storming about din?': an anagram of 'Vicar' supplies only C, V, A, R, I of CHARIVARI, and no word in the clue gives the other letters H, A, R, I. A word seems to be missing and no scan exists to restore it.",
-    "clue": "Vicar storming about din?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "discordant din",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 15,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "storming",
+         "at": 6,
+         "note": "storming suggests wild, violent movement, so the letters are thrown about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Vicar",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "terribly",
+         "at": 27,
+         "note": "terribly means badly, so the letters are put in the wrong order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Hair",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman rages over the musical Hair, calling it an awful racket.",
+     "walkthrough": "Hair is the 1967 hippie musical, notorious for its nude scene, which is why a clergyman might object.",
+     "definitionFit": "It was a mock serenade banged out on pots and pans outside a newlywed's house, hence any cacophony."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -905,14 +986,74 @@
    },
    "length": 8,
    "clue": {
-    "text": "Dicky pottered endlessly barrier around new warehouse",
+    "text": "Dicky pottered endlessly around new warehouse",
     "enumeration": "8"
    },
    "solution": "ENTREPOT",
-   "annotationWithheld": {
-    "why": "Held as 'Dicky pottered endlessly barrier around new warehouse': the anagram of 'pottere' around N gives every letter of ENTREPOT, so 'barrier' has no job and looks like a stray word run in from another column. No scan exists to confirm the print.",
-    "clue": "Dicky pottered endlessly barrier around new warehouse",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "warehouse",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 25,
+       "note": "around says one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Dicky",
+         "at": 0,
+         "note": "dicky is British slang for shaky or unwell, so the letters are in a poor state and need rearranging"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "endlessly",
+           "at": 15,
+           "note": "endlessly means without the end, so a final letter is dropped"
+          }
+         ],
+         "parts": [
+          {
+           "words": "pottered",
+           "at": 6
+          },
+          {
+           "gives": "D"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "new",
+       "at": 32,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Dicky wandered aimlessly round a recently built storage depot.",
+     "walkthrough": "'Dicky' reads as a man's name, but it is the British slang adjective.",
+     "definitionFit": "Goods are stored there on their way through a port, before being shipped on elsewhere."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dicky"
+    }
    }
   },
   {
@@ -1000,7 +1141,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Card game, one left on Sine the shelf?",
+    "text": "Card game, one left on the shelf?",
     "enumeration": "3,4",
     "separators": [
      {
@@ -1010,10 +1151,29 @@
     ]
    },
    "solution": "OLDMAID",
-   "annotationWithheld": {
-    "why": "Held as 'Card game, one left on Sine the shelf?': 'Sine' is a stray word run into the second definition 'one left on the shelf?', and no scan exists to read the clue as printed.",
-    "clue": "Card game, one left on Sine the shelf?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Card game",
+      "at": 0,
+      "meaning": "a children's game of pairing cards, in which nobody wants to be holding the odd queen at the end"
+     },
+     {
+      "text": "one left on the shelf?",
+      "at": 11,
+      "meaning": "'on the shelf' is a dated idiom for a woman thought to be past the age for marrying"
+     }
+    ],
+    "explanation": {
+     "surface": "It seems that a pack of cards has been left behind on a shelf.",
+     "walkthrough": "'On the shelf' continues the picture of a game put away, but it is the idiom about marriage.",
+     "definitionFit": "The simple pairing game takes its name from the unkind term for a spinster, and the player left with the odd queen loses."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shelf"
+    }
    }
   },
   {
@@ -1131,13 +1291,41 @@
    },
    "length": 7,
    "clue": {
-    "text": "Deeply affected by former US President,"
+    "text": "Deeply affected by former US President, Democrat"
    },
    "solution": "PIERCED",
-   "annotationWithheld": {
-    "why": "Held as 'Deeply affected by former US President,' with no letter count: the clue stops at a comma. PIERCE (the former president) needs a lost final word giving D, and no scan shows it.",
-    "clue": "Deeply affected by former US President,",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deeply affected",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "former US President",
+       "at": 19,
+       "gives": "PIERCE",
+       "note": "Franklin Pierce was the 14th President of the United States, from 1853 to 1857"
+      },
+      {
+       "words": "Democrat",
+       "at": 40,
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone was greatly moved by a Democrat who once led America.",
+     "walkthrough": "The party label suits the man too: Franklin Pierce really was a Democrat.",
+     "definitionFit": "Grief or a cry can go through someone like a blade, touching them to the heart."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "affected"
+    }
    }
   },
   {
@@ -1205,14 +1393,50 @@
    },
    "length": 5,
    "clue": {
-    "text": "Loyal Conservative is in Wales's agreement",
+    "text": "Loyal Conservative is in agreement",
     "enumeration": "5"
    },
    "solution": "TRUCE",
-   "annotationWithheld": {
-    "why": "Held as 'Loyal Conservative is in Wales's agreement': C in TRUE gives TRUCE, defined by 'agreement', so 'Wales's' has no job and looks like a stray word run in from another column. No scan exists to confirm the print.",
-    "clue": "Loyal Conservative is in Wales's agreement",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "agreement",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is in",
+       "at": 19,
+       "note": "is in says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Loyal",
+       "at": 0,
+       "gives": "TRUE",
+       "note": "a loyal friend is a faithful one who stays constant"
+      },
+      {
+       "words": "Conservative",
+       "at": 6,
+       "gives": "C",
+       "note": "C is the abbreviation for Conservative, the British political party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A faithful Tory says yes to what has been proposed.",
+     "walkthrough": "'In agreement' reads as one phrase, but 'in' belongs to the wordplay and 'agreement' stands alone.",
+     "definitionFit": "Two warring sides settle on a pause in the fighting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
