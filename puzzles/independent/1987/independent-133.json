@@ -48,7 +48,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1366,14 +1367,59 @@
    },
    "length": 5,
    "clue": {
-    "text": "Feet a doctor discovered in",
+    "text": "Feet a doctor discovered in 11",
     "enumeration": "5"
    },
    "solution": "IAMBI",
-   "annotationWithheld": {
-    "why": "Held as 'Feet a doctor discovered in'. A MB (a doctor) inside I...I gives the answer, but no clue word supplies the outer I and I: the clue seems cut short after 'in' (perhaps 'in 11', read as II), and there is no scan to confirm it.",
-    "clue": "Feet a doctor discovered in",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "discovered in",
+       "at": 14,
+       "note": "something discovered in a place is found inside it, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "11",
+       "at": 28,
+       "gives": "II",
+       "note": "the two figures of 11 look like a pair of capital I's, each also the Roman numeral for one"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 5
+        },
+        {
+         "words": "doctor",
+         "at": 7,
+         "gives": "MB",
+         "note": "MB is Bachelor of Medicine, a doctor's degree"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor turns up some feet in another clue's answer.",
+     "walkthrough": "The 11 looks like a pointer to 11 across, but it is only the two figures. The feet are units of verse.",
+     "definitionFit": "Each is a metrical foot in poetry, a short syllable followed by a long one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Feet"
+    }
    }
   },
   {
