@@ -23,6 +23,7 @@ import hashlib
 import json
 import os
 import threading
+import time
 import types
 import zlib
 from contextlib import contextmanager
@@ -356,3 +357,76 @@ def kept_probs(paths):
     if len(cells) != len(probs) or not len(cells):
         return None
     return {(int(r), int(c)): probs[i] for i, (r, c) in enumerate(cells)}
+
+
+# The crop images under CROP_ROOT take disk the readings do not: a solution grid's crop (CROP_ROOT/solutions/<edition>_<number>.png,
+# 0.7 MB each, 39,500 of them: 27 of the cache's 41 GB on 12-21, when the disk filled) is cut afresh from its page scan on every
+# read (read_solution), so a crop absent is cut again by the next read of its grid, to the same bytes. The readings of it are not
+# lost with it: this module's per-crop file is named by the sha256 of the crop's bytes (crop_scope), and so are the framed probabilities
+# (framed_paths); both are kept whole, and the re-cut crop (the same pixels, so the same name) finds them again. What is kept:
+# every JSON/npz reading (rapid, titles, solution_reads, grid_ocr, framed, cell_probs, near_strips, lost_text, reconstruct, retry),
+# the fetched copies (unfiled) and the Gale page cuts (clues: cut from a fetched PDF, slow to fetch again): only CROP_IMAGE_DIRS' images go.
+CROP_ROOT = CROP_CACHE.parent
+#: The folders (under CROP_ROOT) of crop images re-cut from a page scan held elsewhere (file_archive_org_puzzles.page).
+CROP_IMAGE_DIRS = ("solutions",)
+#: The most the images of CROP_IMAGE_DIRS keep, in bytes (oldest read or cut first out); 8 GB.
+CROP_CAP = 8 * 10 ** 9
+#: The seconds between two passes of crop_cap_tick (stamped by CROP_STAMP's mtime, so every process of the queue shares it).
+CROP_EVERY = 3600
+CROP_STAMP = CROP_ROOT / ".crop_cap_stamp"
+
+
+def evict_crops(cap=CROP_CAP, keep=None, root=None, delete=True):
+    """(total bytes, [(path, bytes)] of the crop images it removed or, with delete=False, would remove): the images under
+    root/CROP_IMAGE_DIRS (root: CROP_ROOT) kept to `cap` bytes, the least recently read or cut (the later of a file's access and
+    modification time) first. `keep(path)` true leaves an image alone (it still counts toward the total): file_archive_org_puzzles'
+    crop_needed, the crops a held puzzle's late reads still ask for. A file that cannot be removed is left."""
+    root = Path(root or CROP_ROOT)
+    files = []
+    for name in CROP_IMAGE_DIRS:
+        try:
+            with os.scandir(root / name) as it:
+                for e in it:
+                    if e.name.endswith(".png"):
+                        try:
+                            st = e.stat()
+                        except OSError:
+                            continue
+                        files.append((max(st.st_atime, st.st_mtime), st.st_size, e.path))
+        except OSError:
+            continue
+    total = sum(f[1] for f in files)
+    out = []
+    if total <= cap:
+        return total, out
+    for _, size, path in sorted(files):
+        if total <= cap:
+            break
+        if keep is not None and keep(path):
+            continue
+        if delete:
+            try:
+                os.unlink(path)
+            except OSError:
+                continue
+        total -= size
+        out.append((path, size))
+    return total, out
+
+
+def crop_cap_tick(keep=None, every=CROP_EVERY, now=None):
+    """evict_crops' result when this call took the pass (none this process or another ran in the last `every` seconds, by
+    CROP_STAMP's mtime), else None. Cheap otherwise: one stat. The stamp is touched before the pass, so a crash leaves it
+    for the next hour, and a second process starting meanwhile skips."""
+    now = time.time() if now is None else now
+    try:
+        if now - CROP_STAMP.stat().st_mtime < every:
+            return None
+    except OSError:
+        pass
+    try:
+        CROP_STAMP.touch()
+        os.utime(CROP_STAMP, (now, now))
+    except OSError:
+        return None
+    return evict_crops(keep=keep)

@@ -21830,6 +21830,91 @@ def solution_crop(sol, number):
     return CROPS / "solutions" / f"{Path(sol['dir']).name}_{sol.get('number', number)}.png"
 
 
+#: The number a solution crop's file name ends in ("<edition>_<number>.png", "<edition>_<number>.<n>.stretched.png").
+_CROP_NUMBER = re.compile(r"_(\d+)(?:\.\d+\.stretched)?\.png$")
+#: {held path: (mtime_ns, whether every clue is filled and an answer blank)} for crop_needed.
+_LATE_HELD = {}
+
+
+def crop_needed():
+    """A function of a solution crop's path telling whether to keep it past grid_ocr_cache.CROP_CAP: true for the crop of a
+    held puzzle with every clue filled and an answer blank (what held_strips, held_blanks, many_blank, strip_missing,
+    held_one_blank and held_printed_fit plan from: each asks that crop to be kept, and a crop gone drops the puzzle from
+    their plans, where a crop evicted from a whole puzzle asks nothing more of it). The held files are
+    puzzles/<series>/<year>/<series>-<number>.json: the crop names the number only, so any series' puzzle of that number
+    keeps it (more kept, never fewer). A name without a number is kept. Listed once, when the first crop is asked about."""
+    by_number = {}
+
+    def listed():
+        for series in os.scandir(ROOT / "puzzles"):
+            if not series.is_dir():
+                continue
+            for year in os.scandir(series.path):
+                if not year.is_dir():
+                    continue
+                for de in os.scandir(year.path):
+                    if de.name.endswith(".json"):
+                        try:
+                            by_number.setdefault(int(de.name[:-5].split("-")[1]), []).append(de.path)
+                        except (ValueError, IndexError):
+                            pass
+
+    def late(p):
+        try:
+            mtime = os.stat(p).st_mtime_ns
+        except OSError:
+            return False
+        seen = _LATE_HELD.get(p)
+        if seen is None or seen[0] != mtime:
+            try:
+                held = json.loads(Path(p).read_text())
+                clues, answers = filled(held)
+                seen = (mtime, clues == len(held["entries"]) and answers < clues)
+            except (OSError, ValueError, KeyError):
+                return False
+            _LATE_HELD[p] = seen
+        return seen[1]
+
+    def keep(path):
+        m = _CROP_NUMBER.search(os.path.basename(path))
+        if m is None:
+            return True
+        if not by_number:
+            listed()
+        return any(late(p) for p in by_number.get(int(m.group(1)), ()))
+    return keep
+
+
+def crop_cap(delete=True, cap=None):
+    """grid_ocr_cache.evict_crops under crop_needed's keep: (bytes kept, [(path, bytes)] removed, how many crops
+    crop_needed left); with delete=False nothing is removed. The one owner of the cache's size limit (run once by
+    --crop-cap, hourly by crop_cap_tick)."""
+    import grid_ocr_cache
+    keep = crop_needed()
+    left = [0]
+
+    def counted(path):
+        got = keep(path)
+        left[0] += bool(got)
+        return got
+    total, gone = grid_ocr_cache.evict_crops(grid_ocr_cache.CROP_CAP if cap is None else cap, counted, delete=delete)
+    return total, gone, left[0]
+
+
+def crop_cap_tick():
+    """grid_ocr_cache.crop_cap_tick under crop_needed's keep: once an hour (its stamp is shared by every process of the
+    queue), from the queue's ledger flush. A failure is logged and leaves the queue alone."""
+    import grid_ocr_cache
+    try:
+        got = grid_ocr_cache.crop_cap_tick(crop_needed())
+    except Exception as e:  # the cap is housekeeping: never stop a read for it
+        print(f"crop cap: {e!r}", file=sys.stderr)
+        return
+    if got is not None and got[1]:
+        print(f"crop cap: {len(got[1])} crops evicted ({sum(s for _, s in got[1]) / 1e9:.1f} GB), {got[0] / 1e9:.1f} GB kept",
+              file=sys.stderr)
+
+
 def lone_answers(answers, grid, info, spared=()):
     """(answers, info) of a solution grid's reading `answers` ({"12-across": word}) without the answers nothing
     corroborates, when no second reader vouches for the reading's letters. Two things can be wrong with a read, and
@@ -46441,6 +46526,7 @@ def _run(cache, write, ledger, out, puzzles, limit, source, paper, deadline, wor
         else:
             save(ledger, known)
         changed.clear()
+        crop_cap_tick()
     # The VLM's readings are an input: an edition read without it is read
     # again once it answers, and one read with it stands while it is down.
     seen_by = vlm.version() if vlm.reachable() else None
@@ -49902,11 +49988,18 @@ def main(argv=None):
                          "(cryptic-N), the Telegraph (telegraph-N) or the Times pages saved from Gale (gale)")
     ap.add_argument("--check-filed", action="store_true",
                     help="list every puzzle this tool filed with a clue it would refuse now; write nothing")
+    ap.add_argument("--crop-cap", choices=("list", "evict"),
+                    help="keep the solution crop images under grid_ocr_cache.CROP_CAP now: list prints what would go, evict removes it")
     ap.add_argument("--match-canberra", action="store_true",
                     help="only name the Times puzzle each canberra file reprints")
     args = ap.parse_args(argv)
     if args.check_filed:
         return 1 if check_filed() else 0
+    if args.crop_cap:
+        total, gone, kept = crop_cap(delete=args.crop_cap == "evict")
+        print(f"{'removed' if args.crop_cap == 'evict' else 'would remove'} {len(gone)} crops, "
+              f"{sum(s for _, s in gone) / 1e9:.2f} GB; {total / 1e9:.2f} GB left; {kept} crops kept for held puzzles' late reads")
+        return 0
     if args.match_canberra:
         match_canberra(args.source, write=not args.dry_run)
         return 0
