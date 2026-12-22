@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -996,15 +997,49 @@
    },
    "length": 5,
    "clue": {
-    "text": "From a big con-",
+    "text": "From a big container only the smallest amount emerges",
     "enumeration": "5"
    },
    "solution": "TRACE",
-   "annotationWithheld": {
-    "why": "The clue as held, 'From a big con- (5)', breaks off at a hyphen in the middle of a word; the rest of the line is missing, there is no scan, and nothing in what remains defines or builds TRACE.",
-    "clue": "From a big con-",
-    "answer": "TRACE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "only the smallest amount",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "From",
+       "at": 0,
+       "note": "from says that one thing is made out of the material of another"
+      },
+      {
+       "text": "emerges",
+       "at": 46,
+       "note": "emerges means comes out, so the letters come out in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a big container",
+       "at": 5,
+       "gives": "CRATE",
+       "note": "a crate is a large wooden case for carrying goods"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A huge vessel is tipped up and barely a drop comes out.",
+     "walkthrough": "The container has to be named before its letters can be rearranged; the clue does not print them, which modern setters avoid.",
+     "definitionFit": "A tiny quantity that can barely be detected, as in a hint of poison."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "emerges"
+    }
    }
   },
   {
