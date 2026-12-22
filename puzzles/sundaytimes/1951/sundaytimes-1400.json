@@ -55,7 +55,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -784,10 +785,33 @@
     "enumeration": "8"
    },
    "solution": "ISOLATED",
-   "annotationWithheld": {
-    "why": "Clue as held: 'I sold tea, and got put into quarantine.' 'I sold tea' is an anagram of the answer and 'put into quarantine' defines it, but no word is left to signal the anagram: 'put' would have to be both indicator and definition.",
-    "clue": "I sold tea, and got put into quarantine.",
-    "recheck": "Anagrams with no signal word are now accepted for this source and year: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "got put into quarantine",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "I sold tea",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tea seller confesses to the trade and is promptly shut away for fear of infection.",
+     "walkthrough": "'Sold' and 'tea' suggest a grocer's story, but those opening words matter only for their letters.",
+     "definitionFit": "Someone quarantined is kept apart from everybody else."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "sold"
+    }
    }
   },
   {
@@ -1182,10 +1206,32 @@
     "enumeration": "7"
    },
    "solution": "DISUSED",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Sued Sid, being unemployed.' 'Sued Sid' is an anagram of the answer and 'unemployed' defines it, but no word is left to signal the anagram: 'unemployed' would have to be both indicator and definition.",
-    "clue": "Sued Sid, being unemployed.",
-    "recheck": "Anagrams with no signal word are now accepted for this source and year: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "being unemployed",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Sued Sid",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone out of work takes a man called Sid to court.",
+     "walkthrough": "'Unemployed' looks like a person without a job; here it describes a thing nobody employs any longer.",
+     "definitionFit": "Something no longer employed for any purpose has fallen out of service."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unemployed"
+    }
    }
   }
  ]
