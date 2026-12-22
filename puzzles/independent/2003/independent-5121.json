@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -424,14 +425,55 @@
    },
    "length": 8,
    "clue": {
-    "text": "First day at work Turkish county",
+    "text": "First day at work Turkish commander visits northern county",
     "enumeration": "8"
    },
    "solution": "MONAGHAN",
-   "annotationWithheld": {
-    "why": "Held as 'First day at work Turkish county': MON is the first day at work and 'county' the definition, but AGHAN needs a Turkish commander (AGHA) plus a word for N, and the words giving them are missing.",
-    "clue": "First day at work Turkish county",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "county",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "visits",
+       "at": 36,
+       "note": "someone who visits comes up to a place, so this part arrives next to the following one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "First day at work",
+       "at": 0,
+       "gives": "MON",
+       "note": "Mon is short for Monday, when the working week begins"
+      },
+      {
+       "words": "Turkish commander",
+       "at": 18,
+       "gives": "AGHA",
+       "note": "an agha was a military chief in the Ottoman Empire"
+      },
+      {
+       "words": "northern",
+       "at": 43,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A new Turkish officer spends the opening day of the job touring somewhere up north.",
+     "walkthrough": "'Northern county' reads as one phrase, but only 'county' defines: it is in Ulster, though in the Republic of Ireland.",
+     "definitionFit": "This is one of the Irish counties, on the border with Northern Ireland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "northern"
+    }
    }
   },
   {
@@ -490,7 +532,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "One extracting ore to the poor?",
+    "text": "Design, hardly outstanding, that brings not much help to the poor?",
     "enumeration": "3,6",
     "separators": [
      {
@@ -500,10 +542,28 @@
     ]
    },
    "solution": "LOWRELIEF",
-   "annotationWithheld": {
-    "why": "Held as 'One extracting ore to the poor?': 'One extracting ore' is the opening of 7 down's clue repeated in error, so this clue's own definition of the sculpture is missing; only 'to the poor?' survives.",
-    "clue": "One extracting ore to the poor?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Design, hardly outstanding",
+      "at": 0,
+      "meaning": "a carved picture that stands out only slightly from its background"
+     },
+     {
+      "text": "that brings not much help to the poor?",
+      "at": 28,
+      "meaning": "a meagre amount of aid or welfare for those in need"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Hardly outstanding' sounds like faint praise, but take it literally: the carving barely sticks out from the surface.",
+     "definitionFit": "A shallow carving barely projects from its background, and meagre aid does little for the needy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "outstanding"
+    }
    }
   },
   {

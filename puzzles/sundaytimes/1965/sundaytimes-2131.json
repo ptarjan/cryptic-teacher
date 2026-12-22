@@ -64,11 +64,22 @@
     "answer": "USURER",
     "sure": 98,
     "flag": false
+   },
+   "1-across": {
+    "answer": "PICKLES",
+    "sure": 93,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "READING",
+    "sure": 98,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -80,14 +91,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "Preserve us from troublesome",
+    "text": "Preserve us from troublesome children!",
     "enumeration": "7"
    },
    "solution": "PICKLES",
-   "annotationWithheld": {
-    "why": "Held as 'Preserve us from troublesome': the clue is cut short, the noun after 'troublesome' (the second definition, naughty children) is missing and no scan is available.",
-    "clue": "Preserve us from troublesome",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Preserve us from troublesome children!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Preserve us from troublesome children!",
+       "at": 0,
+       "note": "'preserve' hints at food kept in vinegar, and the same word is a fond name for mischievous youngsters"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It reads as a parent's prayer, but 'preserve' also belongs in the larder, where vegetables are kept in vinegar.",
+     "definitionFit": "The word covers both vegetables preserved in vinegar and mischievous youngsters."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Preserve"
+    }
    }
   },
   {
@@ -99,14 +132,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "Vermin in food unpleasant",
+    "text": "Vermin in food — unpleasant creatures!",
     "enumeration": "7"
    },
    "solution": "PIRATES",
-   "annotationWithheld": {
-    "why": "Held as 'Vermin in food unpleasant': RAT in PIES is clear, but the noun after 'unpleasant' that defines the answer is missing and no scan is available.",
-    "clue": "Vermin in food unpleasant",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unpleasant creatures",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in shows that one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "food",
+       "at": 10,
+       "gives": "PIES",
+       "note": "pies are pastry dishes, an example of food"
+      },
+      {
+       "words": "Vermin",
+       "at": 0,
+       "gives": "RAT",
+       "note": "a rat is a typical example of vermin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nasty little animals have got into the larder.",
+     "walkthrough": "'Unpleasant creatures' seems to be the vermin again, but these ones are human and go to sea.",
+     "definitionFit": "Robbers who attack ships at sea are certainly nasty characters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "creatures"
+    }
    }
   },
   {
@@ -118,14 +187,54 @@
    },
    "length": 9,
    "clue": {
-    "text": "Tower built in a mushroom eat river.",
+    "text": "Tower built in a mushroom town on a great river.",
     "enumeration": "9"
    },
    "solution": "CAMPANILE",
-   "annotationWithheld": {
-    "why": "Held as 'Tower built in a mushroom eat river.': garbled; 'Tower' and 'river' (NILE) fit, but the words giving CAMPA are lost and no scan is available.",
-    "clue": "Tower built in a mushroom eat river.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 31,
+       "note": "in a down answer, a part that is on another sits directly above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a mushroom town",
+       "at": 15,
+       "gives": "CAMP",
+       "note": "a camp is a settlement of tents that springs up overnight, as mushrooms do"
+      },
+      {
+       "words": "a",
+       "at": 34
+      },
+      {
+       "words": "great river",
+       "at": 36,
+       "gives": "NILE",
+       "note": "the Nile in Africa is one of the longest rivers in the world"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tall building goes up in a fast-growing riverside settlement.",
+     "walkthrough": "A 'mushroom town' is one that appears almost overnight; here it is a town of tents.",
+     "definitionFit": "It is a bell tower, especially one standing apart from its church, as in Italy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mushroom"
+    }
    }
   },
   {
@@ -328,7 +437,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "The sergeant major frightens about Afty, with such weapons!",
+    "text": "The sergeant major frightens about fifty with such weapons!",
     "enumeration": "5-4",
     "separators": [
      {
@@ -338,11 +447,57 @@
     ]
    },
    "solution": "SMALLARMS",
-   "annotationWithheld": {
-    "why": "Held as 'The sergeant major frightens about Afty, with such weapons!': 'Afty' is an OCR misread of 'fifty' (L), and the parse is SM + ALARMS (frightens) about L. printedClue with 'fifty' is refused because the check measures it against the older text 'The sergeant major frightens with such weapons!'; correct 'Afty' to 'fifty' in the clue and it can be annotated.",
-    "clue": "The sergeant major frightens about Afty, with such weapons!",
-    "answer": "SMALLARMS",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "such weapons",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The sergeant major",
+       "at": 0,
+       "gives": "SM",
+       "note": "SM is the abbreviation for sergeant major"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 29,
+         "note": "about can mean surrounding, so one part goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "frightens",
+         "at": 19,
+         "gives": "ALARMS",
+         "note": "to alarm people is to frighten them"
+        },
+        {
+         "words": "fifty",
+         "at": 35,
+         "gives": "L",
+         "note": "L is the Roman numeral for fifty"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fierce warrant officer scares some fifty men with his guns.",
+     "walkthrough": "'About fifty' looks like an estimate of the men; split it, and 'about' is an instruction.",
+     "definitionFit": "They are guns light enough to be carried by hand, the sort a sergeant major's men would use."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -392,14 +547,60 @@
    },
    "length": 7,
    "clue": {
-    "text": "Points firearm to the sky and hits of metal.",
+    "text": "Points firearm to the sky and hits lumps of metal.",
     "enumeration": "7"
    },
    "solution": "NUGGETS",
-   "annotationWithheld": {
-    "why": "Held as 'Points firearm to the sky and hits of metal.': GUN turned up is clear, but words are lost before 'of metal' (the definition wants 'bits' or 'lumps', and GETS needs its own word); no scan is available.",
-    "clue": "Points firearm to the sky and hits of metal.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lumps of metal",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Points",
+         "at": 0,
+         "note": "this pairs with a later phrase to say which way something is aimed"
+        },
+        {
+         "text": "to the sky",
+         "at": 15,
+         "note": "aimed at the sky means turned upwards, so in a down answer the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "firearm",
+         "at": 7,
+         "gives": "GUN",
+         "note": "a gun is a firearm"
+        }
+       ]
+      },
+      {
+       "words": "hits",
+       "at": 30,
+       "gives": "GETS",
+       "note": "to get someone can mean to strike them, as in 'the bullet gets him'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone shoots upwards and strikes bits of flying metal.",
+     "walkthrough": "The two parts of 'points ... to the sky' work together, with the weapon between them.",
+     "definitionFit": "Gold is often found in the ground as lumps of this kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Points"
+    }
    }
   },
   {
@@ -446,14 +647,31 @@
    },
    "length": 7,
    "clue": {
-    "text": "One settlement.\"",
+    "text": "One interpretation of a Thames-side settlement.",
     "enumeration": "7"
    },
    "solution": "READING",
-   "annotationWithheld": {
-    "why": "Held as 'One settlement.\"': the clue is cut short, so only the town sense survives and the rest of the wording is missing; no scan is available.",
-    "clue": "One settlement.\"",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One interpretation",
+      "at": 0,
+      "meaning": "a particular way of understanding a text or a set of facts"
+     },
+     {
+      "text": "a Thames-side settlement",
+      "at": 22,
+      "meaning": "the county town of Berkshire in England, which stands on the River Thames"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two halves are said differently: the interpretation rhymes with 'feeding', the Berkshire town with 'bedding'.",
+     "definitionFit": "It is both a way of understanding something and a large Berkshire town on the river."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "settlement"
+    }
    }
   },
   {
@@ -733,14 +951,43 @@
    },
    "length": 8,
    "clue": {
-    "text": "It's certainly material once adjusted.",
+    "text": "It's certainly material once rent is adjusted.",
     "enumeration": "8"
    },
    "solution": "CRETONNE",
-   "annotationWithheld": {
-    "why": "Held as 'It's certainly material once adjusted.': no reading gives CRETONNE (CERT + ONCE rearranged makes CONCRETE, which the crossings rule out), so the clue is garbled or the setter's slip; no scan is available.",
-    "clue": "It's certainly material once adjusted.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's certainly material",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is adjusted",
+       "at": 34,
+       "note": "to adjust something is to alter how it is arranged, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "once rent",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A change in what the tenant pays is definitely relevant.",
+     "walkthrough": "'Material' looks like an adjective meaning relevant, but it is the cloth.",
+     "definitionFit": "It is a strong printed cotton fabric used for curtains and chair covers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "material"
+    }
    }
   },
   {

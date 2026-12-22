@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -893,14 +894,78 @@
    },
    "length": 10,
    "clue": {
-    "text": "Gruff quality displayed by sailor going over point in 16 letter 4 on ship",
+    "text": "Gruff quality displayed by sailor going over point in letter written on ship",
     "enumeration": "10"
    },
    "solution": "ABRUPTNESS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Gruff quality displayed by sailor going over point in 16 letter 4 on ship': AB + NESS need RUPT, which '16 letter 4' (SPORADIC's fourth letter, R) cannot give; the cross-reference looks misread (perhaps letters 3-6 of 20, IRRUPT) and no scan or reprint confirms it.",
-    "clue": "Gruff quality displayed by sailor going over point in 16 letter 4 on ship",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gruff quality",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "going over",
+       "at": 34,
+       "note": "in a down answer, going over means standing above what comes next"
+      },
+      {
+       "text": "written on",
+       "at": 61,
+       "note": "in a down answer, what is written on something sits directly above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sailor",
+       "at": 27,
+       "gives": "AB",
+       "note": "AB is the abbreviation for able-bodied seaman"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 51,
+         "note": "in shows that one part is placed within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "letter",
+         "at": 54,
+         "gives": "RUNE",
+         "note": "a rune is a character of an ancient Germanic alphabet"
+        },
+        {
+         "words": "point",
+         "at": 45,
+         "gives": "PT"
+        }
+       ]
+      },
+      {
+       "words": "ship",
+       "at": 72,
+       "gives": "SS",
+       "note": "SS is the abbreviation for steamship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor reads through one item in a letter he wrote aboard, and is gruff about it.",
+     "walkthrough": "The letter is a single character of an alphabet, not a piece of post.",
+     "definitionFit": "Someone gruff speaks in a curt, brusque manner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
    }
   },
   {
