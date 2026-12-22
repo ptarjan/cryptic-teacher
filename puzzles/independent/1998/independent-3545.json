@@ -52,7 +52,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -944,14 +945,50 @@
    },
    "length": 9,
    "clue": {
-    "text": "King enters without fear, of wounds",
+    "text": "King enters without fear, perhaps, showing no signs of wounds",
     "enumeration": "9"
    },
    "solution": "UNSCARRED",
-   "annotationWithheld": {
-    "why": "'King enters without fear, of wounds': R in UNSCARED, but the clue as held is garbled. 'of wounds' cannot define UNSCARRED: a word such as 'free' is missing, or 'of' is 'or' and 'without' does two jobs. No scan to settle it.",
-    "clue": "King enters without fear, of wounds",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "showing no signs of wounds",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "enters",
+       "at": 5,
+       "note": "to enter is to go inside, so one piece is put within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "without fear, perhaps",
+       "at": 12,
+       "gives": "UNSCARED",
+       "note": "someone without fear could be described as not frightened"
+      },
+      {
+       "words": "King",
+       "at": 0,
+       "gives": "R",
+       "note": "R is the abbreviation for Rex, Latin for king"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brave monarch walks in, and he has no visible injuries.",
+     "walkthrough": "'Without' only looks like a container signal; it belongs to the phrase 'without fear'.",
+     "definitionFit": "Old wounds leave marks on the skin, and a person like this has none."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {

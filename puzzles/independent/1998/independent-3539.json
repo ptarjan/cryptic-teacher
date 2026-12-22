@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -874,14 +875,61 @@
    },
    "length": 9,
    "clue": {
-    "text": "I'll be involved in internal vals",
+    "text": "I'll be involved in internal reshuffle at specified intervals",
     "enumeration": "9"
    },
    "solution": "TRIENNIAL",
-   "annotationWithheld": {
-    "why": "Clue as held, 'I'll be involved in internal vals', is garbled: I + INTERNAL rearranged gives the answer, but 'I'll' and 'vals' (probably the tail of 'intervals') leave no definition and an extra LL; no other print found.",
-    "clue": "I'll be involved in internal vals",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at specified intervals",
+      "at": 39,
+      "note": "the interval is a particular number of years"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "be involved in",
+       "at": 5,
+       "note": "being involved in something means being inside it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "reshuffle",
+         "at": 29,
+         "note": "to reshuffle is to put things into a new order, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "internal",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "words": "I'll",
+       "at": 0,
+       "gives": "I",
+       "note": "only the I supplies a letter; the rest is short for 'will', which completes the sentence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone expects to feature in regular staff changes at work.",
+     "walkthrough": "The definition leaves the length of the interval for you to discover.",
+     "definitionFit": "It describes something that happens once every three years."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "internal"
+    }
    }
   },
   {

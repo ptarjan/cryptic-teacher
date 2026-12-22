@@ -51,7 +51,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -892,14 +893,50 @@
    },
    "length": 9,
    "clue": {
-    "text": "Officer's a member of diet",
+    "text": "Officer's a member of division and is keeping quiet",
     "enumeration": "9"
    },
    "solution": "INSPECTOR",
-   "annotationWithheld": {
-    "why": "Clue as held: \"Officer's a member of diet\". 'Officer' defines INSPECTOR, but no reading of 'a member of diet' gives the letters or a second definition; 'diet' may be an OCR misread.",
-    "clue": "Officer's a member of diet",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Officer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is keeping",
+       "at": 35,
+       "note": "to keep something is to hold it, so one piece has another within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a member of division",
+       "at": 10,
+       "gives": "INSECTOR",
+       "note": "a member of a division is within that section, or 'in sector'"
+      },
+      {
+       "words": "quiet",
+       "at": 46,
+       "gives": "P",
+       "note": "p is the musical abbreviation for piano, meaning quiet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A policeman belongs to a unit and is saying nothing.",
+     "walkthrough": "'A member of division' has to be read as saying where the person is: inside a section.",
+     "definitionFit": "In the British police this is a rank above sergeant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "keeping"
+    }
    }
   },
   {

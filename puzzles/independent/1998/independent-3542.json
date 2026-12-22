@@ -64,7 +64,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -314,14 +315,61 @@
    },
    "length": 9,
    "clue": {
-    "text": "ist's meeting, makes appearance",
+    "text": "Doctor, long in spiritualist's meeting, makes appearance",
     "enumeration": "9"
    },
    "solution": "SEMBLANCE",
-   "annotationWithheld": {
-    "why": "Clue held as 'ist's meeting, makes appearance (9)': the opening is cut off, including whatever gives MBL inside SEANCE (a spiritualist's meeting).",
-    "clue": "ist's meeting, makes appearance",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "appearance",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in tells you that one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "spiritualist's meeting",
+       "at": 16,
+       "gives": "SEANCE",
+       "note": "a seance is a gathering that tries to contact the dead"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Doctor",
+         "at": 0,
+         "gives": "MB",
+         "note": "MB is Bachelor of Medicine, a doctor's degree"
+        },
+        {
+         "words": "long",
+         "at": 8,
+         "gives": "L",
+         "note": "L is the abbreviation for long, as in clothes sizes"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A medic who has spent ages with a medium finally shows up.",
+     "walkthrough": "'Makes appearance' sounds like turning up; 'makes' only joins the wordplay to the definition.",
+     "definitionFit": "Both words can mean an outward look, as in keeping up a show of order."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "long"
+    }
    }
   },
   {
