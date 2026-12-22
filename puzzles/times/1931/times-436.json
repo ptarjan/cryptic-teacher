@@ -54,7 +54,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -100,7 +101,6 @@
      "definitionFit": "Dangling hazel catkins in hedgerows are popularly named for the woolly tails of young sheep."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -142,7 +142,6 @@
      "definitionFit": "Mr Bumble in Oliver Twist calls legislation 'a ass', so statutes are the Dickensian donkeys."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -184,7 +183,6 @@
      "definitionFit": "Late Victorian slang called a flirtatious dandy a masher, and his wooing was the matching activity."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -221,7 +219,6 @@
      "definitionFit": "A stock is a stiff band worn round the neck, and also a share in a company that one invests in."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "investment"
@@ -265,7 +262,6 @@
      "definitionFit": "The clue gives no definition; the rearranged letters spell the feelers of an insect."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -313,7 +309,6 @@
      "definitionFit": "Livery is the distinctive uniform worn by servants or members of a guild."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Uniform"
     }
@@ -328,15 +323,36 @@
    },
    "length": 4,
    "clue": {
-    "text": "She seems to need a doctor a lot, Henry",
+    "text": "She seems to need a doctor a lot, Henry (hidden).",
     "enumeration": "4",
     "countFrom": "grid"
    },
    "solution": "ORAL",
-   "annotationWithheld": {
-    "why": "'She seems to need a doctor a lot, Henry' as held: ORAL runs through 'doctor a lot' but no word there signals a hidden word or defines the answer, so the clue appears garbled.",
-    "clue": "She seems to need a doctor a lot, Henry",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "hidden",
+       "at": 41,
+       "note": "the setter openly says that a run of letters lies concealed within the sentence"
+      }
+     ],
+     "parts": [
+      {
+       "words": "She seems to need a doctor a lot, Henry",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worried friend tells Henry about a woman who is forever calling the doctor.",
+     "walkthrough": "An early Times convention: the sentence only carries the letters and nothing in it defines the result, a word for a spoken examination."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -382,7 +398,6 @@
      "definitionFit": "Rancour is bitter, lasting resentment or ill will."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -431,7 +446,6 @@
      "definitionFit": "Leadenhall is a historic covered market in the City of London."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "metal"
     }
@@ -473,7 +487,6 @@
      "definitionFit": "An archduke is a prince of the Austrian imperial house, literally a chief duke."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -516,7 +529,6 @@
      "definitionFit": "A washout is an event spoiled by rain, or more widely a complete failure."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -531,15 +543,55 @@
    },
    "length": 7,
    "clue": {
-    "text": "And makes longer outside the house.",
+    "text": "And makes her longer outside the house.",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "VERANDA",
-   "annotationWithheld": {
-    "why": "'And makes longer outside the house' as held: the wordplay supplies only AND, and the letters VERA are missing, so a word appears dropped from the clue.",
-    "clue": "And makes longer outside the house.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "outside the house",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "makes",
+       "at": 4,
+       "note": "makes shows that one piece acts on the other, going inside it to build something new"
+      },
+      {
+       "text": "longer",
+       "at": 14,
+       "note": "longer says that a word is stretched by taking extra letters into its middle"
+      }
+     ],
+     "parts": [
+      {
+       "words": "her",
+       "at": 10,
+       "gives": "VERA",
+       "note": "her stands for a woman's name, which the solver has to guess"
+      },
+      {
+       "words": "And",
+       "at": 0,
+       "gives": "AND"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something adds to a woman's height once she steps out of doors.",
+     "walkthrough": "'And' looks like a mere joining word, but its own three letters are used. 'Her' could be any woman, so the name has to be found from the crossings.",
+     "definitionFit": "It is a roofed gallery or porch built along the outer wall of a home."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "And"
+    }
    }
   },
   {
@@ -573,7 +625,6 @@
      "definitionFit": "To pink is to prick someone lightly with a blade, and pinks are fragrant dianthus blooms."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Wound"
     }
@@ -621,7 +672,6 @@
      "definitionFit": "The northernmost point of the earth lies near the magnetic pole that draws compass needles."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -662,7 +712,6 @@
      "definitionFit": "An impression of a digit's ridges is used, like a fingerprint, to identify someone."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -699,7 +748,6 @@
      "definitionFit": "A hogshead is a large barrel, and brawn is made from the meat of a pig's head."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "brawn"
     }
@@ -750,7 +798,6 @@
      "definitionFit": "Hogmanay is the Scottish celebration held on New Year's Eve."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Wood"
     }
@@ -791,7 +838,6 @@
      "definitionFit": "A cheer of joy, shouted after 'hip, hip'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -832,7 +878,6 @@
      "definitionFit": "Being backward, slow in development, is plainly a disadvantage."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -873,7 +918,6 @@
      "definitionFit": "A mirage is an optical illusion, such as water seen in a desert."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -910,7 +954,6 @@
      "definitionFit": "Curved runners let a cradle sway, and skates with curved blades share the name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Skates"
     }
@@ -948,7 +991,6 @@
      "definitionFit": "A rakehell is a dissolute libertine, the old sense of 'rip'; a gardener in the underworld would rake it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Rip"
@@ -991,7 +1033,6 @@
      "definitionFit": "An embargo is an official ban on trade, stronger than a customs levy."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "duty"
@@ -1042,7 +1083,6 @@
      "definitionFit": "Rahere was the twelfth-century founder of St Bartholomew's Hospital and priory, a great public benefactor."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1083,7 +1123,6 @@
      "definitionFit": "Pickaback is the old form of piggyback, a child carried on someone's back."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -1126,7 +1165,6 @@
      "definitionFit": "Ribs are the curved bones of the chest, the bare framework of the body."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -1167,7 +1205,6 @@
      "definitionFit": "A river is a large natural stream, and the word appears in one other clue of this puzzle."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1207,7 +1244,6 @@
      "definitionFit": "A welt is the leather strip stitched round a shoe between upper and sole, and also a blow."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -1246,10 +1282,29 @@
     "countFrom": "grid"
    },
    "solution": "ADVERSE",
-   "annotationWithheld": {
-    "why": "'Hostile.' as held: a bare definition with no wordplay, so the clue appears cut short.",
-    "clue": "Hostile.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hostile",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hostile",
+       "at": 0,
+       "note": "a plain description of something unfriendly or working against you"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Conditions or reactions that oppose you are unfavourable, acting like an enemy."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1284,7 +1339,6 @@
      "definitionFit": "The Test is a Hampshire trout river, and Test matches are international cricket games."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "matches"
     }
@@ -1333,7 +1387,6 @@
      "definitionFit": "A tenderfoot is a raw newcomer or novice, such as a new recruit."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }

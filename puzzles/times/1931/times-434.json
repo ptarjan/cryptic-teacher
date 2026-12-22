@@ -51,10 +51,18 @@
    "27-across": "TEACAKE",
    "28-across": "BELTED",
    "29-across": "CORNER"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "SCOTCH",
+    "sure": 88,
+    "flag": false
+   }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -66,15 +74,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "One sort of butler.",
+    "text": "One sort of butter.",
     "enumeration": "6",
     "countFrom": "grid"
    },
    "solution": "SCOTCH",
-   "annotationWithheld": {
-    "why": "Clue held as 'One sort of butler.': no parse or definition gives SCOTCH; the clue appears to belong elsewhere or be garbled by OCR",
-    "clue": "One sort of butler.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One sort of butter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One sort of butter",
+       "at": 0,
+       "note": "not a dairy product: the clue wants the word that joins on to the end of 'butter' to name a hard toffee"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Think of the sweet shop and not the dairy: the wanted word follows 'butter' in the name of a brittle toffee.",
+     "definitionFit": "Butterscotch is a sweet boiled from sugar and butter, so this word names the kind."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "butter"
+    }
    }
   },
   {
@@ -86,15 +116,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "This affliction 6It sounds a suit-prevent free pas-able crime for a sage under the bigger.",
+    "text": "This affliction may prevent free passage under the bridge.",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "CATARRH",
-   "annotationWithheld": {
-    "why": "Clue held as 'This affliction 6It sounds a suit-prevent free pas-able crime for a sage under the bigger.': OCR has merged it with 6-down's clue, and the original wording cannot be recovered",
-    "clue": "This affliction 6It sounds a suit-prevent free pas-able crime for a sage under the bigger.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This affliction may prevent free passage under the bridge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This affliction may prevent free passage under the bridge",
+       "at": 0,
+       "note": "the bridge is the bony part of the nose, and the passage beneath it is the one you breathe through"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The picture is of a blocked river or road, but this bridge is the one on your face.",
+     "definitionFit": "Mucus from a heavy cold blocks the nostrils and makes breathing hard."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bridge"
+    }
    }
   },
   {
@@ -133,7 +185,6 @@
      "definitionFit": "The nickname for natives of Yorkshire is the same word as the dialect term for a cur or mongrel."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "dogs"
@@ -149,15 +200,58 @@
    },
    "length": 7,
    "clue": {
-    "text": "I've got confused attached to the and hear about it, sea.",
+    "text": "I've got confused and hear about it.",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "HEAVIER",
-   "annotationWithheld": {
-    "why": "Clue held as 'I've got confused attached to the and hear about it, sea.': the wordplay (I'VE rearranged inside HEAR) is there but the definition is lost and words from 9-down's clue are mixed in",
-    "clue": "I've got confused attached to the and hear about it, sea.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 18,
+       "note": "and joins the second word of the clue's instruction to what has been made so far"
+      },
+      {
+       "text": "about it",
+       "at": 27,
+       "note": "about it means surrounding it, so one piece is wrapped round the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hear",
+       "at": 22
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "got confused",
+         "at": 5,
+         "note": "something confused is muddled, so the letters lose their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I've",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone admits to a muddle and is then told all about it.",
+     "walkthrough": "Nothing in this old clue defines the result, which is a word for weighing more; 'about' means surrounding here, not concerning."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -223,7 +317,6 @@
      "definitionFit": "The metal gives its name to a deep blue pigment used to colour glass and pottery, so it makes things look blue."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "upset"
     }
@@ -259,7 +352,6 @@
      "definitionFit": "Brass instruments like small trumpets share their name with the junior cavalry officers who once carried a troop's standard."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -279,9 +371,9 @@
    },
    "solution": "BLACKMAIL",
    "annotationWithheld": {
-    "why": "Clue held as 'It sounds a suitable crime for a bigger.': the homophone needs a final word meaning a black man, which 'bigger' is not; the printed word is an OCR misread that cannot be safely recovered",
+    "why": "The scan shows the clue's last word is a racial slur for a black person (the feed's 'bigger' is a misread of it), and the homophone (black male) rests wholly on that word, so the clue cannot be shown or hinted without printing the slur.",
     "clue": "It sounds a suitable crime for a bigger.",
-    "recheck": "the page scan is now shown"
+    "answer": "BLACKMAIL"
    }
   },
   {
@@ -325,7 +417,6 @@
      "definitionFit": "With no defining word, the rearranged letters alone give a verb meaning to make brighter or less heavy."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -339,15 +430,38 @@
    },
    "length": 6,
    "clue": {
-    "text": "Where risks are from 12 across, readily accepted.",
+    "text": "Where risks are readily accepted.",
     "enumeration": "6",
     "countFrom": "grid"
    },
    "solution": "LLOYDS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Where risks are from 12 across, readily accepted.': the words 'from 12 across' do not belong to this clue and OCR has garbled it",
-    "clue": "Where risks are from 12 across, readily accepted.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where risks are readily accepted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where risks are readily accepted",
+       "at": 0,
+       "note": "accepting a risk here means agreeing to insure it, which is the daily business of a famous London market"
+      }
+     ]
+    },
+    "spelling": "LLOYD'S",
+    "explanation": {
+     "walkthrough": "The surface suggests a haunt of daredevils, but these risks are the ones underwriters agree to cover, at the insurance market in the City of London.",
+     "definitionFit": "It is the London insurance market, whose underwriters take on risks for a premium."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "risks"
+    }
    }
   },
   {
@@ -383,7 +497,6 @@
      "definitionFit": "A ragged street child is an urchin, and putting 'sea' in front gives the sea urchin, a spiny marine animal."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "attached"
@@ -426,7 +539,6 @@
      "definitionFit": "It is a strongly flavoured Syrian tobacco, used in pipe blends."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "smoke"
@@ -468,7 +580,6 @@
      "definitionFit": "It is the mineral form of arsenic sulphide, red in colour and once used as a pigment."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -482,15 +593,35 @@
    },
    "length": 9,
    "clue": {
-    "text": "Red arsenic. Jreland. See 3 down.",
+    "text": "See 3 down.",
     "enumeration": "9",
     "countFrom": "grid"
    },
    "solution": "YORKSHIRE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Red arsenic. Jreland. See 3 down.': fragments of other clues are mixed in by OCR, leaving only the cross-reference",
-    "clue": "Red arsenic. Jreland. See 3 down.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "See 3 down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "See 3 down",
+       "at": 0,
+       "note": "a cross-reference: the other clue speaks of men who come from here, so a place is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue at 3 down reads 'Men, not dogs, from 12 across', so this is the English county whose natives have a doggy nickname.",
+     "definitionFit": "It is the large northern English county that the men in the other clue call home."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -523,7 +654,6 @@
      "definitionFit": "A two-masted sailing vessel shares its name with Jack Ketch, the notorious seventeenth-century hangman whose name came to mean any executioner."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -564,7 +694,6 @@
      "definitionFit": "Arnold's poem is titled after a learned Oxford student turned gipsy, so his gipsy is a learned man."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -604,7 +733,6 @@
      "definitionFit": "The intense stage lamp that picked out the leading actor became the figure for being the centre of public attention."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -644,7 +772,6 @@
      "definitionFit": "It is the longest river in Ireland, flowing to the Atlantic past Limerick."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -658,15 +785,34 @@
    },
    "length": 7,
    "clue": {
-    "text": "Irish river, of a certain rank. Prescribed rule.",
+    "text": "Prescribed rule.",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "REGIMEN",
-   "annotationWithheld": {
-    "why": "Clue held as 'Irish river, of a certain rank. Prescribed rule.': OCR has prefixed fragments of 16-across and 28-across; only 'Prescribed rule' belongs here",
-    "clue": "Irish river, of a certain rank. Prescribed rule.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prescribed rule",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Prescribed rule",
+       "at": 0,
+       "note": "a plain description of a course of diet or exercise laid down for someone, as by a doctor"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A doctor's plan of diet, exercise or treatment is a set of orders to be followed."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -706,7 +852,6 @@
      "definitionFit": "With no defining word, the rearranged letters alone give a bridge term: offers again at auction or the card table."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -720,15 +865,34 @@
    },
    "length": 7,
    "clue": {
-    "text": "District of France, smooth ground but",
+    "text": "District of France.",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "GIRONDE",
-   "annotationWithheld": {
-    "why": "Clue held as 'District of France, smooth ground but': OCR has run 22-down's words into it",
-    "clue": "District of France, smooth ground but",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "District of France",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "District of France",
+       "at": 0,
+       "note": "a plain description of a department in the south-west, around Bordeaux"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the department around Bordeaux, named after the estuary there."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -766,7 +930,6 @@
      "definitionFit": "Being stung by a weed gives the sense of being provoked and annoyed."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -822,7 +985,6 @@
      "definitionFit": "The word came from Portuguese traders' talks with African peoples, so it first meant a parley before meaning tedious fuss."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "conference"
     }
@@ -871,7 +1033,6 @@
      "definitionFit": "With no defining word, the rearranged letters alone give a word for mouldable material or something easily shaped."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -911,7 +1072,6 @@
      "definitionFit": "To break or transgress a law or agreement is a synonym of infringe."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -947,7 +1107,6 @@
      "definitionFit": "A heavy cylinder flattens lawns and pitches, while a long swelling wave makes the sea anything but calm."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -987,7 +1146,6 @@
      "definitionFit": "It is both a woman's name and a gemstone family that includes emerald and aquamarine."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -1029,7 +1187,6 @@
      "definitionFit": "A poisonous fungus is easily confused with an edible mushroom."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1069,7 +1226,6 @@
      "definitionFit": "Added to case it names the structure of steps that people go up and down."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "case"
@@ -1130,7 +1286,6 @@
      "definitionFit": "A light, often toasted, sweet bun eaten at teatime takes its name from the meal."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -1172,7 +1327,6 @@
      "definitionFit": "The stock phrase 'belted earl' describes an earl, from the sword-belt given on his creation."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1186,15 +1340,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "Where.",
+    "text": "Where the plum was extracted in rhyme.",
     "enumeration": "6",
     "countFrom": "grid"
    },
    "solution": "CORNER",
-   "annotationWithheld": {
-    "why": "Clue held as 'Where.': the clue is cut short by OCR and nothing remains to define or build the answer",
-    "clue": "Where.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where the plum was extracted in rhyme",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where the plum was extracted in rhyme",
+       "at": 0,
+       "note": "in the nursery rhyme Little Jack Horner sits somewhere to eat his Christmas pie, and pulls out a plum with his thumb"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The rhyme is 'Little Jack Horner', about a boy who pulls a plum from his Christmas pie; the clue asks where he sat, not what he took it from.",
+     "definitionFit": "Little Jack Horner sat in one while eating his Christmas pie."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "extracted"
+    }
    }
   }
  ]

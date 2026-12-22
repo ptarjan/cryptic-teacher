@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -237,15 +238,34 @@
    },
    "length": 7,
    "clue": {
-    "text": "Comply with. 23 across.",
+    "text": "Comply with.",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "OBSERVE",
-   "annotationWithheld": {
-    "why": "'Comply with. 23 across.' The cross-reference gives RIDER (an addendum), which does not mean OBSERVE; the clue as held is misnumbered or cut, and no scan or reprint gives the intended second definition.",
-    "clue": "Comply with. 23 across.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Comply with",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Comply with",
+       "at": 0,
+       "note": "a plain description of obeying a law or keeping to a custom"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To keep a law, a rule or a custom is to obey it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -545,15 +565,51 @@
    },
    "length": 5,
    "clue": {
-    "text": "Lie thus and hid 14 the hound begone. Importance.",
+    "text": "Lie thus and bid the hound begone.",
     "enumeration": "5",
     "countFrom": "grid"
    },
    "solution": "DOGGO",
-   "annotationWithheld": {
-    "why": "'Lie thus and hid 14 the hound begone. Importance.' is garbled: the 14-across clue 'Importance.' and a stray '14' are run into it; DOG ('the hound') + GO ('begone') with 'Lie thus' is the likely intent, but the held text leaves words with no job and no scan gives the true wording.",
-    "clue": "Lie thus and hid 14 the hound begone. Importance.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lie thus",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "bid",
+       "at": 13,
+       "note": "bid means to give an order, so the animal is addressed first and the command follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the hound",
+       "at": 17,
+       "gives": "DOG",
+       "note": "a hound is a dog, especially one used for hunting"
+      },
+      {
+       "words": "begone",
+       "at": 27,
+       "gives": "GO",
+       "note": "begone is an old command to leave, that is, go"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stretches out and orders the dog to clear off.",
+     "walkthrough": "'Lie thus' asks for the word that follows 'lie' in a British slang phrase for staying hidden and still.",
+     "definitionFit": "In slang, to lie this way is to stay hidden and motionless."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Lie"
+    }
    }
   },
   {
@@ -1316,15 +1372,35 @@
    },
    "length": 10,
    "clue": {
-    "text": "Dare strive anag down",
+    "text": "Dare strive (anag.).",
     "enumeration": "10",
     "countFrom": "grid"
    },
    "solution": "ADVERTISER",
-   "annotationWithheld": {
-    "why": "'Dare strive anag down' as held: DARE STRIVE rearranged ('anag') gives the answer, but 'down' has no job in an across clue with no definition, so the wording is cut or garbled and no scan gives it.",
-    "clue": "Dare strive anag down",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 13,
+       "note": "the old abbreviation for anagram, telling the solver to rearrange the letters before it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dare strive",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This early Times clue gives only letters to rearrange, with no definition; the result is someone who pays to promote goods."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]
