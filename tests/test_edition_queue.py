@@ -2092,7 +2092,9 @@ def fake(**kw):
 # bound a loaded CI runner can miss. A dispatcher that returns with "slow" never logging its end killed it.
 slow_released = T / "release-slow"
 RELEASE_AFTER = 300
-fake(hold={"slow": str(slow_released)})
+# s1 is held until r1 has logged its start: with a guessed 0.2 s, a loaded runner's r1 logged it after s1's end
+# (run 50954659064). A dispatcher that makes r1 wait for s1 still fails: the hold ends at release_when's limit.
+fake(hold={"slow": str(slow_released), "s1": str(T / "release-s1")})
 eq.fresh = lambda papers, cache=None: ([], [])  # the tests' temp editions are no fresh downloads
 def units(scans, reads):
     return lambda papers, cache=None, reread=None, out=None: (
@@ -2151,6 +2153,7 @@ ENDS_WITHIN = 120
 _release_timer = threading.Timer(RELEASE_AFTER, slow_released.touch)
 _release_timer.daemon = True
 _release_timer.start()
+release_on("start read r1 ", T / "release-s1")
 with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
     rc = eq.dispatch(["times"], cache, workers=2, scan_workers=1, read_seconds=2, replan=0.5)
 _release_timer.cancel()

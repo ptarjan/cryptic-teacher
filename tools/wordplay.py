@@ -23,7 +23,13 @@ Grammar
     op<indicator>(...)    an operation; <indicator words> follow the op they
                           signal, one <...> per phrase; `+<under>` is an
                           indicator on the charade. Every op but + needs its
-                          indicator: no clue word signals it, the op is not there
+                          indicator: no clue word signals it, the op is not there. Two
+                          exceptions, each said in the leaf's note: a word that itself
+                          means "in X" ("tinned" is in a CAN) is a bare ins([tinned]CAN, x),
+                          note "tinned means in a can"; and in Times puzzles to 1959 only,
+                          where every other clue word is the definition or a link, a bare
+                          ana([the fodder]) for the whole answer, note "no word signals the
+                          shuffle; setters of the day left that out" ("Dry aim of many" MYRIAD)
     ana(x)                anagram of x's letters; ana(x + y + z) shuffles several
                           of the clue's own pieces as one pool. A single letter, a
                           pick at the answer's end, an abbreviation or a synonym
