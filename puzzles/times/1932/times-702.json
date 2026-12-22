@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -365,14 +366,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "Mythical monster of Fleet-street. The seven hundred The Times Book sale, and may Messrs. C.",
+    "text": "Mythical monster of Fleet-street.",
     "enumeration": "7"
    },
    "solution": "GRIFFIN",
-   "annotationWithheld": {
-    "why": "The clue as held reads 'Mythical monster of Fleet-street. The seven hundred The Times Book sale, and may Messrs. C.': 'The seven hundred The Times Book sale, and may Messrs. C.' is text from a neighbouring column run into the clue, and no page image exists to read the printed clue from.",
-    "clue": "Mythical monster of Fleet-street. The seven hundred The Times Book sale, and may Messrs. C.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mythical monster of Fleet-street",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mythical monster of Fleet-street",
+       "at": 0,
+       "note": "a statue of a fabulous winged beast stands in the road at the end of this London street"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some legendary ogre is said to stalk the newspaper offices of London.",
+     "walkthrough": "Fleet Street was the home of London's newspapers, so the monster sounds like a press baron. It is the winged beast on the Temple Bar memorial, which marks the entry to the City.",
+     "definitionFit": "This beast, part eagle and part lion, is the popular name for the statue where Temple Bar stood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "monster"
+    }
    }
   },
   {
@@ -932,15 +955,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "After overhaul, and third",
+    "text": "After overhaul.",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "POSTBAG",
-   "annotationWithheld": {
-    "why": "The clue as held reads 'After overhaul, and third': 'After' could give POST and 'haul' BAG, but 'over' and 'and third' have no job and there is no definition, so words are missing or garbled; no page image exists to restore them.",
-    "clue": "After overhaul, and third",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 6,
+       "note": "over means above, so in a down entry one piece sits on top of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "After",
+       "at": 0,
+       "gives": "POST",
+       "note": "post is a Latin word and prefix meaning after, as in post-war"
+      },
+      {
+       "words": "haul",
+       "at": 10,
+       "gives": "BAG",
+       "note": "a bag is the haul or catch taken, as by a shooting party"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Overhaul' has to be cut into two words, 'over' and 'haul'. No word defines the answer: like many Times clues of the 1930s, it gives only the construction."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "overhaul"
+    }
    }
   },
   {
@@ -1134,15 +1186,68 @@
    },
    "length": 7,
    "clue": {
-    "text": "A continent what, might chance is state of speechlessness.",
+    "text": "A continent by what might be chance is in a state of speechlessness.",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "APHASIA",
-   "annotationWithheld": {
-    "why": "The clue as held reads 'A continent what, might chance is state of speechlessness.': it is garbled. ASIA and HAP ('chance') supply the right letters, but HAP is not in order inside the answer and no word as held signals a rearrangement; 'what, might' has no job, and no page image exists.",
-    "clue": "A continent what, might chance is state of speechlessness.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a state of speechlessness",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 12,
+       "note": "by means beside, so the two pieces are brought together"
+      },
+      {
+       "text": "is in",
+       "at": 36,
+       "note": "is in means is inside, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A continent",
+       "at": 0,
+       "gives": "ASIA",
+       "note": "Asia is the largest continent"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "what might be",
+         "at": 15,
+         "note": "what might be suggests another possible form, so the letters take a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "chance",
+         "at": 29,
+         "gives": "HAP",
+         "note": "hap is an old word for chance or luck, as in mishap"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A whole continent may, by some accident, have been struck dumb.",
+     "walkthrough": "'Hap' is never printed: the solver must find the old word for luck first and then disturb it.",
+     "definitionFit": "It is the medical term for losing the power of speech, usually after damage to the brain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "chance"
+    }
    }
   },
   {
@@ -1154,15 +1259,38 @@
    },
    "length": 5,
    "clue": {
-    "text": "This helps a man to make great strides and rise above his fellows. D OF U A D E",
+    "text": "This helps a man to make great strides and rise above his fellows.",
     "enumeration": "5",
     "countFrom": "grid"
    },
    "solution": "STILT",
-   "annotationWithheld": {
-    "why": "The clue as held ends 'rise above his fellows. D OF U A D E': the stray letters 'D OF U A D E' are from the grid or a neighbouring column run into the clue, and no page image exists to read the printed clue from.",
-    "clue": "This helps a man to make great strides and rise above his fellows. D OF U A D E",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This helps a man to make great strides and rise above his fellows",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This helps a man to make great strides and rise above his fellows",
+       "at": 0,
+       "note": "take the strides and the rising literally: long steps, and a head higher than the crowd's"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some advantage lets an ambitious man get on in his career and outdo his colleagues.",
+     "walkthrough": "It sounds like advice on success. The strides are real steps and the rise is a matter of feet and inches, as for a circus performer.",
+     "definitionFit": "A pole with a foot-rest lifts the walker above everyone else and lengthens each step."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "strides"
+    }
    }
   },
   {

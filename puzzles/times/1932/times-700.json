@@ -64,7 +64,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -519,15 +520,51 @@
    },
    "length": 6,
    "clue": {
-    "text": "Remove the obstruction in the",
+    "text": "Remove the obstruction in the river.",
     "enumeration": "6",
     "countFrom": "grid"
    },
    "solution": "DELETE",
-   "annotationWithheld": {
-    "why": "The clue as held, 'Remove the obstruction in the', is cut short: the wordplay is LET (obstruction) in DEE, and the last word, the river or its name, is missing.",
-    "clue": "Remove the obstruction in the",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Remove",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in means inside, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the river",
+       "at": 26,
+       "gives": "DEE",
+       "note": "the Dee is the name of rivers in Scotland and in Wales"
+      },
+      {
+       "words": "the obstruction",
+       "at": 7,
+       "gives": "LET",
+       "note": "a let is an old word for a hindrance, as in 'without let or hindrance'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An engineer is ordered to clear a blockage from a waterway.",
+     "walkthrough": "'Remove the obstruction' is one command on the surface, but only the first word defines. 'Let' in this sense survives in the tennis call.",
+     "definitionFit": "To strike out a word or a file is to remove it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "obstruction"
+    }
    }
   },
   {

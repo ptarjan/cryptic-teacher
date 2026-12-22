@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -323,15 +324,35 @@
    },
    "length": 9,
    "clue": {
-    "text": "Slimy logs",
+    "text": "Slimy logs (anag.).",
     "enumeration": "9",
     "countFrom": "grid"
    },
    "solution": "SYLLOGISM",
-   "annotationWithheld": {
-    "why": "Held as 'Slimy logs (9)': the two words are the anagram fodder, but the clue as held has no anagram indicator and no definition; an '(anag.)' label seems to have been lost.",
-    "clue": "Slimy logs",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "anag. is short for anagram, the setter's plain label that these letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Slimy logs",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Early Times puzzles often printed just the letters and a label, with no definition at all."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -770,15 +791,35 @@
    },
    "length": 8,
    "clue": {
-    "text": "Natural impulse, pendant.",
+    "text": "Natural impulse.",
     "enumeration": "8",
     "countFrom": "grid"
    },
    "solution": "INSTINCT",
-   "annotationWithheld": {
-    "why": "Held as 'Natural impulse, pendant.': 'pendant' has no job for INSTINCT and looks like a stray word or the tail of lost words.",
-    "clue": "Natural impulse, pendant.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Natural impulse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Natural impulse",
+       "at": 0,
+       "note": "an inborn urge that nobody has to be taught, such as a bird's to build a nest"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight definition with no wordplay, common in the Times puzzles of the 1930s; the crossing letters do the rest.",
+     "definitionFit": "Behaviour that comes from inborn urges, not from learning, is a natural impulse."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -922,15 +963,57 @@
    },
    "length": 6,
    "clue": {
-    "text": "Take nothing work of the matcha drug to make it maker, springy.",
+    "text": "Take nothing from a drug to make it springy.",
     "enumeration": "6",
     "countFrom": "grid"
    },
    "solution": "VERNAL",
-   "annotationWithheld": {
-    "why": "Held as 'Take nothing work of the matcha drug to make it maker, springy.': the stray words 'work of the match' and 'maker' have run in from 20-down's clue, garbling 'from a drug'.",
-    "clue": "Take nothing work of the matcha drug to make it maker, springy.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "springy",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Take",
+       "at": 0,
+       "note": "take, as in subtraction, means that something is removed"
+      },
+      {
+       "text": "from",
+       "at": 13,
+       "note": "from marks the thing that suffers the loss in a subtraction"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a drug",
+       "at": 18,
+       "gives": "VERONAL",
+       "note": "Veronal was the trade name of barbital, a sleeping drug well known in the early twentieth century"
+      },
+      {
+       "words": "nothing",
+       "at": 5,
+       "gives": "O",
+       "note": "nothing is zero, written as the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told how to give a medicine more bounce without removing anything.",
+     "walkthrough": "'Take nothing' sounds like an order to leave the drug alone, but the nothing is a thing to be taken out. 'Springy' has nothing to do with bounce: it means of the season.",
+     "definitionFit": "The word means belonging to spring, as in the equinox in March, so the setter calls it 'spring-y'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "springy"
+    }
    }
   },
   {
