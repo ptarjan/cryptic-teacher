@@ -163,11 +163,11 @@ const LATE_SHARDS = 2;
 // The smoke job has built the index too, and its test ends well before the shards do: when it has, it runs
 // the scripts dealt to it here. Only the JavaScript ones: the job restores none of the stores the Python ones read
 // (clue index, answers, test facts), nor test_formula_math.js's passes. SMOKE_COST: the script seconds it has by then.
-const SMOKE_COST = 240;
+const SMOKE_COST = 71 + 4 * 28;
 const forSmoke = (f) => f.endsWith(".js") && f !== "tests/test_formula_math.js";
-// Script seconds the index build costs a shard, its waiting too: the shard's step times the six it runs at once,
-// less its scripts (run 51084161503: 115 on Arm shard 1, 272 on shard 0's x64, which ended last).
-const INDEX_COST = [272, 115];
+// Script seconds the index build costs a shard, its waiting too: the shard's step times four, less its scripts
+// (medians over the same five runs: 71 on the ten Arm shards, 131 on shard 0's x64).
+const INDEX_COST = [131, 71];
 
 // The scripts that drive a real Chrome (tools/mobile_browser.js). The Arm runners have none, so these
 // go to shard 0, the one tests.yml keeps on an x64 runner; its scripts take SLOW times as long, four at a time on either.
