@@ -10056,6 +10056,47 @@ def tele_title_under_quick(d, hit):
     return False
 
 
+#: NUMBERED_MISS (read-time only: no scan, solution or key reads it): tele_title_under_quick measures a title lying mid-list on the
+#: cached WHOLE-PAGE reads, which are coarse, so a miss there is no evidence the lists start at the title: the 12-22 census of 1950s Telegraph
+#: pages read before it (240 of the 364 lights "no reading laid a clue on it" with no line opening) found the window cut at the pinned title
+#: box's top (a clue line, 78-127 px under the heading) with the lists' first clues 270-600 px over it, the "numbered" window never offered
+#: (tele_title_under_quick False on 284 of 313 lights; tele_numbered_found finds the heading on the 5 of 6 pages whose strips over the
+#: box are cached). A clues-above page whose layout is not the title over its grid is offered that window as the last alternate, and first
+#: of them where its cached windows show the lists begin above them (window_first_opening). Kept only if it scores better (_read_best).
+MID_OPENING = re.compile(r"\W{0,2}(\d{1,2})(?!\d)")
+#: The title-over-grid windows (the layout whose title heads its grid: its lists are under the grid, not over the title).
+TITLE_OVER_KINDS = ("titleover", "titleheads", "titlequarters", "titlequartersheads")
+
+
+def window_first_opening(words):
+    """The number the leftmost clue column of one cached window opens on (`words`: (x0, y0, x1, y1, text)): the leftmost x where
+    OPEN_ROWS or more words open on a clue number within OPEN_ALIGN of it, their numbers not falling down the column
+    (column_start's own measure of a column); None where no column shows."""
+    opens = sorted((w[0], w[1], int(m.group(1))) for w in words for m in [MID_OPENING.match(str(w[4]))] if m)
+    for x, _, _ in opens:
+        col = sorted((y, n) for a, y, n in opens if 0 <= a - x <= OPEN_ALIGN)
+        if len(col) >= OPEN_ROWS and [n for _, n in col] == sorted(n for _, n in col):
+            return col[0][1]
+    return None
+
+
+def opens_mid_list(d, hit):
+    """Whether the page's cached windows (both readers', cached_windows) show a clue column and none of them opens it on clue 1 or 2:
+    no window read yet starts at the lists' head. False with no edition dir `d`, no number or no cached window."""
+    firsts = [n for _, words in cached_windows(d, hit) for n in [window_first_opening(words)] if n is not None]
+    return bool(firsts) and min(firsts) > 2
+
+
+def numbered_miss(verdict, d):
+    """Whether `verdict` of Gale Telegraph page `d` is a read, not complete, that left a light "no reading laid a clue on it" and not by
+    the title-over-grid layout, while its cached windows all open mid-list (opens_mid_list): the "numbered" window is the one it lacks."""
+    if d is None or not isinstance(verdict, dict) or verdict.get("complete") or verdict.get("refused") \
+            or verdict.get("number") is None or verdict.get("window") in TITLE_OVER_KINDS:
+        return False
+    return any(str(why).startswith("no reading laid a clue on it") for why in (verdict.get("blank") or {}).values()) \
+        and opens_mid_list(d, {"number": verdict["number"]})
+
+
 #: How far (px at SCAN_WIDTH) right of a title box's left edge clue counts are taken as standing in its column band (the cryptic's two
 #: clue columns, ~950 px).
 TELE_OVER_COLUMNS = 1100
@@ -24778,7 +24819,9 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
     # "no reading parses" with only "lead" tried; read ringed, 1942-11-02 lays 31 of 36).
     # LATTICE_FIRST: the lattice window leads when the page offered it (the located grid read no lattice, the lattice block near the title is
     # another box): the other windows are cut from that located box, and VLM_WINDOWS ends the loop before the last of them is reached.
-    alts[:] = sorted(alts, key=lambda a: alt_rank(a[0]))
+    # NUMBERED_MISS: the "numbered" window first of the alternates (after a lattice window) where the cached windows open mid-list.
+    mid_list = ("numbered", None) in alts and d is not None and opens_mid_list(d, hit)
+    alts[:] = sorted(alts, key=lambda a: -0.5 if mid_list and a[0] == "numbered" else alt_rank(a[0]))
     # UNDER_LATTICE_LAST: the lattice window is the last resort of its page, read once after the windows the layout and the paper's other
     # fixes offered (read ahead of "headleft" it spent the optional share and the window that lays 23 of 28 was never read, 1936-08-30;
     # read among them it stood behind the grown windows that spent it, 1931-02-01), kept only if it scores better.
@@ -27766,6 +27809,11 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     # The window on the heading over the cryptic's lists is read first of them, kept only if it reads better.
     if paper.clues_above and "titleBox" not in verdict and kind is None and alts is not None and tele_title_under_quick(d, hit):
         alts.insert(0, ("numbered", None))
+    # NUMBERED_MISS: the same window as the last alternate where that measure missed (it reads coarse page reads) and the layout is not
+    # the title over its grid (alt_rank puts it first where the cached windows open mid-list); its own heading search decides.
+    if paper.clues_above and "titleBox" not in verdict and kind is None and alts is not None \
+            and ("numbered", None) not in alts and ("titleheads", None) not in alts:
+        alts.append(("numbered", None))
     if kind == "latticegrid" and not paper.four:
         # LATTICE_GRID: the located grid read no lattice; the lattice block standing where locate_grid looks for the title's grid is it.
         held = lattice_near_title(img, hit["box"])
