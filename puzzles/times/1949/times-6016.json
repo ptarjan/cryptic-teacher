@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -30,14 +31,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "This is not the sailor's oil ROL. skin",
+    "text": "This is not the sailor's oilskin",
     "enumeration": "6"
    },
    "solution": "TARMAC",
-   "annotationWithheld": {
-    "why": "Clue held as 'This is not the sailor's oil ROL. skin': OCR has spliced 'ROL.' into 'oilskin' (TAR's MAC); the repair is more than three letters and no scan or reprint is available",
-    "clue": "This is not the sailor's oil ROL. skin",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is not the sailor's oilskin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This is not the sailor's oilskin",
+       "at": 0,
+       "note": "cut in two, the word sounds like a seaman's waterproof coat, but whole it is something quite different, found on roads"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor's waterproof is being mistaken for somebody else's.",
+     "walkthrough": "Take an informal word for a sailor and the British short word for a raincoat, then heed 'not': the result covers roads and runways, not seamen.",
+     "definitionFit": "The word looks like a seaman's raincoat, yet it names a road surface, so the clue rightly says it is no such garment."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "oilskin"
+    }
    }
   },
   {
@@ -53,10 +77,33 @@
     "enumeration": "8"
    },
    "solution": "THOROUGH",
-   "annotationWithheld": {
-    "why": "Clue held as 'Fare for road transport': THOROUGH + fare makes a road, but 'transport' has no job in any parse, so the clue as held looks garbled",
-    "clue": "Fare for road transport",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fare for road transport",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fare for road transport",
+       "at": 0,
+       "note": "ask what kind of fare belongs to the road: the word wanted goes in front of 'fare' to make a word for a public road"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A passenger pays for a journey by bus or taxi.",
+     "walkthrough": "'Fare' looks like the price of a ticket, but it is the second half of a longer word for a road, and the answer is the first half.",
+     "definitionFit": "Joined to 'fare', this adjective makes a word for a highway, so it describes the one fare that suits road traffic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Fare"
+    }
    }
   },
   {
@@ -153,9 +200,53 @@
     "enumeration": "8"
    },
    "solution": "STARCHES",
-   "annotationWithheld": {
-    "why": "Clue held as 'Chest a little obscured by a military decoration': STAR + CHES(t) gives the letters, but no clue word is left to define STARCHES",
-    "clue": "Chest a little obscured by a military decoration"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 24,
+       "note": "by means next to, so the two parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a military decoration",
+       "at": 27,
+       "gives": "STAR",
+       "note": "a star is a decoration for war service, as in the British campaign stars"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "a little obscured",
+         "at": 6,
+         "note": "if a little of something is obscured, a small part of it cannot be seen, so one letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Chest",
+         "at": 0
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A medal pinned to a uniform covers part of the wearer's chest.",
+     "walkthrough": "No word here defines the answer, as Times setters of the 1940s sometimes allowed: the wordplay has to do all the work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Chest"
+    }
    }
   },
   {
@@ -171,9 +262,30 @@
     "enumeration": "7"
    },
    "solution": "TINKLES",
-   "annotationWithheld": {
-    "why": "Clue held as 'Silk net (anag.)': the anagram gives TINKLES but the clue has no definition",
-    "clue": "Silk net (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 10,
+       "note": "the standard short form of anagram, telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Silk net",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "No word defines the answer: Times puzzles of the period sometimes printed only the letters to rearrange and the label."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -271,9 +383,34 @@
     "enumeration": "6"
    },
    "solution": "STERNE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Canonized sea-eagle': ST + ERNE gives the letters, but no clue word is left to define STERNE",
-    "clue": "Canonized sea-eagle"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Canonized",
+       "at": 0,
+       "gives": "ST",
+       "note": "a canonized person is a saint, abbreviated to St"
+      },
+      {
+       "words": "sea-eagle",
+       "at": 10,
+       "gives": "ERNE",
+       "note": "erne is an old name for the sea-eagle, common in crosswords"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird of prey has been declared holy by the Church.",
+     "walkthrough": "No word defines the answer, as Times puzzles of the period sometimes allowed. It is the surname of Laurence, the novelist who wrote Tristram Shandy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Canonized"
+    }
    }
   },
   {
@@ -448,14 +585,59 @@
    },
    "length": 5,
    "clue": {
-    "text": "The author of the Dunciad ends as a painter, or fient should it be a composer? on",
+    "text": "The author of the Dunciad ends as a painter, or should it be a composer?",
     "enumeration": "5"
    },
    "solution": "OPERA",
-   "annotationWithheld": {
-    "why": "Clue held as 'The author of the Dunciad ends as a painter, or fient should it be a composer? on': (P)OPE + RA is visible, but 'fient' and 'on' are OCR garble beyond a three-letter repair and no scan is available",
-    "clue": "The author of the Dunciad ends as a painter, or fient should it be a composer? on",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "or should it be a composer",
+      "at": 45,
+      "note": "the question points to what a composer produces, not to the person"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "ends as",
+         "at": 26,
+         "note": "how something ends is its closing part, so only the later letters are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The author of the Dunciad",
+         "at": 0,
+         "gives": "POPE",
+         "note": "Alexander Pope wrote the satirical poem The Dunciad"
+        },
+        {
+         "gives": "P"
+        }
+       ]
+      },
+      {
+       "words": "a painter",
+       "at": 34,
+       "gives": "RA",
+       "note": "RA is a Royal Academician, a member of Britain's Royal Academy of Arts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A satirical poet finishes his career in another art, painting or perhaps music.",
+     "walkthrough": "The closing question is a loose definition: a composer, more than a painter, is the one you would expect to find at the end of this work.",
+     "definitionFit": "A composer such as Verdi or Mozart is the artist responsible for a musical stage work of this kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ends"
+    }
    }
   },
   {
@@ -567,9 +749,30 @@
     "enumeration": "9"
    },
    "solution": "EDITORIAL",
-   "annotationWithheld": {
-    "why": "Clue held as 'A dire toil (anag.)': the anagram gives EDITORIAL but the clue has no definition",
-    "clue": "A dire toil (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "the standard short form of anagram, telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A dire toil",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "No word defines the answer: Times puzzles of the period sometimes printed only the letters to rearrange and the label."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -621,9 +824,50 @@
     "enumeration": "9"
    },
    "solution": "RESPONDED",
-   "annotationWithheld": {
-    "why": "Clue held as 'Broken reeds round still water': RES(POND)ED gives the letters, but no clue word is left to define RESPONDED",
-    "clue": "Broken reeds round still water"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 13,
+       "note": "round means on all sides of, so one part encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Broken",
+         "at": 0,
+         "note": "something broken is no longer in its proper order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "reeds",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "words": "still water",
+       "at": 19,
+       "gives": "POND",
+       "note": "a pond is a small body of water that does not flow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Snapped water plants grow at the edge of a calm pool.",
+     "walkthrough": "No word defines the answer, as Times puzzles of the period sometimes allowed: the whole clue is wordplay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Broken"
+    }
    }
   },
   {
@@ -675,14 +919,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "First he was buttered up, lining then nailed down",
+    "text": "First he was buttered up, then nailed down",
     "enumeration": "6"
    },
    "solution": "SISERA",
-   "annotationWithheld": {
-    "why": "Clue held as 'First he was buttered up, lining then nailed down': the cryptic definition of Sisera (given butter, then a tent-peg) reads without 'lining', which is OCR garble beyond a three-letter repair",
-    "clue": "First he was buttered up, lining then nailed down",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "First he was buttered up, then nailed down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "First he was buttered up, then nailed down",
+       "at": 0,
+       "note": "both phrases are meant literally: in the Bible a guest is served butter, then has a tent nail driven through his head"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is flattered first and then firmly committed to a deal.",
+     "walkthrough": "The story is in Judges, chapters 4 and 5: the Canaanite commander fled to Jael's tent, where she fed him and killed him as he slept.",
+     "definitionFit": "Jael brought this Canaanite general butter in a lordly dish, then hammered a tent peg through his temples."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "buttered"
+    }
    }
   },
   {
@@ -732,14 +999,57 @@
    },
    "length": 7,
    "clue": {
-    "text": "Spartan way with much unless HER, treasure",
+    "text": "Spartan way with much treasure",
     "enumeration": "7"
    },
    "solution": "AUSTERE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Spartan way with much unless HER, treasure': 'Spartan' defines AUSTERE, but 'much unless HER, treasure' is OCR garble and no scan is available",
-    "clue": "Spartan way with much unless HER, treasure",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spartan",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "way with",
+       "at": 8,
+       "note": "a way with something is a manner of handling it, here a fresh arrangement of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "much",
+         "at": 17,
+         "note": "much of a thing is most of it but not all, so one letter is left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "treasure",
+         "at": 22
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The people of ancient Sparta have their own manner of dealing with great riches.",
+     "walkthrough": "'Way' tempts you towards ST for street, but it belongs with 'with'. 'Much' is loose, as it does not say which letter goes: it is one R.",
+     "definitionFit": "Sparta was famed for its harsh, simple living, so its name became an adjective for anything severe and without luxury."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
    }
   },
   {
@@ -832,14 +1142,37 @@
    },
    "length": 9,
    "clue": {
-    "text": "They hope they will not ENCE have speaking parts in the con play",
+    "text": "They hope they will not have speaking parts in the play",
     "enumeration": "9"
    },
    "solution": "PROMPTERS",
-   "annotationWithheld": {
-    "why": "Clue held as 'They hope they will not ENCE have speaking parts in the con play': the cryptic definition of prompters reads without 'ENCE' and 'con', OCR garble beyond a three-letter repair",
-    "clue": "They hope they will not ENCE have speaking parts in the con play",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They hope they will not have speaking parts in the play",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They hope they will not have speaking parts in the play",
+       "at": 0,
+       "note": "these people sit out of sight with the script, and speak only if an actor forgets a line"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shy members of a cast hope to be given silent roles.",
+     "walkthrough": "They sound like nervous actors, but they are not in the cast at all: if they have to speak, something has gone wrong on stage.",
+     "definitionFit": "Theatre staff who feed forgotten lines to actors would like a performance in which nobody needs their help."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "parts"
+    }
    }
   },
   {
@@ -892,14 +1225,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Hollywood is honoured to receive him, at receive him",
+    "text": "Hollywood is honoured to receive him",
     "enumeration": "5"
    },
    "solution": "OSCAR",
-   "annotationWithheld": {
-    "why": "Clue held as 'Hollywood is honoured to receive him, at receive him': the cryptic definition is the first part; ', at receive him' is a garbled repeat the clue cannot use",
-    "clue": "Hollywood is honoured to receive him, at receive him",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hollywood is honoured to receive him",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hollywood is honoured to receive him",
+       "at": 0,
+       "note": "to receive can mean to be given a prize, and this 'him' is a gold statuette with a man's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The film world is flattered to welcome a distinguished visitor.",
+     "walkthrough": "'Receive' suggests greeting a guest, but here it means being handed an award.",
+     "definitionFit": "The Academy Award statuette is known by a man's first name, and winning one is the film industry's top honour."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "receive"
+    }
    }
   },
   {
