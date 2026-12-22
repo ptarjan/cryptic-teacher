@@ -8386,7 +8386,8 @@ RULE_MARK = re.compile(r"^\s*\[\s*(?=\d{1,2}\s+[A-Z])")
 PROSE_WINDOWS = True
 
 
-def column_text(cols):
+def text_columns(cols):
+    """The columns column_text reads, in the print's column order: a page's prose left out, a rule's mark off a number."""
     if PROSE_WINDOWS and len(cols) > 1:
         clue = [c for c in cols if not vlm.prose([c])]
         cols = clue or cols
@@ -8394,8 +8395,45 @@ def column_text(cols):
         # The four columns under a 1936-40 Times grid: a rule between two reads as "[" before a number, glueing that clue
         # to the one over it in the list (1939-12-28's 16 across).
         cols = [[line[:4] + (RULE_MARK.sub("", line[4]),) for line in col] for col in cols]
-    cols = quarter_reading_order(cols)
-    return "\n".join(line[4] for col in cols for line in col)
+    return cols
+
+
+def column_text(cols):
+    return "\n".join(line[4] for col in quarter_reading_order(text_columns(cols)) for line in col)
+
+
+#: FINDER_HEADINGS (read-time, the close-ups' line finders, on pages quarter_reading_order reorders): the finders walk the columns
+#: as the page prints them (a band needs a column's own width), so each line's list, which column_text takes from the reading
+#: order, was lost on them: ocr_retry.clue_lines carries a heading on down the columns, so a first column under no heading of its
+#: own (the headings set across the first two, or cut away) held no light, and a second column's ACROSS lines under the first's
+#: DOWN heading read as DOWN. The light was noted "no reader line" or "no band for this light" though the readers' text, which
+#: the parse reads, held its line under its heading.
+def finder_columns(cols):
+    """`cols` (one reader's, as the page prints them) with a zero-size heading line put wherever walking them would give a line
+    another list than quarter_reading_order does; `cols` itself where that order is the print's own."""
+    read = text_columns(cols)
+    order = quarter_reading_order(read)
+    if order is read:
+        return cols
+    way, of = ocr_retry.lost_across(order), {}
+    for col in order:
+        for line in col:
+            way = (printed_heading(line[4]) or way or "").lower() or None
+            of[tuple(line[:4])] = way
+    seen, out = None, []
+    for col in cols:
+        marked = []
+        for line in col:
+            heading = ocr_retry.HEADING_START.match(line[4])
+            want = of.get(tuple(line[:4]))
+            if heading:
+                seen = heading.group(1).lower()
+            elif want and want != seen:
+                marked.append((line[0], line[0], line[2], line[2], want.upper()))
+                seen = want
+            marked.append(line)
+        out.append(marked)
+    return out
 
 
 #: The share of the scanned grid's lights that clues must lie on, each by its
@@ -18351,6 +18389,7 @@ def garbled_lines(img, cols, laid, blank, lengths, printed, ask=False, notes=Non
         for lid in mine:
             note(lid, gate)
         return laid, blank, set()
+    cols = {reader: finder_columns(columns) for reader, columns in cols.items()}  # FINDER_HEADINGS
     # BAND_ASK: a light no reading laid is read from the band of the lines a reader holds for it, tiled between its neighbours'; one
     # whose lines no reader holds so is no band, and a page with such a blank is not asked (it could not be made whole).
     own = {lid: band_readers(cols, lid, lengths, two=True) for lid in todo if not garbled_blank(blank[lid])}
@@ -18445,6 +18484,22 @@ def closeup_unasked(row):
             continue
         why = v.get("lostWhy") or {}
         if any(str((why.get(lid) or {}).get("close-up") or "").startswith(UNASKED_NOTE) for lid in v.get("blank") or {}):
+            return True
+    return False
+
+
+#: the close-up notes of a light whose line or band the finders did not see (FINDER_HEADINGS' reread)
+UNFOUND_NOTES = ("no reader line", "page not asked: no band for this light", "page not asked: another light has no band")
+
+
+def finder_blind(row):
+    """Whether ledger `row` has an unfiled verdict, read from a window quarter_reading_order reorders (TITLE_QUARTERS_KINDS), with
+    few enough blanks to ask and one whose close-up note says no line or band was found (FINDER_HEADINGS)."""
+    for v in (row or {}).get("verdicts") or ():
+        if v.get("number") is None or v.get("refused") or not v.get("unfiled") or v.get("window") not in TITLE_QUARTERS_KINDS:
+            continue
+        blank, why = v.get("blank") or {}, v.get("lostWhy") or {}
+        if len(blank) <= LOST_LINE_MOST and any((why.get(lid) or {}).get("close-up") in UNFOUND_NOTES for lid in blank):
             return True
     return False
 
