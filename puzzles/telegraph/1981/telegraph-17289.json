@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1225,14 +1226,44 @@
    },
    "length": 4,
    "clue": {
-    "text": "Hungry girl is briefly name less",
+    "text": "Hungry girl is briefly name-less",
     "enumeration": "4"
    },
    "solution": "ANON",
-   "annotationWithheld": {
-    "why": "Clue held as 'Hungry girl is briefly name less': 'briefly name less' gives ANON for anonymous, but 'Hungry girl' has no reading that gives letters or a definition; looks garbled in OCR",
-    "clue": "Hungry girl is briefly name less",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "briefly name-less",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "girl",
+       "at": 7,
+       "gives": "ANN",
+       "note": "Ann is a girl's name; if she is hungry, there is nothing in Ann"
+      },
+      {
+       "words": "Hungry",
+       "at": 0,
+       "gives": "O",
+       "note": "a hungry person's stomach is empty: it holds nothing, a nought"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unfed girl goes without a name for a little while.",
+     "walkthrough": "'Hungry' does two things in one idea: an empty stomach is a nought, and it is inside her. 'Briefly' asks for a shortened form.",
+     "definitionFit": "It is the short form of anonymous, printed under a poem whose author is unknown."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "briefly"
+    }
    }
   },
   {

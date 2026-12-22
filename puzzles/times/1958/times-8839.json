@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -335,10 +336,30 @@
     "enumeration": "7"
    },
    "solution": "SINCERE",
-   "annotationWithheld": {
-    "why": "Genuine (7): a one-word clue as held, seemingly cut short in the OCR; no wordplay is present",
-    "clue": "Genuine",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Genuine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Genuine",
+       "at": 0,
+       "note": "a plain one-word description with no trick in it: think of feelings that are truly meant"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight synonym clue, which The Times still printed in the 1950s; the crossing letters choose between the candidates.",
+     "definitionFit": "Someone whose feelings are real and not put on is described by either word."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -648,9 +669,57 @@
     "enumeration": "4"
    },
    "solution": "EXON",
-   "annotationWithheld": {
-    "why": "Old Noah comes back getting a kiss on the way (4): NOE (old spelling of Noah) round X reversed gives EXON, but no clue word is left to define it",
-    "clue": "Old Noah comes back getting a kiss on the way"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "getting",
+       "at": 20,
+       "note": "getting here means receiving, so one piece takes another inside it"
+      },
+      {
+       "text": "on the way",
+       "at": 35,
+       "note": "on the way says this is picked up part of the way along, not at either end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "comes back",
+         "at": 9,
+         "note": "coming back is a return journey, so the assembled letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Old Noah",
+         "at": 0,
+         "gives": "NOE",
+         "note": "Noe is an older spelling of Noah, found in early English Bibles"
+        }
+       ]
+      },
+      {
+       "words": "a kiss",
+       "at": 28,
+       "gives": "X",
+       "note": "X is the sign for a kiss at the end of a letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The aged patriarch returns home and is kissed during the journey.",
+     "walkthrough": "Nothing in the clue defines the answer: it is an officer of the Yeomen of the Guard, the British monarch's ceremonial bodyguard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Old"
+    }
    }
   },
   {
