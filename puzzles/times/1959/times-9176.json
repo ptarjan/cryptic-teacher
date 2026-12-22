@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -690,14 +691,54 @@
    },
    "length": 8,
    "clue": {
-    "text": "Railway. sorting office in a panic",
+    "text": "Railway sorting office in a panic",
     "enumeration": "8"
    },
    "solution": "PARSONIC",
-   "annotationWithheld": {
-    "why": "Railway. sorting office in a panic (8): R + SO inside PANIC gives PARSONIC, but no clue word is left to define it (sense 'clerical'); the definition seems lost in OCR",
-    "clue": "Railway. sorting office in a panic",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in a",
+       "at": 23,
+       "note": "in tells you that some pieces go within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "panic",
+       "at": 28,
+       "gives": "PANIC"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Railway",
+         "at": 0,
+         "gives": "R",
+         "note": "R is an abbreviation for railway, as in BR for British Railways"
+        },
+        {
+         "words": "sorting office",
+         "at": 8,
+         "gives": "SO",
+         "note": "SO is an abbreviation for sorting office, where mail is sorted"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Staff handling the mail at a railway depot are in a frenzy.",
+     "walkthrough": "The clue gives only the wordplay; no word in it defines the answer, which means 'like a clergyman'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sorting"
+    }
    }
   },
   {

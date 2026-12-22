@@ -79,7 +79,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -516,14 +517,82 @@
    },
    "length": 7,
    "clue": {
-    "text": "Sculptor seen in The lea mis Queen, rustic inn in J westerly parts of Bicester ten",
+    "text": "Sculptor seen in The Queen, rustic inn in westerly parts of Bicester",
     "enumeration": "7"
    },
    "solution": "BERNINI",
-   "annotationWithheld": {
-    "why": "The clue is held as 'Sculptor seen in The lea mis Queen, rustic inn in J westerly parts of Bicester ten': stray text from another column is mixed in, and the printed wording is not recoverable without the page.",
-    "clue": "Sculptor seen in The lea mis Queen, rustic inn in J westerly parts of Bicester ten",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sculptor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 39,
+       "pick": 2,
+       "note": "in tells you that some pieces go within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "westerly parts of",
+         "at": 42,
+         "note": "west is on the left of a map, so take the letters at the left-hand end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Bicester",
+         "at": 60
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "The Queen",
+         "at": 17,
+         "gives": "ER",
+         "note": "ER stands for Elizabeth Regina, the queen when the puzzle appeared"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "rustic",
+           "at": 28,
+           "note": "rustic can mean rough or crude, so the letters are roughly put together"
+          }
+         ],
+         "parts": [
+          {
+           "words": "inn",
+           "at": 35
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist is spotted in a country pub on the west side of an Oxfordshire town.",
+     "walkthrough": "'The Queen' looks like a pub name, but it is the monarch's initials. Bicester is a town in Oxfordshire.",
+     "definitionFit": "Gian Lorenzo was the great Baroque artist in marble who worked in Rome."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rustic"
+    }
    }
   },
   {

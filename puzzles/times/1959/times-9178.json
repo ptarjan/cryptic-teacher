@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -680,9 +681,30 @@
     "enumeration": "8"
    },
    "solution": "ADJOURNS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Sound jar (anag.)': the anagram of SOUND JAR gives ADJOURNS but no word defines it",
-    "clue": "Sound jar (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "this is the usual short form of 'anagram', telling you openly to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sound jar",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue gives only the letters and the label; no word in it defines the answer, which means 'breaks off a meeting until later'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1038,10 +1060,52 @@
     "enumeration": "6"
    },
    "solution": "SIMIAN",
-   "annotationWithheld": {
-    "why": "Clue held as 'It's wrong about the wrong object': SIN round MIA (AIM rearranged) gives the letters, but no word is left to define an ape-like answer; the first word may be misread",
-    "clue": "It's wrong about the wrong object",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 11,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It's wrong",
+       "at": 0,
+       "gives": "SIN",
+       "note": "a sin is a wrong act"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "the wrong",
+         "at": 17,
+         "note": "wrong suggests that the letters are not in their proper order and need rearranging"
+        }
+       ],
+       "parts": [
+        {
+         "words": "object",
+         "at": 27,
+         "gives": "AIM",
+         "note": "an object in the sense of a purpose is an aim"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone complains that a mistake has been made over which item was meant.",
+     "walkthrough": "The clue gives only the wordplay; no word in it defines the answer, which means 'like an ape'. 'object' is a goal, not a thing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "object"
+    }
    }
   },
   {
