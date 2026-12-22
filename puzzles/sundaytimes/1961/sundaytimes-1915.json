@@ -109,11 +109,22 @@
     "answer": "ERATO",
     "sure": 97,
     "flag": false
+   },
+   "4-down": {
+    "answer": "OUTFLOW",
+    "sure": 93,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "LOCALELECTIONS",
+    "sure": 97,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -277,14 +288,31 @@
    },
    "length": 7,
    "clue": {
-    "text": "Leak, apparently more than just a",
+    "text": "Leak, apparently more than just a trickle.",
     "enumeration": "7"
    },
    "solution": "OUTFLOW",
-   "annotationWithheld": {
-    "why": "Held as 'Leak, apparently more than just a': the last word or words, which carry the wordplay, are cut off.",
-    "clue": "Leak, apparently more than just a",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leak",
+      "at": 0,
+      "meaning": "a leak is an escape of liquid from where it should be"
+     },
+     {
+      "text": "apparently more than just a trickle",
+      "at": 6,
+      "meaning": "a trickle is a feeble stream, and this is liquid leaving in a fuller one"
+     }
+    ],
+    "explanation": {
+     "surface": "A drip from the plumbing turns out to be worse than it first seemed.",
+     "walkthrough": "The second half can also be taken as a verb, to run faster than something else does, which is why it says 'apparently'.",
+     "definitionFit": "Both describe liquid escaping: a leak lets it out, and a stream stronger than a trickle is a discharge."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -601,7 +629,7 @@
    },
    "length": 14,
    "clue": {
-    "text": "Presumably they are held nightly crawlers.",
+    "text": "Presumably they are held nightly by pub-crawlers.",
     "enumeration": "5,9",
     "separators": [
      {
@@ -611,10 +639,33 @@
     ]
    },
    "solution": "LOCALELECTIONS",
-   "annotationWithheld": {
-    "why": "Held as 'Presumably they are held nightly crawlers': words are missing before 'crawlers' (perhaps 'by pub'), and the pun on a local as a pub depends on them.",
-    "clue": "Presumably they are held nightly crawlers.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Presumably they are held nightly by pub-crawlers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Presumably they are held nightly by pub-crawlers",
+       "at": 0,
+       "note": "the regular neighbourhood pub has an everyday British name, and drinkers going from one to the next must keep choosing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Heavy drinkers hold some regular event every evening.",
+     "walkthrough": "In Britain 'the local' is the nearby pub. The real events are votes for a town or county council.",
+     "definitionFit": "Council votes are held in a district; pub-crawlers hold theirs each night, choosing which neighbourhood bar to visit."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "held"
+    }
    }
   },
   {
@@ -1164,7 +1215,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "There's a promise of some rhino be more yonder !",
+    "text": "There's a promise of some rhino here — could be more yonder!",
     "enumeration": "5-5",
     "separators": [
      {
@@ -1174,10 +1225,39 @@
     ]
    },
    "solution": "MONEYORDER",
-   "annotationWithheld": {
-    "why": "Held as 'There's a promise of some rhino be more yonder !': 'more yonder' is an anagram of the answer, but the word or words before 'be' that signal it are missing.",
-    "clue": "There's a promise of some rhino be more yonder !",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There's a promise of some rhino here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could be",
+       "at": 39,
+       "note": "this says the letters might take another form, so they are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "more yonder",
+       "at": 48
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A safari guide thinks there may be rhinoceroses here, and others further off.",
+     "walkthrough": "'Rhino' is old British slang for cash, so no animal is involved.",
+     "definitionFit": "Rhino is cash, and this document from a post office promises to pay a stated sum of it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rhino"
+    }
    }
   },
   {

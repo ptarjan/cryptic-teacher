@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -979,10 +980,41 @@
     "enumeration": "5"
    },
    "solution": "LOUSE",
-   "annotationWithheld": {
-    "why": "'Toulouse might out with it' holds the answer inside Toulouse, but neither a hiding indicator nor a definition can be told apart; the clue looks garbled",
-    "clue": "Toulouse might out with it",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "might",
+       "at": 9,
+       "note": "this says the letters could be made up another way, so they are rearranged"
+      },
+      {
+       "text": "with it",
+       "at": 19,
+       "note": "'it' stands for the word to be found, which is added to the other word to complete the set of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Toulouse",
+       "at": 0
+      },
+      {
+       "words": "out",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A French city could be about to come out with something.",
+     "walkthrough": "No word defines the answer, a small parasitic insect. 'It' is the answer itself: put it with 'out' and the letters make the city."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {
