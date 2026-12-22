@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -96,14 +97,32 @@
    },
    "length": 8,
    "clue": {
-    "text": "Available space is ed for function",
+    "text": "Available space is provided for function",
     "enumeration": "8"
    },
    "solution": "CAPACITY",
-   "annotationWithheld": {
-    "why": "Clue as held reads 'Available space is ed for function': 'ed' is an OCR fragment of a lost word, and no scan or reprint restores it.",
-    "clue": "Available space is ed for function",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Available space",
+      "at": 0,
+      "meaning": "the amount that a container or room is able to hold"
+     },
+     {
+      "text": "function",
+      "at": 32,
+      "meaning": "the position or part in which someone acts, as in 'acting in an official ...'"
+     }
+    ],
+    "explanation": {
+     "surface": "A venue has room to hold a party or reception.",
+     "walkthrough": "'Function' looks like a party needing a room; here it is the job or position someone holds.",
+     "definitionFit": "It is both the amount a place can hold and the role in which a person acts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "function"
+    }
    }
   },
   {
@@ -262,7 +281,7 @@
    },
    "length": 14,
    "clue": {
-    "text": "ing before too long",
+    "text": "Does often say he's moving before too long",
     "enumeration": "3,2,5,4",
     "separators": [
      {
@@ -280,10 +299,40 @@
     ]
    },
    "solution": "ONEOFTHESEDAYS",
-   "annotationWithheld": {
-    "why": "Clue as held reads 'ing before too long': the opening word is cut to the OCR fragment 'ing', and no scan or reprint restores it.",
-    "clue": "ing before too long",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "before too long",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "moving",
+       "at": 20,
+       "note": "moving means changing position, so the letters shift into new places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Does often say he's",
+       "at": 0,
+       "gives": "DOESOFTENSAYHE",
+       "note": "the letters of these words, leaving out the final 's, which is short for is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man keeps announcing that he will soon be leaving his home.",
+     "walkthrough": "The 's after 'he' is no part of the letters to rearrange: it is short for 'is'.",
+     "definitionFit": "It is an idiom for some unspecified time in the near future."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "moving"
+    }
    }
   },
   {
@@ -513,10 +562,56 @@
     "enumeration": "9"
    },
    "solution": "PARTRIDGE",
-   "annotationWithheld": {
-    "why": "Clue as held reads 'Some drive out good flyer': PART + RID + G accounts for PARTRIDG, and no word gives the final E, so a word appears lost in OCR.",
-    "clue": "Some drive out good flyer",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flyer",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Some",
+       "at": 0,
+       "gives": "PART",
+       "note": "some of a thing is a part of it"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 11,
+         "note": "out means on the outside, so one piece is placed round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "drive",
+         "at": 5,
+         "gives": "RIDE",
+         "note": "to drive, like to ride, is to travel by controlling a vehicle"
+        },
+        {
+         "words": "good",
+         "at": 15,
+         "gives": "G"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain people chase away a skilled pilot.",
+     "walkthrough": "'Drive out' reads as one phrase, to expel, but 'out' tells you where 'drive' goes: outside.",
+     "definitionFit": "It is a plump game bird, so a creature that can take to the air."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flyer"
+    }
    }
   },
   {

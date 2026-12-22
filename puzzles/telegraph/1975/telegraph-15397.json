@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -30,14 +31,72 @@
    },
    "length": 6,
    "clue": {
-    "text": "Given no lead, in dramatic part, get the bird",
+    "text": "Given no lead, I, in dramatic part, get the bird",
     "enumeration": "6"
    },
    "solution": "ORIOLE",
-   "annotationWithheld": {
-    "why": "Given no lead, in dramatic part, get the bird (6): ROLE (dramatic part) gives R?OLE but no reading of 'Given no lead' supplies both the leading O and the inner I; the clue as held looks garbled",
-    "clue": "Given no lead, in dramatic part, get the bird",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the bird",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Given",
+       "at": 0,
+       "note": "given means supplied with, so this piece is added to the rest"
+      },
+      {
+       "text": "lead",
+       "at": 9,
+       "note": "a lead is the front position, so this piece goes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "no",
+       "at": 6,
+       "gives": "O",
+       "note": "no can mean zero, written as the letter shaped like a nought"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 18,
+         "note": "in shows that one piece sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dramatic part",
+         "at": 21,
+         "gives": "ROLE",
+         "note": "a role is a part played by an actor"
+        },
+        {
+         "words": "I",
+         "at": 15
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor denied the starring part is booed by the audience.",
+     "walkthrough": "To 'get the bird' is British theatre slang for being hissed or booed off stage; here the bird is a real one.",
+     "definitionFit": "This is a songbird, the golden kind having bright yellow and black plumage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bird"
+    }
    }
   },
   {

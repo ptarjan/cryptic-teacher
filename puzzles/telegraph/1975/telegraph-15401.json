@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1348,10 +1349,34 @@
     "enumeration": "4"
    },
    "solution": "LAMP",
-   "annotationWithheld": {
-    "why": "Clue held as '1000 watt, 20 volt, light globe?' (4): no parse of these words gives the letters; the OCR has likely garbled the numbers and no reprint was found",
-    "clue": "1000 watt, 20 volt, light globe?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "light globe?",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "L AMP",
+     "parts": [
+      {
+       "words": "1000 watt, 20 volt",
+       "at": 0,
+       "note": "watts divided by volts give the current: fifty, L in Roman numerals, of the unit of current"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An electrical shopper reads out the rating of a bulb.",
+     "walkthrough": "Do the sum: current is power divided by voltage, so 1000 over 20 is 50. Then write the number as a Roman numeral.",
+     "definitionFit": "A glass bulb that gives light is a common household example of one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "1000"
+    }
    }
   },
   {

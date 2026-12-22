@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -164,9 +165,9 @@
    },
    "solution": "RINGFENCE",
    "annotationWithheld": {
-    "why": "Held as 'Enclosed in ornamental fence to keep separate': 'to keep separate' defines RING-FENCE, but 'Enclosed in ornamental' gives no RING by any sound step (only 'fence' gives FENCE), so the first words look misprinted; no scan or reprint was found.",
+    "why": "Scan checked: the page prints exactly 'Enclosed in ornamental fence to keep separate (4-5)'. 'fence' gives FENCE and 'to keep separate' defines the answer, but 'Enclosed in ornamental' gives no RING by any sound step.",
     "clue": "Enclosed in ornamental fence to keep separate",
-    "recheck": "the page scan is now shown"
+    "answer": "RINGFENCE"
    }
   },
   {
@@ -1205,14 +1206,71 @@
    },
    "length": 7,
    "clue": {
-    "text": "Feared past editor ing head off reporter",
+    "text": "Feared past editor chewing head off reporter",
     "enumeration": "7"
    },
    "solution": "DREADED",
-   "annotationWithheld": {
-    "why": "Held as 'Feared past editor ing head off reporter': the word before 'ing' is cut short. It should say that DEAD ED (past editor) holds R (head of reporter), but the container word is missing and no scan or reprint was found to supply it.",
-    "clue": "Feared past editor ing head off reporter",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feared",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "chewing",
+         "at": 19,
+         "note": "something being chewed is inside the mouth, so one piece is taken inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "past",
+         "at": 7,
+         "gives": "DEAD",
+         "note": "past can mean dead, over and done with"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "head off",
+           "at": 27,
+           "note": "the head of a word is its opening letter, bitten off here for use on its own"
+          }
+         ],
+         "parts": [
+          {
+           "words": "reporter",
+           "at": 36
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "editor",
+       "at": 12,
+       "gives": "ED"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Staff were terrified of a former editor who savaged journalists.",
+     "walkthrough": "'Past editor' looks like one person, a former boss, but it is two separate pieces. 'Head off reporter' keeps the head that comes off, not what is left.",
+     "definitionFit": "To have been in great fear of something is to have viewed it with terror."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "past"
+    }
    }
   },
   {
