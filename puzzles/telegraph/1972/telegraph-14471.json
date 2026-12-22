@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -78,14 +79,33 @@
    },
    "length": 4,
    "clue": {
-    "text": "French 1700 exhibit that we have acquired, apparently",
+    "text": "French zoo exhibit that we have acquired, apparently",
     "enumeration": "4"
    },
    "solution": "OURS",
-   "annotationWithheld": {
-    "why": "Clue as held: 'French 1700 exhibit that we have acquired, apparently'. '1700' cannot be read as any word (the French for bear is the likely sense) and the OCR repair needs more than three letters changed; no scan.",
-    "clue": "French 1700 exhibit that we have acquired, apparently",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French zoo exhibit",
+      "at": 0,
+      "meaning": "the French word for a bear, an animal kept in zoos"
+     },
+     {
+      "text": "that we have acquired, apparently",
+      "at": 19,
+      "meaning": "a possessive for something belonging to you and me"
+     }
+    ],
+    "explanation": {
+     "surface": "A zoo in France has parted with one of its animals to us.",
+     "walkthrough": "The clue reads as one purchase; cut it after 'exhibit'. 'French' tells you to put the animal's name into that language.",
+     "definitionFit": "A bear in Paris is an ours, and anything we have acquired belongs to us."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "exhibit"
+    }
    }
   },
   {

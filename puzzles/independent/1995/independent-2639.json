@@ -51,7 +51,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1116,14 +1117,65 @@
    },
    "length": 6,
    "clue": {
-    "text": "Empty attempt to limit cut",
+    "text": "Empty attempt to limit cut makes one irritable",
     "enumeration": "6"
    },
    "solution": "TETCHY",
-   "annotationWithheld": {
-    "why": "'Empty attempt to limit cut (6)': T(r)Y round ETCH (cut) uses every word and gives TETCHY, but no word is left to define it (irritable); the clue seems to have lost its definition and there is no scan to read.",
-    "clue": "Empty attempt to limit cut",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "irritable",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to limit",
+       "at": 14,
+       "note": "to limit is to set bounds on both sides, so one piece encloses the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Empty",
+         "at": 0,
+         "note": "to empty something is to take out its contents, so the inside goes and the outer letters stay"
+        }
+       ],
+       "parts": [
+        {
+         "words": "attempt",
+         "at": 6,
+         "gives": "TRY",
+         "note": "a try is an attempt"
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      },
+      {
+       "words": "cut",
+       "at": 23,
+       "gives": "ETCH",
+       "note": "to etch is to cut a design into metal or glass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hollow effort to restrict spending cuts puts someone in a bad mood.",
+     "walkthrough": "'Cut' reads as a noun, a reduction in spending; it is a verb, what an engraver does with acid.",
+     "definitionFit": "Someone easily annoyed and quick to snap could be described by either word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
    }
   },
   {

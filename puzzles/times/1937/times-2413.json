@@ -81,7 +81,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -566,14 +567,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Hi, sir, what are of taste",
+    "text": "Hi, sir, what are you?",
     "enumeration": "5"
    },
    "solution": "IRISH",
-   "annotationWithheld": {
-    "why": "Held as 'Hi, sir, what are of taste': 'Hi, sir' is an anagram of the answer, but 'what are of taste' is garbled by the scan and the words that define the answer or signal the anagram cannot be recovered from it.",
-    "clue": "Hi, sir, what are of taste",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what are you?",
+      "at": 9,
+      "note": "a question about someone's nationality, for which the entry is one possible reply"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Hi, sir",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody hails a stranger and rudely asks what he is.",
+     "walkthrough": "The question is one of nationality, and the greeting contains the reply. The clue prints no signal that letters are to be mixed, which was common in 1930s Times puzzles.",
+     "definitionFit": "A person from Dublin might give this nationality in reply to the question."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "what"
+    }
    }
   },
   {
@@ -1323,14 +1347,34 @@
    },
    "length": 8,
    "clue": {
-    "text": "Halt, Grey (anag fruitful.)",
+    "text": "Halt, Grey (anag.)",
     "enumeration": "8"
    },
    "solution": "LETHARGY",
-   "annotationWithheld": {
-    "why": "Held as 'Halt, Grey (anag fruitful.)': HALT GREY is an anagram of the answer, but the stray word 'fruitful' inside the label is garble with no job in the clue, and no scan is available to show what the page prints.",
-    "clue": "Halt, Grey (anag fruitful.)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "the usual short form of anagram, telling you outright to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Halt, Grey",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Nothing defines the answer, which means sluggishness: 1930s Times puzzles often gave only the letters and the label."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]

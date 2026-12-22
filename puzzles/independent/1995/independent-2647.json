@@ -53,7 +53,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1510,15 +1511,62 @@
    },
    "length": 5,
    "clue": {
-    "text": "For right-wing extremist, cultural problem's left be-",
+    "text": "For right-wing extremist, cultural problem's left behind in France",
     "enumeration": "5",
     "countFrom": "grid"
    },
    "solution": "ULTRA",
-   "annotationWithheld": {
-    "why": "For right-wing extremist, cultural problem's left be- (5): the clue as held stops mid-word at 'be-', so the rest of the wordplay (perhaps 'behind' and something more) is missing, and there is no scan to supply it",
-    "clue": "For right-wing extremist, cultural problem's left be-",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "right-wing extremist",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "problem's",
+       "at": 35,
+       "note": "a problem is something in a muddle that needs working out, so letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "left",
+         "at": 45,
+         "note": "left here means departed, so some letters have gone from the word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cultural",
+         "at": 26
+        },
+        {
+         "words": "behind in France",
+         "at": 50,
+         "gives": "CUL",
+         "note": "a French word for the backside, the behind"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A far-right figure is blamed for a cultural difficulty that France has abandoned.",
+     "walkthrough": "'Left behind' wants to be read as one phrase; split it, and the behind is a bottom, named in French.",
+     "definitionFit": "Someone whose political views go beyond the normal limits, especially a hardliner on the right."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "behind"
+    }
    }
   },
   {
