@@ -3363,11 +3363,7 @@ def reuse_verdict(i):
 def rematched(key):
     """The stored entry's candidates matched against a lexicon that moved since
     the entry was made, None when it did not."""
-    return matched_entry(_PAGES[5][key])
-
-
-def matched_entry(entry):
-    """rematched() of one stored entry."""
+    entry = _PAGES[5][key]
     return None if entry[4] == indicator_lexicon_hash() else indicator_found(entry[3])
 
 
@@ -3382,6 +3378,7 @@ def match_ahead(stored):
     if not keys:
         return
     indicator_found([])  # the lexicon, read once, before the fork
+    _clue_matches.cache_clear()
     global _TO_MATCH
     _TO_MATCH = stored
     _MATCHED.update(zip(keys, parallel.pmap(_matched_key, keys, chunksize=256)))
@@ -3392,7 +3389,22 @@ _TO_MATCH = None
 
 
 def _matched_key(key):
-    return matched_entry(_TO_MATCH[key])
+    """indicator_found() of the entry's candidates. What a clue's indicators match does not hang on the clue, and
+    most clues share theirs with others ("about", a container), so it is asked once of each set of them."""
+    found = {}
+    for ours, depth, day, pid, eid, inds in _TO_MATCH[key][3]:
+        for at, exact in _clue_matches(tuple((i.get("text"), i.get("for")) for i in inds)):
+            rank = (ours, exact, depth, day)
+            if at not in found or found[at][0] < rank:
+                found[at] = (rank, pid, eid)
+    return found
+
+
+@functools.cache
+def _clue_matches(indicators):
+    """((type, key), exact) of each key that a clue with these (text, for) indicators matches."""
+    alone = [(0, 0, 0, 0, 0, [{"text": text, "for": what} for text, what in indicators])]
+    return tuple((at, rank[1]) for at, (rank, _, _) in indicator_found(alone).items())
 
 
 def reused_from_store(i, key, again):
