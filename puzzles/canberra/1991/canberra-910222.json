@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1085,14 +1086,62 @@
    },
    "length": 7,
    "clue": {
-    "text": "Dramatist gets earned on back thus",
+    "text": "Dramatist gets carried on back thus",
     "enumeration": "7"
    },
    "solution": "OSBORNE",
-   "annotationWithheld": {
-    "why": "'Dramatist gets earned on back thus' as held: 'thus' back gives OS, but 'earned' does not give BORNE, and the true word is not recoverable from the OCR",
-    "clue": "Dramatist gets earned on back thus",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dramatist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 23,
+       "note": "on places one part next to another in the finished word"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 26,
+         "note": "back tells you to read a word from its end to its start"
+        }
+       ],
+       "parts": [
+        {
+         "words": "thus",
+         "at": 31,
+         "gives": "SO",
+         "note": "so means thus, in this way"
+        }
+       ]
+      },
+      {
+       "words": "carried",
+       "at": 15,
+       "gives": "BORNE",
+       "note": "borne is the past participle of bear, to carry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A playwright is given a piggyback in this manner.",
+     "walkthrough": "'carried on back' paints a piggyback; split it, because 'back' belongs with 'thus'.",
+     "definitionFit": "John, the British playwright, wrote Look Back in Anger."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
