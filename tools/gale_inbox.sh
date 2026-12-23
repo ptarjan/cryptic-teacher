@@ -4,6 +4,11 @@
 # A tick publishes the Times progress page and
 # starts the full pass for editions tools/gale_fetch.py laid out; it reads no
 # generated file, so nothing is rebuilt. Arguments pass through.
+# A machine with a small footprint (tools/footprint.py) does not run it: no
+# tree is made, and it says nothing (this fires every minute).
+if [ "${CT_IN_WORKTREE:-0}" != 1 ] && python3 "$(dirname "$0")/footprint.py" on; then
+  exit 0
+fi
 # shellcheck disable=SC2034  # read by the sourced nightly_worktree.sh
 CT_GENERATED=none
 # Most minutes have nothing to do (tools/gale_idle.py): stop before the

@@ -384,6 +384,15 @@ if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ "${CT_NO_WORKTREE:-0}" != 1 ]; then
     rm -f "$_ct_log.trim"
   done
 
+  # A small footprint (tools/footprint.py) makes no tree while the disk is under
+  # its floor: said once, no alert, and the next start tries again.
+  if [ ! -e "$_ct_tree/.git" ] && [ -f "$_ct_main/tools/footprint.py" ] &&
+    python3 "$_ct_main/tools/footprint.py" short "${CT_WORKTREE_ROOT:-$HOME/.cryptic-teacher}"; then
+    [ -e "$_ct_lease.nodisk" ] || { echo "WORKTREE: the disk is under the free-space floor, so $_ct_tree is not made"; : >"$_ct_lease.nodisk"; }
+    exit "${CT_LEASE_BUSY_RC:-0}"
+  fi
+  rm -f "$_ct_lease.nodisk"
+
   if [ ! -d "$_ct_tree/.git" ] && [ ! -f "$_ct_tree/.git" ]; then
     # Quiet: the first run checks out 45k files and the progress meter writes a
     # line per percent into a log somebody has to read a failure out of.

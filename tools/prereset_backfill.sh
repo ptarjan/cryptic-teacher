@@ -1547,6 +1547,7 @@ pool_pressed() {
 }
 pool_topup() {
   [ "$POOL_HOLD" = 1 ] && return
+  footprint_hold
   case "${wide:-}" in ''|*[!0-9]*) return ;; esac
   # As run_pool fills: a finished run waiting for its commit holds no slot, up to twice the width in all.
   while [ ${#POOL_RUNS[@]} -lt $((wide * 2)) ] && [ "$(pool_live)" -lt "$wide" ] && [ "$at" -lt "${#queue[@]}" ] &&
@@ -1835,12 +1836,25 @@ reflag_tick() {
   case "${wide:-}" in ''|*[!0-9]*|0) return 0 ;; esac
   past_deadline && return 0
   pool_pressed && return 0
-  python3 tools/reflag.py run --calls 40 --width "${CT_REFLAG_WIDTH:-2}" >/dev/null 2>&1 &
+  python3 tools/reflag.py run --calls 40 --width "${FOOT_LANE:-${CT_REFLAG_WIDTH:-2}}" >/dev/null 2>&1 &
 }
 
 # A machine with a small footprint (tools/footprint.py) keeps no page images of a session that
 # can no longer be resumed: a pass every 5 min, in the background. It does nothing when off.
 TRIM_US=0
+# Its ceiling on runs (tools/footprint.py; 0 while the disk is under the floor) holds `wide`
+# between the planner's looks, and the side lanes run one each. Nothing changes when off.
+FOOT_LANE=""
+footprint_hold() {
+  local cap=""
+  [ ! -f tools/footprint.py ] || cap=$(python3 tools/footprint.py burn 2>/dev/null) || cap=""
+  case "$cap" in
+    ''|*[!0-9]*) FOOT_LANE=""; LOOK_WIDTH="${CT_SECOND_LOOK_LANE:-3}"; return 0 ;;
+  esac
+  FOOT_LANE=1 LOOK_WIDTH=1
+  case "${wide:-}" in ''|*[!0-9]*) return 0 ;; esac
+  [ "$wide" -le "$cap" ] || wide=$cap
+}
 trim_tick() {
   [ "$DRY_RUN" = 1 ] && return 0
   local now=${EPOCHREALTIME/[.,]/}
@@ -1905,6 +1919,7 @@ run_pool() {
     look_tick   # the second look's side lane: its batch committed, its jobs topped up
     reflag_tick   # the wit flags asked again
     trim_tick   # small footprint: finished sessions' page images cut
+    footprint_hold
     [ "$stop" = 0 ] && pool_held_tick   # the held ids, off the queue in one go when the hold changes
     local launched=0 tried=0 launch_rc=0
     # The width bounds the runs RUNNING: a finished run waiting for pool_reap's serial commit

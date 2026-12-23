@@ -100,6 +100,7 @@ from typing import NamedTuple
 import awake
 import batch_hold
 import check_slot
+import footprint
 import mem_gate
 import mem_pressure
 import provenance
@@ -1572,8 +1573,8 @@ def show_resets():
     spend = bridge_spend(home, (_read(home / ".prereset.debug.log") or "").splitlines(),
                          now, hours_left, spawn=False)
     bridge, rate = spend.short, spend.rate
-    cap = capacity_rate(mem_cap(room_meminfo(_read("/proc/meminfo")), burn_rss_kb(),
-                                check_slot.reserve_kb()), rate, bridge)
+    cap = capacity_rate(ceiled(mem_cap(room_meminfo(_read("/proc/meminfo")), burn_rss_kb(),
+                                       check_slot.reserve_kb())), rate, bridge)
     sleep = awake.load(home, now)
     k, fill, need_rate = reset_plan(pct, now, until, slots, cap, sleep)
     renews = renewal_aim(now, until, sleep, away)
@@ -1703,6 +1704,13 @@ def publish(path, need, mem, cpu, w, why=None):
         print(f"width: {path} not written: {exc}", file=sys.stderr)
 
 
+def ceiled(mem):
+    """The memory cap held to a small footprint's ceiling (tools/footprint.py);
+    `mem` itself when off."""
+    top = footprint.burn_width()
+    return mem if top is None else top if mem is None else min(mem, top)
+
+
 def width(arg=None, floor=1):
     """The width to keep in flight, from the live weekly meter and reset, the
     bridge's measured spend, the burn's rate and last width, and the machine.
@@ -1745,7 +1753,7 @@ def width(arg=None, floor=1):
             natural = no_manual_resets(home, now)
             slots = [] if natural else spendable(capped_slots(reset_slots(used, now), anchor),
                                               reserve_at(now))
-            plan = reset_plan(pct, now, until, slots, capacity_rate(mem, rate, bridge), sleep)
+            plan = reset_plan(pct, now, until, slots, capacity_rate(ceiled(mem), rate, bridge), sleep)
             if not plan[0] and renews is not None:
                 # Full before the natural reset takes a reset only he can press: his night is guarded.
                 plan, natural = renewal_plan(pct, now, renews), False
@@ -1759,7 +1767,7 @@ def width(arg=None, floor=1):
                     f"The burn resumes by itself once it falls.", sleep)
         runs_needed = paced_need(pct, aim_h, rate, proj)
         night = night_guard(pct, now, hours_left, plan, rate, bridge, sleep, natural,
-                            capacity_rate(mem, rate, bridge) if rushing else None)
+                            capacity_rate(ceiled(mem), rate, bridge) if rushing else None)
         if night is not None and runs_needed is not None and night[0] < runs_needed:
             runs_needed = night[0]
     except weekly_usage.READ_ERRORS as exc:  # an unread meter leaves the need unknown
@@ -1788,11 +1796,18 @@ def width(arg=None, floor=1):
     held, pressure = mem_pressure.cap(home / PRESSURE_STATE, len(rss))
     if held is not None and w > held:
         w = held
+    top = footprint.burn_width()
+    if top is not None and w > top:
+        w = top
+    full = floor == 0 and footprint.disk_short()  # only a shell that naps at width 0 can be told to stop
+    if full:
+        w = 0
     detail = mem_detail(meminfo, rss)
-    why = ("the weekly meter could not be read" if pct is None and w == 0 else
+    why = ("the disk is under the free-space floor" if full else
+           "this machine's small-footprint ceiling" if top is not None and w >= top else"the weekly meter could not be read" if pct is None and w == 0 else
            "limited by hand while other work has first call" if limit is not None and w >= limit else
            why_width(w, runs_needed, mem, cpu, busy, held, night, detail))
-    publish(home / mem_gate.BURN_STATE, runs_needed, mem, cpu, w, why)
+    publish(home / mem_gate.BURN_STATE, runs_needed, ceiled(mem), cpu, w, why)
     shown = (f"{bridge:.1f} pts/h" if bridge is not None else "unread")
     if stale:
         shown += " (its mean: no recent sample)"
@@ -1825,6 +1840,8 @@ def width(arg=None, floor=1):
     # The width width_for starts from when there is no pace (rushing always has one).
     hold = None if rushing or runs_needed is not None else (current or DEFAULT_WIDTH)
     named = "".join(f"{c}, " for c in named_caps(w, runs_needed, night, hold, rushing))
+    if top is not None and w == top:
+        named += f"ceiling {top}, "
     print(f"width {w} (cap: memory {dash(mem)}, cpu {dash(cpu)}, load {dash(busy)}, "
           f"{f'pressure {held}, ' if held is not None and held <= w else ''}{named}"
           f"quota pace {dash(pace)}{plan_words}) · weekly {at}{aim}; bridge {shown}; {cores}; "

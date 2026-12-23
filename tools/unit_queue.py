@@ -323,6 +323,10 @@ def tick(queue, dry=False):
         if (free is not None and free <= 0) or (cap is not None and per_cls.get(unit.cls, 0) >= cap):
             waiting.append(unit.key)
             continue
+        shared = getattr(mod, "SHARED_CAP", None)  # classes capped together
+        if shared and unit.cls in shared[0] and sum(per_cls.get(c, 0) for c in shared[0]) >= shared[1]:
+            waiting.append(unit.key)
+            continue
         if starved:
             waiting.append(unit.key)
             if not burn_bound:
@@ -456,10 +460,15 @@ def idle(queue):
 
 def take_slot(mod):
     """(fd, tree name) of the first free tree of the queue's SLOTS, its lease
-    (tools/nightly_worktree.sh) held on fd 9; (None, None) when all are busy."""
+    (tools/nightly_worktree.sh) held on fd 9; (None, None) when all are busy,
+    or when the free ones are not made yet and the disk is under a small
+    footprint's floor (tools/footprint.py)."""
     home = main_checkout()
+    short = footprint.disk_short()
     for n in range(1, mod.SLOTS + 1):
         name = f"{mod.TREE}-{n}"
+        if short and not (footprint.tree_root() / name).exists():
+            continue
         f = try_lock(home / f".{name}.tree.lock")
         if f is not None:
             os.dup2(f.fileno(), 9, inheritable=True)
@@ -505,7 +514,7 @@ def run(queue, key, timeout, cls, argv, tag=""):
     if getattr(mod, "SLOTS", 0):
         fd, tree = take_slot(mod)
         if fd is None:
-            log(f"[{key}] every one of the {mod.SLOTS} {mod.TREE} trees is busy; the next tick starts it")
+            log(f"[{key}] every one of the {mod.SLOTS} {mod.TREE} trees is busy (or unmade, the disk being short); the next tick starts it")
             return 0
         env["CT_JOB"] = tree
         # A lease nightly_worktree.sh finds taken after all is this exit, not

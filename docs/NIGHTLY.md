@@ -203,3 +203,8 @@ scheduler runs as.
   and remove the plugin's schedule when you add it; do not run both.
 - A scheduler gives a job a bare `PATH` that does not include the `claude`
   CLI. The scripts source `tools/claude_path.sh` to find it.
+
+## Small footprint
+
+A machine short of disk or memory sets `small_footprint` in its local.json;
+what that changes, and the keys beside it, are in `tools/footprint.py`.

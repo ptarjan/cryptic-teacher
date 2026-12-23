@@ -87,6 +87,52 @@ with tempfile.TemporaryDirectory() as t:
     tp.finished(now=time.time() + tp.FINISHED_EVERY + 1)
     check("once its record goes the run's images go at the next pass", has_images(), list("cd"))
 
+# The other limits: absent when off, and their defaults when on.
+import subprocess
+import importlib
+
+with tempfile.TemporaryDirectory() as t:
+    t = Path(t)
+    local_config.PATH = cfg = t / "local.json"
+
+    def units(value):
+        cfg.write_text(json.dumps(value))
+        import daily_units
+        return importlib.reload(daily_units)
+
+    d = units({})
+    check("off: no ceilings, no floor", (footprint.unit_trees(), footprint.burn_width(), footprint.disk_short(t)),
+          (None, None, False))
+    check("off: six trees, no shared cap", (d.SLOTS, d.SHARED_CAP), (6, None))
+    d = units({"small_footprint": True})
+    check("on: one tree, four runs", (d.SLOTS, footprint.burn_width()), (1, 4))
+    d = units({"small_footprint": True, "small_footprint_unit_trees": 2})
+    check("two trees: heavy units take one at most", d.SHARED_CAP, (("claude", "backfill"), 1))
+    cfg.write_text(json.dumps({"small_footprint": True, "small_footprint_free_gb": 10 ** 9}))
+    check("on: under the floor", footprint.disk_short(t / "not-made-yet"), True)
+    cfg.write_text(json.dumps({"small_footprint": False, "small_footprint_free_gb": 10 ** 9}))
+    check("off: the floor is not read", footprint.disk_short(t), False)
+
+    class Ledger:
+        last_end = {"ft": {"at": 1000, "more": True}}
+
+    mk = d.Unit
+    queue = [mk(key="annotate:a", argv=[], timeout=1, cls="claude", tag="backlog"),
+             mk(key="ft", argv=[], timeout=1, cls="backfill"), mk(key="minute", argv=[], timeout=1),
+             mk(key="annotate:b", argv=[], timeout=1, cls="claude", tag="fresh")]
+    check("short units, then arrivals, the backfill, the backlog",
+          [u.key for u in d.small_order(queue, Ledger, 1000 + d.BACKFILL_REST)],
+          ["minute", "annotate:b", "ft", "annotate:a"])
+    check("a backfill just run with work left rests",
+          [u.key for u in d.small_order(queue, Ledger, 1001)], ["minute", "annotate:b", "annotate:a"])
+
+    env = {**os.environ, "CT_SMALL_FOOTPRINT": "1", "CT_WORKTREE_ROOT": str(t / "trees"),
+           "CT_LOCAL_CONFIG": str(t / "none.json")}
+    for job in ("coverage.sh", "gale_inbox.sh"):
+        got = subprocess.run(["bash", f"tools/{job}", "sync" if "gale" in job else "daily"], env=env,
+                             capture_output=True, text=True, timeout=60)
+        check(f"on: {job} ends at once and makes no tree", (got.returncode, (t / "trees").exists()), (0, False))
+
 if fails:
     sys.exit(1)
 print("ok: footprint off changes nothing; on, finished sessions are trimmed and resumable ones kept")

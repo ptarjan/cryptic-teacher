@@ -3,6 +3,12 @@
 # worktree at origin/master (tools/nightly_worktree.sh), so "filed" counts
 # what is pushed. Arguments pass through. It reads caches and puzzle files
 # only, in seconds; it is not a corpus job and needs no rebuild.
+# A machine with a small footprint (tools/footprint.py) does not run it: no
+# tree is made and nothing alerts.
+if [ "${CT_IN_WORKTREE:-0}" != 1 ] && python3 "$(dirname "$0")/footprint.py" on; then
+  echo "coverage: not run on this machine (small footprint)"
+  exit 0
+fi
 # shellcheck disable=SC2034  # read by the sourced nightly_worktree.sh
 CT_GENERATED=none
 # It files nothing into git: its ledger goes to ~/.cache/coverage_ledger

@@ -33,6 +33,7 @@ import sys
 import time
 from pathlib import Path
 
+import footprint
 from unit_queue import STATE, Unit, main_checkout
 
 TOOLS = Path(__file__).resolve().parent
@@ -41,7 +42,8 @@ LOG = ".update.log"
 #: Trees daily_unit-1 .. daily_unit-SLOTS: at most this many units at once.
 #: A start whose kind reads the generated files rebuilds them, one at a time
 #: (GENERATED below).
-SLOTS = 6
+#: A machine with a small footprint (tools/footprint.py) has 1 by default.
+SLOTS = footprint.unit_trees() or 6
 TREE = "daily_unit"
 #: Model runs (annotate, miss, reports) at once, and backfills draining at
 #: once: with both full, SLOTS - 4 trees are left for the fetchers and the
@@ -49,6 +51,12 @@ TREE = "daily_unit"
 #: new puzzle wait.
 LIMITS = {"claude": 2, "backfill": 2}
 BACKFILLS = ("ft", "azed")
+#: Small footprint, more than one tree: model runs and backfills together leave
+#: one for the fetchers and the rest (unit_queue.tick). With one tree it is
+#: plan()'s order that gives them their turn (small_order).
+SHARED_CAP = (("claude", "backfill"), SLOTS - 1) if footprint.on() and SLOTS > 1 else None
+#: Small footprint: how long a backfill with work left rests between runs.
+BACKFILL_REST = 3600
 #: Classes the batch hold (tools/batch_hold.py) stops from starting: every model
 #: run (annotate, miss, reports) and the backfills, which drain for hours. What
 #: stays is the cheap work the site waits on: the newest-puzzle fetches and the
@@ -207,6 +215,8 @@ def awaits_ledger(now):
     the day's /progress/ row has no known/acquired and the page carries the
     last ledger's forward for a whole day (2026-10-15: Metro's 10,074 days,
     fixed in coverage.py at 01:03, stood until the next ratings run)."""
+    if footprint.on():
+        return False  # no coverage run on this machine: there is no ledger to wait for
     t = time.localtime(now)
     return t.tm_hour < LEDGER_WAIT_UNTIL and not (COVERAGE_STATE / f"{time.strftime('%Y-%m-%d', t)}.json").exists()
 
@@ -239,7 +249,25 @@ def plan(ledger, now):
             continue
         out.append(unit(key, timeout=timeout, every=every, trigger=trigger, after=trigger,
                         cls="claude" if key == "reports" else "backfill" if key in BACKFILLS else ""))
-    return out
+    return small_order(out, ledger, now) if footprint.on() else out
+
+
+def small_order(units, ledger, now):
+    """Small footprint: the few trees go to the short units first (fetches,
+    bookkeeping; each due hours apart), then new arrivals and misses, then a
+    backfill, the backlog and the reports. A backfill that stopped with work
+    left is otherwise due again at once, so it waits BACKFILL_REST."""
+    def resting(u):
+        end = ledger.last_end.get(u.key)
+        return u.cls == "backfill" and end is not None and end.get("more") and now - end["at"] < BACKFILL_REST
+
+    def rank(u):
+        if not u.cls:
+            return 0
+        if u.tag == "fresh" or u.key.startswith("miss:"):
+            return 1
+        return 2 if u.cls == "backfill" else 3 if u.key.startswith("annotate:") else 4
+    return sorted((u for u in units if not resting(u)), key=rank)
 
 
 def after_tick(ledger, now):

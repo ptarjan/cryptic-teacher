@@ -15,8 +15,8 @@ is tracked. It lives in one untracked JSON file, by default
      "household_dir": "~/github/household",
      "small_footprint": false}
 
-small_footprint (true or false) is the one setting here that names no machine:
-it is what this machine can afford (tools/footprint.py).
+small_footprint (true or false) and the small_footprint_* numbers name no
+machine: they are what this machine can afford (tools/footprint.py).
 
 Every key can also be given by environment variable, CT_<KEY IN CAPITALS>
 (CT_DESKTOP_ADDRESSES="a b"), which wins over the file: the tests set these to
@@ -41,6 +41,9 @@ DEFAULTS = {
     "media_root": "~/media",
     "household_dir": "~/github/household",
     "small_footprint": False,
+    "small_footprint_unit_trees": 1,
+    "small_footprint_burn_width": 4,
+    "small_footprint_free_gb": 5,
 }
 
 
