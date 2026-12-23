@@ -12,7 +12,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "Page held for a word no print has that the readers' lines print right, read again with the clue laid from those lines"
-REREAD = "2026-12-31T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-23T08:09:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 PAGES = frozenset(json.loads((Path(__file__).resolve().parent.parent / "data" / "suspect_relay_pages.json").read_text()))
 
 

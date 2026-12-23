@@ -5,7 +5,7 @@ Due: a row, read before REREAD, with a verdict for one of IDS: the held puzzles 
 from fix_reasons import Reason
 
 TEXT = "Clue that runs on into the next light's own clue, cut back to its own words"
-REREAD = "2026-12-31T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-23T08:09:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 IDS = frozenset(("sundaytimes-458", "sundaytimes-496"))
 
 

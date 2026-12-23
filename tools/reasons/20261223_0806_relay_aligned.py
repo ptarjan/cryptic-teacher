@@ -15,7 +15,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "Page held for a cut clue the readers' lines print whole, read again since the relay aligns the words"
-REREAD = "2026-12-31T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-23T08:09:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 PAGES = frozenset(json.loads((Path(__file__).resolve().parent.parent / "data" / "relay_aligned_pages.json").read_text()))
 
 

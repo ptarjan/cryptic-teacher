@@ -10,7 +10,7 @@ of places down the plan (12-22: telegraph-17659 and independent-3869, -4421, -47
 from fix_reasons import Reason
 
 TEXT = "lopsided picture grid: lights carried to the reread's grid by their cells and clues by their words"
-REREAD = "2026-12-31T23:59:00+00:00"  # the placeholder land_batch.sh stamps with the push time
+REREAD = "2026-12-23T08:09:00+00:00"  # the placeholder land_batch.sh stamps with the push time
 IDS = frozenset((
     "times-22815", "times-23239", "times-23431", "ftcryptic-7672", "telegraph-17659",
     "independent-3869", "independent-4421", "independent-4749", "times-83", "times-166",
