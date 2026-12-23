@@ -204,6 +204,13 @@ def _saved_names():
     return _KEYS[p]
 
 
+def _no_reprint(pid):
+    """Whether the book reprints' manifest, complete, names no reading of puzzle `pid`: the share holds none, as the
+    plan itself takes it (media_manifest.book_reprints)."""
+    import media_manifest
+    return media_manifest.complete(media_manifest.BOOK_REPRINTS) and pid not in media_manifest.book_reprints()
+
+
 def _need(rel, op, refused):
     """What must be copied before `op` on `rel` (under the copy's root) can be answered, or None when the answer
     the disk just gave stands."""
@@ -225,6 +232,8 @@ def _need(rel, op, refused):
             return "!the-saved-readings-listed" if len(parts) == 1 else None
         if len(parts) != 2 or parts[1] not in _saved_names():
             return None
+    elif parts[0] == "book-reprints" and len(parts) > 1 and _no_reprint(parts[1]):
+        return None  # asked of the copier, each read's OCR was thrown away once to hear "gone" (12-23)
     elif op == "list":
         return None if "listed" in _STATE["got"].get(rel, ()) or _gone(rel) else rel
     if _gone(rel) or "listed" in _STATE["got"].get("/".join(parts[:-1]), ()):
