@@ -22,8 +22,17 @@ const { reindex } = require("./reindex.js");
 // The index's rows as idx.js expands them, once per process for one set of its files (110,000 rows, a quarter of a
 // second a boot). Each boot gets copies of its own: a test edits rows, and the app's own edits must not reach the next.
 const idxRows = { key: null, puzzles: [], unlisted: [], deep: [] };
-const ownCopy = (v) => (Array.isArray(v) ? v.map(ownCopy)
-  : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, ownCopy(x)])) : v);
+// Plain loops: with a list of pairs made for each of them, the rows' small objects were 2 of the 13 s of a test that boots
+// a dozen times, and as much again to collect.
+const ownCopy = (v) => {
+  if (!v || typeof v !== "object") return v;
+  const out = Array.isArray(v) ? new Array(v.length) : {};
+  for (const k of Object.keys(v)) {
+    const x = v[k];
+    out[k] = x && typeof x === "object" ? ownCopy(x) : x;
+  }
+  return out;
+};
 const copyRows = (rows, deep) => rows.map((r) => {
   const out = { ...r };
   for (const k of deep) if (typeof out[k] === "object" && out[k]) out[k] = ownCopy(out[k]);
