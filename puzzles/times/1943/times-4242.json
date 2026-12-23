@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -295,39 +296,27 @@
    "annotation": {
     "definitions": [
      {
-      "text": "a crime",
-      "at": 18
+      "text": "here a crime",
+      "at": 13
      }
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "here",
-       "at": 13,
-       "note": "the letters are 'here', present but in a fresh order, so they are rearranged"
-      }
-     ],
      "parts": [
       {
-       "words": "One's",
+       "words": "One's art",
        "at": 0,
-       "gives": "ONES",
-       "note": "the apostrophe is ignored, giving the letters ONES"
-      },
-      {
-       "words": "art",
-       "at": 6
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "Someone's creative work is, in this place, treated as illegal.",
-     "walkthrough": "'here' rearranges ONES plus ART into the answer; 'is' only joins the wordplay to 'a crime'.",
-     "definitionFit": "Betraying one's country or sovereign is the gravest crime in English law."
+     "surface": "In this place a person's painting counts as an offence.",
+     "definitionFit": "Betraying one's country is one of the gravest offences in law."
     },
     "features": {
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "art"
     }
    }
   },
@@ -576,9 +565,39 @@
     "enumeration": "3"
    },
    "solution": "ETA",
-   "annotationWithheld": {
-    "why": "'By which 23 is upset': 23 (ATE) reversed gives ETA, but 'By which' defines nothing and is not wordplay, so no honest definition can be named.",
-    "clue": "By which 23 is upset"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "By which",
+       "at": 0,
+       "note": "these words introduce the means by which something gets turned over, so they belong with the turning"
+      },
+      {
+       "text": "is upset",
+       "at": 12,
+       "note": "upset means turned upside down, so in a down entry the letters run upwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "23",
+       "at": 9,
+       "gives": "ATE",
+       "note": "the number points to the answer at 23 in this same puzzle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something unnamed has annoyed or overturned number 23.",
+     "walkthrough": "No word here defines the answer, which old Times clues allowed: the wordplay alone gives the Greek letter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -651,34 +670,29 @@
    "annotation": {
     "definitions": [
      {
-      "text": "intense",
-      "at": 14,
-      "note": "read as 'in tense': a grammatical tense"
+      "text": "here intense",
+      "at": 9,
+      "note": "split the second word after two letters and it says 'here in tense', which points to grammar"
      }
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "here",
-       "at": 9,
-       "note": "the letters are present 'here' but in a fresh order, so they are rearranged"
-      }
-     ],
      "parts": [
       {
        "words": "A riot's",
-       "at": 0
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "A violent disturbance in this place is fierce.",
-     "walkthrough": "'intense' splits as 'in tense': the answer is a Greek past tense. 'here' rearranges A RIOTS.",
-     "definitionFit": "The Greek past tense of simple, undefined action is a tense, which is what 'in tense' calls for."
+     "surface": "A violent public disturbance is raging in this place.",
+     "walkthrough": "'Intense' sounds like the fury of the mob; cut it in two and it is about verbs.",
+     "definitionFit": "Read as 'in tense', it points to the past form of the Greek verb for a simple completed action."
     },
     "features": {
-     "aptDefinition": false,
+     "aptDefinition": true,
+     "joke": "pun",
      "misdirectedWord": "intense"
     }
    }
