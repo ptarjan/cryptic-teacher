@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -57,7 +58,6 @@
      "definitionFit": "A matchlock is an early musket mechanism; split in two, the same letters describe pairing hair, the wigmaker's job."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -94,7 +94,6 @@
      "definitionFit": "To mean is to signify, and a means test checks someone's income."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -112,10 +111,34 @@
     "enumeration": "7"
    },
    "solution": "TIMPANI",
-   "annotationWithheld": {
-    "why": "I'm in Pat, and skintight! (7): the answer is an anagram of I'M IN PAT, but no clue word signals the anagram",
-    "clue": "I'm in Pat, and skintight!",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "skintight",
+      "at": 16,
+      "note": "an adjective describing things whose skins are stretched tight"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "I'm in Pat",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speaker has squeezed into something of Pat's and finds it a very close fit.",
+     "walkthrough": "'Skintight' brings clothes to mind; think instead of an instrument with a skin stretched over it.",
+     "definitionFit": "These are kettledrums, whose heads are skins pulled tight across the bowl."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "skintight"
+    }
    }
   },
   {
@@ -154,7 +177,6 @@
      "definitionFit": "High life is lavish living; read literally it is the lamp burning aloft in a lighthouse."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -196,7 +218,6 @@
      "definitionFit": "Obelus is the name of the printer's dagger sign used for footnotes."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "daggers"
@@ -245,7 +266,6 @@
      "definitionFit": "Kniphofia is the red-hot poker, a garden perennial."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "pink"
     }
@@ -281,7 +301,6 @@
      "definitionFit": "Chic means stylish, and the word also opens the coffee-substitute plant at 21 down."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -323,7 +342,6 @@
      "definitionFit": "The word is a contraction of halfpennyworth, the trifling quantity of tar in the proverb."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -370,7 +388,6 @@
      "definitionFit": "Pouring an icy drink on a scheme is the idiom for disparaging it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "liquid"
     }
@@ -412,7 +429,6 @@
      "definitionFit": "Acute means sharp, whether of a pain, an angle or a mind."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -459,7 +475,6 @@
      "definitionFit": "Almug is the precious timber brought to Solomon in the Book of Kings, usually taken to be sandalwood."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "glum"
     }
@@ -501,7 +516,6 @@
      "definitionFit": "The word means relating to bishops, the source of Mrs Proudie's self-importance."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -548,7 +562,6 @@
      "definitionFit": "The snailfish is popularly known as a sea snail, so the setter files it under the snail family."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "hiss"
     }
@@ -590,7 +603,6 @@
      "definitionFit": "A cast of the dice is the single event in the game of hazard."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "hazardous"
@@ -627,7 +639,6 @@
      "definitionFit": "The chiffchaff is a warbler whose name imitates its repeated two-note call."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -668,7 +679,6 @@
      "definitionFit": "The name serves for a fruit-filled pastry dessert and for heliotrope, a scented garden flower."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -683,13 +693,38 @@
    },
    "length": 9,
    "clue": {
-    "text": "Plenty, of weight in the team, we hear",
+    "text": "Plenty of weight in the team, we hear",
     "enumeration": "9"
    },
    "solution": "HEAVISIDE",
-   "annotationWithheld": {
-    "why": "Plenty of weight in the team, we hear (9): HEAVY + SIDE sounded aloud is the whole clue, leaving no definition for the answer",
-    "clue": "Plenty, of weight in the team, we hear"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "HEAVISIDE",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 30,
+       "note": "we hear tells you to go by the ear and not by the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Plenty of weight in the team",
+       "at": 0,
+       "gives": "HEAVYSIDE",
+       "note": "a team with a lot of weight in it is a hefty eleven or fifteen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sports side is reported to be full of big, bulky players.",
+     "walkthrough": "The whole clue is wordplay. The answer is the surname of Oliver, the English physicist who gave his name to a radio-reflecting layer of the atmosphere."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -723,7 +758,6 @@
      "definitionFit": "Chit means both a short note or voucher and a saucy young girl."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -770,7 +804,6 @@
      "definitionFit": "Labrador is a region of north-east Canada, a place with its own climate."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -811,7 +844,6 @@
      "definitionFit": "The missing word is the noun for idle comfort, the weed's lazy state by the river of forgetfulness."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -852,7 +884,6 @@
      "definitionFit": "The word for griefs completes the title of Corelli's book about Satan."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "interested"
     }
@@ -911,7 +942,6 @@
      "definitionFit": "The island republic lies in the Indian Ocean off Africa's eastern coast."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Crazy"
     }
@@ -930,9 +960,51 @@
     "enumeration": "7"
    },
    "solution": "CHICORY",
-   "annotationWithheld": {
-    "why": "Nothing after 6 before you get to the railway (7): CHIC + O + RY uses every word, leaving no definition for the answer",
-    "clue": "Nothing after 6 before you get to the railway"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 8,
+       "note": "after places one piece behind another in the answer"
+      },
+      {
+       "text": "before you get to",
+       "at": 16,
+       "note": "what comes before you get to something stands in front of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "6",
+       "at": 14,
+       "gives": "CHIC",
+       "note": "the number sends you to 6 across, clued as 'Modish contribution to 21'"
+      },
+      {
+       "words": "Nothing",
+       "at": 0,
+       "gives": "O",
+       "note": "nothing is zero, written as the letter O"
+      },
+      {
+       "words": "the railway",
+       "at": 34,
+       "gives": "RY",
+       "note": "RY is the abbreviation for railway"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "After six o'clock there is nothing to see or do on the way to the station.",
+     "walkthrough": "'After 6' looks like a time of day, but the figure is a clue number. The whole clue is wordplay, with no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "6"
+    }
    }
   },
   {
@@ -971,7 +1043,6 @@
      "definitionFit": "The speaker of the poem, who wields the hail, is a mass of vapour in the sky."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1012,7 +1083,6 @@
      "definitionFit": "The word describes the countryside, the 'country air' of the clue."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "air"
     }
@@ -1031,9 +1101,56 @@
     "enumeration": "9"
    },
    "solution": "INTERLINK",
-   "annotationWithheld": {
-    "why": "Put most of the golf-course underground? (9): INTER (put underground) + LINK(S) (most of the golf-course) uses every word, leaving no definition",
-    "clue": "Put most of the golf-course underground?"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Put",
+       "at": 0,
+       "note": "put sets one piece down next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "underground",
+       "at": 28,
+       "gives": "INTER",
+       "note": "to put a thing underground is to bury it, for which this is the formal verb"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "most of",
+         "at": 4,
+         "note": "most of a word is the word without its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the golf-course",
+         "at": 12,
+         "gives": "LINKS",
+         "note": "links is a golf course, properly one by the sea"
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone suggests burying nearly all the fairways and greens.",
+     "walkthrough": "'Put' also colours 'underground', since the verb wanted means to bury. The whole clue is wordplay, with no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "underground"
+    }
    }
   },
   {
@@ -1050,8 +1167,9 @@
    },
    "solution": "TENON",
    "annotationWithheld": {
-    "why": "Does X get on because there's no net up ? (5): TEN ON (X, on) and reversed NO NET are two wordplays for the answer, with no definition left",
-    "clue": "Does X get on because there's no net up ?"
+    "why": "Two complete wordplays side by side: 'Does X get on' is X (TEN) + ON, and 'there's no net up' is NO NET reversed. The wordplayOnly flag takes one wordplay using every clue word, and here either one leaves the other's words with no job; 'because' only joins the two.",
+    "clue": "Does X get on because there's no net up ?",
+    "answer": "TENON"
    }
   },
   {
@@ -1090,7 +1208,6 @@
      "definitionFit": "To bend the knee and rest on it is the act of deference the quotation describes."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1137,7 +1254,6 @@
      "definitionFit": "Profusion means abundance, a great quantity."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Plenty"
     }
@@ -1179,7 +1295,6 @@
      "definitionFit": "The male honeybee does no work and is fed by the workers, the type of an idler."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "workers"
@@ -1222,7 +1337,6 @@
      "definitionFit": "Kipling's line declares the Orient is itself, and the West is itself, never to meet."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1257,7 +1371,6 @@
      "definitionFit": "Pennyroyal is a mint; read as two words it is a royal coin, the kind in the Maundy purse."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }

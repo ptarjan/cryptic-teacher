@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -162,10 +163,31 @@
     ]
    },
    "solution": "OWNEDUP",
-   "annotationWithheld": {
-    "why": "Dupe won, he confessed: an anagram of DUPE WON with no clue word signalling the rearrangement, so the anagram has no indicator",
-    "clue": "Dupe won, he confessed",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he confessed",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Dupe won",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man admits that the victim of the swindle came out on top.",
+     "walkthrough": "'He confessed' looks like the tag to a quotation; it is the definition.",
+     "definitionFit": "Someone who did this admitted that he was to blame."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -268,9 +290,27 @@
     "enumeration": "9"
    },
    "solution": "PROTOCOLS",
-   "annotationWithheld": {
-    "why": "Cools port (anag): a bare anagram of COOLS PORT with no defining word in the clue, so no def can be given",
-    "clue": "Cools port (anag)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 12,
+       "note": "anag. is short for anagram, the plainest instruction to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cools port",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -491,9 +531,32 @@
     "enumeration": "5"
    },
    "solution": "TONED",
-   "annotationWithheld": {
-    "why": "Ten do make it: anagram of TEN DO signalled by 'make it' with no defining word left in the clue, so no def can be given",
-    "clue": "Ten do make it"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "make it",
+       "at": 7,
+       "note": "to make it from certain letters is to build a new word out of them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ten do",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ten people manage to arrive or succeed.",
+     "walkthrough": "'Make it' suggests succeeding, but it asks you to build a word. The whole clue is wordplay, with no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "make"
+    }
    }
   },
   {
@@ -666,9 +729,40 @@
     "enumeration": "9"
    },
    "solution": "COVENANTS",
-   "annotationWithheld": {
-    "why": "Tilts round the oven: CANTS round OVEN gives COVENANTS but no clue word defines the answer, so no def can be given",
-    "clue": "Tilts round the oven"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 6,
+       "note": "round means surrounding, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tilts",
+       "at": 0,
+       "gives": "CANTS",
+       "note": "to cant is to lean or slope"
+      },
+      {
+       "words": "the oven",
+       "at": 12,
+       "gives": "OVEN",
+       "note": "the cooker gives its own name, without the article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something leans over in the area of the cooker.",
+     "walkthrough": "The whole clue is wordplay, with no definition. The answer means solemn agreements."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {

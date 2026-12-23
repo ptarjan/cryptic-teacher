@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -732,8 +733,9 @@
    },
    "solution": "AGOG",
    "annotationWithheld": {
-    "why": "Clue 'One giant's gained an article; another's lost a thousand' builds AGOG twice (A + GOG; MAGOG less M) and has no definition: two-way wordplay is refused without a def, and wordplayOnly needs every word in a single wordplay.",
-    "clue": "One giant's gained an article; another's lost a thousand"
+    "why": "Two complete wordplays side by side: 'One giant's gained an article' is A + GOG, and 'another's lost a thousand' is MAGOG less M. The wordplayOnly flag takes one wordplay using every clue word, and here either one leaves the other's words with no job.",
+    "clue": "One giant's gained an article; another's lost a thousand",
+    "answer": "AGOG"
    }
   },
   {
@@ -1067,10 +1069,32 @@
     "enumeration": "6"
    },
    "solution": "MAUSER",
-   "annotationWithheld": {
-    "why": "Clue held as 'Use arm in arm': MAUSER is an anagram of 'Use arm' with 'arm' the definition, but no word indicates the anagram ('in' is only a link).",
-    "clue": "Use arm in arm",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "arm",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Use arm",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people are advised to link elbows.",
+     "walkthrough": "'Arm in arm' looks like a couple strolling; split it, and the second 'arm' is a weapon.",
+     "definitionFit": "It is a German make of rifle or pistol, and so a weapon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arm"
+    }
    }
   },
   {
