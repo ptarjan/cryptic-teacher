@@ -8,8 +8,9 @@
 #
 # Read from the source: a name given a path under puzzles/ is followed through
 # its function, and a write_text, write_bytes, open for writing or shutil.copy
-# onto it is a failure unless OWN lists it: a file under puzzles/ that git does
-# not track, or no puzzle file at all. A path that reaches the writer as an
+# onto it is a failure unless the same function then renames that file (it is the
+# new copy of a whole replacement, whatever is replaced), or OWN lists it: a file under puzzles/ that git does
+# not track, or no puzzle file. A path that reaches the writer as an
 # argument is not followed; the read-only mode refuses that one when it runs.
 #
 #     python3 tests/test_inplace_puzzle_writers.py
@@ -19,7 +20,8 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-PUZZLE = re.compile(r"PUZZLES|PUZZLE_DIR|puzzle_files|puzzle_path|_puzzle_file|puzzle_file\b|\[._path.\]|['\"/ ]puzzles[/'\"]")
+#: What names a puzzle's path. The module tools/puzzle_paths.py is none by itself: its ROOT is the whole repo.
+PUZZLE = re.compile(r"PUZZLES|PUZZLE_DIR|puzzle_files|puzzle_path\b|puzzle_paths\.(?:find|file_for|resolve_puzzle)|_puzzle_file|puzzle_file\b|\[._path.\]|['\"/ ]puzzles[/'\"]")
 
 #: "file function" -> why its write is no write into a tracked puzzle file.
 OWN = {
@@ -31,18 +33,15 @@ OWN = {
     "fetch_telegraph.py bucket_puzzle": "the fetch cache",
     "file_gale_listener.py run": "a folder of reports",
     "ft_pdf_puzzles.py orphans": "the PDF cache",
-    "genius_puzzles.py fetch": "a temporary file beside the cache",
     "handed_index.py take": "puzzles/idx/, generated and not tracked",
     "page_archive.py write": "a page, generated and not tracked",
     "prefill_hidden.py main": "--out, a folder of reports",
-    "prereset_plan.py fresh_rows": "a temporary file, then renamed",
     "prereset_plan.py incremental_self_test": "a scratch tree of its own",
     "privateeye_wayback.py fetch_ia": "the media folder",
     "requeue_drift.py main": "--drift-out, a report",
     "row_share.py copied": "shims, generated and not tracked",
     "solutions_wanted.py self_test": "a scratch tree of its own",
     "stage_site.py publish": "the record of the shims' .gz, not tracked",
-    "tls_puzzles.py backfill": "a temporary file, then renamed",
 }
 
 WRITES = re.compile(r"write_text|write_bytes|shutil\.copy|open\(")
@@ -70,6 +69,19 @@ def writes(fn):
         elif isinstance(f, ast.Attribute) and len(args) > 1 and \
                 ast.unparse(f) in ("shutil.copy", "shutil.copy2", "shutil.copyfile"):
             yield c.lineno, args[1]
+
+
+def renamed(fn):
+    """The names `fn` moves over another file once written: os.replace(tmp, path), tmp.replace(path)."""
+    out = set()
+    for c in ast.walk(fn):
+        if isinstance(c, ast.Call) and isinstance(c.func, ast.Attribute):
+            of, args = c.func.value, c.args
+            if ast.unparse(c.func) in ("os.replace", "os.rename") and args and isinstance(args[0], ast.Name):
+                out.add(args[0].id)
+            elif c.func.attr in ("replace", "rename") and len(args) == 1 and isinstance(of, ast.Name):   # a string's takes two
+                out.add(of.id)
+    return out
 
 
 def said(node, lines):
@@ -113,8 +125,10 @@ def in_place(source):
         sites = list(writes(fn))
         if not sites:
             continue
-        held = reached(flows(fn), everywhere)
+        held, moved = reached(flows(fn), everywhere), renamed(fn)
         for line, target in sites:
+            if isinstance(target, ast.Name) and target.id in moved:
+                continue
             if names(target) & held or PUZZLE.search(said(target, lines)):
                 found.setdefault(line, getattr(fn, "name", "<module>"))   # the outermost function comes first
     return sorted(found.items())
@@ -143,6 +157,10 @@ check("a write into a puzzle found by name is seen",
 check("so is an open for writing",
       in_place("def f():\n p = puzzle_path('times', 1)\n with open(p, 'w') as h: h.write('')\n"), [(3, "f")])
 check("a whole-file replacement is not", in_place("def f():\n p = puzzle_path('times', 1)\n write_atomic(p, 'x')\n"), [])
+check("nor is a file written beside it and renamed over it",
+      in_place("def f():\n p = puzzle_path('times', 1)\n t = p.with_suffix('.tmp')\n t.write_text('x')\n os.replace(t, p)\n"), [])
+check("a cache under the repo's root is no puzzle",
+      in_place("ROOT = puzzle_paths.ROOT\nSTORE = ROOT / 'raw' / 'pages'\ndef f():\n STORE.write_bytes(b'')\n"), [])
 check("a shell copy onto a puzzle is seen, one from it is not",
       in_place_shell('f=$(python3 tools/puzzle_paths.py "$id")\ncp "$f" "$aside"\ncp "$aside" "$f"\ncat x > "$f"\n'), [3, 4])
 
