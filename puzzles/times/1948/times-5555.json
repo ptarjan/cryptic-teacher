@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -309,9 +310,33 @@
     "enumeration": "8"
    },
    "solution": "AUDITORY",
-   "annotationWithheld": {
-    "why": "'It can make a diary out': DIARY OUT is an anagram of the answer under 'can make', but no clue word defines the answer ('It' cannot stand for an adjective) and 'a' is left over, so there is no honest parse.",
-    "clue": "It can make a diary out"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It can make a",
+       "at": 0,
+       "note": "one thing can make another when the same letters, put in a new order, spell it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "diary out",
+       "at": 14,
+       "note": "these two words together are the letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is able to get a personal journal into print.",
+     "walkthrough": "'Out' looks like the signal to rearrange, but its letters are needed. No word defines the answer, an adjective to do with hearing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {
