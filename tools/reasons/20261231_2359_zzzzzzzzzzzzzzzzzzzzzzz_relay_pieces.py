@@ -12,7 +12,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "Page held unfiled over cut or doubted clues its cached lines print, laid since (ligatures, window stubs, damaged heads)"
-REREAD = "2026-12-31T23:59:00+00:00"
+REREAD = "2026-12-23T15:55:00+00:00"
 PAGES = frozenset(json.loads((Path(__file__).resolve().parent.parent / "data" / "relay_pieces_pages.json").read_text()))
 
 

@@ -13,7 +13,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "Page held unfiled over blank clues whose lines its cached windows hold, laid from both readers' lines since"
-REREAD = "2026-12-31T23:59:00+00:00"
+REREAD = "2026-12-23T15:55:00+00:00"
 PAGES = frozenset(json.loads((Path(__file__).resolve().parent.parent / "data" / "blank_relay_pages.json").read_text()))
 
 
