@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -74,9 +75,55 @@
     "enumeration": "4"
    },
    "solution": "SUMP",
-   "annotationWithheld": {
-    "why": "So the afternoon takes us up (4): the wordplay PM + US reversed gives SUMP, but no word of the clue defines a sump; 'So' cannot.",
-    "clue": "So the afternoon takes us up"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "So",
+       "at": 0,
+       "note": "so means in this manner, telling the solver to build it as described"
+      },
+      {
+       "text": "up",
+       "at": 26,
+       "note": "in a down entry, up means the letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "takes",
+         "at": 17,
+         "note": "to take something is to have it alongside, so another piece is joined on"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the afternoon",
+         "at": 3,
+         "gives": "PM",
+         "note": "PM, for the Latin post meridiem, marks the hours after noon"
+        },
+        {
+         "words": "us",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "That is how we spend the later part of the day climbing.",
+     "walkthrough": "The clue is wordplay alone, with no word defining the answer, as old Times clues sometimes were."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -267,31 +314,23 @@
     "definitions": [
      {
       "text": "him, no doubt",
-      "at": 19,
-      "note": "a man is wanted, and the clue does not say which"
+      "at": 19
      }
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "for",
-       "at": 15,
-       "note": "for can mean in exchange for, so one arrangement of letters is traded for another"
-      }
-     ],
      "parts": [
       {
        "words": "a use",
        "at": 9,
-       "note": "taken as written"
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "Someone is confident that a man will come in handy.",
-     "walkthrough": "The definition says only that a man is wanted: he is Isaac's son in the Bible, who sold his birthright.",
-     "definitionFit": "Jacob's hairy twin brother in Genesis is a man, so 'him' can stand for his name."
+     "surface": "Even that fellow must surely be good for something.",
+     "walkthrough": "The definition is as vague as it looks: 'him' says only that the answer is a man. No word signals the anagram, as was common in the 1950s.",
+     "definitionFit": "The man meant is Isaac's hairy elder son in Genesis, who sold his birthright for a mess of pottage."
     },
     "features": {
      "aptDefinition": false,
@@ -490,9 +529,30 @@
     "enumeration": "9"
    },
    "solution": "GALATIANS",
-   "annotationWithheld": {
-    "why": "Latin saga (anag.) (9): the anagram gives GALATIANS, but no word of the clue defines the book of the Bible; the clue is fodder and a label only.",
-    "clue": "Latin saga (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "the usual short form of anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Latin saga",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a bare anagram with its label, and no word defines the answer, as old Times clues sometimes were."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -870,9 +930,56 @@
     "enumeration": "6"
    },
    "solution": "CASSIO",
-   "annotationWithheld": {
-    "why": "A fool and I in company (6): the wordplay CO around ASS + I gives CASSIO, but no word of the clue defines Othello's lieutenant.",
-    "clue": "A fool and I in company"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "company",
+       "at": 16,
+       "gives": "CO",
+       "note": "Co. is the abbreviation for company in business names"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "and",
+         "at": 7,
+         "note": "and joins one piece to the next"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A fool",
+         "at": 0,
+         "gives": "ASS",
+         "note": "an ass is a stupid person"
+        },
+        {
+         "words": "I",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker is keeping an idiot's company.",
+     "walkthrough": "'Company' suggests companionship, but it is the business abbreviation. The clue is wordplay alone, with no word defining the answer, as old Times clues sometimes were."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "company"
+    }
    }
   },
   {

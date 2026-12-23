@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -159,49 +160,10 @@
     "enumeration": "9"
    },
    "solution": "EXONERATE",
-   "annotation": {
-    "definitions": [
-     {
-      "text": "It has one extra \"e\"",
-      "at": 0
-     }
-    ],
-    "wordplay": {
-     "op": "charade",
-     "parts": [
-      {
-       "op": "anagram",
-       "indicators": [
-        {
-         "text": "has",
-         "at": 3,
-         "note": "the letters are held within the result in some order"
-        }
-       ],
-       "parts": [
-        {
-         "words": "one extra",
-         "at": 7,
-         "note": "taken as written"
-        }
-       ]
-      },
-      {
-       "words": "e",
-       "at": 18,
-       "note": "taken as written"
-      }
-     ]
-    },
-    "andLit": true,
-    "explanation": {
-     "surface": "A word that contains one more letter E than it should.",
-     "walkthrough": "The letters of ONE EXTRA rearranged, then the E: the answer indeed has three Es.",
-     "definitionFit": "To clear of blame, which is what the letters do for an accused party."
-    },
-    "features": {
-     "aptDefinition": false
-    }
+   "annotationWithheld": {
+    "why": "It has one extra \"e\" (9): the letters of ONE EXTRA E give the answer, but no clue word signals an anagram ('has' cannot) and no clue word defines the answer; 'It' only points at it",
+    "clue": "It has one extra \"e\"",
+    "answer": "EXONERATE"
    }
   },
   {
@@ -547,9 +509,51 @@
     "enumeration": "6"
    },
    "solution": "MENIAL",
-   "annotationWithheld": {
-    "why": "Turn in, there's some food about (6): the wordplay IN reversed inside MEAL gives the answer, but no clue word defines a servile person",
-    "clue": "Turn in, there's some food about"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 27,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "there's some food",
+       "at": 9,
+       "gives": "MEAL",
+       "note": "a meal is an occasion of eating, or the food eaten at it"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Turn",
+         "at": 0,
+         "note": "to turn something is to make it face the other way, so its letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "in",
+         "at": 5,
+         "gives": "IN"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Go to bed, as there is something to eat lying around.",
+     "walkthrough": "'Turn in' looks like 'go to bed', but it is an instruction to turn the word 'in'. No word defines the answer: the clue is wordplay alone, as old Times clues sometimes were."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Turn"
+    }
    }
   },
   {
@@ -1232,9 +1236,39 @@
     "enumeration": "7"
    },
    "solution": "BRISKET",
-   "annotationWithheld": {
-    "why": "Take a chance in a wager' (7): the wordplay RISK in BET gives the answer, but no clue word defines a cut of beef",
-    "clue": "Take a chance in a wager'"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a wager",
+       "at": 17,
+       "gives": "BET",
+       "note": "a bet is a sum staked on an outcome"
+      },
+      {
+       "words": "Take a chance",
+       "at": 0,
+       "gives": "RISK",
+       "note": "to risk something is to take a chance on it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a flutter by placing a stake.",
+     "walkthrough": "The clue is wordplay alone, with no word defining the answer, as old Times clues sometimes were."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
