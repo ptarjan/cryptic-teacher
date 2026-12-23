@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -284,9 +285,32 @@
     "enumeration": "8"
    },
    "solution": "ECLOGUES",
-   "annotationWithheld": {
-    "why": "Clue goes wrong: a bare anagram of CLUE GOES with no clue word defining ECLOGUES",
-    "clue": "Clue goes wrong"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wrong",
+       "at": 10,
+       "note": "something wrong is out of its proper order, so the letters need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Clue goes",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crossword setter's hint has turned out badly.",
+     "walkthrough": "'Goes wrong' looks like the whole instruction, but 'goes' is needed for its letters. Nothing defines the answer, a word for pastoral poems such as Virgil's."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "goes"
+    }
    }
   },
   {
@@ -341,10 +365,32 @@
     "enumeration": "6"
    },
    "solution": "EGERIA",
-   "annotationWithheld": {
-    "why": "I agree, she gives advice: EGERIA is an anagram of I AGREE, but no clue word signals the anagram",
-    "clue": "I agree, she gives advice",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "she gives advice",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "I agree",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker approves of a woman's habit of counselling others.",
+     "walkthrough": "In Roman legend she was the nymph who counselled King Numa, and her name came to mean any woman adviser.",
+     "definitionFit": "The nymph of Roman legend guided King Numa, so her name stands for a female counsellor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "agree"
+    }
    }
   },
   {
@@ -580,9 +626,37 @@
     "enumeration": "6"
    },
    "solution": "AGARIC",
-   "annotationWithheld": {
-    "why": "Take a cigar and mess it about: a bare anagram of A CIGAR with no clue word defining AGARIC",
-    "clue": "Take a cigar and mess it about"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Take",
+       "at": 0,
+       "note": "take tells the solver to pick up some letters to work on"
+      },
+      {
+       "text": "and mess it about",
+       "at": 13,
+       "note": "to mess something about is to disarrange it, so the letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a cigar",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to pick up a smoke and fiddle with it.",
+     "walkthrough": "Nothing in the clue defines the answer, a kind of fungus; setters of the day sometimes gave wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mess"
+    }
    }
   },
   {
@@ -678,9 +752,30 @@
     "enumeration": "10"
    },
    "solution": "REGENERATE",
-   "annotationWithheld": {
-    "why": "A green tree (anag.): a bare anagram with no clue word defining REGENERATE",
-    "clue": "A green tree (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "the usual short form of 'anagram', telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A green tree",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Nothing in the clue defines the answer, a verb meaning to give new life to; setters of the day sometimes gave only the letters."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -904,9 +999,51 @@
     "enumeration": "7"
    },
    "solution": "RECLINE",
-   "annotationWithheld": {
-    "why": "Irene might be about 150: anagram of IRENE round CL, with no clue word left to define RECLINE",
-    "clue": "Irene might be about 150"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 15,
+       "note": "about can mean surrounding, so one piece goes on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "might be",
+         "at": 6,
+         "note": "might be suggests another possible form, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Irene",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "150",
+       "at": 21,
+       "gives": "CL",
+       "note": "in Roman numerals C is 100 and L is 50"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman called Irene looks roughly a century and a half old.",
+     "walkthrough": "'About' looks like 'roughly', but it is a placing instruction. Nothing in the clue defines the answer, a verb meaning to lie back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -1105,9 +1242,32 @@
     "enumeration": "9"
    },
    "solution": "NEPTUNIAN",
-   "annotationWithheld": {
-    "why": "Ten up in an anagram: anagram of TEN UP IN AN with no clue word defining NEPTUNIAN",
-    "clue": "Ten up in an anagram"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anagram",
+       "at": 13,
+       "note": "the clue says outright that the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ten up in an",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ten things are pointing upwards inside a word puzzle.",
+     "walkthrough": "'In an' looks like part of the instruction, but its letters are needed too. Nothing defines the answer, an adjective from the name of a sea god or planet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {

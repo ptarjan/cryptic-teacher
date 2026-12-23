@@ -57,7 +57,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -102,7 +103,6 @@
      "definitionFit": "A cutlet is a small chop or slice of veal, lamb or pork, a kind of meat."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "allowed"
     }
@@ -153,7 +153,6 @@
      "definitionFit": "Cribbage is a card game scored by moving pegs along a board."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Sounds"
@@ -215,7 +214,6 @@
      "definitionFit": "Titania is the fairy queen in A Midsummer Night's Dream, so a female figure the clue can call 'her'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "return"
     }
@@ -288,7 +286,6 @@
      "definitionFit": "An uppercut is a punch thrown upward at the chin, a boxing blow."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "slice"
     }
@@ -340,7 +337,6 @@
      "definitionFit": "The idiom means to make an offer of marriage, which is what proposing is."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Uncle's"
@@ -383,7 +379,6 @@
      "definitionFit": "Ethiope is an old poetic word for a native of Ethiopia, the man of the biblical proverb about changing one's skin."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Skinner"
@@ -403,9 +398,50 @@
     "enumeration": "7"
    },
    "solution": "CERAMIC",
-   "annotationWithheld": {
-    "why": "Circe confused about the time of day (7): the wordplay is CIRCE rearranged round AM, but every word is wordplay and no word defines CERAMIC, as printed on the scan",
-    "clue": "Circe confused about the time of day"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 15,
+       "note": "about can mean surrounding, so one piece goes on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confused",
+         "at": 6,
+         "note": "something confused is in disorder, so the letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Circe",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "the time of day",
+       "at": 21,
+       "gives": "AM",
+       "note": "a.m. marks the hours before noon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The enchantress of the Odyssey has no idea what the clock says.",
+     "walkthrough": "Nothing in the clue defines the answer, a word for fired clay ware; setters of the day sometimes gave wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -440,7 +476,6 @@
      "definitionFit": "Attiring oneself was once called tiring, and a fag is something exhausting, as wearying work is."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "fag"
@@ -489,7 +524,6 @@
      "definitionFit": "The phrase mocks elderly, old-fashioned senior army officers as relics of a past age."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Dug-outs"
@@ -537,7 +571,6 @@
      "definitionFit": "The idiom means in serious trouble, and the cartoon missionary is literally sitting in the cannibals' pot."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -578,7 +611,6 @@
      "definitionFit": "Someone who rents pays for the use of a thing that never becomes his own."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -615,7 +647,6 @@
      "definitionFit": "To bone was old slang for to steal, and stays were stiffened with strips of whalebone."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "stays"
     }
@@ -669,7 +700,6 @@
      "definitionFit": "The schoolmen were medieval scholastic theologians, who wrote and argued in solemn Latin."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -687,10 +717,33 @@
     "enumeration": "14"
    },
    "solution": "GRANDILOQUENCE",
-   "annotationWithheld": {
-    "why": "High — horse Talk — by \"Old Racing Queen\" (14): GRANDILOQUENCE is an anagram of OLD RACING QUEEN, but no clue word signals the anagram, and 'by' cannot honestly carry that job",
-    "clue": "High — horse Talk — by \"Old Racing Queen\"",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "High — horse Talk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Old Racing Queen",
+       "at": 24,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A haughty speech is given by a veteran queen of the turf.",
+     "walkthrough": "The quotation marks suggest a pen name, but the three words are there only for their letters. To be on one's high horse is to be haughty.",
+     "definitionFit": "Pompous, lofty speaking is what someone on their high horse delivers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Queen"
+    }
    }
   },
   {
@@ -735,7 +788,6 @@
      "definitionFit": "To be assailed is to be attacked, set upon or fallen upon."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "ninny"
     }
@@ -783,7 +835,6 @@
      "definitionFit": "The phrase means costly, unwanted possessions, from the pale pachyderms Siamese kings gave to courtiers they wished to ruin."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -820,7 +871,6 @@
      "definitionFit": "Small villages are common in rural areas, while Shakespeare wrote just one play about the Danish prince."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -871,7 +921,6 @@
      "definitionFit": "Thorney Island was the ancient name of the Thames island where Westminster Abbey and Palace now stand."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Old"
     }
@@ -912,7 +961,6 @@
      "definitionFit": "A halidom is a holy relic or sacred thing, used in old oaths such as 'by my halidom'."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -965,7 +1013,6 @@
      "definitionFit": "A reply such as 'No, there' is an answer, the response to a question."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -1006,7 +1053,6 @@
      "definitionFit": "Being on land rather than at sea is what the adverb means, as a land horse is."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -1025,10 +1071,32 @@
     "enumeration": "9"
    },
    "solution": "SOMNOLENT",
-   "annotationWithheld": {
-    "why": "Lemon's not sleepy (9): SOMNOLENT is an anagram of LEMONS NOT, but no clue word signals the anagram, so the wordplay has no indicator",
-    "clue": "Lemon's not sleepy",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sleepy",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Lemon's not",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Lemon is wide awake.",
+     "walkthrough": "'Not sleepy' reads as one phrase meaning alert; split it, since 'not' belongs with the letters to be rearranged.",
+     "definitionFit": "Both words describe a person who is drowsy and ready to nod off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "not"
+    }
    }
   },
   {
@@ -1067,7 +1135,6 @@
      "definitionFit": "Lotta is a girl's name, the empress's name minus its vehicle."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "car"
@@ -1110,7 +1177,6 @@
      "definitionFit": "The sea is what Byron addressed in his famous line, the deep blue waters he bids roll."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1162,7 +1228,6 @@
      "definitionFit": "The phrase means a large amount, and also reads as fine timber and as a bargain."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Nice"
@@ -1205,7 +1270,6 @@
      "definitionFit": "Charles Lamb is best known for his short prose pieces, so a writer like him is an author of such pieces."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Lamblike"
@@ -1248,7 +1312,6 @@
      "definitionFit": "To impend is to hang over threateningly, to be about to happen."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }

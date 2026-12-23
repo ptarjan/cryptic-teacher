@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -411,9 +412,40 @@
     "enumeration": "8"
    },
    "solution": "PLEDGETS",
-   "annotationWithheld": {
-    "why": "Short points round the ledge (8): PLEDGETS is PTS (short points) round LEDGE, but no clue word defines a pledget (a small wad of lint), so 'Short points' would be both the definition and the wordplay",
-    "clue": "Short points round the ledge"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 13,
+       "note": "round can mean surrounding, so one piece goes on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Short points",
+       "at": 0,
+       "gives": "PTS",
+       "note": "'pts' is the usual short form of 'points', as in a score"
+      },
+      {
+       "words": "the ledge",
+       "at": 19,
+       "gives": "LEDGE",
+       "note": "the clue gives this word itself; 'the' only makes the phrase read naturally"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Brief spikes of rock stand about a narrow shelf on a cliff.",
+     "walkthrough": "Nothing in the clue defines the answer, a small wad of lint for dressing a wound; setters of the day sometimes gave wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Short"
+    }
    }
   },
   {
@@ -938,10 +970,33 @@
     "enumeration": "6"
    },
    "solution": "MIMOSA",
-   "annotationWithheld": {
-    "why": "Amos, I'm floral (6): MIMOSA is an anagram of AMOS IM, but no clue word signals the rearrangement unless 'floral' is both the indicator and the definition, a word doing two jobs",
-    "clue": "Amos, I'm floral",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "floral",
+      "at": 10,
+      "note": "'floral' is an adjective standing loosely for something that bears blossom"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Amos, I'm",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tells Amos that they are covered in flowers.",
+     "walkthrough": "The name and 'I'm' look like conversation, but together they are only a supply of letters.",
+     "definitionFit": "It is a plant grown for its fluffy yellow blossom, so it belongs to the world of flowers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Amos"
+    }
    }
   },
   {
