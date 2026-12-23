@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -218,9 +219,52 @@
     "enumeration": "6"
    },
    "solution": "SOLDER",
-   "annotationWithheld": {
-    "why": "The red, takes a turn under the sun (6): SOL plus RED reversed gives the letters, but no clue word defines the metal alloy, so the clue as held lacks a definition",
-    "clue": "The red, takes a turn under the sun"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "under",
+       "at": 22,
+       "note": "in a down answer, what is under something else is written after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the sun",
+       "at": 28,
+       "gives": "SOL",
+       "note": "Sol is the Roman sun god and a name for the sun itself"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "takes a turn",
+         "at": 9,
+         "note": "to turn is to face the other way, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The red",
+         "at": 0,
+         "gives": "RED",
+         "note": "the colour, taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A communist goes for a stroll in fine weather.",
+     "walkthrough": "The answer is the metal alloy used for joining other metals, which no word in the clue defines."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "red"
+    }
    }
   },
   {
@@ -483,33 +527,29 @@
    "annotation": {
     "definitions": [
      {
-      "text": "a blow",
-      "at": 15
+      "text": "What a blow",
+      "at": 10
      }
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "What",
-       "at": 10,
-       "note": "an exclamation of surprise, as if the letters have been knocked about and come out in a new order"
-      }
-     ],
      "parts": [
       {
        "words": "It's me",
-       "at": 0
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "Someone owning up after landing a heavy punch.",
-     "definitionFit": "A smite is a heavy stroke, the noun from the verb to strike hard."
+     "surface": "Someone's arrival on the doorstep is a great disappointment.",
+     "walkthrough": "'What a blow' sounds like a cry of dismay, but the blow is a physical one.",
+     "definitionFit": "Usually a verb, this can also be a noun for a heavy stroke or hit."
     },
     "features": {
      "aptDefinition": false,
-     "misdirectedWord": "What"
+     "joke": "pun",
+     "misdirectedWord": "blow"
     }
    }
   },
@@ -706,9 +746,40 @@
     "enumeration": "5"
    },
    "solution": "ADDLE",
-   "annotationWithheld": {
-    "why": "8 without the ship (5): SADDLES less SS gives the letters, but no clue word defines the answer (to confuse), so the clue as held lacks a definition",
-    "clue": "8 without the ship"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 2,
+       "note": "without means lacking, so some letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "8",
+       "at": 0,
+       "gives": "SADDLES",
+       "note": "the number sends you to the solution at 8, which is saddles"
+      },
+      {
+       "words": "the ship",
+       "at": 10,
+       "gives": "SS",
+       "note": "SS is the abbreviation for steamship, put before a vessel's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Eight people have lost their vessel.",
+     "walkthrough": "The two letters to be lost are not side by side. The answer means to confuse, which no word in the clue tells you."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "8"
+    }
    }
   },
   {
