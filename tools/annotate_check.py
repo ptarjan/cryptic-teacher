@@ -2661,9 +2661,9 @@ def main(argv):
         rc, out = run([sys.executable, str(TOOLS / "apply_annotations.py"),
                        stem, str(pending), "--no-validate", *by])
         print(out)
-        if rc == downloads.DEFERRED_RC:   # apply met the share away: nothing was saved
-            print(f"annotate_check {stem}: deferred, nothing was applied and {shown} is unchanged. "
-                  f"{downloads.STOP_NOW}.")
+        if rc == downloads.DEFERRED_RC:   # apply met the share away or a refused file: nothing was saved
+            why = downloads.STOP_REFUSED if downloads.REFUSED_LINE in out else downloads.STOP_NOW
+            print(f"annotate_check {stem}: deferred, nothing was applied and {shown} is unchanged. {why}.")
             return downloads.DEFERRED_RC
         # A bag run (--partial) writes the clues that pass and keeps the old hint
         # on the ones apply refused. The file as it stands may then validate, and

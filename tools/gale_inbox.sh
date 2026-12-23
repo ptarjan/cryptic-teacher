@@ -24,7 +24,8 @@ export OCR_REMOTE="${OCR_REMOTE-$(python3 "$(dirname "$0")/desktop_hosts.py" rem
 # A sync tick ends 75 when the media disk is away ("deferred: media disk not
 # mounted", tools/downloads.py): it never began and the next tick retries, so
 # it ends 0 (the line stays in the log) rather than wake the room every minute.
-# Any other status, and any other argument, passes through.
+# Any other status, and any other argument, passes through. A file the disk refuses
+# this account ends 75 as well; downloads.py alerts that itself.
 tick_status() {  # tick_status <args> <status>
   [ "$1" = sync ] && [ "$2" -eq 75 ] && return 0
   return "$2"

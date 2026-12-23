@@ -12,8 +12,8 @@
 # credential of its own, and every failure mode here is a no-op — an alert that
 # can't be sent must never take the run down with it.
 #
-# Identical alerts are sent once per ALERT_REPEAT_HOURS. The pre-reset job fires
-# hourly, so one lapsed access token would otherwise post the same paragraph
+# Identical alerts (or all sharing an ALERT_KEY) are sent once per
+# ALERT_REPEAT_HOURS. The pre-reset job fires hourly, so one lapsed access token would otherwise post the same paragraph
 # every hour, and a channel that cries wolf on the hour trains its one reader to
 # scroll past it — which is the silent failure again, wearing the opposite mask.
 # The log still records every occurrence; only the channel is spared.
@@ -134,7 +134,7 @@ alert() {
   local stamp
   # shasum is macOS's; Linux hosts have sha1sum. Same digest either way.
   local sum=sha1sum; command -v sha1sum >/dev/null || sum=shasum
-  stamp="$ALERT_STATE_DIR/$(printf '%s' "$*" | $sum | cut -c1-16)"
+  stamp="$ALERT_STATE_DIR/$(printf '%s' "${ALERT_KEY:-$*}" | $sum | cut -c1-16)"
   mkdir -p "$ALERT_STATE_DIR" 2>/dev/null || true
   if [ -f "$stamp" ] &&
      [ -z "$(find "$stamp" -mmin "+$((ALERT_REPEAT_HOURS * 60))" 2>/dev/null)" ]

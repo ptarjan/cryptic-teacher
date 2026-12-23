@@ -86,15 +86,19 @@ MEDIA_DOWN = re.compile(r"\.on-media-disk is missing|media disk (?:is )?not moun
 
 
 def media_outage(reason):
-    """Whether `reason` is the media disk's absence: MEDIA_DOWN's wording, or a FileNotFoundError
-    naming a path under the media root while the disk is missing (12-05: the empty mount point
+    """Whether `reason` is the media disk's and not the item's: MEDIA_DOWN's wording; a refused
+    file (downloads.REFUSED_LINE, or a PermissionError naming a path under the media roots); or a
+    FileNotFoundError naming such a path while the disk is missing (12-05: the empty mount point
     made every missing blog post look like the puzzle's own failure)."""
-    if MEDIA_DOWN.search(reason or ""):
-        return True
     import downloads
-    return bool(re.search(r"FileNotFoundError|No such file", reason or "")
-                and downloads.disk_missing()
-                and any(str(root) in reason for root in {downloads.ROOT, downloads.MEDIA_ROOT}))
+    reason = reason or ""
+    if MEDIA_DOWN.search(reason) or downloads.REFUSED_LINE in reason:
+        return True
+    if not any(str(root) in reason for root in {downloads.ROOT, downloads.MEDIA_ROOT, downloads.GALE_CROSSWORDS}):
+        return False
+    if re.search(r"PermissionError|Permission denied|Operation not permitted", reason):
+        return True
+    return bool(re.search(r"FileNotFoundError|No such file", reason) and downloads.disk_missing())
 
 
 # Entry fields that are the puzzle and not our work on it, after the entry's id.
@@ -406,8 +410,9 @@ def spent_retry(held, data, pid):
 
 @alone
 def cmd_record(args):
-    if media_outage(args.reason):   # even --judged: no media disk says nothing about the puzzle
-        print(f"not recording {args.id}: the media disk is missing, it stays due")
+    if media_outage(args.reason):   # even --judged: the media's failure says nothing about the puzzle
+        print(f"not recording {args.id}: the media disk did not serve the run (missing, or a file on it refused "
+              "this account), it stays due")
         sys.exit(3)
     if not args.judged and TRANSIENT.search(args.reason or ""):
         print(f"not recording {args.id}: that failure was ours or the "

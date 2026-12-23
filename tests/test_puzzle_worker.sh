@@ -88,6 +88,8 @@ trap 'rm -rf "$stub" tools/_ann_pw-test-$$.json tools/_puzzle_pw-test-$$.json' E
 cat >"$stub/claude" <<'STUB'
 #!/bin/bash
 printf '%s\n' "$*" >>"$CALLS"
+# A run whose tool was refused a file on the media disk (downloads._say_refused).
+[ -z "${REFUSE:-}" ] || echo "deferred: permission denied on the media disk (/m/a.pdf) -- STOP NOW: x" >>"$CT_MEDIA_REFUSED_LOG"
 # Everything after `-p <task>`, one argument per line, for the prefix check.
 [ -n "${PREFIX:-}" ] && printf '%s\n' "${@:3}" >"$PREFIX"
 # The puzzle the run's hook may check behind it (annotate_check.hook).
@@ -99,7 +101,7 @@ echo "done"
 STUB
 chmod +x "$stub/claude"
 # shellcheck disable=SC2329  # its stubs are called by the sourced worker
-flow() (   # mode: accepted | refused | nofill | nohints | traceback | badhints | mend-nofill | mend-nodef | mend-noans | mend-twice | mend-hints
+flow() (   # mode: accepted | denied | refused | nofill | nohints | traceback | badhints | mend-nofill | mend-nodef | mend-noans | mend-twice | mend-hints
   PATH="$stub:$PATH" CALLS="$stub/calls" EVENTS="$stub/events"
   export CALLS
   : >"$CALLS"; : >"$EVENTS"
@@ -117,6 +119,7 @@ flow() (   # mode: accepted | refused | nofill | nohints | traceback | badhints 
     case "$1" in
       tools/apply_solution.py)
         [ "$MODE" = deferred ] && { echo "deferred: media disk not mounted (/Volumes/Media)"; return 75; }
+        [ "$MODE" = denied ] && { echo "deferred: permission denied on the media disk (/m/a.pdf) -- STOP NOW: x"; return 75; }
         [ "$MODE" = refused ] && { echo "REJECTED — 1 problem(s), nothing written:"; echo "  1-across: crossing disagrees"; return 1; }
         # azed-2578 and listener-4 as the burn's check printed them (12-03, 10-09)
         [ "$MODE" = mend-noans ] && { echo "REJECTED — 3 problem(s), nothing written:"; echo "  27-down: no answer given"; echo "  31-down: 'HYA' is 3 letters, grid wants 4"; echo "  27-down: no definition given"; return 1; }
@@ -189,6 +192,13 @@ check "nothing is recorded, discarded or alerted" "$(grep -c 'failed_inputs\|^di
 check "and its hints are not put back yet" "$(grep -c 'tools/annotate_check.py' <<<"$events")" "0"
 out=$(flow accepted)
 check "an applied fill is not marked deferred" "$(got deferred)" "no"
+out=$(flow denied)
+events=$(cat "$stub/events")
+check "a fill the applier was refused a file for is deferred the same way" "$(got applied)|$(got fill)|$(got deferred)" "4|kept|yes"
+check "and is no verdict on the puzzle" "$(grep -c 'failed_inputs\|^discard' <<<"$events")" "0"
+out=$(REFUSE=1 flow accepted)
+check "a refusal inside the session reaches the run's log" \
+  "$(grep -c '^deferred: permission denied on the media disk (/m/a.pdf)' "$stub/log")" "1"
 
 out=$(flow nohints)
 events=$(cat "$stub/events")
@@ -716,7 +726,7 @@ nochange() (   # what
     return 0
   }
   WORKER_BATCH_ON=1
-  _worker_finish pw-n "$1" "" /dev/null >/dev/null
+  _worker_finish pw-n "$1" "" "${LOG:-/dev/null}" >/dev/null
   echo "rc=$? returned=${WORKER_RETURNED:-}"
   echo "alerts=$(grep -c '^alert' "$ev")"
   echo "marked=$(grep -c '^python3 tools/shape_queue.py --mark-tried pw-n$' "$ev")"
@@ -743,6 +753,10 @@ check "a run that changed nothing while the media share is away is deferred: no 
 check "and its ann file is salvaged, the puzzle left due" "$(got salvaged)" "1"
 out=$(nochange Annotate)
 check "with the share serving, the same run is a no-change as before" "$(got rc)" "0 returned="
+echo "deferred: permission denied on the media disk (/m/a.pdf) -- STOP NOW: x" >"$stub/denied.log"
+out=$(LOG="$stub/denied.log" nochange Annotate)
+check "a run that changed nothing after the media disk refused it a file is deferred, nothing recorded or tried" \
+  "$(got rc)|$(got recorded)|$(got marked)|$(got post)" "1 returned=1|0|0|none"
 
 [ "$fails" = 0 ] && echo "puzzle worker: all checks passed" || echo "puzzle worker: $fails FAILED"
 exit $((fails > 0))

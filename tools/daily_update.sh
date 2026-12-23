@@ -210,7 +210,8 @@ ANNOTATE_MAX_MINUTES="${ANNOTATE_MAX_MINUTES:-90}"
 
 # A step or unit that exits 75 never began: the media disk is not there (downloads.py ends an
 # uncaught MediaMissing with "deferred: media disk not mounted (<path>)" and 75; a unit may
-# also wait for another reason). No alert, nothing to commit, retried at the next tick.
+# also wait for another reason). No alert, nothing to commit, retried at the next tick. A file the
+# media disk refuses this account exits 75 too, and downloads.py alerts that itself.
 DEFERRED_RC=75
 deferred_rc() { [ "${1:-}" = "$DEFERRED_RC" ]; }
 
@@ -724,7 +725,7 @@ unit_annotate() {  # id [solve]
         # 4: the media disk is away. The fill and the conversation are kept for the next unit
         # given this puzzle (worker_put_back resumes it); no alert, nothing recorded.
         if [ "$applied" -eq 4 ]; then
-          echo "solve of $num kept: the media disk is away, so its fill is checked at the next run"
+          echo "solve of $num kept: the media disk did not serve its check, so its fill is checked at the next run"
           continue
         fi
         # 5: the run withdrew over a preamble nobody had read: the fill is filed and committed with the

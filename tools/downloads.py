@@ -16,6 +16,7 @@ import os
 import re
 import shutil
 import socket
+import subprocess
 import sys
 from pathlib import Path
 
@@ -80,15 +81,15 @@ def _outage_errno(code):
 
 
 def _on_media_errno(e, test):
-    """Whether `e`, or what it was raised from (__cause__), is an OSError on a path under the
-    media root whose errno passes `test`."""
+    """The OSError on a path under the media root whose errno passes `test`: `e` or what it was
+    raised from (__cause__); None when there is none."""
     seen = set()
     while e is not None and id(e) not in seen:
         seen.add(id(e))
         if isinstance(e, OSError) and (on_media(e.filename) or on_media(e.filename2)) and test(e.errno):
-            return True
+            return e
         e = e.__cause__
-    return False
+    return None
 
 
 def media_down(e):
@@ -102,14 +103,47 @@ def media_down(e):
     return _on_media_errno(e, lambda code: _outage_errno(code) or (
         # A file "absent" from a disk that is not there (the mount point left empty
         # when Media dropped off, 12-05) is the outage, not a verdict on the file.
-        (code == errno.ENOENT or code in REFUSED_ERRNOS) and disk_missing()))
+        (code == errno.ENOENT or code in REFUSED_ERRNOS) and disk_missing())) is not None
 
 
 def media_failure(e):
     """Whether `e` is the media's error and never the item's: an outage (media_down), or this
     account refused a path under the media root. A reader that keeps a verdict for a source that
     raises lets this one through: an outage then defers, a refusal fails in sight."""
-    return media_down(e) or _on_media_errno(e, lambda code: code in REFUSED_ERRNOS)
+    return media_down(e) or media_refused(e) is not None
+
+
+def media_refused(e):
+    """The refusal behind `e` when this account may not touch a path under the media root and
+    that is no outage (the disk is there, on no share); else None. _say_refused reports it."""
+    return None if media_down(e) else _on_media_errno(e, lambda code: code in REFUSED_ERRNOS)
+
+
+#: How a run a refusal ends says so (media_refused). tools/puzzle_worker.sh and
+#: tools/failed_inputs.py read it: it is never the puzzle's verdict.
+REFUSED_LINE = "deferred: permission denied on the media disk"
+STOP_REFUSED = ("STOP NOW: this account may not touch that file, so this run cannot be finished; end your turn, "
+                "do not retry, change permissions or work round it")
+
+
+def _say_refused(e):
+    """Report the refusal `e` (media_refused): its line on stderr, the same line appended to
+    CT_MEDIA_REFUSED_LOG (a worker's session, whose tool output the worker never sees), and an
+    alert, since no waiting mends it and the caller exits DEFERRED_RC, which nobody reads. One
+    alert per ALERT_REPEAT_HOURS over every file, job and tree (tools/alert.sh, ALERT_KEY)."""
+    path = os.fsdecode(e.filename if on_media(e.filename) else e.filename2)
+    line = f"{REFUSED_LINE} ({path}) -- {STOP_REFUSED}"
+    print(line, file=sys.stderr, flush=True)
+    log = os.environ.get("CT_MEDIA_REFUSED_LOG")
+    if log:
+        with open(log, "a") as f:
+            f.write(line + "\n")
+    message = (f"a file on the media disk refuses this account ({path}), so the work that needs it is deferred "
+               "until its owner or mode is put right; waiting will not mend it")
+    # The stamp lives in the main checkout: a unit's own tree would repeat the alert per tree.
+    subprocess.run(["bash", "-c", ': "${ALERT_STATE_DIR:=$(dirname "$(git -C "$1" rev-parse --path-format=absolute '
+                    '--git-common-dir)")/.alert-state}"; . "$1/alert.sh" && ALERT_KEY=media-refused alert "$2"',
+                    "alert", str(Path(__file__).resolve().parent), message], stdout=2, check=False)
 
 
 class MediaMissing(OSError):
@@ -293,13 +327,18 @@ def deferrable(main, *args):
     """Run a filer's main(): the media disk or share not answering (media_down), or a source
     site not answering (SourceUnavailable), is not a bug but a deferral. Say so in one quiet
     line and return 75, which daily_update.sh's units take as "never began": no alert, nothing
-    to commit, retried at the next tick (and the workflows print a ::warning for it)."""
+    to commit, retried at the next tick (and the workflows print a ::warning for it). A refused
+    file (media_refused) returns 75 too, and is alerted (_say_refused)."""
     try:
         return main(*args)
     except SourceUnavailable as e:
         print(f"deferred, the source is not answering ({e})", file=sys.stderr, flush=True)
         return DEFERRED_RC
     except OSError as e:
+        refused = media_refused(e)
+        if refused:
+            _say_refused(refused)
+            return DEFERRED_RC
         if not media_down(e):
             raise
         print(f"deferred, the media disk is not there ({type(e).__name__}: {e})", file=sys.stderr, flush=True)
@@ -312,7 +351,7 @@ DEFERRED_RC = 75
 def _defer_on_media_missing(prev):
     """A sys.excepthook that ends an uncaught MediaMissing (or media_down), or SourceUnavailable,
     as one quiet line and exit 75, the "never began" of daily_update.sh: no traceback for its
-    alert scan to find.
+    alert scan to find. A refused file (media_refused) exits 75 too, said as that and alerted.
     Any other exception goes to the hook it replaced."""
     def hook(etype, value, tb):
         if isinstance(value, SourceUnavailable):
@@ -325,6 +364,14 @@ def _defer_on_media_missing(prev):
         if isinstance(value, MediaMissing) or (isinstance(value, OSError) and media_down(value)):
             where = getattr(value, "filename", None) or ROOT
             print(f"deferred: media disk not mounted ({where}) -- {STOP_NOW}", file=sys.stderr, flush=True)
+            try:
+                sys.stdout.flush()
+            except Exception:
+                pass
+            os._exit(DEFERRED_RC)
+        refused = media_refused(value)
+        if refused:
+            _say_refused(refused)
             try:
                 sys.stdout.flush()
             except Exception:

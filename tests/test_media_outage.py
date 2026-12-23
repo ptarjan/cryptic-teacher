@@ -14,6 +14,7 @@ import errno
 import io
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -25,6 +26,15 @@ import _path  # puts tools/ on sys.path
 tmp = tempfile.mkdtemp()
 os.environ["CT_DOWNLOADS"] = os.path.join(tmp, "dl")
 os.environ["FAILED_INPUTS_FILE"] = os.path.join(tmp, "failed.json")
+# alert.sh sends through the wake.sh beside its env file: a stub here that keeps what it is handed.
+os.makedirs(os.path.join(tmp, "household", "tools"))
+sent = Path(tmp) / "sent"
+wake = Path(tmp) / "household" / "tools" / "wake.sh"
+wake.write_text(f'#!/bin/sh\nprintf "%s\\n" "$3" >>"{sent}"\n')
+wake.chmod(0o755)
+os.environ["ALERT_ENV_FILE"] = os.path.join(tmp, "household", ".env")
+os.environ["ALERT_STATE_DIR"] = os.path.join(tmp, "alerts")
+os.environ.pop("CT_MEDIA_REFUSED_LOG", None)
 fails = 0
 
 
@@ -103,6 +113,29 @@ try:
         downloads._share_mount = real_mount
     same("a refusal off the media root is neither", downloads.media_failure(
         PermissionError(errno.EACCES, "Permission denied", "/nowhere/else.json")), False)
+
+    # A refusal ends a run 75 like an outage, but says what it is, and is heard: one alert over every file.
+    denied = downloads.ROOT / "a.pdf"
+    run = lambda body: subprocess.run([sys.executable, "-c", f"import sys, downloads\n{body}"],
+                                      capture_output=True, text=True)
+    raised = f"raise PermissionError(13, 'Permission denied', {os.fspath(denied)!r})"
+    for how, got in (("uncaught", run(raised)),
+                     ("in deferrable", run(f"def main():\n {raised}\nsys.exit(downloads.deferrable(main))"))):
+        line = next((x for x in got.stderr.splitlines() if x.startswith("deferred:")), "")
+        same(f"a refusal {how} exits 75", got.returncode, downloads.DEFERRED_RC)
+        same(f"and {how} says permission denied, naming the path, never that the disk is away",
+             (line.startswith(f"{downloads.REFUSED_LINE} ({denied})"), "not mounted" in got.stderr,
+              downloads.STOP_NOW in got.stderr, "end your turn" in line), (True, False, False, True))
+    run(f"raise PermissionError(13, 'Permission denied', {os.fspath(downloads.ROOT / 'b.pdf')!r})")
+    same("three refusals send one alert, naming the first file",
+         (sent.read_text().count("refuses this account"), str(denied) in sent.read_text()), (1, True))
+
+    # And no such reason is ever filed against a puzzle.
+    for reason in (f"{downloads.REFUSED_LINE} ({denied}) -- x", f"PermissionError: [Errno 13] Permission denied: '{denied}'",
+                   f"cp: cannot open '{denied}': Permission denied"):
+        same(f"failed_inputs refuses: {reason[:40]}", failed_inputs.media_outage(reason), True)
+    same("a refusal off the media root is the run's own", failed_inputs.media_outage(
+        "PermissionError: [Errno 13] Permission denied: '/nowhere/else.json'"), False)
     state["missing"] = True
 
     # the post reader: an absent disk is no absent post.

@@ -370,7 +370,8 @@ worker_annotate() {   # id log sidfile task [note] [fill]
   # shellcheck disable=SC2086 # $WORKER_WRAP is a command and its arguments, or nothing
   # CT_TASK_PUZZLE: tools/puzzle_paths.py resolve_puzzle reads it, so a bare
   # number the run types that two papers share still means this puzzle.
-  CT_TASK_PUZZLE="$id" CT_AUTO_CHECK="$auto" "$(dirname "${BASH_SOURCE[0]}")/low_cpu.sh" $WORKER_WRAP claude -p "$prompt" "${sess[@]}" "${CLAUDE_HEADLESS[@]}" \
+  rm -f "$log.refused"
+  CT_MEDIA_REFUSED_LOG="$log.refused" CT_TASK_PUZZLE="$id" CT_AUTO_CHECK="$auto" "$(dirname "${BASH_SOURCE[0]}")/low_cpu.sh" $WORKER_WRAP claude -p "$prompt" "${sess[@]}" "${CLAUDE_HEADLESS[@]}" \
     --append-system-prompt-file tools/annotate_prompt.md \
     --exclude-dynamic-system-prompt-sections \
     --tools Read,Write,Edit,Bash,WebSearch,WebFetch \
@@ -380,6 +381,12 @@ worker_annotate() {   # id log sidfile task [note] [fill]
     --effort "$WORKER_EFFORT" \
     --allowedTools "$tools" \
     --max-turns "$(worker_max_turns "$kind" "$sidfile")" >"$log" 2>&1
+  local rc=$?
+  # A file the media disk refused the session (downloads._say_refused): the run's log keeps only
+  # its last words, so the line joins it, where _worker_finish and the failure ledger read it.
+  [ ! -s "$log.refused" ] || head -n 1 "$log.refused" >>"$log"
+  rm -f "$log.refused"
+  return "$rc"
 }
 
 # The one line that says why output $1 failed, for logs and the solve ledger.
@@ -516,7 +523,8 @@ worker_apply() {   # id fill log verdict sidfile [notefile]
     # nothing is recorded, and the next launch applies the fill before any model call
     # (worker_fill_deferred).
     if [ "$rc" -eq 75 ]; then
-      echo "  [$id] the media disk is away, so the fill is kept and applied at the next launch: $(worker_verdict_line "$verdict" | cut -c1-200)"
+      # Or it refused this account a file (downloads.REFUSED_LINE, already alerted): the same, unjudged.
+      echo "  [$id] the media disk did not serve the check, so the fill is kept and applied at the next launch: $(worker_verdict_line "$verdict" | cut -c1-200)"
       : >"${sidfile%.sid}.deferred"
       return 4
     fi
@@ -1527,9 +1535,12 @@ _worker_finish() {
   # blog cross-check met the outage (deferred, 75, "STOP NOW" to the session) and nothing was saved.
   # That says nothing about the puzzle: no record, no alert, it stays due and is retried once the share
   # serves. The session's _ann file is salvaged (worker_salvage) but not applied later without a new run.
+  # So too a file the media disk refused this account (worker_annotate's line in the log, alerted
+  # by downloads.py): a disk that is there and serving, so --away says no.
   if [ -z "$(git --no-optional-locks status --porcelain -- "$(puzzle_spec "$id")")" ] &&
-     python3 tools/downloads.py --away >/dev/null 2>&1; then
-    echo "  [$id] the media share is away and $what changed nothing: deferred, not recorded, it stays due"
+     { grep -q '^deferred: permission denied on the media disk (' "$log" 2>/dev/null ||
+       python3 tools/downloads.py --away >/dev/null 2>&1; }; then
+    echo "  [$id] the media disk did not serve the run and $what changed nothing: deferred, not recorded, it stays due"
     discard_puzzle "$id"
     WORKER_RETURNED=1
     return 1
@@ -1565,8 +1576,8 @@ _worker_finish() {
     # the file goes back as committed and the puzzle stays due, said out loud.
     if ! grep -qE '^  ERROR' "$vlog"; then
       echo "  [$id] the validator failed without naming a clue — file put back, it stays due"
-      # The media disk being away (downloads.py's "deferred:" line) is said by its own alarm, once.
-      grep -q '^deferred: media disk not mounted' "$vlog" ||
+      # The media disk being away, or refusing a file (downloads.py's "deferred:" lines), has its own alarm, once.
+      grep -qE '^deferred: (media disk not mounted|permission denied on the media disk)' "$vlog" ||
         alert "$what $id: validate_annotations.py failed before checking it, so its file was put back and it stays due:"$'\n'"\`\`\`"$'\n'"$(worker_validate_errors "$vlog" | head -5)"$'\n'"\`\`\`"
       discard_puzzle "$id"
       rm -f "$vlog"
