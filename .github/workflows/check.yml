@@ -181,4 +181,16 @@ jobs:
     steps:
       - name: Start the full suite
         if: needs.check.outputs.dispatch_tests == 'true'
-        run: gh workflow run tests.yml --ref master
+        # Not when master's newest commit, which is what it would test, has a run of the suite already: a code push that came
+        # just after this one started it, and twelve runners more did the same work again beside it (51215886781). That commit
+        # has to hold this push, and whatever is not known starts the suite.
+        run: |
+          at=$(gh api "repos/$GH_REPO/commits/master" --jq .sha) || at=""
+          holds=$([ -z "$at" ] || gh api "repos/$GH_REPO/compare/$GITHUB_SHA...$at" --jq .status) || holds=""
+          runs=$([ -z "$at" ] || gh api "repos/$GH_REPO/actions/workflows/tests.yml/runs?head_sha=$at&per_page=20" \
+            --jq '[.workflow_runs[] | select(.status != "completed" or .conclusion == "success" or .conclusion == "failure")] | length') || runs=0
+          if { [ "$holds" = ahead ] || [ "$holds" = identical ]; } && [ "${runs:-0}" -gt 0 ]; then
+            echo "::notice::the full suite runs on $at already, which holds this push"
+          else
+            gh workflow run tests.yml --ref master
+          fi
