@@ -10,7 +10,7 @@ Due: the held Telegraph pages whose widest cached window shows that (measured 20
 from fix_reasons import Reason
 
 TEXT = "Telegraph page whose clue lists over the grid were cut at the window's right edge, read again to the column's far edge"
-REREAD = "2026-12-31T23:59:00+00:00"  # ahead on purpose: the lander stamps the push minute (UTC)
+REREAD = "2026-12-23T21:56:00+00:00"  # ahead on purpose: the lander stamps the push minute (UTC)
 NUMBERS = frozenset((
     2054, 4493, 4494, 4949, 5274, 5294, 5326, 5457, 7372, 7421, 7987, 8071, 8122, 8128, 8198, 8205, 8223, 8227, 8228, 8239,
     8310, 8311, 8488, 8532, 8556, 8566, 8595, 8632, 8776, 8793, 8843, 8896, 8924, 8934, 8970, 9019, 9028, 9032, 9062, 9113,
