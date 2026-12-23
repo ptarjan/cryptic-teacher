@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # fetch_globeandmail.convert() takes the puzzle's number from a title with or
 # without the syndication notice, and refuses any title it does not know.
-import _path  # noqa: F401  puts tools/ on sys.path
+import _path  # puts tools/ on sys.path
 
 import fetch_globeandmail as g
 
