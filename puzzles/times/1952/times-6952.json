@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -999,14 +1000,43 @@
    },
    "length": 6,
    "clue": {
-    "text": "Fun and games when' there's wine aboard",
+    "text": "Fun and games when there's wine aboard",
     "enumeration": "6"
    },
    "solution": "SPORTS",
-   "annotationWithheld": {
-    "why": "Fun and games when' there's wine aboard: SPORTS is PORT in SS, but no clue word gives SS apart from 'aboard', which would be both the container indicator and the ship",
-    "clue": "Fun and games when' there's wine aboard",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fun and games",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "aboard",
+       "at": 32,
+       "gives": "SS",
+       "note": "aboard means in an SS, a steamship"
+      },
+      {
+       "words": "wine",
+       "at": 27,
+       "gives": "PORT",
+       "note": "port is a fortified wine from Portugal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cruise becomes jolly once the drink has been brought on to the ship.",
+     "walkthrough": "'Fun and games' usually means larking about; here the second half counts too. 'aboard' does the work of a whole phrase, since being on a ship is being inside it.",
+     "definitionFit": "Athletic contests are played for amusement, and the old sense of the word was simply merriment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "aboard"
+    }
    }
   },
   {

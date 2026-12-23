@@ -65,7 +65,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -553,10 +554,32 @@
     "enumeration": "6"
    },
    "solution": "STANCE",
-   "annotationWithheld": {
-    "why": "Clue as held 'Enacts the pose': 'the pose' defines STANCE, an anagram of 'Enacts', but no clue word indicates the anagram.",
-    "clue": "Enacts the pose",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the pose",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Enacts",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone performs a posture, as an actor or model might.",
+     "walkthrough": "'Enacts' reads as the verb of a sentence, but it is only there to supply letters; Times setters of the 1950s often gave no signal for that.",
+     "definitionFit": "Both words describe the way a person stands, as a batsman or golfer does before a stroke."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Enacts"
+    }
    }
   },
   {
