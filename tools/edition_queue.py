@@ -6837,7 +6837,13 @@ def ledger_upkeep(papers, cache):
     """Re-key and fold each paper's ledger (under its lock, so units append
     meanwhile): tens of seconds on the media mount, so each ledger once. (11-16: archive_org_editions/filed.jsonl
     is a dozen papers' ledger and was re-keyed once per paper, its lock held 3-5 min after each restart; a
-    plan made then left all those papers out, ledger_held.)"""
+    plan made then left all those papers out, ledger_held.)
+
+    Not on a partial PC copy (local_mirror): a scan not copied yet would be judged as it stands, and
+    12-23 that re-keyed 88,967 Gale rows nobody had looked at."""
+    import local_mirror
+    if local_mirror.path():
+        return
     done = set()
     for key in [k for k in papers if k != "listener"]:
         ledger = media_manifest.trove_ledger(ftp.CACHE) if key == "trove" else fa.ledger_of(cache, fa.FILERS[key])
