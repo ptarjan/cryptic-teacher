@@ -3472,7 +3472,9 @@ def backlog(rows, annotate_blocked=(), solve_blocked=(), only=(), index=None):
             and (p.get("hasSolutions") or p.get("modelPartial")
                  or (cold_solvable(p) and p["id"] not in solve_blocked))
             and (not only or p["series"] in only)]
-    todo = without_copies(todo, rows, index)
+    import puzzle_paths
+    with puzzle_paths.listed_once():   # it reads each cold solve's file: one listing a series, not one an id
+        todo = without_copies(todo, rows, index)
     todo = without_reprint_twins(todo)
     return round_robin(todo) + reannotate_tier(rows, annotate_blocked, only, {p["id"] for p in todo})
 
@@ -3635,11 +3637,16 @@ def clue_doubts_self_test():
     return bad
 
 
-def redo_apart(requests=(), lights=misread_lights):
+def redo_apart(requests, rows, lights=misread_lights):
     """The redo and partly hinted puzzles that need not wait for a re-read of their scan: a redo writes only the clues
     it owes, so it waits when one of those (or a light linked to it) is in doubt, not when another
     clue of the puzzle is. A re-read asked for any other reason (`requests`) may be about any clue,
-    and holds its puzzle. 12-05: 16 of the 39 hints due a redo waited on a clue that was not theirs."""
+    and holds its puzzle. 12-05: 16 of the 39 hints due a redo waited on a clue that was not theirs.
+
+    Of the requested puzzles only those `rows` (fresh_rows) has a clue to hint in are read: backlog() takes a fully
+    hinted puzzle off the redo list alone (reannotate_tier), whose puzzles are all read here, so no answer about
+    another one changes the queue. Reading every one asked for was ~25,000 files that cannot be queued, minutes
+    of a re-plan on a busy disk (12-23: each re-plan ran out its limit)."""
     import annotate_check
     import puzzle_paths
     import shape_queue
@@ -3648,17 +3655,19 @@ def redo_apart(requests=(), lights=misread_lights):
     # A partly hinted puzzle owes only its blank clues too (12-09: independent-2682 12A, whose hint a
     # reread of the answer dropped, sat blank behind a re-read of another clue): so a request's puzzle
     # is looked at as well. One with no hint at all is "None: the run takes the whole puzzle" below.
-    for pid in (shape_queue.puzzle_ids() | {r["id"] for r in requests}) - held:
-        try:
-            puzzle = json.loads(puzzle_paths.find_listed(pid).read_text(encoding="utf-8"))
-            due = annotate_check.to_write(puzzle, None)
-        except (AttributeError, KeyError, TypeError, OSError, ValueError, SystemExit):
-            continue
-        if not due:     # None: the run takes the whole puzzle
-            continue
-        groups = {f"{e['number']}-{e['direction']}": e.get("group") or () for e in puzzle["entries"]}
-        if not {x for d in due for x in (d, *groups.get(d, ()))} & lights(puzzle):
-            out.add(pid)
+    owing = {r["id"] for r in rows if not r["annotated"]}
+    with puzzle_paths.listed_once():   # each series listed once, not its year folders stat'd again an id
+        for pid in (shape_queue.puzzle_ids() | ({r["id"] for r in requests} & owing)) - held:
+            try:
+                puzzle = json.loads(puzzle_paths.find_listed(pid).read_text(encoding="utf-8"))
+                due = annotate_check.to_write(puzzle, None)
+            except (AttributeError, KeyError, TypeError, OSError, ValueError, SystemExit):
+                continue
+            if not due:     # None: the run takes the whole puzzle
+                continue
+            groups = {f"{e['number']}-{e['direction']}": e.get("group") or () for e in puzzle["entries"]}
+            if not {x for d in due for x in (d, *groups.get(d, ()))} & lights(puzzle):
+                out.add(pid)
     return out
 
 
@@ -4153,16 +4162,17 @@ def print_backlog(annotate_blocked, solve_blocked):
                          "python3 tools/fetch_puzzle.py --reindex-from-deploy")
     _progress(f"index read, {len(index['puzzles'])} rows", began)
     requests = scan_queue.open_requests()
-    apart = redo_apart(requests)
     rows = fresh_rows(index["puzzles"])
     del index  # ~130 MB of objects, not needed again
+    _progress(f"{len(rows)} rows, those written since the index re-read", began)
+    apart = redo_apart(requests, rows)
     doubts = clue_doubts(requests, rows)
     rereads = {r["id"] for r in requests} - apart - doubts
     if requests:
         print(f"  {len(rereads)} OCR'd puzzles wait on a re-read of their scan, left out until it lands; {len(doubts)} "
               "answered ones with only a clue in doubt do not", file=sys.stderr)
     whole = {r["id"] for r in rows if r.get("hasSolutions") and not r["annotated"]}
-    _progress(f"{len(rows)} rows, those written since the index re-read", began)
+    _progress("redos of a clue no re-read is about told apart", began)
     from fetch_puzzle import clue_index
     held_index = clue_index()
     held = clues_only_rows({r["id"] for r in rows}, index=held_index)
@@ -4432,7 +4442,8 @@ def cold_hold(rows, asked=(), solve_blocked=()):
     (waiting_ids), the launch (--cold-held) and the nightly picker (daily_update.sh)."""
     import solutions_wanted
     asked = set(asked)
-    held = [r for r in rows if r["id"] not in asked and not kept_fill(r["id"]) and cold_start_row(r, solve_blocked)]
+    # kept_fill last: it stats the disk, and only the few thousand rows that lack answers need it.
+    held = [r for r in rows if r["id"] not in asked and cold_start_row(r, solve_blocked) and not kept_fill(r["id"])]
     let_go = solutions_wanted.released(held)
     return {r["id"] for r in held if r["id"] not in let_go}
 

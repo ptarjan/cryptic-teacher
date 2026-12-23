@@ -169,10 +169,11 @@ redo.write_text(json.dumps({"id": pid, "entries": [
     {"number": 4, "direction": "across"}]}))
 shape_queue.puzzle_ids = lambda: {pid}
 F.puzzle_paths.find_listed = lambda i: redo
-def apart(*due, why="printedClue"):
+def apart(*due, why="printedClue", hinted=False):
     AC.to_write = lambda p, before: list(due)
-    return P.redo_apart([{"id": pid, "why": [why]}], lambda p: {"1-across"})
+    return P.redo_apart([{"id": pid, "why": [why]}], [{"id": pid, "annotated": hinted}], lambda p: {"1-across"})
 check("a redo of another clue does not wait", {pid}, apart("4-across"))
+check("nor one of a fully hinted puzzle on the redo list", {pid}, apart("4-across", hinted=True))
 check("a redo of the doubted clue waits", set(), apart("4-across", "1-across"))
 check("so does one of a clue linked to it", set(), apart("3-across"))
 check("a re-read asked for another reason holds the puzzle", set(), apart("4-across", why="pushConflict"))
@@ -180,9 +181,17 @@ check("a re-read asked for another reason holds the puzzle", set(), apart("4-acr
 shape_queue.puzzle_ids = lambda: set()
 check("a partly hinted puzzle with another clue in doubt does not wait", {pid}, apart("4-across"))
 check("a partly hinted puzzle whose blank clue is in doubt waits", set(), apart("1-across"))
+# A fully hinted puzzle off the redo list cannot be queued, so its file is not read (12-23: ~25,000 of them were, and
+# every re-plan ran out its limit).
+opened = []
+F.puzzle_paths.find_listed = lambda i: opened.append(i) or redo
+check("a fully hinted puzzle off the redo list is not judged", set(), apart("4-across", hinted=True))
+check("nor its file opened", [], opened)
+apart("4-across")
+check("a partly hinted one's is", [pid], opened)
 AC.to_write = lambda p, before: None
 check("a puzzle with no hint yet takes the whole run and waits", set(),
-      P.redo_apart([{"id": pid, "why": ["printedClue"]}], lambda p: {"1-across"}))
+      P.redo_apart([{"id": pid, "why": ["printedClue"]}], [{"id": pid, "annotated": False}], lambda p: {"1-across"}))
 if fails:
     print("test_scan_reread: failed")
     sys.exit(1)
