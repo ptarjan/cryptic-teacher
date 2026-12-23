@@ -212,10 +212,14 @@ class Watch:
         if not self.folders:
             raise SystemExit(f"{hold} is there and empty: which puzzles are absent is not known")
 
-    def opened(self, wait=0.0):
-        """The folders with an absent puzzle opened since the last call, waiting up to `wait` seconds for one."""
+    def waiting(self, seconds):
+        """Whether an open is there to be told, or comes within so many seconds."""
+        return bool(select.select([self.fd], [], [], seconds)[0])
+
+    def opened(self):
+        """The folders with an absent puzzle opened since the last call."""
         got = set()
-        while select.select([self.fd], [], [], 0 if got else wait)[0]:
+        while self.waiting(0):
             data = os.read(self.fd, 1 << 16)
             at = 0
             while at < len(data):

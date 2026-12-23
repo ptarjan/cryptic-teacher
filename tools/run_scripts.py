@@ -36,6 +36,8 @@ ROOT = Path(__file__).resolve().parent.parent
 RUNNERS = {".sh": ["bash"], ".py": ["python3", "-u"], ".js": ["node"]}
 TIMEOUT_SECONDS = 600
 RUNNING, RUNNING_LOCK = set(), threading.Lock()
+#: Called with the lock held as each script ends, while RUNNING still has it: main() takes in what was opened till then.
+ENDING = []
 
 
 # How far a shard's other scripts step back for its heaviest, which sets when it ends, and for the
@@ -71,7 +73,7 @@ def run(item, building=False, lead=True):
         env["CT_INDEX_BUILDING"] = "1"  # tools/reindex.js: fail, never start a second build
     began = time.monotonic()
     with RUNNING_LOCK:
-        RUNNING.add(script)
+        RUNNING.add(item)
     with tempfile.TemporaryDirectory(prefix="fast-") as scratch:
         env["TMPDIR"] = scratch
         with Counted(cmd, cwd=ROOT, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
@@ -84,7 +86,9 @@ def run(item, building=False, lead=True):
                 status = 124
                 out = f"timed out after {TIMEOUT_SECONDS}s\n{(late.stdout or b'').decode(errors='replace')}"
     with RUNNING_LOCK:
-        RUNNING.discard(script)
+        for hear in ENDING:
+            hear()
+        RUNNING.discard(item)
     return item, status, time.monotonic() - began, child.cpu, out
 
 
@@ -238,20 +242,23 @@ def main():
     watcher = threading.Thread(target=watch, daemon=True)
     watcher.start()
     # A checkout with some of the puzzles (tools/part_checkout.py): the others are names alone, and a script that opened
-    # one read no puzzle, whatever it then said. Its kernel's word is taken while the scripts run, to name them.
+    # one read no puzzle, whatever it then said. The kernel's word is taken while the scripts run and as each ends, always
+    # under the lock that RUNNING changes under, so that the one that did it is among those named.
     absent, trips = part_checkout.watch(ROOT), {}
 
-    def listen(wait):
-        for folder in absent.opened(wait):
-            with RUNNING_LOCK:
-                trips.setdefault(folder, set()).update(RUNNING)
+    def hear():
+        for folder in absent.opened():
+            trips.setdefault(folder, set()).update(RUNNING)
 
     def listener():
         while not stop.is_set():
-            listen(0.1)
+            if absent.waiting(0.1):
+                with RUNNING_LOCK:
+                    hear()
 
     ear = threading.Thread(target=listener, daemon=True)
     if absent:
+        ENDING.append(hear)
         ear.start()
     turns, say = Turns(items, late, args.build and shlex.split(args.build)), threading.Lock()
 
@@ -298,7 +305,7 @@ def main():
     stop.set()
     if absent:
         ear.join()
-        listen(0)   # what the last script did
+        hear()   # what a process that outlived its script did
         for folder, scripts in sorted(trips.items()):
             item = f"(a puzzle of {folder}/ was opened and is not checked out)"
             failed.append(item)
