@@ -215,8 +215,17 @@ const CHROME = new Set(["tests/test_offline_library.js", "tests/test_phone_scrol
 // The fast tier's shards: fast-tests.yml's, and the last is run by tests.yml's `tests-passed`, once it has built the early
 // index and before the others' verdicts are in, on a runner that did nothing meanwhile. Its scripts start some 20 s after
 // the others', in which a shard does this many CPU seconds.
-const VERDICT_LATE = 85;
-const fast = (files, count) => shards(deal(files), count, [...Array(count - 1).fill(0), VERDICT_LATE]);
+const VERDICT_LATE = 72;
+// One that waits this many seconds on the clock, whatever its CPU, would end last of all if it started that late: the
+// other shards have those.
+const LONG = 30;
+function fast(files, count) {
+  const all = deal(files), others = Math.max(1, count - 1);
+  const long = shards(all.filter((f) => row(f)[1] >= LONG), others);
+  const load = long.map((mine) => mine.reduce((sum, f) => sum + cost(f), 0));
+  if (count > others) load.push(VERDICT_LATE);
+  return shards(all.filter((f) => row(f)[1] < LONG), count, load).map((mine, i) => longest([...(long[i] || []), ...mine]));
+}
 
 // The shards from LATE_SHARDS on read no index, and check out only the puzzles their scripts read (tools/part_checkout.py):
 // they are dealt nothing that tests/part_puzzles.txt does not list, and start their scripts sooner than the others by the time
