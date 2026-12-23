@@ -92,3 +92,24 @@ verdict.write_text("  the answers fill no way of the printed grid's lights; 2 an
 note = sf.mend("genius-242", tmp / "fill.json", verdict)
 assert "ABCDE, FGHIJ" in note and "check-only" in note, note
 print("ok")
+
+# --- a linked answer's share is no wrong length (nation-3159) ---------------------
+# The leader holds no length: its count is the whole answer's, split with "See" lights.
+linked = {"clues": {"across": [{"clue": {"text": "They're funny!", "enumeration": "8"}},
+                               {"clue": {"text": "See 18"}, "length": 4}], "down": []}}
+assert sf._length_problems(linked, {"across": ["COME", "DIES"]}) == []
+assert "at most 8" in sf._length_problems(linked, {"across": ["COMEDIESX", "DIES"]})[0]
+
+# --- a filer's block-run cap is searched first, and lifted only when nothing fits it ---
+ran = []
+real_unique, real_cache = reconstruct_grid.unique_grid, clues_only.GRID_CACHE
+clues_only.GRID_CACHE = tmp / "grids"
+two = {"dimensions": {"cols": 15, "rows": 15}, "clues": {"across": [{"length": 3}], "down": [{"length": 3}]}}
+words = {"across": ["CAT"], "down": ["COT"]}
+for answer, caps in ((["#"], [5]), (None, [5, None])):
+    ran.clear()
+    reconstruct_grid.unique_grid = lambda spec, **kw: ran.append(kw["max_black_run"]) or (
+        answer, None if answer else "the search found no grid")
+    clues_only.derive_grid(two, words, max_nodes=len(caps), max_black_run=5)
+    assert ran == caps, ran
+reconstruct_grid.unique_grid, clues_only.GRID_CACHE = real_unique, real_cache

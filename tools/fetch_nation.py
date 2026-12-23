@@ -874,14 +874,19 @@ def promote(record, answers):
     grid the backfill's answers cross in, built from the held page exactly as
     a page whose grid rebuilt at filing time."""
     import clues_only
-    grid, why = None, "no size tried"
+    grid, first = None, None
     for size in SIZES:
         grid, why = clues_only.derive_grid(
-            {**record, "dimensions": {"cols": size, "rows": size}}, answers)
+            {**record, "dimensions": {"cols": size, "rows": size}}, answers,
+            max_black_run=MAX_BLACK_RUN)
         if grid is not None:
             break
+        # As search_grid: a size that ran out of budget is the reason, even
+        # when a smaller size then finished empty.
+        if first is None or "budget" in why and "budget" not in first:
+            first = why
     if grid is None:
-        return None, [f"no single grid holds these answers: {why}"]
+        return None, [f"no single grid holds these answers: {first}"]
     url = record["source"]["url"]
     path = page_path(url)
     if not path.is_file():

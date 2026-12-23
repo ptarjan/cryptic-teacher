@@ -343,13 +343,12 @@ def from_jigsaw(meta, clues, preamble, generator):
 
 # ----------------------------------------------------------- the derivation
 
-def derive_grid(record, answers, max_nodes=NODE_BUDGET):
+def derive_grid(record, answers, max_nodes=NODE_BUDGET, max_black_run=None):
     """(grid rows, None) when exactly one grid holds these answers crossing,
     else (None, why). `answers` is {"across": [...], "down": [...]} in clue
     order. No clue number goes in: the grid numbers the lights. `max_nodes`
     is the search's bound (tools/book_keys.py, whose answers are a book's own
     key, spends more than a model's guess is worth)."""
-    from reconstruct_grid import unique_grid
     spec, words = [], []
     for direction in DIRECTIONS:
         lights, given = record["clues"][direction], answers.get(direction) or []
@@ -360,13 +359,26 @@ def derive_grid(record, answers, max_nodes=NODE_BUDGET):
             spec.append((None, direction, light.get("length") or len(word)))
             words.append(word)
     dims = record["dimensions"]
-    key = grid_key(spec, dims, words, max_nodes)
+    # A filer whose grids cap their block runs (`max_black_run`) is searched
+    # under the cap first, and without it only when no capped grid fits.
+    if max_black_run:
+        got = _search(spec, dims, words, max_nodes, max_black_run)
+        if got[0] is not None or got[1] != "the search found no grid":
+            return got
+    return _search(spec, dims, words, max_nodes)
+
+
+def _search(spec, dims, words, max_nodes, max_black_run=None):
+    """One derive_grid search, kept in GRID_CACHE."""
+    from reconstruct_grid import unique_grid
+    key = grid_key(spec, dims, words, max_nodes, max_black_run)
     hit = _read_grid_cache(key)
     if hit is not None:
         return hit
     import ocr_remote  # the search runs on the desktop when one answers, here when not
     got = unique_grid(spec, cols=dims["cols"], rows=dims["rows"], words=words,
-                      max_nodes=max_nodes, search=ocr_remote.reconstruct)
+                      max_nodes=max_nodes, search=ocr_remote.reconstruct,
+                      max_black_run=max_black_run)
     _write_grid_cache(key, got)
     return got
 
@@ -378,10 +390,10 @@ def derive_grid(record, answers, max_nodes=NODE_BUDGET):
 GRID_CACHE = Path.home() / ".cache" / "clues_only_grids"
 
 
-def grid_key(spec, dims, words, max_nodes=NODE_BUDGET):
+def grid_key(spec, dims, words, max_nodes=NODE_BUDGET, max_black_run=None):
     import hashlib
     code = (Path(__file__).resolve().parent / "reconstruct_grid.py").read_bytes()
-    blob = json.dumps([spec, dims["cols"], dims["rows"], words, max_nodes], default=str)
+    blob = json.dumps([spec, dims["cols"], dims["rows"], words, max_nodes, max_black_run], default=str)
     return hashlib.sha256(code + b"\0" + blob.encode()).hexdigest()[:32]
 
 

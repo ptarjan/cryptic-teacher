@@ -104,8 +104,12 @@ def _length_problems(record, fill):
     for direction in ("across", "down"):
         for i, (light, ans) in enumerate(zip(record["clues"][direction], fill.get(direction) or [])):
             want, got = _length(light), len(_letters(ans))
-            if want and got != want:
-                out.append(f"{_label(direction, i)}: {_clue_text(light)} wants {want} letters, "
+            # A light holding no length of its own leads a linked answer: its
+            # count is the whole answer's, shared with the "See" lights.
+            shared = not light.get("length")
+            if want and (got > want if shared else got != want):
+                out.append(f"{_label(direction, i)}: {_clue_text(light)} wants "
+                           f"{'at most ' if shared else ''}{want} letters, "
                            f"you gave {_letters(ans)} ({got})")
     return out
 
@@ -117,8 +121,11 @@ def _clashes(record, fill, search=None):
     import reconstruct_grid
     spec = []
     for direction in ("across", "down"):
-        for light in record["clues"][direction]:
-            spec.append((None, direction, _length(light) or None))
+        given = fill.get(direction) or []
+        for i, light in enumerate(record["clues"][direction]):
+            # As derive_grid: a linked light's length is its answer's part.
+            part = len(_letters(given[i])) if i < len(given) else 0
+            spec.append((None, direction, light.get("length") or part or None))
     dims = record["dimensions"]
     grid, _why = reconstruct_grid.unique_grid(spec, cols=dims["cols"], rows=dims["rows"],
                                               search=search)
