@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -315,9 +316,41 @@
     "enumeration": "5"
    },
    "solution": "ENTER",
-   "annotationWithheld": {
-    "why": "No catch for the wood-worker: the wordplay is CARPENTER less CARP, but no clue word defines ENTER, and no reprint gives a fuller clue",
-    "clue": "No catch for the wood-worker"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "No",
+       "at": 0,
+       "note": "no says that something is absent, so that piece is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "for the wood-worker",
+       "at": 9,
+       "gives": "CARPENTER",
+       "note": "a carpenter is someone who works with wood"
+      },
+      {
+       "words": "catch",
+       "at": 3,
+       "gives": "CARP",
+       "note": "a carp is a freshwater fish, a possible catch for an angler"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A joiner goes home from a fishing trip empty-handed.",
+     "walkthrough": "'No catch' sounds like an offer without a snag, but the catch is an angler's fish. No word defines the answer, which means go in."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "catch"
+    }
    }
   },
   {
@@ -1196,10 +1229,32 @@
     "enumeration": "8"
    },
    "solution": "ABRASION",
-   "annotationWithheld": {
-    "why": "A basin or a slight wound: the letters of A BASIN OR give the answer, but no clue word signals the rearrangement",
-    "clue": "A basin or a slight wound",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a slight wound",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "A basin or",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is offered a choice between a bowl and a small injury.",
+     "walkthrough": "'or' seems to set up a choice between two things, but it is only part of the letters.",
+     "definitionFit": "A graze or scrape of the skin is a minor injury."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -174,10 +175,32 @@
     "enumeration": "9"
    },
    "solution": "ATHENAEUM",
-   "annotationWithheld": {
-    "why": "Menu, eh? At a club too!: an anagram of MENU EH AT A defined by 'club', but no clue word signals the anagram",
-    "clue": "Menu, eh ? At a club too!",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "club too",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Menu, eh ? At a",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner is surprised to be handed a bill of fare on club premises.",
+     "walkthrough": "The punctuation hides that the words before 'club' run on as one string of letters. The club stands in Pall Mall, London; 'too' hints that the name has other uses.",
+     "definitionFit": "It is a famous London gentlemen's club, long favoured by scholars, writers and bishops."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Menu"
+    }
    }
   },
   {
@@ -241,9 +264,40 @@
     "enumeration": "6"
    },
    "solution": "STICKS",
-   "annotationWithheld": {
-    "why": "Some show of credit in the tough German bodyguard: S(TICK)S parses from SS and TICK, but no clue word is left to define STICKS except 'show of credit', which already gives TICK",
-    "clue": "Some show of credit in the tough German bodyguard"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in places one piece within the other, which closes around it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the tough German bodyguard",
+       "at": 23,
+       "gives": "SS",
+       "note": "the SS (Schutzstaffel, 'protection squad') began as Hitler's bodyguard"
+      },
+      {
+       "words": "Some show of credit",
+       "at": 0,
+       "gives": "TICK",
+       "note": "tick is informal British for credit, as in buying on tick"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brutal Nazi guard deserves a little praise after all.",
+     "walkthrough": "'credit' suggests praise, but it is buying now and paying later, 'on tick' in British slang. No word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "credit"
+    }
    }
   },
   {
@@ -416,9 +470,46 @@
     "enumeration": "7"
    },
    "solution": "CHURNED",
-   "annotationWithheld": {
-    "why": "High honour merited? That's sound enough: CH + EARNED said aloud gives the letters, but no clue word defines CHURNED",
-    "clue": "High honour merited ? That's sound enough"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "High honour",
+       "at": 0,
+       "gives": "CH",
+       "note": "CH is Companion of Honour, a British award held by only a few people at a time"
+      },
+      {
+       "op": "homophone",
+       "spelt": "URNED",
+       "indicators": [
+        {
+         "text": "That's sound enough",
+         "at": 22,
+         "note": "sound points to the ear, so a word is taken as it is spoken, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "merited",
+         "at": 12,
+         "gives": "EARNED",
+         "note": "to merit something is to have earned it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone approves of a distinguished award as thoroughly deserved.",
+     "walkthrough": "'sound' looks like 'sensible', but it is about noise. No word defines the answer, which means stirred violently, as milk is to make butter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
    }
   },
   {
@@ -434,9 +525,51 @@
     "enumeration": "6"
    },
    "solution": "CAYMAN",
-   "annotationWithheld": {
-    "why": "Amy turns up in a tin: an anagram of AMY inside CAN gives the letters, but no clue word defines CAYMAN",
-    "clue": "Amy turns up in a tin"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in places one piece within the other, which closes around it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a tin",
+       "at": 16,
+       "gives": "CAN",
+       "note": "a can is a metal container for food, a tin in British usage"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns up",
+         "at": 4,
+         "note": "in a down entry, turning up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Amy",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl called Amy is unexpectedly discovered inside a metal container.",
+     "walkthrough": "'turns up' suggests arriving, but the entry runs down the grid, so it is a literal turn upwards. No word defines the answer, a tropical American reptile like an alligator."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "turns"
+    }
    }
   },
   {
@@ -693,9 +826,30 @@
     "enumeration": "9"
    },
    "solution": "AMORTISES",
-   "annotationWithheld": {
-    "why": "Atom rises (anag.): the anagram gives the letters, but no clue word defines AMORTISES",
-    "clue": "Atom rises (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "anag. is the setter's plain abbreviation telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Atom rises",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The setter gives only the letters and the label. No word defines the answer, which means pays off a debt gradually."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -757,9 +911,63 @@
     "enumeration": "8"
    },
    "solution": "ALARMIST",
-   "annotationWithheld": {
-    "why": "A schedule with a jolly interior: A + L(A RM)IST gives the letters, but no clue word defines ALARMIST",
-    "clue": "A schedule with a jolly interior"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "with",
+         "at": 11,
+         "note": "with here means having, so one piece possesses the other as its contents"
+        },
+        {
+         "text": "interior",
+         "at": 24,
+         "note": "an interior is what lies inside, so one piece is filled by the rest"
+        }
+       ],
+       "parts": [
+        {
+         "words": "schedule",
+         "at": 2,
+         "gives": "LIST",
+         "note": "a schedule is a list of items or times"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "a",
+           "at": 16
+          },
+          {
+           "words": "jolly",
+           "at": 18,
+           "gives": "RM",
+           "note": "a jolly is old naval slang for a Royal Marine, abbreviated RM"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A timetable turns out to be cheerful once you look inside.",
+     "walkthrough": "'jolly' is a noun here: sailors' slang for a Royal Marine. No word defines the answer, a person who spreads needless fear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "jolly"
+    }
    }
   },
   {
@@ -945,9 +1153,33 @@
     "enumeration": "9"
    },
    "solution": "ELECTORAL",
-   "annotationWithheld": {
-    "why": "Choose a speaking term: ELECT + ORAL gives the letters, but 'term' does not define the adjective ELECTORAL, and no other word is left",
-    "clue": "Choose a speaking term"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Choose",
+       "at": 0,
+       "gives": "ELECT",
+       "note": "to choose someone by vote is to elect them"
+      },
+      {
+       "words": "a speaking term",
+       "at": 7,
+       "gives": "ORAL",
+       "note": "oral is a term for anything spoken, such as an exam taken by speaking"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to pick a word connected with speech.",
+     "walkthrough": "'term' means a word, not a stretch of the school year. Nothing defines the answer, though choosing is just what voters do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "term"
+    }
    }
   },
   {

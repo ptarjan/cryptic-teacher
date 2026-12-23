@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -261,9 +262,58 @@
     "enumeration": "7"
    },
    "solution": "COLLECT",
-   "annotationWithheld": {
-    "why": "Not a bed in a small room ; just the opposite (7): CELL reversed inside COT gives the letters, but no clue word defines COLLECT (a short prayer)",
-    "clue": "Not a bed in a small room ; just the opposite"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in tells you that one piece lies within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a bed",
+       "at": 4,
+       "gives": "COT",
+       "note": "a cot is a small or light bed"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Not",
+         "at": 0,
+         "note": "not denies the arrangement as described, preparing for a change to the contrary one"
+        },
+        {
+         "text": "just the opposite",
+         "at": 28,
+         "note": "the opposite way round means the letters run in the contrary direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a small room",
+         "at": 13,
+         "gives": "CELL",
+         "note": "a cell is a small room for a prisoner or a monk"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone corrects a description of cramped sleeping quarters.",
+     "walkthrough": "'Not ... just the opposite' does more than swap which item is inside: the room goes in the bed, and it is also turned round. No word defines the answer, which means gather."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "opposite"
+    }
    }
   },
   {
@@ -327,9 +377,48 @@
     "enumeration": "7"
    },
    "solution": "DISPUTE",
-   "annotationWithheld": {
-    "why": "Put inside, perhaps (7): PUT inside an anagram of SIDE gives DISPUTE, but 'inside' would be both the container and the fodder, and no word defines the answer",
-    "clue": "Put inside, perhaps"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 4,
+       "note": "in places one piece within the other, which closes around it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 12,
+         "note": "perhaps suggests one possibility among several, so the letters may take another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "side",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "words": "Put",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tentatively suggests bringing a thing indoors.",
+     "walkthrough": "'inside' must be cut into 'in' and 'side' before the instruction makes sense. No word defines the answer, which means argue about."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "inside"
+    }
    }
   },
   {
@@ -1327,10 +1416,33 @@
     "enumeration": "5"
    },
    "solution": "SPAHI",
-   "annotationWithheld": {
-    "why": "A ship carrying arms (5): SPAHI is an anagram of A SHIP, but no word signals the anagram, so 'carrying arms' would have to do both jobs",
-    "clue": "A ship carrying arms",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "carrying arms",
+      "at": 7,
+      "note": "the phrase describes the person meant, someone who bears weapons, rather than naming him"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "A ship",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vessel is transporting a cargo of weapons.",
+     "walkthrough": "'carrying arms' seems to describe the vessel's cargo, but it describes a soldier. The definition is loose: it gives only what he does.",
+     "definitionFit": "He was a cavalryman in the Turkish or French Algerian army, so he went about with weapons."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "carrying"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -81,7 +82,6 @@
      "definitionFit": "Saladin was the twelfth-century Muslim sultan who ruled Egypt and Syria and retook Jerusalem, the leading figure of the region."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -122,7 +122,6 @@
      "definitionFit": "Carved stone figures are the ornaments Kipling places on the terraces of his formal English garden."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -190,7 +189,6 @@
      "definitionFit": "Assault and battery is the legal offence of threatening and then actually striking a person."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -208,9 +206,40 @@
     "enumeration": "7"
    },
    "solution": "ARCADES",
-   "annotationWithheld": {
-    "why": "Not a nice fellow to find in Mars (7): CAD inside ARES gives ARCADES, but no clue word defines the answer; the whole clue is wordplay",
-    "clue": "Not a nice fellow to find in Mars"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to find in",
+       "at": 18,
+       "note": "something found in a place lies within it, so one piece sits inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mars",
+       "at": 29,
+       "gives": "ARES",
+       "note": "Ares is the Greek god of war, the counterpart of the Roman Mars"
+      },
+      {
+       "words": "Not a nice fellow",
+       "at": 0,
+       "gives": "CAD",
+       "note": "a cad is a man who behaves badly, especially to women"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unpleasant man turns up on another planet.",
+     "walkthrough": "'Mars' suggests the planet, but it is the Roman war god, to be swapped for the Greek one. No word defines the answer, a covered walk lined with arches or shops."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mars"
+    }
    }
   },
   {
@@ -259,7 +288,6 @@
      "definitionFit": "A syllogism is a form of deductive argument: two premises leading to a conclusion, the classic pattern of formal reasoning."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "miss"
     }
@@ -313,7 +341,6 @@
      "definitionFit": "Asser was the Welsh monk who wrote the life of King Alfred, an early chronicler of English history."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "supply"
     }
@@ -361,7 +388,6 @@
      "definitionFit": "Lampeter is a small university town in Ceredigion, west Wales."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "grows"
     }
@@ -425,7 +451,6 @@
      "definitionFit": "An antiphon is a verse sung responsively by two choirs, a regular part of a church office or liturgy."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "service"
     }
@@ -467,7 +492,6 @@
      "definitionFit": "The Duke's yearnings for Olivia are his passions or longings, which chase him as hounds chase a hart."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -521,7 +545,6 @@
      "definitionFit": "The phrase splits into excellence plus checkmates, which together give the word for fellow pupils at school."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "chess"
@@ -564,7 +587,6 @@
      "definitionFit": "Martial, the first-century Roman poet of epigrams, wrote the phrase meaning a rural retreat within a city."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -605,7 +627,6 @@
      "definitionFit": "A porter who guards an entrance, the way in, is employed to keep watch over it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "way"
@@ -654,7 +675,6 @@
      "definitionFit": "A fielder placed behind square on the leg side is called by this name, which also describes the vain hero's admired limb."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "cricketer"
@@ -705,7 +725,6 @@
      "definitionFit": "Simpletons are gullible, slow-witted people, the foolish ones."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -723,10 +742,32 @@
     "enumeration": "9"
    },
    "solution": "PERFORATE",
-   "annotationWithheld": {
-    "why": "Make an entry in a free port (9): PERFORATE is an anagram of A FREE PORT, but 'free' would have to be both fodder and the anagram indicator; no other word signals the rearrangement",
-    "clue": "Make an entry in a free port",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make an entry in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "a free port",
+       "at": 17,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship puts in at a harbour that charges no customs duty.",
+     "walkthrough": "'Make an entry in' sounds like docking or signing a register; here the entry is a puncture.",
+     "definitionFit": "To make a hole through something is to force a way into it, as a punch does to paper."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "entry"
+    }
    }
   },
   {
@@ -765,7 +806,6 @@
      "definitionFit": "Introductory pieces are played at the start of a musical work, such as a Baroque suite."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "suites"
@@ -815,7 +855,6 @@
      "definitionFit": "Coracles are small round wicker boats covered with hide, used in Wales and Ireland."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "information"
     }
@@ -857,7 +896,6 @@
      "definitionFit": "Players on a stage, actors, are what Jaques says all men and women are in the 'seven ages' speech."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Everyman"
@@ -907,7 +945,6 @@
      "definitionFit": "A package is a wrapped parcel or bundle carried as part of one's baggage."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -948,7 +985,6 @@
      "definitionFit": "Silenus, foster-father of Dionysus, is the figure always shown drunk and riding an ass in Greek and Roman art."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -989,7 +1025,6 @@
      "definitionFit": "A charger is a cavalry horse ridden into battle, and also a large flat dish."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "plater"
@@ -1032,7 +1067,6 @@
      "definitionFit": "Marcus Aemilius Lepidus shared power with Octavian and Antony in the Second Triumvirate of 43 BC."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1073,7 +1107,6 @@
      "definitionFit": "The poet called himself a combatant, one who struggles and battles, facing death as one last fight."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1120,7 +1153,6 @@
      "definitionFit": "The song's setting is a chilly wine vault below ground, where its singer sits and drinks."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "threefold"
     }
@@ -1162,7 +1194,6 @@
      "definitionFit": "Casca was the first conspirator to stab Julius Caesar, and Antony calls him envious over the hole in the mantle."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "rent"
@@ -1200,7 +1231,6 @@
      "definitionFit": "To refrain is to abstain from an action; a refrain is also the recurring chorus of a song, which can be melodious."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1218,10 +1248,32 @@
     "enumeration": "10"
    },
    "solution": "ANDALUSIAN",
-   "annotationWithheld": {
-    "why": "A land in U.S.A. that's Spanish (10): ANDALUSIAN is an anagram of A LAND IN USA, but no word in the clue signals the rearrangement",
-    "clue": "A land in U.S.A. that's Spanish",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spanish",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "A land in U.S.A.",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some part of America turns out to have a Hispanic character.",
+     "walkthrough": "The clue seems to want an American state with a Spanish past; the place is a region in the south of Spain itself.",
+     "definitionFit": "Someone or something from the southern region around Seville and Granada comes from Spain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "land"
+    }
    }
   },
   {
@@ -1260,7 +1312,6 @@
      "definitionFit": "Tuneful means melodious, a quality any chant, introductory piece or chorus can have."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1307,7 +1358,6 @@
      "definitionFit": "Taking something in gentle steps means doing it gradually, a little at a time; the clue reads it as simple theatres."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Boards"
