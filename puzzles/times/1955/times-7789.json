@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -445,13 +446,45 @@
    },
    "length": 7,
    "clue": {
-    "text": "Last month without",
+    "text": "Last month without without",
     "enumeration": "7"
    },
    "solution": "SULTANS",
-   "annotationWithheld": {
-    "why": "Last month without without (7): ULT (last month) inside SANS (without, French) gives the letters, but no word is left to define rulers of Muslim states",
-    "clue": "Last month without"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 11,
+       "pick": 1,
+       "note": "without can mean outside, the opposite of within, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "without",
+       "at": 19,
+       "gives": "SANS",
+       "note": "sans is the French for without, used in English by Shakespeare"
+      },
+      {
+       "words": "Last month",
+       "at": 0,
+       "gives": "ULT",
+       "note": "ult., short for ultimo, means last month in old business letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone went short of something twice over in the past few weeks.",
+     "walkthrough": "The two uses of 'without' have different senses, one a position and the other a lack. No word in the clue defines the answer, Muslim rulers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -552,9 +585,40 @@
     "enumeration": "7"
    },
    "solution": "ENCORED",
-   "annotationWithheld": {
-    "why": "In the end it's the heart of the matter (7): CORE (heart of the matter) in END gives the letters, but no words define 'called for again'",
-    "clue": "In the end it's the heart of the matter"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the end",
+       "at": 3,
+       "gives": "END",
+       "note": "the word is used as it stands"
+      },
+      {
+       "words": "it's the heart of the matter",
+       "at": 11,
+       "gives": "CORE",
+       "note": "the core is the central, essential part of something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "When all is said and done, this is the point that really counts.",
+     "walkthrough": "'In the end' looks like 'finally'; take it literally as a place. No word in the clue defines the answer, called back for more."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "In"
+    }
    }
   },
   {
@@ -716,28 +780,22 @@
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "of",
-       "at": 9,
-       "note": "made of means formed out of, so the letters that follow are the material rearranged"
-      }
-     ],
      "parts": [
       {
        "words": "Lido mice",
-       "at": 12
+       "at": 12,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "Mice living at a lido.",
-     "walkthrough": "'of' signals that the home is made out of the letters of LIDO MICE.",
-     "definitionFit": "A dwelling place, the formal legal word for where someone lives."
+     "surface": "Some mice live by the beach at Venice or at an open-air swimming pool.",
+     "walkthrough": "A lido is an open-air swimming pool, named after the beach at Venice; the capital letter makes the mice sound Venetian.",
+     "definitionFit": "Both name the place where a person lives, one of them being the formal legal term."
     },
     "features": {
      "aptDefinition": false,
-     "misdirectedWord": "Lido"
+     "joke": "absurd"
     }
    }
   },
@@ -992,9 +1050,30 @@
     "enumeration": "9"
    },
    "solution": "EMBELLISH",
-   "annotationWithheld": {
-    "why": "Libel Shem (anag.) (9): an anagram of LIBEL SHEM gives the letters, but no words define 'adorn'",
-    "clue": "Libel Shem (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "this is the standard abbreviation for anagram, telling the solver to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Libel Shem",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Shem was a son of Noah. No word in the clue defines the answer, to decorate."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1047,13 +1126,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "1'I've followed a hundred and fifty",
+    "text": "I've followed a hundred and fifty",
     "enumeration": "5"
    },
    "solution": "CLIVE",
-   "annotationWithheld": {
-    "why": "I've followed a hundred and fifty (5): CL (150) + IVE gives the letters, but no words define the soldier of India",
-    "clue": "1'I've followed a hundred and fifty"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "followed",
+       "at": 5,
+       "note": "followed means came after, so one piece stands behind the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a hundred and fifty",
+       "at": 14,
+       "gives": "CL",
+       "note": "CL is 150 in Roman numerals"
+      },
+      {
+       "words": "I've",
+       "at": 0,
+       "gives": "IVE",
+       "note": "the contraction is used without its apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has trailed a large crowd of people.",
+     "walkthrough": "No word in the clue defines the answer, the surname of Robert, the soldier known as Clive of India."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "followed"
+    }
    }
   },
   {

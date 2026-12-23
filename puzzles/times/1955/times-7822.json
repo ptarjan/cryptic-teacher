@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -850,27 +851,23 @@
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "in",
-       "at": 12,
-       "note": "the letters of the words that follow are contained in the answer, in a new order"
-      }
-     ],
      "parts": [
       {
        "words": "court",
-       "at": 15
+       "at": 15,
+       "note": "no word signals the shuffle; setters of the day left that out"
       },
       {
        "words": "Ned",
-       "at": 23
+       "at": 23,
+       "note": "these letters join the same pool, again with no word to signal it"
       }
      ]
     },
     "explanation": {
-     "surface": "A man called Ned loses heavily in a tennis match.",
-     "definitionFit": "To be soundly defeated is to be thrashed, a synonym of the answer."
+     "surface": "Ned is told of a heavy defeat, either at tennis or before a judge.",
+     "walkthrough": "'In court' suggests a lawsuit or a tennis match, but 'court' is only there for its letters.",
+     "definitionFit": "Someone thrashed in a contest has been defeated by a wide margin."
     },
     "features": {
      "aptDefinition": false,
@@ -1020,39 +1017,10 @@
     "enumeration": "8"
    },
    "solution": "UNCOVERS",
-   "annotation": {
-    "definitions": [
-     {
-      "text": "No curves in this",
-      "at": 0
-     }
-    ],
-    "wordplay": {
-     "op": "anagram",
-     "indicators": [
-      {
-       "text": "in this",
-       "at": 10,
-       "note": "the clue says its own letters are to be found in the answer, laid out in a new order"
-      }
-     ],
-     "parts": [
-      {
-       "words": "No curves",
-       "at": 0
-      }
-     ]
-    },
-    "andLit": true,
-    "explanation": {
-     "surface": "A straight road with no bends.",
-     "walkthrough": "The two words 'No curves' are rearranged to give the answer, a verb meaning reveals; the clue gives no separate definition, only the remark that those letters lie in this word.",
-     "definitionFit": "The clue offers no meaning beyond the claim that its own letters are found in the answer, a word for lays bare."
-    },
-    "features": {
-     "aptDefinition": false,
-     "misdirectedWord": "curves"
-    }
+   "annotationWithheld": {
+    "why": "No curves in this: NO CURVES has the right letters, but the only other words, 'in this', can neither signal an anagram nor define the verb 'uncovers'; the scan prints the same words",
+    "clue": "No curves in this",
+    "answer": "UNCOVERS"
    }
   },
   {
@@ -1146,9 +1114,50 @@
     "enumeration": "4"
    },
    "solution": "PUMA",
-   "annotationWithheld": {
-    "why": "Turn up next morning (4), answer PUMA: the wordplay is UP and AM each turned round (PU + MA), but no clue word defines the animal, and the scan prints the same words.",
-    "clue": "Turn up next morning"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Turn",
+       "at": 0,
+       "note": "to turn is to go the other way, so each piece is read backwards where it stands"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "next",
+         "at": 8,
+         "note": "next means following on, so one piece comes directly after the other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "up",
+         "at": 5
+        },
+        {
+         "words": "morning",
+         "at": 13,
+         "gives": "AM",
+         "note": "a.m. is the abbreviation for the hours before noon"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to appear on the following day.",
+     "walkthrough": "'Turn up' looks like one phrase, 'arrive', but the two words do separate jobs. No word in the clue defines the answer, a big cat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Turn"
+    }
    }
   },
   {

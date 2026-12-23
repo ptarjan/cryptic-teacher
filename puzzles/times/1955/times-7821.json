@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -227,9 +228,50 @@
     "enumeration": "7"
    },
    "solution": "NICOBAR",
-   "annotationWithheld": {
-    "why": "Bent coin on the bar: wordplay ana(COIN) + BAR builds NICOBAR, but no word in the clue defines the Nicobar Islands",
-    "clue": "Bent coin on' the bar"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 10,
+       "note": "in a down entry one piece stands on top of the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Bent",
+         "at": 0,
+         "note": "bent means twisted out of shape, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "coin",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "words": "the bar",
+       "at": 14,
+       "gives": "BAR",
+       "note": "the word is used as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A damaged piece of money lies on the counter of a pub.",
+     "walkthrough": "No word in the clue defines the answer, an island group in the Indian Ocean."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bar"
+    }
    }
   },
   {
@@ -1240,39 +1282,10 @@
     "enumeration": "3"
    },
    "solution": "LEI",
-   "annotation": {
-    "definitions": [
-     {
-      "text": "A wreath",
-      "at": 0
-     }
-    ],
-    "wordplay": {
-     "op": "anagram",
-     "indicators": [
-      {
-       "text": "from",
-       "at": 9,
-       "note": "made from means produced out of, so the letters that follow are refashioned"
-      }
-     ],
-     "parts": [
-      {
-       "words": "the high priest",
-       "at": 14,
-       "gives": "ELI",
-       "note": "Eli was the high priest at Shiloh who raised Samuel"
-      }
-     ]
-    },
-    "explanation": {
-     "surface": "A garland handed over by the high priest.",
-     "walkthrough": "'from' rearranges ELI, the Old Testament high priest, into LEI.",
-     "definitionFit": "A lei is a Hawaiian garland of flowers worn around the neck."
-    },
-    "features": {
-     "aptDefinition": false
-    }
+   "annotationWithheld": {
+    "why": "A wreath from the high priest: LEI is an anagram of ELI (the high priest), but no clue word signals the shuffle and the fodder is a synonym, not words printed in the clue",
+    "clue": "A wreath from the high priest",
+    "answer": "LEI"
    }
   },
   {
