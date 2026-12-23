@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -57,7 +58,6 @@
      "definitionFit": "Release from military service is what a soldier cannot obtain while a war goes on, in Kipling's line."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Unobtainable"
     }
@@ -72,13 +72,40 @@
    },
    "length": 5,
    "clue": {
-    "text": "Discuss in' our absence",
+    "text": "Discuss in our absence",
     "enumeration": "5"
    },
    "solution": "DISCS",
-   "annotationWithheld": {
-    "why": "'Discuss in our absence' (5): DISCS is DISCUSS without US ('our'), but no clue word defines the answer; the clue is wordplay only",
-    "clue": "Discuss in' our absence"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "in our absence",
+       "at": 8,
+       "note": "in our absence means when we are not there, so the pronoun for ourselves goes missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Discuss",
+       "at": 0
+      },
+      {
+       "gives": "US"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Other people are asked to talk something over while we are away.",
+     "walkthrough": "The people who are absent are a pair of letters, not a party of colleagues. No word defines the answer: the whole clue is wordplay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "absence"
+    }
    }
   },
   {
@@ -130,7 +157,6 @@
      "definitionFit": "Stevenage, Britain's first post-war new town, lies in the county of Hertfordshire."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "time"
     }
@@ -149,9 +175,33 @@
     "enumeration": "3"
    },
    "solution": "HOP",
-   "annotationWithheld": {
-    "why": "'Ingredient of chop suey' (3): HOP is held inside 'chop', but no clue word defines the answer; 'suey' only completes the surface",
-    "clue": "Ingredient of chop suey"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Ingredient of",
+       "at": 0,
+       "note": "an ingredient is one of the things contained in a dish, so look inside for a run of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "chop suey",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something goes into a Chinese restaurant dish.",
+     "walkthrough": "The ingredient is a piece of the dish's name, not something from the kitchen. No word defines the answer: the whole clue is wordplay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Ingredient"
+    }
    }
   },
   {
@@ -197,7 +247,6 @@
      "definitionFit": "A redoubt is a small enclosed fort built for defence during a campaign."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "fieldwork"
     }
@@ -212,14 +261,38 @@
    },
    "length": 7,
    "clue": {
-    "text": "A tsetse-tse covers a lot of ground",
+    "text": "A tse-tse covers a lot of ground",
     "enumeration": "7"
    },
    "solution": "ESTATES",
-   "annotationWithheld": {
-    "why": "'A tse-tse covers a lot of ground' (7): ESTATES is an anagram of A TSETSE, but no word signals the anagram; 'covers' can only be a link to the definition 'a lot of ground'",
-    "clue": "A tsetse-tse covers a lot of ground",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "covers a lot of ground",
+      "at": 10,
+      "note": "the phrase describes what such properties do, taking up a great many acres"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "A tse-tse",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An African fly travels a long way.",
+     "walkthrough": "'covers a lot of ground' suggests the insect's long flights; for the answer the ground is simply land being taken up.",
+     "definitionFit": "Large landed properties extend over many acres."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "covers"
+    }
    }
   },
   {
@@ -256,7 +329,6 @@
      "definitionFit": "Ledum is the genus name of Labrador tea, a shrub in the heather family Ericaceae."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -302,7 +374,6 @@
      "definitionFit": "A Latin phrase meaning one who holds the place, used for a stand-in doctor or clergyman; such a substitute is a deputy."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Deputies"
@@ -345,7 +416,6 @@
      "definitionFit": "The missing verb is the past tense of a word meaning to live or reside."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -384,7 +454,6 @@
      "definitionFit": "Shipmates who eat together at one table share a mess, a word that also means trouble."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -431,7 +500,6 @@
      "definitionFit": "A pod holds the seeds, each able to grow into a new plant."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "life"
     }
@@ -472,7 +540,6 @@
      "definitionFit": "Railway passes are printed with the stop a passenger is travelling to."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "station"
@@ -515,7 +582,6 @@
      "definitionFit": "A gloss is a shine, and the town's old name was the same word."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Richmond"
@@ -557,7 +623,6 @@
      "definitionFit": "The study and collecting of coins and medals has followers who hoard money for its own sake."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "save"
@@ -599,7 +664,6 @@
      "definitionFit": "A final statement of terms, after which no further talk is offered, is a closing demand; its Latin root means the final thing."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -646,7 +710,6 @@
      "definitionFit": "Fellow players belong to the same side, so they are side-men in a literal sense."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Sidesmen"
@@ -684,7 +747,6 @@
      "definitionFit": "Doll's surname in Shakespeare's play, and a description of someone who rips linen, a poor washerwoman."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Doll"
@@ -736,13 +798,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "A 'reasonable start.",
+    "text": "A reasonable start",
     "enumeration": "5"
    },
    "solution": "AREAS",
-   "annotationWithheld": {
-    "why": "'A reasonable start' (5): AREAS is the start of 'A reasonable', but no clue word defines the answer; the clue is wordplay only",
-    "clue": "A 'reasonable start."
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "start",
+       "at": 13,
+       "note": "a start is an opening part, so only the first stretch of the letters is taken"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A reasonable",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has made a fairly good beginning.",
+     "walkthrough": "The start here is the opening five letters of the words before it. No word defines the answer: the whole clue is wordplay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "start"
+    }
    }
   },
   {
@@ -776,10 +862,32 @@
     "enumeration": "7"
    },
    "solution": "MALISON",
-   "annotationWithheld": {
-    "why": "'The oilman's curse' (7): MALISON (curse) is an anagram of OILMAN'S, but there is no anagram indicator and the possessive 's must supply a letter",
-    "clue": "The oilman's curse",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "curse",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "oilman's",
+       "at": 4,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man in the petroleum business swears, or is under a spell.",
+     "walkthrough": "The final S of 'oilman's' looks like a mere possessive, but it is needed among the letters.",
+     "definitionFit": "It is an archaic word for a malediction, the opposite of a benison or blessing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "oilman's"
+    }
    }
   },
   {
@@ -818,7 +926,6 @@
      "definitionFit": "The cut of beef from the loin is a part of the larger joint called a baron, with a knightly 'Sir' in its name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "baron"
@@ -860,7 +967,6 @@
      "definitionFit": "A man who passes messages by semaphore spends his effort waving flags."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "flagging"
@@ -903,7 +1009,6 @@
      "definitionFit": "To stuff oneself greedily is the opposite of a nun's restraint, and a steep ravine is unlikely in a Midlands town."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Nuneaton"
@@ -952,7 +1057,6 @@
      "definitionFit": "Shahs were the monarchs of Persia, so they are rulers."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -993,7 +1097,6 @@
      "definitionFit": "A man of Sweden, a northern country, shares his name with the yellow turnip, a food for those who shun meat."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Vegetarian"
@@ -1053,7 +1156,6 @@
      "definitionFit": "The exterior is the side lying out, and a cricket team that is out is likewise the side out."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "dismissed"
@@ -1096,7 +1198,6 @@
      "definitionFit": "Joined to 'cat' the word makes the name of a game, so this cat is a game."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "game"
@@ -1152,7 +1253,6 @@
      "definitionFit": "Tiers are rows ranged one above another, as seats in a theatre."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "trifle"
     }
@@ -1193,7 +1293,6 @@
      "definitionFit": "Nine letters at one penny apiece add up to nine pennies, the old sum the word spells out."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "absurd"
     }
