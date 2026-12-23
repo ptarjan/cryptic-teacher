@@ -44,7 +44,7 @@ def commit(msg, files, drop=()):
         open(name, "w").write(text)
     for name in drop:
         os.remove(name)
-    git("add", "-A", "puzzles", "code", "tools/data")
+    git("add", "-A", *[d for d in ("puzzles", "clues_only", "code", "tools/data") if os.path.isdir(d)])
     git("commit", "-q", "-m", msg)
     return git("rev-parse", "HEAD")
 
@@ -123,5 +123,15 @@ r = push()
 check("two puzzles put back are refused (one of them a filed one deleted)", r.returncode == 4, r.stderr)
 git("commit", "-q", "--amend", "-m", "Restore two puzzles")
 passes("a subject starting Restore passes", push())
+
+commit("hold two books", {"clues_only/bk/bk-1.json": "1\n", "clues_only/bk/bk-2.json": "2\n",
+                          "puzzles/x/1970/x-1.json": "x1\n", "puzzles/x/1970/x-2.json": "x2\n"})
+passes("new clues-only files and puzzles pass", push())
+commit("Promote two books", {"puzzles/bk/bk-1.json": "1 hinted\n", "puzzles/bk/bk-2.json": "2 hinted\n"},
+       drop=["clues_only/bk/bk-1.json", "clues_only/bk/bk-2.json"])
+passes("a promotion removing recently added clues-only files passes", push())
+commit("Re-date two", {"puzzles/x/1971/x-1.json": "x1\n", "puzzles/x/1971/x-2.json": "x2\n"},
+       drop=["puzzles/x/1970/x-1.json", "puzzles/x/1970/x-2.json"])
+passes("recently added puzzles moved to another year pass", push())
 
 sys.exit(1 if fails else 0)

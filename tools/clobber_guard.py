@@ -14,10 +14,12 @@ new content exactly what the file held before one of the last WINDOW upstream
 commits that changed it? A file that upstream added and the commit deletes
 counts too. Reads `git log --raw` only (no blobs, about 0.2 s).
 
-Not counted, because they go back to earlier values in normal work:
-tools/data/ (ledgers and queues) and *.blog (cached pages). One puzzle alone
-passes (a redo drops an annotation back to the same bytes); PUZZLES_REFUSED
-puzzle files, or one file of any other kind, refuse the push.
+Not counted, because they happen in normal work: tools/data/ (ledgers and
+queues) and *.blog (cached pages) going back; a clues_only/ file removed (its
+puzzle was promoted); a file moved, i.e. removed by a commit that adds one of
+the same name. One puzzle alone passes (a redo drops an annotation back to the
+same bytes); PUZZLES_REFUSED puzzle or clues-only files, or one file of any
+other kind, refuse the push.
 
 A roll-back that is meant: `git revert`, a subject starting "Revert",
 "Reapply" or "Restore" (that commit is not looked at), or CLOBBER_OK=1.
@@ -35,6 +37,8 @@ WINDOW = 400          # upstream commits looked back over
 MAX_PUSHED = 500      # commits of one push looked at
 PUZZLES_REFUSED = 2
 MEANT = ("Revert", "Reapply", "Restore")
+PUZZLE_DIRS = ("puzzles/", "clues_only/")
+ZERO = "0" * 40       # git's blob id for "no file"
 
 
 def log(*args):
@@ -55,16 +59,21 @@ def log(*args):
     return commits
 
 
-def counted(path):
-    return not (path.startswith("tools/data/") or path.endswith(".blog"))
+def counted(path, new, added):
+    if path.startswith("tools/data/") or path.endswith(".blog"):
+        return False
+    return new != ZERO or not (path.startswith("clues_only/") or os.path.basename(path) in added)
 
 
 def put_back(upstream, tip):
     """{path: (index, sha, parents, subject)}: the counted files a pushed commit
     returns to what they held before that upstream commit."""
-    pushed = [(path, old, new) for _, _, subject, changes in log("-n", str(MAX_PUSHED), f"{upstream}..{tip}")
-              if not subject.startswith(MEANT)
-              for path, old, new in changes if old != new and counted(path)]
+    pushed = []
+    for _, _, subject, changes in log("-n", str(MAX_PUSHED), f"{upstream}..{tip}"):
+        if subject.startswith(MEANT):
+            continue
+        added = {os.path.basename(path) for path, old, _ in changes if old == ZERO}
+        pushed += [(path, old, new) for path, old, new in changes if old != new and counted(path, new, added)]
     if not pushed:
         return {}
     before = {}
@@ -82,10 +91,10 @@ def check(upstream, tip):
     if os.environ.get("CLOBBER_OK"):
         return None
     hits = put_back(upstream, tip)
-    puzzles = [p for p in hits if p.startswith("puzzles/")]
+    puzzles = [p for p in hits if p.startswith(PUZZLE_DIRS)]
     if len(puzzles) == len(hits) and len(puzzles) < PUZZLES_REFUSED:
         return None
-    paths = sorted(hits, key=lambda p: (p.startswith("puzzles/"), p))
+    paths = sorted(hits, key=lambda p: (p.startswith(PUZZLE_DIRS), p))
     listed = "".join(f"\n    {p}  (undoes {hits[p][1][:11]} {hits[p][3][:60]})" for p in paths[:10])
     if len(paths) > 10:
         listed += f"\n    ... and {len(paths) - 10} more"
