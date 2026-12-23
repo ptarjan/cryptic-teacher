@@ -508,7 +508,7 @@ tree.
 - `preambleGrants` (puzzle level) is what the preamble lets clues leave out, one item per statement:
   `grants` (`noDefinition`, `letterStep`, `buildsEntry`, `partnerClue` (the clue's text also holds the clue run
   together with it, filed by the entry whose `wordplaySource` is this one: those words, and the stretch between them and
-  this clue's last filed word, are no link words; `read_preamble.py --again` adds it), `clueElsewhere` (the clue is wrongly numbered: see `definitionSource`), `numeralsAsFigures` (the entry may take a `numeral` alteration step), or the name of an op that needs no indicator: `anagram`, `hidden`, `reversal`, `first`, `last`, `homophone`, `deletion`, `container`, `substitution`; a preamble whose hidden word is swapped for its synonym signs `hidden` and `substitution`, times-1945),
+  this clue's last filed word, are no link words; `read_preamble.py --again` adds it), `clueElsewhere` (the clue is wrongly numbered: see `definitionSource`), `numeralsAsFigures` (the entry may take a `numeral` alteration step), `definitionAnywhere` (a fill's definition may sit in the middle of the clue: `definitions.definition_anywhere`), or the name of an op that needs no indicator: `anagram`, `hidden`, `reversal`, `first`, `last`, `homophone`, `deletion`, `container`, `substitution`; a preamble whose hidden word is swapped for its synonym signs `hidden` and `substitution`, times-1945),
   `words` (the preamble's phrase that says so, verbatim), and the clues it covers: `clues` (entry ids,
   `across`, `down`; absent, any clue) and `count` (the most it can cover, when the preamble gives a number and
   not which). `letters` on a `letterStep` says which letters, when not one. `[]`: read, grants nothing; absent:

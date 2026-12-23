@@ -79,10 +79,12 @@ DEFINITION_ANYWHERE = re.compile(
     r"(?:in|within)\s+the\s+clue(?:[-\s]+sentence)?\b")
 
 
-def definition_anywhere(puzzle):
-    """Whether the puzzle's preamble says each clue holds its definition and a jumble of the answer's letters
-    in running text (DEFINITION_ANYWHERE), so a definition is not held to an end of the clue."""
-    return bool(DEFINITION_ANYWHERE.search((puzzle or {}).get("preamble") or ""))
+def definition_anywhere(puzzle, eid):
+    """Whether the definition of the clue `eid` is not held to an end of it: the preamble says each clue holds its
+    definition and a jumble of the answer's letters in running text (DEFINITION_ANYWHERE), or `preambleGrants`
+    gives the entry `definitionAnywhere`."""
+    return bool(DEFINITION_ANYWHERE.search((puzzle or {}).get("preamble") or "")) \
+        or preamble_grants.allows(puzzle, preamble_grants.DEFINITION_ANYWHERE, eid)
 
 
 #: A preamble that puts a clue's definition in another clue's sentence while the wordplay stays home (Listener 2310:

@@ -161,4 +161,27 @@ same("an ordinary clue's stray words are still refused", any("viewer" in w for w
 early = VW.stored_link_words(own["wordplay"], {**own, "_partnerSpans": [(0, "10")]}, plain)
 same("a partner span at the clue's start excuses nothing after it", any("viewer" in w for w in early), True)
 
+# definitionAnywhere (Listener 1246): a flagged entry's definition may sit in the middle of its clue, no other's.
+ANY = ("Every numbered clue contains a clue to the light itself and clues to each of two different anagrams or "
+       "pseudo-anagrams of the light, though not necessarily in this order.")
+RIVET = "Contrive without study to fasten a French window-pane"
+
+
+def rivet(**kw):
+    return {"id": "x-9", "preamble": ANY, "entries": [{"number": 27, "direction": "across", "length": 5,
+            "clue": {"text": RIVET, "enumeration": "5"}}], **kw}
+
+
+flag = {"grants": ["definitionAnywhere"], "words": "though not necessarily in this order"}
+mid = {"27-across": "to fasten"}
+same("a flagged puzzle's mid-clue definition is accepted",
+     apply_solution.check_definitions(rivet(preambleGrants=[flag]), mid), [])
+for what, kw in (("no reading", {}), ("an empty reading", {"preambleGrants": []}),
+                 ("a grant of other entries", {"preambleGrants": [{**flag, "clues": ["down"]}]})):
+    got = apply_solution.check_definitions(rivet(**kw), mid)
+    same(f"the same preamble with {what} is refused", ["sits in the middle" in p for p in got], [True])
+got = apply_solution.check_definitions(rivet(preambleGrants=[flag]), {"27-across": "to secure"})
+same("flagged or not, the definition is words of the clue", ["is not words of the clue" in p for p in got], [True])
+same("the grant is words of the preamble", G.problems(rivet(preambleGrants=[flag])), [])
+
 sys.exit(1 if fails else 0)

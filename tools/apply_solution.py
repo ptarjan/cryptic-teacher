@@ -560,7 +560,6 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
     # from anywhere in a clue that belongs to another) leaves no end to hold it to.
     misplaced = misplaced_definitions(puzzle)
     phrases = misplaced_phrases(puzzle)
-    anywhere = definition_anywhere(puzzle)
     # A preamble that says a definition belongs to another word of the puzzle (Listener 2310's bluffs): one not
     # in the entry's own clue stands when another entry of the same length prints those words (its
     # `definitionSource`, which the hints file); strict everywhere else.
@@ -569,6 +568,7 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
     # The clues a preamble says are wrongly numbered (Listener 1591): each one's definition is in a clue printed at one
     # of their numbers, with its letter count, and no two answers take the same clue.
     moved, homes = preamble_grants.misnumbered(puzzle), {}
+    mid_clue = []
     left_out, or_none = [], "; if the preamble defines this answer and the clue does not, give none"
     for entry in puzzle["entries"]:
         eid = entry_id(entry)
@@ -590,7 +590,8 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
                        if preamble_grants.clue_fits(entry, x)}
             held = {i: [m.start() for m in re.finditer(re.escape(d), t)] for i, t in printed.items() if d in t}
             homes[eid] = {i for i, spots in held.items()
-                          if _at_an_end(printed[i], d, spots, normalise((answers or {}).get(eid) or ""))}
+                          if definition_anywhere(puzzle, eid)
+                          or _at_an_end(printed[i], d, spots, normalise((answers or {}).get(eid) or ""))}
             if not homes[eid]:
                 del homes[eid]
                 problems.append(f"{eid}: the definition {definitions[eid]!r} is not "
@@ -614,9 +615,13 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
                     f"{eid}: the preamble says each clue holds a ONE-word definition of its own "
                     f"entry, but {definitions[eid]!r} is more than one word: give that one word, "
                     "verbatim from the clue, wherever it sits in it")
-        elif anywhere:
-            pass    # the preamble puts the definition anywhere in the clue; it was found verbatim above
-        elif not _at_an_end(text, d, spots, normalise((answers or {}).get(eid) or "")):
+        elif _at_an_end(text, d, spots, normalise((answers or {}).get(eid) or "")):
+            pass
+        elif definition_anywhere(puzzle, eid):
+            # the preamble puts the definition anywhere in the clue; it was found verbatim above
+            if preamble_grants.allows(puzzle, preamble_grants.DEFINITION_ANYWHERE, eid):
+                mid_clue.append(eid)
+        else:
             if middle is not None:
                 middle.append(eid)
             problems.append(
@@ -628,7 +633,8 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
     problems += [f"{eid}: the definition {definitions[eid]!r} is only in a clue another answer's definition takes "
                  f"({', '.join(sorted(homes[eid]))}): each wrongly numbered clue belongs to one answer"
                  for eid in _unplaced(homes)]
-    return problems + preamble_grants.over(puzzle, {preamble_grants.NO_DEFINITION: left_out})
+    return problems + preamble_grants.over(puzzle, {preamble_grants.NO_DEFINITION: left_out,
+                                                  preamble_grants.DEFINITION_ANYWHERE: mid_clue})
 
 
 def check_hidden(puzzle, fill, defs, cells, rejects=None, skip=()):

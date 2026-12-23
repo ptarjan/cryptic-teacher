@@ -32,6 +32,9 @@ CLUE_ELSEWHERE = "clueElsewhere"
 #: "Figures must be substituted for any of the following Roman numerals" (Listener 1313): a covered entry may be altered
 #: by a `numeral` step, its Roman numerals written as figures.
 NUMERALS_AS_FIGURES = "numeralsAsFigures"
+#: "Every numbered clue contains a clue to the light itself and clues to two anagrams of it, though not necessarily in
+#: this order" (Listener 1246): a covered clue's definition may sit in the middle of it.
+DEFINITION_ANYWHERE = "definitionAnywhere"
 
 GROUPS = ("across", "down")
 
@@ -164,6 +167,10 @@ def used(puzzle, entry):
         out.add(CLUE_ELSEWHERE)
     if any(step.get("op") == "numeral" for step in (entry.get("alteration") or {}).get("steps") or []):
         out.add(NUMERALS_AS_FIGURES)
+    clue = (entry.get("clue") or {}).get("text") or ""
+    if any(re.search(r"\w", clue[:d["at"]]) and re.search(r"\w", clue[d["at"] + len(d["text"]):])
+           for d in ann.get("definitions") or [] if "at" in d):
+        out.add(DEFINITION_ANYWHERE)
     return out
 
 
