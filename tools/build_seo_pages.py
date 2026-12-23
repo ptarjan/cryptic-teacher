@@ -3733,6 +3733,7 @@ def write_part(part, check):
     A kind is the first part of a path under the site: where the step's "other pages" time goes."""
     claim = once()
     cards, done, spent, last = set(PAGE_CARDS), [], collections.Counter(), time.monotonic()
+    before = resource.getrusage(resource.RUSAGE_SELF)
     for p, text in part():
         claim(p)
         done.append((p, write_output(p, text, check)))
@@ -3742,10 +3743,11 @@ def write_part(part, check):
             "puzzles/series" if rel[1] == "series" else "puzzles/<id>")
         spent[kind_of] += now - last
         last = now
-    # A forked part's own count, for the log: a part that is slow in wall and not in cpu waits for a core or for memory.
+    # For the log: a part that is slow in wall and not in cpu waits for a core or for memory.
     use = resource.getrusage(resource.RUSAGE_SELF)
-    print(f"build_seo_pages: part {part.__name__} ended: cpu {use.ru_utime:.1f}s user {use.ru_stime:.1f}s system, "
-          f"faults {use.ru_minflt} minor {use.ru_majflt} major", file=sys.stderr)
+    print(f"build_seo_pages: part {part.__name__} ended: cpu {use.ru_utime - before.ru_utime:.1f}s user "
+          f"{use.ru_stime - before.ru_stime:.1f}s system, faults {use.ru_minflt - before.ru_minflt} minor "
+          f"{use.ru_majflt - before.ru_majflt} major", file=sys.stderr)
     return done, spent, {k: v for k, v in PAGE_CARDS.items() if k not in cards}
 
 
@@ -3969,8 +3971,6 @@ def outputs(check=False, first=False, limit=None, first_ids=None):
     if ahead and not linked:
         ahead()
         took("the wait for the pages the glossary links", started)
-    # The pages made of what the puzzle pages hold: that is gathered in their own processes, beside this one's walk.
-    made_of_pages = [parallel.aside(write_part, part, check) for part in (words, indicators, picks)]
     for path, stale, *_, kept in results:
         if kept:
             reused += kept[2]
@@ -3979,6 +3979,10 @@ def outputs(check=False, first=False, limit=None, first_ids=None):
                 why[kept[3]] += 1
         claim(path)
         yield path, stale
+    # The pages made of what the puzzle pages hold, in this process and one after another. Forked, each copied what it
+    # walked of the 5 GB of stored pages (a reference counted is a write), this process's walk beside them too, and the
+    # runner swapped: 35 s of a push's build for 10 s of work.
+    made_of_pages = [write_part(part, check) for part in (words, indicators, picks)]
     _PAGES = _ARCHIVE = None
     if fp:
         print(f"page cache: reused {reused} of {len(solved)} puzzle page(s)", file=sys.stderr)
@@ -3998,7 +4002,7 @@ def outputs(check=False, first=False, limit=None, first_ids=None):
     took("the puzzle pages", started)
 
     spent = collections.Counter()
-    for done, took_each, cards in [*apart(), *(wait() for wait in made_of_pages)]:
+    for done, took_each, cards in [*apart(), *made_of_pages]:
         spent.update(took_each)
         PAGE_CARDS.update(cards)
         for p, stale in done:
