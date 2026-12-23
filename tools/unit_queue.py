@@ -55,6 +55,7 @@ import time
 from pathlib import Path
 
 import batch_hold
+import footprint
 import mem_gate
 from unit_more import backlog_left as backlog_left
 
@@ -360,7 +361,18 @@ def tick(queue, dry=False):
         sweep_trees(mod)
     if not dry:
         sweep_idle_trees()
+        if footprint.on():
+            trim_transcripts(main_checkout() / mod.LOG)
     return 0
+
+
+def trim_transcripts(logfile):
+    """Small footprint (tools/footprint.py): cut the images of finished sessions,
+    detached so the tick returns at once. The pass itself holds a lock and runs at
+    most every few minutes (tools/transcript_prune.py --finished)."""
+    with open(logfile, "a") as out:
+        subprocess.Popen([sys.executable, str(TOOLS / "transcript_prune.py"), "--finished"], stdin=subprocess.DEVNULL,
+                         stdout=out, stderr=subprocess.STDOUT, start_new_session=True, close_fds=True, preexec_fn=_niced)
 
 
 def sweep_trees(mod):

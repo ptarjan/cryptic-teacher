@@ -1838,6 +1838,17 @@ reflag_tick() {
   python3 tools/reflag.py run --calls 40 --width "${CT_REFLAG_WIDTH:-2}" >/dev/null 2>&1 &
 }
 
+# A machine with a small footprint (tools/footprint.py) keeps no page images of a session that
+# can no longer be resumed: a pass every 5 min, in the background. It does nothing when off.
+TRIM_US=0
+trim_tick() {
+  [ "$DRY_RUN" = 1 ] && return 0
+  local now=${EPOCHREALTIME/[.,]/}
+  [ $(( now - TRIM_US )) -ge 300000000 ] || return 0
+  TRIM_US=$now
+  [ ! -f tools/transcript_prune.py ] || nice -n 19 python3 tools/transcript_prune.py --finished </dev/null 9>&- &
+}
+
 run_pool() {
   local stop=0 yield_why
   if [ "$POOL_RESUMING" = 1 ]; then
@@ -1893,6 +1904,7 @@ run_pool() {
     fi
     look_tick   # the second look's side lane: its batch committed, its jobs topped up
     reflag_tick   # the wit flags asked again
+    trim_tick   # small footprint: finished sessions' page images cut
     [ "$stop" = 0 ] && pool_held_tick   # the held ids, off the queue in one go when the hold changes
     local launched=0 tried=0 launch_rc=0
     # The width bounds the runs RUNNING: a finished run waiting for pool_reap's serial commit

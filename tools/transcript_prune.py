@@ -4,6 +4,7 @@ idle ones, and delete the ones older than KEEP_DAYS.
 
     python3 tools/transcript_prune.py [--days D] [--dry-run]
     python3 tools/transcript_prune.py --only FILE     # cut one transcript's images, delete nothing
+    python3 tools/transcript_prune.py --finished      # small footprint only: see below
 
 The burn and the daily units write one Claude Code transcript a session under
 $CLAUDE_CONFIG_DIR/projects/<the job tree's path>/: 2-3 GB a day, 17 GB on a
@@ -27,11 +28,22 @@ strings change: every other byte of the line, and the file's mtime, stay. The
 file is replaced atomically; household's usage meter counts a shrunk transcript
 once (ef777c0cd) and prereset_plan.py's reader tells a replaced one by its inode.
 
+With the machine's small footprint on (tools/footprint.py), --finished cuts
+the images of a session as soon as it can no longer be resumed, instead of
+after STRIP_IDLE_HOURS: one no run record names (.ct-runs/<job>/*.sid in the
+main checkout, which every --resume is read from: tools/puzzle_worker.sh,
+tools/claude_session.sh), no running process names, and idle FINISHED_IDLE_SECS.
+A run that failed and may be resumed keeps its record, so it keeps its images
+until the record goes or the 24 hours pass. It deletes nothing, works at most
+once per FINISHED_EVERY however often it is called (each queue tick and the
+burn's loop call it), and does nothing with the setting off.
+
 Only the project folders of trees under the job worktree root
 (tools/nightly_worktree.sh) are touched: never a person's or a room's
 sessions, never a memory/ folder, and nothing written within KEEP_DAYS.
 """
 import argparse
+import fcntl
 import json
 import os
 import re
@@ -40,11 +52,18 @@ import sys
 import time
 from pathlib import Path
 
+import footprint
 import tree_sweep
 from turn_cost import CLAUDE_DIR
 
 KEEP_DAYS = 14
 STRIP_IDLE_HOURS = 24  # a resumed run is at most a day old (tools/claude_session.sh)
+#: --finished: a session no run record names is done once idle this long (a
+#: run without a record, the burn's side lanes, is written as it goes).
+FINISHED_IDLE_SECS = 300
+FINISHED_EVERY = 270
+#: Where --finished keeps what it has already read, so a pass reads new files only.
+STATE = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local" / "state") / "cryptic-teacher"
 PLACEHOLDER = "aW1hZ2UgcmVtb3ZlZA=="  # "image removed", still base64
 UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
 
@@ -193,12 +212,85 @@ def prune(folder, cut, dry=False):
     return n, size
 
 
+def recorded_ids(main):
+    """Every session id a run record of any job names: the ones a later run may
+    resume. A record's first word is the id (tools/puzzle_worker.sh)."""
+    ids = set()
+    for record in (Path(main) / ".ct-runs").glob("*/*.sid"):
+        try:
+            ids.update(UUID.findall(record.read_text(errors="ignore")))
+        except FileNotFoundError:
+            continue  # forgotten while we looked: that run is over
+    return ids
+
+
+def cut_finished(folders, keep, now, state):
+    """Cut the images from every session of `folders` that is not in `keep` and
+    has been idle FINISHED_IDLE_SECS. `state` is {path: [mtime_ns, size]} of the
+    files already cut or found without images, updated here. (files, bytes)."""
+    stripped = saved = 0
+    seen = {}
+    for folder in folders:
+        for path in idle_transcripts(folder, now - FINISHED_IDLE_SECS, keep):
+            try:
+                st = path.stat()
+                if state.get(str(path)) != [st.st_mtime_ns, st.st_size]:
+                    got = strip_file(path)
+                    stripped, saved = stripped + bool(got), saved + got
+                    st = path.stat()
+            except FileNotFoundError:
+                continue
+            seen[str(path)] = [st.st_mtime_ns, st.st_size]
+    state.clear()
+    state.update(seen)
+    return stripped, saved
+
+
+def finished(now=None):
+    """The --finished pass (module docstring). 0 always."""
+    if not footprint.on():
+        return 0
+    now = time.time() if now is None else now
+    STATE.mkdir(parents=True, exist_ok=True)
+    with open(STATE / "transcripts.lock", "a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return 0  # another pass is at it
+        stamp, memo = STATE / "transcripts.stamp", STATE / "transcripts.json"
+        try:
+            if now - stamp.stat().st_mtime < FINISHED_EVERY:
+                return 0
+        except FileNotFoundError:
+            pass
+        stamp.touch()
+        try:
+            state = json.loads(memo.read_text())
+        except (OSError, ValueError):
+            state = {}
+        # The records are read before the files: a run writes its record before
+        # its transcript exists, so one that starts meanwhile is not idle.
+        keep = recorded_ids(tree_sweep.main_checkout()) | running_ids()
+        stripped, saved = cut_finished(job_projects(CLAUDE_DIR / "projects", tree_sweep.worktree_root()),
+                                       keep, now, state)
+        tmp = memo.with_suffix(".tmp")
+        tmp.write_text(json.dumps(state))
+        tmp.replace(memo)
+    if stripped:
+        print(f"transcript prune: cut images from {stripped} finished session file(s), {saved / 1e9:.2f} GB")
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--days", type=float, default=KEEP_DAYS)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--only", type=Path, help="cut the images of this one job-tree transcript and do nothing else")
+    ap.add_argument("--finished", action="store_true",
+                    help="small footprint only: cut the images of sessions that can no longer be resumed")
     a = ap.parse_args(argv)
+    if a.finished:
+        return finished()
     cut, idle = time.time() - a.days * 86400, time.time() - STRIP_IDLE_HOURS * 3600
     folders = job_projects(CLAUDE_DIR / "projects", tree_sweep.worktree_root())
     live = running_ids()

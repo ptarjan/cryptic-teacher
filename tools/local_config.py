@@ -12,7 +12,11 @@ is tracked. It lives in one untracked JSON file, by default
      "mac_host": "user@mac.example",
      "mac_ssh_key": "~/.ssh/id_ed25519",
      "media_root": "/mnt/media",
-     "household_dir": "~/github/household"}
+     "household_dir": "~/github/household",
+     "small_footprint": false}
+
+small_footprint (true or false) is the one setting here that names no machine:
+it is what this machine can afford (tools/footprint.py).
 
 Every key can also be given by environment variable, CT_<KEY IN CAPITALS>
 (CT_DESKTOP_ADDRESSES="a b"), which wins over the file: the tests set these to
@@ -36,6 +40,7 @@ DEFAULTS = {
     "mac_ssh_key": "",
     "media_root": "~/media",
     "household_dir": "~/github/household",
+    "small_footprint": False,
 }
 
 
@@ -50,10 +55,13 @@ def _file():
 def get(key):
     """`key`'s value: the CT_<KEY> environment variable, else the file's, else
     the default. A list-valued key from the environment is split on commas and
-    whitespace, an int one is parsed."""
+    whitespace, an int one is parsed, a true/false one is true for 1, true, yes
+    or on."""
     default = DEFAULTS[key]
     env = os.environ.get("CT_" + key.upper())
     if env is not None:
+        if isinstance(default, bool):
+            return env.strip().lower() in ("1", "true", "yes", "on")
         if isinstance(default, list):
             return env.replace(",", " ").split()
         return int(env) if isinstance(default, int) else env
