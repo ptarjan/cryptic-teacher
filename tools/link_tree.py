@@ -33,7 +33,8 @@ core.trustctime=false (the repository's config, which every worktree reads).
 Size, mtime and inode still tell git of a change.
 
 `fill` exits 1 with nothing linked when any of this cannot be had, and
-tools/nightly_worktree.sh then writes the files out as on any machine.
+tools/nightly_worktree.sh then runs no job: a machine with the switch on has no
+room for whole trees, and a quiet 4.3 GB each would fill its disk.
 `refresh` never fails a run: what it cannot share stays the tree's own.
 """
 import contextlib
@@ -72,6 +73,23 @@ def git(tree, *args, data=None, check=True):
 
 def git_path(tree, *args):
     return Path(os.fsdecode(git(tree, "rev-parse", "--path-format=absolute", *args).strip()))
+
+
+def home_name(path):
+    """`path` by its name under $HOME, when the same folder is there too. A
+    container can have one folder mounted twice (the Mac's /data/home is also
+    /Users/pt), and a link from one mount to the other is refused ("Invalid
+    cross-device link") although the disk is one. resolve() does not see it:
+    neither name is a symlink."""
+    path, home = Path(path).resolve(), Path.home().resolve()
+    if home in path.parents:
+        return path
+    for i in range(1, len(path.parts)):
+        there = home.joinpath(*path.parts[i:])
+        with contextlib.suppress(OSError):
+            if os.path.samefile(there, path):
+                return there
+    return path
 
 
 def write_refused(path):
@@ -191,7 +209,7 @@ def undo(tree):
 
 def fill(main, tree):
     """Check a tree out at its HEAD, its puzzles linked. How many are."""
-    main, tree = Path(main).resolve(), Path(tree).resolve()
+    main, tree = home_name(main), home_name(tree)
     if main == tree or not (tree / ".git").is_file():
         raise CannotLink(f"{tree} is no worktree")
     if (tree / SHARED).exists() or (tree / SHARED).is_symlink():
@@ -253,7 +271,7 @@ def settled(main):
 def refresh(main, tree, now=None):
     """Share again each puzzle that the main checkout and the tree hold as the
     same blob in two files. How many were. The tree is at rest (its lease is held)."""
-    main, tree = Path(main).resolve(), Path(tree).resolve()
+    main, tree = home_name(main), home_name(tree)
     stamp = git_path(tree, "--absolute-git-dir") / STAMP
     with contextlib.suppress(OSError):
         if (time.time() if now is None else now) - stamp.stat().st_mtime < REFRESH_SECS:

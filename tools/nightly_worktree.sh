@@ -393,6 +393,7 @@ if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ "${CT_NO_WORKTREE:-0}" != 1 ]; then
   fi
   rm -f "$_ct_lease.nodisk"
 
+  _ct_small() { [ -f "$_ct_main/tools/footprint.py" ] && python3 "$_ct_main/tools/footprint.py" on; }
   _ct_link() {  # _ct_link fill|refresh: tools/link_tree.py on this tree; fails with the switch off
     [ -f "$_ct_main/tools/link_tree.py" ] && [ -f "$_ct_main/tools/footprint.py" ] &&
       python3 "$_ct_main/tools/footprint.py" on &&
@@ -406,13 +407,13 @@ if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ "${CT_NO_WORKTREE:-0}" != 1 ]; then
     # One add at a time: git reads every other tree's record as it adds one, and
     # dies on a record another add has half written ("failed to read .../commondir").
     # The lock covers the record alone; a full tree's files are written after it.
-    # A small footprint links the puzzles to the main checkout's (tools/link_tree.py); where
-    # that cannot be done it has undone itself, and the reset writes them out as anywhere.
+    # A small footprint links the puzzles to the main checkout's (tools/link_tree.py). Where that
+    # cannot be done the job stops: whole trees would fill that disk. The empty tree is tried again next run.
     { (
       flock -w 60 5 || exit 1
       git -C "$_ct_main" worktree add -q --detach --no-checkout "$_ct_tree" origin/master 5>&-
     ) 5>"$(git -C "$_ct_main" rev-parse --path-format=absolute --git-common-dir)/ct-worktree-add.lock" &&
-      { [ -n "${CT_SPARSE:-}" ] || _ct_link fill || git -C "$_ct_tree" reset -q --hard; }; } || {
+      { [ -n "${CT_SPARSE:-}" ] || _ct_link fill || { ! _ct_small && git -C "$_ct_tree" reset -q --hard; }; }; } || {
       echo "WORKTREE: cannot create $_ct_tree" >&2
       _ct_tree=""
     }
@@ -421,7 +422,10 @@ if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ "${CT_NO_WORKTREE:-0}" != 1 ]; then
   # A tree added and never checked out (its start was killed) is still to be filled.
   if [ -n "$_ct_tree" ] && [ -z "${CT_SPARSE:-}" ] &&
     [ ! -e "$(git -C "$_ct_tree" rev-parse --path-format=absolute --git-path index)" ]; then
-    _ct_link fill || true
+    _ct_link fill || ! _ct_small || {
+      echo "WORKTREE: $_ct_tree cannot share the main checkout's puzzles, and this machine has no room for a whole tree" >&2
+      _ct_tree=""
+    }
   fi
 
   # A sparse tree holds only the directories the job reads. A job names them in

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Does tools/link_tree.py give a job a checkout that shares the main one's puzzle
 # files, such that nothing done in either is seen in the other, whatever the main
-# checkout does meanwhile, and that is an ordinary checkout when it cannot?
+# checkout does meanwhile, and that is left empty when it cannot?
 #
 #     python3 tests/test_link_tree.py
 import contextlib
@@ -130,7 +130,20 @@ with tempfile.TemporaryDirectory() as t:
     check("the tree holds its own commit all the same", (held(moved), dirty(moved)), (two, ""))
     check("and the main checkout its new one", (len(held(main)), dirty(main)), (19, ""))
 
-    # What cannot be linked leaves a tree for git to fill, and the main checkout as it was.
+    # A folder under a second mount is worked on by its name under $HOME: no link crosses mounts.
+    home, twin = t / "home", t / "second"
+    (home / "github" / "ct").mkdir(parents=True)
+    (twin / "github" / "ct").mkdir(parents=True)
+    was, same = os.environ.get("HOME"), os.path.samefile
+    os.environ["HOME"] = str(home)
+    os.path.samefile = lambda a, b: str(b).replace(str(twin), str(home)) == str(a)   # as two mounts of one folder
+    check("the second mount's name", link_tree.home_name(twin / "github" / "ct"), home / "github" / "ct")
+    check("a name under home stays", link_tree.home_name(home / "github" / "ct"), home / "github" / "ct")
+    os.path.samefile = same
+    check("another folder of that name is another", link_tree.home_name(twin / "github" / "ct"), twin / "github" / "ct")
+    os.environ.pop("HOME") if was is None else os.environ.update(HOME=was)
+
+    # What cannot be linked leaves a tree with nothing in it, and the main checkout as it was.
     four, really = held(main), link_tree.write_refused
     plain = added("plain")
     link_tree.write_refused = lambda f: False

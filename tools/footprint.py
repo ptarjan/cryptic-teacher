@@ -32,7 +32,7 @@ What it changes:
     model runs and backfills together leave one free.
   * job trees share their puzzle files with the main checkout
     (tools/link_tree.py), so a tree is 0.15 GB, not 4.3; where they cannot, the
-    tree is written out whole.
+    job stops and says so.
   * the side jobs, coverage and the Gale inbox (tools/coverage.sh,
     tools/gale_inbox.sh), run one at a time, and start only with SIDE_FREE of
     memory available (`turn`); what does not get its turn is skipped quietly.
