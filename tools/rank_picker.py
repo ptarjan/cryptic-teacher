@@ -89,10 +89,13 @@ class _RankPicker:
         sig = tuple((id(l), len(l)) for l in lists)
         warm = warm_first.warmed()  # one stat a pass; the queue is laid out again when the set changes
         sig += (warm_first.version(),)
+        import local_mirror
+        sig += (local_mirror.version(),)
         self.times_papers = newest_first_papers()
         if self.queue_memo[0] != sig:
             scans_q, reads_q = fresh_turns(self.fresh_scans, self.scans), warmed_forward(fresh_turns(self.fresh_reads, self.reads), warm)
-            q = self.first + scans_q + reads_q + self.fetches
+            scans_q, reads_q = local_mirror.ready_only(scans_q), local_mirror.ready_only(reads_q)
+            q = local_mirror.ready_only(self.first) + scans_q + reads_q + local_mirror.ready_only(self.fetches)
             self.qkeys, self.qslots, self.last_of = [key_of(u) for u in q], [slot_of(u) for u in q], {}
             for i, sl in enumerate(self.qslots):
                 self.last_of[sl] = i

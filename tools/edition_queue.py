@@ -591,8 +591,15 @@ def unit_main(spec):
     import scan_queue
     self_deadline(spec.get("limit"))
     unit = spec["unit"]
-    return unit_status(unit, lambda: run_unit(unit, Path(spec["cache"]), spec["puzzles"] and Path(spec["puzzles"]),
-                                              scan_queue.when(spec["reread"])))
+    import local_mirror
+    local_mirror.guard()
+    try:
+        return unit_status(unit, lambda: run_unit(unit, Path(spec["cache"]), spec["puzzles"] and Path(spec["puzzles"]),
+                                                  scan_queue.when(spec["reread"])))
+    except local_mirror.NotCopied as e:
+        local_mirror.want(unit, e.args[0])
+        log(f"{unit['kind']} {unit['rel']}: waits for the copy of {e.args[0]}")
+        return EXITS["deferred"]
 
 
 def load_reach(names, reach):
@@ -5962,6 +5969,15 @@ class _Poller:
                          + f"{', ...' if len(found) > 3 else ''}) in {time.monotonic() - began:.1f}s")
 
     def replan_all(self, notes=None):
+        import local_mirror
+        if local_mirror.path():
+            # Never plan against a partial copy: the planner reads pages all over the corpus and takes a refused
+            # one as "no". The saved plan stands; each unit re-checks it is current as it starts.
+            # Read directly, not by last_plan: its key holds the cache's folder, which moved; units name editions only.
+            try:
+                return tuple(json.loads(Path(self.plan_file).read_text())["plan"])
+            except (FileNotFoundError, ValueError, KeyError):
+                raise SystemExit(f"CT_LOCAL_MIRROR: no saved plan at {self.plan_file}, and none is made against a partial copy")
         self.notice_refetches(notes)
         sc, rd = plan_on_disk(self.papers, self.cache, self.reread, notes)
         return sc, rd, self.plan_fetch_units(notes)

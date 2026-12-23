@@ -188,6 +188,10 @@ class _Children:
         PENDING while its brief is being made. `mates` (batch_mates): more
         answers-linked reads of its item read in the same process, whole
         (answers_only needs no desktop), each logged and tracked as a unit."""
+        import local_mirror
+        if local_mirror.waits(unit):
+            return False  # its editions are not copied to this PC yet: not tried, nothing recorded
+        mates = local_mirror.ready_only(mates)
         sys.stdout.flush()
         sys.stderr.flush()
         alone = self.losses.get(key_of(unit), 0) >= LOST_TRIES
