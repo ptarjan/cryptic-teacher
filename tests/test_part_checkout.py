@@ -70,7 +70,8 @@ def repo(tmp, name, scripts):
     for script, body in scripts.items():
         (root / "tests" / script).write_text(body + "\n")
     (root / "tests/part_puzzles.txt").write_text(
-        "# a comment\n@all-a: puzzles/a/\n" + "".join(f"tests/{s}: @all-a\n" for s in scripts) + "tests/sliced.py 1/2: puzzles/b/1990/b-2\ntests/bare.py: puzzles/a/*.json\n")
+        "# a comment\n@all-a: puzzles/a/\n" + "".join(f"tests/{s}: @all-a\n" for s in scripts) + "tests/sliced.py 1/2: puzzles/b/1990/b-2\ntests/bare.py: puzzles/a/*.json\n"
+        "tests/half.py 0/2: every:2+0\ntests/half.py 1/2: every:2+1\n")
     for cmd in (["init", "-q", "-b", "master"], ["add", "-A"], ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "all"]):
         subprocess.run(["git", *cmd], cwd=root, check=True)
     return root
@@ -130,15 +131,13 @@ with tempfile.TemporaryDirectory() as tmp:
     shutil.rmtree(root / ".git/ct-absent")
     _, _, (code, out) = part(root, ["sliced.py 0/2"])
     check("and the other slice, without one, is refused", code, 1)
-    table = root / "tests/part_puzzles.txt"
-    for every, there in (("every:2+0", ["a/1990/a-1.blog", "a/1990/a-1.json", "b/1990/b-1.json", "c/undated/c-1.json"]),
-                         ("every:2+1", ["a/1991/a-2.json", "b/1990/b-2.json"])):
-        table.write_text(f"tests/x.py: {every}\n")
-        sh(root, "git", "commit", "-qm", every, "tests/part_puzzles.txt")
+    for half, there in (("0/2", ["a/1990/a-1.blog", "a/1990/a-1.json", "b/1990/b-1.json", "c/undated/c-1.json"]),
+                        ("1/2", ["a/1991/a-2.json", "b/1990/b-2.json"])):
         shutil.rmtree(root / ".git/ct-absent", ignore_errors=True)   # there already, unless the step before was refused
-        _, _, (code, out) = part(root, ["x.py"])
+        _, _, (code, out) = part(root, [f"half.py {half}"])
         held = [name for name in sorted(NAMES)[1:] if "NOT CHECKED OUT" not in (root / name).read_text()]
-        check(f"{every}: that sample of the puzzles in order, with its sidecars", (code, held), (0, [f"puzzles/{name}" for name in there]))
+        check(f"half {half} of the puzzles in order, with their sidecars", (code, held), (0, [f"puzzles/{name}" for name in there]))
+    table = root / "tests/part_puzzles.txt"
     for said, why in (("tests/x.py: puzzles/d/", "names puzzles this commit does not have: puzzles/d/"),
                       ("tests/x.py: every:9+9", "names puzzles this commit does not have: every:9+9"),
                       ("tests/x.py: every:0+1", "not a folder or a puzzle"),
