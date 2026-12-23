@@ -991,7 +991,7 @@
     const fills = blocks.map((b, i) => (treeParts && fillOf[i]) || blockLetters(ann, b) || own(b) || b.clueFragment || "?");
     // The step from the built answer to the grid entry, said by its length only.
     const after = ann.alteration && !entered && ann.entered && wholeWord(ann.entered) !== wholeWord(built)
-      ? `then ${(ann.alteration.steps || []).map((x) => x.op).join(", ") || "altered"} \u2192 grid entry (${hasSymbols() ? squareChars(ann.entered).length : letterCount(ann.entered)})` : "";
+      ? `then ${(ann.alteration.steps || []).map((x) => x.op).join(", ") || "altered"} \u2192 grid entry (${hasSymbols() || hasDigits() ? squareChars(ann.entered).length : letterCount(ann.entered)})` : "";
     return { after, lead: maskAnswer(lead, built), parts: parts.map((p) => (typeof p === "string" ? maskAnswer(p, built)
       : typeof p === "object" ? { ...p, show: maskAnswer(p.show, built), hide: maskAnswer(p.hide, built) } : p)), chips, fills };
   }

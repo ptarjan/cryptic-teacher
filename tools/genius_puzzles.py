@@ -1940,7 +1940,7 @@ def steps_for(before, after, allowed, replace=False, whole=False):
     insertion both allowed, a replaced run of letters is a deletion then an
     insertion when no single step fits."""
     ops = puzzle_integrity.ALTERATION_OPS
-    for op in ("symbol", "reversal", "move", "anagram", "deletion", "insertion", "substitution"):
+    for op in ("symbol", "numeral", "reversal", "move", "anagram", "deletion", "insertion", "substitution"):
         if op in allowed and ops[op](before, after):
             return [{"op": op}]
     if replace and {"deletion", "insertion"} <= set(allowed):

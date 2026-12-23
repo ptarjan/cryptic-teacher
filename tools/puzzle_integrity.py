@@ -1206,8 +1206,46 @@ def _symbolised(before, after):
                                      else re.escape(c) for c in after), before))
 
 
-#: Each op of an entry's alteration: does it turn `before` into `after`? Both A-Z (but for `symbol`, whose
-#: `after` holds the symbols of a puzzle that waives them).
+_ROMAN = re.compile(r"(?=.)M*(?:CM|CD|D?C{0,3})(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3})")
+_ROMAN_VALUES = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100, "D": 500, "M": 1000}
+
+
+def _roman_value(numeral):
+    vals = [_ROMAN_VALUES[c] for c in numeral]
+    return sum(-v if v < nxt else v for v, nxt in zip(vals, vals[1:] + [0]))
+
+
+def _numbered(before, after):
+    """`after` is `before` with every letter I V X L C D M written in figures and every O as 0: each run of
+    those letters is cut into consecutive well-formed Roman numerals, each written as its value, not
+    necessarily the fewest (Listener 1313: ALIVE as A54E, A504E, A515E or A5015E). Other letters stand."""
+    if before == after:
+        return False
+    seen = set()
+
+    def fits(i, j):
+        if i == len(before):
+            return j == len(after)
+        if (i, j) in seen:
+            return False
+        seen.add((i, j))
+        if before[i] not in _ROMAN_VALUES:
+            ch = "0" if before[i] == "O" else before[i]
+            return after.startswith(ch, j) and fits(i + 1, j + 1)
+        for k in range(i + 1, len(before) + 1):
+            if before[k - 1] not in _ROMAN_VALUES:
+                break
+            if _ROMAN.fullmatch(before[i:k]):
+                value = str(_roman_value(before[i:k]))
+                if after.startswith(value, j) and fits(k, j + len(value)):
+                    return True
+        return False
+
+    return fits(0, 0)
+
+
+#: Each op of an entry's alteration: does it turn `before` into `after`? Both A-Z (but for `symbol` and
+#: `numeral`, whose `after` holds the symbols or digits of a puzzle that waives them).
 #: The one list of ops: the schema's alterationOp enum is checked against it
 #: (puzzle_schema.py). An alteration maps letters to letters, one per cell, so a
 #: puzzle with multi-letter cells, numerical entries, or a grid altered after
@@ -1215,6 +1253,8 @@ def _symbolised(before, after):
 #: before that change, or is not filed.
 ALTERATION_OPS = {
     "symbol": _symbolised,
+    # Roman numerals written as figures: only where the preamble says so (states_numerals).
+    "numeral": _numbered,
     "reversal": lambda before, after: before[::-1] == after != before,
     "anagram": lambda before, after: sorted(before) == sorted(after) and before != after,
     "move": _moved,
@@ -1235,6 +1275,23 @@ def replaces_word(puzzle):
     """Whether the puzzle's preamble says answers are replaced by another whole word before entry
     (REPLACED_WORD): the one case a `replacement` alteration step stands."""
     return bool(REPLACED_WORD.search((puzzle or {}).get("preamble") or ""))
+
+
+#: A preamble that has Roman numerals in answers entered as figures: Listener 1313 "figures must be
+#: substituted for any of the following Roman numerals (whether singly or in groups)".
+NUMERALS_AS_FIGURES = re.compile(r"(?i)\bfigures\s+must\s+be\s+substituted\s+for\b[^.:]{0,60}?\bRoman\s+numerals\b")
+
+
+def states_numerals(puzzle):
+    """Whether the puzzle's preamble says Roman numerals are entered as figures (NUMERALS_AS_FIGURES):
+    the one case a `numeral` alteration step stands."""
+    return bool(NUMERALS_AS_FIGURES.search((puzzle or {}).get("preamble") or ""))
+
+
+def fill_ops(puzzle):
+    """The ops a fill's step may be read as (genius_puzzles.steps_for): every op, `numeral` only where the
+    preamble states it."""
+    return set(ALTERATION_OPS) - (set() if states_numerals(puzzle) else {"numeral"})
 
 
 def check_alterations(puzzle, flags):
@@ -1266,11 +1323,16 @@ def check_alterations(puzzle, flags):
                               f"`gives`")))
                 break
             after = e["solution"] if last else step["gives"]
-            after = grid_alphabet(puzzle).sub("", str(after).upper()) if symbols_waived(puzzle) else _alpha(after)
+            keep = symbols_waived(puzzle) or step.get("op") == "numeral"
+            after = grid_alphabet(puzzle).sub("", str(after).upper()) if keep else _alpha(after)
             op = ALTERATION_OPS.get(step.get("op"))
             if step.get("op") == "replacement" and not replaces_word(puzzle):
                 flags.append(("ALTERED", pid, (f"{where}: step {n} is a `replacement`, but the preamble does "
                               f"not say the answer is replaced by another word")))
+                break
+            if step.get("op") == "numeral" and not states_numerals(puzzle):
+                flags.append(("ALTERED", pid, (f"{where}: step {n} is a `numeral`, but the preamble does "
+                              f"not say Roman numerals are entered as figures")))
                 break
             if op is None or not op(word, after):
                 flags.append(("ALTERED", pid, (f"{where}: step {n} {step.get('op')!r} does "

@@ -2049,10 +2049,12 @@ def digits_waived(puzzle):
     return p.get("digits") is True and bool((p.get("preamble") or "").strip())
 
 
-#: A preamble that says squares hold figures ("the missing letters must be entered figuratively", Genius 204).
+#: A preamble that says squares hold figures ("the missing letters must be entered figuratively", Genius 204;
+#: "figures must be substituted for any of the following Roman numerals", Listener 1313).
 DIGITS_STATED = re.compile(
     r"(?i)\b(?:entered|entering|enter|written|put|filled|inserted)\s+(?:figuratively|as\s+(?:figures|digits|numerals))\b"
-    r"|\b(?:squares?|cells?|entries|answers|solutions)\s+(?:contain|hold|have|take)\s+(?:digits?|numerals?|figures?)\b")
+    r"|\b(?:squares?|cells?|entries|answers|solutions)\s+(?:contain|hold|have|take)\s+(?:digits?|numerals?|figures?)\b"
+    r"|\bfigures\s+must\s+be\s+substituted\s+for\b")
 
 
 def digits_stated(puzzle):
