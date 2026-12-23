@@ -61,7 +61,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -114,9 +115,51 @@
     "enumeration": "5"
    },
    "solution": "BARDS",
-   "annotationWithheld": {
-    "why": "Doctor comes up in degrees (5): the wordplay BA(rev DR)S builds the letters, but no clue word defines the answer (poets); every word is wordplay, an old Times style with no definition",
-    "clue": "Doctor comes up in degrees"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "degrees",
+       "at": 19,
+       "gives": "BAS",
+       "note": "BAs are Bachelor of Arts degrees"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "comes up",
+         "at": 7,
+         "note": "in a down clue, coming up means being written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Doctor",
+         "at": 0,
+         "gives": "DR"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A medical man rises through the academic ranks.",
+     "walkthrough": "No word defines the answer, a habit of old Times clues; it is an old word for poets."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "degrees"
+    }
    }
   },
   {
@@ -132,9 +175,52 @@
     "enumeration": "9"
    },
    "solution": "SERENADER",
-   "annotationWithheld": {
-    "why": "Withered on the capsized fortification (9): SERE + reversed REDAN builds the letters, but no clue word defines the answer; every word is wordplay or link, an old Times style with no definition",
-    "clue": "Withered on the capsized fortification"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on the",
+       "at": 9,
+       "note": "in a down clue, on places one piece above the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Withered",
+       "at": 0,
+       "gives": "SERE",
+       "note": "sere is a literary word for dried up or withered"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "capsized",
+         "at": 16,
+         "note": "capsized means turned upside down, so in a down clue the piece is read from the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fortification",
+         "at": 25,
+         "gives": "REDAN",
+         "note": "a redan is a field fortification with two faces meeting in a point"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has shrivelled up on top of an overturned fort.",
+     "walkthrough": "No word defines the answer, a habit of old Times clues; it is someone who sings under a window."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "capsized"
+    }
    }
   },
   {
@@ -571,27 +657,22 @@
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "of",
-       "at": 10,
-       "note": "'of' here means made out of, so the letters before it are remade into a new word"
-      }
-     ],
      "parts": [
       {
        "words": "So proper",
-       "at": 0
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "Praising someone for the propriety of renouncing sorcery.",
-     "walkthrough": "SO PROPER rearranged gives the magician of The Tempest, who promises to break his staff and drown his book.",
-     "definitionFit": "The duke-magician in Shakespeare's The Tempest renounces his art at the play's close."
+     "surface": "It was only right that a conjuror should retire.",
+     "walkthrough": "The 'him' is a particular character: the magician of Shakespeare's The Tempest.",
+     "definitionFit": "In The Tempest the exiled Duke of Milan breaks his staff and drowns his book, renouncing sorcery."
     },
     "features": {
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "him"
     }
    }
   },
@@ -887,9 +968,54 @@
     "enumeration": "4"
    },
    "solution": "AGES",
-   "annotationWithheld": {
-    "why": "Turn the segar round and cut it (4): SEGAR less R, reversed, builds the letters, but no clue word defines the answer; an old Times style with no definition",
-    "clue": "Turn the segar round and cut it"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "and cut it",
+       "at": 21,
+       "note": "to cut something is to shorten it, here by taking off its leading letter"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Turn",
+         "at": 0,
+         "note": "to turn something is to make it face the other way, so it is read backwards"
+        },
+        {
+         "text": "round",
+         "at": 15,
+         "note": "round completes the instruction to turn, facing the opposite way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the segar",
+         "at": 5,
+         "gives": "SEGAR",
+         "note": "segar is an old spelling of cigar, used here as written"
+        }
+       ]
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A smoker is told how to prepare a cigar.",
+     "walkthrough": "No word defines the answer, a habit of old Times clues; it is a word for long periods, or grows old."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
    }
   },
   {
@@ -905,9 +1031,41 @@
     "enumeration": "6"
    },
    "solution": "SIMOOM",
-   "annotationWithheld": {
-    "why": "Tappertit gets a Dutch uncle (6): SIM (Simon Tappertit) + OOM (Dutch uncle) builds the letters, but no clue word defines the desert wind; an old Times style with no definition",
-    "clue": "Tappertit gets a Dutch uncle"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 10,
+       "note": "gets means acquires, so one piece has the next added to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tappertit",
+       "at": 0,
+       "gives": "SIM",
+       "note": "Simon Tappertit, known as Sim, is the locksmith's apprentice in Dickens's Barnaby Rudge"
+      },
+      {
+       "words": "a Dutch uncle",
+       "at": 15,
+       "gives": "OOM",
+       "note": "oom is the Dutch word for uncle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dickens's apprentice is given a stern adviser.",
+     "walkthrough": "A 'Dutch uncle' is usually a stern lecturer; here it is literally the Dutch word. No word defines the answer, a hot desert wind, as was common in old Times clues."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Dutch"
+    }
    }
   },
   {
@@ -979,9 +1137,40 @@
     "enumeration": "5"
    },
    "solution": "OFFAL",
-   "annotationWithheld": {
-    "why": "The king of Mercia gets a pound of it (5): OFFA + L builds the letters, but only 'it' points at the answer, which defines nothing; an old Times style with no definition",
-    "clue": "The king of Mercia gets a pound of it"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 19,
+       "note": "gets means acquires, so one piece has the next added to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The king of Mercia",
+       "at": 0,
+       "gives": "OFFA",
+       "note": "Offa was the eighth-century king of Mercia who built the dyke along the Welsh border"
+      },
+      {
+       "words": "a pound of it",
+       "at": 24,
+       "gives": "L",
+       "note": "L is the abbreviation for a pound, from the Latin libra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Anglo-Saxon ruler buys something by weight.",
+     "walkthrough": "Mercia was an Anglo-Saxon kingdom in the English Midlands. Only 'it' hints at the answer, the inner parts of an animal sold as meat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pound"
+    }
    }
   },
   {
@@ -1114,9 +1303,40 @@
     "enumeration": "7"
    },
    "solution": "INFANTA",
-   "annotationWithheld": {
-    "why": "Unnamed baby, just given an index letter (7): INFANT + A builds the letters, but no clue word defines the princess; an old Times style with no definition",
-    "clue": "Unnamed baby, just given an index letter"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "just given",
+       "at": 14,
+       "note": "being given something means having it added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Unnamed baby",
+       "at": 0,
+       "gives": "INFANT",
+       "note": "a baby with no name yet is simply an infant"
+      },
+      {
+       "words": "an index letter",
+       "at": 25,
+       "gives": "A",
+       "note": "A is a letter used as an index or label, the first of the alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newborn is labelled with a letter for want of a name.",
+     "walkthrough": "No word defines the answer, a habit of old Times clues; it is the title of a Spanish or Portuguese princess."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "index"
+    }
    }
   },
   {
@@ -1132,9 +1352,49 @@
     "enumeration": "7"
    },
    "solution": "AROUSED",
-   "annotationWithheld": {
-    "why": "A short road round the river (7): A + R(OUSE)D builds the letters, but no clue word defines the answer; an old Times style with no definition",
-    "clue": "A short road round the river"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "round",
+         "at": 13,
+         "note": "round means surrounding, so one piece goes about another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "short road",
+         "at": 2,
+         "gives": "RD",
+         "note": "Rd is the shortened form of road"
+        },
+        {
+         "words": "the river",
+         "at": 19,
+         "gives": "OUSE",
+         "note": "the Ouse is the name of several English rivers, one of them flowing through York"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little lane skirts the water.",
+     "walkthrough": "No word defines the answer, a habit of old Times clues; it means awakened or excited."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
    }
   },
   {
