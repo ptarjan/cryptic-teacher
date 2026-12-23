@@ -7053,7 +7053,7 @@ def write_cache(cache_path, data):
 
 
 def rapid_lines(img, grid, which, cache_path, third=None, margin=40, above=None, left=None, lead=None, x0=None,
-                right=None, reach=None):
+                right=None, reach=None, clip=False):
     """One recogniser's reading of the page under the grid (RapidOCR's, or
     Tesseract's for a TESS_MODELS reader), as djvu-style lines of one word each, in page
     coordinates; cached as JSON with the crop it read, so a reading of another
@@ -7089,7 +7089,7 @@ def rapid_lines(img, grid, which, cache_path, third=None, margin=40, above=None,
         # reading of the old box and none of the wider one keeps the old box: nothing already read is read again.
         held = [tuple(o.get("box") or ()) for o in [cached, *(cached.get("more") or ())]] if isinstance(cached, dict) else []
         wide = (*box[:2], int(reach), box[3])
-        if wide in held or box not in held:
+        if clip or wide in held or box not in held:  # CLIPPED_ABOVE: the old box's own words show it cut
             box = wide
     if GROW_STEP.get() and isinstance(cached, dict):
         wider = grown_window(box, cached, (img.width, img.height), GROW_STEP.get())
@@ -29250,6 +29250,26 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     # the clipped reading dropped. The grid image below is still the grid's own box (grid_at).
     grid_at = gbox
     clipped = None
+    # CLIPPED_ABOVE: CLIPPED_WINDOW's test for the window of clue lists over the grid. It ends OVERHANG past the grid (or at
+    # column_rule, which a dark scan edge 30px wide defeats), so a DOWN column set further right lost the end of every line and,
+    # its counts standing on the second lines, showed no fault (Gale Telegraph 1956-03-27: 200px off each line). Measured on the
+    # window's own words, so a reading already cached is read again only when it is cut.
+    above_edge = None
+    if top is not None and not sides and headed is None and kind in (None, "centred") \
+            and not (column or paper.four or third or right or over or lead or wide or beside or crop):
+        above_edge = min(img.width, gbox[2] + OVERHANG)
+        if above_reach and any(w[2] > above_edge for lines_ in rapid.values() for ws in lines_ for w in ws):
+            above_edge = int(above_reach)
+        span = (max(0, int(gbox[0] - m if x0 is None else x0)), max(0, int(top)), above_edge, gbox[1])
+        clip = max((x for x in (crop_window.clipped_edge(img, [w for ws in rr for w in ws], span)
+                                for rr in rapid.values()) if x is not None), default=None)
+        if clip:
+            rapid = {which: rapid_lines(img, gbox, which, CROPS / "rapid" / f"{key}.{reader_key(which)}.json",
+                                        None, m, top, crop, lead, x0, right, clip, clip=True) for which in READERS}
+            above_edge = verdict["clipWidened"] = clip
+            span = (span[0], span[1], clip, span[3])
+            clipped = max((x for x in (crop_window.clipped_edge(img, [w for ws in rr for w in ws], span)
+                                       for rr in rapid.values()) if x is not None), default=None)
     if side == "below" and top is None and not (sides or column or paper.four or third or right or over or lead or wide or beside):
         reach = (max(0, gbox[0] - m), gbox[3], min(img.width, gbox[2] + RIGHT_REACH), min(img.height, int(gbox[3] + 1.8 * gw)))
         clip = max((x for x in (crop_window.clipped_edge(img, [w for ws in lines for w in ws], reach)
@@ -29321,13 +29341,15 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         # RINGED_COLUMNS: a window whose right edge runs through print (a column of the page right of the grid) is read again as
         # the block over and right of the grid, first of the other windows, kept only if _read_best scores it better.
         if alts is not None and kind is None and clues_above_page(paper) and (window_cut(
-                [lines, *rapid.values()], gbox[2] + OVERHANG) or down_unread([lines, *rapid.values()])):
+                [lines, *rapid.values()], verdict.get("clipWidened") or gbox[2] + OVERHANG) or down_unread([lines, *rapid.values()])):
             alts.insert(0, (RING_ALT, None))
             ring_first = ring_unread(img, gbox, hit["box"], key, paper, [lines, *rapid.values()])
             # OVERHANG_ALT: the same window ended at the column rule when that stands further right, read before the ringed one.
             if column_rule(img, gbox, top) is not None and column_rule(img, gbox, top) > gbox[2] + OVERHANG:
                 alts.insert(0, (OVERHANG_ALT, None))
-        if kind == OVERHANG_ALT:
+        if verdict.get("clipWidened"):
+            above = (above[0], above[1], verdict["clipWidened"], *above[3:])
+        elif kind == OVERHANG_ALT:
             rule = column_rule(img, gbox, top)
             if rule is not None:
                 above = (above[0], above[1], rule - 2, *above[3:])
