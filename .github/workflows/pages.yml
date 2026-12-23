@@ -731,7 +731,7 @@ jobs:
       # tests wait for one of these to end. Twelve shards, six at a time, kept them waiting up to 124 s,
       # twenty (87-140 s each) 65 s; of these one ends about every 12 s. Five at a time took 589 s and held a
       # ready site back for 275 of them (run 51043834224). tools/wait_for_build.py counts them (SHARDS).
-      max-parallel: 6
+      max-parallel: 5
       matrix:
         shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]
     env:

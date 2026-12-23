@@ -3770,6 +3770,20 @@ def pages_of_index(stubs, check):
     return [wait() for wait in [parallel.aside(write_part, part, check) for part in (lists, years, labels)]]
 
 
+#: A file with the ids of the puzzles the glossary page links, which a build that reads its stored pages off an archive
+#: leaves for the next one (tests.yml keeps it in a cache). It says which pages to hold as the archive goes by; one
+#: missing, or old, costs time and nothing else.
+LINKED = "CT_PAGE_LINKED"
+
+
+def linked_before():
+    """The ids an earlier build left at LINKED; none when there is no such file."""
+    try:
+        return Path(os.environ[LINKED]).expanduser().read_text(encoding="utf-8").split()
+    except (KeyError, OSError):
+        return []
+
+
 def fingerprint_aside():
     """page_cache.fingerprint() begun in a process of its own, 2 s beside the puzzle list; the function returned waits
     for it and leaves in page_cache what it leaves behind (_CLEAN, which blob_id() reads)."""
@@ -3820,7 +3834,8 @@ def outputs(check=False, first=False, limit=None, first_ids=None):
         if not first or limit is None or check:
             raise SystemExit(f"{PAGE_ARCHIVE} goes with --reuse-first --render-limit: only those pages are written")
         # Handed over as they pass: the pages a build bounded so renders, and some for the new ones among them.
-        archive = page_archive.opened(os.environ[PAGE_ARCHIVE], [stub["id"] for stub in stubs[:limit + 500]])
+        linked = linked_before()
+        archive = page_archive.opened(os.environ[PAGE_ARCHIVE], [*(stub["id"] for stub in stubs[:limit + 500]), *linked])
         took("the archive of the stored pages", started)
     if os.environ.get(LOAD_WAIT):
         wait_for(LOAD_WAIT)
@@ -3843,9 +3858,12 @@ def outputs(check=False, first=False, limit=None, first_ids=None):
                 match_ahead(stored)
                 took("the stored indicators matched again", started)
         if archive and stored:
-            # Nearly the pages this build's glossary will link, as it carries nearly every page the last one made.
-            ahead = parallel.aside(lambda: archive.write(
-                i for i in glossary_puzzles(abbreviations_page(glossary_blocks(stored.values()))) if i not in archive.held))
+            # Nearly the pages this build's glossary will link, as it carries nearly every page the last one made. Where an
+            # earlier build left word of them (LINKED) they are in memory, and the few that are not are made (opened_too):
+            # looked for here, they were another pass through the archive, 14 s of two cores beside the render.
+            if not linked:
+                ahead = parallel.aside(lambda: archive.write(
+                    i for i in glossary_puzzles(abbreviations_page(glossary_blocks(stored.values()))) if i not in archive.held))
         wait_for(INDEX_WAIT)
         took("the wait for the index", started)
     first_ids = set(Path(first_ids).read_text(encoding="utf-8").split()) if first_ids else frozenset()
@@ -3873,7 +3891,10 @@ def outputs(check=False, first=False, limit=None, first_ids=None):
         # Relative, like the puzzle pages: thousands of example links.
         yield ROOT / "indicators" / "index.html", relative_links(indicators_page(best_found(results)), "../")
         if archive:
-            opened_too(glossary_puzzles(glossary))
+            ids = glossary_puzzles(glossary)
+            if os.environ.get(LINKED):
+                Path(os.environ[LINKED]).expanduser().write_text("\n".join(ids), encoding="utf-8")
+            opened_too(ids)
 
     def picks():
         facts = [r[4] for r in results if r[4]["id"] in meta]

@@ -174,7 +174,7 @@ def fill(conn, ns, prefix, lack, make):
             n += sum(copied(conn, prefix, folder(m) / f"{k}.sqlite") for k in came)
             left, last = [k for k in left if k not in came], time.monotonic()
         elif time.monotonic() - last > GAP_S:
-            late.append(left.pop())
+            late.append(left.pop((m.jobs.index(job) if job in m.jobs else 0) % len(left)))   # not the same one in each job
             make(parts[late[-1]])
         else:
             time.sleep(0.1)

@@ -451,6 +451,7 @@ jobs:
           # of it: 150 s, not 30. Without the heads (evicted) the cards themselves come.
           CB_UNPACK_AFTER="$RUNNER_TEMP/checked-out" restore heads og-heads .card-heads.tar 1
           restore pages seo-pages .page-cache.tar   # read as it is (tools/page_archive.py)
+          restore linked linked-pages '~/linked-pages.txt'
           { bash tools/bg_job.sh wait -q restore-heads || true
             if compgen -G "og/*.png" > /dev/null; then bash tools/bg_job.sh start restore-cards true
             else restore cards og-all og; fi; } < /dev/null > /dev/null 2>&1 &
@@ -472,12 +473,13 @@ jobs:
       # And what of the smoke test reads the pages (the `smoke` job runs all the rest of it) starts once index.html is
       # there: it boots the app and reads the index beside the build, and waits for the pages where it opens the first.
       - name: Build the corpus index and the pages, and check them
+        id: pages
         run: |
           bash tools/cache_bg.sh wait restore rows passes-0 passes-1 passes-2 passes-night
           t="$RUNNER_TEMP"
           # What it prints last names the code the restored pages were made by (page_cache.by_other_code).
-          CT_PAGE_ARCHIVE=.page-cache.tar CT_PAGE_LOAD_WAIT="bash tools/cache_bg.sh wait restore shims" \
-          CT_PAGE_STORE_WAIT="bash tools/cache_bg.sh wait restore pages heads cards >&2 && bash tools/cache_bg.sh output pages cache-matched-key" \
+          CT_PAGE_LINKED="$HOME/linked-pages.txt" CT_PAGE_ARCHIVE=.page-cache.tar CT_PAGE_LOAD_WAIT="bash tools/cache_bg.sh wait restore shims" \
+          CT_PAGE_STORE_WAIT="bash tools/cache_bg.sh wait restore pages heads cards linked >&2 && bash tools/cache_bg.sh output pages cache-matched-key" \
           CT_INDEX_WAIT="until [ -e '$t/planned' ]; do sleep 0.1; done" CT_HOME_READY="$t/home" \
             python3 tools/build_seo_pages.py --reuse-first --render-limit 4000 --first-ids "$t/first-ids" > "$t/pages.log" 2>&1 & pages=$!
           { until [ -e "$t/indexed" ]; do sleep 0.1; done
@@ -505,6 +507,14 @@ jobs:
           if [ "${#fails[@]}" -gt 0 ]; then
             echo "FAILED: ${#fails[@]}"; printf '  - %s\n' "${fails[@]}"; exit 1
           fi
+          echo "hour=$(date -u +%Y%m%d%H)" >> "$GITHUB_OUTPUT"
+      # Which pages the next build is to hold as the archive goes by (build_seo_pages.LINKED); a save an hour is enough.
+      - name: Save the list of the pages the glossary links
+        if: ${{ github.ref == 'refs/heads/master' }}
+        uses: actions/cache/save@v5
+        with:
+          path: ~/linked-pages.txt
+          key: linked-pages-${{ steps.pages.outputs.hour }}
 
   test:
     name: ${{ format('tests {0}', matrix.shard) }}
