@@ -704,12 +704,14 @@ jobs:
           python3 tools/code_facts.py warm   # once, and not in each of the scripts that ask
           # What tests/fast_tier.txt lists runs in fast-tests.yml, and the two readers of
           # the built pages in the smoke and pages jobs.
-          fast=$(grep -v '^#' tests/fast_tier.txt | grep . || true)
+          # The shell looks each one up: a grep a script was 3 s of every shard, before its first script started.
+          declare -A fast=()
+          while read -r t; do case "$t" in ""|"#"*) ;; *) fast[$t]=1 ;; esac; done < tests/fast_tier.txt
           all=()
           for t in tests/test_*.sh tests/test_*.js tests/test_*.py tools/*_test.sh tools/*_test.js; do
             [ -e "$t" ] || continue
             case "$t" in tools/smoke_test.js|tests/test_og_tags.js) continue ;; esac
-            if grep -qxF "$t" <<<"$fast"; then continue; fi
+            if [ -n "${fast[$t]:-}" ]; then continue; fi
             all+=("$t")
           done
           # tests/needs_index.txt names the scripts that read the index (late): they start as soon

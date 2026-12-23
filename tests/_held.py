@@ -72,3 +72,41 @@ def keep(f):
         os.replace(tmp, at(series))
 
     f._load_series_snapshot, f._save_series_snapshot = load_kept, save_kept
+
+    # The same of the question which filed puzzles lack answers, which parses every file of a series again: what
+    # filed_state makes of each file's bytes, under the code it reaches. One it has not kept it parses, as ever.
+    state, answerless, stated = f.filed_state, f.answerless_puzzles, {}
+
+    @functools.cache
+    def states_at(series):
+        code = code_reach.key("file_archive_org_puzzles", {"filed_state"}, opaque=())
+        return Path(folder) / f"states-{series}-{code}-{sys.version_info[0]}.{sys.version_info[1]}.pickle"
+
+    def answerless_kept(series, held, solutions=()):
+        if not own() or f.filed_state is not state:
+            return answerless(series, held, solutions)
+        if series not in stated:
+            try:
+                stated[series] = pickle.loads(states_at(series).read_bytes())
+            except (OSError, EOFError, pickle.UnpicklingError, ValueError):
+                stated[series] = {}
+        mine = {p: blobs(series).get(os.fspath(p)) for (s, _), p in f._HELD_PATH.items() if s == series}
+        for p, blob in mine.items():
+            if blob in stated[series] and p not in f._WHOLE:
+                st = os.stat(p)
+                whole, f._MODEL_FILED[p] = stated[series][blob]
+                f._WHOLE[p] = ((st.st_mtime_ns, st.st_size), whole)
+                f._LIKELY_MOVED.append(True)   # as filed_state does when it reads one
+        out = answerless(series, held, solutions)
+        now = {blob: (f._WHOLE[p][1], f._MODEL_FILED[p]) for p, blob in mine.items()
+               if blob and p in f._WHOLE and p in f._MODEL_FILED}
+        if not now.items() <= stated[series].items():
+            stated[series] = now
+            Path(folder).mkdir(parents=True, exist_ok=True)
+            fd, tmp = tempfile.mkstemp(dir=folder, suffix=".tmp")
+            with os.fdopen(fd, "wb") as out_file:
+                pickle.dump(now, out_file, protocol=pickle.HIGHEST_PROTOCOL)
+            os.replace(tmp, states_at(series))
+        return out
+
+    f.answerless_puzzles = answerless_kept

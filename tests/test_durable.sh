@@ -83,6 +83,10 @@ group_gone() { ! pgrep -s "$pid" >/dev/null; }
 start() { setsid bash "$M/tools/fakejob.sh" >>"$tmp/job.log" 2>&1 & pid=$!; }
 fail() { echo "FAIL: $*"; echo "--- job log:"; cat "$tmp/job.log"; exit 1; }
 
+. "$REAL/tests/_slices.sh"
+parts 3  # 1 to 3 go on from each other; 4 to 4d2, and 4e to 7, use only the origin made above and clones of their own
+
+if part 0; then
 # 1. Running: the checkpoint pushes item 1 while the job still runs.
 DURABLE_EVERY=1 start
 wait_for 60 filed 1 || fail "the fake job never filed item 1"
@@ -129,7 +133,9 @@ while read -r i; do
 done <"$HOME/ledger"
 [ ! -s "$HOME/alerts" ] || fail "alerted: $(cat "$HOME/alerts")"
 pid=""
+fi  # part
 
+if part 1; then
 # 4. A job that sources tools/durable.sh alone, outside any worktree, checkpoints
 #    too: durable.sh brings every function it calls.
 git clone -q "$tmp/origin.git" "$tmp/solo" 2>/dev/null
@@ -319,6 +325,9 @@ out=$(bash "$tmp/cl.sh" "$tmp/cl" 2>&1) || fail "a clean filter's modified-looki
 [ "$(cat "$tmp/cl/puzzles/cl/k.json")" = '{"a": 1}' ] || fail "the filtered file was not replaced by origin's: $out"
 grep -q "re-stated with the clean filters off" <<<"$out" || fail "the refresh was not said: $out"
 
+fi  # part
+
+if part 2; then
 # 4e. A checkpoint inside the push window only batches its commit
 #     (push_puzzle_commit.sh's refs/push-batch/tip); the resync after it must
 #     move the tree onto that batch, not origin/master alone, or the file just
@@ -478,5 +487,6 @@ grep -q "=== shell code moved: re-execing onto" "$tmp/fp.log" || { cat "$tmp/fp.
 grep -q "new code, slice from" "$tmp/fp.log" || { cat "$tmp/fp.log"; fail "the slice after the re-exec ran the old code"; }
 grep -q "handoff kept" "$tmp/fp.log" || { cat "$tmp/fp.log"; fail "the re-exec dropped what the slice before it handed over"; }
 [ "$(wc -l <"$HOME/slices")" = 3 ] || { cat "$tmp/fp.log"; fail "the pass re-ran a slice"; }
+fi  # part
 
 echo "durable: ok"

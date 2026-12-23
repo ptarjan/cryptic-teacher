@@ -23,6 +23,8 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 . "$REPO/tests/_slices.sh"
 parts 3  # each section below shares nothing with the others, and runs in one slice
+# The filer, its searches for a grid (17 of the first section's 41 CPU seconds) kept from the last run.
+filer() { python3 "$REPO/tests/_kept_search.py" tools/file_trove_puzzles.py "$@"; }
 
 if part 0; then
 # The grid off the scan, cell for cell as the picture prints it.
@@ -39,7 +41,7 @@ cp -r "$FIX" "$tmp/cache"
 # file_trove_puzzles.page_readings caches it: the vote's other voters.
 cp -r "$REPO/tools/fixtures/trove-clues" "$tmp/cache-clues"
 mkdir "$tmp/out"
-first=$(cd "$REPO" && python3 tools/file_trove_puzzles.py --cache "$tmp/cache" --out "$tmp/out")
+first=$(cd "$REPO" && filer --cache "$tmp/cache" --out "$tmp/out")
 check "first run: one filed" "1" "$(grep -c '  1  filed' <<<"$first")"
 check "first run: the solution grid skipped" "1" "$(grep -c 'skipped: a solution grid' <<<"$first")"
 # The 13 June scan's "(5, J)" over a ten is dropped, the grid rebuilt
@@ -67,7 +69,7 @@ check "the disagreement is named, not forced" "1-across: the enumeration reads a
 # A second run reads nothing new and writes nothing.
 before=$(stat -c %Y "$tmp/out/canberra-720601.json" 2>/dev/null || stat -f %m "$tmp/out/canberra-720601.json")
 sleep 1
-second=$(cd "$REPO" && python3 tools/file_trove_puzzles.py --cache "$tmp/cache" --out "$tmp/out")
+second=$(cd "$REPO" && filer --cache "$tmp/cache" --out "$tmp/out")
 after=$(stat -c %Y "$tmp/out/canberra-720601.json" 2>/dev/null || stat -f %m "$tmp/out/canberra-720601.json")
 # (A slow first run also prints its five-minute progress line.)
 check "second run: same verdicts" "$(grep -v ' of [0-9]* read$' <<<"$first")" "$second"
@@ -80,7 +82,7 @@ import json
 p = '$tmp/out/canberra-720601.json'
 d = json.load(open(p)); d['source']['reprintOf'] = 'times-12345'
 json.dump(d, open(p, 'w'))"
-(cd "$REPO" && python3 tools/file_trove_puzzles.py --cache "$tmp/cache" --out "$tmp/out" --reread >/dev/null)
+(cd "$REPO" && filer --cache "$tmp/cache" --out "$tmp/out" --reread >/dev/null)
 check "a reread keeps source.reprintOf" "times-12345" \
   "$(python3 -c "import json; print(json.load(open('$tmp/out/canberra-720601.json'))['source'].get('reprintOf'))")"
 # The REPRINT check refuses any write of a file naming the puzzle it
@@ -110,7 +112,7 @@ clue_of() { python3 -c "
 import json
 d = json.load(open('$tmp/out/canberra-720601.json'))
 print(next(e['clue']['text'] for e in d['entries'] if f\"{e['number']}-{e['direction']}\" == '$1'))"; }
-reads() { (cd "$REPO" && python3 tools/file_trove_puzzles.py --cache "$tmp/cache" --out "$tmp/out" 2>&1 >/dev/null) | grep -c "read 102024288"; }
+reads() { (cd "$REPO" && filer --cache "$tmp/cache" --out "$tmp/out" 2>&1 >/dev/null) | grep -c "read 102024288"; }
 set_clue 12-across "Gallery of church t architecture"
 check "a held stray clue makes its article due" "1" "$(reads)"
 check "and takes the clue the vote files" "Gallery of church architecture" "$(clue_of 12-across)"
@@ -173,7 +175,7 @@ check "a count stuck after the last word goes at filing; a reference stays (mirr
 mkdir -p "$tmp/nogrid/102024288" "$tmp/out2"
 cp "$FIX/102024288/meta.json" "$FIX/102024288/ocr.txt" "$tmp/nogrid/102024288/"
 cp -r "$REPO/tools/fixtures/trove-clues" "$tmp/nogrid-clues"
-(cd "$REPO" && python3 tools/file_trove_puzzles.py --cache "$tmp/nogrid" --out "$tmp/out2" >/dev/null)
+(cd "$REPO" && filer --cache "$tmp/nogrid" --out "$tmp/out2" >/dev/null)
 got=$(python3 -c "
 import json
 a = json.load(open('$tmp/out/canberra-720601.json'))
@@ -194,7 +196,7 @@ if part 1; then
 # stands, but with no reading to vote with the puzzle waits.
 cp -r "$REPO/tools/fixtures/trove-repair" "$tmp/repair"
 mkdir "$tmp/out3"
-(cd "$REPO" && python3 tools/file_trove_puzzles.py --cache "$tmp/repair/cache" --out "$tmp/out3" >/dev/null)
+(cd "$REPO" && filer --cache "$tmp/repair/cache" --out "$tmp/out3" >/dev/null)
 got=$(python3 -c "
 import json
 p = json.load(open('$tmp/out3/canberra-670714.json'))
@@ -203,7 +205,7 @@ print(p['source']['gridOrigin'], e[(5, 'down')]['text'], '|', e[(5, 'down')].get
       '|', e[(6, 'down')]['text'], e[(6, 'down')]['enumeration'])")
 check "a lost clue repaired from the clue columns, its words voted" "published Under which possibly neither Irving Berlin nor Edward German ever sat | 6,4 | Rumour that's hardly about the bishop. 11" "$got"
 rm -r "$tmp/repair/cache-clues" "$tmp/repair/cache/filed.jsonl"
-got=$(cd "$REPO" && python3 tools/file_trove_puzzles.py --cache "$tmp/repair/cache" --out "$tmp/out3" | grep -c "pending: zones-not-fetched")
+got=$(cd "$REPO" && filer --cache "$tmp/repair/cache" --out "$tmp/out3" | grep -c "pending: zones-not-fetched")
 check "without the clue columns it waits" "1" "$got"
 
 # Slips are repaired only where the light decides: "(S)" over a five is 5,

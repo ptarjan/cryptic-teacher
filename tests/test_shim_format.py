@@ -24,8 +24,12 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 import _path  # puts tools/ on sys.path
 import fetch_puzzle as fp
+import shape_queue
 
 STRIDE = 20
+# The re-annotation list stands still while this runs: its files are not statted again for every puzzle (5 s of 24).
+LISTED = shape_queue.stamp()
+shape_queue.stamp = lambda: LISTED
 #: This run's slice of the sample; slice 0 also has the made-up entries and the fixtures.
 SLICE, SLICES = (int(x) for x in os.environ["CI_SLICE"].split("/"))
 

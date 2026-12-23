@@ -167,7 +167,8 @@ const DEFAULT_COST = 0.45;   // CPU seconds: the mean of the scripts with no row
 // The scripts whose slices (tests/_slices.py, .js, .sh) are dealt out one by one, as
 // "<script> <i>/<n>": side by side on one runner the queue's five were 160 s of a shard, each
 // waiting for the others' cores. Any other sliced script starts its own slices.
-const SLICED = { "tests/test_edition_queue.py": 8, "tests/test_file_archive_org_puzzles.py": 3, "tests/test_file_trove_puzzles.sh": 3,
+const SLICED = { "tests/test_durable.sh": 3, "tests/test_edition_queue.py": 8,
+"tests/test_file_archive_org_puzzles.py": 3, "tests/test_file_trove_puzzles.sh": 3,
   "tests/test_prereset_pool.sh": 3, "tests/test_paper_mode.js": 3,
   "tests/test_shim_format.py": 3, "tests/test_shim_annotated_stamp.py": 2,
   "tests/test_validate_scope.py": 3, "tests/test_puzzle_invariants.py": 3, "tests/test_source_answer_wrong.py": 3 };
