@@ -22,3 +22,8 @@ def test_clip_reads_the_wide_window_once(tmp_path, monkeypatch):
     assert read(reach=900)[0][0][4] == "1 Look for", "a reading already held is not made again for a rule alone"
     assert read(reach=900, clip=True)[0][0][4] == "1 Look for this"
     assert [o["box"] for o in json.loads(cache.read_text())["more"]] == [[85, 20, 740, 500]], "the narrow reading is kept"
+
+
+if __name__ == "__main__":
+    import _calls
+    _calls.run(globals())
