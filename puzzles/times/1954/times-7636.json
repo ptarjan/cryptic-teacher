@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -555,9 +556,52 @@
     "enumeration": "8"
    },
    "solution": "MORALIST",
-   "annotationWithheld": {
-    "why": "The storm breaks round an oriental (8): wordplay gives MOR(ALI)ST, anagram of STORM round ALI, but no clue word is left to define MORALIST",
-    "clue": "The storm breaks round an oriental"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 17,
+       "note": "round means surrounding, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "breaks",
+         "at": 10,
+         "note": "breaking a thing up leaves its parts out of order, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The storm",
+         "at": 0,
+         "gives": "STORM",
+         "note": "storm is taken as it is printed"
+        }
+       ]
+      },
+      {
+       "words": "an oriental",
+       "at": 23,
+       "gives": "ALI",
+       "note": "Ali is a common Muslim name, used in old crosswords for a man from the East"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bad weather bursts upon a man from the East.",
+     "walkthrough": "The clue is all wordplay, with no definition, a habit of old Times puzzles. 'Oriental' is a dated word; the answer is one who teaches right and wrong."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "breaks"
+    }
    }
   },
   {
@@ -654,10 +698,32 @@
     "enumeration": "8"
    },
    "solution": "USUFRUCT",
-   "annotationWithheld": {
-    "why": "Cut us fur for use and profit (8): USUFRUCT is an anagram of CUT US FUR, but 'Cut' is part of the fodder and no other word signals the anagram",
-    "clue": "Cut us fur for use and profit",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "use and profit",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Cut us fur",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Traders ask to be supplied with pelts they can wear or sell.",
+     "walkthrough": "'Cut' looks like a signal to rearrange, but its letters are needed too, so it is part of the material.",
+     "definitionFit": "In law this is the right to enjoy another person's property and take its income without owning it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cut"
+    }
    }
   },
   {
@@ -691,9 +757,31 @@
     "enumeration": "12"
    },
    "solution": "SOPHISTICATE",
-   "annotationWithheld": {
-    "why": "I stop this ace (anag.) (12): the whole clue is anagram fodder for SOPHISTICATE and no word defines it",
-    "clue": "I stop this ace (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 17,
+       "note": "the label is short for anagram, a plain instruction to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I stop this ace",
+       "at": 0,
+       "note": "these four words are the letters to be rearranged, all twelve of them"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only an anagram with its label: old Times puzzles sometimes gave no definition at all."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -865,9 +953,52 @@
     "enumeration": "8"
    },
    "solution": "FORGIVEN",
-   "annotationWithheld": {
-    "why": "Classic maiden confused in a marsh (8): wordplay gives F(ORGIV)EN, an anagram of VIRGO in FEN, but no clue word is left to define FORGIVEN",
-    "clue": "Classic maiden confused in a marsh"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a marsh",
+       "at": 27,
+       "gives": "FEN",
+       "note": "a fen is low, wet land"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confused",
+         "at": 15,
+         "note": "confused means muddled, so letters are out of their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Classic maiden",
+         "at": 0,
+         "gives": "VIRGO",
+         "note": "virgo is the classical, that is Latin, word for a maiden"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl from ancient legend has lost her way in boggy ground.",
+     "walkthrough": "The clue is all wordplay, with no definition, a habit of old Times puzzles. 'Classic' points to Latin, not to legend; the answer means pardoned."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Classic"
+    }
    }
   },
   {

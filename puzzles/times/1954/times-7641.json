@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -82,9 +83,54 @@
     "enumeration": "9"
    },
    "solution": "CASTIGATE",
-   "annotationWithheld": {
-    "why": "I keep the players from the entrance: I + CAST + GATE give the letters, but no clue word defines the answer (scold, rebuke); the clue is wordplay only",
-    "clue": "I keep the players from the entrance"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "keep",
+       "at": 2,
+       "note": "to keep two things apart is to stand between them, so one piece separates the others"
+      },
+      {
+       "text": "from",
+       "at": 19,
+       "note": "from completes the idea of keeping one thing away from another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "the players",
+         "at": 7,
+         "gives": "CAST",
+         "note": "the players in a drama are its cast"
+        },
+        {
+         "words": "the entrance",
+         "at": 24,
+         "gives": "GATE",
+         "note": "a gate is a way in"
+        }
+       ]
+      },
+      {
+       "words": "I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doorman stops a team getting through the way in.",
+     "walkthrough": "The clue is all wordplay, with no definition, a habit of old Times puzzles. 'Players' suggests a sports team; these are on the stage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "players"
+    }
    }
   },
   {
@@ -177,9 +223,32 @@
     "enumeration": "8"
    },
    "solution": "NAMESAKE",
-   "annotationWithheld": {
-    "why": "Identify Japanese drink: NAME + SAKE give the letters, but no clue word defines a person with the same name; the clue is wordplay only",
-    "clue": "Identify Japanese drink"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Identify",
+       "at": 0,
+       "gives": "NAME",
+       "note": "to identify someone is to name them"
+      },
+      {
+       "words": "Japanese drink",
+       "at": 9,
+       "gives": "SAKE",
+       "note": "sake is the Japanese alcoholic drink made from rice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A taster is asked to say which beverage from Japan is in the glass.",
+     "walkthrough": "The clue is all wordplay, with no definition, a habit of old Times puzzles. The answer is a person who shares what you are called."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -243,9 +312,32 @@
     "enumeration": "5"
    },
    "solution": "EDICT",
-   "annotationWithheld": {
-    "why": "It's in the dictionary.: EDICT runs through 'the dictionary', but no clue word defines a decree; 'It's' only says the answer is there",
-    "clue": "It's in the dictionary."
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "It's in",
+       "at": 0,
+       "note": "being in something means the letters sit there in order, inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the dictionary",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A word can be looked up in the usual reference book.",
+     "walkthrough": "The clue sounds like a remark true of every answer. It is meant literally of the letters, and no word defines the answer, a decree."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dictionary"
+    }
    }
   },
   {
@@ -488,9 +580,54 @@
     "enumeration": "5"
    },
    "solution": "MUTED",
-   "annotationWithheld": {
-    "why": "Nearly all the tea in the mud: MU(TE)D builds MUTED, but no clue word defines it (muffled, subdued); the clue is wordplay only",
-    "clue": "Nearly all the tea in the mud"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the mud",
+       "at": 22,
+       "gives": "MUD",
+       "note": "mud is taken as it is printed"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Nearly all",
+         "at": 0,
+         "note": "nearly all of a word is that word short of its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the tea",
+         "at": 11,
+         "gives": "TEA",
+         "note": "tea is taken as it is printed, before any trimming"
+        },
+        {
+         "gives": "A"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Most of the drink has been spilt on the dirty ground.",
+     "walkthrough": "The clue is all wordplay, with no definition, a habit of old Times puzzles. The answer means softened, of a sound or a colour."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -506,9 +643,31 @@
     "enumeration": "4"
    },
    "solution": "UTAH",
-   "annotationWithheld": {
-    "why": "It's in but a half yard: UTAH runs through 'but a half', but nothing defines the US state; 'yard' gives neither letters nor a definition",
-    "clue": "It's in but a half yard"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "It's in",
+       "at": 0,
+       "note": "being in something means the letters sit there in order, inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "but a half yard",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is squeezed into a length of only eighteen inches.",
+     "walkthrough": "The clue is all wordplay, with no definition, a habit of old Times puzzles. The answer is a western state of the USA."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -613,10 +772,32 @@
     "enumeration": "8"
    },
    "solution": "KALAHARI",
-   "annotationWithheld": {
-    "why": "Hi! a kraal in the desert: HI A KRAAL is an anagram of the answer, but no clue word signals the rearrangement",
-    "clue": "Hi! a kraal in the desert",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the desert",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Hi! a kraal",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller cries out on sighting an African village among the sands.",
+     "walkthrough": "A kraal is a southern African village or cattle pen, so the setting is a fair pointer to which desert is wanted.",
+     "definitionFit": "It is the great dry region of Botswana and its neighbours in southern Africa."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hi"
+    }
    }
   },
   {
@@ -632,9 +813,52 @@
     "enumeration": "8"
    },
    "solution": "SUZERAIN",
-   "annotationWithheld": {
-    "why": "The old god is upset over the downpour: ZEUS rearranged + RAIN give the letters, but no clue word defines an overlord; the clue is wordplay only",
-    "clue": "The old god is upset over the downpour"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 21,
+       "note": "in a down entry, over puts one piece above another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is upset",
+         "at": 12,
+         "note": "something upset has been knocked into disorder, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The old god",
+         "at": 0,
+         "gives": "ZEUS",
+         "note": "Zeus was the chief god of the ancient Greeks"
+        }
+       ]
+      },
+      {
+       "words": "the downpour",
+       "at": 26,
+       "gives": "RAIN",
+       "note": "a downpour is a heavy fall of rain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient deity is distressed by the wet weather.",
+     "walkthrough": "The clue is all wordplay, with no definition, a habit of old Times puzzles. The answer is a feudal overlord."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {

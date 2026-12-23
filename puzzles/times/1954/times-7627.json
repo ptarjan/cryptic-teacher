@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -699,10 +700,32 @@
     "enumeration": "7"
    },
    "solution": "OSMANLI",
-   "annotationWithheld": {
-    "why": "Clue as held 'Lomas in the ottoman': LOMAS + IN rearranged gives the letters, but no clue word signals the rearrangement",
-    "clue": "Lomas in the ottoman",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the ottoman",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Lomas in",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Lomas is lying inside a padded, box-like seat.",
+     "walkthrough": "'Ottoman' looks like the piece of furniture, but it is a member of the Turkish dynasty; 'in' is part of the letters, not a container.",
+     "definitionFit": "This is another name for a Turk of the dynasty founded by Osman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ottoman"
+    }
    }
   },
   {
@@ -1026,9 +1049,53 @@
     "enumeration": "5"
    },
    "solution": "NODES",
-   "annotationWithheld": {
-    "why": "Clue as held 'No despair, though two are gone': NO + DESPAIR less PAIR builds the letters, but no clue word defines the answer",
-    "clue": "No despair, though two are gone"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "No",
+       "at": 0
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "though",
+         "at": 12,
+         "note": "though introduces the condition that changes the word before it"
+        },
+        {
+         "text": "are gone",
+         "at": 23,
+         "note": "things that are gone have left, so letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "despair",
+         "at": 3,
+         "note": "despair is taken as it is printed, before anything leaves it"
+        },
+        {
+         "words": "two",
+         "at": 19,
+         "gives": "PAIR",
+         "note": "two of anything make a pair"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Those who remain keep up hope after losing a couple of companions.",
+     "walkthrough": "The clue is all wordplay, with no definition, a habit of old Times puzzles. The answer names points where lines or stems join."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "two"
+    }
    }
   },
   {
@@ -1044,9 +1111,40 @@
     "enumeration": "4"
    },
    "solution": "HONE",
-   "annotationWithheld": {
-    "why": "Clue as held 'What's the best policy when there's no place for the pig ?': HONESTY less STY builds the letters, but no clue word defines the answer",
-    "clue": "What's the best policy when there's no place for the pig ?"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "when there's no",
+       "at": 23,
+       "note": "there being no such thing means its letters are missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "What's the best policy",
+       "at": 0,
+       "gives": "HONESTY",
+       "note": "the proverb says that honesty is the best policy"
+      },
+      {
+       "words": "place for the pig",
+       "at": 39,
+       "gives": "STY",
+       "note": "a sty is where a pig is kept"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farmer wonders what to do on finding nowhere to keep an animal.",
+     "walkthrough": "The question leans on a proverb. The clue is all wordplay, with no definition, a habit of old Times puzzles; the answer means to sharpen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "policy"
+    }
    }
   },
   {
