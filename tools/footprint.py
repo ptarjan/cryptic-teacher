@@ -45,6 +45,8 @@ What it changes:
     and jobs whose tree exists still run.
 """
 import fcntl
+import json
+import os
 import shutil
 import sys
 import time
@@ -72,6 +74,23 @@ def tree_root():
     return Path(tree_sweep.worktree_root())
 
 
+def free_bytes(path):
+    """Free space where `path` is. In a container whose disk is a file on the
+    host's (local_config host_disk_file), no more than the host has left: df
+    there counts room the host may not have. A host figure that cannot be read
+    counts as none, so a floor holds rather than vanishes. Other disks (a
+    mounted share) answer for themselves."""
+    free = shutil.disk_usage(path).free
+    host = local_config.path("host_disk_file")
+    try:
+        if not host or os.stat(path).st_dev != os.stat(os.path.dirname(host)).st_dev:
+            return free
+        with open(host) as f:
+            return min(free, int(float(json.load(f)["free_gb"]) * 10 ** 9))
+    except (OSError, ValueError, KeyError, TypeError):
+        return 0
+
+
 def disk_short(path=None):
     """True when on and the disk holding `path` (the job trees) has less free
     than the floor."""
@@ -80,7 +99,7 @@ def disk_short(path=None):
     path = Path(path) if path else tree_root()
     while not path.exists() and path != path.parent:
         path = path.parent
-    return shutil.disk_usage(path).free < local_config.get("small_footprint_free_gb") * 1024 ** 3
+    return free_bytes(path) < local_config.get("small_footprint_free_gb") * 1024 ** 3
 
 
 #: What a side job wants available before it starts: its own memory and what the

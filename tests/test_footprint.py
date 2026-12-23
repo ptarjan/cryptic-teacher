@@ -109,6 +109,14 @@ with tempfile.TemporaryDirectory() as t:
     check("two trees: heavy units take one at most", d.SHARED_CAP, (("claude", "backfill"), 1))
     cfg.write_text(json.dumps({"small_footprint": True, "small_footprint_free_gb": 10 ** 9}))
     check("on: under the floor", footprint.disk_short(t / "not-made-yet"), True)
+    # A container's df shows its disk image; the host's own figure bounds it.
+    host = t / "host-disk.json"
+    cfg.write_text(json.dumps({"host_disk_file": str(host)}))
+    check("a host figure that cannot be read is no room", footprint.free_bytes(t), 0)
+    host.write_text('{"free_gb": 0.001}')
+    check("the host's free space bounds df's", footprint.free_bytes(t), 10 ** 6)
+    host.write_text('{"free_gb": 1000000}')
+    check("df's bounds the host's", footprint.free_bytes(t) < 10 ** 15, True)
     cfg.write_text(json.dumps({"small_footprint": False, "small_footprint_free_gb": 10 ** 9}))
     check("off: the floor is not read", footprint.disk_short(t), False)
 

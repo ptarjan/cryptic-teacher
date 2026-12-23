@@ -86,8 +86,8 @@ def _git(tree, *args):
 
 def disk_low(path):
     """True when the filesystem holding `path` is short of free space."""
-    u = shutil.disk_usage(path)
-    return u.free < LOW_FREE_BYTES or u.free < LOW_FREE_FRACTION * u.total
+    u, free = shutil.disk_usage(path), footprint.free_bytes(path)
+    return free < LOW_FREE_BYTES or free < LOW_FREE_FRACTION * u.total
 
 
 def removable(tree):

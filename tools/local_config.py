@@ -13,10 +13,15 @@ is tracked. It lives in one untracked JSON file, by default
      "mac_ssh_key": "~/.ssh/id_ed25519",
      "media_root": "/mnt/media",
      "household_dir": "~/github/household",
+     "host_disk_file": "",
      "small_footprint": false}
 
 small_footprint (true or false) and the small_footprint_* numbers name no
 machine: they are what this machine can afford (tools/footprint.py).
+
+host_disk_file is for a container whose disk is a file on its host's: a JSON file
+{"free_gb": 40} the host keeps current, on the disk it speaks for. df there shows
+the image's room, not the host's (footprint.free_bytes).
 
 Every key can also be given by environment variable, CT_<KEY IN CAPITALS>
 (CT_DESKTOP_ADDRESSES="a b"), which wins over the file: the tests set these to
@@ -40,6 +45,7 @@ DEFAULTS = {
     "mac_ssh_key": "",
     "media_root": "~/media",
     "household_dir": "~/github/household",
+    "host_disk_file": "",
     "small_footprint": False,
     "small_footprint_unit_trees": 1,
     "small_footprint_burn_width": 4,
