@@ -37,7 +37,8 @@
   "check": "bars rebuilt from the blog's numbered answers (unique); every answer written into it with each crossing agreeing"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -113,7 +114,6 @@
      "definitionFit": "Paspalum is a genus of warm-climate grasses grown for pasture and turf, so it is a field grass."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "mum"
     }
@@ -151,7 +151,6 @@
      "definitionFit": "Pops is American slang for a father, and someone who pops out or off is leaving abruptly."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Dad"
     }
@@ -178,67 +177,61 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 13,
+       "note": "around says one piece surrounds the others"
+      }
+     ],
      "parts": [
       {
-       "op": "container",
-       "indicators": [
-        {
-         "text": "around",
-         "note": "the word for a lay is wrapped around the other pieces"
-        }
-       ],
+       "words": "lay",
+       "at": 9,
+       "gives": "ARIA",
+       "note": "a lay is a song, and an aria is a song from an opera"
+      },
+      {
+       "op": "charade",
        "parts": [
         {
-         "words": "lay",
-         "gives": "AR",
-         "note": "a lay is a song, an ARIA; its opening AR goes first"
-        },
-        {
-         "op": "charade",
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "mostly",
+           "at": 21,
+           "note": "mostly means not quite all of a word is used, so its last letter goes"
+          }
+         ],
          "parts": [
           {
            "words": "uninteresting",
-           "gives": "DUL",
-           "note": "DULL without its last letter"
+           "at": 28,
+           "gives": "DULL",
+           "note": "something uninteresting is dull"
           },
           {
-           "words": "one",
-           "gives": "A",
-           "note": "A as the indefinite article, one"
+           "gives": "L"
           }
          ]
-        }
-       ]
-      },
-      {
-       "op": "deletion",
-       "indicators": [
-        {
-         "text": "mostly",
-         "note": "'mostly' means nearly all, so the final letter is lost"
-        }
-       ],
-       "parts": [
-        {
-         "words": "lay",
-         "gives": "RIA",
-         "note": "the rest of ARIA closing round the middle"
         },
         {
-         "gives": "R"
+         "words": "one",
+         "at": 42,
+         "gives": "A",
+         "note": "one is the indefinite article, a"
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A piece of feldspar lay about, a rather dull specimen.",
-     "walkthrough": "An aria is a lay (a song), and it wraps DULA: dull cut short plus a for one.",
-     "definitionFit": "Adularia is a translucent variety of orthoclase, a mineral of the feldspar group; moonstone is one form."
+     "surface": "A rather boring lump of mineral was left scattered about.",
+     "walkthrough": "'Lay around' looks like a verb phrase, but 'lay' is a noun here, an old word for a song.",
+     "definitionFit": "It is a transparent variety of orthoclase, a mineral of this group, and includes moonstone."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "lay"
     }
@@ -285,7 +278,6 @@
      "definitionFit": "A litter is an enclosed seat carried on poles, the same thing as a sedan chair."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Litter"
@@ -338,7 +330,6 @@
      "definitionFit": "Photic means relating to light, and in biology describes organisms or zones responsive to it."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "animated"
     }
@@ -412,7 +403,6 @@
      "definitionFit": "The instrument is used in surgery to break up calculi, the stones that form in the bladder, so it crushes stones."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "thrill"
     }
@@ -459,7 +449,6 @@
      "definitionFit": "Merest is the superlative of mere, meaning the smallest or most trifling of things."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "My"
     }
@@ -508,7 +497,6 @@
      "definitionFit": "The Kalahari is a semi-desert with very little rainfall, so it is dry and parched."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true
     }
    }
@@ -569,7 +557,6 @@
      "definitionFit": "Old Etonians are former pupils of Eton College, an example of alumni, graduates of a school."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "topper"
     }
@@ -630,7 +617,6 @@
      "definitionFit": "In verse, a run-on line carries its sense over into the next line without a pause."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Right"
     }
@@ -683,7 +669,6 @@
      "definitionFit": "Late is used of a person who has died, as in 'the late king'."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "exploit"
     }
@@ -734,7 +719,6 @@
      "definitionFit": "Ciselure is the art of chasing metal, engraving or embossing a surface by hammering."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Chasing"
@@ -787,7 +771,6 @@
      "definitionFit": "Streamlined means smooth and sleek in outline, which gives an elegant, graceful appearance."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "six"
     }
@@ -841,7 +824,6 @@
      "definitionFit": "Pudor is the Latin for modesty or a sense of shame, borrowed into English and now obsolete."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "abandoned"
     }
@@ -905,7 +887,6 @@
      "definitionFit": "Runes were the alphabet of the old Norse peoples, so runic describes their early inscriptions and culture."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "track"
     }
@@ -967,7 +948,6 @@
      "definitionFit": "Slatch is a sailing term for the slack part of a rope hanging loose."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "cast"
     }
@@ -1021,7 +1001,6 @@
      "definitionFit": "Remote access, or a remote control, lets a user operate or connect to a system from a distance."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "misdirectedWord": "network"
     }
@@ -1072,7 +1051,6 @@
      "definitionFit": "A manito is a spirit or object of reverence among some Native American peoples, a sacred thing."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1118,7 +1096,6 @@
      "definitionFit": "The mistress of a household is the woman in charge, the one jokingly called 'her upstairs'."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "me"
@@ -1172,7 +1149,6 @@
      "definitionFit": "Celerity means swiftness or speed of motion, the quality of going fast."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "salad"
     }
@@ -1235,7 +1211,6 @@
      "definitionFit": "Recitatives are the speech-like sung passages in opera, between the melodic arias."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Jacques"
     }
@@ -1284,7 +1259,6 @@
      "definitionFit": "Second place in a contest such as the Olympics earns a silver medal, the runner-up award."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "upset"
     }
@@ -1349,7 +1323,6 @@
      "definitionFit": "The Latin plural farewell is exactly the sort of parting word spoken with a wave at a send-off."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "misdirectedWord": "flourished"
     }
@@ -1429,7 +1402,6 @@
      "definitionFit": "Emesis is the medical term for vomiting, which a possetting baby shows in a small way."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "misdirectedWord": "Posset"
     }
@@ -1490,7 +1462,6 @@
      "definitionFit": "The dun cow is a name for the shagreen ray, a fish of the skate family."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Ray"
     }
@@ -1553,7 +1524,6 @@
      "definitionFit": "Slily is a variant spelling of slyly, meaning stealthily or furtively."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Flower"
     }
@@ -1602,7 +1572,6 @@
      "definitionFit": "To laud is to praise highly, so someone lauded has been praised and celebrated."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Celebrated"
     }
@@ -1659,7 +1628,6 @@
      "definitionFit": "Dorsa is the plural of dorsum, the anatomical term for the back."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Backs"
     }
@@ -1733,7 +1701,6 @@
      "definitionFit": "A rillet is a diminutive of rill, which is a small brook or rivulet."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Sucker"
     }
@@ -1784,7 +1751,6 @@
      "definitionFit": "To slight someone is to snub them or pointedly take no notice of them."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Slight"
     }
@@ -1831,7 +1797,6 @@
      "definitionFit": "Emys is a genus of freshwater terrapins, and chelonians are the order of turtles and tortoises."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1883,7 +1848,6 @@
      "definitionFit": "Exies is a Scots word for a fit of hysterics."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "costs"
     }
@@ -1930,7 +1894,6 @@
      "definitionFit": "Scrim is a coarse, loosely woven cotton or linen cloth used in upholstery and theatre."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1982,7 +1945,6 @@
      "definitionFit": "A saltire is the diagonal St Andrew's cross used in heraldry and flags, so saltires are symbols."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Latin"
     }
@@ -2045,7 +2007,6 @@
      "definitionFit": "A scye is the armhole of a garment, the opening into which a sleeve is sewn."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "Sleeve"
     }
@@ -2098,7 +2059,6 @@
      "definitionFit": "Moving sideways means travelling with a side leading, not head foremost."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "swallow"

@@ -36,7 +36,8 @@
   "check": "bars rebuilt from the blog's numbered answers (unique); every answer written into it with each crossing agreeing"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -116,7 +117,6 @@
      "definitionFit": "Being muscled means having well-developed muscles, which is plenty of physical strength or bodily power."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "hybrid"
     }
@@ -168,7 +168,6 @@
      "definitionFit": "A motif is an idea or image that keeps recurring through a piece of music, art or writing."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "check-up"
     }
@@ -235,7 +234,6 @@
      "definitionFit": "Uniparous describes animals that normally give birth to a single young at each pregnancy, issue meaning offspring."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "issue"
     }
@@ -298,7 +296,6 @@
      "definitionFit": "A speos is a cave temple or rock-cut tomb chamber, especially in ancient Egypt; speoses is its plural."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "eastern"
     }
@@ -351,7 +348,6 @@
      "definitionFit": "Lassie is the Scots word for a girl, so a young female from the Highlands of Scotland fits."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Gull"
@@ -434,7 +430,6 @@
      "definitionFit": "Ensnarement is the act or state of being caught as in a snare."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "being"
     }
@@ -497,7 +492,6 @@
      "definitionFit": "Dough is slang for money, and stuff is also slang for cash; dough is also the soft mixture bakers knead."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "stuff"
@@ -561,7 +555,6 @@
      "definitionFit": "Deawie is Spenser's spelling of dewy, and morning grass is typically wet with dew."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "misdirectedWord": "fall"
     }
@@ -624,7 +617,6 @@
      "definitionFit": "The orfe is a freshwater fish of the carp family, often kept in ornamental ponds as the golden orfe."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "seaweed"
     }
@@ -661,7 +653,6 @@
      "definitionFit": "Ultra means beyond normal limits, and was the British designation for wartime codebreaking intelligence from Bletchley Park."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "intelligence"
@@ -725,7 +716,6 @@
      "definitionFit": "A horner is one who blows a horn, so horners are people who will sound a trumpet-like call."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "foreign"
     }
@@ -787,7 +777,6 @@
      "definitionFit": "Lanterloo is the old name for the card game later called loo, a gambling game popular in earlier centuries."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "go"
@@ -825,46 +814,48 @@
      }
     ],
     "wordplay": {
-     "op": "container",
-     "indicators": [
-      {
-       "text": "gets round",
-       "note": "getting round something means encircling it, so one piece goes outside the other"
-      }
-     ],
+     "op": "charade",
      "parts": [
       {
-       "op": "charade",
-       "parts": [
-        {
-         "words": "So",
-         "gives": "THATS",
-         "note": "so in the sense of 'that is'"
-        },
-        {
-         "words": "model",
-         "gives": "IT",
-         "note": "it is the ideal, the very model of something"
-        }
-       ]
+       "words": "So",
+       "at": 0,
+       "gives": "THAT",
+       "note": "so can mean 'that', as in 'I think so' for 'I think that'"
       },
       {
-       "words": "rent",
-       "gives": "TORN",
-       "note": "rent is the past participle of rend, to tear"
+       "op": "container",
+       "indicators": [
+        {
+         "text": "gets round",
+         "at": 9,
+         "note": "getting round something means surrounding it, so one piece encloses another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "model",
+         "at": 3,
+         "gives": "SIT",
+         "note": "to model for an artist is to sit"
+        },
+        {
+         "words": "rent",
+         "at": 20,
+         "gives": "TORN",
+         "note": "rent is an old past form of rend, so it means ripped"
+        }
+       ]
       }
      ]
     },
     "spelling": "THAT'S TORN IT",
     "explanation": {
-     "surface": "A tenant is shocked to learn the fashion model's rent has gone round again.",
-     "walkthrough": "'Rent' looks like money paid to a landlord, but is the past participle of rend. 'Model' is the ideal, the very thing.",
-     "definitionFit": "That's torn it is a British exclamation of dismay, used just like blimey when something has gone wrong."
+     "surface": "A catwalk star has found a way to avoid paying the landlord.",
+     "walkthrough": "'Rent' looks like money owed for a flat, but it is ripped cloth. The setter spells the phrase without its apostrophe.",
+     "definitionFit": "Both are British exclamations of dismay or surprise when something goes wrong."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
-     "joke": "pun",
      "misdirectedWord": "rent"
     }
    }
@@ -900,7 +891,6 @@
      "definitionFit": "Tiers are ranks one above another, and in Chambers a tier is also a child's pinafore or overall."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "absurd",
      "misdirectedWord": "Rows"
@@ -967,7 +957,6 @@
      "definitionFit": "A shafter is a horse harnessed between the shafts of a cart or carriage, a dictionary-only word for such an animal."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "series"
     }
@@ -1014,7 +1003,6 @@
      "definitionFit": "The iPod is Apple's portable media player, a device that stores music and other digital files."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "school"
@@ -1062,7 +1050,6 @@
      "definitionFit": "Anastasis is the Greek word for rising again, used in Byzantine art for Christ's descent and rising from the dead."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "restored"
     }
@@ -1114,7 +1101,6 @@
      "definitionFit": "A fascia is a flat board, such as the one over a shop front carrying its name or under the eaves."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "board"
@@ -1173,7 +1159,6 @@
      "definitionFit": "A tisane is an infusion of herbs or flowers, a kind of herbal tea, so a brewed drink."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "one"
     }
@@ -1250,7 +1235,6 @@
      "definitionFit": "An ephebus was a young man of ancient Greece, typically eighteen to twenty, undergoing citizen training."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "hype"
     }
@@ -1332,7 +1316,6 @@
      "definitionFit": "Reverse gear is the car gear that moves the vehicle backwards."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "run"
     }
@@ -1379,7 +1362,6 @@
      "definitionFit": "An erasure is the act of rubbing out or deleting, so it is a striking out or annulment."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "date"
     }
@@ -1432,7 +1414,6 @@
      "definitionFit": "Post letters are items of mail waiting in the system to be carried and handed to recipients."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "owners"
@@ -1496,7 +1477,6 @@
      "definitionFit": "A lutist is someone who plays the lute, a stringed instrument, so a performer of music."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "lap"
@@ -1559,7 +1539,6 @@
      "definitionFit": "Tswana, or Setswana, is a Bantu language spoken chiefly in Botswana and South Africa."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "terms"
     }
@@ -1606,7 +1585,6 @@
      "definitionFit": "A hummum is a Turkish bath, a hot steam room like a sauna, so the example fits."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "silent"
     }
@@ -1664,7 +1642,6 @@
      "definitionFit": "Mercy and clemency are synonyms, both meaning compassion or leniency shown to someone in one's power."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Report"
@@ -1723,7 +1700,6 @@
      "definitionFit": "An osmate is a chemical salt of osmic acid, a compound of the metal osmium."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Salt"
@@ -1773,7 +1749,6 @@
      "definitionFit": "Erect means standing straight up, vertical, so it is a direct synonym for upright."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Upright"
     }
@@ -1835,7 +1810,6 @@
      "definitionFit": "Alas and worse luck are both exclamations expressing regret or sorrow at bad news."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "served"
     }
@@ -1883,7 +1857,6 @@
      "definitionFit": "Ksar is Milton's spelling of tsar or czar in Paradise Lost, a Russian autocratic ruler."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "misdirectedWord": "flashbacks"
     }
@@ -1950,7 +1923,6 @@
      "definitionFit": "A birlinn is a Hebridean galley or chief's barge, a traditional West Highland rowing and sailing vessel."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "round"
     }
@@ -1996,7 +1968,6 @@
      "definitionFit": "To amuse is to entertain someone so they enjoy themselves or laugh."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "study"
     }
@@ -2057,7 +2028,6 @@
      "definitionFit": "Upcasting is throwing or launching upward, so it matches launching as an action noun or participle."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "spots"
     }
@@ -2108,7 +2078,6 @@
      "definitionFit": "Sayst is the old second-person singular of say, used with thou, and to say something is to assert it."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "guys"
     }
@@ -2161,7 +2130,6 @@
      "definitionFit": "Stalest means least fresh, so most spoilt or gone off, which is what tainted food is."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "decoy"
     }
