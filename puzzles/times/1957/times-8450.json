@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -446,9 +447,45 @@
     ]
    },
    "solution": "THROWIN",
-   "annotationWithheld": {
-    "why": "Clue as held 'Tier in meagre surroundings' gives TH(ROW)IN as wordplay only; no word is left to define the phrase THROW IN.",
-    "clue": "Tier in meagre surroundings"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "one part of the wordplay sits within another"
+      },
+      {
+       "text": "surroundings",
+       "at": 15,
+       "note": "surroundings are what lies on every side, so this word supplies the outer part"
+      }
+     ],
+     "parts": [
+      {
+       "words": "meagre",
+       "at": 8,
+       "gives": "THIN",
+       "note": "meagre can mean thin or scanty"
+      },
+      {
+       "words": "Tier",
+       "at": 0,
+       "gives": "ROW",
+       "note": "a tier is a row, as of seats in a theatre"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One level of seating stands amid poor and shabby premises.",
+     "walkthrough": "No word defines the answer: every word is spent on the wordplay, as happened in Times clues of the period."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "meagre"
+    }
    }
   },
   {
@@ -1032,9 +1069,31 @@
     "enumeration": "9"
    },
    "solution": "INSTIGATE",
-   "annotationWithheld": {
-    "why": "Clue as held 'Age, isn't it? (anag.)' gives only the anagram fodder for INSTIGATE; no definition is printed.",
-    "clue": "Age, isn't it? (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 16,
+       "note": "this is the standard short form of anagram, telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Age, isn't it?",
+       "at": 0,
+       "note": "these are the letters to be rearranged, ignoring the punctuation"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue offers no definition, only letters and a label; Times puzzles of the period often included one like this."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1261,10 +1320,33 @@
     "enumeration": "6"
    },
    "solution": "GREASE",
-   "annotationWithheld": {
-    "why": "Clue as held 'Agrees to overcome friction' needs an anagram of AGREES but no word signals rearrangement; 'overcome' is needed for the definition.",
-    "clue": "Agrees to overcome friction",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to overcome friction",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Agrees",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone consents to put an end to a quarrel.",
+     "walkthrough": "'Friction' suggests bad feeling between people, but it is the mechanical kind.",
+     "definitionFit": "To lubricate moving parts is to stop them rubbing against each other."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "friction"
+    }
    }
   },
   {
