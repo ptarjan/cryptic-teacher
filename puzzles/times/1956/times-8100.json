@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -417,9 +418,34 @@
     "enumeration": "4"
    },
    "solution": "ETNA",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Before rising' — ANTE reversed gives the letters, but no clue word defines the answer",
-    "clue": "Before rising"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "rising",
+       "at": 7,
+       "note": "rising means going up, so in a down entry the letters are read upwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Before",
+       "at": 0,
+       "gives": "ANTE",
+       "note": "ante is Latin for before"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is the time before one gets out of bed.",
+     "walkthrough": "The answer is a volcano in Sicily, which no word defines: older Times clues sometimes gave the wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rising"
+    }
    }
   },
   {
@@ -617,9 +643,30 @@
     "enumeration": "10"
    },
    "solution": "IRRIGATION",
-   "annotationWithheld": {
-    "why": "Clue as held: 'I grin at Rio (anag.)' — every word is anagram fodder plus the label, so no clue word defines the answer",
-    "clue": "I grin at Rio (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 15,
+       "note": "anag. is short for anagram, the plain label for letters put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I grin at Rio",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a bare labelled anagram with no definition. The answer is the artificial watering of land."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -635,10 +682,32 @@
     "enumeration": "7"
    },
    "solution": "ORDINAL",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Lord in a number' — 'number' defines and LORDINA rearranges to the answer, but no clue word signals the rearrangement",
-    "clue": "Lord in a number",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "number",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Lord in a",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nobleman takes part in a song or a show.",
+     "walkthrough": "'Number' suggests a musical item, but it is meant in the counting sense.",
+     "definitionFit": "First, second and third are examples of this kind, showing position in a series."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
    }
   },
   {
@@ -902,9 +971,43 @@
     "enumeration": "7"
    },
    "solution": "STIRRUP",
-   "annotationWithheld": {
-    "why": "Clue as held: 'The voice of the cat it's coming back' — PURR and ITS reversed give the letters, but no clue word defines the answer",
-    "clue": "The voice of the cat it's coming back"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "coming back",
+       "at": 26,
+       "note": "coming back means returning, so what is given is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "The voice of the cat",
+         "at": 0,
+         "gives": "PURR",
+         "note": "a purr is the sound a contented cat makes"
+        },
+        {
+         "words": "it's",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lost pet can be heard on its way home.",
+     "walkthrough": "The answer is a rider's foothold, which no word defines: older Times clues sometimes gave the wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -1305,13 +1408,42 @@
    },
    "length": 6,
    "clue": {
-    "text": "He's. incorporated first",
+    "text": "He's incorporated first",
     "enumeration": "6"
    },
    "solution": "INCHES",
-   "annotationWithheld": {
-    "why": "Clue as held: 'He's. incorporated first' — INC placed before HES gives the letters, but no clue word defines the answer",
-    "clue": "He's. incorporated first"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "first",
+       "at": 18,
+       "note": "first tells you which piece leads and so stands in front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "incorporated",
+       "at": 5,
+       "gives": "INC",
+       "note": "Inc. is the abbreviation for incorporated, used after American company names"
+      },
+      {
+       "words": "He's",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is the earliest to be taken into the company.",
+     "walkthrough": "'First' looks like a prize or a place in a queue. No word defines the answer: older Times clues sometimes gave the wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "incorporated"
+    }
    }
   }
  ]
