@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1135,28 +1136,37 @@
      "op": "charade",
      "parts": [
       {
-       "words": "Sort of sea",
-       "at": 0,
-       "gives": "EAST",
-       "note": "the East Sea is one named sea, the compass point serving as a type"
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Sort of",
+         "at": 0,
+         "note": "sort of can suggest something arranged after a fashion, so letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sea",
+         "at": 8
+        }
+       ]
       },
       {
        "words": "bird",
        "at": 12,
-       "gives": "ERN",
-       "note": "the erne is a sea eagle, a bird"
+       "gives": "TERN",
+       "note": "a tern is a seabird related to the gulls"
       }
      ]
     },
     "explanation": {
-     "surface": "A kind of seabird that comes from China.",
-     "walkthrough": "'sea bird' reads as one phrase but splits: the sea is a sort named for a compass point, and the bird is the sea eagle.",
-     "definitionFit": "China lies in the Orient, so things from there are oriental."
+     "surface": "Someone wonders whether a seabird is of Chinese origin.",
+     "walkthrough": "'Sea bird' reads as one phrase, but its two words do separate jobs. The question mark admits that China is only one example.",
+     "definitionFit": "China lies in the Orient, so something from there can be described this way."
     },
     "features": {
      "aptDefinition": false,
-     "joke": "pun",
-     "misdirectedWord": "sea"
+     "misdirectedWord": "Sort"
     }
    }
   },

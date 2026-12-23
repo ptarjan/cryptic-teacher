@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -917,47 +918,53 @@
       {
        "text": "on",
        "at": 22,
-       "note": "in an across clue, put on means placed after"
+       "note": "on tells you that one piece is attached to the next"
       }
      ],
      "parts": [
       {
-       "op": "anagram",
+       "op": "reversal",
        "indicators": [
         {
          "text": "turns",
          "at": 16,
-         "note": "turns suggests a change of shape, so the letters are mixed up"
+         "note": "to turn is to go back the other way, so the letters are read from right to left"
         }
        ],
        "parts": [
         {
-         "words": "If a",
-         "at": 0
-        },
-        {
-         "words": "journalist",
-         "at": 5,
-         "gives": "ED",
-         "note": "ED is the usual abbreviation for an editor"
+         "op": "charade",
+         "parts": [
+          {
+           "words": "If",
+           "at": 0
+          },
+          {
+           "words": "a journalist",
+           "at": 3,
+           "gives": "ED",
+           "note": "ED is short for editor, a senior journalist"
+          }
+         ]
         }
        ]
       },
       {
-       "words": "worker",
-       "at": 27,
-       "gives": "NT",
-       "note": "the ant is the proverbial worker insect"
+       "words": "a worker",
+       "at": 25,
+       "gives": "ANT",
+       "note": "an ant is a worker in its colony"
       }
      ]
     },
     "explanation": {
-     "surface": "A reporter rounding on a labourer seems bold.",
-     "walkthrough": "'turns' rearranges IFAED to DEFIA, then ANT goes after it.",
-     "definitionFit": "Defiant means boldly resisting, ready to challenge authority."
+     "surface": "A reporter attacking an ordinary employee may look bold.",
+     "walkthrough": "'Turns on' looks like a verb meaning attacks, but its two words do separate jobs.",
+     "definitionFit": "Someone who boldly resists authority shows this kind of courage."
     },
     "features": {
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
     }
    }
   },

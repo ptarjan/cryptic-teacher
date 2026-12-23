@@ -22,7 +22,8 @@
   "check": "grid rebuilt from the blog's light list (unique); every answer written into it with each crossing agreeing"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -63,7 +64,6 @@
      "definitionFit": "A festival whose date varies, and a portable spread of food packed in a basket."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "hamper"
@@ -112,7 +112,6 @@
      "definitionFit": "A muted, damped-down sound is subdued."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "forward"
     }
@@ -193,7 +192,6 @@
      "definitionFit": "Dizziness from a sense of spinning is a recognised medical condition."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "controls"
     }
@@ -226,41 +224,40 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 10,
+       "note": "in a down entry up means written from bottom to top, so the letters are read backwards"
+      }
+     ],
      "parts": [
       {
-       "words": "goof",
-       "at": 5,
-       "gives": "BOOBY",
-       "note": "a booby is a fool or goof"
-      },
-      {
-       "op": "reversal",
-       "indicators": [
-        {
-         "text": "up",
-         "at": 10,
-         "note": "in a down entry, up means the word is read from bottom to top"
-        }
-       ],
+       "op": "charade",
        "parts": [
         {
          "words": "Bash",
          "at": 0,
-         "gives": "PART",
-         "note": "a bash is a party, shortened to PART"
+         "gives": "PARTY",
+         "note": "a bash is an informal word for a party"
+        },
+        {
+         "words": "goof",
+         "at": 5,
+         "gives": "BOOB",
+         "note": "a boob is an informal British word for a silly mistake"
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A party blunder that ends in an awkward shock.",
-     "walkthrough": "'Bash' is the informal word for a party; PART is a short form of it here, and 'up' turns it round.",
-     "definitionFit": "A hidden trap set to go off when touched is a nasty shock for its victim."
+     "surface": "A party goes wrong in a way nobody expected.",
+     "walkthrough": "'Goof up' looks like one verb, but the words do separate jobs, and 'Bash' is a noun.",
+     "definitionFit": "A hidden device that catches a victim unawares is a nasty shock."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Bash"
     }
@@ -320,7 +317,6 @@
      "definitionFit": "To fix firmly in place is to make something settled within its surroundings."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "raised"
     }
@@ -386,7 +382,6 @@
      "definitionFit": "Adjective describing a view that favours an elite over everyone else."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -449,7 +444,6 @@
      "definitionFit": "The rule that whatever can go wrong will, shown by food landing in soil."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "joke": "absurd"
     }
@@ -507,7 +501,6 @@
      "definitionFit": "Signing uses the fingers, or digits, so it is literally expression by hand."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "digital"
@@ -556,7 +549,6 @@
      "definitionFit": "A raging blaze, and by extension any chaotic catastrophe."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -612,7 +604,6 @@
      "definitionFit": "Promotion that raises excitement before an event is the hype preceding it."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "charged"
@@ -669,7 +660,6 @@
      "definitionFit": "A toddler who has learned to use a pot is continent at a young age."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "absurd",
      "misdirectedWord": "continent"
@@ -732,7 +722,6 @@
      "definitionFit": "As verbs, to void a contract is to cancel it, making it of no legal effect."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "void"
     }
@@ -792,7 +781,6 @@
      "definitionFit": "A tiny quantity of liquid, a small drop or trickle."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "absurd",
      "misdirectedWord": "Drop"
@@ -841,7 +829,6 @@
      "definitionFit": "Noun for recorded or transmitted sound, as opposed to video."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -888,7 +875,6 @@
      "definitionFit": "Idiom meaning immediately, without any delay."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Taking"
@@ -936,7 +922,6 @@
      "definitionFit": "Informal adjective for something within reach; split up, the letters spell booking a place to dine."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -984,7 +969,6 @@
      "definitionFit": "Idiom for decline or ruin; read literally it is a snooker shot attempt."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "breaks"
@@ -1053,7 +1037,6 @@
      "definitionFit": "An official ban on commerce with a particular country."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "lifted"
     }
@@ -1114,7 +1097,6 @@
      "definitionFit": "Noun for the act of twisting, as in the strain on a twisted shaft."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Top"
     }
@@ -1162,7 +1144,6 @@
      "definitionFit": "Literary synonym for dreary, gloomy and dull."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Otologist"
     }
@@ -1212,7 +1193,6 @@
      "definitionFit": "Small hibernating rodents that gnaw nuts and seeds."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "nibbles"
@@ -1268,7 +1248,6 @@
      "definitionFit": "To evince is to show clearly, so indicated is a synonym."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1322,7 +1301,6 @@
      "definitionFit": "French loanword for an inn, a country hotel."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "in"
     }
@@ -1374,7 +1352,6 @@
      "definitionFit": "The numeral 8 is drawn as two loops, a figure made of loops."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Loopy"
@@ -1427,7 +1404,6 @@
      "definitionFit": "Plural of terminus: the end points, as of railway lines."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "ends"
     }
@@ -1494,7 +1470,6 @@
      "definitionFit": "Being paid, as in take-home pay, is what one earns."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "home"
     }
@@ -1549,7 +1524,6 @@
      "definitionFit": "A sweet, buttery bread roll from France."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1595,7 +1569,6 @@
      "definitionFit": "British idiom for crazy, and literally travelling around a curve."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Gone"

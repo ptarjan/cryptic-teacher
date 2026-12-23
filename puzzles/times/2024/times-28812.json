@@ -22,7 +22,8 @@
   "check": "grid rebuilt from the blog's light list (unique); every answer written into it with each crossing agreeing"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -78,7 +79,6 @@
      "definitionFit": "The Eustachian tube is the canal linking the middle ear to the throat, named after the anatomist Eustachi."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "station"
@@ -110,34 +110,38 @@
      "parts": [
       {
        "words": "City",
+       "at": 0,
        "gives": "EC",
-       "note": "EC is the postcode of the City of London"
+       "note": "EC is the postcode area of the City of London, its financial district"
       },
       {
-       "op": "outer",
+       "op": "last",
        "indicators": [
         {
          "text": "ends in",
-         "note": "the ends of a word are its two extreme letters, so only those are kept"
+         "at": 5,
+         "note": "the ends are the closing letters, one taken from each word that comes next"
         }
        ],
        "parts": [
         {
          "words": "triumph",
-         "gives": "HT",
-         "note": "the first and last letters of the word, last one first"
+         "at": 13
+        },
+        {
+         "words": "against",
+         "at": 21
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A city's run of games ends in a win over Real Madrid.",
-     "walkthrough": "Real looks like Real Madrid, the football club, but it is the definition. The two ends of triumph go in as H then T.",
-     "definitionFit": "Echt is a German loanword used in English for genuine or authentic, a synonym of real."
+     "surface": "A football match finishes with City beating Real Madrid.",
+     "walkthrough": "The capital on 'Real' points to the Madrid football club, but it is the plain adjective.",
+     "definitionFit": "This word, borrowed from German, describes something authentic or genuine."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Real"
     }
@@ -206,7 +210,6 @@
      "definitionFit": "A snatch of a song or conversation is a short fragment of it, which is what a snippet means."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Snatch"
     }
@@ -272,7 +275,6 @@
      "definitionFit": "Adipose tissue is the body's fat-storing tissue, so it is literally fatty material."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "salsa"
     }
@@ -330,7 +332,6 @@
      "definitionFit": "Hunger is the bodily want of something to eat, a straightforward synonym phrase."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "plate"
     }
@@ -383,7 +384,6 @@
      "definitionFit": "A rifle powered by compressed gas is a weapon that is shot, so it is something fired."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "fired"
@@ -437,7 +437,6 @@
      "definitionFit": "Acid is slang for LSD, the hallucinogen whose effects are called a trip."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "trip"
@@ -504,7 +503,6 @@
      "definitionFit": "Campari is a bitter red Italian aperitif, a branded example of an alcoholic drink."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "overturned"
     }
@@ -577,7 +575,6 @@
      "definitionFit": "A dunderhead is a stupid person, a dated synonym for a fool or dolt."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "capital"
@@ -640,7 +637,6 @@
      "definitionFit": "Haiti is an island nation in the Caribbean, so a Haitian person is a Caribbean one."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "headgear"
     }
@@ -701,7 +697,6 @@
      "definitionFit": "A landlord lets rooms, making him a letter in the cryptic sense; Rachman's London rentals made his name a byword."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "letter"
@@ -769,7 +764,6 @@
      "definitionFit": "Hacking into systems is one example of an offence committed with computers, hence the 'say'."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "involved"
     }
@@ -836,7 +830,6 @@
      "definitionFit": "A spoonerism swaps the initial sounds of words, as in 'tease my ears' for 'ease my tears'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "medium"
     }
@@ -891,7 +884,6 @@
      "definitionFit": "To take someone off is to imitate or mimic them, and to ape is to copy someone's manner."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Take"
@@ -965,7 +957,6 @@
      "definitionFit": "A pathfinder scouts ahead to discover a route, so he searches for a way through."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "rings"
@@ -1027,7 +1018,6 @@
      "definitionFit": "Attlee led the UK government after the Second World War, so he was a Prime Minister in former times."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Heading"
     }
@@ -1080,7 +1070,6 @@
      "definitionFit": "To flourish is to thrive or prosper, which is what doing well amounts to."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "school"
@@ -1154,7 +1143,6 @@
      "definitionFit": "A despotic ruler governs tyrannically, which is a harsh, oppressive and repressive way to rule."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "tablets"
     }
@@ -1217,7 +1205,6 @@
      "definitionFit": "The Hebrides are a group of islands off Scotland's west coast, so they are isles."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "British"
     }
@@ -1255,7 +1242,6 @@
      "definitionFit": "Software for viewing web pages and animals that nibble foliage from trees share the same name."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Safari"
@@ -1310,7 +1296,6 @@
      "definitionFit": "The Red Sea separates north-east Africa from the Arabian Peninsula, so it is water between both."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "cycling"
     }
@@ -1373,7 +1358,6 @@
      "definitionFit": "A singlet is a sleeveless vest worn under a shirt, an item of underwear."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Slip"
@@ -1435,7 +1419,6 @@
      "definitionFit": "Alumni are former students of a school or college, people who were pupils in the past."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "bats"
     }
@@ -1472,7 +1455,6 @@
      "definitionFit": "The wedding promise is two words, and Ido is a constructed language created in 1907."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "natural"
     }
@@ -1533,7 +1515,6 @@
      "definitionFit": "A supplicant humbly begs or prays, often on bended knee, so kneeling is typical of one."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "joke": "absurd",
      "misdirectedWord": "flexibly"
@@ -1587,7 +1568,6 @@
      "definitionFit": "Et al is Latin shorthand, used in citations, for 'and others' after a first name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "moving"
     }
@@ -1634,7 +1614,6 @@
      "definitionFit": "A descent is a fall or downward movement, so it is a drop as a noun."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Drop"
@@ -1682,7 +1661,6 @@
      "definitionFit": "Maillot is the French word for a jersey or close-fitting top, also used in English."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Jersey"
@@ -1729,7 +1707,6 @@
      "definitionFit": "Something rare is seldom found or encountered, so it is difficult to spot."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "live"
     }
@@ -1791,7 +1768,6 @@
      "definitionFit": "In music an accidental is a sharp, flat or natural sign added outside the key signature."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "flat"

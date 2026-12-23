@@ -1384,15 +1384,31 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "seen",
+       "at": 14,
+       "note": "seen signals what now shows in place of the plain opening letter, the rest being left as it was"
+      }
+     ],
      "parts": [
+      {
+       "words": "Scottish mountain",
+       "at": 38,
+       "gives": "BEN",
+       "note": "a ben is a mountain in Scotland, as in Ben Nevis"
+      },
+      {
+       "gives": "B"
+      },
       {
        "op": "container",
        "indicators": [
         {
-         "text": "seen going round",
-         "at": 14,
-         "note": "going round means encircling, so one piece surrounds another"
+         "text": "going round",
+         "at": 19,
+         "note": "going round means surrounding, so one piece is wrapped about another"
         }
        ],
        "parts": [
@@ -1401,29 +1417,35 @@
          "at": 11
         },
         {
-         "words": "top of",
-         "at": 31,
-         "gives": "B",
-         "note": "a Scottish mountain is a ben, and its top is the first letter"
+         "op": "first",
+         "indicators": [
+          {
+           "text": "top of",
+           "at": 31,
+           "note": "the top is the first letter in a down entry, and that is the only part affected"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Scottish mountain",
+           "at": 38,
+           "gives": "BEN",
+           "note": "the same mountain, a ben, used again for its opening letter"
+          }
+         ]
         }
        ]
-      },
-      {
-       "words": "Scottish mountain",
-       "at": 38,
-       "gives": "EN",
-       "note": "these are the letters left below the top of the word ben"
       }
      ]
     },
     "explanation": {
-     "surface": "A dramatist is spotted walking around a Highland summit.",
-     "walkthrough": "'Going round' applies only to the summit, not the whole mountain; the rest of the 'ben' stays underneath.",
-     "definitionFit": "He was the Norwegian dramatist who wrote A Doll's House and Hedda Gabler."
+     "surface": "A dramatist is spotted walking about near a Highland summit.",
+     "walkthrough": "Only the opening letter of the mountain is enclosed by 'is'; the rest of the mountain follows on below.",
+     "definitionFit": "Henrik, the Norwegian who wrote 'A Doll's House', was a dramatist."
     },
     "features": {
      "aptDefinition": false,
-     "misdirectedWord": "round"
+     "misdirectedWord": "top"
     }
    }
   },
