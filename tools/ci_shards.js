@@ -203,7 +203,7 @@ function lateSet() {
 
 // The scripts that read the index all go to the first LATE_SHARDS shards, the only ones that hold it:
 // unpacking the shims takes a runner's disk and a core for 10 to 25 s, beside the scripts, for a fifth of their work.
-const LATE_SHARDS = 4;
+const LATE_SHARDS = 3;
 // CPU seconds it costs a shard to unpack the shims and take the index (tools/handed_index.py). While the index is on its
 // way the shard has early scripts to run, so the wait itself is no cost.
 const INDEX_COST = 20;
@@ -231,19 +231,20 @@ function partReads() {
     rows[line.slice(0, at)] = line.slice(at + 1).split(/\s+/).filter(Boolean).flatMap((p) => rows[p] || [p]);
   }
   const reads = (f) => rows[f] || rows[f.split(" ")[0]];
-  // The table's groups (@name) are of a third of the corpus each: the scripts that read of the first have the first of these
-  // shards for their home, those of the second the second, so that no shard checks out two.
+  // Each of these shards has one of the table's groups (@name) of large series for its own, and the scripts that read a
+  // large series run where a group has all they read of those, so that no shard checks out most of the corpus.
   const groups = Object.keys(rows).filter((k) => k.startsWith("@")).map((k) => new Set(rows[k].map((p) => p.split("/")[1])));
-  const home = (f) => groups.findIndex((g) => reads(f).some((p) => /[/*]/.test(p.split("/")[2] || "/") && g.has(p.split("/")[1])));
-  return { reads, home };
+  const large = new Set(groups.flatMap((g) => [...g]));
+  const wants = (f) => reads(f).filter((p) => /[/*]/.test(p.split("/")[2] || "/")).map((p) => p.split("/")[1]).filter((s) => large.has(s));
+  return { reads, groups, wants };
 }
 
 // The scripts off the index, dealt to level the shards, each of which already carries its `load`.
 function dealEarly(files, count, load) {
-  const { reads, home } = partReads();
+  const { reads, groups, wants } = partReads();
   const bins = load.map((cost, i) => ({ part: i >= LATE_SHARDS, cost: cost - (i >= LATE_SHARDS ? PART_SOONER : 0), files: [] }));
   const parts = bins.filter((b) => b.part);
-  const may = (b, f) => !b.part || (reads(f) && (home(f) < 0 || b === parts[home(f) % parts.length]));
+  const may = (b, f) => !b.part || (reads(f) && wants(f).every((s) => groups[parts.indexOf(b)].has(s)));
   const heaviest = (list) => list.sort((a, b) => cost(b) - cost(a) || (a < b ? -1 : 1));
   for (const f of [...heaviest(files.filter((x) => !reads(x))), ...heaviest(files.filter((x) => reads(x)))]) {
     const bin = bins.filter((b) => may(b, f)).reduce((least, b) => (b.cost < least.cost ? b : least));

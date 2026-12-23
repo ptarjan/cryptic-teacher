@@ -689,13 +689,13 @@ jobs:
             done'
           echo "ACTIONS_RUNTIME_TOKEN=" >> "$GITHUB_ENV"
       - name: Check out
-        if: ${{ matrix.shard < 4 }}
+        if: ${{ matrix.shard < 3 }}
         shell: bash
         run: *checkout-run
       # The shards past LATE_SHARDS (tools/ci_shards.js) check out only the puzzles their scripts read: writing all ~146k
       # files is 8 to 13 s. tools/part_checkout.py says how one that reads another fails.
       - name: Check out all but the puzzles
-        if: ${{ matrix.shard >= 4 }}
+        if: ${{ matrix.shard >= 3 }}
         shell: bash
         run: |
           python3 tools/part_checkout.py tree refs/remotes/origin/master
@@ -723,7 +723,7 @@ jobs:
           printf '%s\n' "${all[@]}" | node tools/ci_shards.js "$SHARD" "$SHARDS" early > "$RUNNER_TEMP/early"
           printf '%s\n' "${all[@]}" | node tools/ci_shards.js "$SHARD" "$SHARDS" late > "$RUNNER_TEMP/late"
       - name: Check out the puzzles this shard's scripts read
-        if: ${{ matrix.shard >= 4 }}
+        if: ${{ matrix.shard >= 3 }}
         shell: bash
         run: python3 tools/part_checkout.py puzzles < "$RUNNER_TEMP/early"
       - *write-behind

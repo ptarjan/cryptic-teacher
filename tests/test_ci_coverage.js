@@ -216,7 +216,8 @@ if (shardIds.length >= 2) {
   // The corpus tier: every entry point that neither the fast tier nor the smoke job runs.
   const files = entryPoints.filter((f) => !fastSeen.has(f) && !left.includes(f));
   // A shard that builds no index has a part of the puzzles (tools/part_checkout.py), and runs only what says which it reads.
-  const { reads } = partReads();
+  const { reads, groups } = partReads();
+  assert(groups.length === shardIds.length - LATE_SHARDS, `tests/part_puzzles.txt has ${groups.length} groups for ${shardIds.length - LATE_SHARDS} shards`);
   parts(files, shardIds.length).early.forEach((s, i) => s.forEach((f) => assert(i < LATE_SHARDS || reads(f),
     `${f} is dealt to shard ${i}, which has some of the puzzles, and tests/part_puzzles.txt does not say which it reads`)));
   const steps = Object.fromEntries(["Check out", "Check out the puzzles this shard's scripts read"].map((name) =>

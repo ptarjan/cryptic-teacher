@@ -6,10 +6,14 @@
 # what a ledger names, is not here. A script or slice with nothing after the colon reads none.
 #
 #   <script>[ <slice>/<slices>]: <a folder, ending in /> <a folder/*.json: no blog sidecars> <a puzzle, with no suffix> <@name of a line above>
-# The groups are a third of the corpus each. A script that reads a series of the first is dealt to the first of those shards,
-# or to one with every puzzle, and one of the second to the second (tools/ci_shards.js).
+# The groups are of large series, one for each of those shards in turn. A script that reads a large series is dealt to a
+# shard whose group has all it reads of those, or to one with every puzzle (tools/ci_shards.js).
 @times: puzzles/times/*.json puzzles/timesquick/*.json puzzles/timesjumbo/*.json puzzles/timesclub/*.json puzzles/sundaytimes/*.json
 @british: puzzles/cryptic/*.json puzzles/ftcryptic/*.json puzzles/independent/*.json
+@scanned: puzzles/times/ puzzles/telegraph/*.json puzzles/sundaytimes/*.json puzzles/ftcryptic/
+
+# With what it keeps from run to run it reads the FT alone; when that is stale, all four.
+tests/test_file_archive_org_puzzles.py: @scanned
 
 # Each reads whole series (tests/test_puzzle_invariants.py names the two groups); slice 0, all the others, is not here.
 tests/test_puzzle_invariants.py 1/3: @times

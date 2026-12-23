@@ -19,7 +19,7 @@ An index row also writes the puzzle's shim, whose hash is in the row's deps. A s
 making changed, and the taker writes it; a shim here that is still not the row's fails the deps, and the row is made here.
 
 The integrity check's rows (95 s of a whole runner, 23 Dec) are read by `generated` alone, whose store no other job holds. So it
-says whether they are cold (the file `said`, a cache of the run too), and the two shards of the scripts that build no
+says whether they are cold (the file `said`, a cache of the run too), and the shards of the scripts that build no
 index, which wait for that word beside their work, then make a part each. Without the word, or a part, it makes the rows as it did.
 
 A job not in a map's jobs makes no part and takes them all. The map has no network, so a process begun beside the
@@ -40,12 +40,12 @@ from pathlib import Path
 
 #: The jobs that make a part of the digests each: those that read them, but tests 0 (Chrome's, on a slower core).
 #: tests/test_row_share.py holds this to the workflow.
-JOBS = ("generated", "pages", *(f"smoke-{n}" for n in range(3)), *(f"tests-{n}" for n in range(1, 4)))
+JOBS = ("generated", "pages", *(f"smoke-{n}" for n in range(3)), *(f"tests-{n}" for n in range(1, 3)))
 #: Of the index's rows and the ratings': `generated` holds no shims and builds no index of its own when there is no early one.
 INDEX_JOBS = ("tests-0", *JOBS[1:])
 #: Of the integrity check's: the one that reads them, then those that help: the shards that build no index. The others make
 #: the parts of the maps above when those are cold too, as they mostly are, and would end last.
-INTEGRITY_JOBS = ("generated", "tests-4", "tests-5")
+INTEGRITY_JOBS = ("generated", "tests-3", "tests-4", "tests-5")
 
 
 class Shared(typing.NamedTuple):
