@@ -168,11 +168,12 @@ const DEFAULT_COST = 0.45;   // CPU seconds: the mean of the scripts with no row
 const SLICED = { "tests/test_edition_queue.py": 8, "tests/test_file_archive_org_puzzles.py": 3, "tests/test_file_trove_puzzles.sh": 3,
   "tests/test_prereset_pool.sh": 3, "tests/test_paper_mode.js": 3,
   "tests/test_shim_format.py": 3, "tests/test_shim_annotated_stamp.py": 2,
-  "tests/test_validate_scope.py": 3, "tests/test_puzzle_invariants.py": 3 };
+  "tests/test_validate_scope.py": 3, "tests/test_puzzle_invariants.py": 3, "tests/test_source_answer_wrong.py": 3 };
 const deal = (files) => files.flatMap((f) => (SLICED[f]
   ? Array.from({ length: SLICED[f] }, (_, i) => `${f} ${i}/${SLICED[f]}`) : [f]));
 
-const row = (f) => COST[f] || (COST[f.split(" ")[0]] || [0, 0]).map((v) => v / 2);
+// A slice with no row of its own yet is a share of its script's.
+const row = (f) => COST[f] || (COST[f.split(" ")[0]] || [0, 0]).map((v) => v / (SLICED[f.split(" ")[0]] || 1));
 const cost = (f) => row(f)[0] || DEFAULT_COST;
 // The order a shard starts its scripts in: longest on the clock first, so that none that takes long there and little of
 // a core is left to start last.
