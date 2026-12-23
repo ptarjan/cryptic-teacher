@@ -15,8 +15,51 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-23",
+  "check": "28 entries, 48 crossings, 0 conflicts",
+  "looked": {
+   "9-across": {
+    "answer": "ITALIC",
+    "sure": 93,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "DEAL",
+    "sure": 96,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "TWISTS",
+    "sure": 94,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "SPLASHDOWN",
+    "sure": 90,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "REPORT",
+    "sure": 97,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "PERSONAL",
+    "sure": 92,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "ROCK",
+    "sure": 88,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +72,12 @@
    "clue": {
     "text": "Funny",
     "enumeration": "8"
+   },
+   "solution": "WATERWAR",
+   "annotationWithheld": {
+    "why": "The clue as held is only 'Funny' (8): the rest of its text is missing, so there is no wordplay to explain",
+    "clue": "Funny",
+    "answer": "WATERWAR"
    }
   },
   {
@@ -42,6 +91,12 @@
    "clue": {
     "text": "Error",
     "enumeration": "4"
+   },
+   "solution": "FAIL",
+   "annotationWithheld": {
+    "why": "The clue as held is only 'Error' (4): the rest of its text is missing, so there is no wordplay to explain",
+    "clue": "Error",
+    "answer": "FAIL"
    }
   },
   {
@@ -55,6 +110,65 @@
    "clue": {
     "text": "In return, the fool let the agent go through the documents",
     "enumeration": "6"
+   },
+   "solution": "PAPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "documents",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "In return",
+       "at": 0,
+       "note": "in return means coming back, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "let",
+         "at": 20,
+         "note": "to let something in is to admit it, so one piece takes in another"
+        },
+        {
+         "text": "go through",
+         "at": 34,
+         "note": "going through means passing into the middle of another piece"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the fool",
+         "at": 11,
+         "gives": "SAP",
+         "note": "a sap is a fool"
+        },
+        {
+         "words": "the agent",
+         "at": 24,
+         "gives": "REP",
+         "note": "rep is short for representative, an agent"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A foolish person allows a spy to search the files as a favour.",
+     "walkthrough": "'Go through the documents' reads as searching files; cut it after 'through', leaving the last word alone.",
+     "definitionFit": "Documents such as identity cards or legal files are commonly called this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
    }
   },
   {
@@ -68,6 +182,12 @@
    "clue": {
     "text": "Dish",
     "enumeration": "8"
+   },
+   "solution": "SIMULATE",
+   "annotationWithheld": {
+    "why": "The clue as held is only 'Dish' (8): the rest of its text is missing, so there is no wordplay to explain",
+    "clue": "Dish",
+    "answer": "SIMULATE"
    }
   },
   {
@@ -81,6 +201,42 @@
    "clue": {
     "text": "And more lip from madam, is it?",
     "enumeration": "10"
+   },
+   "solution": "PALINDROME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "madam, is it?",
+      "at": 18,
+      "note": "the word 'madam' is given as an example, and the question mark admits it"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 13,
+       "note": "from means the solution is made out of these letters, put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "And more lip",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cheeky woman is answering back yet again.",
+     "walkthrough": "'Lip' and 'madam' suggest a cheeky woman. Look at the word 'madam' itself, not at any person.",
+     "definitionFit": "The word 'madam' reads the same backwards as forwards."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "madam"
+    }
    }
   },
   {
@@ -94,6 +250,12 @@
    "clue": {
     "text": "Rest",
     "enumeration": "6"
+   },
+   "solution": "MISSES",
+   "annotationWithheld": {
+    "why": "The clue as held is only 'Rest' (6): the rest of its text is missing, so there is no wordplay to explain",
+    "clue": "Rest",
+    "answer": "MISSES"
    }
   },
   {
@@ -107,6 +269,48 @@
    "clue": {
     "text": "Dance with a sheik, perhaps, in the desert",
     "enumeration": "8"
+   },
+   "solution": "SARABAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 29,
+       "note": "in means one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the desert",
+       "at": 32,
+       "gives": "SAND",
+       "note": "sand stands for the desert that it covers"
+      },
+      {
+       "words": "a sheik, perhaps",
+       "at": 11,
+       "gives": "ARAB",
+       "note": "a sheik is an example of an Arab, as 'perhaps' signals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes a turn on the dunes with a desert chieftain.",
+     "walkthrough": "'Dance' looks like an instruction to the reader, but here it is a noun: a slow, stately Spanish one.",
+     "definitionFit": "It is a stately Spanish dance in triple time, also a piece of music written for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dance"
+    }
    }
   },
   {
@@ -120,6 +324,12 @@
    "clue": {
     "text": "Almost",
     "enumeration": "6"
+   },
+   "solution": "DETEST",
+   "annotationWithheld": {
+    "why": "The clue as held is only 'Almost' (6): the rest of its text is missing, so there is no wordplay to explain",
+    "clue": "Almost",
+    "answer": "DETEST"
    }
   },
   {
@@ -133,6 +343,35 @@
    "clue": {
     "text": "In one's literary work, having a leaning towards the right",
     "enumeration": "6"
+   },
+   "solution": "ITALIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In one's literary work, having a leaning towards the right",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In one's literary work, having a leaning towards the right",
+       "at": 0,
+       "note": "the leaning is a matter of how the letters slope on the page, not of the writer's politics"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author's books betray conservative political sympathies.",
+     "walkthrough": "'Leaning towards the right' suggests politics; think of what the printed letters themselves are doing.",
+     "definitionFit": "Sloping type, used in print for emphasis or titles, tilts to the right."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "leaning"
+    }
    }
   },
   {
@@ -146,6 +385,31 @@
    "clue": {
     "text": "Give you a hand which means a lot",
     "enumeration": "4"
+   },
+   "solution": "DEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give you a hand",
+      "at": 0,
+      "meaning": "to hand out the cards at the start of a game"
+     },
+     {
+      "text": "a lot",
+      "at": 28,
+      "meaning": "a large amount, as in 'a great ... of trouble'"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone offers help that is very much appreciated.",
+     "walkthrough": "The 'hand' is not help or applause but the cards a player holds.",
+     "definitionFit": "Handing out cards gives each player a hand, and the same word is a noun for a large quantity."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hand"
+    }
    }
   },
   {
@@ -159,6 +423,59 @@
    "clue": {
     "text": "So I sent a mangle round and he's delighted with it",
     "enumeration": "10"
+   },
+   "solution": "ENTHUSIAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he's delighted with it",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 19,
+       "note": "round means one piece goes about another, enclosing it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mangle",
+         "at": 12,
+         "note": "to mangle is to crush out of shape, so the letters are left in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I sent a",
+         "at": 3
+        }
+       ]
+      },
+      {
+       "words": "So",
+       "at": 0,
+       "gives": "THUS",
+       "note": "so can mean 'thus', in this way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is thrilled to have an old laundry wringer delivered.",
+     "walkthrough": "A mangle is an old machine with rollers for wringing wet washing; here the word is a verb, to mutilate.",
+     "definitionFit": "A keen fan takes great pleasure in a chosen hobby, whatever 'it' may be."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "mangle"
+    }
    }
   },
   {
@@ -172,6 +489,30 @@
    "clue": {
     "text": "Cheats, with unexpected developments",
     "enumeration": "6"
+   },
+   "solution": "TWISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cheats",
+      "at": 0,
+      "meaning": "swindles or dupes, an old slang verb"
+     },
+     {
+      "text": "unexpected developments",
+      "at": 13,
+      "meaning": "surprise turns in a plot"
+     }
+    ],
+    "explanation": {
+     "surface": "Swindlers find that events take a surprising turn.",
+     "walkthrough": "'Cheats' looks like a noun for dishonest people, but it is a verb: old slang for swindles.",
+     "definitionFit": "The first is old slang for swindles; the second is what a thriller's plot springs on its reader."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cheats"
+    }
    }
   },
   {
@@ -191,6 +532,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SPLASHDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Land as birds do, in a bird + bath",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Land as birds do, in a bird + bath",
+       "at": 0,
+       "note": "a bird coming in to a bath arrives on water, so think of a landing that ends in spray"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A garden bird flies in for a wash.",
+     "walkthrough": "'Land' might be a country or the ground, but it is a verb, and this landing is on water. Spacecraft returning to the sea do the same.",
+     "definitionFit": "To come down on water, as a returning space capsule does, is to land with a spray."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Land"
+    }
    }
   },
   {
@@ -204,6 +574,41 @@
    "clue": {
     "text": "Blow and blast! That's very careless!",
     "enumeration": "8"
+   },
+   "solution": "SLAPDASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very careless",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Blow",
+       "at": 0,
+       "gives": "SLAP",
+       "note": "a blow with the open hand is a slap"
+      },
+      {
+       "words": "blast",
+       "at": 9,
+       "gives": "DASH",
+       "note": "blast and dash are both mild oaths of annoyance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone swears and scolds another person for being clumsy.",
+     "walkthrough": "'Blow and blast!' reads as a pair of mild curses; only the second is one here, while the first is a smack.",
+     "definitionFit": "Work done in a hasty, sloppy way shows a serious lack of care."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Blow"
+    }
    }
   },
   {
@@ -217,6 +622,58 @@
    "clue": {
     "text": "Is her rock number in it giving pleasure?",
     "enumeration": "6"
+   },
+   "solution": "RELISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pleasure",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in it",
+       "at": 19,
+       "note": "in it means this piece goes inside what has just been made"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rock",
+         "at": 7,
+         "note": "to rock is to shake about, so the letters are disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Is her",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "number",
+       "at": 12,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether a woman's rock song is enjoyable.",
+     "walkthrough": "The 'rock number' is not a song: split it, and 'rock' is an action while 'number' is a Roman numeral.",
+     "definitionFit": "Both are nouns for keen enjoyment, as when a task is tackled with gusto."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rock"
+    }
    }
   },
   {
@@ -230,6 +687,40 @@
    "clue": {
     "text": "Notarise amendments for the foreign girl",
     "enumeration": "8"
+   },
+   "solution": "SENORITA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "foreign girl",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "amendments",
+       "at": 9,
+       "note": "amendments are alterations, so the letters are changed about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Notarise",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lawyer certifies changes to a document for a young woman from abroad.",
+     "walkthrough": "'Notarise' suggests legal paperwork, but only its letters matter. The girl is Spanish.",
+     "definitionFit": "This is the Spanish title for a young unmarried woman, foreign to an English speaker."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Notarise"
+    }
    }
   },
   {
@@ -243,6 +734,31 @@
    "clue": {
     "text": "Statement made by a big noise",
     "enumeration": "6"
+   },
+   "solution": "REPORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Statement",
+      "at": 0,
+      "meaning": "an official or spoken account of something"
+     },
+     {
+      "text": "a big noise",
+      "at": 18,
+      "meaning": "a loud bang, such as the sound of a gun going off"
+     }
+    ],
+    "explanation": {
+     "surface": "An important person issues a declaration.",
+     "walkthrough": "A 'big noise' is slang for an important person, but here it is an actual loud bang.",
+     "definitionFit": "One is an account given of events; the other is the bang of a gun or explosion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "noise"
+    }
    }
   },
   {
@@ -256,6 +772,12 @@
    "clue": {
     "text": "Recall",
     "enumeration": "8"
+   },
+   "solution": "TURNCOAT",
+   "annotationWithheld": {
+    "why": "The clue as held is only 'Recall' (8): the rest of its text is missing, so there is no wordplay to explain",
+    "clue": "Recall",
+    "answer": "TURNCOAT"
    }
   },
   {
@@ -269,6 +791,12 @@
    "clue": {
     "text": "Returned with films showing BLOUSES the vessels",
     "enumeration": "6"
+   },
+   "solution": "SLOOPS",
+   "annotationWithheld": {
+    "why": "The clue as held is 'Returned with films showing BLOUSES the vessels': the stray word BLOUSES has run in from elsewhere on the page and no scan exists to read the clue off",
+    "clue": "Returned with films showing BLOUSES the vessels",
+    "answer": "SLOOPS"
    }
   },
   {
@@ -282,6 +810,29 @@
    "clue": {
     "text": "In private, is offensive",
     "enumeration": "8"
+   },
+   "solution": "PERSONAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In private",
+      "at": 0,
+      "meaning": "one to one, not for public hearing, as on a letter marked for the addressee only"
+     },
+     {
+      "text": "offensive",
+      "at": 15,
+      "meaning": "aimed at someone's character or looks, as rude remarks may be"
+     }
+    ],
+    "explanation": {
+     "surface": "A person behaves rudely behind closed doors.",
+     "walkthrough": "The clue reads as one description of a rude person; cut it after 'private' and each part stands alone.",
+     "definitionFit": "Confidential matters are one sense; remarks that insult an individual are the other."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -295,6 +846,12 @@
    "clue": {
     "text": "Herb",
     "enumeration": "6"
+   },
+   "solution": "ELEVEN",
+   "annotationWithheld": {
+    "why": "The clue as held is only 'Herb' (6): the rest of its text is missing, so there is no wordplay to explain",
+    "clue": "Herb",
+    "answer": "ELEVEN"
    }
   },
   {
@@ -308,6 +865,50 @@
    "clue": {
     "text": "Whose is the change, sir?",
     "enumeration": "6"
+   },
+   "solution": "THEIRS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whose is",
+      "at": 0,
+      "note": "the question asks for a possessor, and the answer supplies one"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the",
+       "at": 9
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "change",
+         "at": 13,
+         "note": "to change something is to alter it, so the letters take a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sir",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shop assistant asks which customer has left some coins behind.",
+     "walkthrough": "The 'change' suggests coins at a till, but it is an instruction. The definition is a question, and the solution is a possible reply to it.",
+     "definitionFit": "It is a possessive word that could reply to a question about who owns something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
    }
   },
   {
@@ -321,6 +922,12 @@
    "clue": {
     "text": "Mutiny",
     "enumeration": "6"
+   },
+   "solution": "TITANS",
+   "annotationWithheld": {
+    "why": "The clue as held is only 'Mutiny' (6): the rest of its text is missing, so there is no wordplay to explain",
+    "clue": "Mutiny",
+    "answer": "TITANS"
    }
   },
   {
@@ -334,6 +941,36 @@
    "clue": {
     "text": "Shake hands, doggie! (He's new to this!)",
     "enumeration": "10"
+   },
+   "solution": "TENDERFOOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's new to this",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "TENDER FOOT",
+     "parts": [
+      {
+       "words": "Shake hands, doggie",
+       "at": 0,
+       "note": "a dog told to shake hands holds out a paw, and to hold out is to offer or proffer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An owner excuses a puppy that has not yet learned its trick.",
+     "walkthrough": "A dog has no hands to shake, so it must offer what it does have. 'Tender' is a verb here, meaning to offer.",
+     "definitionFit": "The word is used of a novice, originally a newcomer to rough life on the American frontier."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hands"
+    }
    }
   },
   {
@@ -347,6 +984,30 @@
    "clue": {
     "text": "Shake, with ice",
     "enumeration": "4"
+   },
+   "solution": "ROCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shake",
+      "at": 0,
+      "meaning": "to sway or cause to tremble, as an earthquake does to buildings"
+     },
+     {
+      "text": "ice",
+      "at": 12,
+      "meaning": "slang for a diamond, or diamonds"
+     }
+    ],
+    "explanation": {
+     "surface": "A cocktail order: shake the drink with ice.",
+     "walkthrough": "It reads like a bartender's instruction, but the 'ice' is the jeweller's kind.",
+     "definitionFit": "An earthquake can make a house sway, and a diamond goes by this slang name as well as by 'ice'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ice"
+    }
    }
   },
   {
@@ -360,6 +1021,12 @@
    "clue": {
     "text": "Minus",
     "enumeration": "4"
+   },
+   "solution": "ROUT",
+   "annotationWithheld": {
+    "why": "The clue as held is only 'Minus' (4): the rest of its text is missing, so there is no wordplay to explain",
+    "clue": "Minus",
+    "answer": "ROUT"
    }
   },
   {
@@ -373,6 +1040,53 @@
    "clue": {
     "text": "When it cries, do you cry back at it?",
     "enumeration": "6"
+   },
+   "solution": "PEEWIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When it cries, do you cry back at it?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 26,
+         "note": "back means the piece is read from its end to its start"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cry",
+         "at": 22,
+         "gives": "WEEP",
+         "note": "to cry is to weep"
+        }
+       ]
+      },
+      {
+       "words": "it",
+       "at": 34
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone wonders whether to shed tears in reply to a sobbing child.",
+     "walkthrough": "The whole clue serves as both definition and wordplay. The bird, also called the lapwing, is named after its call, so 'cries' means calls out.",
+     "definitionFit": "The lapwing gets this other name from its shrill call, which a person might imitate."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cries"
+    }
    }
   },
   {
@@ -386,6 +1100,44 @@
    "clue": {
     "text": "Ruling as out of order, which is odd",
     "enumeration": "8"
+   },
+   "solution": "SINGULAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "odd",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out of order",
+       "at": 10,
+       "note": "out of order means not in the proper sequence, so the letters need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ruling",
+       "at": 0
+      },
+      {
+       "words": "as",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chairman strangely declares a remark unacceptable.",
+     "walkthrough": "'Ruling as out of order' is the language of a meeting's chairman; take 'out of order' literally instead.",
+     "definitionFit": "Something remarkable or peculiar can be described by either word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ruling"
+    }
    }
   }
  ]
