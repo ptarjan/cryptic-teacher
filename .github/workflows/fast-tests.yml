@@ -129,7 +129,9 @@ jobs:
           export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.extraheader GIT_CONFIG_VALUE_0
           # As tests.yml's Fetch the commit: a connection that never opens is cut and made again.
           limit=30
-          until timeout "$limit" git -c protocol.version=2 fetch -q $want --no-tags --no-recurse-submodules --depth=1 origin \
+          # unpackLimit: the changed puzzles come as differences from ones this store lacks. Git asks for those in one go
+          # when it keeps the pack whole, and one at a time, 0.35 s each, when it unpacks it (56 of them: 20 s, now 1.5).
+          until timeout "$limit" git -c protocol.version=2 -c fetch.unpackLimit=1 fetch -q $want --no-tags --no-recurse-submodules --depth=1 origin \
             "+$GITHUB_SHA:refs/remotes/origin/master"; do
             if [ "$limit" -ge 240 ]; then echo "::error::GitHub could not be fetched from in four tries"; exit 1; fi
             limit=$((limit * 2)); echo "fetch failed; trying again for up to ${limit}s"
