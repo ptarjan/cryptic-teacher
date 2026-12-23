@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -174,51 +175,10 @@
     "enumeration": "4"
    },
    "solution": "UIST",
-   "annotation": {
-    "definitions": [
-     {
-      "text": "an island",
-      "at": 17
-     }
-    ],
-    "wordplay": {
-     "op": "anagram",
-     "indicators": [
-      {
-       "text": "as",
-       "at": 14,
-       "note": "as here means 'in the form of', so the letters are recast into a new arrangement"
-      }
-     ],
-     "parts": [
-      {
-       "op": "last",
-       "indicators": [
-        {
-         "text": "Half",
-         "at": 0,
-         "note": "half of a word means only one of its two halves is taken, here the back four letters"
-        }
-       ],
-       "parts": [
-        {
-         "words": "1 across",
-         "at": 5,
-         "gives": "LAWSUITS",
-         "note": "the answer to 1 across, the legal actions"
-        }
-       ]
-      }
-     ]
-    },
-    "explanation": {
-     "surface": "A cross-reference turning part of another answer into an island.",
-     "walkthrough": "The back half of 1 across is UITS; 'as' (in the form of) rearranges those letters into the Hebridean island.",
-     "definitionFit": "Uist is the name of two islands, North and South, in Scotland's Outer Hebrides."
-    },
-    "features": {
-     "aptDefinition": false
-    }
+   "annotationWithheld": {
+    "why": "Half 1 across as an island (4): the back half of LAWSUITS is UITS, which must be rearranged to give UIST, but no clue word signals that ('as' cannot), and the letters are not printed in the clue",
+    "clue": "Half 1 across as an island",
+    "answer": "UIST"
    }
   },
   {
@@ -1049,9 +1009,33 @@
     "enumeration": "10"
    },
    "solution": "EMANATIONS",
-   "annotationWithheld": {
-    "why": "Clue as held: \"Naomi's neat (anag.) . . .\" The anagram of NAOMIS NEAT gives the letters, but the clue has no definition: its sense depends on the next clue (23 across, where Etna produces the answer), so no word of this clue can be filed as the definition.",
-    "clue": "Naomi's neat (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "anag. is the standard short form of anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Naomi's neat",
+       "at": 0,
+       "gives": "NAOMISNEAT",
+       "note": "every letter of the two words is used, the s after the apostrophe included"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Old Times puzzles sometimes printed only the letters and a label, with no definition; the answer means things given off, such as vapours."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "neat"
+    }
    }
   },
   {
