@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 """grid_mended: a lopsided picture grid moves to a reread's symmetric one, lights carried by cells and clues by words."""
+import _path  # puts tools/ on sys.path
 import json
 import os
-import sys
 import tempfile
 from pathlib import Path
 
 os.environ["HOME"] = tempfile.mkdtemp()
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
-import file_archive_org_puzzles as fa  # noqa: E402
+import file_archive_org_puzzles as fa
 
 DIMS = {"cols": 5, "rows": 5}
 

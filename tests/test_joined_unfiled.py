@@ -130,8 +130,9 @@ check("... not when the puzzle is filed", reason.due(row) is False)
 fa.filed_state, fa.scan_queue.read_before = real_filed, real_read
 
 # 8. it is registered first (claims a row another registered reason is due for) and ranks ahead. Only the list of
-# held pages already whole stands before it: those are measured as a class of their own.
-stems = [stem for stem in fix_reasons.registered() if not stem.endswith("held_fileable")]
+# held pages already whole stands before it (those are measured as a class of their own), and the lopsided grids: ten
+# named puzzles that are already filed, so never a page whose unfiled copy this reason would join.
+stems = [stem for stem in fix_reasons.registered() if not stem.endswith(("held_fileable", "lopsided_grid"))]
 check("registered first in name order, rank 1, on the unfiled-first list", stems[0].endswith("joined_unfiled") and reason.REASON.rank == 1 and reason.REASON.unfiled_first, repr(stems[:2]))
 
 print("FAILED" if fails else "all ok", fails)

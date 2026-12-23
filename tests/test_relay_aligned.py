@@ -33,3 +33,8 @@ def test_one_digit_indent_and_left_column():
     chain = fa._relay_chain(two, 2, "theactor")
     assert [max(line, key=lambda w: w[2])[4] for line in chain] == [
         "2 The actor who is old in the mak-", "ings of what has so often trans-", "ported him (9)"]
+
+
+if __name__ == "__main__":
+    import _calls
+    _calls.run(globals())

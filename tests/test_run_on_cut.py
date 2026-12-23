@@ -1,10 +1,7 @@
 """A clue that runs on into the next light's own clue keeps its own words (file_archive_org_puzzles.run_on_heads)."""
-import sys
-from pathlib import Path
+import _path  # puts tools/ on sys.path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-
-import file_archive_org_puzzles as fa  # noqa: E402
+import file_archive_org_puzzles as fa
 
 
 def test_next_clue_cut_off_with_its_misread_number():
@@ -28,3 +25,8 @@ def test_one_clue_on_two_lights_is_left():
     texts = {"9-across": "The old drummer looks black about the drill.",
              "10-across": "The old drummer looks black about the drill."}
     assert fa.run_on_heads(texts) == {}
+
+
+if __name__ == "__main__":
+    import _calls
+    _calls.run(globals())

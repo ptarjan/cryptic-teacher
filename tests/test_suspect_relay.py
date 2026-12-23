@@ -34,3 +34,8 @@ def test_refused():
     assert not ok("This fairy potentate might rob", "This fairy potentate might robam", ["robam"])
     # a stray sign for a letter
     assert not ok("Pole has only one $ for title", "Pole has only one t for title", ["t"])
+
+
+if __name__ == "__main__":
+    import _calls
+    _calls.run(globals())
