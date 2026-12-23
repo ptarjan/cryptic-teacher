@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Refuse to push a commit that puts files back to an older version.
+"""Say, after the push, that a commit put files back to an older version.
 
-    tools/clobber_guard.py [<upstream> [<tip>]]     # default origin/master HEAD; exit 0 ok, 4 refused
+    tools/clobber_guard.py [--fetch <url>] <before> [<after>]     # the commits of <before>..<after>
+    exit 0 none did; 4 one did; 5 cannot see far enough back to say
 
 A commit whose parent is current but whose files are an older checkout's
 reverts everything pushed since, and its diff looks like any other. It
@@ -9,44 +10,55 @@ happened as `git reset --soft origin/master` followed by `git commit`: the
 index still held the old tree (b5f290e9f9e, 2026-12-23: 83 files of 35
 commits; 456d5a0397, 10-16: 61 files).
 
-For every file that a commit in <upstream>..<tip> changes, this asks: is the
-new content exactly what the file held before one of the last WINDOW upstream
-commits that changed it? A file that upstream added and the commit deletes
-counts too. Reads `git log --raw` only (no blobs, about 0.2 s).
+For every file that a commit of the range changes, this asks: is the new
+content exactly what the file held before one of the WINDOW commits behind it
+that changed it? A file one of them added and the commit deletes counts too.
+Reads `git log --raw` only (no blobs).
 
 Not counted, because they happen in normal work: tools/data/ (ledgers and
 queues) and *.blog (cached pages) going back; a clues_only/ file removed (its
 puzzle was promoted); a file moved, i.e. removed by a commit that adds one of
 the same name. One puzzle alone passes (a redo drops an annotation back to the
-same bytes); PUZZLES_REFUSED puzzle or clues-only files, or one file of any
-other kind, refuse the push.
+same bytes); PUZZLES_RED puzzle or clues-only files, or one file of any other
+kind, make the run red.
 
-A roll-back that is meant: `git revert`, a subject starting "Revert",
-"Reapply" or "Restore" (that commit is not looked at), or CLOBBER_OK=1.
+A roll-back that is meant: `git revert`, or a subject starting "Revert",
+"Reapply" or "Restore" (that commit is not looked at).
 
-Called by tools/push_checked.sh, tools/push_puzzle_commit.sh and push_or_raced
-(tools/nightly_worktree.sh). There is no git hook (Paul's rule), so a plain
-`git push` is not guarded.
+Run by CI (check.yml for the burn's pushes, tests.yml for the rest), never
+before a push: Paul's rule is that nothing is checked there. It changes
+nothing; it prints the commands that restore the files. --fetch reads from a
+blobless shallow clone of its own, deepened once if need be.
 """
 import os
+import shlex
 import subprocess
 import sys
+import tempfile
 
-REFUSED = 4
-WINDOW = 400          # upstream commits looked back over
-MAX_PUSHED = 500      # commits of one push looked at
-PUZZLES_REFUSED = 2
+RED = 4
+BLIND = 5
+WINDOW = 400               # commits behind each one looked back over
+DEPTHS = (600, 3000)       # --fetch: tried in turn
+PUZZLES_RED = 2
 MEANT = ("Revert", "Reapply", "Restore")
 PUZZLE_DIRS = ("puzzles/", "clues_only/")
-ZERO = "0" * 40       # git's blob id for "no file"
+ZERO = "0" * 40            # git's blob id for "no file"
 
 
-def log(*args):
-    """[(sha, [parents], subject, [(path, old blob, new blob)])], newest first."""
-    out = subprocess.run(
-        ["git", "-c", "core.quotePath=false", "log", "--first-parent", "--diff-merges=first-parent",
-         "--raw", "--no-renames", "--no-abbrev", "--format=C%x09%H%x09%P%x09%s", *args, "--"],
-        capture_output=True, text=True, errors="surrogateescape", check=True).stdout
+class Blind(Exception):
+    pass
+
+
+def git(repo, *args):
+    return subprocess.run(["git", "-C", repo, "-c", "core.quotePath=false", *args], capture_output=True,
+                          text=True, errors="surrogateescape", check=True).stdout
+
+
+def log(repo, tip, count):
+    """[(sha, parents, subject, [(path, old blob, new blob)])], newest first."""
+    out = git(repo, "log", "-n", str(count), "--first-parent", "--diff-merges=first-parent", "--raw",
+              "--no-renames", "--no-abbrev", "--format=C%x09%H%x09%P%x09%s", tip, "--")
     commits = []
     for line in out.split("\n"):
         if line.startswith("C\t"):
@@ -59,73 +71,119 @@ def log(*args):
     return commits
 
 
+def history(repo, before, after):
+    """(commits of `after`, newest first, how many of them are newer than
+    `before`); Blind unless WINDOW commits from `before` back are there."""
+    try:
+        before = git(repo, "rev-parse", "--verify", "-q", before + "^{commit}").strip()
+        commits = log(repo, after, DEPTHS[-1])
+    except subprocess.CalledProcessError:
+        raise Blind(f"{before} or {after} is not in this clone")
+    pushed = next((i for i, c in enumerate(commits) if c[0] == before), None)
+    if pushed is None:
+        raise Blind(f"{before[:11]} is not among the last {len(commits)} commits of {after[:11]}")
+    shallow = git(repo, "rev-parse", "--is-shallow-repository").strip() == "true"
+    if commits and shallow and not commits[-1][1]:
+        commits = commits[:-1]      # the clone's edge lists every file as added
+    if shallow and len(commits) - pushed < WINDOW:
+        raise Blind(f"only {max(len(commits) - pushed, 0)} of the {WINDOW} commits from {before[:11]} back are here")
+    return commits, pushed
+
+
+def fetched(url, before, after):
+    """history() of a clone of `url` made for it, deepened until it will do."""
+    repo = tempfile.mkdtemp()
+    git(repo, "init", "-q", "--bare")
+    for depth in DEPTHS:
+        try:
+            git(repo, "fetch", "-q", "--no-tags", "--filter=blob:none", f"--depth={depth}", url, after)
+        except subprocess.CalledProcessError as e:
+            raise Blind(f"the fetch of {after[:11]} failed: {e.stderr.strip()[-300:]}")
+        try:
+            return history(repo, before, after)
+        except Blind:
+            if depth == DEPTHS[-1]:
+                raise
+
+
 def counted(path, new, added):
     if path.startswith("tools/data/") or path.endswith(".blog"):
         return False
     return new != ZERO or not (path.startswith("clues_only/") or os.path.basename(path) in added)
 
 
-def put_back(upstream, tip):
-    """{path: (index, sha, parents, subject)}: the counted files a pushed commit
-    returns to what they held before that upstream commit."""
-    pushed = []
-    for _, _, subject, changes in log("-n", str(MAX_PUSHED), f"{upstream}..{tip}"):
-        if subject.startswith(MEANT):
-            continue
-        added = {os.path.basename(path) for path, old, _ in changes if old == ZERO}
-        pushed += [(path, old, new) for path, old, new in changes if old != new and counted(path, new, added)]
-    if not pushed:
-        return {}
-    before = {}
-    for i, (sha, parents, subject, changes) in enumerate(log("-n", str(WINDOW), upstream)):
-        if not parents:       # a shallow clone's edge lists every file as added
-            continue
+def put_back(commits, pushed):
+    """[(position, {path: the commit undone})] for the `pushed` newest of
+    `commits` that put counted files back, oldest first."""
+    found, seen = [], {}
+    for i in range(len(commits) - 1, -1, -1):
+        _, _, subject, changes = commits[i]
+        if i < pushed and not subject.startswith(MEANT):
+            added = {os.path.basename(path) for path, old, _ in changes if old == ZERO}
+            hits = {path: seen[path, new][1] for path, old, new in changes
+                    if old != new and (path, new) in seen and seen[path, new][0] - i <= WINDOW
+                    and counted(path, new, added)}
+            if hits:
+                found.append((i, hits))
         for path, old, new in changes:
             if old != new:
-                before.setdefault((path, old), (i, sha, parents, subject))
-    return {path: before[path, new] for path, _, new in pushed if (path, new) in before}
+                seen[path, old] = (i, commits[i])
+    paths = [p for _, hits in found for p in hits]
+    if all(p.startswith(PUZZLE_DIRS) for p in paths) and len(paths) < PUZZLES_RED:
+        return []
+    return found
 
 
-def check(upstream, tip):
-    """None when <upstream>..<tip> may be pushed, else why not and how to recover."""
-    if os.environ.get("CLOBBER_OK"):
-        return None
-    hits = put_back(upstream, tip)
-    puzzles = [p for p in hits if p.startswith(PUZZLE_DIRS)]
-    if len(puzzles) == len(hits) and len(puzzles) < PUZZLES_REFUSED:
-        return None
+def report(commits, i, hits):
+    """What one commit put back, and the commands that restore it."""
+    sha, _, subject, changes = commits[i]
+    short = sha[:11]
+    old = {path: before for path, before, _ in changes}
+    since = {path for c in commits[:i] for path, _, _ in c[3]}
     paths = sorted(hits, key=lambda p: (p.startswith(PUZZLE_DIRS), p))
-    listed = "".join(f"\n    {p}  (undoes {hits[p][1][:11]} {hits[p][3][:60]})" for p in paths[:10])
-    if len(paths) > 10:
-        listed += f"\n    ... and {len(paths) - 10} more"
-    full = subprocess.run(["git", "rev-parse", tip], capture_output=True, text=True, check=True).stdout.strip()
-    short = full[:11]
-    # The tree the commit was really made from: just before the oldest change it undoes.
-    base = max(hits.values())[2][0][:11]
-    return (f"REFUSED, nothing was pushed. {short} would put {len(hits)} file(s) back to how they were "
-            f"before upstream commits that changed them:{listed}\n"
-            "  That is what a commit from a stale tree does (`git reset --soft` onto a newer master, or files\n"
-            "  copied from an old checkout): it reverts work already pushed.\n"
-            "  To recover, keeping your own change (run these one at a time):\n"
-            f"    git branch stale-{short} {short}\n"
-            "    git fetch -q origin master\n"
-            f"    mine=$(git commit-tree '{short}^{{tree}}' -p {base} -m \"$(git log -1 --format=%B {short})\")\n"
-            "    git reset --keep origin/master\n"
-            "    git cherry-pick $mine      # on a conflict: resolve, git add, git cherry-pick --continue\n"
-            "    git show --stat HEAD       # only your own files may be listed\n"
-            "  then push again. Never `git reset --soft` onto a newer commit; use `git rebase`.\n"
-            "  If rolling these back is the point: use `git revert`, or start the subject with Revert or\n"
-            "  Restore, or push with CLOBBER_OK=1.")
+    lines = [f"FAIL: clobber_guard: {short} \"{subject}\" put {len(hits)} file(s) back to older versions:"]
+    lines += [f"    {p}  (undoes {hits[p][0][:11]} {hits[p][2][:60]})" for p in paths]
+    restore = [p for p in paths if p not in since and old[p] != ZERO]
+    remove = [p for p in paths if p not in since and old[p] == ZERO]
+    later = [p for p in paths if p in since]
+    if restore or remove:
+        dirs = sorted({os.path.dirname(p) for p in restore + remove if p.startswith("puzzles/")})
+        lines += ["  To restore them, in a tree of your own, one command at a time (nothing else is reverted):",
+                  "    git fetch -q origin master && git checkout -q --detach origin/master"]
+        if dirs:
+            lines.append(f"    git sparse-checkout add {shlex.join(dirs)}      # only in a sparse tree")
+        if restore:
+            lines.append(f"    git checkout {short}^ -- {shlex.join(restore)}")
+        if remove:
+            lines.append(f"    git rm -q -- {shlex.join(remove)}")
+        lines += [f"    git commit -q -m 'Restore what {short} put back'", "    tools/push_checked.sh"]
+    if later:
+        lines.append(f"  Changed again since {short}, so merge these by hand (`git diff {short}^ {short} -- <path>`):")
+        lines += [f"    {p}" for p in later]
+    lines.append(f"  `git show --stat {short}` lists the rest of it: tools/data/ and .blog files are not judged. "
+                 "If the roll-back was meant, there is nothing to do (`git revert` or a subject starting "
+                 "Revert or Restore says so next time).")
+    return "\n".join(lines)
 
 
 def main(argv):
-    upstream = argv[1] if len(argv) > 1 else "origin/master"
-    tip = argv[2] if len(argv) > 2 else "HEAD"
-    why = check(upstream, tip)
-    if why:
-        print("clobber_guard: " + why, file=sys.stderr)
-        return REFUSED
-    return 0
+    args = argv[1:]
+    url = None
+    if args[:1] == ["--fetch"]:
+        url, args = args[1], args[2:]
+    before, after = args[0], args[1] if len(args) > 1 else "HEAD"
+    try:
+        commits, pushed = fetched(url, before, after) if url else history(".", before, after)
+    except Blind as why:
+        print(f"::error::clobber_guard cannot see far enough back to judge {before[:11]}..{after[:11]}: {why}")
+        return BLIND
+    found = put_back(commits, pushed)
+    for i, hits in found:
+        print(f"::error::clobber_guard: {commits[i][0][:11]} put {len(hits)} file(s) back to older versions")
+        print(report(commits, i, hits))
+    if not found:
+        print(f"clobber_guard: {pushed} commit(s) of {before[:11]}..{after[:11]}, none puts files back")
+    return RED if found else 0
 
 
 if __name__ == "__main__":

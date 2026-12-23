@@ -8,10 +8,8 @@
 #     tools/push_checked.sh --wait          # then block on tools/ci_wait.sh (or CI_WAIT=1)
 #
 # -m commits only the staged changes (nothing is staged for you). With nothing staged
-# and nothing unpushed it says so and fails. The push is `git push origin <HEAD>:master`;
-# the one thing checked first, before every try, is that no commit being pushed puts files
-# back to an older version (tools/clobber_guard.py, about 0.2 s; exit 4, with the commands
-# that recover the work; a meant roll-back is `git revert`, or CLOBBER_OK=1). On a non-fast-forward reject it fetches, runs
+# and nothing unpushed it says so and fails. The push is `git push origin HEAD:master`;
+# nothing is checked first. On a non-fast-forward reject it fetches, runs
 # `git rebase FETCH_HEAD` and retries, up to PUSH_TRIES (default 3) pushes, pausing
 # 1..PUSH_BACKOFF_MAX seconds (default 5) before each retry so jobs that lost the
 # same race do not collide again; a rebase conflict is aborted cleanly and reported.
@@ -72,10 +70,7 @@ tries="${PUSH_TRIES:-3}"
 n=0
 while :; do
   n=$((n + 1))
-  tip=$(git rev-parse HEAD) || fail 1 "no HEAD"
-  python3 "$here/clobber_guard.py" origin/master "$tip" >&2 ||
-    fail 4 "clobber_guard refused the push (see above); your commit is still here"
-  if git push -q origin "$tip:master" >&2; then
+  if git push -q origin HEAD:master >&2; then
     break
   fi
   [ "$n" -lt "$tries" ] || fail 1 "push rejected after $n tries"

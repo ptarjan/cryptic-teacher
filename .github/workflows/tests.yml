@@ -76,6 +76,9 @@ jobs:
     name: generated files are current
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 40   # one usually; a slow disk with every integrity row to make again took over 25
+    permissions:
+      actions: read   # the last step asks which run looked last
+      contents: read
     env:
       CT_ROWS_JOB: generated   # tools/row_share.py
     defaults:
@@ -371,6 +374,19 @@ jobs:
         with:
           path: .card-heads.tar
           key: og-heads-${{ steps.cards.outputs.cache-matched-key }}
+      # A commit that put files back to an older version, as one from a stale tree does, turns this red with the
+      # commands that restore them (tools/clobber_guard.py; check.yml looks at the burn's pushes). From the last run
+      # that looked, not from this push's parent: a newer push drops a pending run, and a workflow's push starts none.
+      - name: No files put back to an older version
+        if: ${{ !cancelled() && github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'schedule') }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          before=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/tests.yml/runs?branch=master&per_page=100" --jq \
+            "[.workflow_runs[] | select(.run_number < $GITHUB_RUN_NUMBER and (.event == \"push\" or .event == \"schedule\")
+              and (.status == \"in_progress\" or .conclusion == \"success\" or .conclusion == \"failure\"))] | max_by(.run_number) | .head_sha")
+          python3 tools/clobber_guard.py --fetch "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$before" "$GITHUB_SHA"
 
   smoke:
     name: ${{ format('smoke test {0}', matrix.half) }}

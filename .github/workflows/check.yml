@@ -161,6 +161,15 @@ jobs:
         run: |
           [ -s "$RUNNER_TEMP/changed.txt" ] || { echo "no puzzle changed"; exit 0; }
           xargs python3 tools/validate_annotations.py --deploy < "$RUNNER_TEMP/changed.txt"
+      # After the push, never before it: a commit that put files back to an older version, as one from a stale
+      # tree does, turns this run red with the commands that restore them. It reads a blobless clone of its own.
+      # This workflow drops no run, so the push's own before..after is every commit the burn brought.
+      - name: No files put back to an older version
+        if: ${{ !cancelled() }}
+        shell: bash
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: python3 tools/clobber_guard.py --fetch "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$BEFORE" "$GITHUB_SHA"
       - name: Say what tests.yml still has to cover
         shell: bash
         run: |

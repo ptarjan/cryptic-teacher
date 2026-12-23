@@ -635,9 +635,6 @@ push_or_raced() {
   # Inline, not tools/same_history.sh: tests source this file from trees without it.
   git merge-base HEAD origin/master >/dev/null 2>&1 \
     || { echo "HEAD shares no history with origin/master — this tree predates the history squash; hard-reset it to origin/master and redo the work" >&2; return 1; }
-  # Nor a commit that puts files back to an older version (exit 4).
-  out=$(python3 tools/clobber_guard.py origin/master HEAD 2>&1) && rc=0 || rc=$?
-  [ "$rc" -eq 4 ] && { printf '%s\n' "$out" >&2; return 4; }
   out=$(git push --porcelain -q origin HEAD:master 2>&1)
   rc=$?
   [ "$rc" -eq 0 ] && return 0
