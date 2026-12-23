@@ -72,11 +72,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4]
+        shard: [0, 1, 2, 3]   # tests.yml says why no more
     timeout-minutes: 15
     env:
       SHARD: ${{ matrix.shard }}
-      SHARDS: &shards 6   # these and fast-passed
+      SHARDS: &shards 5   # these and fast-passed
     defaults: &offline
       run:
         shell: bash .github/offline.sh {0}
@@ -250,7 +250,7 @@ jobs:
       contents: read
     timeout-minutes: 20
     env:
-      SHARD: 5
+      SHARD: 4
       SHARDS: *shards
     defaults: *offline
     steps:
@@ -267,8 +267,8 @@ jobs:
       - uses: actions/upload-artifact@v6
         if: ${{ inputs.tier_probe }}
         with:
-          name: tier-probe-5
-          path: ${{ runner.temp }}/passed-5
+          name: tier-probe-4
+          path: ${{ runner.temp }}/passed-4
           retention-days: 1
       # The script is tests-passed's in tests.yml (tests/test_ci_scope.py runs both). One of this job's own that failed
       # has made it red already.
@@ -278,7 +278,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           ME: fast-passed
-          JOBS: 5   # all but this one, a matrix's each (tests/test_ci_scope.py counts them)
+          JOBS: 4   # all but this one, a matrix's each (tests/test_ci_scope.py counts them)
         run: |
           # "<status> <conclusion> <name>" of each job, its newest attempt. GitHub not answering is asked again.
           ask() {
