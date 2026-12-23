@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -139,10 +140,32 @@
     "enumeration": "9"
    },
    "solution": "REVULSION",
-   "annotationWithheld": {
-    "why": "'Sun, Oliver, causes it (9)': SUNOLIVER rearranges to the answer, but no word signals the anagram and none defines revulsion",
-    "clue": "Sun, Oliver, causes it",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "causes it",
+       "at": 13,
+       "note": "to cause something is to bring it about, so these letters are made to produce the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sun, Oliver",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Oliver is told that sunshine is to blame for a problem.",
+     "walkthrough": "'It' stands for the answer, which the letters bring about. No word defines it: a feeling of strong disgust."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Oliver"
+    }
    }
   },
   {
@@ -386,9 +409,40 @@
     "enumeration": "5"
    },
    "solution": "AMBIT",
-   "annotationWithheld": {
-    "why": "'A trifle next morning (5)': A BIT with M or AM gives the answer, but no word defines ambit",
-    "clue": "A trifle next morning"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "next",
+       "at": 9,
+       "note": "next to means beside, so the two parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "morning",
+       "at": 14,
+       "gives": "AM",
+       "note": "a.m. marks times in the morning"
+      },
+      {
+       "words": "A trifle",
+       "at": 0,
+       "gives": "BIT",
+       "note": "a bit is a small amount"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some of the party pudding is left for breakfast.",
+     "walkthrough": "The trifle looks like the British pudding of sponge, custard and cream, but here it is a small amount. No word defines the answer, which means scope or limits."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trifle"
+    }
    }
   },
   {
@@ -929,9 +983,31 @@
     "enumeration": "10"
    },
    "solution": "PANEGYRIST",
-   "annotationWithheld": {
-    "why": "'Snap it, Grey! (anag.) (10)': a bare anagram of SNAPITGREY with no word defining a panegyrist",
-    "clue": "Snap it, Grey! (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 16,
+       "note": "anag. is short for anagram, a plain instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Snap it, Grey",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Grey is told to take a photograph quickly.",
+     "walkthrough": "The clue gives only letters and an instruction. No word defines the answer, a person who delivers a speech of praise."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1158,9 +1234,34 @@
     "enumeration": "5"
    },
    "solution": "CORAM",
-   "annotationWithheld": {
-    "why": "'Upheaval in French Morocco (5)': MAROC, French for Morocco, rearranged gives the answer, but no word defines Coram",
-    "clue": "Upheaval in French Morocco"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Upheaval in",
+       "at": 0,
+       "note": "an upheaval is a violent disturbance, so the letters are thrown into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "French Morocco",
+       "at": 12,
+       "gives": "MAROC",
+       "note": "Maroc is the French name for Morocco"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is unrest in a North African territory ruled from Paris.",
+     "walkthrough": "'French' asks for the country's name in that language, not for the colonial territory. No word defines the answer, as in Thomas Coram, who founded London's Foundling Hospital."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {
@@ -1216,10 +1317,32 @@
     "enumeration": "7"
    },
    "solution": "TYMPANI",
-   "annotationWithheld": {
-    "why": "'Paint my drums (7)': PAINTMY rearranged gives the answer, but no word signals the anagram except 'drums', which is also the definition",
-    "clue": "Paint my drums",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drums",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Paint my",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician asks someone to give their percussion kit a new colour.",
+     "walkthrough": "The request sounds like a decorating job, but its first two words are only there for their letters. No word signals the anagram, as was common at the time.",
+     "definitionFit": "These are the kettle-shaped percussion instruments of an orchestra."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Paint"
+    }
    }
   },
   {
