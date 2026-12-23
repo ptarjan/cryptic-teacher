@@ -6,7 +6,7 @@ direction, its count filling the light, every word known, every known word boxed
 Cached-words replay over the 401 held 1950s Telegraph pages with a blank light: 12 file whole (0 before), 335 lights laid on 148 pages, none worse. Hidden-clue
 check on 50 filed pages: 662 of 1626 laid, 626 as filed; of the 36 others most are the filed clue's own fault, about 10 (1.5%) the relay's (a word both
 readers boxed nowhere).
-Due: the page's edition is in tools/data/blank_relay_pages.json (the 12 whole on replay) and the row was read before REREAD."""
+Due: the page's edition is in tools/data/blank_relay_pages.json (the 12 whole on replay but telegraph-9442, whose 8-down both readers misread: "for Are fighting?") and the row was read before REREAD."""
 import json
 from pathlib import Path
 
