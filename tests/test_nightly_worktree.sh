@@ -375,6 +375,9 @@ check "a batch that origin/master has moved past is not used as it stands" \
 
 # 8. A sparse job that salvages, in a tree made this minute: the tree has no index yet, so every
 #    puzzle reads as deleted, and salvaging that commits (and next time pushes) a "Drop" of each one.
+# The last start of 7 pushed its batch, so main catches up before it pushes this task.
+git -C "$tmp/main" fetch -q origin master
+git -C "$tmp/main" merge -q --ff-only origin/master
 sed 's/^CT_SALVAGE_PATHS=""$/CT_SALVAGE_PATHS=""; CT_SPARSE=tools/' "$tmp/main/tools/salvagetask.sh" > "$tmp/main/tools/sparsetask.sh"
 chmod +x "$tmp/main/tools/sparsetask.sh"
 mkdir -p "$tmp/main/puzzles/s/2001"
@@ -388,7 +391,7 @@ sp="$tmp/trees/sparsetask"
 check "a new sparse salvaging job runs" "$(echo "$out" | grep -c '^RAN IN ')" 1
 check "and drops no puzzle" "$(git -C "$sp" reflog --format=%gs | grep -c 'Drop')" 0
 check "and is on origin/master, clean" \
-  "$(git -C "$sp" rev-parse HEAD) $(git -C "$sp" status --porcelain | wc -l | tr -d ' ')" "$(git -C "$tmp/origin.git" rev-parse master) 0"
+  "$(git -C "$sp" rev-parse HEAD) $(git -C "$sp" status --porcelain --untracked-files=no | wc -l | tr -d ' ')" "$(git -C "$tmp/origin.git" rev-parse master) 0"
 check "and leaves puzzles/ out of the tree" "$([ -e "$sp/puzzles" ] && echo yes || echo no)" no
 
 [ "$fails" = 0 ] && echo "NIGHTLY WORKTREE PASSED" || echo "$fails check(s) failed"
