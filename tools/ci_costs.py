@@ -20,6 +20,9 @@ from pathlib import Path
 GROUP = re.compile(r"##\[group\](tests/\S+(?: \d+/\d+)?) \((\d+)s, exit \d+, cpu ([\d.]+)s")
 ROW = re.compile(r'^  "(tests/[^"]+)": \[([\d.]+), (\d+)\],$', re.M)
 MIN_CPU, MIN_SECONDS = 2, 10  # a row: this much of a core, or this long on the clock; the rest is DEFAULT_COST's
+#: Or this long on the clock with hardly a core in use: it waits on clocks of its own, and with no row it starts among a
+#: shard's last, which then stands idle for it (sw_shell_recovery: 8 s, 0.3 of a core).
+WAITS_SECONDS, WAITS_CPU = 5, 0.2
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -43,7 +46,7 @@ def main():
         held = {n: (float(c), int(s)) for n, c, s in ROW.findall(text[start:end]) if (ROOT / n.split(" ")[0]).exists()}
         costs = {**held, **costs}
     rows = [f'  "{n}": [{c:g}, {s}],\n' for n, (c, s) in sorted(costs.items(), key=lambda kv: (-kv[1][0], kv[0]))
-            if c >= MIN_CPU or s >= MIN_SECONDS]
+            if c >= MIN_CPU or s >= MIN_SECONDS or (s >= WAITS_SECONDS and c < s * WAITS_CPU)]
     if args.write:
         Path(args.write).write_text(text[:start] + "".join(rows) + text[end:], encoding="utf-8")
         print(f"ci_costs: {len(rows)} rows written to {args.write}")
