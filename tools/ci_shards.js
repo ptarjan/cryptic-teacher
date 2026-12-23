@@ -214,7 +214,10 @@ const SLICED = { "tests/test_edition_queue.py": 8, "tests/test_file_archive_org_
 const deal = (files) => files.flatMap((f) => (SLICED[f]
   ? Array.from({ length: SLICED[f] }, (_, i) => `${f} ${i}/${SLICED[f]}`) : [f]));
 
-const cost = (f) => COST[f] || (COST[f.split(" ")[0]] || 0) / 2 || DEFAULT_COST;
+// Scripts that keep several cores busy at once, by how many: a second of one is that many of another's. The fast tier's
+// shard that held this one had 250 core-seconds of work to its siblings' 140, and ended 20 to 30 s after them (23 Dec).
+const CORES = { "tests/test_code_facts.py": 4 };
+const cost = (f) => (CORES[f] || 1) * (COST[f] || (COST[f.split(" ")[0]] || 0) / 2 || DEFAULT_COST);
 
 // `load`: what each shard already carries.
 function shards(files, count, load = []) {
