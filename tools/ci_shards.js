@@ -216,8 +216,8 @@ const LATE_SHARDS = 3;
 const INDEX_COST = 27;
 
 // The scripts that drive a real Chrome (tools/mobile_browser.js). The runners have none, so these go to shard 0, the
-// one that fetches it (tools/arm_chrome.sh). They read the index, and are the longest that do: they start first there.
-const CHROME = new Set(["tests/test_offline_library.js", "tests/test_phone_scroll.js"]);
+// one that fetches it (tools/arm_chrome.sh). They read the index, and start first there.
+const CHROME = new Set(["tests/test_mobile_browser.js", "tests/test_offline_library.js", "tests/test_phone_scroll.js"]);
 
 // The fast tier's shards: fast-tests.yml's, and the last is run by tests.yml's `tests-passed`, once it has built the early
 // index and before the others' verdicts are in, on a runner that did nothing meanwhile. Its scripts start some 20 s after

@@ -152,4 +152,4 @@ const assert = (ok, msg) => { if (!ok) fails.push(msg); };
   if (!ran) return;
   if (fails.length) { fails.forEach((f) => console.log("FAIL: " + f)); process.exit(1); }
   console.log("ok: offline library");
-})().catch((e) => { console.error(e); process.exit(1); });
+})().catch((e) => { fails.forEach((f) => console.log("FAIL: " + f)); console.error(e); process.exit(1); });

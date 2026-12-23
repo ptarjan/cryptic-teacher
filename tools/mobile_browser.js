@@ -9,6 +9,9 @@
 // Serves the repo root on an ephemeral port, drives Chromium over the DevTools
 // protocol (Node's global WebSocket, so no npm dependency). withPhone resolves
 // to false, after saying why, when there is no Chromium: callers skip (in CI it throws).
+//
+// A script that exits red prints what its page went through (`story`): where it navigated, its
+// errors, the requests that failed.
 "use strict";
 const fs = require("fs");
 const os = require("os");
@@ -71,16 +74,27 @@ async function withPhone(body) {
   const dir = fs.mkdtempSync(path.join(process.env.GITHUB_ACTIONS && fs.existsSync("/dev/shm") ? "/dev/shm" : os.tmpdir(), "ct-phone-"));
   const began = Date.now();
   const says = path.join(dir, "stderr"), err = fs.openSync(says, "w");
-  const port = 9300 + Math.floor(Math.random() * 500);
-  const ch = spawn(bin, ["--headless=new", "--no-sandbox", "--disable-gpu", "--remote-debugging-port=" + port,
+  // Port 0: Chromium takes a free one and writes it in its own profile. A number picked here can be one that another
+  // Chromium has: the second then runs on with no port at all, and its script drives the first one's page.
+  const ch = spawn(bin, ["--headless=new", "--no-sandbox", "--disable-gpu", "--remote-debugging-port=0",
     "--user-data-dir=" + dir, "about:blank"], { stdio: ["ignore", "ignore", err] });
   fs.closeSync(err);
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const lines = [];
+  const note = (what) => { lines.push(`${((Date.now() - began) / 1000).toFixed(1)}s ${String(what).slice(0, 400)}`); };
+  const story = () => (lines.length > 60 ? [`(${lines.length - 60} earlier)`, ...lines.slice(-60)] : lines).join("\n");
+  process.once("exit", (code) => {
+    if (ch.exitCode === null && ch.signalCode === null) ch.kill("SIGKILL");   // the script left without waiting for it
+    if (code) console.error(`What the page at ${site} went through:\n${story()}`);
+  });
   try {
     let tgt;
     // Up to a minute: on a CI runner sharing its cores with three other tests, 12 s was not enough.
     for (const end = Date.now() + 60000; !tgt && Date.now() < end && ch.exitCode === null && ch.signalCode === null;) {
-      try { tgt = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((t) => t.type === "page"); } catch (e) { /* not up */ }
+      try {
+        const [port, browser] = fs.readFileSync(path.join(dir, "DevToolsActivePort"), "utf8").split("\n");
+        if (browser) tgt = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((t) => t.type === "page");
+      } catch (e) { /* not up */ }
       if (!tgt) await sleep(200);
     }
     if (!tgt) throw new Error("Chromium never opened a page: " + (ch.exitCode === null && ch.signalCode === null ? "it is still running"
@@ -89,15 +103,37 @@ async function withPhone(body) {
     const ws = new WebSocket(tgt.webSocketDebuggerUrl);
     await new Promise((r) => { ws.onopen = r; });
     let id = 0; const pend = new Map();
-    ws.onmessage = (m) => { const d = JSON.parse(m.data); const cb = d.id && pend.get(d.id); if (typeof cb === "function") { cb(d); pend.delete(d.id); } };
-    const send = (method, params = {}) => new Promise((r) => { pend.set(++id, r); ws.send(JSON.stringify({ id, method, params })); });
+    // What the page does unasked, for `story`.
+    const heard = (method, p) => {
+      if (method === "Page.frameNavigated" && !p.frame.parentId) {
+        note(p.frame.unreachableUrl ? `navigated to an error page, for ${p.frame.unreachableUrl}` : `navigated to ${p.frame.url}`);
+      } else if (method === "Page.navigatedWithinDocument") note(`address now ${p.url}`);
+      else if (method === "Runtime.exceptionThrown") note("uncaught: " + ((p.exceptionDetails.exception || {}).description || p.exceptionDetails.text));
+      else if (method === "Runtime.consoleAPICalled" && p.type === "error") note("console.error: " + p.args.map((a) => a.description || a.value).join(" "));
+      else if (method === "Log.entryAdded" && p.entry.level === "error") note(`${p.entry.source} error: ${p.entry.text} ${p.entry.url || ""}`);
+      else if (method === "Inspector.targetCrashed") note("the page crashed");
+    };
+    ws.onmessage = (m) => {
+      const d = JSON.parse(m.data);
+      if (!d.id) { heard(d.method, d.params); return; }
+      const cb = pend.get(d.id);
+      pend.delete(d.id);
+      if (cb) cb(d);
+    };
+    // A Chromium that dies leaves no question waiting for ever.
+    ws.onclose = () => { for (const cb of pend.values()) cb({ error: { message: "Chromium closed the connection" } }); pend.clear(); };
+    const send = (method, params = {}) => new Promise((r) => {
+      if (ws.readyState !== WebSocket.OPEN) { r({ error: { message: "Chromium closed the connection" } }); return; }
+      pend.set(++id, r); ws.send(JSON.stringify({ id, method, params }));
+    });
     const ev = async (e) => {
       const r = await send("Runtime.evaluate", { expression: e, awaitPromise: true, returnByValue: true });
       if (r.error) throw new Error("the page could not be asked: " + r.error.message);   // e.g. mid-navigation
-      if (r.result.exceptionDetails) throw new Error("page threw: " + JSON.stringify(r.result.exceptionDetails).slice(0, 300));
+      const threw = r.result.exceptionDetails;
+      if (threw) throw new Error("page threw: " + ((threw.exception && threw.exception.description) || JSON.stringify(threw)).slice(0, 600));
       return r.result.result.value;
     };
-    await send("Page.enable");
+    for (const domain of ["Page", "Runtime", "Log", "Inspector"]) await send(domain + ".enable");
     await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 3, mobile: true });
     await send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });
     await send("Emulation.setEmulatedMedia", { features: [{ name: "display-mode", value: "standalone" },
@@ -122,11 +158,18 @@ async function withPhone(body) {
     const lift = () => touch("touchEnd");
     // Until the app has drawn its tab bar: the 14MB index and the sandbox's
     // missing network (analytics) make the load slow, so poll rather than guess.
-    const goto = async (p) => {
-      await send("Page.navigate", { url: site + p });
-      for (let i = 0; i < 150; i++) {
-        await sleep(200);
-        try { if (await ev("!!document.querySelector('.tabbar a') && typeof window.CRYPTIC_PUZZLES === 'object'")) break; } catch (e) { /* mid-navigation */ }
+    // A page that never draws it is an error here, saying what is there instead.
+    const goto = async (p, ms = 30000) => {
+      note(`goto ${p}`);
+      // The page being left has a tab bar too, and may still answer once the navigation is under way: it is marked.
+      await ev("window.ctLeft = true");
+      const went = await send("Page.navigate", { url: site + p });
+      const failed = went.error ? went.error.message : went.result.errorText;
+      if (failed) await until("!window.ctLeft", 5000);   // the browser's own error page is in
+      if (failed || !await until("!window.ctLeft && !!document.querySelector('.tabbar a') && typeof window.CRYPTIC_PUZZLES === 'object'", ms)) {
+        const held = await ev("`${document.readyState}, at ${location.href}, its body starting: ${document.body ? document.body.innerHTML.trim().slice(0, 300) : '(none)'}`")
+          .catch((e) => e.message);
+        throw new Error(`goto ${p}: ${failed || `no tab bar in ${ms / 1000}s`}; the page is ${held}`);
       }
       // A fresh profile gets the first-visit welcome dialog (a fixed, full-screen
       // modal), which would catch every touch; the people this tests are returning.
@@ -151,7 +194,7 @@ async function withPhone(body) {
       await send("Network.emulateNetworkConditions", { offline: !on, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
     };
     await network(true);   // the phone starts on wifi
-    await body({ goto, ev, until, swipe, lift, sleep, send, site, network });
+    await body({ goto, ev, until, swipe, lift, sleep, send, site, network, story });
     ws.close();
     return true;
   } finally {

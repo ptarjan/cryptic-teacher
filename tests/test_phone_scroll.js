@@ -123,4 +123,4 @@ const assert = (ok, msg) => { if (!ok) fails.push(msg); };
   if (ran === false) return;     // no Chromium here: said so, not failed
   if (fails.length) { fails.forEach((f) => console.error("FAIL:", f)); process.exit(1); }
   console.log("ok: phone scroll");
-})().catch((e) => { console.error(e); process.exit(1); });
+})().catch((e) => { fails.forEach((f) => console.error("FAIL:", f)); console.error(e); process.exit(1); });
