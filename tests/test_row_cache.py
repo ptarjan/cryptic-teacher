@@ -376,6 +376,28 @@ check("an edit to the index row's own code still moves its key",
       != code_reach.key("fetch_puzzle", idx_roots, opaque=opaque), True)
 check("the verdict's data files are keyed through verdict_code, not the row key",
       {p.name for p in row_cache.keyed_inputs("shape_queue", {"verdict"})[0]} - {p.name for p in row_cache.keyed_inputs(*IDX)[0]} != set(), True)
+# How the queue's files are listed, read and held is no part of the row key: a row takes its own puzzle's entry, which is
+# in its deps. (An edit to shape_queue.stamp made all ~111k rows again, 418 s, 2026-12-23.)
+for name in ("stamp", "rows", "files", "load_all", "read", "_listed_by_puzzle"):
+    head = next(line for line in sq_text.splitlines() if line.startswith(f"def {name}("))
+    loader = {"shape_queue": sq_text.replace(head, head + "\n    unused = None", 1)}
+    check(f"an edit to shape_queue.{name} leaves the index row's code key",
+          code_reach.key("fetch_puzzle", idx_roots, loader, opaque=opaque), code_reach.key("fetch_puzzle", idx_roots, opaque=opaque))
+    check(f"(it is reached, but for that: {name})", ("shape_queue", name) in code_reach.reach(
+        "fetch_puzzle", idx_roots, opaque=[d for d in opaque if d != "shape_queue._listed_by_puzzle"]), True)
+check("and the row reads the queue by no other way",
+      sorted(n for m, n in code_reach.reach("fetch_puzzle", idx_roots, opaque=opaque) if m == "shape_queue"),
+      ["_by_entry", "clue_key", "hidden", "listed", "listed_ids"])
+check("nor the list's one-file form", [p.name for p in row_cache.keyed_inputs(*IDX)[0] if "shape_reannotate" in p.name], [])
+real_by = shape_queue._listed_by_puzzle
+try:
+    entry = {"number": 1, "direction": "across"}
+    shape_queue._listed_by_puzzle = lambda: {"p-1": {"1a": "why"}, "p-2": {"2d": "no such clue"}}
+    check("what a row takes of the queue is what its deps say of it",
+          [(sorted(shape_queue.listed({"id": p, "entries": [entry]}).values()), shape_queue.listed_ids(p)) for p in ("p-1", "p-2", "p-3")],
+          [(["why"], (("1a", "why"),)), ([], (("2d", "no such clue"),)), ([], ())])
+finally:
+    shape_queue._listed_by_puzzle = real_by
 real_listed = shape_queue.listed_ids
 try:
     shape_queue.listed_ids = lambda _pid: ()

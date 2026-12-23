@@ -885,7 +885,9 @@ times as long. So:
   puzzle's view (`row_cache.VIEWED`), so an edit to the hint evaluator
   makes again only the rows whose view it changed. A table that gains
   puzzles daily (`solver_picks.json`) is in each row's deps, not in the
-  key. The digests themselves are all made again by such an edit: in
+  key; nor is the code that lists and reads the repair queue
+  (`row_cache.VERDICTS`). The digests themselves are all made again by
+  such an edit, and the index's rows by one to their own code: in
   tests.yml each job makes a part and takes the others' through a cache
   named by the run (`tools/row_share.py`).
 - **The puzzle pages are reused, not re-rendered.** pages.yml restores

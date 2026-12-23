@@ -28,7 +28,7 @@ worktree of the checkout and by nothing else (a fresh clone, CI, starts
 empty). Outside a git checkout, or when the store cannot be opened, the map
 runs in full and says why on stderr. Rows unused for PRUNE_DAYS are dropped; under CI
 (KEEP_NEWEST) a map that makes rows under a new code key also deletes the key it made before.
-Under CI, view digests a code change left cold are made a part to a job (tools/row_share.py).
+Under CI, a map's rows a code change left cold are made a part to a job (tools/row_share.py).
 """
 import contextlib
 import gc
@@ -317,7 +317,12 @@ DERIVED = {"build_abbreviations.table": lambda: __import__("build_abbreviations"
 #: solver_pick.load reads the picks, which the daily ratings add puzzles to: index_row_deps carries what the
 #: table says of the row's own puzzle. Keyed on its bytes, all ~111k rows were made again after each daily
 #: commit (120 to 220 s in every job that builds the index, 2026-12-22).
-VERDICTS = {("fetch_puzzle", "index_row"): ("shape_queue.verdict", "row_cache.verdict_code", "solver_pick.load")}
+#: shape_queue._listed_by_puzzle reads the repair queue: all a row takes of it is its own puzzle's entry (shape_queue.listed),
+#: and that entry is in its deps (shape_queue.listed_ids). How the shards are listed, read and held decides which entry,
+#: never what a row does with it: an edit to stamp(), which says when to read them again, made all ~111k rows again (418 s).
+#: shim_record.md5 is asked by the deps alone, which hold its answer.
+VERDICTS = {("fetch_puzzle", "index_row"): ("shape_queue.verdict", "row_cache.verdict_code", "solver_pick.load",
+                                            "shape_queue._listed_by_puzzle", "shim_record.md5")}
 
 
 #: Maps whose rows carry style_profile.series_hash(id) in their deps, so style_profile.bands
@@ -541,13 +546,6 @@ def cached_map(name, fn, paths, roots=(), salt="", deps=None, prepare=None, list
         marks.append(("blobs", time.monotonic()))
         with _collector_off():
             stored, moved = _lookup(conn, code, keys, vals=not lazy)
-            shared = 0
-            if share and os.environ.get("CT_ROWS_JOB"):
-                import row_share   # CI: what this run's other jobs make joins the store, and is read from it
-                shared = row_share.fill(conn, f"{name}.{fn.__name__}", _prefix(code), [p for p in paths if keys[p] not in stored],
-                                        lambda some: cached_map(name, fn, some, roots, salt, deps, prepare, listed, share=False))
-                if shared:
-                    stored, moved = _lookup(conn, code, keys, vals=not lazy)
         marks.append(("lookup", time.monotonic()))
     except (OSError, sqlite3.Error) as err:
         print(f"row cache for {name}.{fn.__name__}: {err!r}; computing every row", file=sys.stderr)
@@ -555,30 +553,43 @@ def cached_map(name, fn, paths, roots=(), salt="", deps=None, prepare=None, list
             prepare()
         rows = parallel.pmap(fn, paths)
         return iter(rows) if lazy else rows
-    deps = deps or (lambda path, row: None)
-    check = deps_now() if deps_now and stored and not lazy else deps
+    own, views = deps or (lambda path, row: None), None
     if is_viewed(name, {fn.__name__, *roots}):
         import view_digest  # lazy: it imports fetch_puzzle, which imports this
         views = view_digest.digests(paths, listed)
 
-        def deps(path, row, own=deps):
-            return own(path, row), views[path]
+    def and_view(asked):
+        return asked if views is None else lambda path, row: (asked(path, row), views[path])
+    told, deps = deps, and_view(own)
 
-        def check(path, row, own=check):
-            return own(path, row), views[path]
-    out, miss = {}, []
-    with _collector_off():
-        for p in paths:
-            hit = stored.get(keys[p])
-            if hit is not None:
-                if lazy:
-                    continue
-                row = pickle.loads(hit[0])
-                if pickle.loads(hit[1]) == check(p, row):
-                    out[p] = row
-                    continue
-            miss.append(p)
+    def held():
+        """({path: row} of the stored rows that hold here (none of a lazy map's), the paths whose row is to be made)."""
+        check = and_view(deps_now() if deps_now and stored and not lazy else own)
+        out, miss = {}, []
+        with _collector_off():
+            for p in paths:
+                hit = stored.get(keys[p])
+                if hit is not None:
+                    if lazy:
+                        continue
+                    row = pickle.loads(hit[0])
+                    if pickle.loads(hit[1]) == check(p, row):
+                        out[p] = row
+                        continue
+                miss.append(p)
+        return out, miss
+    out, miss = held()
     marks.append(("deps check", time.monotonic()))
+    shared = 0
+    if share and os.environ.get("CT_ROWS_JOB"):
+        import row_share   # CI: what this run's other jobs make joins the store, and is read from it
+        shared = row_share.fill(conn, f"{name}.{fn.__name__}", _prefix(code), miss,
+                                lambda some: cached_map(name, fn, some, roots, salt, told, prepare, listed, share=False))
+        if shared:
+            with _collector_off():
+                stored, moved = _lookup(conn, code, keys, vals=not lazy)
+            out, miss = held()
+            marks.append(("the other jobs' rows", time.monotonic()))
     if max_miss is not None and len(miss) > max_miss:
         # Before anything is made: a cache-key change must not silently turn
         # a cheap step into a whole-corpus scan (`max_miss`: raise instead).

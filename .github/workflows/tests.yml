@@ -147,8 +147,8 @@ jobs:
           restore facts integrity-facts '~/.cache/cryptic-teacher/integrity-rows-*.sqlite*'
           restore judged judged-rows '~/.cache/cryptic-teacher/judged-rows.sqlite*'
           restore rows row-cache $'.git/ct-rows.sqlite*\n~/.cache/cryptic-teacher/code_reach'
-          # On a push that leaves the view digests cold, this job's part of them goes out and the others' come in.
-          bash tools/bg_job.sh start row-share bash -c 'until [ -e ~/rows-share/made ]; do sleep 0.5; done; exec python3 tools/row_share.py net'
+          # On a push that leaves a map of the corpus cold, this job's part of its rows goes out and the others' come in.
+          bash tools/bg_job.sh start row-share bash -c 'for m in views index ratings; do { until [ -e ~/rows-share/$m/made ]; do sleep 0.5; done; exec python3 tools/row_share.py net $m; } & done; wait'
           CB_POLL=60 CB_KEY="$LIGHT" CB_PATH='~/light-index.tar' bash tools/cache_bg.sh bg restore light
           echo "ACTIONS_RUNTIME_TOKEN=" >> "$GITHUB_ENV"
       - &checkout
@@ -326,7 +326,7 @@ jobs:
         run: |
           restore() { CB_KEY="$2-$SHA" CB_RESTORE_KEYS="$2-" CB_PATH="$3" CB_UNPACK="${4:-}" bash tools/cache_bg.sh bg restore "$1"; }
           restore rows row-cache $'.git/ct-rows.sqlite*\n~/.cache/cryptic-teacher/code_reach'
-          bash tools/bg_job.sh start row-share bash -c 'until [ -e ~/rows-share/made ]; do sleep 0.5; done; exec python3 tools/row_share.py net'
+          bash tools/bg_job.sh start row-share bash -c 'for m in views index ratings; do { until [ -e ~/rows-share/$m/made ]; do sleep 0.5; done; exec python3 tools/row_share.py net $m; } & done; wait'
           CB_UNPACK_AFTER="$RUNNER_TEMP/checked-out" CT_SHIMS_JS_ONLY=1 restore shims puzzle-shims .shim-cache.tar 1
           # The index, built by `tests-passed` while this job checks out; the rest is for a push it cannot do.
           CB_POLL=32 CB_KEY="$LIGHT" CB_PATH='~/light-index.tar' bash tools/cache_bg.sh bg restore light
@@ -440,10 +440,10 @@ jobs:
         run: |
           restore() { CB_KEY="$2-$SHA" CB_RESTORE_KEYS="$2-" CB_PATH="$3" CB_UNPACK="${4:-}" bash tools/cache_bg.sh bg restore "$1"; }
           restore rows row-cache $'.git/ct-rows.sqlite*\n~/.cache/cryptic-teacher/code_reach'
-          bash tools/bg_job.sh start row-share bash -c 'until [ -e ~/rows-share/made ]; do sleep 0.5; done; exec python3 tools/row_share.py net'
+          bash tools/bg_job.sh start row-share bash -c 'for m in views index ratings; do { until [ -e ~/rows-share/$m/made ]; do sleep 0.5; done; exec python3 tools/row_share.py net $m; } & done; wait'
           CB_UNPACK_AFTER="$RUNNER_TEMP/checked-out" CT_SHIMS_JS_ONLY=1 restore shims puzzle-shims .shim-cache.tar 1
           # The index comes from the smoke job that has it first, as the shards take it (below).
-          CB_POLL=75 CB_KEY="$HANDED" CB_PATH='~/handed-index.tar' bash tools/cache_bg.sh bg restore handed
+          CB_POLL=110 CB_KEY="$HANDED" CB_PATH='~/handed-index.tar' bash tools/cache_bg.sh bg restore handed
           CB_POLL=32 CB_KEY="$LIGHT" CB_PATH='~/light-index.tar' bash tools/cache_bg.sh bg restore light
           # A page's key says whether its social card is on disk, and test_og_tags reads the card's
           # size: the first bytes of each, which the deploy keeps (tools/card_heads.py). The
@@ -551,13 +551,13 @@ jobs:
         run: |
           restore() { CB_KEY="$2-$SHA" CB_RESTORE_KEYS="$2-" CB_PATH="$3" CB_UNPACK="${4:-}" bash tools/cache_bg.sh bg restore "$1"; }
           restore rows row-cache $'.git/ct-rows.sqlite*\n~/.cache/cryptic-teacher/code_reach'
-          bash tools/bg_job.sh start row-share bash -c 'until [ -e ~/rows-share/made ]; do sleep 0.5; done; exec python3 tools/row_share.py net'
+          bash tools/bg_job.sh start row-share bash -c 'for m in views index ratings; do { until [ -e ~/rows-share/$m/made ]; do sleep 0.5; done; exec python3 tools/row_share.py net $m; } & done; wait'
           # Only the shards with scripts that read the index unpack the shims and take it from the smoke job that has
           # it first, 19 to 24 s from here (tools/ci_shards.js, LATE_SHARDS). When it has not come in 32 s (that job
           # waits for a runner, or makes every row again) each builds its own (tools/ci_corpus_index.sh).
           if [ "$SHARD" -lt "$(node -p 'require("./tools/ci_shards.js").LATE_SHARDS')" ]; then
             CB_UNPACK_AFTER="$RUNNER_TEMP/checked-out" CT_SHIMS_JS_ONLY=1 restore shims puzzle-shims .shim-cache.tar 1
-            CB_POLL=75 CB_KEY="$HANDED" CB_PATH='~/handed-index.tar' bash tools/cache_bg.sh bg restore handed
+            CB_POLL=110 CB_KEY="$HANDED" CB_PATH='~/handed-index.tar' bash tools/cache_bg.sh bg restore handed
             CB_POLL=32 CB_KEY="$LIGHT" CB_PATH='~/light-index.tar' bash tools/cache_bg.sh bg restore light
           fi
           if [ "$SHARD" = 0 ]; then

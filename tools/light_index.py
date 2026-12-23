@@ -253,6 +253,7 @@ def _theirs(tar, theirs):
 def _make(mine):
     """Build this checkout's index under `mine`, and leave its rows in mine/ROWS."""
     os.setsid()   # check() stops it with all it started
+    os.environ.pop("CT_ROWS_JOB", None)   # it takes no part in sharing out cold rows (row_share.fill): it is stopped then
 
     def written(index):
         here, puzzle_paths.PUZZLE_DIR = puzzle_paths.PUZZLE_DIR, mine / "puzzles"
