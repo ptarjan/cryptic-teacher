@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -578,9 +579,38 @@
     "enumeration": "6"
    },
    "solution": "NETTED",
-   "annotationWithheld": {
-    "why": "'An abstainer in need' gives TT inside NEED for NETTED, but no clue word defines NETTED (caught or earned); the definition appears to be missing from the clue as held.",
-    "clue": "An abstainer in need"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in means one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "need",
+       "at": 16
+      },
+      {
+       "words": "An abstainer",
+       "at": 0,
+       "gives": "TT",
+       "note": "TT is short for teetotal or teetotaller, someone who drinks no alcohol"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person who never drinks has fallen on hard times.",
+     "walkthrough": "No word defines the answer, which means caught, or earned after deductions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "need"
+    }
    }
   },
   {
@@ -1159,28 +1189,18 @@
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "on",
-       "at": 12,
-       "note": "taken as 'going on' or moving, so the letters are set in motion into a new order"
-      }
-     ],
      "parts": [
       {
-       "words": "Asleep",
-       "at": 0
-      },
-      {
-       "words": "and",
-       "at": 8
+       "words": "Asleep, and",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "A soldier dozing while on parade.",
-     "walkthrough": "'on parade' reads as a military phrase, but 'on' shuffles ASLEEP and AND and 'parade' is a promenade by the sea.",
-     "definitionFit": "A seafront promenade, a level walk for strolling, is also called a parade."
+     "surface": "A soldier has nodded off while drilling with his unit.",
+     "walkthrough": "The parade is a place to stroll, not a march of soldiers: British seaside promenades are often named 'Parade'.",
+     "definitionFit": "Both words name a level promenade, often along a seafront, where people walk for pleasure."
     },
     "features": {
      "aptDefinition": false,
