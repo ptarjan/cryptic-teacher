@@ -82,6 +82,27 @@ try:
     same("a missing file elsewhere stays an error", downloads.media_down(elsewhere), False)
     state["missing"] = False
     same("a missing file with the disk there is a missing file", downloads.media_down(enoent), False)
+
+    # A refusal (EACCES, EPERM) is an outage only on a network share or with the disk missing:
+    # on a disk of our own it is another account's file, to fail in sight (12-23).
+    real_mount = downloads._share_mount
+    try:
+        for code in (errno.EACCES, errno.EPERM):
+            name = errno.errorcode[code]
+            refused = PermissionError(code, os.strerror(code), str(post))
+            downloads._share_mount = lambda: None
+            state["missing"] = False
+            same(f"{name} with the disk there and no share is not an outage", downloads.media_down(refused), False)
+            same(f"{name} there is still no verdict on the source", downloads.media_failure(refused), True)
+            downloads._share_mount = lambda: ["rw"]
+            same(f"{name} on a share is an outage", downloads.media_down(refused), True)
+            downloads._share_mount = lambda: None
+            state["missing"] = True
+            same(f"{name} with the disk missing is an outage", downloads.media_down(refused), True)
+    finally:
+        downloads._share_mount = real_mount
+    same("a refusal off the media root is neither", downloads.media_failure(
+        PermissionError(errno.EACCES, "Permission denied", "/nowhere/else.json")), False)
     state["missing"] = True
 
     # the post reader: an absent disk is no absent post.

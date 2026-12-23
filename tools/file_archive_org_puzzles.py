@@ -47240,8 +47240,8 @@ def scan_unit(paper, rel, cache=CACHE, ledger=None, host=False, shed=None):
                 found = solutions_only(d, [(p.get("leaf", 0), p["box"]) for p in (row.get("scan") or {}).get("puzzles") or []
                                            if p.get("box")])
             except Exception as e:  # as below: the whole scan then runs and stands as one that raises
-                if downloads.media_down(e):
-                    raise  # the media share down: the unit ends deferred, no row kept
+                if downloads.media_failure(e):
+                    raise  # the media's error: the unit ends deferred or failed, no row kept
                 progress(f"solutions-only read of {rel} failed, scanning whole: {scan_queue.failure((rel,), e)}")
                 found = None
             if found is not None:
@@ -47255,8 +47255,8 @@ def scan_unit(paper, rel, cache=CACHE, ledger=None, host=False, shed=None):
         try:
             found = scan_anywhere(d)
         except Exception as e:  # any raise, as _run: a scan that raises stands as one with no headings
-            if downloads.media_down(e):
-                raise  # ... but not a page the media share did not serve: the unit ends deferred, no row kept
+            if downloads.media_failure(e):
+                raise  # ... but not a page the media did not serve: the unit ends deferred or failed, no row kept
             found ={"puzzles": [], "solutions": [], "failed": scan_queue.failure((rel,), e)}
         progress(f"scanned {rel}: " + (f"failed: {found['failed']}" if "failed" in found
                                        else f"{len(found['puzzles'])} puzzle(s)"))
@@ -48202,8 +48202,8 @@ def read_edition(d, found):
             except vlm.Down:
                 raise  # the VLM down: the whole edition waits for it (vlm_reader.wanted)
             except Exception as e:  # any raise: one bad page is a verdict, not a crash
-                if downloads.media_down(e):
-                    raise  # the media share down: the edition is read again once it answers, no "crashed" kept
+                if downloads.media_failure(e):
+                    raise  # the media's error: the edition is read again, no "crashed" kept
                 verdict, puzzle = refuse({"number": hit["number"]}, "crashed",
                                          f"crashed: {type(e).__name__}: {e}"), None
             results.append((verdict, puzzle))

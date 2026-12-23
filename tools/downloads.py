@@ -43,9 +43,13 @@ TIMES_JUMBO_FETCHED = GALE_CROSSWORDS / "TimesJumbo" / "Fetched"
 TIMES_JUMBO_SOLUTIONS = GALE_CROSSWORDS / "TimesJumbo" / "Solutions"
 #: What an outage of the media share raises on a path under it (the Mac's SMB server refusing the
 #: session for a minute, 10-20 and 10-23: EHOSTDOWN; a dropped or stale mount: ENOTCONN, ESTALE,
-#: EIO, EBADF; a session the server restricts: EACCES, EPERM). media_down.
+#: EIO, EBADF; a session the server restricts: EACCES, EPERM). media_down. The last two
+#: (REFUSED_ERRNOS) say that only of a network share or of a missing disk: on a disk this machine
+#: holds itself they are a file this account may not touch, which no waiting mends (12-23:
+#: another account's files deferred the same units for days as "not mounted"). _outage_errno.
 MEDIA_DOWN_ERRNOS = frozenset({errno.EHOSTDOWN, errno.ENOTCONN, errno.ESTALE, errno.EIO, errno.EBADF, errno.EACCES,
                                errno.EPERM})
+REFUSED_ERRNOS = frozenset({errno.EACCES, errno.EPERM})
 #: The subset of those a mount answers when the folder behind it is gone while the mount stays
 #: (12-14: the Mac's media disk dropped off its USB port, its SMB server still answered, and the
 #: mount's root gave ESTALE, then ENOENT under it): the disk is away, whatever the server says.
@@ -68,24 +72,44 @@ def on_media(path):
     return False
 
 
-def media_down(e):
-    """Whether exception `e` (or what it was raised from, its __cause__) is the media share
-    not answering: an OSError of MEDIA_DOWN_ERRNOS on a path under the media root. Such a
-    unit is deferred and the edition queue waits for the share (edition_queue.MediaGate);
-    any other error, or one of these errnos elsewhere, stays the bug it is. A missing file
-    (ENOENT) under the media root counts too while disk_missing(): nothing may conclude
-    "the file is not there" from a disk that is not."""
+def _outage_errno(code):
+    """Whether errno `code`, met on the media root, says by itself that the share is not answering:
+    one of MEDIA_DOWN_ERRNOS, a refusal (REFUSED_ERRNOS) only while ROOT is on a network share.
+    It asks nothing of disk_missing(), which calls it."""
+    return code in MEDIA_DOWN_ERRNOS and (code not in REFUSED_ERRNOS or _share_mount() is not None)
+
+
+def _on_media_errno(e, test):
+    """Whether `e`, or what it was raised from (__cause__), is an OSError on a path under the
+    media root whose errno passes `test`."""
     seen = set()
     while e is not None and id(e) not in seen:
         seen.add(id(e))
-        if (isinstance(e, OSError) and (on_media(e.filename) or on_media(e.filename2))
-                and (e.errno in MEDIA_DOWN_ERRNOS
-                     # A file "absent" from a disk that is not there (the mount point left empty
-                     # when Media dropped off, 12-05) is the outage, not a verdict on the file.
-                     or (e.errno == errno.ENOENT and disk_missing()))):
+        if isinstance(e, OSError) and (on_media(e.filename) or on_media(e.filename2)) and test(e.errno):
             return True
         e = e.__cause__
     return False
+
+
+def media_down(e):
+    """Whether exception `e` (or what it was raised from, its __cause__) is the media share
+    not answering: an OSError on a path under the media root whose errno says so
+    (_outage_errno). Such a unit is deferred and the edition queue waits for the share
+    (edition_queue.MediaGate); any other error, or one of these errnos elsewhere, stays the bug
+    it is. A missing file (ENOENT) or a refusal (REFUSED_ERRNOS) under the media root counts
+    too while disk_missing(): nothing may conclude "the file is not there" from a disk that is
+    not."""
+    return _on_media_errno(e, lambda code: _outage_errno(code) or (
+        # A file "absent" from a disk that is not there (the mount point left empty
+        # when Media dropped off, 12-05) is the outage, not a verdict on the file.
+        (code == errno.ENOENT or code in REFUSED_ERRNOS) and disk_missing()))
+
+
+def media_failure(e):
+    """Whether `e` is the media's error and never the item's: an outage (media_down), or this
+    account refused a path under the media root. A reader that keeps a verdict for a source that
+    raises lets this one through: an outage then defers, a refusal fails in sight."""
+    return media_down(e) or _on_media_errno(e, lambda code: code in REFUSED_ERRNOS)
 
 
 class MediaMissing(OSError):
@@ -109,9 +133,9 @@ def lists_marker(root):
 def disk_missing():
     """Whether the media disk is not there: ROOT lists no `.on-media-disk` (Media unmounted, or a
     box with no media disk at all, where the path is an empty folder Docker made or absent).
-    A share that does not answer (media_down's errnos) is no boot-disk folder: nothing can be
-    written there either; one too busy to list (EAGAIN) is there. CT_DOWNLOADS on a local disk (a test's own
-    root) is never
+    A root that answers MEDIA_DOWN_ERRNOS to a listing is no boot-disk folder: nothing can be
+    written there either (and a refusal off a share surfaces at the read or write itself); one too
+    busy to list (EAGAIN) is there. CT_DOWNLOADS on a local disk (a test's own root) is never
     missing; on a network mount it is the desktop's way to the same disk (274 units failed on "no such
     file" when it dropped off, 12-09)."""
     if os.environ.get("CT_DOWNLOADS") and not _share_mount():
@@ -130,7 +154,7 @@ def disk_missing():
     try:
         os.statvfs(ROOT)
     except OSError as e:
-        return e.errno in MEDIA_DOWN_ERRNOS or e.errno == errno.ENOENT
+        return _outage_errno(e.errno) or e.errno == errno.ENOENT
     return False
 
 
@@ -174,7 +198,7 @@ def _share_server_silent():
 
 
 def share_unreachable():
-    """Whether the media share does not answer (media_down's errnos on a stat of ROOT's
+    """Whether the media share does not answer (_outage_errno on a stat of ROOT's
     marker), probed once per process: a read of reference data that has a fallback asks this
     first and degrades, instead of waiting out the share's multi-second timeout on each path.
     False for a share that answers, a missing disk (disk_missing says that) or a test's own
@@ -189,14 +213,14 @@ def share_unreachable():
         try:    # a stale root: the marker under it reads "absent", not "down" (12-14)
             os.stat(ROOT)
         except OSError as e:
-            if e.errno in MEDIA_DOWN_ERRNOS:
+            if _outage_errno(e.errno):
                 _SHARE_PROBE.append(True)
                 return True
         try:
             (ROOT / ".on-media-disk").stat()
             _SHARE_PROBE.append(False)
         except OSError as e:
-            _SHARE_PROBE.append(e.errno in MEDIA_DOWN_ERRNOS)
+            _SHARE_PROBE.append(_outage_errno(e.errno))
     return _SHARE_PROBE[0]
 
 

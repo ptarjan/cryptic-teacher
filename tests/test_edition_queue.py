@@ -2509,9 +2509,12 @@ import downloads
 on_share = str(downloads.ROOT / "archive_org_editions")
 def host_down(path=on_share, code=errno.EHOSTDOWN):
     return OSError(code, os.strerror(code), path)
+# A refusal (EACCES, EPERM) is the share's outage only on a network share (tests/test_media_outage.py).
+real_mount, downloads._share_mount = downloads._share_mount, lambda: ["rw"]
 for code in (errno.EHOSTDOWN, errno.ENOTCONN, errno.ESTALE, errno.EIO, errno.EACCES, errno.EPERM):
     check(f"media_down: {errno.errorcode[code]} on a path under the media root", True,
           downloads.media_down(host_down(on_share + "/filed.jsonl", code)))
+downloads._share_mount = real_mount
 check("media_down: the media root's own folder (pathlib's mkdir stat, 10-23)", True, downloads.media_down(host_down()))
 check("media_down: the Gale crosswords folder beside the root (a Jumbo page, 12-05)", True,
       downloads.media_down(host_down(str(downloads.GALE_CROSSWORDS / "TimesJumbo" / "Fetched"), errno.EIO)))
@@ -2607,6 +2610,7 @@ check("down past the limit: MediaGone", True, gone is not None and "CT_MEDIA_WAI
 # The loop's own error on one path, the share answering each time: raised once it repeats (a bug, not an outage).
 gate = eq.MediaGate(probe=lambda: True, every=20, limit=1800, clock=lambda: now[0], say=said.append)
 raised = None
+real_mount, downloads._share_mount = downloads._share_mount, lambda: ["rw"]
 try:
     for _ in range(eq.MEDIA_BLIPS):
         gate.down(host_down(on_share + "/filed.jsonl", errno.EACCES))
@@ -2614,6 +2618,7 @@ try:
         now[0] += 1
 except OSError as e:
     raised = e.errno
+downloads._share_mount = real_mount
 check("the loop's media error on a share that answers is raised once it repeats", errno.EACCES, raised)
 
 # main's fallback: the share back after an outage, the run re-execs; answering at once, the error is raised.
