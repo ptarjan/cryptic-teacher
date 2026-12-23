@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -872,9 +873,27 @@
     "enumeration": "7"
    },
    "solution": "TRANCES",
-   "annotationWithheld": {
-    "why": "Canters (anag.): the clue as printed (confirmed by the scan) is bare anagram fodder with no definition, so there is no definition to annotate",
-    "clue": "Canters (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 9,
+       "note": "short for anagram, an open instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Canters",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1158,9 +1177,40 @@
     "enumeration": "4"
    },
    "solution": "FUME",
-   "annotationWithheld": {
-    "why": "I am not where d'Annunzio was: FIUME (seized by d'Annunzio in 1919) without I gives the letters, but no word of the clue is left to define the answer",
-    "clue": "I am not where d'Annunzio was"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "am not",
+       "at": 2,
+       "note": "if something is not there, it is taken out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "where d'Annunzio was",
+       "at": 9,
+       "gives": "FIUME",
+       "note": "the Italian poet d'Annunzio seized the Adriatic port of Fiume, now Rijeka in Croatia, in 1919"
+      },
+      {
+       "words": "I",
+       "at": 0,
+       "gives": "I",
+       "note": "the pronoun gives the single letter I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker denies being in the same spot as an Italian poet.",
+     "walkthrough": "'I am not' reads as a statement by the speaker, but it is about the letter I being absent. No word defines the answer; the clue is wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "I"
+    }
    }
   },
   {
@@ -1233,32 +1283,22 @@
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "from",
-       "at": 28,
-       "note": "made from means the letters are the raw material, reworked into something new"
-      }
-     ],
      "parts": [
       {
-       "words": "mute",
-       "at": 35
-      },
-      {
-       "words": "set",
-       "at": 40
+       "words": "mute set",
+       "at": 35,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "A claim that even a silent group of instruments could produce a tune.",
-     "walkthrough": "'even' and 'a' are link words; 'from' makes the letters of MUTE SET into the instrument.",
-     "definitionFit": "A musette is a small French bagpipe, and also a tune written for it."
+     "surface": "A silent radio could perhaps still play a tune.",
+     "walkthrough": "'Set' suggests a wireless set with its sound off; the instrument meant is a small French bagpipe.",
+     "definitionFit": "It is a small French bagpipe, so it could supply a tune."
     },
     "features": {
      "aptDefinition": false,
-     "misdirectedWord": "mute"
+     "misdirectedWord": "set"
     }
    }
   },
