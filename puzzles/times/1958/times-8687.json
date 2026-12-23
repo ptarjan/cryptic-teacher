@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -138,27 +139,22 @@
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "be",
-       "at": 9,
-       "note": "the letters are to become something new, so they are rearranged"
-      }
-     ],
      "parts": [
       {
        "words": "Let care",
-       "at": 0
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "Advice to stay calm and gentle about one's worries.",
-     "walkthrough": "'be' is a mild anagram signal: LET CARE is to be turned into a word meaning sweet.",
-     "definitionFit": "Golden syrup or molasses is a sweet substance, so the noun matches 'sweet' as a confection."
+     "surface": "A gentle wish that worry should turn into something pleasant.",
+     "walkthrough": "It reads as a line of consoling verse, but the first two words are there only for their letters.",
+     "definitionFit": "It is a thick sugary syrup, and also a word for anything cloyingly sentimental."
     },
     "features": {
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "Let"
     }
    }
   },
@@ -728,9 +724,56 @@
     "enumeration": "7"
    },
    "solution": "EXERTED",
-   "annotationWithheld": {
-    "why": "'E backed Rex against Edward (7): the wordplay E + XER + TED builds the letters but no clue word defines the answer",
-    "clue": "'E backed Rex against Edward"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "against",
+       "at": 14,
+       "note": "against can mean touching, so one piece stands next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "'E",
+       "at": 0,
+       "gives": "E",
+       "note": "the dropped H of 'he' leaves a single letter"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backed",
+         "at": 3,
+         "note": "backed can mean sent in the backward direction, so letters run right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Rex",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "Edward",
+       "at": 22,
+       "gives": "TED",
+       "note": "Ted is a short form of Edward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Cockney punter put his money on one man to beat another.",
+     "walkthrough": "The betting is a disguise. No word defines the answer, which means applied effort; old Times clues sometimes give wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "backed"
+    }
    }
   },
   {
@@ -879,9 +922,38 @@
     "enumeration": "7"
    },
    "solution": "MARINER",
-   "annotationWithheld": {
-    "why": "I interrupt Silas (7): I inside MARNER (Silas Marner) builds the letters but no clue word defines the answer",
-    "clue": "I interrupt Silas"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "interrupt",
+       "at": 2,
+       "note": "to interrupt is to break in, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Silas",
+       "at": 12,
+       "gives": "MARNER",
+       "note": "Silas Marner is the weaver in George Eliot's novel of that name"
+      },
+      {
+       "words": "I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker breaks in while Silas is talking.",
+     "walkthrough": "The surname has to be supplied from the novel. No word defines the answer, a sailor; old Times clues sometimes give wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "interrupt"
+    }
    }
   },
   {
@@ -1063,9 +1135,40 @@
     "enumeration": "5"
    },
    "solution": "BATED",
-   "annotationWithheld": {
-    "why": "Edward carries his bat (5): BAT + ED builds the letters but no clue word defines the answer",
-    "clue": "Edward carries his bat"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "carries",
+       "at": 7,
+       "note": "to carry something is to bear it along, so one piece is attached to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "his bat",
+       "at": 15,
+       "gives": "BAT",
+       "note": "the cricket implement, taken letter for letter"
+      },
+      {
+       "words": "Edward",
+       "at": 0,
+       "gives": "ED",
+       "note": "Ed is a short form of Edward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A batsman called Edward is still not out when the innings ends.",
+     "walkthrough": "In cricket, an opener who 'carries his bat' is still in when the whole side is out. No word defines the answer; old Times clues sometimes give wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "carries"
+    }
    }
   },
   {
@@ -1164,9 +1267,36 @@
     "enumeration": "4"
    },
    "solution": "ABLE",
-   "annotationWithheld": {
-    "why": "Sables unshipped . (4): SABLES less SS builds the letters but no clue word defines the answer",
-    "clue": "Sables unshipped ."
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "unshipped",
+       "at": 7,
+       "note": "unshipped means having the ship taken off, and SS is the abbreviation for a steamship"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sables",
+       "at": 0
+      },
+      {
+       "gives": "SS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Valuable furs have been unloaded at the docks.",
+     "walkthrough": "The two letters of the ship are not together: one goes from each side. No word defines the answer; old Times clues sometimes give wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "unshipped"
+    }
    }
   },
   {
@@ -1183,8 +1313,9 @@
    },
    "solution": "TOLLBAR",
    "annotationWithheld": {
-    "why": "Sound a piece of music with a bell (7): TOLL + BAR builds the letters but no clue word defines the answer",
-    "clue": "Sound a piece of music with a bell"
+    "why": "Clue held as 'Sound a piece of music with a bell' (7): TOLL is 'Sound ... with a bell', split round 'a piece of music' (BAR), so TOLL's clue words are not one unbroken run and 'with a bell' cannot be a leaf or an indicator of its own; no word defines the answer either.",
+    "clue": "Sound a piece of music with a bell",
+    "answer": "TOLLBAR"
    }
   },
   {
