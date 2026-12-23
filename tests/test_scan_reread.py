@@ -145,6 +145,11 @@ check("the burn skips a puzzle waiting on its re-read", ["times-18750"], backlog
 ledger("2099-01-01T00:00:00+00:00")
 check("the re-read closes the request", [], q.open_requests())
 check("then the burn takes it again", ["times-18750", pid], backlog())
+by_hand_file = q.BY_HAND
+q.BY_HAND = tmp / "by_hand.json"
+q.BY_HAND.write_text(json.dumps({pid: "clues being corrected"}))
+check("the burn skips a puzzle whose clues are being corrected by hand", ["times-18750"], backlog())
+q.BY_HAND = by_hand_file
 check("and the same clues ask no second re-read", None, q.request_reread(puzzle, clues, ["printedClue"]))
 other = [(e, t + " x") for e, t in clues]
 check("a re-read that changed the clues may ask again", True, bool(q.request_reread(puzzle, other, ["printedClue"])))

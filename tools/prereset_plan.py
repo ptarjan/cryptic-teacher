@@ -4142,7 +4142,11 @@ def print_backlog(annotate_blocked, solve_blocked):
     free = cold_let_go(rows + held, cold, solve_blocked.split())
     if free & rereads:
         print(f"  {len(free & rereads)} puzzles let go to a cold solve have a reread asked and do not wait for it", file=sys.stderr)
-    rereads = (rereads - free) | cold
+    # Clues being corrected by hand from the page are wrong until their row is deleted: neither hinted nor solved.
+    by_hand = scan_queue.by_hand(scan_queue.BY_HAND)
+    if by_hand:
+        print(f"  {len(by_hand)} puzzles wait for a hand correction of their clues, left out", file=sys.stderr)
+    rereads = (rereads - free) | cold | by_hand
     todo = backlog(rows + held, annotate_blocked.split() + sorted(rereads), solve_blocked.split(),
                    os.environ.get("CT_SERIES", "").split(), index=held_index)
     _progress(f"queue of {len(todo)} ordered, {len(held)} held clues-only", began)
