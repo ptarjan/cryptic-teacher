@@ -754,7 +754,7 @@
           const bs = steps.find((x) => x.key === "blocks");
           const rest = finished || !bs || !bs.pieces ? [] : bs.pieces.filter((_, k) => !pieceOut(e, k));
           const head = rest.length === 1 ? "Last piece" : "Pieces not shown yet";
-          return { ...s, html: (rest.length ? `<div class="wt-pieces"><b class="wt-part">${head}</b><ul>${rest.join("")}</ul></div>` : "")
+          return { ...s, html: (s.source || "") + (rest.length ? `<div class="wt-pieces"><b class="wt-part">${head}</b><ul>${rest.join("")}</ul></div>` : "")
             + s.afterBlocks };
         }
         if (s.key === "type" && s.formula) {
@@ -773,7 +773,7 @@
         const held = finished ? -1 : lastPiece(e);
         if (held >= 0) out.push(`<li class="muted last-piece">Last piece: that's the Solution.</li>`);
         // The type rung already named and explained the mechanism when it is open.
-        const lead = isShown(e, "type") && !s.leadAlways ? "" : s.lead;
+        const lead = isShown(e, "type") && !s.leadAlways ? s.source || "" : s.lead;
         return { ...s, html: lead + `<ul>${out.join("")}</ul>`,
                  after: formula };
       };

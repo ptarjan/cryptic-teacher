@@ -769,13 +769,16 @@
     return { lines, assembly, liberties };
   }
 
-  // "Entered as SAPIR: RIPAS → reversal → SAPIR": each step's op by its own
-  // name (alterationOp in tools/data/puzzle.schema.json), so no table here can drift from it.
+  // An alteration step's op as the solver reads it: its own name (alterationOp in
+  // tools/data/puzzle.schema.json), but for one whose name alone says nothing.
+  const alterationWords = (op) => (op === "numeral" ? "Roman numerals written as figures" : op);
+
+  // "Entered as SAPIR: RIPAS → reversal → SAPIR": the one place the walkthrough shows the entered form.
   function enteredHTML(ann) {
     const alt = ann.alteration;
     if (!alt || !ann.entered) return "";
     const chain = [`<span class="gives">${esc(alt.from)}</span>`];
-    for (const step of alt.steps || []) chain.push(esc(step.op), `<span class="gives">${esc(step.gives || ann.entered)}</span>`);
+    for (const step of alt.steps || []) chain.push(esc(alterationWords(step.op)), `<span class="gives">${esc(step.gives || ann.entered)}</span>`);
     return `<p>Entered as <span class="gives">${esc(ann.entered)}</span>: ${chain.join(" → ")}</p>`;
   }
 
@@ -991,7 +994,7 @@
     const fills = blocks.map((b, i) => (treeParts && fillOf[i]) || blockLetters(ann, b) || own(b) || b.clueFragment || "?");
     // The step from the built answer to the grid entry, said by its length only.
     const after = ann.alteration && !entered && ann.entered && wholeWord(ann.entered) !== wholeWord(built)
-      ? `then ${(ann.alteration.steps || []).map((x) => x.op).join(", ") || "altered"} \u2192 grid entry (${hasSymbols() || hasDigits() ? squareChars(ann.entered).length : letterCount(ann.entered)})` : "";
+      ? `then ${(ann.alteration.steps || []).map((x) => alterationWords(x.op)).join(", ") || "altered"} \u2192 grid entry (${hasSymbols() || hasDigits() ? squareChars(ann.entered).length : letterCount(ann.entered)})` : "";
     return { after, lead: maskAnswer(lead, built), parts: parts.map((p) => (typeof p === "string" ? maskAnswer(p, built)
       : typeof p === "object" ? { ...p, show: maskAnswer(p.show, built), hide: maskAnswer(p.hide, built) } : p)), chips, fills };
   }
@@ -1097,7 +1100,7 @@
     // Both name one entry: the whole clue is printed at that number, by a preamble that says clues are wrongly numbered.
     const wholeAt = ann.wordplaySource && ann.wordplaySource === ann.definitionSource
       ? ann.wordplaySource.replace("-across", "A").replace("-down", "D") : "";
-    const wholeNote = (cls) => `<p class="${cls}">The clue for this answer is printed at ${esc(wholeAt)}: “${escClue(ann.wordplayClue || "")}” (the preamble says some clues are wrongly numbered).</p>`;
+    const wholeNote = (cls) => `<p class="${cls}">The clue for this answer is printed at ${esc(wholeAt)}: “${escClue(ann.wordplayClue || "")}” (one of the clues the preamble says are wrongly numbered).</p>`;
     const srcNote = wholeAt ? wholeNote("wp-source") : ann.wordplaySource
       ? `<p class="wp-source">The wordplay for this answer is printed in the clue of ${esc(ann.wordplaySource.replace("-across", "A").replace("-down", "D"))}: “${escClue(ann.wordplayClue || "")}” (the preamble swaps wordplay between clues).</p>`
       : "";
@@ -1379,6 +1382,8 @@
         key: "blocks",
         label: LABELS.blocks,
         lead: srcNote + mechanics,
+        // Said even where the lead is not: the pieces quote words from there.
+        source: srcNote,
         // The type rung of a double/cryptic definition names only the family
         // ("Double or cryptic definition"), so this line is the one naming which.
         leadAlways: isDD || isCD,
@@ -1409,13 +1414,16 @@
     // and no confidence in them. It goes LAST, immediately before the answer,
     // because it is the step that turns a spelling into a solve.
     const prose = { ...(ann.explanation || {}) };
+    // What the walkthrough builds and names: the word the clue solves to. Where the grid holds it
+    // altered (alteration), only enteredHTML's line shows the entered form.
+    const word = builtLetters(ann);
     // The line prints "definition → ANSWER:" itself, so a fit that opens with its
     // own "definition -> ANSWER:" echo (a model slip; tools/annotate_prompt.md
     // forbids it) loses that prefix instead of showing it twice.
     if (prose.definitionFit) {
-      const ans = String(ann.answer || "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const ans = [word, ann.answer].map((a) => String(a || "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
       prose.definitionFit = prose.definitionFit.replace(
-        new RegExp(`^[^:]{0,160}?\\s*(?:->|→|=>)\\s*${ans}\\s*:\\s*`, "i"), "");
+        new RegExp(`^[^:]{0,160}?\\s*(?:->|→|=>)\\s*(?:${ans})\\s*:\\s*`, "i"), "");
     }
     // An &lit's definition is the whole clue, so its straight reading is the
     // surface reading: one sentence, printed once under "What it seems to say"
@@ -1427,13 +1435,13 @@
     if (andLit && !prose.surface && prose.definitionFit) prose.surface = prose.definitionFit;
     const fit = andLit
       ? `<p class="def-fit"><b class="wt-part">Why that's the answer</b>The whole clue is the definition too:
-        read straight, it describes <span class="gives">${esc(ann.answer)}</span>.</p>`
+        read straight, it describes <span class="gives">${esc(word)}</span>.</p>`
       : prose.definitionFit && ann.definedByPreamble
-      ? `<p class="def-fit"><b class="wt-part">Why that's the answer</b>the preamble → <span class="gives">${esc(ann.answer)}</span>: ${esc(prose.definitionFit)}</p>`
+      ? `<p class="def-fit"><b class="wt-part">Why that's the answer</b>the preamble → <span class="gives">${esc(word)}</span>: ${esc(prose.definitionFit)}</p>`
       : prose.definitionFit
       ? `<p class="def-fit"><b class="wt-part">Why that's the answer</b>${(ann.definitions || []).map((d, k) =>
           `<mark class="${k ? "def2" : "def"}">${escClue(d.text)}</mark>`).join(" and ")
-        } → <span class="gives">${esc(ann.answer)}</span>: ${esc(prose.definitionFit)}</p>`
+        } → <span class="gives">${esc(word)}</span>: ${esc(prose.definitionFit)}</p>`
       : "";
     // Why the definition may fairly disagree with the answer in number or part of
     // speech — a footnote to the fit, so it sits with it rather than two rungs above.
@@ -1458,13 +1466,13 @@
     // A blog-derived ladder stops at what the blogger marked; the rest of the
     // explanation is theirs, and the panel links to it (blogCreditHTML).
     const wp = ann.fromBlog || straightLadder(ann) ? { lines: [], assembly: [], liberties: [] }
-      : wordplaySteps(ann.wordplay, ann.answer, wclue, ann.linkWords);
+      : wordplaySteps(ann.wordplay, word, wclue, ann.linkWords);
     const libHTML = wp.liberties.map((l) => `<p class="liberty">${esc(l)}</p>`).join("");
     const olHTML = (ls) => ls.length ? `<div class="wp-steps"><b class="wt-part">Step by step</b><ol>${ls.join("")}</ol></div>` : "";
     // A clue that builds the answer a second way (`alsoWordplay`): every rung above shows the first
     // route; the walkthrough adds the others' steps under their own heading.
     const alsoSteps = ann.fromBlog || straightLadder(ann) ? []
-      : (ann.alsoWordplay || []).map((t) => wordplaySteps(t, ann.answer, wclue, ann.linkWords)).filter((w) => w.lines.length);
+      : (ann.alsoWordplay || []).map((t) => wordplaySteps(t, word, wclue, ann.linkWords)).filter((w) => w.lines.length);
     const alsoHTML = alsoSteps.length
       ? `<div class="wp-steps"><b class="wt-part">The clue builds it a second way</b>${alsoSteps.map((w) => `<ol>${w.lines.join("")}</ol>`).join("")}</div>` : "";
     const wpHTML = olHTML(wp.lines) + libHTML + alsoHTML;
@@ -1490,13 +1498,15 @@
     const pick = ann.pick
       ? `<details class="nice-clue pick-clue"><summary title="${esc(PICK_CLUE)}">Solvers' pick</summary>${esc(PICK_CLUE)} <a href="enjoyment/#solvers-pick" target="_blank" rel="noopener">How this is decided</a></details>` : "";
     const marks = nice || pick ? `<div class="clue-marks">${nice}${pick}</div>` : "";
-    const wtBody = (wpPart, mech) => srcNote + mech + joke + wpPart + trick + fit + note +
+    const wtBody = (wpPart, mech) => mech + joke + wpPart + trick + fit + note +
       // The fit line above already names the answer; print it once.
-      (fit ? "" : `<p>Answer: <span class="gives">${esc(ann.answer)}</span></p>`) + enteredHTML(ann) + marks;
+      (fit ? "" : `<p>Answer: <span class="gives">${esc(word)}</span></p>`) + enteredHTML(ann) + marks;
     if (!ann.fromBlog) steps.push({
       key: "walkthrough",
       label: LABELS.walkthrough,
-      html: wtBody(wpHTML, hasBlocks ? "" : mechanics),
+      // Where this clue is printed comes first: it is what the words below are quoted from.
+      html: srcNote + wtBody(wpHTML, hasBlocks ? "" : mechanics),
+      source: srcNote,
       // The same rung when the building blocks are open above it: the pieces
       // are not listed a second time, only how they join (renderHintPanel).
       afterBlocks: hasBlocks ? wtBody(olHTML(wp.assembly) + libHTML + alsoHTML, "") : null

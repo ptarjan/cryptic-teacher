@@ -1,0 +1,76 @@
+/* The hints of a clue the grid holds altered, or prints under another number.
+
+     node tests/test_altered_walkthrough.js
+
+   Pinned here:
+   - the walkthrough's steps build the word (DETRITAL), never the entered form
+     (500ETR1TA50), which only the closing "Entered as" line shows;
+   - a numeral alteration is said in plain words, not as "numeral";
+   - where the clue is printed at another number, the walkthrough says so before
+     it quotes any of that clue's words, with the Pieces step open or not. */
+"use strict";
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
+const { boot } = require("../tools/fake_dom.js");
+const appSrc = require("../tools/app_src");
+
+let failures = 0;
+const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; return !!ok; };
+
+// The app is one closed scope: a hook on a copy of it reaches the ladder.
+const HOOK = "window.__hooked = { byId, annOf, ladderFor, showHint, refreshAll, formulaOf, buildingBlocks };\n";
+const hooked = path.join(os.tmpdir(), "ct-altered-app-" + process.pid + ".js");
+fs.writeFileSync(hooked, appSrc.read(path.join(__dirname, "..")).replace(/\}\)\(\);\n$/, HOOK + "})();\n"));
+process.on("exit", () => { try { fs.unlinkSync(hooked); } catch (_) { /* gone */ } });
+
+function open(id) {
+  const d = boot({ query: "?p=" + id, storage: { "ct:nux": "9" }, appPath: hooked });
+  const L = global.window.__hooked;
+  // These walk the ladder's wording, not the redo queue.
+  const entry = (key) => { const e = L.byId[key]; if (e.annotation) e.annotation.redo = undefined; return e; };
+  const select = (key) => d.registry["clue-" + key].listeners.click[0]();
+  return { d, L, entry, select };
+}
+const text = (html) => html.replace(/<[^>]*>/g, "").replace(/\s+/g, " ");
+
+{
+  const t = open("listener-1313");
+  [["1-across", "SMILING"], ["10-across", "DIVA"], ["11-across", "DETRITAL"], ["13-across", "IXION"]].forEach(([key, word]) => {
+    const e = t.entry(key);
+    const step = t.L.ladderFor(e).find((s) => s.key === "walkthrough");
+    [step.html, step.afterBlocks].filter(Boolean).forEach((html) => {
+      const said = text(html);
+      const at = said.indexOf("Entered as ");
+      check(at > 0 && said.slice(0, at).includes(word) && !said.slice(0, at).includes(e.solution),
+        `${key}: the walkthrough builds ${word} and leaves ${e.solution} to the Entered line: ${said}`);
+      check(said.slice(at).includes(`${word} → Roman numerals written as figures → ${e.solution}`),
+        `${key}: the Entered line says the step in plain words: ${said.slice(at)}`);
+    });
+  });
+  const ann = t.L.annOf(t.entry("11-across"));
+  const after = t.L.formulaOf(ann, t.L.buildingBlocks(ann)).after;
+  check(after === "then Roman numerals written as figures → grid entry (11)", "11-across: the formula's tail reads: " + after);
+}
+
+{
+  const t = open("listener-1470");
+  const NOTE = "The clue for this answer is printed at";
+  [["5-across", "22D"], ["1-down", "9D"]].forEach(([key, at]) => {
+    const e = t.entry(key);
+    t.select(key);
+    ["type", "blocks", "walkthrough"].forEach((rung) => t.L.showHint(e, rung));
+    t.L.refreshAll();
+    const body = t.d.registry["hint-body"].innerHTML;
+    // The Pieces step's note, then the walkthrough's.
+    const notes = body.split('<p class="wp-source">').slice(1).map(text);
+    check(notes.length === 2 && notes.every((n) => n.startsWith(`${NOTE} ${at}`)),
+      `${key}: the Pieces step and the walkthrough both say where the clue is, with the Clue type open: ${text(body)}`);
+    const pieces = body.indexOf('<div class="wt-pieces">');
+    check(pieces > 0 && body.lastIndexOf('<p class="wp-source">') < pieces,
+      `${key}: the walkthrough says where the clue is before quoting it: ${text(body)}`);
+    check(text(body).includes("(one of the clues the preamble says are wrongly numbered)"), `${key}: the reason is worded for this preamble`);
+  });
+}
+
+process.exit(failures ? 1 : 0);
