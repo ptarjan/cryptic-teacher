@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -37,34 +38,28 @@
    "annotation": {
     "definitions": [
      {
-      "text": "climber",
-      "at": 19
+      "text": "a climber",
+      "at": 17
      }
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "for",
-       "at": 13,
-       "note": "the letters are traded in for something else, so they are rearranged to make the word that follows"
-      }
-     ],
      "parts": [
       {
        "words": "Slat. I. pin",
-       "at": 0
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "A climbing aid: a slat, an item, a pin, handed over for a mountaineer to use.",
-     "walkthrough": "There is no stronger signal than 'for': SLAT, I and PIN are exchanged for their rearrangement. Older puzzles often let a bare 'for' or punctuation do this job.",
-     "definitionFit": "An alpinist is a mountaineer, someone who climbs the high peaks of the Alps and similar ranges."
+     "surface": "Someone lists the bits of equipment a mountaineer needs.",
+     "walkthrough": "The stops make it look like a list of parts, but they only divide up the letters.",
+     "definitionFit": "This is a mountaineer, especially one who tackles high peaks."
     },
     "features": {
      "aptDefinition": false,
-     "misdirectedWord": "Slat"
+     "misdirectedWord": "pin"
     }
    }
   },
@@ -845,9 +840,50 @@
     "enumeration": "7"
    },
    "solution": "OKINAWA",
-   "annotationWithheld": {
-    "why": "Clue as printed, 'O the family just fails to get away (7)', has wordplay O + KIN + AWA(y) only and no clue word left to define the Japanese island",
-    "clue": "O the family just fails to get away"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "O",
+       "at": 0
+      },
+      {
+       "words": "the family",
+       "at": 2,
+       "gives": "KIN",
+       "note": "kin are one's relatives"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "just fails to get",
+         "at": 13,
+         "note": "just failing to get something means stopping a little short, so the end is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "away",
+         "at": 31
+        },
+        {
+         "gives": "Y"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Relatives are lamented because they narrowly miss their escape.",
+     "walkthrough": "Every word is wordplay, so nothing defines the answer, a Japanese island and the scene of a major battle in 1945."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "away"
+    }
    }
   },
   {
@@ -1231,9 +1267,30 @@
     "enumeration": "8"
    },
    "solution": "SYRINGES",
-   "annotationWithheld": {
-    "why": "Clue as printed, 'Grey sins (anag.) (8)', is an anagram with no defining word, and the puzzle has no preamble to define it",
-    "clue": "Grey sins (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "the usual short form of 'anagram', telling the solver to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Grey sins",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue gives only the letters and a label, with no definition; the answer is a set of instruments for injecting."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]

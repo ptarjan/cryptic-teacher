@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -86,9 +87,41 @@
     "enumeration": "8"
    },
    "solution": "PAMPERED",
-   "annotationWithheld": {
-    "why": "'Paid short including the current unit': PD (paid, short) around AMPERE gives PAMPERED, but no clue word is left to define spoilt or indulged",
-    "clue": "Paid short including the current unit"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "including",
+       "at": 11,
+       "note": "including means having something within, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Paid short",
+       "at": 0,
+       "gives": "PD",
+       "note": "PD is the short way of writing 'paid'"
+      },
+      {
+       "words": "the current unit",
+       "at": 21,
+       "gives": "AMPERE",
+       "note": "the ampere is the unit of electric current"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wages come up short even with the latest instalment counted.",
+     "walkthrough": "'Current' suggests the present time, but it is electrical. Every word is wordplay, so nothing defines the answer, which means spoilt or indulged."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "current"
+    }
    }
   },
   {
@@ -956,9 +989,50 @@
     "enumeration": "6"
    },
    "solution": "TRIPOD",
-   "annotationWithheld": {
-    "why": "'Do go back on tour.': TRIP (tour) plus DO reversed gives TRIPOD, but no word is left to define a three-legged stand",
-    "clue": "Do go back on tour."
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 11,
+       "note": "on places one piece next to another, here added after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tour",
+       "at": 14,
+       "gives": "TRIP",
+       "note": "a trip is a journey, as a tour is"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "go back",
+         "at": 3,
+         "note": "going back means travelling the other way, so the letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Do",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A performer is urged to take to the road again.",
+     "walkthrough": "'Do' looks like mere emphasis, but it supplies letters. No word defines the answer, a three-legged stand such as a camera uses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Do"
+    }
    }
   },
   {
@@ -983,28 +1057,23 @@
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "of",
-       "at": 8,
-       "note": "something made of other material is formed from it, so the letters are reworked into a new word"
-      }
-     ],
      "parts": [
       {
        "words": "A Degas",
-       "at": 0
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "A painting by Degas full of witty remarks.",
-     "walkthrough": "'of' signals that the letters of A DEGAS are rearranged; the painter is only letters.",
-     "definitionFit": "Old sayings and maxims are pithy remarks of the kind a wise person might crack."
+     "surface": "A joker is so good that they rank with a great French painter.",
+     "walkthrough": "A 'wise-crack' is normally a smart joke, but here it is taken literally as a wise saying.",
+     "definitionFit": "These are old proverbs, short sayings that carry traditional wisdom."
     },
     "features": {
-     "aptDefinition": false,
-     "misdirectedWord": "Degas"
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wise-cracks"
     }
    }
   },
