@@ -23578,6 +23578,10 @@ def _cut_judged(d, hit, verdict, puzzle, named=()):
             if again:
                 verdict = {**verdict, "relaid": sorted(again)}
                 cut = [c for c in cut if c not in again]
+        puzzle, doubted_ = suspect_relaid(d, hit, puzzle)  # SUSPECT_RELAY
+        if doubted_:
+            verdict = {**verdict, "suspectRelaid": doubted_}
+            cut = [c for c in cut if c not in doubted_]
         if cut:
             verdict = {**verdict, "cutClues": cut}
             if d is not None and hit and hit.get("number") is not None:
@@ -24535,6 +24539,119 @@ def _held_gone(whole, part, printed):
         elif w in printed:
             return False
     return True
+
+
+#: SUSPECT_RELAY (every paper, read-time, _cut_judged; no scan, solution or key reads it). A clue held for a word no print has
+#: ("palindromlc", "cer- tainly", "lct a chlld", a garbled copy of a line set beside the good one: "about to make s mstase make a
+#: mistake") is mostly printed whole in the page's cached lines: it is laid again from them as a cut clue is (relaid_text: both
+#: readers' lines settled one by one, the count the light's). The held words it may drop are OCR's own (suspect_relay_ok).
+SUSPECT_RELAY = True
+
+
+def _broken(word):
+    """Whether the hyphenated `word` is one word broken at a line's end with a letter misread: joined up it is a letter off a word
+    the corpus's clues print ("affect-ins": "affecting")."""
+    core = re.sub(r"^[^\w']+|[^\w']+$", "", word).lower()
+    if not re.fullmatch(r"[a-z]{3,}-[a-z]{1,4}", core):
+        return False
+    joined, uni = core.replace("-", ""), ocr_clues.clue_lm()[0]
+    return any(w in uni for i in range(len(joined) + 1) for c in "abcdefghijklmnopqrstuvwxyz"
+               for w in (joined[:i] + c + joined[i + 1:], joined[:i] + c + joined[i:]))
+
+
+def relay_band(readers, number, head):
+    """{squeezed words} every cached window prints inside the block of clue `number`'s chain (_relay_chain, both readers'): a line of
+    the clue the chain stepped over (a line boxed in two pieces) is printed there though it is no line of the chain."""
+    boxes = [v for w in readers[:2] for line in _relay_chain(w, number, head) or () for v in line]
+    if not boxes:
+        return set()
+    left, right = min(v[0] for v in boxes), max(v[2] for v in boxes)
+    top, foot = min(v[1] for v in boxes), max(v[3] for v in boxes)
+    return {_squeeze(t) for w in readers for _, found in w for ln in found
+            if top < (ln[1] + ln[3]) / 2 < foot and ln[0] < right and ln[2] > left for t in ln[4].split() if _squeeze(t)}
+
+
+def suspect_relay_ok(new, held, bad, printed, band=frozenset()):
+    """The clue to lay for the held clue `held`, whose words `bad` (suspect's tokens) OCR made up, given `new` (relaid_text's) and
+    `printed` (relay_printed's) and `band` (relay_band's), or None. Every word of `new` is one (no stray sign; a word `held` lacks is in the word list); a
+    held word that is not one of `bad` and that `new` has nowhere is one no reader prints in the clue's lines; a made-up word is
+    not simply left out between two words `new` keeps (the print has a word there: "its head lt raise" is not "its head raise");
+    and no known word of `new` stands against another known held word a letter off (_held_conflicts)."""
+    if not new or new == held or printed is None or suspect(new) or _relay_doubt(new, held) or _repeats(new, held):
+        return None
+    have = {_squeeze(w) for w in held.split()}
+    for w in new.split():
+        if not re.search(r"\w", w):
+            if not re.fullmatch(r"[-\u2010-\u2015&.,;:!?'\"\u2018\u2019\u201c\u201d()*]+", w):
+                return None  # "$" for the print's "t"
+        elif _squeeze(w) not in have and not re.search(r"\d", w) and (not _known(w) or _broken(w)):
+            return None
+    words = [w for w in held.split() if _squeeze(w)]
+    laid = [_squeeze(w) for w in new.split() if _squeeze(w)]
+    # a laid word the held clue lacks is no stub of a made-up one ("st Of" where "sto" stood, "gon" for "gone"; a made-up
+    # word taken apart, "in the" for "inthe", runs on in the held letters), and no two halves of one word ("accord ing")
+    stubs = [p for w in words if any(w == b or len(b) > 2 and b in w for b in bad) for p in map(_squeeze, re.split(r"[^\w']+", w)) if p]
+    uni = ocr_clues.clue_lm()[0]
+    run = "".join(map(_squeeze, held.split()))
+    if any(n not in have and any(p != n and p.startswith(n) for p in stubs) and not (i + 1 < len(laid) and n + laid[i + 1] in run)
+           for i, n in enumerate(laid)):
+        return None
+    if any((a not in have or b not in have) and uni.get(a + b, 0) > uni.get(b, 0) for a, b in zip(laid, laid[1:])):
+        return None
+    sound = [w for w in words if w not in bad and not any(len(b) > 2 and b in w for b in bad)]
+    for w in map(_squeeze, sound):
+        if (w in printed or w in band) and not any(w == n or len(w) > 2 and (n.endswith(w) or ocr_clues.within_one(w, n)) for n in laid):
+            return None
+    for tag, i1, i2, _, _ in SequenceMatcher(None, [_squeeze(w) for w in words], laid, autojunk=False).get_opcodes():
+        # a lone letter left out with nothing in its place is a word of the print misread ("to b important": "to be")
+        if tag == "delete" and any(re.fullmatch(r"[B-HJ-NP-Zb-hj-np-z]", w) for w in words[i1:i2]):
+            return None
+        # (a count misread in its bracket, "(b)", is no word of the print)
+        if tag == "delete" and i2 - i1 == 1 and words[i1] not in sound and re.search(r"[A-Za-z]", words[i1]) \
+                and not re.fullmatch(r"[(\uff08\[{][^\s]{0,3}[)\uff09\]}]?", words[i1]):
+            return None
+    kept = " ".join(sound)
+    # a held word a letter off the laid one stands against it whether or not a reader prints it: nothing here says which is the print
+    if _held_conflicts(new, kept):
+        return None
+    return _held_spelling(new, kept)
+
+
+def suspect_relaid(d, hit, puzzle):
+    """(puzzle, [the clues laid again]) by SUSPECT_RELAY: each clue of `puzzle` holding a suspect word, laid from the page's cached
+    lines where suspect_relay_ok takes them; set as relaid_clues sets a text."""
+    if not SUSPECT_RELAY or not isinstance(puzzle, dict) or d is None or not hit or hit.get("number") is None:
+        return puzzle, []
+    by = {entry_id(e): e for e in puzzle.get("entries") or ()}
+    readers, done = None, {}
+    for lid, e in by.items():
+        clue = e.get("clue")
+        if not isinstance(clue, dict):
+            continue
+        text = str(clue.get("text") or "")
+        flags = suspect(text, printed=clue.get("asPrinted") or ())
+        cells = sum((by.get(g) or {}).get("length") or 0 for g in (e.get("group") or [lid]) if g in by) or e.get("length")
+        if not flags or not cells:
+            continue
+        if readers is None:
+            readers = cached_readers(d, hit)
+        head = _squeeze(text)[:8]
+        new = relaid_text(readers, e["number"], head, cells) if len(readers) >= 2 else None
+        new = new and suspect_relay_ok(new, text, [t for t, _ in flags], relay_printed(readers, e["number"], head),
+                                       relay_band(readers, e["number"], head))
+        if not new:
+            continue
+        e2 = copy.deepcopy(e)
+        import definitions
+        try:
+            definitions.set_clue_text(e2, new, lid)
+        except (ValueError, KeyError, TypeError):
+            continue
+        e2["clue"].pop("asPrinted", None)  # the laid words hold no token the word list lacks (suspect_relay_ok)
+        done[lid] = e2
+    if not done:
+        return puzzle, []
+    return {**puzzle, "entries": [done.get(entry_id(e), e) for e in puzzle["entries"]]}, sorted(done)
 
 
 def relaid_clues(d, hit, puzzle, cut):
