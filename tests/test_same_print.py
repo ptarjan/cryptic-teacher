@@ -111,6 +111,16 @@ try:
     check("sparse: either order", puzzle_integrity.unread_reprint("times-99", "book-4"), True)
     check("sparse: both on disk are judged", puzzle_integrity.unread_reprint("book-4", "times-4"), False)
     check("sparse: two papers are judged on their clues", puzzle_integrity.unread_reprint("times-5", "telegraph-99"), False)
+    # Clues alike to the letter (DUPLICATE) are judged by the same rule as clues nearly alike (NEARDUP).
+    groups = puzzle_integrity.duplicate_groups
+    check("same clues: a book beside its paper", groups([["times-4", "book-4"], ["times-4"]]), [])
+    check("same clues: two papers", groups([["times-5", "telegraph-5"]]), [["telegraph-5", "times-5"]])
+    check("same clues: a third copy still counts", groups([["times-4", "book-4", "times-5"]]),
+          [["book-4", "times-4", "times-5"]])
+    hold(puzzle("times-6", {**full, 4: "OTHER"}))
+    check("same clues: a book answering differently", groups([["book-4", "times-6"]]), [["book-4", "times-6"]])
+    check("same clues, sparse: a paper not on disk", groups([["book-4", "times-99"]], True), [])
+    check("same clues, whole corpus: a paper not held", groups([["book-4", "times-99"]]), [["book-4", "times-99"]])
 finally:
     puzzle_paths.PUZZLE_DIR = real_dir
     fetch_puzzle._CLUE_INDEX = None

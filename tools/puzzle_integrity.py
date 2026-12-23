@@ -2822,6 +2822,17 @@ def one_puzzle(a, b):
     return reprints_agree(a, b) or held_book_yields(a, b) is not None
 
 
+def duplicate_groups(groups, cache_only=False):
+    """The groups of ids holding the same clues that are filing slips: some pair of the group is neither
+    a listed copy (known_copy) nor one_puzzle, the rule NEARDUP goes by, since a book whose clues match
+    its newspaper original to the letter is no worse than one matching nearly. With `cache_only`, a pair
+    whose file is not on disk (unread_reprint) is left to the whole-corpus run."""
+    def fine(a, b):
+        return known_copy(a, b) or one_puzzle(a, b) or (cache_only and unread_reprint(a, b))
+    return sorted(sorted(ids) for ids in groups if len(ids) > 1
+                  and not all(fine(a, b) for a, b in combinations(ids, 2)))
+
+
 def check_table_ids(held, flags):
     """A FILED finding for each puzzle PUBLISHED_WRONG or UNLINKED_IN_SOURCE
     forgives a finding of that is not among the filed ids `held`: a row written
@@ -2930,8 +2941,7 @@ def audit(files, paths, today, only=None, cache_only=False):
                                     "— one is another's copy filed under a wrong id"))
     # A group every pair of which clue_index lists as a known copy (a reprint,
     # a syndication) is the paper printing one puzzle twice, not a filing slip.
-    copies = sorted(sorted(ids) for ids in by_content.values() if len(ids) > 1
-                    and not all(known_copy(a, b) for a, b in combinations(ids, 2)))
+    copies = duplicate_groups(by_content.values(), cache_only)
     if only is not None:
         mine = {rows[p][0] for p in judged}
         names = re.compile(r"\b(?:" + "|".join(map(re.escape, sorted(mine))) + r")\b")
