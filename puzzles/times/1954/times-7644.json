@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -422,9 +423,48 @@
     "enumeration": "4"
    },
    "solution": "OTTO",
-   "annotationWithheld": {
-    "why": "Clue held as 'Turn to to follow (4)': the wordplay reverses TO and adds TO, but no clue word defines OTTO (the attar of roses), so the clue as held has no definition.",
-    "clue": "Turn to to follow"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follow",
+       "at": 11,
+       "note": "to follow is to come next, so one piece stands behind the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Turn",
+         "at": 0,
+         "note": "to turn something is to send it back the other way, so its letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "words": "to",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gives garbled directions about going round and coming after.",
+     "walkthrough": "Nothing in the clue defines the answer; the repeated 'to' looks like a slip but both are needed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "to"
+    }
    }
   },
   {
@@ -619,9 +659,41 @@
     "enumeration": "10"
    },
    "solution": "STARVELING",
-   "annotationWithheld": {
-    "why": "Clue held as 'Call it a day and divide the bird (10)': VE ('a day') inside STARLING ('the bird') gives the letters, but no word defines STARVELING, a half-starved creature, so the clue as held lacks a definition.",
-    "clue": "Call it a day and divide the bird"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "and divide",
+       "at": 14,
+       "note": "to divide something is to split it apart, so one piece goes in and separates the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the bird",
+       "at": 25,
+       "gives": "STARLING",
+       "note": "a starling is a common garden bird with glossy speckled feathers"
+      },
+      {
+       "words": "Call it a day",
+       "at": 0,
+       "gives": "VE",
+       "note": "VE can be called a day: VE Day, 8 May 1945, marked victory in Europe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People stop work and share out the roast fowl.",
+     "walkthrough": "'Call it a day' normally means to stop work; here it is taken literally. Nothing in the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Call"
+    }
    }
   },
   {
@@ -768,33 +840,23 @@
      {
       "text": "permission",
       "at": 26,
-      "note": "a noun in the singular where the answer is plural; sanction as a noun means approval or permission"
+      "note": "the clue has a singular noun although the answer is plural in form"
      }
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "in it",
-       "at": 11,
-       "note": "the letters are put into a new arrangement, as if mixed in together"
-      }
-     ],
      "parts": [
       {
-       "words": "Canons",
-       "at": 0
-      },
-      {
-       "words": "sit",
-       "at": 7
+       "words": "Canons sit",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "Churchmen sit in a place, but only with leave to do so.",
-     "walkthrough": "'in it' is a loose anagram signal of the older style; 'Canons sit' looks like clergy seated in a cathedral, but its letters only need rearranging.",
-     "definitionFit": "A sanction is formal approval or authorisation, which is permission given by an authority."
+     "surface": "Clergymen may take their seats only when allowed.",
+     "walkthrough": "Canons are cathedral clergy, and here they only supply letters.",
+     "definitionFit": "Official approvals or authorisations are forms of consent."
     },
     "features": {
      "aptDefinition": false,
@@ -824,24 +886,18 @@
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "for",
-       "at": 8,
-       "note": "here 'for' asks for the letters to be taken as standing in for a new word, rearranged"
-      }
-     ],
      "parts": [
       {
        "words": "Uncared",
-       "at": 0
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "Imprisonment in which nobody looks after the prisoner.",
-     "walkthrough": "'Uncared for' reads as neglected; the 'for' tells the solver to rearrange UNCARED.",
-     "definitionFit": "Durance is an old literary word for imprisonment, as in the phrase durance vile."
+     "surface": "A prisoner or a pupil is kept in and neglected.",
+     "walkthrough": "'Uncared for' reads as one phrase meaning neglected; cut it after the first word.",
+     "definitionFit": "An old word for imprisonment, surviving in a set phrase with 'vile'."
     },
     "features": {
      "aptDefinition": false,
@@ -950,9 +1006,37 @@
     ]
    },
    "solution": "HIGHSET",
-   "annotationWithheld": {
-    "why": "Clue held as 'What a sight he is, so disorganized (4,3)': 'sight he' rearranged gives HIGH SET, but no word defines it; the only reading has the whole clue as definition, which it is not.",
-    "clue": "What a sight he is, so disorganized"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "What a",
+       "at": 0,
+       "note": "an exclamation at a mess, which adds to the call for disorder"
+      },
+      {
+       "text": "is, so disorganized",
+       "at": 16,
+       "note": "something disorganized is out of its proper order, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sight he",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An onlooker is appalled by a man's untidy appearance.",
+     "walkthrough": "Nothing in the clue defines the answer; old Times puzzles sometimes gave the wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sight"
+    }
    }
   },
   {
