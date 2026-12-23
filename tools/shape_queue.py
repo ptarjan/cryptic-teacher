@@ -15,7 +15,9 @@ a tree for a listed clue that they still flag (findings()), so a run cannot
 re-file the old tree with new prose and call it done. A clue the run nulls keeps
 its old hint and its row, marked "tried", so it is not redone; pending() skips
 tried rows. A later write in the same run still settles it (done() looks at
-every listed row, tried or not).
+every listed row, tried or not). A tried row comes back when the annotate code
+changes (rearmed()), except one whose reason leaves the reading to the model
+(MAY_STAY, model_judges()): keeping the hint was the answer.
 
 A row a reader found no run can fix holds a "cause": the hint is right and a rule
 refuses it, or the format has no form for the clue. No run takes it, at any tries; a rule or
@@ -285,6 +287,18 @@ _sha_cache = {}
 #: 3898, 22608... all "nothing to change").
 REARM_SKIP = ("tools/clue_bag.py", "tools/puzzle_worker.sh")
 
+#: The ending of a reason that asks the model for a judgement no detector tests (trimmedLeaf, some
+#: wrongParse): a better parse if the clue offers one, else the hint stays. A script filing such a
+#: row ends its reason with this.
+MAY_STAY = "the present reading may stay if the clue offers nothing better"
+
+
+def model_judges(reason):
+    """True when `reason` is one class ending MAY_STAY: once a run has tried the row, the model's
+    answer is final, at any code version. A reason naming a second class still has that fault to redo."""
+    reason = model_reason(reason or "").rstrip(" .")
+    return reason.endswith(MAY_STAY) and len(reason_names(reason)) == 1
+
 
 def code_sha():
     """Short sha of the last commit touching annotate code (annotate_ledger.code_commit, less
@@ -324,7 +338,10 @@ def capped(row):
 def rearmed(row, sha=None):
     """True for a tried row the burn should take again: the annotate code changed since its last
     try (tried_code differs; rows tried before it was kept count as changed) and it is under
-    MAX_TRIES (capped). Past the cap it stays hidden; exhausted() lists it."""
+    MAX_TRIES (capped). Past the cap it stays hidden; exhausted() lists it. Never for a row the
+    model judges (model_judges): its one try settled it."""
+    if model_judges(row.get("reason")):
+        return False
     sha = sha or code_sha()
     tried = row.get("tried_code")
     return bool(sha) and not capped(row) and tried != sha and not _has(tried, sha)
@@ -374,8 +391,9 @@ def _save_has_cache():
 
 
 def exhausted():
-    """Row ids tried MAX_TRIES times and still flagged: the report of clues the model cannot fix."""
-    return [r["id"] for r in rows() if r.get("tried") and capped(r)]
+    """Row ids tried MAX_TRIES times and still flagged: the report of clues the model cannot fix.
+    Not a row the model judges (model_judges): its kept hint is an answer, not a failure."""
+    return [r["id"] for r in rows() if r.get("tried") and capped(r) and not model_judges(r.get("reason"))]
 
 
 _live_cache = {}
@@ -1349,7 +1367,7 @@ def mark_tried(pid):
     unchanged: the model looked at its flagged clues and kept them (11-03: 7 of 42 backfill runs in
     an hour, 6 on ddMissesWordplay), and with no _ann key for them done() never saw them, so the
     same rule queued the puzzle again and again. A tried row waits for the annotate code to change
-    (rearmed(), at most MAX_TRIES). Returns how many rows it marked."""
+    (rearmed(), at most MAX_TRIES; never for one the model judges). Returns how many rows it marked."""
     sha = code_sha()
     marked = 0
     with locked():

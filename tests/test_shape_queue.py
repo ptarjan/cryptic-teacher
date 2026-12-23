@@ -42,6 +42,14 @@ pre = {"tried": True, "tries": 3, "tried_code": "old", "reason": Q.PREAMBLE_FILE
 check("settle row at the cap, tried before the rule: re-armed", Q.rearmed(pre) and not Q.capped(pre))
 check("settle row at the cap, tried after the rule: capped", not Q.rearmed({**pre, "tried_code": "new"}))
 check("other reason at the cap stays capped", not Q.rearmed({**pre, "reason": "noIndicator: x"}))
+# A reason that leaves the reading to the model (MAY_STAY) is answered by one try: never re-armed.
+kept = {"tried": True, "tries": 1, "tried_code": "old",
+        "reason": f'trimmedLeaf: "gems"=AGATE: the plural is dropped; look for a parse that uses the exact word; {Q.MAY_STAY}'}
+check("a kept MAY_STAY row is not re-armed by new code", Q.model_judges(kept["reason"]) and not Q.rearmed(kept))
+check("... nor a legacy one with no tried_code", not Q.rearmed({"tried": True, "reason": kept["reason"]}))
+check("the same row without the wording still re-arms",
+      Q.rearmed({**kept, "reason": "trimmedLeaf: x; look for a parse that uses the exact word"}))
+check("... and one naming a second class too", Q.rearmed({**kept, "reason": "noIndicator: x; " + kept["reason"]}))
 Q._sha_cache.update(sha=None)
 
 # metaCoincidence is repaired in code (repairs.r_meta_coincidence): no row asks the model for it.
@@ -449,6 +457,33 @@ _files = Q.files
 Q.files = lambda: _files() + [Q.PATH / "gone-01.json"]
 check("a shard removed mid-read is skipped", [r["id"] for r in Q.rows()] == ["nw-2#1a"] and len(Q.stamp()) == 1)
 Q.files = _files
+Q.PATH = tmp / "shape_reannotate.json"
+
+# A MAY_STAY row through the queue: asked once while untried; once kept it is settled for every reader, and a
+# lapsed park record (the planner then blocks nothing) does not queue the puzzle with no pending clue.
+import prereset_plan as PP
+Q._sha_cache.update(sha="abc")
+Q.PATH = tmp / "maystay.json"
+_row = {"id": "ms-1#1a", "reason": kept["reason"]}
+_index = [{"id": "ms-1", "series": "cryptic", "date": "2020-01-01", "annotated": True, "hasSolutions": True}]
+_ms = {"id": "ms-1", "entries": [_ent(_charade())]}
+Q.PATH.write_text(Q.dump([_row]))
+check("an untried MAY_STAY row is pending", list(Q.pending()) == ["ms-1"])
+check("... and queues its puzzle", [r["id"] for r in PP.backlog(_index)] == ["ms-1"])
+check("a run that kept the hint marks it tried", Q.mark_tried("ms-1") == 1)
+check("then no clue is pending", Q.pending() == {} and Q.flagged(_ms) == {})
+check("a later run neither counts it again", Q.mark_tried("ms-1") == 0)
+check("the planner does not queue it, with nothing blocked", PP.backlog(_index) == [] and Q.puzzle_ids() == set())
+Q.PATH.write_text(Q.dump([{**_row, "tried": True, "tries": Q.MAX_TRIES, "tried_code": "old"}]))
+check("at the cap it is not reported as one the model cannot fix", Q.exhausted() == [])
+Q.PATH.write_text(Q.dump([{**_row, "reason": "noIndicator: x", "tried": True, "tries": Q.MAX_TRIES,
+                           "tried_code": "old"}]))
+check("... as another row is", Q.exhausted() == ["ms-1#1a"])
+Q.PATH.write_text(Q.dump([{**_row, "id": f"{puzzle['id']}#{Q.clue_key(a)}", "tried": True, "tries": 1,
+                           "tried_code": "old"}]))
+Q.done(puzzle, {aid})       # the tree the detectors passed above
+check("a run that rewrote the clue still prunes the row", Q.load_all() == [])
+Q._sha_cache.update(sha=None)
 Q.PATH = tmp / "shape_reannotate.json"
 
 print("FAILED" if fails else "shape queue: all pass")
