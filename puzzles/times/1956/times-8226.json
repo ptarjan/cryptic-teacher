@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -541,13 +542,52 @@
    },
    "length": 4,
    "clue": {
-    "text": "To us it's the 'end of them",
+    "text": "To us it's the end of them",
     "enumeration": "4"
    },
    "solution": "EMUS",
-   "annotationWithheld": {
-    "why": "Clue held and printed as 'To us it's the end of them': the wordplay gives EM (end of them) + US, but no word defines the birds, so the clue as printed has no definition.",
-    "clue": "To us it's the 'end of them"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "To",
+       "at": 0,
+       "note": "one piece is brought up to another and joined on to it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "it's the end of",
+         "at": 6,
+         "note": "the end of a word is its closing part, here more than a single letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "them",
+         "at": 22
+        }
+       ]
+      },
+      {
+       "words": "us",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Our side believes the other lot are finished.",
+     "walkthrough": "'The end of' takes the closing half of its word, not just one letter. Nothing defines the answer, some large flightless Australian birds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "end"
+    }
    }
   },
   {
@@ -766,10 +806,32 @@
     "enumeration": "8"
    },
    "solution": "GOSSAMER",
-   "annotationWithheld": {
-    "why": "Clue held and printed as 'Some rags are so flimsy': GOSSAMER is an anagram of SOME RAGS, but no word signals the anagram unless 'flimsy' does it and defines too, a word doing two jobs.",
-    "clue": "Some rags are so flimsy",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "so flimsy",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Some rags",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain old scraps of cloth are very thin.",
+     "walkthrough": "'Some' suggests a hidden word or a part of 'rags', but every letter of both words is needed.",
+     "definitionFit": "A fabric as fine as a cobweb is extremely light and delicate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Some"
+    }
    }
   },
   {
@@ -837,10 +899,33 @@
     "enumeration": "6"
    },
    "solution": "OILCAN",
-   "annotationWithheld": {
-    "why": "Clue held and printed as 'In coal is the means to avoid friction': OILCAN is an anagram of IN COAL, but no clue word signals the anagram, so the parse has no indicator.",
-    "clue": "In coal is the means to avoid friction",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the means to avoid friction",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "In coal",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Coal is said to contain the secret of keeping the peace.",
+     "walkthrough": "'Friction' sounds like a quarrel, perhaps with the miners; here it is the rubbing of machine parts.",
+     "definitionFit": "A mechanic squirts lubricant from it on to moving parts so that they do not rub."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "friction"
+    }
    }
   },
   {
@@ -922,9 +1007,34 @@
     "enumeration": "5"
    },
    "solution": "STUDY",
-   "annotationWithheld": {
-    "why": "Clue held and printed as 'It is 12, as it were': STUDY is an anagram of DUSTY, the last word of 12 across, but no word defines the answer except 'It', so the clue gives no definition.",
-    "clue": "It is 12, as it were"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "as it were",
+       "at": 10,
+       "note": "a phrase for 'in a manner of speaking', so the letters are not to be taken just as they stand"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It is 12",
+       "at": 0,
+       "gives": "DUSTY",
+       "note": "the answer to 12 across ends in these five letters, and its opening words deny them their present order"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is being equated with the number twelve, or midday.",
+     "walkthrough": "The 12 is another clue's answer, not a number: that phrase works as an instruction about its own last word. No word defines the answer, a room for reading."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "12"
+    }
    }
   },
   {

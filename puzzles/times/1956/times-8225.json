@@ -55,7 +55,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1398,10 +1399,34 @@
     "enumeration": "9"
    },
    "solution": "OSTRACISM",
-   "annotationWithheld": {
-    "why": "'Miss car to Coventry' (scan agrees): OSTRACISM is an anagram of 'Miss car to' defined by 'Coventry', but the setter printed no anagram indicator, and 'to' and 'Coventry' are fodder and definition, so no word can signal it",
-    "clue": "Miss car to Coventry",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coventry",
+      "at": 12,
+      "note": "the English city stands here for the state of being shunned, from the idiom 'send to Coventry'"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Miss car to",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller fails to get a lift to an English city.",
+     "walkthrough": "Coventry looks like the destination of the drive, but the British idiom 'send someone to Coventry' means refuse to speak to them.",
+     "definitionFit": "Being sent there, in the British idiom, means being shunned by everyone around you."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Coventry"
+    }
    }
   },
   {

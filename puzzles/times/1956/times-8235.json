@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -323,10 +324,32 @@
     "enumeration": "8"
    },
    "solution": "TERRIFIC",
-   "annotationWithheld": {
-    "why": "'Rift Eric, stupendous ! (8)': RIFTERIC rearranges to TERRIFIC, defined by 'stupendous', but no clue word signals the anagram.",
-    "clue": "Rift Eric, stupendous !",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stupendous",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Rift Eric",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tells Eric, with great excitement, about a tremendous split.",
+     "walkthrough": "Nothing in the clue tells you to rearrange: early Times setters often printed the jumbled letters and a definition, and nothing more.",
+     "definitionFit": "Both are words of high praise for something amazingly good or impressively large."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rift"
+    }
    }
   },
   {
@@ -953,9 +976,66 @@
     "enumeration": "6"
    },
    "solution": "ROOKED",
-   "annotationWithheld": {
-    "why": "'It isn't all the key that goes into the backdoor (6)': KE (most of KEY) inside ROOD (door reversed) gives ROOKED, but no clue word defines swindled.",
-    "clue": "It isn't all the key that goes into the backdoor"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "that goes into the",
+       "at": 21,
+       "note": "going into something means being placed within it, so one piece is held by another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 40,
+         "note": "back tells you to read in the opposite direction, from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "door",
+         "at": 44,
+         "note": "the plain word, taken from the second half of the clue's last word"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "It isn't all",
+         "at": 0,
+         "note": "not all of a thing is there, so part of the word is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the key",
+         "at": 13,
+         "gives": "KEY",
+         "note": "the plain word, before it is cut short"
+        },
+        {
+         "gives": "Y"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Only part of a key fits the lock at the rear of the house.",
+     "walkthrough": "The last word has to be split in two, its first half an instruction and its second half the material. No word defines the answer, which means swindled; the clue is wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "backdoor"
+    }
    }
   },
   {
@@ -1098,9 +1178,40 @@
     "enumeration": "6"
    },
    "solution": "DEEPEN",
-   "annotationWithheld": {
-    "why": "'Swan follows the river (6)' gives DEE + PEN for DEEPEN but no clue word defines the answer; the only reading uses every word as wordplay.",
-    "clue": "Swan follows the river"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follows",
+       "at": 5,
+       "note": "what follows comes later, so this fixes which piece is written second"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the river",
+       "at": 13,
+       "gives": "DEE",
+       "note": "the Dee is a river of Wales and Cheshire, and another runs through Aberdeen"
+      },
+      {
+       "words": "Swan",
+       "at": 0,
+       "gives": "PEN",
+       "note": "a pen is a female swan"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A large white bird glides along a waterway.",
+     "walkthrough": "Every word is used in the wordplay, so nothing defines the answer, a verb for making something go further down."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Swan"
+    }
    }
   },
   {

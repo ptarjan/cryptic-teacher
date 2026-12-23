@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1210,9 +1211,38 @@
     "enumeration": "4"
    },
    "solution": "EDDY",
-   "annotationWithheld": {
-    "why": "'Baseless lighthouse': Eddystone lighthouse less STONE (its base) gives EDDY, but no clue word defines the answer, a whirlpool",
-    "clue": "Baseless lighthouse"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Baseless",
+       "at": 0,
+       "note": "without a base, so the lower part of the word is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lighthouse",
+       "at": 9,
+       "gives": "EDDYSTONE",
+       "note": "the Eddystone is a famous lighthouse off Plymouth, on the south coast of England"
+      },
+      {
+       "gives": "STONE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has spread an unfounded story about a warning light at sea.",
+     "walkthrough": "'Baseless' suggests a false rumour, but here it is literal: in a down entry the foot of the word goes, and that foot is a building material. Nothing defines the answer, a small whirlpool."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Baseless"
+    }
    }
   },
   {
@@ -1228,10 +1258,33 @@
     "enumeration": "9"
    },
    "solution": "ELLIPSOID",
-   "annotationWithheld": {
-    "why": "'Solid pile near the Oval': SOLID PILE rearranged gives the answer and 'near the Oval' is the definition, but no clue word signals the anagram",
-    "clue": "Solid pile near the Oval",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "near the Oval",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Solid pile",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sturdy mansion stands close to a cricket ground in south London.",
+     "walkthrough": "The Oval is a London cricket ground, but its capital letter is a disguise: only the shape matters.",
+     "definitionFit": "A rounded solid like a squashed ball has an outline close to that egg-like shape."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Oval"
+    }
    }
   },
   {
