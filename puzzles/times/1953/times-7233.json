@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -266,9 +267,49 @@
     "enumeration": "8"
    },
    "solution": "OFTTIMES",
-   "annotationWithheld": {
-    "why": "Of one of the 12, half returned: every word is wordplay (OF + TT + rev(SEMI)) and no word defines the answer",
-    "clue": "Of one of the 12, half returned"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Of",
+       "at": 0
+      },
+      {
+       "words": "one of the 12",
+       "at": 3,
+       "gives": "TT",
+       "note": "12 points to the answer at 12 across, people who drink no alcohol; TT is the abbreviation for one such person"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 23,
+         "note": "returned means sent back the way it came, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "half",
+         "at": 18,
+         "gives": "SEMI",
+         "note": "semi- is a prefix meaning half"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Out of a dozen people, six have come back.",
+     "walkthrough": "'The 12' looks like a dozen, perhaps the apostles, but it is a cross-reference. No word defines the answer, an old form of 'frequently'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "12"
+    }
    }
   },
   {
@@ -468,9 +509,31 @@
     "enumeration": "12"
    },
    "solution": "TEETOTALLERS",
-   "annotationWithheld": {
-    "why": "Tell AE to rest (anag.): the anagram of TELLAETOREST is sound, but no word defines the answer",
-    "clue": "Tell AE to rest (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 17,
+       "note": "anag. is short for anagram, a plain instruction to rearrange the letters given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tell AE to rest",
+       "at": 0,
+       "note": "these are the letters to rearrange, taken just as printed"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a bare anagram with no definition, a form The Times still printed at this date."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -895,29 +958,22 @@
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "for",
-       "at": 7,
-       "note": "'for' here means in place of, so these letters stand in, rearranged"
-      }
-     ],
      "parts": [
       {
        "words": "parents",
        "at": 11,
-       "note": "taken as written"
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "Traps set for mothers and fathers.",
-     "walkthrough": "'For' looks like a link (snares meant for parents) but it signals that PARENTS is rearranged.",
-     "definitionFit": "To snare is to catch in a trap, so a verb meaning catches by trickery fits."
+     "surface": "Somebody has set traps to catch mothers and fathers.",
+     "walkthrough": "'Snares' looks like a plural noun, but it is a verb here.",
+     "definitionFit": "To snare someone is to catch them in a trap, so one verb replaces the other."
     },
     "features": {
      "aptDefinition": false,
-     "misdirectedWord": "for"
+     "misdirectedWord": "Snares"
     }
    }
   },
