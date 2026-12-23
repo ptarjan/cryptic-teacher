@@ -22,6 +22,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 from pathlib import Path
 
@@ -105,6 +106,13 @@ class Archive:
         if far:
             subprocess.run(["tar", "-xf", str(self.tar.resolve()), "-C", str(puzzle_paths.PUZZLE_DIR.parent), "-T", "-"],
                            input="\n".join(far), text=True, check=True)
+
+    def write_held(self, ids):
+        """write(), of the held pages of `ids` alone and eight at a time: each waits for a disk that is still taking the
+        checkout, 7 ms a page, and one after the other the glossary's 1,700 took 14 s."""
+        with ThreadPoolExecutor(8) as pool:
+            for _ in pool.map(lambda pid: self.write([pid]), [pid for pid in ids if pid in self.held]):
+                pass
 
     def scratch(self, pid):
         """A copy of a held page outside the tree, this process's one such file, for a reader that will write the

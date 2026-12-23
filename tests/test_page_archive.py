@@ -42,6 +42,9 @@ with tempfile.TemporaryDirectory() as tmp:
     copy = old.scratch("cryptic-0")
     assert copy.read_bytes() == PAGES["cryptic-0"] and root not in copy.parents and not on_disk()
     assert old.scratch("cryptic-3") is None and old.scratch("cryptic-9") is None
+    # Held pages alone, side by side: one not held is no reason for a second pass.
+    old.write_held(["cryptic-0", "cryptic-3", "cryptic-9"])
+    assert on_disk() == {"cryptic-0": PAGES["cryptic-0"]}, sorted(on_disk())
     # One handed over as it passed, one fetched by a second pass, one that is not archived.
     old.write(["cryptic-0", "cryptic-3", "cryptic-9"])
     assert on_disk() == {pid: PAGES[pid] for pid in ("cryptic-0", "cryptic-3")}, sorted(on_disk())

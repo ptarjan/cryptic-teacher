@@ -3837,6 +3837,10 @@ def outputs(check=False, first=False, limit=None, first_ids=None):
         linked = linked_before()
         archive = page_archive.opened(os.environ[PAGE_ARCHIVE], [*(stub["id"] for stub in stubs[:limit + 500]), *linked])
         took("the archive of the stored pages", started)
+        if archive and linked:
+            # Of those, not the pages this build may render: its workers write them. All are there before they begin.
+            mine = {stub["id"] for stub in stubs[:limit + 500]}
+            ahead = parallel.aside(archive.write_held, [i for i in linked if i not in mine])
     if os.environ.get(LOAD_WAIT):
         wait_for(LOAD_WAIT)
         took("the wait to load the store", started)
@@ -3927,6 +3931,9 @@ def outputs(check=False, first=False, limit=None, first_ids=None):
         stored = {}
     _PAGES, _ARCHIVE = (solved, neighbours, meta, check, fp, stored), archive
     keep, reused, why = {}, 0, collections.Counter()
+    if ahead and linked:
+        ahead()
+        took("the wait for the pages an earlier glossary linked", started)
     if first:
         if archive and not none_can:
             archive.write_all()   # reuse_page() opens each page it asks about
@@ -3944,7 +3951,7 @@ def outputs(check=False, first=False, limit=None, first_ids=None):
         results = [got[j] for j in range(len(solved))]
     else:
         results = parallel.pmap(puzzle_page_job, range(len(solved)))
-    if ahead:
+    if ahead and not linked:
         ahead()
         took("the wait for the pages the glossary links", started)
     # The pages made of what the puzzle pages hold: that is gathered in their own processes, beside this one's walk.
