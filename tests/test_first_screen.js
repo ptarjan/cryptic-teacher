@@ -4,9 +4,11 @@
    intro, start from it, type to dismiss the line). Not a second pass of the
    corpus: one fixed puzzle, two boots. */
 "use strict";
+const ID = "cryptic-30066";
+// An index of that puzzle where there is none (the fast tier): one of the 700 others checked out there was 16 CPU s.
+require("../tools/reindex.js").scoped([ID]);
 const { boot } = require("../tools/fake_dom.js");
 
-const ID = "cryptic-30066";
 let failures = 0;
 const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; };
 const errors = [];

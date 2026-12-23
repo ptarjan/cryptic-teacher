@@ -857,8 +857,9 @@ jobs:
             .git/refs/ct
           key: git-lite-${{ github.sha }}
           restore-keys: git-lite-
-      - name: Check out all but the puzzles
-        id: tree
+      # fast-tests.yml's checkout in two steps, as the other jobs' is above: the row store, which the build waits for, is
+      # on its way while the files are written.
+      - name: Fetch the commit
         continue-on-error: true
         shell: bash
         env:
@@ -885,18 +886,15 @@ jobs:
           done
           git update-ref refs/ct/base refs/remotes/origin/master
           git sparse-checkout set --no-cone '/*' '!/puzzles/'
-          git -c checkout.workers=0 checkout -q --force -B master refs/remotes/origin/master
-          echo "git store: $(du -sm .git/objects | cut -f1)MB; $(git ls-files | wc -l) files in the commit"
-          echo "hour=$(date -u +%Y%m%d%H)" >> "$GITHUB_OUTPUT"
+          git checkout -q refs/remotes/origin/master -- .github tools/cache_bg.sh tools/bg_job.sh tools/cache_tar.sh
       - uses: ./.github/actions/cache-env
         continue-on-error: true
-      - name: Start the cache restores and the puzzles' fetcher
+      - name: Start the cache restores
         continue-on-error: true
         shell: bash
         env:
           SHA: ${{ github.sha }}
           LIGHT: *light
-          TOKEN: ${{ github.token }}
         run: |
           restore() { CB_KEY="$2-$SHA" CB_RESTORE_KEYS="$2-" CB_PATH="$3" bash tools/cache_bg.sh bg restore "$1"; }
           restore rows row-cache $'.git/ct-rows.sqlite*\n~/.cache/cryptic-teacher/code_reach'
@@ -910,9 +908,22 @@ jobs:
             done'
           CB_KEY="$LIGHT" CB_PATH='~/light-index.tar' bash tools/bg_job.sh start light-index \
             bash -c 'until [ -e ~/light-index.tar ]; do sleep 0.1; done; bash tools/cache_bg.sh run save light'
+          echo "ACTIONS_RUNTIME_TOKEN=" >> "$GITHUB_ENV"
+      - name: Check out all but the puzzles, and start the puzzles' fetcher
+        continue-on-error: true
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          (
+            GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "${TOKEN:-}" | base64 -w0)"
+            export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.extraheader GIT_CONFIG_VALUE_0
+            git -c checkout.workers=0 checkout -q --force -B master refs/remotes/origin/master
+          )
+          echo "git store: $(du -sm .git/objects | cut -f1)MB; $(git ls-files | wc -l) files in the commit"
           mkdir -p "$RUNNER_TEMP/ask"
           bash tools/bg_job.sh start light-puzzles timeout 1200 bash tools/light_puzzles.sh "$RUNNER_TEMP/ask"
-          echo "ACTIONS_RUNTIME_TOKEN=" >> "$GITHUB_ENV"
       - uses: ./.github/actions/setup
         continue-on-error: true
         with:

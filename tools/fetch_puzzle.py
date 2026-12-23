@@ -4054,9 +4054,6 @@ def _reindex():
         except row_cache.TooManyMisses as err:
             raise SystemExit(f"refusing a local full scan: {err}.\n{FULL_SCAN_ADVICE}")
     _phase("rows")
-    ratings, snitch = scored() if scored else _scores(scoped=bool(only))
-    _phase("difficulty, or the wait for it")
-
     big = puzzle_tags.big_grids([(row["id"], row["series"], row.pop("area")) for row in puzzles])
     import renamed_ids
     reprints = reprint_rows(puzzles, renamed_ids.read())
@@ -4067,10 +4064,7 @@ def _reindex():
         stamp_annotated(puzzles, _deployed_index())
     joy = enjoyment.ratings()
     for row in puzzles:
-        rating = ratings.get(row["id"])
-        # Absent for puzzles with too little to go on — an unrated puzzle
-        # shows no badge rather than a made-up one.
-        row["difficulty"] = rating and _badge(rating)
+        row["difficulty"] = None   # its place in the row; what it is comes below
         # What solvers said of it; no key where they said too little.
         if row["id"] in joy:
             row["joy"] = joy[row["id"]]
@@ -4095,6 +4089,15 @@ def _reindex():
     # nothing.
     unlisted = [dict(p, unlisted=True) for p in puzzles if series_meta.unlisted(p["series"])]
     puzzles = [p for p in puzzles if not series_meta.unlisted(p["series"])]
+    _phase("tags, reprints, order")
+    # Asked for only here: they are made beside all of the above, and end after it.
+    ratings, snitch = scored() if scored else _scores(scoped=bool(only))
+    for row in puzzles + unlisted:
+        rating = ratings.get(row["id"])
+        # Absent for puzzles with too little to go on — an unrated puzzle
+        # shows no badge rather than a made-up one.
+        row["difficulty"] = rating and _badge(rating)
+    _phase("difficulty, or the wait for it")
     # A reprint series is listed by its `reprints` rows alone, and is a paper
     # in the picker all the same.
     papers = {s: series_meta.publisher(s)
@@ -4136,7 +4139,7 @@ def _reindex():
              "unlisted": unlisted}
     if not only:
         index["build"] = index_build()
-    _phase("tags, reprints, order")
+    _phase("the tables beside the rows")
     beside = [parallel.aside(_beside, named, index) for named in os.environ.get(INDEX_BESIDE, "").split()]
     write_index(index)
     for wait in beside:

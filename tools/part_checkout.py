@@ -146,6 +146,9 @@ def puzzles(scripts):
     hold.mkdir()   # there already: this is no fresh checkout
     began = time.monotonic()
     git("update-index", "-z", "--no-skip-worktree", "--stdin", stdin=nul(have))
+    # Every folder before the two that fill them start: git takes one made since it looked for a file in its way, and stops.
+    for folder in {os.path.dirname(name) for name in names}:
+        os.makedirs(folder, exist_ok=True)
     with concurrent.futures.ThreadPoolExecutor(1) as beside:
         writing = beside.submit(write_out, have)
         folders = name_only(rest, hold)
@@ -164,7 +167,6 @@ def name_only(rest, hold):
     for name in rest:
         folders[os.path.dirname(name)].append(name)
     for folder, inside in folders.items():
-        os.makedirs(folder, exist_ok=True)
         one = hold / folder.replace("/", ",")
         one.write_text(f"NOT CHECKED OUT: this shard has only the puzzles {TABLE} names; {folder} is not all here\n", encoding="utf-8")
         one.chmod(0o444)

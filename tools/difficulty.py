@@ -747,9 +747,10 @@ def history():
     return history_of(difficulty_rows())
 
 
-def history_of(rows):
+def history_of(rows, wanted=None):
     """{puzzle id: {"answer_novelty", "pairing_novelty"}}, each counted over
-    every puzzle of every series dated strictly before that one.
+    every puzzle of every series dated strictly before that one; for the ids
+    `wanted` alone when it is given, counted over all the same.
 
     answer_novelty   Mean over the answers of -ln((n + 1) / (N + 1)), where n
                      of the N earlier puzzles hold that answer: the log share
@@ -774,19 +775,22 @@ def history_of(rows):
     rows = sorted((r[0] for r in rows if r[0]), key=lambda r: r[0])
     # Neither count reads the other's, so each has a process: together they were 5 s the index build waited for.
     pairing = parallel.aside(_novelty, [(day, pid, pairs) for day, pid, _, pairs in rows if pairs],
-                             lambda n, N: -math.log1p(n * PAIRING_SCALE / N))
-    answer = _novelty([(day, pid, sols) for day, pid, sols, _ in rows], lambda n, N: -math.log((n + 1) / (N + 1)))
+                             lambda n, N: -math.log1p(n * PAIRING_SCALE / N), wanted)
+    answer = _novelty([(day, pid, sols) for day, pid, sols, _ in rows], lambda n, N: -math.log((n + 1) / (N + 1)), wanted)
     pairing = pairing()
-    return {pid: {"answer_novelty": answer[pid], "pairing_novelty": pairing.get(pid)} for _, pid, *_ in rows}
+    return {pid: {"answer_novelty": told, "pairing_novelty": pairing.get(pid)} for pid, told in answer.items()}
 
 
-def _novelty(rows, term):
+def _novelty(rows, term, wanted=None):
     """{puzzle id: mean over its keys of term(n, N)}, of (day, puzzle id, keys) rows in day order: n of the N rows of
-    earlier days hold the key. None for a row with no keys, or fewer than HISTORY_FLOOR rows before its day."""
+    earlier days hold the key. None for a row with no keys, or fewer than HISTORY_FLOOR rows before its day. `wanted`:
+    of these ids only, the others being counted and not asked about."""
     seen, before, out = {}, 0, {}
     for _, day in itertools.groupby(rows, key=lambda r: r[0]):
         day = list(day)
         for _, pid, keys in day:
+            if wanted is not None and pid not in wanted:
+                continue
             # fsum: the same whatever order the sets give, so two builds of one corpus rate alike to the last bit.
             out[pid] = math.fsum(term(seen.get(k, 0), before) for k in keys) / len(keys) \
                 if keys and before >= HISTORY_FLOOR else None
@@ -1071,7 +1075,9 @@ def all_scores(base=None):
     once and handed to history_of(), so the pass is not run twice."""
     base = load_baseline() if base is None else base
     rows = difficulty_rows()
-    fam, comments, cm = history_of(rows), load_comments(), base.get("comment_blend") or {}
+    # rate() gives no puzzle without a device a rating, whatever its history.
+    fam = history_of(rows, {pid for _, (pid, _, parts) in rows if parts and parts["device"] is not None})
+    comments, cm = load_comments(), base.get("comment_blend") or {}
     # Keyed by ID, not number: two papers can reach the same number and the
     # caller would then get whichever was scored last.
     out = {}

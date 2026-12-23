@@ -142,9 +142,20 @@ keep, save, tree = steps["Restore the light git store"], steps["Save the light g
 if keep["with"]["path"] != save["with"]["path"]:
     sys.exit("test_ci_checkout: the light git store is restored and saved with different paths, so it is never found")
 mine = yaml.safe_load(open(".github/workflows/tests.yml"))["jobs"]["tests-passed"]["steps"]
-for step in (keep, tree):   # tests.yml builds its early index on the same checkout
-    if [{k: v for k, v in s.items() if k != "continue-on-error"} for s in mine if s.get("name") == step["name"]] != [step]:
-        sys.exit(f"test_ci_checkout: tests.yml's {step['name']!r} is not fast-tests.yml's")
+# tests.yml builds its early index on the same checkout, in two steps: the restores start between them.
+if [{k: v for k, v in s.items() if k != "continue-on-error"} for s in mine if s.get("name") == keep["name"]] != [keep]:
+    sys.exit(f"test_ci_checkout: tests.yml's {keep['name']!r} is not fast-tests.yml's")
+named = {s.get("name"): s["run"] for s in mine if "run" in s}
+fetch, rest = named["Fetch the commit"], named["Check out all but the puzzles, and start the puzzles' fetcher"]
+whole, early = tree["run"].partition("git -c checkout.workers=0 checkout ")[0], fetch.splitlines()[-1]
+if fetch != whole + early + "\n" or not early.startswith("git checkout -q refs/remotes/origin/master -- "):
+    sys.exit("test_ci_checkout: tests-passed does not fetch as fast-tests.yml's checkout does, then take the restores' files out")
+if not set(early.split(" -- ")[1].split()) <= set(open(f"{sys.argv[1]}/early").read().split()):
+    sys.exit("test_ci_checkout: tests-passed takes out files the other jobs do not")
+out, fetcher, _ = rest.partition('mkdir -p "$RUNNER_TEMP/ask"\n')
+if not fetcher:
+    sys.exit("test_ci_checkout: tests-passed starts the puzzles' fetcher before its checkout is done")
+open(f"{sys.argv[1]}/light-split.sh", "w").write(fetch + out)
 open(f"{sys.argv[1]}/light.sh", "w").write(tree["run"])
 open(f"{sys.argv[1]}/light-paths", "w").write(keep["with"]["path"])
 EOF
@@ -158,26 +169,31 @@ c=$(git -C "$tmp/origin" rev-parse HEAD)
 echo again >> "$tmp/origin/f1"; echo "puzzle 1, mended" > "$tmp/origin/puzzles/x/2000/x-1.json"
 g -C "$tmp/origin" commit -qam "one of each"
 d=$(git -C "$tmp/origin" rev-parse HEAD)
-light() {  # light <dir> <sha>
+light() {  # light <dir> <sha> [light|light-split]
   (cd "$1" && GITHUB_SERVER_URL="file://$tmp" GITHUB_REPOSITORY=origin GITHUB_SHA="$2" TOKEN= GITHUB_OUTPUT="$tmp/light.out" \
-     bash -e "$tmp/light.sh" > "$tmp/light.log" 2>&1) || { cat "$tmp/light.log"; echo "test_ci_checkout: the light checkout failed in $1"; exit 1; }
+     bash -e "$tmp/${3:-light}.sh" > "$tmp/light.log" 2>&1) || { cat "$tmp/light.log"; echo "test_ci_checkout: the light checkout failed in $1"; exit 1; }
   [ "$(git -C "$1" rev-parse HEAD)" = "$2" ] || { echo "test_ci_checkout: $1 is not at $2"; exit 1; }
   [ ! -e "$1/puzzles" ] || { echo "test_ci_checkout: the light checkout holds puzzles"; exit 1; }
   [ -z "$(git -C "$1" status --porcelain)" ] || { echo "test_ci_checkout: the light checkout is dirty"; exit 1; }
   [ "$(git -C "$1" ls-files puzzles | wc -l)" = 3 ] || { echo "test_ci_checkout: the light checkout's git does not know the puzzles"; exit 1; }
 }
-mkdir "$tmp/light1" "$tmp/light2"
+mkdir "$tmp/light1" "$tmp/light2" "$tmp/light3"
 git -C "$tmp/origin" checkout -q "$c"
 light "$tmp/light1" "$c"
 git -C "$tmp/origin" checkout -q master
 while read -r p; do
   [ -n "$p" ] && [ -e "$tmp/light1/$p" ] || continue
-  mkdir -p "$tmp/light2/$(dirname "$p")"
-  cp -r "$tmp/light1/$p" "$tmp/light2/$p"
+  for to in light2 light3; do
+    mkdir -p "$tmp/$to/$(dirname "$p")"
+    cp -r "$tmp/light1/$p" "$tmp/$to/$p"
+  done
 done < "$tmp/light-paths"
 before=$(objects "$tmp/light1")   # the restored store is a copy of it
 light "$tmp/light2" "$d"
-diff -rq --exclude=.git --exclude=puzzles "$tmp/origin" "$tmp/light2" > /dev/null || { echo "test_ci_checkout: the light tree differs from the commit"; exit 1; }
+light "$tmp/light3" "$d" light-split
+for to in light2 light3; do
+  diff -rq --exclude=.git --exclude=puzzles "$tmp/origin" "$tmp/$to" > /dev/null || { echo "test_ci_checkout: the light tree differs from the commit in $to"; exit 1; }
+done
 added=$(( $(objects "$tmp/light2") - before ))
 # The commit, its four trees and the two changed blobs: 7. All of it is ~200.
 [ "$added" -le 9 ] || { echo "test_ci_checkout: the warm light fetch took $added objects, not just the change"; exit 1; }

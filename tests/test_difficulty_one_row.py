@@ -99,7 +99,7 @@ def fake_map(name, fn, paths, **kw):
 
 D.row_cache.cached_map = fake_map
 real_history_of = D.history_of
-D.history_of = lambda r: given.append(list(r)) or real_history_of(r)
+D.history_of = lambda r, wanted=None: given.append(list(r)) or real_history_of(r, wanted)
 D.load_baseline = lambda: {}
 D.load_comments = lambda: {}
 D.rate = lambda raw, bars, base: {"index": 1.0, "band": "b", "basis": []}
