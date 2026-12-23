@@ -182,6 +182,8 @@ const { BACKLOG, CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, a
       // The Pieces step's line for the piece held back for the Solution
       // (app-paint.js): "Last piece" reads as PIECE on any clue.
       "Last piece: that's the Solution.",
+      // The lead of the type line (app-teach.js), a plain template: "Mechanism" is not a leak of CHAN.
+      "Mechanism",
       // The blog badge's provisional note (blogHintsBadge in app.js).
       "ours to come",
       ...[...appSrc.slice(appSrc.indexOf("const DEVICE_RULES = {"), appSrc.indexOf("const SELECT_OPS"))
