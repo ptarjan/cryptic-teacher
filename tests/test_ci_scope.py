@@ -189,9 +189,41 @@ class Wiring(unittest.TestCase):
         for wait in (jobs(None, "in_progress"), jobs(None, "queued"), jobs()[:-1], None):
             self.assertEqual(verdict(wait, jobs()), (0, 2))
             self.assertEqual(verdict(wait, wait, jobs("failure")), (1, 3))
+        # A job whose checks have all passed and that has only its saves to make is green, and is not waited for; one that
+        # has ended is what GitHub says it is, whatever its steps were.
+        def saving(conclusion, step="Checks passed", **more):
+            return [{**j, "steps": [{"name": step, "conclusion": conclusion}]} for j in jobs(**more)[-1:]]
+        busy = {"last": None, "status": "in_progress"}
+        self.assertEqual(verdict(jobs()[:-1] + saving("success", **busy)), (0, 1))
+        for wait in (saving(None, **busy), saving("skipped", **busy), saving("success", "Run the smoke test", **busy)):
+            self.assertEqual(verdict(jobs()[:-1] + wait, jobs("failure")), (1, 2))
+        self.assertEqual(verdict(jobs()[:-1] + saving("success", last="failure")), (1, 1))
         # A job run again counts by its newest attempt.
         self.assertEqual(verdict(jobs("failure") + jobs(attempt=2)[-1:]), (0, 1))
         self.assertEqual(verdict(jobs() + jobs("failure", attempt=2)[-1:]), (1, 1))
+
+    def test_nothing_but_saves_comes_after_checks_passed(self):
+        # The verdict takes the step for the job's own: it runs only when all before it succeeded, and what follows checks nothing.
+        import yaml
+        jobs = {}
+        for name in self.VERDICTS:
+            jobs.update(yaml.safe_load((ROOT / ".github/workflows" / name).read_text(encoding="utf-8"))["jobs"])
+        marked = {}
+        for name, job in jobs.items():
+            names = [s.get("name") for s in job["steps"]]
+            if "Checks passed" in names:
+                self.assertEqual(names.count("Checks passed"), 1, name)
+                marked[name] = names.index("Checks passed")
+        self.assertEqual(set(marked), {"smoke", "pages", "test", "fast"})
+        for name, at in marked.items():
+            steps = jobs[name]["steps"]
+            self.assertEqual(set(steps[at]), {"name", "shell", "run"}, name)
+            for step in steps[:at]:
+                if step.get("id") != "stream":
+                    self.assertNotIn("continue-on-error", step, name)
+            for step in steps[at + 1:]:
+                self.assertTrue(step.get("name") == "Say what this shard has to save"
+                                or step["uses"].startswith(("actions/cache/save@", "actions/upload-artifact@")), (name, step))
 
     def test_the_verdict_jobs_run_the_last_two_fast_shards(self):
         # Each runs a share of the scripts, so the shards they name must be the two the matrix leaves out.

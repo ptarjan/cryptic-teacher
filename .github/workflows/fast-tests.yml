@@ -213,6 +213,9 @@ jobs:
           else
             python3 tools/run_scripts.py --jobs 8 < "$RUNNER_TEMP/mine"
           fi
+      - name: Checks passed
+        shell: bash
+        run: 'true'   # as tests.yml's
       - &light-made
         name: Say what this shard has to save
         id: made
@@ -287,9 +290,13 @@ jobs:
           JOBS: 3   # all but this one, a matrix's each (tests/test_ci_scope.py counts them)
         run: |
           # "<status> <conclusion> <name>" of each job, its newest attempt. GitHub not answering is asked again.
+          # A job whose step `Checks passed` has run is green already: it runs only when every step before it succeeded, and
+          # after it come only cache saves, 3 to 5 s of them.
           ask() {
             gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?filter=all&per_page=100" --jq \
-              '[.jobs[] | select(.name != env.ME)] | group_by(.name)[] | max_by(.run_attempt) | "\(.status) \(.conclusion) \(.name)"'
+              '[.jobs[] | select(.name != env.ME)] | group_by(.name)[] | max_by(.run_attempt)
+               | if .status != "completed" and any(.steps[]?; .name == "Checks passed" and .conclusion == "success")
+                 then "completed success \(.name)" else "\(.status) \(.conclusion) \(.name)" end'
           }
           for ((n = 0; ; n++)); do
             if list=$(ask) && [ "$(grep -c '^completed ' <<< "$list")" -ge "$JOBS" ]; then break; fi

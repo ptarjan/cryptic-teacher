@@ -32,7 +32,10 @@ fi
 script=$(realpath "$1")
 envfile=$(mktemp)
 export -p | grep -v '^declare -[a-z]*r' > "$envfile"
+# A test that has a process killed by a signal (tests/test_push_silent_fail.sh, a git that dies of SIGBUS twelve times) had
+# the image's crash reporter write each one up in the background: 30 to 40 CPU seconds, out of the scripts beside it.
 exec sudo -E unshare --net -- sh -c '
   ip link set lo up
+  sysctl -qw "kernel.core_pattern=|/bin/false" || true
   exec setpriv --reuid="$1" --regid="$2" --init-groups env PATH="$3" bash "$4" --inside "$5" "$6"
 ' sh "$(id -u)" "$(id -g)" "$PATH" "$(realpath "$0")" "$envfile" "$script"
