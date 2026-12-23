@@ -48155,7 +48155,8 @@ def keep_held_clues(puzzle, old):
     lost = {i for ids in duplicated_clues(old["entries"], times=(old.get("source") or {}).get("publisher") == "Times")
             for i in ids} | strayed(old, spaces=False) | set(faults(old))
     lost |= set(twice_given(old, puzzle))  # TWICE_GIVEN: the wrong light of a held read_twice pair takes the reread's clue
-    lost -= named_lights(old)  # a light a source_clue_wrong row names keeps its held words (named_lights)
+    named = named_lights(old)
+    lost -= named  # a light a source_clue_wrong row names keeps its held words (named_lights)
     was = {entry_id(e): e for e in old["entries"]}
     kept = []
     publisher = (old.get("source") or {}).get("publisher")
@@ -48173,6 +48174,13 @@ def keep_held_clues(puzzle, old):
                 e["clue"] = held  # BLANK_FOREIGN_COUNT: a blank clue is not filled with a line whose printed count is another light's
                 kept.append(lid)
                 continue
+        if lid in named and (held.get("text") or "").strip():
+            # NAMED_KEPT: a correction read off the page: no reading, whatever it gains or moves, lays other words or another count over it.
+            e["clue"] = held
+            if h.get("annotation"):
+                e["annotation"] = h["annotation"]
+            kept.append(lid)
+            continue
         if h is None or lid in lost or not (held.get("text") or "").strip() or ocr_clues.bled(held["text"]):
             continue
         if linked_head_mended(h, e, was):

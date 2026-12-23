@@ -187,8 +187,17 @@ fixed = fa.corrected_clues(copy.deepcopy(PAIR["reread"]), copy.deepcopy(PAIR["he
 check("940: 8 down is its own", "City famed for its good temper.", fixed.get("8-down"))
 check("940: 18 down is the reread's whole", "London lawbreakers used to foregather in this district of Europe.", fixed.get("18-down"))
 check("940: 2 down keeps the 'hidden' only its held clue has", None, fixed.get("2-down"))
-check("940: 3 down, read short, stays held", None, fixed.get("3-down"))
+# The page prints 3 down as "Sent free." alone; the held "nation" is the end of 13 down's "illumi-nation" (NEIGHBOUR_TAIL).
+check("940: 3 down drops the end of 13 down's broken word", "Sent free", fixed.get("3-down"))
 check("940: 5 down still goes", "China town.", fixed.get("5-down"))
+# NAMED_KEPT: a clue a source_clue_wrong row names was read off the page, so the same reread leaves its words and count alone.
+import fetch_puzzle
+RAN = lambda: (lambda new: (fa.keep_held_clues(new, copy.deepcopy(PAIR["held"])), {fa.entry_id(e): e["clue"]["text"] for e in new["entries"]})[1])(copy.deepcopy(PAIR["reread"]))
+check("940: 8 down, no correction, takes the reread's clue", "City famed for its good temper.", RAN()["8-down"])
+fetch_puzzle.SOURCE_CLUE_WRONG[(PAIR["held"]["id"], "8-down")] = ("City", "City famed", "Scan reads: ")
+check("940: 8 down, corrected by hand, keeps its held clue",
+      next(e["clue"]["text"] for e in PAIR["held"]["entries"] if fa.entry_id(e) == "8-down"), RAN()["8-down"])
+del fetch_puzzle.SOURCE_CLUE_WRONG[(PAIR["held"]["id"], "8-down")]
 fa.JOINED_HELD.set(False)
 check("a gained word several clues have is nobody's gain", False,
       fa.gains_neighbour("Plain clue here", "Plain clue here pigeon", {"1-down": "a pigeon", "2-down": "pigeon too"}))
