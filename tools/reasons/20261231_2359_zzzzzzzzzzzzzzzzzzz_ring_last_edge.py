@@ -8,7 +8,7 @@ Due: a written ringed read left unfiled with 1-3 lights blank (the slack gives b
 from fix_reasons import Reason
 
 TEXT = "Page left blank on a clue whose line ran a pixel past the last column's edge over the grid, read with that line since"
-REREAD = "2026-12-31T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-23T03:06:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 RINGED = "its clue columns over and right of it"  # the verdict's gridBox of a ringed read
 
 
