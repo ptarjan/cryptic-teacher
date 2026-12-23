@@ -63,12 +63,12 @@ left("fodder that does not give the answer", "A dance from Burma", "dance", "fro
 PUZZLE = {"id": "sundaytimes-1", "date": "1954-11-07"}
 ENTRY = {"number": 1, "direction": "across", "length": 5, "solution": "RUMBA",
          "clue": {"text": "A dance from Burma", "enumeration": "5"}}
-MODEL = {"def": "dance", "wp": "ana<from>(Burma)", "notes": {"from": "made out of"}, "surface": "Somewhere far off.",
+MODEL = {"def": "dance", "wp": "ana<from>([Burma])", "notes": {"from": "made out of"}, "surface": "Somewhere far off.",
          "misdirectedWord": "from", "aptDefinition": False}
 a = copy.deepcopy(MODEL)
-check("a fresh annotation is mended in the model's shape",
-      M.mend_model(a, ENTRY, [ENTRY], PUZZLE) and a["wp"].startswith("ana(")
-      and a["notes"] == {"Burma": S.NO_SIGNAL_NOTE} and a["misdirectedWord"] == "none")
+check("a fresh annotation is mended in the model's shape", M.mend_model(a, ENTRY, [ENTRY], PUZZLE))
+check("... its wp the bare anagram, the note on its fodder, no misdirectedWord",
+      a["wp"] == "ana([Burma])" and a["notes"] == {"Burma": S.NO_SIGNAL_NOTE} and a["misdirectedWord"] == "none")
 a = copy.deepcopy(MODEL)
 check("not where the profile wants a signal",
       not M.mend_model(a, ENTRY, [ENTRY], {**PUZZLE, "date": "1985-01-01"}) and a == MODEL)
