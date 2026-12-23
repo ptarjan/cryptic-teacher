@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -599,13 +600,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "A policeman gets littles change in India",
+    "text": "A policeman gets little change in India",
     "enumeration": "7"
    },
    "solution": "COPPICE",
-   "annotationWithheld": {
-    "why": "A policeman gets little change in India: wordplay COP + PICE (a small Indian coin) gives the letters, but no clue word defines the small wood; the clue has no definition",
-    "clue": "A policeman gets littles change in India"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 12,
+       "note": "gets means acquires, so one piece picks up the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A policeman",
+       "at": 0,
+       "gives": "COP",
+       "note": "cop is an informal word for a police officer"
+      },
+      {
+       "words": "little change in India",
+       "at": 17,
+       "gives": "PICE",
+       "note": "a pice was an old Indian coin of small value, a fraction of a rupee"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An officer abroad is handed only a few coins back.",
+     "walkthrough": "'Change' means coins here, not alteration. No word of the clue defines the answer, a small managed wood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
    }
   },
   {
@@ -783,24 +815,17 @@
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "for",
-       "at": 23,
-       "note": "for here means in exchange for, so the letters are swapped round into another order"
-      }
-     ],
      "parts": [
       {
        "words": "Ann fell",
-       "at": 14
+       "at": 14,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "A woman falls for a smooth talker, as if the cloth had charmed her.",
-     "walkthrough": "'fell for' reads as falling in love, but ANN FELL is the fodder and 'for' signals the rearrangement.",
-     "definitionFit": "A soft woven woollen fabric is a kind of cloth."
+     "surface": "A woman was quite taken with a piece of cloth.",
+     "definitionFit": "It is a soft woven cloth, used for shirts, pyjamas and cricketers' trousers."
     },
     "features": {
      "aptDefinition": false,

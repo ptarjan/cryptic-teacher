@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -261,9 +262,31 @@
     "enumeration": "9"
    },
    "solution": "UNDERPINS",
-   "annotationWithheld": {
-    "why": "Clue 'Spurn Enid (anag.)' is all wordplay (anagram of SPURNENID) with no definition word; the check needs a def and there is no preamble to supply one",
-    "clue": "Spurn Enid (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "anag. is the setter's printed label for an anagram, so the letters beside it are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Spurn Enid",
+       "at": 0,
+       "note": "these two words supply the nine letters as printed"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a bare label with no definition, a form The Times still allowed in the 1950s."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -439,9 +462,58 @@
     "enumeration": "7"
    },
    "solution": "DESPITE",
-   "annotationWithheld": {
-    "why": "Clue 'The cook's dog fails to take a turn in the river' is all wordplay (TURNSPIT less TURN in DEE) with no definition word for DESPITE",
-    "clue": "The cook's dog fails to take a turn in the river"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 36,
+       "note": "in means one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the river",
+       "at": 39,
+       "gives": "DEE",
+       "note": "the Dee is a river in Britain"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "fails to take",
+         "at": 15,
+         "note": "failing to take something means going without it, so letters are lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The cook's dog",
+         "at": 0,
+         "gives": "TURNSPIT",
+         "note": "a turnspit was a small dog that ran in a wheel to rotate roasting meat"
+        },
+        {
+         "words": "a turn",
+         "at": 29,
+         "gives": "TURN",
+         "note": "a turn is taken as the plain word"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A kitchen pet refuses its usual swim.",
+     "walkthrough": "No word defines the answer: the whole clue is wordplay, as old Times clues sometimes were. The dog is a historical kitchen breed, not a modern pet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -496,9 +568,31 @@
     "enumeration": "9"
    },
    "solution": "ERRONEOUS",
-   "annotationWithheld": {
-    "why": "Clue 'Rouse Nero (anag.)' is all wordplay (anagram of ROUSENERO) with no definition word",
-    "clue": "Rouse Nero (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "anag. is the setter's printed label for an anagram, so the letters beside it are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rouse Nero",
+       "at": 0,
+       "note": "these two words supply the nine letters as printed"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a bare label with no definition, a form The Times still allowed in the 1950s."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -695,33 +789,33 @@
      {
       "text": "him",
       "at": 29,
-      "note": "a man standing guard; a pronoun standing for the noun"
+      "note": "him points at a male person, whose job the clue leaves unsaid"
      }
     ],
     "wordplay": {
      "op": "anagram",
      "indicators": [
       {
-       "text": "from",
-       "at": 24,
-       "note": "the letters are drawn from the phrase and rearranged into a new word"
+       "text": "You might get",
+       "at": 0,
+       "note": "might get offers a possible result, so the letters could be made into something else"
       }
      ],
      "parts": [
       {
        "words": "ten lines",
-       "at": 14
+       "at": 14,
+       "note": "these two words supply the eight letters as printed"
       }
      ]
     },
     "explanation": {
-     "surface": "A schoolboy punishment of ten lines set by some master.",
-     "walkthrough": "Lines are a school punishment, but here TENLINES is rearranged; 'You might get' links.",
-     "definitionFit": "A guard posted to keep watch is the man referred to."
+     "surface": "A schoolmaster may punish you by making you write out ten lines.",
+     "walkthrough": "'Ten lines' suggests a school punishment, which makes 'him' look like a teacher; he is a military man instead.",
+     "definitionFit": "The pronoun stands for a man on guard duty, a soldier keeping watch."
     },
     "features": {
      "aptDefinition": false,
-     "joke": "pun",
      "misdirectedWord": "lines"
     }
    }
@@ -1145,9 +1239,51 @@
     "enumeration": "7"
    },
    "solution": "MANAGED",
-   "annotationWithheld": {
-    "why": "Clue 'Take a little medicine, there's an anagram in it' is all wordplay (ANAG in MED) with no definition word for MANAGED",
-    "clue": "Take a little medicine, there's an anagram in it"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Take",
+       "at": 0,
+       "note": "take here means accept something inside, as a container does"
+      },
+      {
+       "text": "there's",
+       "at": 24,
+       "note": "there's announces that something is present within the other piece"
+      },
+      {
+       "text": "in it",
+       "at": 43,
+       "note": "in it places one piece within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a little medicine",
+       "at": 5,
+       "gives": "MED",
+       "note": "med is a shortened form of medicine, hence a little of it"
+      },
+      {
+       "words": "an anagram",
+       "at": 32,
+       "gives": "ANAG",
+       "note": "anag. is the usual crossword abbreviation for anagram"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient is told to swallow a small dose with a puzzle in it.",
+     "walkthrough": "'Anagram' tempts you to rearrange letters, but only its abbreviation is wanted. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "anagram"
+    }
    }
   },
   {
@@ -1163,9 +1299,51 @@
     "enumeration": "7"
    },
    "solution": "GATLING",
-   "annotationWithheld": {
-    "why": "Clue 'A joke about folded lint' is all wordplay (GAG round anagram of LINT) with no definition word for GATLING",
-    "clue": "A joke about folded lint"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 7,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A joke",
+       "at": 0,
+       "gives": "GAG",
+       "note": "a gag is a comedian's joke"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "folded",
+         "at": 13,
+         "note": "folded suggests something bent out of its usual shape, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lint",
+         "at": 20,
+         "note": "this word supplies its own four letters"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has a funny story concerning a creased dressing.",
+     "walkthrough": "'About' reads as 'concerning' but means 'surrounding'. No word of the clue defines the answer, the name of an early machine gun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {

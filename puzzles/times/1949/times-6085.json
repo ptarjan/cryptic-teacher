@@ -67,7 +67,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -319,9 +320,50 @@
     "enumeration": "7"
    },
    "solution": "ASSEGAI",
-   "annotationWithheld": {
-    "why": "'Donkey, I turn up growing older' is pure wordplay (ASS + I AGE reversed); no clue word defines the spear",
-    "clue": "Donkey, I turn up growing older"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Donkey",
+       "at": 0,
+       "gives": "ASS",
+       "note": "an ass is a donkey"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn up",
+         "at": 10,
+         "note": "in a down clue, turning up means the letters are written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "growing older",
+         "at": 18,
+         "gives": "AGE",
+         "note": "to age is to grow older"
+        }
+       ]
+      },
+      {
+       "words": "I",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly person tells a donkey that they still make an appearance.",
+     "walkthrough": "'Turn up' reads as 'arrive', but it is a direction. No word of the clue defines the answer, a slender African spear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -395,9 +437,38 @@
     "enumeration": "7"
    },
    "solution": "GAMBOGE",
-   "annotationWithheld": {
-    "why": "'Marsh in game' is pure wordplay (BOG in GAME); no clue word defines the yellow gum resin, and 'game' cannot be both fodder and definition",
-    "clue": "Marsh in game"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in means one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "game",
+       "at": 9,
+       "note": "this word supplies its own four letters"
+      },
+      {
+       "words": "Marsh",
+       "at": 0,
+       "gives": "BOG",
+       "note": "a bog is wet, spongy ground"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stretch of wet ground turns up during play.",
+     "walkthrough": "No word of the clue defines the answer, a yellow gum resin used as a pigment."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -473,9 +544,55 @@
     "enumeration": "8"
    },
    "solution": "METALLIC",
-   "annotationWithheld": {
-    "why": "'It might be mice which get tall in the middle' is pure wordplay (TALL inside an anagram of MICE); no clue word defines the adjective",
-    "clue": "It might be mice which get tall in the middle"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "which get",
+       "at": 17,
+       "note": "get means acquire, so something is taken in"
+      },
+      {
+       "text": "in the middle",
+       "at": 32,
+       "note": "in the middle says that a piece goes at the centre of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "It might be",
+         "at": 0,
+         "note": "might be offers a possible form, so letters can be rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mice",
+         "at": 12,
+         "note": "this word supplies its own four letters"
+        }
+       ]
+      },
+      {
+       "words": "tall",
+       "at": 27,
+       "note": "this word supplies its own four letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some odd rodents seem to have stretched upwards at the waist.",
+     "walkthrough": "No word of the clue defines the answer; the whole sentence is wordplay, as old Times clues sometimes were."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
    }
   },
   {
@@ -971,39 +1088,10 @@
     "enumeration": "5"
    },
    "solution": "GROAT",
-   "annotation": {
-    "definitions": [
-     {
-      "text": "money",
-      "at": 3
-     }
-    ],
-    "wordplay": {
-     "op": "anagram",
-     "indicators": [
-      {
-       "text": "be in",
-       "at": 39,
-       "note": "to be put into thieves' slang is to be disguised, so the letters are scrambled into another form"
-      }
-     ],
-     "parts": [
-      {
-       "words": "argot",
-       "at": 45,
-       "note": "taken as written"
-      }
-     ]
-    },
-    "explanation": {
-     "surface": "If cash could speak, it would use underworld slang.",
-     "walkthrough": "The old silver coin's name is a rearrangement of ARGOT, so talking money would literally be spoken in argot.",
-     "definitionFit": "An old English silver coin worth fourpence, hence a sum of money."
-    },
-    "features": {
-     "aptDefinition": false,
-     "joke": "pun"
-    }
+   "annotationWithheld": {
+    "why": "If money talks it would, in this case, be in argot: 'argot' rearranges to the coin defined by 'money', but no clue word signals an anagram, and 'talks it would, in this case, be in' is neither definition nor link.",
+    "clue": "If money talks it would, in this case, be in argot",
+    "answer": "GROAT"
    }
   },
   {
