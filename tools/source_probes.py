@@ -40,7 +40,15 @@ class Blocked(Exception):
 
 
 class Failed(Exception):
-    """A request that did not answer (timeout, 5xx after backoff, Chrome unreachable)."""
+    """A request that did not answer (timeout, 5xx after backoff)."""
+
+
+#: How an error row's evidence opens when the browser, not the target, failed.
+UNREACHABLE = "Chrome unreachable"
+
+
+class Unavailable(Exception):
+    """No browser to search with: says nothing about any target, so no row is written."""
 
 
 #: Confirmed-source hand-offs: cause -> (the fetcher that takes it, what it takes). coverage.CAUSES

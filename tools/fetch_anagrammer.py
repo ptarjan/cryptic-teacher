@@ -10,7 +10,7 @@ Source. https://www.anagrammer.com/crossword/answers/<id>/<Name>/<Mon-DD-YYYY> l
 answer of one dated puzzle, alphabetically, with no clue numbers, directions or grid. Series: Telegraph
 Cryptic 24 (Sundays too), Toughie 23, Times Cryptic 21, Guardian Cryptic 4. robots.txt allows reading
 with a 10 s crawl delay; the site's own bot wall answers plain HTTP fetches with 403, so the pages are
-read through a real Chrome over CDP (CHROME_CDP, default http://172.18.0.1:9334): ONE tab, opened once
+read through a real Chrome over CDP (tools/chrome_cdp.py says where): ONE tab, opened once
 and reused, one page per DELAY seconds (never below 10).
 
 Cache. downloads.ANAGRAMMER/<id>/<YYYY-MM-DD>.html.gz holds the page's DOM as loaded, gzipped, byte for
@@ -34,9 +34,9 @@ import os
 import re
 import sys
 import time
-import urllib.request
 from pathlib import Path
 
+import chrome_cdp
 import downloads
 
 BASE = "https://www.anagrammer.com/crossword/answers"
@@ -47,7 +47,6 @@ SERIES = {  # key: (site id, URL name)
     "guardian": (4, "The_Guardian_-_Cryptic_crossword"),
 }
 CACHE = downloads.ANAGRAMMER
-CDP = os.environ.get("CHROME_CDP", "http://172.18.0.1:9334")
 MIN_DELAY = 10.0
 SHORT = 15
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
@@ -57,6 +56,10 @@ CHALLENGE = re.compile(r"just a moment|captcha|verify you are human|attention re
 
 class Stop(Exception):
     """A block or outage: end the run, do not work round it."""
+
+
+class Unreachable(Stop):
+    """No tab to be had or the connection to it is gone: says nothing about the page asked for."""
 
 
 def page_url(series, iso):
@@ -104,11 +107,6 @@ def classify(status, title, text, page):
     raise Stop(f"unrecognised page (status {status}, title {title!r})")
 
 
-def http(path, method="GET"):
-    req = urllib.request.Request(CDP + path, method=method)
-    return json.loads(urllib.request.urlopen(req, timeout=15).read())
-
-
 class Browser:
     def __init__(self):
         self.ws = None
@@ -118,15 +116,16 @@ class Browser:
     async def open(self):
         import websockets
         try:
-            tabs = [t for t in http("/json") if t.get("type") == "page"]
+            tabs = chrome_cdp.pages()
             if len(tabs) >= 2:
-                raise Stop(f"Chrome already has {len(tabs)} tabs open; the limit is 2")
-            self.tab = http("/json/new?about:blank", "PUT")
-            self.ws = await websockets.connect(self.tab["webSocketDebuggerUrl"], max_size=50_000_000)
-        except Stop:
+                raise Unreachable(f"Chrome already has {len(tabs)} tabs open; the limit is 2")
+            self.tab = json.loads(chrome_cdp.http("/json/new?about:blank", "PUT"))
+            self.ws = await websockets.connect(chrome_cdp.websocket_url(self.tab), max_size=50_000_000)
+        except Unreachable:
             raise
         except Exception as e:
-            raise Stop(f"Chrome unreachable: {e}")
+            await self.close()
+            raise Unreachable(f"Chrome unreachable: {e}")
         await self.call("Page.enable")
         await self.call("Network.enable")
 
@@ -145,6 +144,7 @@ class Browser:
 
     async def get(self, url):
         """(http status, title, visible text, DOM html) of url, once it has loaded."""
+        import websockets
         st = {}
         try:
             await self.call("Page.navigate", {"url": url}, st)
@@ -159,6 +159,8 @@ class Browser:
             page = (await self.call("Runtime.evaluate", dict(ev, expression="document.documentElement.outerHTML"), st))["result"]["result"]["value"]
             text = (await self.call("Runtime.evaluate", dict(ev, expression="document.body.innerText"), st))["result"]["result"]["value"]
             title = (await self.call("Runtime.evaluate", dict(ev, expression="document.title"), st))["result"]["result"]["value"]
+        except (ConnectionError, websockets.exceptions.ConnectionClosed) as e:
+            raise Unreachable(f"Chrome unreachable: {e!r}")
         except Exception as e:
             raise Stop(f"Chrome failed: {e!r}")
         return st.get("code"), title, text, page
@@ -168,7 +170,7 @@ class Browser:
             if self.ws:
                 await self.ws.close()
             if self.tab:
-                urllib.request.urlopen(CDP + "/json/close/" + self.tab["id"], timeout=10).read()
+                chrome_cdp.http("/json/close/" + self.tab["id"], timeout=10)
         except Exception:
             pass
 

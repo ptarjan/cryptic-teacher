@@ -266,6 +266,30 @@ with tempfile.TemporaryDirectory() as d:
     check(fake.searched and not [u for u in fake.asked if "bing" in u], f"searches {fake.searched}")
     check(all(q.startswith('"Guardian crossword"') for q in fake.searched), fake.searched)
 
+# No browser: one search tried, no row for any web ask, the other probes run, and all stay due.
+class NoBrowser(Fake):
+    def search(self, query):
+        self.searched.append(query)
+        raise sp.Unavailable("Chrome unreachable: refused")
+
+
+with tempfile.TemporaryDirectory() as d:
+    state = Path(d)
+    fake = NoBrowser({"advancedsearch": ia_page()})
+    out = sd.run(state, fake, [T1990], probes=[web] + ia, now=NOW)
+    check(len(fake.searched) == 1, f"one search with no browser: {fake.searched}")
+    check(not [r for r in sd.load_ledger(state).values() if r["probe"] == web.name], "no row for an unsearched ask")
+    check([u for u in fake.asked if "advancedsearch" in u] and out["asked"], "the other probes run")
+    again = NoBrowser()
+    sd.run(state, again, [T1990], probes=[web], now=NOW)
+    check(len(again.searched) == 1, "the asks are still due")
+
+# An error row an unreachable Chrome left in the ledger is due at once, whatever its next_at says.
+old = {"status": "error", "v": web.v, "next_at": "2027-01-01T00:00:00+00:00",
+       "evidence": ["Chrome unreachable: <urlopen error [Errno 111] Connection refused>"]}
+check(sd.due(old, web, NOW), "an unreachable-Chrome row is due")
+check(not sd.due(dict(old, evidence=["HTTP 503"]), web, NOW), "another error waits for next_at")
+
 # ---- found.json becomes a coverage claim ------------------------------------------------------------------------------
 import coverage as cov
 with tempfile.TemporaryDirectory() as d:

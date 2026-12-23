@@ -8,7 +8,7 @@ No password, no cookie, no session is ever in this process. The owner signs the
 tab in to archive.org with the vault (`secret.py signin`, typed into
 archive.org's own login page), and this script drives THAT tab over the Chrome
 DevTools protocol, the way tools/fetch_anagrammer.py reaches the same Chrome
-(CHROME_CDP, default http://172.18.0.1:9334): every loan call and every page of
+(tools/chrome_cdp.py says where): every loan call and every page of
 text is a request the tab itself makes (Runtime.evaluate of a fetch(), with the
 tab's own cookies, which are never read out). It opens no tab and closes none:
 the Chrome is shared, and the tab it is given stays open and stays the owner's.
@@ -40,11 +40,11 @@ import re
 import signal
 import sys
 import urllib.parse
-import urllib.request
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
-CDP = os.environ.get("CHROME_CDP", "http://172.18.0.1:9334")
+import chrome_cdp
+
 PAGE_PAUSE = 1.5
 BOOK_PAUSE = 30
 PAGE_RETRY_PAUSES = (30, 120)
@@ -75,13 +75,13 @@ class Tab:
     async def open(self):
         import websockets
         try:
-            tabs = json.loads(urllib.request.urlopen(CDP + "/json", timeout=15).read())
+            tabs = chrome_cdp.pages()
         except Exception as err:
             raise Unusable(f"Chrome unreachable: {err}")
-        mine = [t for t in tabs if t.get("id") == self.target and t.get("type") == "page"]
+        mine = [t for t in tabs if t.get("id") == self.target]
         if not mine:
             raise Unusable(f"no page tab with target id {self.target}")
-        self.ws = await websockets.connect(mine[0]["webSocketDebuggerUrl"], max_size=50_000_000)
+        self.ws = await websockets.connect(chrome_cdp.websocket_url(mine[0]), max_size=50_000_000)
 
     async def call(self, method, params=None):
         self.n += 1

@@ -32,7 +32,7 @@ nothing itself.
 Rules kept. Every page is fetched through http_fetch (HOSTS pacing, one robots.txt read a host a run, its
 answer a ledger row; a host whose robots.txt bans us is blocked). Web search is the real Chrome over CDP
 (tools/fetch_anagrammer.Browser: one tab, one page every MIN_DELAY seconds, stop at the first challenge),
-WEB_PER_RUN pages a run; with Chrome unreachable those asks are recorded as errors and the rest run. One room
+WEB_PER_RUN pages a run; with no browser to be had they are left due, unrecorded, and the rest run. One room
 wake a run, only when a new hit or a new lead domain appeared.
 """
 import argparse
@@ -124,6 +124,8 @@ def due(row, probe, now):
     """Whether an ask whose last ledger row is `row` is to be run."""
     if row is None or row.get("v") != probe.v:
         return True
+    if row["status"] == "error" and any(e.startswith(sp.UNREACHABLE) for e in row.get("evidence") or []):
+        return True
     if row["status"] in ("hit", "paywalled", "out-of-era"):
         return False
     return not row.get("next_at") or parse_iso(row["next_at"]) <= now
@@ -211,7 +213,7 @@ class Transport:
                 self.loop.run_until_complete(self.browser.open())
             except fa.Stop as err:
                 self.browser = None
-                raise sp.Failed(str(err))
+                raise sp.Unavailable(str(err))
         for engine in engines:
             wait = self.last_search + fa.MIN_DELAY - time.monotonic()
             if wait > 0:
@@ -220,6 +222,8 @@ class Transport:
             try:
                 status, title, text, page = self.loop.run_until_complete(
                     self.browser.get(engine + urllib.parse.quote_plus(query)))
+            except fa.Unreachable as err:
+                raise sp.Unavailable(str(err))
             except fa.Stop as err:
                 raise sp.Failed(str(err))
             if status in (401, 403, 429) or fa.CHALLENGE.search(title or "") or fa.CHALLENGE.search((text or "")[:1500]):
@@ -402,12 +406,13 @@ def _run(state, transport, tgts, seconds, series, probe_name, dry, wake, now, cl
     seen_domains = lead_domains(state)
     started, asked, web = clock(), 0, 0
     blocked_hosts, hits, leads = set(), [], []
+    no_browser = False
     for probe, t, ask, prior in order(work):
         if clock() - started > seconds:
             print("time is up: stopping")
             break
         host = probe.host or "chrome"
-        if host in blocked_hosts or (probe.browser and web >= WEB_PER_RUN):
+        if host in blocked_hosts or (probe.browser and (no_browser or web >= WEB_PER_RUN)):
             continue
         row = {"probe": probe.name, "series": t.series, "target": [t.first, t.last], "ask": ask.key,
                "at": now_iso(now), "http": None, "evidence": [], "v": probe.v}
@@ -426,6 +431,10 @@ def _run(state, transport, tgts, seconds, series, probe_name, dry, wake, now, cl
                     save_page(state, probe.name, ask.key, reply.body)
                 v = probe.judge(probe, t, ask, reply)
                 row.update(status=v.status, evidence=list(v.evidence))
+        except sp.Unavailable as err:
+            no_browser = True
+            print(f"no browser, web searches left due: {err}", flush=True)
+            continue
         except sp.Blocked as err:
             row.update(status="blocked", evidence=[str(err)])
         except sp.Failed as err:
