@@ -57,7 +57,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -157,35 +158,28 @@
    "annotation": {
     "definitions": [
      {
-      "text": "Tie lucre in this",
-      "at": 0
+      "text": "this",
+      "at": 13
      }
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "in this",
-       "at": 10,
-       "note": "the letters given are all to be found in the answer, in another order"
-      }
-     ],
      "parts": [
       {
        "words": "Tie lucre",
-       "at": 0
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out, so these words are simply the letters to rearrange"
       }
      ]
     },
-    "andLit": true,
     "explanation": {
-     "surface": "Someone is told to fasten their money up in something.",
-     "walkthrough": "The whole clue is also the definition: 'in this' says the letters are contained in the answer in another order, and that money could be tied up in it.",
-     "definitionFit": "A lady's small drawstring handbag, in which money could be carried and tied up."
+     "surface": "An instruction to fasten one's money up safely inside something.",
+     "walkthrough": "'This' stands for the answer, and the whole sentence tells you what it is for: somewhere to keep lucre, or money.",
+     "definitionFit": "It is a woman's small drawstring handbag, just the thing for tying up money in."
     },
     "features": {
-     "aptDefinition": true,
-     "misdirectedWord": "Tie"
+     "aptDefinition": false,
+     "misdirectedWord": "this"
     }
    }
   },
@@ -432,9 +426,36 @@
     "enumeration": "5"
    },
    "solution": "WISER",
-   "annotationWithheld": {
-    "why": "He has his reasons, apparently: WISER is a guess from the crossings (perhaps a pun on 'whys'); no part of the clue defines it and no sound parse was found",
-    "clue": "He has his reasons, apparently"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "WISER",
+     "indicators": [
+      {
+       "text": "apparently",
+       "at": 20,
+       "note": "apparently means going by the impression given, so a word is taken as it strikes the ear, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "He has his reasons",
+       "at": 0,
+       "gives": "WHYSER",
+       "note": "reasons are 'whys', so a man who has them is, by a coined word, a 'whyser'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man's behaviour is puzzling, but presumably he knows why he does it.",
+     "walkthrough": "The pun rests on 'the whys and wherefores', the reasons for something; the coined name for a man who has them is not in any dictionary."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "reasons"
+    }
    }
   },
   {
