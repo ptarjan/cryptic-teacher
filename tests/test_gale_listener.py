@@ -116,6 +116,21 @@ check("the 1949-90 run-on lists: each \"N.\" after a stop or count opens a clue,
 check("its opens follow a count: a 1930s line read across two columns is no paragraph (mirror)", [3, 0],
       [len(dot_opens.findall("soldier (8). 5. Bold (6). 10. No place (9). 11. It is")),
        len(dot_opens.findall("1. Hector did not see this dawn. 25. Behead the word."))])
+run_on = "7. It connects a quiet range (5). 8U. Sorry, fellow! Nearly four feet (5). 20U.Undergarment, one of 12 (8)."
+check("a dotted number's mark is part of it, not the clue before's words (No 1149)",
+      [("7", ""), ("8", "U"), ("20", "U")], [m.group(1, 2) for m in dot_mark.finditer(run_on) if dot_split.match(run_on, m.start())])
+check("a marked number inside a sentence opens no clue, nor a figure misread as a letter (mirror)", [],
+      dot_mark.findall("See page 20U. Then 12 of 20U. or so") + dot_opens.findall("See 20U. below") + dot_mark.findall("(5). 1l. Word (4). 2O. Word"))
+check("a column line's marked number is read as its number, a mark mid-line or before a small letter left (mirror)",
+      ["20. Undergarment", "8.Sorry", "See 20U. Under", "12A. and 12B."],
+      [line[4] for line in g.unmarked([(0, 0, 1, 1, t) for t in ("20U. Undergarment", "8U.Sorry", "See 20U. Under",
+                                                                 "12A. and 12B.")])])
+check("back and reversed marks are marks too", [("15", "B"), ("9", "R")],
+      [m.group(1, 2) for m in dot_mark.finditer("15B. Tis soft (7). 9R. A shed (4).")])
+check("the mark is kept for the lights the lists hold", {"8-down": "U"},
+      g.marked_lights({"ch": [(0, 0, 1, 1, run_on)]}, {"7-down": ("It connects a quiet range",),
+                                                      "8-down": ("Sorry, fellow! Nearly four feet",),
+                                                      "8-across": ("Another clue",)}))
 check("a week with no crossword matches no date",
       None, g.by_date([{"number": 39, "title": "[No crossword]", "date": D(1930, 12, 24)}], D(1930, 12, 24)))
 

@@ -606,6 +606,16 @@ def hanging_numbers(words):
     return [out[id(w)] for w in words]
 
 
+#: A dotted number with its light's mark opening a column's line, its clue's
+#: capital after: al.LINE_CLUE takes no letter, so the clue ran on into the one above.
+MARKED_HEAD = re.compile(r"^(\W{0,2}\d{1,2})[ABDLRU](?=\.\s*[\"'\u2018\u201c(]?[A-Z])")
+
+
+def unmarked(lst):
+    """A list's lines (`lst`) with the light's mark taken off a line's opening number (MARKED_HEAD)."""
+    return [(*line[:4], MARKED_HEAD.sub(r"\1", line[4])) for line in lst]
+
+
 def page_columns(words):
     """[across lines, down lines], each [(y0, y1, x0, x1, text)], for a page
     laid out any way: of headed_columns (both headings read) and
@@ -615,8 +625,8 @@ def page_columns(words):
     both hold COLUMN_MIN numbered lines goes first: on a paragraph page the
     headings' lines open on a number by chance (No 245, 1934: headed 1
     across and 41 down, its paragraphs 22 and 20)."""
-    found = [c for c in (headed_columns(words), numbered_columns(words), paragraph_columns(words),
-                         paragraph_columns(words, DOTTED)) if c]
+    found = [[unmarked(lst) for lst in c] for c in (headed_columns(words), numbered_columns(words),
+                                                    paragraph_columns(words), paragraph_columns(words, DOTTED)) if c]
 
     def numbered(lst):
         return sum(bool(al.LINE_CLUE.match(line[4])) for line in lst)
@@ -766,8 +776,11 @@ PARA_SPLIT = re.compile(PARA_MARK.pattern + r"(?=[,\s]*[^\s.,;:)\]])")
 #: for PARA_MARK's light mark and stars. Its opens follow a count's ")":
 #: the 1930s lists print none, and their one-clue lines read across two
 #: columns ("1. Clue. 25. Clue") are no paragraph.
-DOT_MARK = re.compile(r"(?:^|(?<=[.)\uff09!?'\u2019\"\u201d\u00b7])|(?<=[.)\uff09!?'\u2019\"\u201d\u00b7]\s))(\d{1,2})()()\.")
-DOTTED = (DOT_MARK, re.compile(r"(?<=[)\uff09])\.?\s?(\d{1,2})\.(?=\s*[\"'\u2018\u201c(]?[A-Z])"),
+#: The light's mark, as PARA_MARK's group 2, is the capital after the number
+#: ("20U. Undergarment", No 1149: entered upwards; "B." back, "R." reversed):
+#: a figure misread as a letter is a small one or O ("1l", "2O").
+DOT_MARK = re.compile(r"(?:^|(?<=[.)\uff09!?'\u2019\"\u201d\u00b7])|(?<=[.)\uff09!?'\u2019\"\u201d\u00b7]\s))(\d{1,2})([ABDLRU]?)()\.")
+DOTTED = (DOT_MARK, re.compile(r"(?<=[)\uff09])\.?\s?(\d{1,2})[ABDLRU]?\.(?=\s*[\"'\u2018\u201c(]?[A-Z])"),
           re.compile(DOT_MARK.pattern + r"(?=\s*[^\s.,;:)\]])"))
 PARA_MARKS = (PARA_MARK, PARA_OPENS, PARA_SPLIT)
 #: A page's lists are paragraphs when at least this many numbers open clues mid-line.
@@ -2417,6 +2430,8 @@ def read_page(img, key, lengths=None, keep=None):
         laid = greek_mended(img, key, words, verdict, laid)
     if laid and (theme := theme_lights(words)):
         verdict["theme"] = theme
+    if laid and (marked := marked_lights(words, laid)):
+        verdict["marked"] = marked
     if laid and (text := page_preamble(img, words)):
         verdict["preamble"] = text
     return verdict, laid
@@ -2514,6 +2529,24 @@ def theme_lights(words):
         return None
     title = collections.Counter(t for t, _ in read).most_common(1)[0][0]
     return {"title": title, "lights": kept}
+
+
+def marked_lights(words, laid):
+    """{light: mark} of the `laid` lights a reading (`words` {reader: words})
+    numbers with a letter (DOTTED's group 2), "20U." 20 down's: the clue's
+    text holds the number's words alone. The light is the one of that number
+    whose text opens on the words after the mark ("R" names no direction)."""
+    def letters_of(text):
+        return re.sub(r"[^a-z]", "", text.lower())
+    out = {}
+    for ws in words.values():
+        for w in ws:
+            for m in DOTTED[2].finditer(w[4]):
+                opening = letters_of(w[4][m.end():])[:8]
+                for lid in (f"{int(m.group(1))}-across", f"{int(m.group(1))}-down"):
+                    if m.group(2) and opening and lid in laid and letters_of(laid[lid][0] or "").startswith(opening):
+                        out[lid] = m.group(2)
+    return out
 
 
 def page_blanks(img, located):
