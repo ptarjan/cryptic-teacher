@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -633,9 +634,54 @@
     "enumeration": "10"
    },
    "solution": "SALAMANDER",
-   "annotationWithheld": {
-    "why": "Alas, turn and man the German (10): ALAS reversed, MAN and DER give SALAMANDER, but every word is wordplay and no word defines the answer",
-    "clue": "Alas, turn and man the German"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 11,
+       "note": "and adds one part to the next, so they stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 6,
+         "note": "to turn is to go back the other way, so the word is read in reverse"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Alas",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "man",
+       "at": 15
+      },
+      {
+       "words": "the German",
+       "at": 19,
+       "gives": "DER",
+       "note": "der is a German word for the"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sadly, someone is asked to turn round and put a crew on a German vessel.",
+     "walkthrough": "'man' looks like a verb, to supply with a crew, but is just its own letters. No word of the clue defines the answer, a newt-like amphibian."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "man"
+    }
    }
   },
   {
@@ -779,13 +825,37 @@
    },
    "length": 9,
    "clue": {
-    "text": ".Stop the people'",
+    "text": "Stop the people",
     "enumeration": "9"
    },
    "solution": "DAMNATION",
-   "annotationWithheld": {
-    "why": "Stop the people (9): DAM plus NATION gives DAMNATION, but both words are wordplay and no word defines the answer",
-    "clue": ".Stop the people'"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Stop",
+       "at": 0,
+       "gives": "DAM",
+       "note": "to dam a stream is to stop its flow"
+      },
+      {
+       "words": "the people",
+       "at": 5,
+       "gives": "NATION",
+       "note": "a nation is a people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An order goes out to halt the crowd.",
+     "walkthrough": "No word of the clue defines the answer, which means condemnation to hell."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stop"
+    }
    }
   },
   {
@@ -1186,10 +1256,32 @@
     "text": "Who chanted? Not Enid"
    },
    "solution": "INTONED",
-   "annotationWithheld": {
-    "why": "Who chanted? Not Enid gives INTONED as an anagram of NOT ENID, but no clue word signals the anagram, so the wordplay cannot be written honestly",
-    "clue": "Who chanted? Not Enid",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Who chanted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Not Enid",
+       "at": 13,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody was chanting, and Enid is ruled out.",
+     "walkthrough": "The question and answer look like a small inquiry, but the reply is only letters to shuffle.",
+     "definitionFit": "To recite in a singing voice, as a priest does, is to do this in the past tense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Not"
+    }
    }
   },
   {
@@ -1205,9 +1297,50 @@
     "enumeration": "7"
    },
    "solution": "TURBINE",
-   "annotationWithheld": {
-    "why": "Broken rib in tune (7): RIB anagrammed inside TUNE gives TURBINE, but every word is wordplay and no word defines the answer",
-    "clue": "Broken rib in tune"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in means inside, so one part goes within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tune",
+       "at": 14,
+       "note": "taken as written, the outer part"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Broken",
+         "at": 0,
+         "note": "something broken is in pieces, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rib",
+         "at": 7,
+         "note": "taken as written, the letters to be disturbed"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cracked bone is mentioned in a song.",
+     "walkthrough": "No word of the clue defines the answer, an engine spun by steam, water or wind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Broken"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -57,7 +58,6 @@
      "definitionFit": "The Nickleby character's given name doubles as the name of a soft purple fruit, so one word covers both readings."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "fruity"
@@ -100,7 +100,6 @@
      "definitionFit": "Bones hold soft fatty tissue of this name, and the same word is a long green gourd that a meatless cook would use instead."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Bones"
@@ -120,9 +119,40 @@
     "enumeration": "6"
    },
    "solution": "LEONID",
-   "annotationWithheld": {
-    "why": "'King of Sparta as curtailed' as printed gives only wordplay (LEONIDAS less AS); no word defines LEONID, the meteor",
-    "clue": "King of Sparta as curtailed"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "curtailed",
+       "at": 18,
+       "note": "curtailed means cut short, so something is lost from the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "King of Sparta",
+       "at": 0,
+       "gives": "LEONIDAS",
+       "note": "Leonidas was the Spartan king who died defending Thermopylae"
+      },
+      {
+       "words": "as",
+       "at": 15,
+       "gives": "AS",
+       "note": "the two letters as written, which are the ones cut off"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Spartan ruler has had his reign or his powers cut short.",
+     "walkthrough": "'as' looks like a joining word, but it names exactly what is lopped off. No word of the clue defines the answer, a shooting star seen in November."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "as"
+    }
    }
   },
   {
@@ -138,10 +168,37 @@
     "enumeration": "7"
    },
    "solution": "ENTHUSE",
-   "annotationWithheld": {
-    "why": "'Hunt, see, and show keenness' as printed: ENTHUSE is an anagram of HUNT SEE, but no clue word signals the anagram",
-    "clue": "Hunt, see, and show keenness",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "show keenness",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Hunt",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      },
+      {
+       "words": "see",
+       "at": 6,
+       "note": "taken as written, the rest of the letters to be shuffled"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Go hunting, look around, and be eager about it.",
+     "walkthrough": "The commas make it a string of three orders, but only the last is the definition.",
+     "definitionFit": "To gush about something is to display eagerness for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hunt"
+    }
    }
   },
   {
@@ -180,7 +237,6 @@
      "definitionFit": "The Christian name of the hero of Samuel Lover's 1837 Irish novel and ballad."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Lover's"
@@ -223,7 +279,6 @@
      "definitionFit": "To grip tightly is the verb sense; a set of eggs sat on at one time is the noun sense, and eggs held too tightly break."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "break"
@@ -274,7 +329,6 @@
      "definitionFit": "A working connection between people or groups is a form of co-operation."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "lion"
     }
@@ -316,7 +370,6 @@
      "definitionFit": "People who prepare racehorses for the track, and coaches in general, are named by this word."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "horse-sense"
@@ -365,7 +418,6 @@
      "definitionFit": "The sea at its fullest point in the daily cycle is a natural event, and Ingelow's poem is titled after it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -413,7 +465,6 @@
      "definitionFit": "The pronoun stands for the farmyard cockerels, which is a plural noun the letters spell."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "rot"
     }
@@ -469,7 +520,6 @@
      "definitionFit": "A parang is a large Malayan chopping blade used much like a machete."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "spasm"
     }
@@ -525,7 +575,6 @@
      "definitionFit": "The pronoun stands for the chubby winged children of religious art, a plural noun like the answer."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "litter"
     }
@@ -570,7 +619,6 @@
      "definitionFit": "The missing word is an adjective meaning hateful or repugnant, which suits a vain lady's horror of a coarse shroud."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -611,7 +659,6 @@
      "definitionFit": "The word names a reddish-brown horse, a shady nut tree, and an overworked old joke."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "often"
@@ -631,10 +678,32 @@
     "enumeration": "7"
    },
    "solution": "ASTOLAT",
-   "annotationWithheld": {
-    "why": "'A total's Guildford.' as printed: ASTOLAT is an anagram of A TOTAL'S, but no clue word signals the anagram",
-    "clue": "A total's Guildford.",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Guildford",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "A total's",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sum belongs to a town in Surrey.",
+     "walkthrough": "Guildford is a town in Surrey, south-west of London; Malory's tales of King Arthur give it an older, legendary name.",
+     "definitionFit": "Malory identifies the home of Elaine, the lily maid of Arthurian legend, with this Surrey town."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "total's"
+    }
    }
   },
   {
@@ -679,7 +748,6 @@
      "definitionFit": "The phrase names a graduated stick for finding lengths, and the rod is also the same unit as the pole and perch."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "perch"
@@ -699,9 +767,52 @@
     "enumeration": "8"
    },
    "solution": "EMISSION",
-   "annotationWithheld": {
-    "why": "'The noise is rising round Tappertit' as printed: EMISSION is NOISE round SIM, the whole reversed, with 'is rising' standing between the two pieces it turns, and no word defines EMISSION apart from the wordplay",
-    "clue": "The noise is rising round Tappertit"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "is rising",
+       "at": 10,
+       "note": "in a down entry, something rising is read from the bottom upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "round",
+         "at": 20,
+         "note": "round means surrounding, so one part encloses another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The noise",
+         "at": 0,
+         "gives": "NOISE",
+         "note": "taken as written, with 'The' only an article"
+        },
+        {
+         "words": "Tappertit",
+         "at": 26,
+         "gives": "SIM",
+         "note": "Sim Tappertit is the locksmith's vain apprentice in Dickens's Barnaby Rudge"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The din is growing louder about one of Dickens's characters.",
+     "walkthrough": "'rising' suggests getting louder, but in a down entry it is a direction. No word of the clue defines the answer, a sending-out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rising"
+    }
    }
   },
   {
@@ -740,7 +851,6 @@
      "definitionFit": "A detonated charge has blown up, and the same past participle describes an idea shown to be false."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "mine"
@@ -785,7 +895,6 @@
      "definitionFit": "Combining double spirits is one reading; the other is a tennis contest for teams of one man and one woman."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "stiff"
@@ -828,7 +937,6 @@
      "definitionFit": "Long golf clubs for tee shots once had wooden heads and are used with a full swing."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "wooden-headed"
@@ -871,7 +979,6 @@
      "definitionFit": "A short, pointed, witty saying or couplet fits Coleridge's description of a brief body with a clever soul."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -919,7 +1026,6 @@
      "definitionFit": "Stingo is an old name for strong beer, a kind of alcoholic drink."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "sharpness"
     }
@@ -961,7 +1067,6 @@
      "definitionFit": "Used as a noun, the word means a calm untroubled state, the peace that old age brings."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1002,7 +1107,6 @@
      "definitionFit": "Arthur, of Gilbert and the comic operas, shares a surname with a famous champion of the prize ring."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Ring"
@@ -1058,7 +1162,6 @@
      "definitionFit": "Walking on the balls of the feet is how one moves silently, so the verb means to go quietly."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Edward"
     }
@@ -1100,7 +1203,6 @@
      "definitionFit": "A curved line over notes in a score, and also an insinuation against someone's character."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -1119,9 +1221,32 @@
     "enumeration": "6"
    },
    "solution": "INDIES",
-   "annotationWithheld": {
-    "why": "'Inside for a change' as printed gives only wordplay (an anagram of INSIDE signalled by 'for a change'); no word defines INDIES",
-    "clue": "Inside for a change"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for a change",
+       "at": 7,
+       "note": "a change can be a change of order, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Inside",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stays indoors to vary the routine.",
+     "walkthrough": "No word of the clue defines the answer, the old name for lands in south Asia or the Caribbean."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
    }
   },
   {
@@ -1160,7 +1285,6 @@
      "definitionFit": "The Tuscan city gave the nursing heroine her first name, which stands just before her surname."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "nightingale"
@@ -1203,7 +1327,6 @@
      "definitionFit": "The single word is a botanical adjective meaning full of knots or swellings, and divided it says nothing is left to take."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Appearance"
@@ -1246,7 +1369,6 @@
      "definitionFit": "Shakespeare's porter names the pleasant, flower-lined path that leads to hell's fire with this yellow spring flower."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
