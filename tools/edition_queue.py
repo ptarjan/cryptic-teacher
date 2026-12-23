@@ -2550,6 +2550,9 @@ def fresh(papers, cache=fa.CACHE, now=None):
     a row as they lay one out), so this 30 s tick lists and stats nothing
     there. A read needs its own scan and those of the fresh editions
     dated SOLUTION_DAYS after it (where its solution prints)."""
+    import local_mirror
+    if local_mirror.path():
+        return [], []  # nothing is fetched into a partial PC copy: a folder just copied is not a new edition
     now = time.time() if now is None else now
     cache = Path(cache)
     if media_manifest.on_media(cache):
@@ -6147,6 +6150,7 @@ class _Poller:
             self.fresh_scans, self.fresh_reads = unchanged_eq(self.fresh_scans, self.new_scans), unchanged_eq(self.fresh_reads, self.new_reads)
 
     def poll_plan(self):
+        import local_mirror
         if self.may_start() and self.planner is None and not self.game_waits() and not self.media.held() and time.monotonic() >= getattr(self, "plan_defer_until", 0) and (
                 self.plan_done is None or time.monotonic() - self.plan_done >= self.replan and time.monotonic() - self.plan_done >= self.replan_after()):
             box = {"begun": time.monotonic(), "notes": []}
@@ -6159,7 +6163,7 @@ class _Poller:
                 except BaseException as e:  # raised again on the dispatch loop
                     box["error"] = e
             self.planner = (threading.Thread(target=make, daemon=True), box)
-            if self.planned is None and self.fetch:
+            if self.planned is None and self.fetch and not local_mirror.path():  # a partial copy: replan_all's saved plan
                 # Scans and reads start first; the fetch plan (every done
                 # edition's siblings, minutes off a cold cache) is made on
                 # the thread at once after.
