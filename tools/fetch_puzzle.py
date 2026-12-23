@@ -3773,7 +3773,7 @@ def index_deps_now():
     import blog_store
     import row_cache
     import shape_queue
-    ninas, listed_by = puzzle_tags.blogged_ninas(), shape_queue._listed_by_puzzle()
+    ninas, listed_by, kept_by = puzzle_tags.blogged_ninas(), shape_queue._listed_by_puzzle(), shape_queue._kept_by_puzzle()
     answer_rows("")
     answers, shim_md5 = _ANSWER_ROWS["by"], shim_record.reader()
     rels = puzzle_paths.relatives((), puzzle_paths.PUZZLE_DIR.parent)
@@ -3788,7 +3788,7 @@ def index_deps_now():
         side = None
         if name[:-len(".json")] + blog_store.SUFFIX in there:
             side = _SIDECAR_BLOBS.get(rel[:-len(".json")] + blog_store.SUFFIX) or sidecar_blob(path)
-        listed = tuple(sorted((listed_by.get(pid) or {}).items()))
+        listed = shape_queue._with_kept(pid, listed_by, kept_by)
         return (side, pid in ninas, shim_md5(f"{stem}.js"), answers.get(pid, []), listed,
                 sorted(solver_pick.picks(pid)), row_cache.verdict_code() if listed else None)
     return deps

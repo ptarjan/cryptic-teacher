@@ -17,7 +17,10 @@ its old hint and its row, marked "tried", so it is not redone; pending() skips
 tried rows. A later write in the same run still settles it (done() looks at
 every listed row, tried or not). A tried row comes back when the annotate code
 changes (rearmed()), except one whose reason leaves the reading to the model
-(MAY_STAY, model_judges()): keeping the hint was the answer.
+(MAY_STAY, model_judges()) and whose hint a try kept (kept()): that was the
+answer, so the site shows the hint again. It is not kept while the checker
+refused the parse that try offered ("refused") or a reader doubts the hint
+("doubt", the why).
 
 A row a reader found no run can fix holds a "cause": the hint is right and a rule
 refuses it, or the format has no form for the clue. No run takes it, at any tries; a rule or
@@ -239,7 +242,13 @@ def rows():
 def listed_ids(pid):
     """Puzzle `pid`'s rows as sorted (clue, reason) pairs: what of the list its index row reads
     (fetch_puzzle.index_row_deps keys the row on it, a folder not being a keyed data file)."""
-    return tuple(sorted((_listed_by_puzzle().get(pid) or {}).items()))
+    return _with_kept(pid, _listed_by_puzzle(), _kept_by_puzzle())
+
+
+def _with_kept(pid, listed_by, kept_by):
+    """listed_ids() off maps already read: a kept row's pair says so, since hidden() shows its hint."""
+    stay = kept_by.get(pid) or ()
+    return tuple(sorted((c, why, "kept") if c in stay else (c, why) for c, why in (listed_by.get(pid) or {}).items()))
 
 
 _pending_cache = {}
@@ -269,7 +278,7 @@ def release(cause):
     with locked():
         rs = load_all()
         ids = [r["id"] for r in rs if r.get("cause") == cause]
-        drop = {"cause", "tried", "tries", "tried_code"}
+        drop = {"cause", "tried", "tries", "tried_code", "refused", "doubt"}
         if ids:
             save_all([{k: v for k, v in r.items() if k not in drop} if r.get("cause") == cause else r for r in rs])
     return ids
@@ -298,6 +307,33 @@ def model_judges(reason):
     answer is final, at any code version. A reason naming a second class still has that fault to redo."""
     reason = model_reason(reason or "").rstrip(" .")
     return reason.endswith(MAY_STAY) and len(reason_names(reason)) == 1
+
+
+def kept(row):
+    """True when a try of the row kept the hint and that is the answer: the model judges it (model_judges),
+    the checker refused no parse on that try (note_refused), and no reader doubts the hint."""
+    if not row.get("tried") or MAY_STAY not in str(row.get("reason")) or row.get("doubt"):
+        return False
+    if "refused" in row and row["refused"] == (row.get("tried_code") or ""):
+        return False
+    return model_judges(row["reason"])
+
+
+def note_refused(pid, eids):
+    """The checker refused a new parse of clues `eids` ("22-across") of puzzle `pid`: a listed row the model
+    judges did not keep its hint on this code. Such a row is tried again like any other (rearmed)."""
+    clues = {f"{n}{d[:1]}" for n, _, d in (e.rpartition("-") for e in eids)}
+    sha = code_sha() or ""
+
+    def mark(r):
+        p, _, c = r["id"].partition("#")
+        return {**r, "refused": sha} if p == pid and c in clues and model_judges(r.get("reason")) else r
+    with locked():
+        path = file_of(pid)
+        rs = read(path)
+        out = [mark(r) for r in rs]
+        if out != rs:
+            put(path, out)
 
 
 def code_sha():
@@ -338,9 +374,9 @@ def capped(row):
 def rearmed(row, sha=None):
     """True for a tried row the burn should take again: the annotate code changed since its last
     try (tried_code differs; rows tried before it was kept count as changed) and it is under
-    MAX_TRIES (capped). Past the cap it stays hidden; exhausted() lists it. Never for a row the
-    model judges (model_judges): its one try settled it."""
-    if model_judges(row.get("reason")):
+    MAX_TRIES (capped). Past the cap it stays hidden; exhausted() lists it. Never for a row whose
+    hint a try kept (kept)."""
+    if kept(row):
         return False
     sha = sha or code_sha()
     tried = row.get("tried_code")
@@ -392,8 +428,8 @@ def _save_has_cache():
 
 def exhausted():
     """Row ids tried MAX_TRIES times and still flagged: the report of clues the model cannot fix.
-    Not a row the model judges (model_judges): its kept hint is an answer, not a failure."""
-    return [r["id"] for r in rows() if r.get("tried") and capped(r) and not model_judges(r.get("reason"))]
+    Not a row whose hint was kept (kept): that is an answer, not a failure."""
+    return [r["id"] for r in rows() if r.get("tried") and capped(r) and not kept(r)]
 
 
 _live_cache = {}
@@ -472,6 +508,7 @@ def listed(puzzle):
 
 def hidden(puzzle):
     """{entry id: reason} for the listed clues whose walkthrough the site hides: those still flagged.
+    A row whose hint a try kept (kept) hides nothing, unless a detector finds another fault in it.
     A stale row (settled(): no detector it names fires now) and a convention-series shape row (never
     redone, see exempt) hide nothing, so a fixed clue shows before its row is pruned. A row naming
     only SHOWING_DETECTORS (indicator_copy) hides nothing either, unless another finding is live."""
@@ -489,9 +526,11 @@ def verdict(puzzle, got):
     this for a puzzle with none, so those rows cannot depend on it."""
     by_id = {entry_id(e): e for e in puzzle.get("entries") or []}
     pid = puzzle.get("id")
+    stay = _kept_by_puzzle().get(pid) or ()
     return {k: why for k, why in got.items()
             if not exempt_reason(pid, why, puzzle) and not settled(by_id[k], why, puzzle)
-            and not leaves_hint_showing(by_id[k], why, pid)}
+            and not leaves_hint_showing(by_id[k], why, pid)
+            and not (clue_key(by_id[k]) in stay and not findings(by_id[k], pid=pid))}
 
 
 #: Detectors whose rows ask for a redo but leave the hint showing: the tree is sound and only a
@@ -522,6 +561,22 @@ def _listed_by_puzzle():
             out.setdefault(pid, {})[clue] = r.get("reason", "")
         _listed_cache.update(rows=rs, out=out)
     return _listed_cache["out"]
+
+
+_kept_cache = {}
+
+
+def _kept_by_puzzle():
+    """{puzzle id: {clue key}} for the rows whose hint a try kept (kept); one pass per file version."""
+    rs = rows()
+    if _kept_cache.get("rows") is not rs:
+        out = {}
+        for r in rs:
+            if kept(r):
+                pid, _, clue = r["id"].partition("#")
+                out.setdefault(pid, set()).add(clue)
+        _kept_cache.update(rows=rs, out=out)
+    return _kept_cache["out"]
 
 
 def findings(entry, ann=None, pid=None):
@@ -1367,7 +1422,7 @@ def mark_tried(pid):
     unchanged: the model looked at its flagged clues and kept them (11-03: 7 of 42 backfill runs in
     an hour, 6 on ddMissesWordplay), and with no _ann key for them done() never saw them, so the
     same rule queued the puzzle again and again. A tried row waits for the annotate code to change
-    (rearmed(), at most MAX_TRIES; never for one the model judges). Returns how many rows it marked."""
+    (rearmed(), at most MAX_TRIES; never once its hint is kept). Returns how many rows it marked."""
     sha = code_sha()
     marked = 0
     with locked():
@@ -1524,11 +1579,14 @@ def splice(base, donor, pid):
     # A row master settled for good (NO_TARGET_CAUSE) keeps it when a burn tree's older copy of the row,
     # tried again meanwhile, is spliced over it: the settle must not be undone by a push that predates it.
     held = {r["id"] for r in b if ours(r) and r.get("cause") == NO_TARGET_CAUSE}
+    # So do its marks against showing a hint ("refused", "doubt"), where the donor's copy has none.
+    marks = {r["id"]: {k: r[k] for k in ("refused", "doubt") if k in r} for r in b if ours(r)}
     after, anchor = {}, None
     for r in d:
         if not ours(r):
             anchor = r["id"] if r["id"] in others else anchor
         else:
+            r = {**marks.get(r["id"], {}), **r}
             if r["id"] in held and not r.get("cause"):
                 r = {**r, "cause": NO_TARGET_CAUSE}
             after.setdefault(anchor, []).append(r)

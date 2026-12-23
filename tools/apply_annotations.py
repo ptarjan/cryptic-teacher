@@ -1013,6 +1013,8 @@ def apply(path, annotations, by=None, only=None, partial=False):
             entry["clue"], entry["annotation"] = displaced[entry_id(entry)]
     apply_also(puzzle, annotations, errors, withheld)
     log_refusals(puzzle.get("id") or path.stem, errors, annotations)
+    if errors:      # a refused parse is no kept hint (shape_queue.kept)
+        shape_queue.note_refused(puzzle.get("id") or path.stem, [str(e).partition(": ")[0] for e in errors])
     if errors and partial:
         # A bag run: each failing clue is already left as it was (its new tree is
         # None above), so the clues that passed are written and these are reported

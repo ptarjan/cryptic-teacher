@@ -324,7 +324,8 @@ DERIVED = {"build_abbreviations.table": lambda: __import__("build_abbreviations"
 #: another answer has the row made again, and code that gives the same one has not moved it.
 #: puzzle_tags.blogged_ninas reads one table of every puzzle's ninas: plan_row_deps says whether the row's own is in it.
 VERDICTS = {("fetch_puzzle", "index_row"): ("shape_queue.verdict", "row_cache.verdict_code", "solver_pick.load",
-                                            "shape_queue._listed_by_puzzle", "shim_record.md5",
+                                            "shape_queue._listed_by_puzzle",
+                                            "shape_queue._kept_by_puzzle", "shim_record.md5",
                                             "fetch_puzzle.sidecar_blob", "fetch_puzzle.answer_rows"),
             ("plan_rows", "plan_row"): ("puzzle_tags.blogged_ninas",)}
 

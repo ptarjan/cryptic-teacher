@@ -486,6 +486,41 @@ Q.PATH.write_text(Q.dump([{**_row, "id": f"{puzzle['id']}#{Q.clue_key(a)}", "tri
                            "tried_code": "old"}]))
 Q.done(puzzle, {aid})       # the tree the detectors passed above
 check("a run that rewrote the clue still prunes the row", Q.load_all() == [])
+
+# What the site hides (Q.hidden): a kept hint shows; an untried row, one whose try the checker refused, one
+# with another live finding and one without the wording stay hidden. The index row's deps say which is kept.
+_key, _pid = Q.clue_key(a), puzzle["id"]
+def _one(**extra):
+    Q.PATH.write_text(Q.dump([{"id": f"{_pid}#{_key}", "reason": kept["reason"], **extra}]))
+    return Q.PATH.read_text()
+_tried = {"tried": True, "tries": 1, "tried_code": "abc"}
+_one()
+check("an untried row hides the hint", list(Q.hidden(puzzle)) == [aid])
+_untried_deps = Q.listed_ids(_pid)
+_one(**_tried)
+check("a tried one whose hint was kept shows it", Q.hidden(puzzle) == {})
+check("... and its index-row deps moved", Q.listed_ids(_pid) != _untried_deps and Q.listed_ids(_pid)[0][-1] == "kept")
+_findings = Q.findings
+Q.findings = lambda *args, **kw: ["noIndicator: x"]
+check("... but not with another live finding", list(Q.hidden(puzzle)) == [aid])
+Q.findings = _findings
+_one(**_tried, doubt="no definition")
+check("... nor one a reader doubts", list(Q.hidden(puzzle)) == [aid])
+_one(reason="gate-test: test", **_tried)
+check("a tried row without the wording stays hidden", list(Q.hidden(puzzle)) == [aid])
+check("... and its deps say nothing of being tried", Q.listed_ids(_pid) == ((_key, "gate-test: test"),))
+_one()
+Q.note_refused(_pid, [aid])
+Q.mark_tried(_pid)
+check("a try the checker refused stays hidden", list(Q.hidden(puzzle)) == [aid])
+check("... and is not asked again by the same code", not Q.rearmed(Q.load_all()[0]))
+_one(tried=True, tries=1, tried_code="old", refused="old")
+check("a refused row re-arms on a code change", Q.rearmed(Q.load_all()[0]))
+_one(tried=True, tries=2, tried_code="abc", refused="old")
+check("a later try with no refusal keeps the hint", Q.hidden(puzzle) == {})
+_marked = _one(**_tried, refused="abc")
+check("a burn tree's copy without the mark does not drop it",
+      json.loads(Q.splice(_marked, _one(**_tried), _pid))[0].get("refused") == "abc")
 Q._sha_cache.update(sha=None)
 Q.PATH = tmp / "shape_reannotate.json"
 

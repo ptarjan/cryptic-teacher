@@ -387,7 +387,7 @@ for name in ("stamp", "rows", "files", "load_all", "read", "_listed_by_puzzle"):
         "fetch_puzzle", idx_roots, opaque=[d for d in opaque if d != "shape_queue._listed_by_puzzle"]), True)
 check("and the row reads the queue by no other way",
       sorted(n for m, n in code_reach.reach("fetch_puzzle", idx_roots, opaque=opaque) if m == "shape_queue"),
-      ["_by_entry", "clue_key", "hidden", "listed", "listed_ids"])
+      ["_by_entry", "_with_kept", "clue_key", "hidden", "listed", "listed_ids"])
 row_reads = code_reach.reach("fetch_puzzle", {"index_row"}, opaque=row_cache.opaque_for("fetch_puzzle", {"index_row"}))
 deps_read = code_reach.reach("fetch_puzzle", {"index_row_deps"}, opaque=())
 for name in ("shim_record.md5", "fetch_puzzle.sidecar_blob", "fetch_puzzle.answer_rows"):
