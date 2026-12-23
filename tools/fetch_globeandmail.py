@@ -279,6 +279,12 @@ def solution_letters(box, cells):
     return "".join(box[x][y] for x, y in cells).upper()
 
 
+def without_notice(text):
+    """The text without the syndication notice, in either form the feed prints it."""
+    text = re.sub(r"\s*\([^)]*(?:©|Licensing|Limited|Ltd)[^)]*\)", "", text).strip()
+    return re.sub(r"\s*/?\s*©.*$", "", text).strip()
+
+
 def setter_name(author):
     """The byline without the syndication notice.
 
@@ -289,9 +295,7 @@ def setter_name(author):
     """
     if not author:
         return None
-    name = re.sub(r"\s*\([^)]*(?:©|Licensing|Limited|Ltd)[^)]*\)", "", author).strip()
-    name = re.sub(r"\s*/?\s*©.*$", "", name).strip()
-    return name or None
+    return without_notice(author) or None
 
 
 def convert(data, ymd):
@@ -328,7 +332,9 @@ def convert(data, ymd):
         raise ExpectedlyUnfetchable(
             f"{ymd}: The Weekender Cryptic — the Globe's own unnumbered Saturday "
             "puzzle, expected every Saturday, not part of this numbered series")
-    m = TITLE_RE.search(title)
+    # 2026-12-23 came titled "No 3451 (©News Licensing/Times Media Limited)":
+    # the notice the byline usually carries, on the title instead.
+    m = TITLE_RE.fullmatch(without_notice(title))
     if not m:
         raise ValueError(f"unrecognised title {data.get('title')!r} for {ymd}")
     number = int(m.group(1).replace(",", ""))
