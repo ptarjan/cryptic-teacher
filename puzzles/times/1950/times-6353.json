@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -123,9 +124,30 @@
     "enumeration": "9"
    },
    "solution": "RETICULAR",
-   "annotationWithheld": {
-    "why": "'Trial cure (anag.)' is fodder plus an anagram label only: no clue word defines RETICULAR and the puzzle has no preamble to define it",
-    "clue": "Trial cure (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "anag. is the abbreviation for anagram, so these letters are to be put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Trial cure",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue gives only the letters and a label, with no definition; the answer means like a net."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -385,9 +407,45 @@
     "enumeration": "5"
    },
    "solution": "RATIO",
-   "annotationWithheld": {
-    "why": "'It would be an operation in the open': RATIO set inside OPEN makes OPERATION, a reverse-style riddle with no word defining RATIO",
-    "clue": "It would be an operation in the open"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "It would be",
+       "at": 0,
+       "note": "'it would be' says what the answer would turn into, so the solver must work back from that longer result"
+      },
+      {
+       "text": "in",
+       "at": 25,
+       "note": "in says that the answer would sit inside other letters, which are therefore taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an operation",
+       "at": 12,
+       "gives": "OPERATION",
+       "note": "the word is used for its own letters"
+      },
+      {
+       "words": "the open",
+       "at": 28,
+       "gives": "OPEN",
+       "note": "the word is used for its own letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Surgeons might have to work out of doors.",
+     "walkthrough": "No word of the clue defines the answer, a proportion between two numbers. The clue describes what you get when it is set inside another word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "operation"
+    }
    }
   },
   {
@@ -767,9 +825,38 @@
     "enumeration": "4"
    },
    "solution": "SEEN",
-   "annotationWithheld": {
-    "why": "'Seven five short': SEVEN less V (five) gives SEEN, but no clue word defines SEEN",
-    "clue": "Seven five short"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "short",
+       "at": 11,
+       "note": "short of something means lacking it, so a letter is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Seven",
+       "at": 0
+      },
+      {
+       "words": "five",
+       "at": 6,
+       "gives": "V",
+       "note": "V is the Roman numeral for five"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group of seven is missing most of its members.",
+     "walkthrough": "No word of the clue defines the answer. Arithmetic would leave two, but the subtraction is done on the spelling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
    }
   },
   {
@@ -867,9 +954,62 @@
     "enumeration": "7"
    },
    "solution": "DIAGRAM",
-   "annotationWithheld": {
-    "why": "'Help turns before the end of the anagram': AID reversed plus GRAM gives DIAGRAM, but no clue word defines DIAGRAM",
-    "clue": "Help turns before the end of the anagram"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 11,
+       "note": "before puts one piece in front of the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns",
+         "at": 5,
+         "note": "to turn is to go the other way, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Help",
+         "at": 0,
+         "gives": "AID",
+         "note": "aid is help"
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "the end of",
+         "at": 18,
+         "note": "the end of a word is its closing stretch, here the closing half"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the anagram",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Assistance arrives just as a solver is finishing a jumble of letters.",
+     "walkthrough": "No word of the clue defines the answer, an explanatory drawing. 'Anagram' looks like an instruction to shuffle, but the word only lends its letters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "anagram"
+    }
    }
   },
   {
@@ -1104,9 +1244,45 @@
     "enumeration": "7"
    },
    "solution": "DILATED",
-   "annotationWithheld": {
-    "why": "'Performed with tardy intervention': LATE inside DID gives DILATED, but no clue word defines DILATED",
-    "clue": "Performed with tardy intervention"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 10,
+       "note": "with says that one piece is accompanied by another"
+      },
+      {
+       "text": "intervention",
+       "at": 21,
+       "note": "an intervention is literally a coming between, so one piece comes between the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Performed",
+       "at": 0,
+       "gives": "DID",
+       "note": "did means performed"
+      },
+      {
+       "words": "tardy",
+       "at": 15,
+       "gives": "LATE",
+       "note": "tardy means late"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stepped in at the last minute while a show was going on.",
+     "walkthrough": "No word of the clue defines the answer, which means widened."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "intervention"
+    }
    }
   },
   {
@@ -1503,9 +1679,30 @@
     "enumeration": "11"
    },
    "solution": "THEODOLITES",
-   "annotationWithheld": {
-    "why": "'Hot sole diet (anag.)' is fodder plus an anagram label only: no clue word defines THEODOLITES and the puzzle has no preamble to define it",
-    "clue": "Hot sole diet (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 15,
+       "note": "anag. is the abbreviation for anagram, so these letters are to be put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hot sole diet",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue gives only the letters and a label, with no definition; the answer names surveyors' instruments for measuring angles."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]

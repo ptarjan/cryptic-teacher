@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -56,7 +57,6 @@
      "definitionFit": "A high explosive used in blasting is exactly what makes things blow up."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "she"
@@ -92,7 +92,6 @@
      "definitionFit": "A summary is a condensed account; what one does with a meal from the menu is break it down in the stomach."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -145,7 +144,6 @@
      "definitionFit": "A French city is a place, so it can be the 'here' the clue points to."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "before"
     }
@@ -160,13 +158,54 @@
    },
    "length": 7,
    "clue": {
-    "text": "'Shake 'up, oil, it'll get liquid at the edges",
+    "text": "Shake up oil, it'll get liquid at the edges",
     "enumeration": "7"
    },
    "solution": "MELILOT",
-   "annotationWithheld": {
-    "why": "Shake up oil, it'll get liquid at the edges: anagram of OIL inside MELT, but no clue word defines MELILOT",
-    "clue": "'Shake 'up, oil, it'll get liquid at the edges"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "at the edges",
+       "at": 31,
+       "note": "what is at the edges lies on the outside, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it'll get liquid",
+       "at": 14,
+       "gives": "MELT",
+       "note": "to get liquid is to melt"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Shake up",
+         "at": 0,
+         "note": "to shake up is to agitate and disturb, so these letters are put into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "oil",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bottle of oil turns runny round the rim when it is agitated.",
+     "walkthrough": "No word of the clue defines the answer, a yellow-flowered clover."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "liquid"
+    }
    }
   },
   {
@@ -178,7 +217,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "Sound the horn and hand over two and a':quarter inches",
+    "text": "Sound the horn and hand over two and a quarter inches",
     "enumeration": "5,3,4",
     "separators": [
      {
@@ -192,9 +231,49 @@
     ]
    },
    "solution": "TOOTHANDNAIL",
-   "annotationWithheld": {
-    "why": "Sound the horn and hand over two and a quarter inches: TOOT + HAND + NAIL, but no clue word defines TOOTH AND NAIL",
-    "clue": "Sound the horn and hand over two and a':quarter inches"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 15,
+       "note": "and joins one piece on to the next"
+      },
+      {
+       "text": "over",
+       "at": 24,
+       "note": "in a down entry, over means that one piece stands above the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sound the horn",
+       "at": 0,
+       "gives": "TOOT",
+       "note": "to toot is to sound a horn"
+      },
+      {
+       "words": "hand",
+       "at": 19
+      },
+      {
+       "words": "two and a quarter inches",
+       "at": 29,
+       "gives": "NAIL",
+       "note": "a nail is an old measure of cloth, two and a quarter inches"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver hoots, then passes across a short length of something.",
+     "walkthrough": "No word of the clue defines the answer, which means fiercely, with every weapon to hand. The nail was a British draper's measure, a sixteenth of a yard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hand"
+    }
    }
   },
   {
@@ -227,7 +306,6 @@
      "definitionFit": "To levant is to abscond, and 'sloped off' is a slang synonym for slipping away; the Barchester chaplain Obadiah Slope gives the second reading."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -268,7 +346,6 @@
      "definitionFit": "Yearning or wistful desire is what the soul feels for a life beyond death."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -308,7 +385,6 @@
      "definitionFit": "A room set aside for children's games is literally a room for play, the dramatist's workroom in the pun."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "dramatist's"
@@ -365,7 +441,6 @@
      "definitionFit": "An archaic adjective for doleful, sorrowful and gloomy."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -391,30 +466,23 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "phrase",
+     "reading": "GANG LION",
      "parts": [
       {
-       "words": "toughs",
-       "at": 17,
-       "gives": "GANG",
-       "note": "a gang is a band of toughs or roughs"
-      },
-      {
-       "words": "The pride",
+       "words": "The pride of the toughs",
        "at": 0,
-       "gives": "LION",
-       "note": "the lion of a group is its star, its pride and boast"
+       "note": "a gang is a band of toughs, and a lion is a celebrated person, the one its fellows are proud of"
       }
      ]
     },
     "explanation": {
-     "surface": "The star of a street gang turns out to be a nervous wreck.",
-     "walkthrough": "'The pride of the toughs' reads as their champion, which a group calls its lion; the gang's lion is the pair of pieces in order.",
-     "definitionFit": "Anatomically, a ganglion is a knot of nerve cells, literally a bundle of nerves."
+     "surface": "The toughest member of the mob turns out to be terribly anxious.",
+     "walkthrough": "'Pride' also hints at the animal, since lions live in prides. The 'bundle of nerves' is meant literally, not as an anxious person.",
+     "definitionFit": "In anatomy it is a knot of nerve cells, so the everyday phrase is literally true."
     },
     "features": {
-     "answerInScene": false,
-     "aptDefinition": false,
+     "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "nerves"
     }
@@ -433,9 +501,50 @@
     "enumeration": "6"
    },
    "solution": "ENTAIL",
-   "annotationWithheld": {
-    "why": "Alien confusion about a square: pure wordplay (ALIEN anagram round T for T-square) with no defining word; the 1955 clue gives no definition of ENTAIL",
-    "clue": "Alien confusion about a square"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 16,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confusion",
+         "at": 6,
+         "note": "confusion is disorder, so these letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Alien",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "a square",
+       "at": 22,
+       "gives": "T",
+       "note": "a T-square is a draughtsman's instrument, so T is a kind of square"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A foreigner is bewildered by a city plaza.",
+     "walkthrough": "No word of the clue defines the answer, which means to involve as a consequence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "square"
+    }
    }
   },
   {
@@ -483,7 +592,6 @@
      "definitionFit": "A rare adjective from Greek peristera, a dove, meaning relating to pigeons or doves."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -523,7 +631,6 @@
      "definitionFit": "Doing good in secret is acting by furtive, unseen means, which is the sense of the word."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -562,7 +669,6 @@
      "definitionFit": "Exiles who have left their homeland, especially French refugees of the Revolution, are literally people going out."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Outgoing"
@@ -617,7 +723,6 @@
      "definitionFit": "Room for spectators who have no seats is space where people may stand."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "deputy"
     }
@@ -652,7 +757,6 @@
      "definitionFit": "A scrap is a fight, so to have fought is to have scrapped; to discard as rubbish is to throw on the scrap heap."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -692,7 +796,6 @@
      "definitionFit": "Curls across the forehead sit inside the front band of hair, the British word for bangs."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "curls"
@@ -712,9 +815,33 @@
     "enumeration": "12"
    },
    "solution": "CONDEMNATION",
-   "annotationWithheld": {
-    "why": "O Nan, mice don't change: pure anagram of O NAN MICE DONT with no defining word for CONDEMNATION",
-    "clue": "O Nan, mice don't change"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "change",
+       "at": 18,
+       "note": "to change is to alter, so these letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "O Nan, mice don't",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tells Nan that mice always stay the same.",
+     "walkthrough": "No word of the clue defines the answer, which means strong disapproval."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "change"
+    }
    }
   },
   {
@@ -730,9 +857,50 @@
     "enumeration": "7"
    },
    "solution": "ENZYMES",
-   "annotationWithheld": {
-    "why": "See my contortions about New Zealand: anagram of SEE MY round NZ, but no clue word defines ENZYMES",
-    "clue": "See my contortions about New Zealand"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 19,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "contortions",
+         "at": 7,
+         "note": "contortions are twistings out of shape, so these letters are bent into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "See my",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "New Zealand",
+       "at": 25,
+       "gives": "NZ"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bendy acrobat invites us to a tour of the Antipodes.",
+     "walkthrough": "No word of the clue defines the answer, the proteins that speed up reactions in living things."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -770,7 +938,6 @@
      "definitionFit": "A small egg-shaped wind instrument with finger holes, sometimes called a sweet potato."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -811,7 +978,6 @@
      "definitionFit": "Something out of sight is concealed, as the shy violet half was."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -869,7 +1035,6 @@
      "definitionFit": "The Austrian monk whose pea experiments founded genetics is the classic authority on inheritance."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -924,7 +1089,6 @@
      "definitionFit": "A region of central Italy is a place, the answer to 'where'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Where"
     }
@@ -959,7 +1123,6 @@
      "definitionFit": "To turn assets into cash is to sell out; to grasp what someone says is to see their meaning clearly."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -998,7 +1161,6 @@
      "definitionFit": "A lightweight straw hat named after the Central American isthmus is a piece of headgear from where the canal is."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1016,9 +1178,32 @@
     "enumeration": "8"
    },
    "solution": "ENGILDED",
-   "annotationWithheld": {
-    "why": "It makes Ned glide: the answer rearranged makes NED GLIDE, but no clue word defines ENGILDED",
-    "clue": "It makes Ned glide"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It makes",
+       "at": 0,
+       "note": "to make is to construct, so the letters are used as material to build something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ned glide",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something sends Ned sliding smoothly along.",
+     "walkthrough": "No word of the clue defines the answer, which means covered with gold."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "makes"
+    }
    }
   },
   {
@@ -1030,13 +1215,45 @@
    },
    "length": 6,
    "clue": {
-    "text": "Secret Service : accommodated by a : ' squirrel",
+    "text": "Secret Service accommodated by a squirrel",
     "enumeration": "6"
    },
    "solution": "DRESSY",
-   "annotationWithheld": {
-    "why": "Secret Service accommodated by a squirrel: SS inside DREY, but no clue word defines DRESSY",
-    "clue": "Secret Service : accommodated by a : ' squirrel"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accommodated by",
+       "at": 15,
+       "note": "accommodated means given room, so one piece is lodged inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a squirrel",
+       "at": 31,
+       "gives": "DREY",
+       "note": "a drey is a squirrel's nest, so it stands here for the animal's home"
+      },
+      {
+       "words": "Secret Service",
+       "at": 0,
+       "gives": "SS",
+       "note": "SS is the initials of Secret Service"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Spies are given lodgings by a small woodland animal.",
+     "walkthrough": "No word of the clue defines the answer, which means stylish or smart. The clue names the squirrel where its nest is meant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "accommodated"
+    }
    }
   },
   {
@@ -1074,7 +1291,6 @@
      "definitionFit": "Milton's word for the reedy pipes means thin and harsh-sounding, describing the screech of cheap straw instruments."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
