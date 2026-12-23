@@ -5,19 +5,26 @@ const T = require("./harness");
 const { ROOT, assert, clueText, entryId, fs, inSlice, path, pp, registry } = T;
 // A pure function of one puzzle file is checked when the file has no standing pass, not on
 // every push. A push run (tools/smoke_run.js, the cache) checks the files of the puzzles it
-// sweeps: the sample and the owed ones, which new and edited files always are (corpus.js).
+// sweeps: the sample and the owed ones, which new and edited files always are (corpus.js). Every slice
+// holds the sample, and reads its own puzzles of it: sync_optin.js records a pass for those alone.
 // The nightly (CT_FULL) checks every file of its slice, so a file nobody swept that day is
 // still read that night. Either way each file is read and parsed once, whatever the sweeps.
 const swept = new Set(T.corpus.map((p) => p.id));
-const mine = (f) => (T.FULL ? inSlice : (id) => swept.has(id))(path.basename(f, ".json"));
+const mine = (f) => ((id) => inSlice(id) && (T.FULL || swept.has(id)))(path.basename(f, ".json"));
 const parsed = new Map();
 const readPuzzle = (f) => {
   if (!parsed.has(f)) parsed.set(f, JSON.parse(fs.readFileSync(f, "utf8")));
   return parsed.get(f);
 };
-const sweptFiles = (files) => files.filter(mine);
-let listed = null;   // pp.puzzleFiles() walks and sorts the whole corpus: once
-const listing = () => listed || (listed = pp.puzzleFiles().filter((f) => /^[a-z0-9]+-\d+\.json$/.test(path.basename(f))));
+// The files of this slice's puzzles. Only the nightly walks and sorts the whole corpus for them (once).
+let listed = null;
+const listing = () => listed || (listed = T.FULL
+  ? pp.puzzleFiles().filter((f) => /^[a-z0-9]+-\d+\.json$/.test(path.basename(f)) && mine(f))
+  : [...swept].filter(inSlice).map((id) => {
+    const file = pp.find(id);
+    assert(file, `${id} is in the index and has no file under puzzles/`);
+    return file;
+  }).filter(Boolean));
 // --- clue text is text, and its italics are ranges ---
 // The papers ship clues as HTML. tools/fetch_puzzle.flatten_clue takes the tags
 // out and keeps the italics as clue.italics {at, length} ranges, because the text
@@ -38,19 +45,21 @@ const listing = () => listed || (listed = pp.puzzleFiles().filter((f) => /^[a-z0
      three and nobody would be told. tools/series.py's puzzle_id refuses to mint
      such a key, and this says so out loud — the filter and the minter have to
      agree, and this is where that agreement is checked. */
-  // Every .json in a puzzles/<series>/<year>/ folder but the authored drafts'.
-  const subdirs = (d) => fs.readdirSync(d, { withFileTypes: true }).filter((e) => e.isDirectory())
-    .map((e) => path.join(d, e.name));
-  const puzzleFiles = subdirs(pp.PUZZLE_DIR).filter((d) => path.basename(d) !== "authored")
-    .flatMap(subdirs).flatMap((y) => fs.readdirSync(y).filter((f) => f.endsWith(".json")).map((f) => path.join(y, f)));
-  const files = puzzleFiles.filter((f) => /^[a-z0-9]+-\d+\.json$/.test(path.basename(f)));
-  // A Set: the message is built on every run, and includes() over 108,000 files was quadratic.
-  const named = new Set(files);
-  assert(files.length === puzzleFiles.length,
-    "every puzzle file is named <series>-<number>.json, so the sweeps that filter on "
-    + "that shape see all of them: " + puzzleFiles.filter((f) => !named.has(f)).join(", "));
+  // Every .json in a puzzles/<series>/<year>/ folder but the authored drafts'. One slice walks them all.
+  if (T.SLICE.i === 0) {
+    const subdirs = (d) => fs.readdirSync(d, { withFileTypes: true }).filter((e) => e.isDirectory())
+      .map((e) => path.join(d, e.name));
+    const puzzleFiles = subdirs(pp.PUZZLE_DIR).filter((d) => path.basename(d) !== "authored")
+      .flatMap(subdirs).flatMap((y) => fs.readdirSync(y).filter((f) => f.endsWith(".json")).map((f) => path.join(y, f)));
+    const files = puzzleFiles.filter((f) => /^[a-z0-9]+-\d+\.json$/.test(path.basename(f)));
+    // A Set: the message is built on every run, and includes() over 108,000 files was quadratic.
+    const named = new Set(files);
+    assert(files.length === puzzleFiles.length,
+      "every puzzle file is named <series>-<number>.json, so the sweeps that filter on "
+      + "that shape see all of them: " + puzzleFiles.filter((f) => !named.has(f)).join(", "));
+  }
   let withItalics = 0;
-  sweptFiles(files).forEach((f) => {
+  listing().forEach((f) => {
     const puz = readPuzzle(f);
     puz.entries.forEach((e) => {
       assert(!/<\/?[a-zA-Z][^>]*>/.test(clueText(e)),
@@ -101,7 +110,7 @@ const listing = () => listed || (listed = pp.puzzleFiles().filter((f) => /^[a-z0
   const hasWords = (clue) => clue.trim() !== "";
   const index = JSON.parse(fs.readFileSync(path.join(ROOT, "puzzles", "index.json"), "utf8"));
   const annotatedInIndex = new Map(index.puzzles.map((p) => [p.id, p.annotated]));
-  sweptFiles(listing()).forEach((f) => {
+  listing().forEach((f) => {
     const puz = readPuzzle(f);
     puz.entries.forEach((e) => {
       assert(hasWords(clueText(e)) === !e.clue.missing,
@@ -179,7 +188,7 @@ const listing = () => listed || (listed = pp.puzzleFiles().filter((f) => /^[a-z0
     return /[ \-–]/.test(ans[cut]) ? ans.slice(0, cut) : null;
   };
 
-  sweptFiles(listing()).forEach((f) => {
+  listing().forEach((f) => {
     const puz = readPuzzle(f);
     puz.entries.forEach((e) => {
       const ans = e.annotation && e.annotation.answer;

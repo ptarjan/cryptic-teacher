@@ -29,10 +29,11 @@ function section(name, load, first) {
 }
 // A slow section that sweeps no puzzles (it reads the index, frozen fixtures, or
 // the first example it finds): one slice runs it, the slices taking turns.
-// Slice 0's own puzzles take the longest, so the first of these goes to slice 6, which has none.
+// Slice 0's own puzzles take the longest, so the first of these goes to slice 6, and slice 0 gets none.
+const TURNS = [6, 1, 2, 3, 4, 5, 7];
 let alone = 0;
 function inOneSlice(name, load) {
-  const turn = alone++ || 6;
+  const turn = TURNS[alone++];
   if (turn % T.SLICE.n === T.SLICE.i) section(name, load);
 }
 section("static_checks", () => require("./smoke/static_checks"));
@@ -68,7 +69,7 @@ section("type_rung", () => require("./smoke/type_rung"));
 section("rung_rules", () => require("./smoke/rung_rules"));
 inOneSlice("typing_reports", () => require("./smoke/typing_reports"));
 inOneSlice("stats", () => require("./smoke/stats"));
-section("linked_answers", () => require("./smoke/linked_answers"));
+inOneSlice("linked_answers", () => require("./smoke/linked_answers"));
 inOneSlice("puzzle_format", () => require("./smoke/puzzle_format"));
 inOneSlice("puzzle_switch", () => require("./smoke/puzzle_switch"));
 console.log("(smoke seconds by section: " + times.sort((a, b) => b[1] - a[1])
