@@ -24160,6 +24160,12 @@ def _column_edge(windows, x0, indent, itol):
     return None
 
 
+def _one_line(a, b, pitch):
+    """Whether the boxes `a` and `b` are one printed line read twice (two windows, two boxings): within half the line pitch of each
+    other and overlapping across."""
+    return abs((a[1] + a[3] - b[1] - b[3]) / 2) < pitch / 2 and min(a[2], b[2]) > max(a[0], b[0])
+
+
 def _relay_chain(windows, number, head):
     """[[(text, x0, y0)] the variants of each line] of the clue `number` whose first line starts with `head` (its first letters), a reader's
     `windows` ([(right edge, lines)]), or None: lines a window cut (as _cut_lines flags) are left out, the first line is the furthest right of
@@ -24174,7 +24180,7 @@ def _relay_chain(windows, number, head):
     spots = []
     for ln in starts:
         for sp in spots:
-            if abs(sp[0][1] - ln[1]) <= 8 and abs(sp[0][0] - ln[0]) <= 14:
+            if _one_line(sp[0], ln, pitch):
                 sp.append(ln)
                 break
         else:
@@ -24189,6 +24195,11 @@ def _relay_chain(windows, number, head):
             return None
     if not spots:
         return None
+    # the column's own words: a box left of its numbers is another column's, and a row joined from there takes this column's
+    # unnumbered line with it ("amusements (9) cups and saucers! (3)")
+    left = spots[0][0][0] - 14
+    windows = [(right, [w for w in found if w[0] >= left]) for right, found in windows]
+    pool = _joined_rows(windows)
     # the column's lines end at one right margin: a line past it runs into the print beside the column
     # (taken from the boxed lines a window read as they are: the joined rows hold what ran past the column and would raise it)
     ends = sorted(ln[2] for right, found in windows for ln in found
@@ -24211,6 +24222,9 @@ def _relay_chain(windows, number, head):
 
     def near(ref):
         row = [w for w in pool if abs((w[1] + w[3]) / 2 - (ref[1] + ref[3]) / 2) < 8 and abs(w[0] - ref[0]) < 14]
+        counted = [w[2] for w in row if _COUNT_END.search(w[4])]
+        if counted:  # a line that ends on a count ends there: what a variant holds past it is the print beside the column
+            row = [w for w in row if w[2] <= max(counted) + 12]
         reach = max(w[2] for w in row)
         return [w for w in row if w[2] > reach - 12]  # a variant that stops short of another lost the line's end
     if best is None:
@@ -24220,7 +24234,7 @@ def _relay_chain(windows, number, head):
         if any(_COUNT_END.search(w[4]) or _COUNT_LETTER.search(w[4]) for w in out[-1]):
             return out
         c = (cur[1] + cur[3]) / 2
-        nxt = [w for w in pool if abs((w[1] + w[3]) / 2 - c - pitch) < 0.3 * pitch and abs(w[0] - best[0] - indent) < itol and _clue_number(w[4]) is None]
+        nxt = [w for w in pool if abs((w[1] + w[3]) / 2 - c - pitch) < 0.3 * pitch and 0 < w[0] - best[0] < indent + itol and _clue_number(w[4]) is None]
         if not nxt:
             return None
         cur = max(near(min(nxt, key=lambda w: w[1] + w[3])), key=lambda w: w[2])
@@ -24430,15 +24444,22 @@ def _held_swaps(whole, part):
     ("quarreis", "preclous") that the clue held read right: then the laid word is no word. Where the laid word IS a known word ("of" for the
     held "on", "sing" for "song", "causes" for "cause:") the two spellings are one word each, the readers' pair against the held one, and
     nothing cached tells which is the print: _held_spelling does not choose, relaid_clues leaves such a clue as held (_held_conflicts)."""
-    words, at, out = whole.split(), 0, []
+    words, out = whole.split(), []
     held = [(w, _squeeze(w)) for w in part.split() if _squeeze(w)]
-    for k, w in enumerate(words):
-        a = _squeeze(w)
-        mine = next((h for h in held[at:at + 2] if a and h[1] != a and ocr_clues.within_one(h[1], a)), None)
-        if mine is not None and _known(mine[0].lower()):
-            out.append((k, mine[0]))
-        if any(h[1] == a or (mine is not None and h is mine) for h in held[at:at + 2]):
-            at = next(i for i in range(at, min(at + 2, len(held))) if held[i][1] == a or held[i] is mine) + 1
+    laid = [_squeeze(w) for w in words]
+    # the two clues' words aligned first: only a held word with no place of its own stands against a laid one, so a word the
+    # laid clue adds is never read as a misspelling of a later held word ("in the making, or breaking, of": "or" is not "of")
+    for tag, i1, i2, j1, j2 in SequenceMatcher(None, [h[1] for h in held], laid, autojunk=False).get_opcodes():
+        if tag != "replace":
+            continue
+        k = j1
+        for h, sq in held[i1:i2]:
+            m = next((j for j in range(k, j2) if laid[j] and ocr_clues.within_one(sq, laid[j])), None)
+            if m is not None:
+                # (a capitalised word is one too where the laid word is a word: "in France" held, "in Prance" laid)
+                if _known(h.lower()) or h[:1].isupper() and _known(words[m].lower()):
+                    out.append((m, h))
+                k = m + 1
     return out
 
 
