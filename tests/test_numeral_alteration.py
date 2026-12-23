@@ -7,7 +7,7 @@ import copy
 import sys
 from pathlib import Path
 
-import _path  # noqa: F401  (puts tools/ on sys.path)
+import _path  # puts tools/ on sys.path
 import fetch_puzzle
 import genius_puzzles
 import puzzle_integrity as pi
