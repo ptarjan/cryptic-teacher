@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -34,9 +35,41 @@
     "enumeration": "6"
    },
    "solution": "BREACH",
-   "annotationWithheld": {
-    "why": "Clue as held 'Time for oysters in the Strand ?' gives only wordplay (R, the oyster months, inside BEACH = strand) with no word defining a gap or rupture",
-    "clue": "Time for oysters in the Strand ?"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Strand",
+       "at": 20,
+       "gives": "BEACH",
+       "note": "a strand is a stretch of shore"
+      },
+      {
+       "words": "Time for oysters",
+       "at": 0,
+       "gives": "R",
+       "note": "by tradition oysters are eaten only in months whose names contain this letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is the season for eating shellfish on a well-known London street.",
+     "walkthrough": "The Strand is a London street, but here it is a sandy shore. No word defines the answer, a gap or a broken rule."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Strand"
+    }
    }
   },
   {
@@ -105,9 +138,51 @@
     "enumeration": "7"
    },
    "solution": "EPIGRAM",
-   "annotationWithheld": {
-    "why": "Clue as held 'Mare going up embraces pig coming down' gives only wordplay (MARE reversed around PIG) with no word defining a witty saying",
-    "clue": "Mare going up embraces pig coming down"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embraces",
+       "at": 14,
+       "note": "to embrace is to hold in one's arms, so one piece wraps round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "going up",
+         "at": 5,
+         "note": "in a down entry, going up means reading from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Mare",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "pig coming down",
+       "at": 23,
+       "gives": "PIG",
+       "note": "in a down entry a word coming down is written in its normal order"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two farm animals meet and cuddle on a slope.",
+     "walkthrough": "The answer runs down the grid, so 'up' and 'down' say which way each animal is written. No word defines it: a short witty saying."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "going"
+    }
    }
   },
   {
@@ -1103,36 +1178,28 @@
    "annotation": {
     "definitions": [
      {
-      "text": "river",
-      "at": 18
+      "text": "this river",
+      "at": 13
      }
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "in",
-       "at": 9,
-       "note": "the letters are put in a new arrangement, so they are to be rearranged"
-      }
-     ],
      "parts": [
       {
-       "words": "No",
-       "at": 0
-      },
-      {
-       "words": "reach",
-       "at": 3
+       "words": "No reach",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "A river so long that no stretch can be reached.",
-     "definitionFit": "In Greek myth it is the river of woe in the underworld."
+     "surface": "A waterway has no straight stretches.",
+     "walkthrough": "A reach is a straight stretch of a river, which suits the picture, but the words only supply letters.",
+     "definitionFit": "It is one of the rivers of the underworld in Greek myth, the river of woe."
     },
     "features": {
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "reach"
     }
    }
   },
@@ -1223,13 +1290,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "Top-drawer Solens",
+    "text": "Top-drawer Solons",
     "enumeration": "6"
    },
    "solution": "USAGES",
-   "annotationWithheld": {
-    "why": "Clue as held 'Top-drawer Solens' gives only wordplay (U plus SAGES, from Solons) with no word defining customs or practices",
-    "clue": "Top-drawer Solens"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Top-drawer",
+       "at": 0,
+       "gives": "U",
+       "note": "U is short for upper-class, as in 'U and non-U'"
+      },
+      {
+       "words": "Solons",
+       "at": 11,
+       "gives": "SAGES",
+       "note": "Solon was a wise lawgiver of ancient Athens, so Solons are wise men"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "These are lawgivers of the very best class.",
+     "walkthrough": "'Top-drawer' is British for upper-class. No word defines the answer, which means customs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Top-drawer"
+    }
    }
   }
  ]

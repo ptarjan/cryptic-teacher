@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -723,24 +724,18 @@
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "is the",
-       "at": 4,
-       "note": "the question asks who the letters are, inviting them to be rearranged into a person's name"
-      }
-     ],
      "parts": [
       {
        "words": "bather",
-       "at": 11
+       "at": 11,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "Someone asks the identity of a swimmer.",
-     "walkthrough": "The anagram signal is only the question form: rearrange BATHER into a woman's name.",
-     "definitionFit": "A woman's name answers the question of who someone is."
+     "surface": "Somebody asks the name of a person swimming.",
+     "walkthrough": "The question is a real one: 'Who' asks for a name, and the bather supplies its letters.",
+     "definitionFit": "The question asks for a person's name, and this is a woman's."
     },
     "features": {
      "aptDefinition": false,
@@ -1090,9 +1085,32 @@
     "enumeration": "5"
    },
    "solution": "SARAH",
-   "annotationWithheld": {
-    "why": "'A rash reformer': 'A rash' rearranged by 'reformer' gives the letters, but no word is left to define a woman's name",
-    "clue": "A rash reformer"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reformer",
+       "at": 7,
+       "note": "a reformer changes the shape of things, so the letters are formed again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A rash",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A campaigner for change acts too hastily.",
+     "walkthrough": "No word defines the answer, a woman's name: Abraham's wife in the Bible."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reformer"
+    }
    }
   },
   {
@@ -1148,9 +1166,60 @@
     "enumeration": "5"
    },
    "solution": "OKAPI",
-   "annotationWithheld": {
-    "why": "'Twisted oak and riven pine': the oak anagram plus PI from riven pine gives the letters, but no word is left to define the animal",
-    "clue": "Twisted oak and riven pine"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 12,
+       "note": "and joins one piece to the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Twisted",
+         "at": 0,
+         "note": "something twisted is bent out of shape, so the letters change order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "oak",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "riven",
+         "at": 16,
+         "note": "riven means split apart, so the word is cut in two and only its opening half is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pine",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two trees have been wrecked by a storm.",
+     "walkthrough": "No word defines the answer, an African animal related to the giraffe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "riven"
+    }
    }
   },
   {
