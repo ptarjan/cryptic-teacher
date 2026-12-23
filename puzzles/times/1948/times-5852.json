@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -114,9 +115,38 @@
     "enumeration": "7"
    },
    "solution": "LINNETS",
-   "annotationWithheld": {
-    "why": "'Let's go round the hostelry': LETS around INN gives LINNETS, but no word of the clue as held defines the birds",
-    "clue": "Let's go round the hostelry"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "go round",
+       "at": 6,
+       "note": "to go round something is to surround it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Let's",
+       "at": 0
+      },
+      {
+       "words": "the hostelry",
+       "at": 15,
+       "gives": "INN",
+       "note": "an inn is a hostelry, a pub that offers lodging"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody suggests a visit to the local pub.",
+     "walkthrough": "Nothing in the clue defines the answer, small songbirds of the finch family; old Times clues sometimes gave the wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -247,10 +277,32 @@
     "enumeration": "9"
    },
    "solution": "EXTENSION",
-   "annotationWithheld": {
-    "why": "'Next one is something in addition': NEXT ONE IS rearranged gives EXTENSION, but no clue word signals the anagram",
-    "clue": "Next one is something in addition",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "something in addition",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Next one is",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The following item on the list is an extra.",
+     "walkthrough": "The clue reads as plain English about a list, with its first three words serving only as letters. It prints no anagram signal, which was normal in The Times of 1948.",
+     "definitionFit": "It is a part added on, like a new room built at the back of a house."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Next"
+    }
    }
   },
   {
@@ -532,13 +584,61 @@
    },
    "length": 8,
    "clue": {
-    "text": "Half a minute, 'come in late",
+    "text": "Half a minute, come in late",
     "enumeration": "8"
    },
    "solution": "LAMINATE",
-   "annotationWithheld": {
-    "why": "'Half a minute, 'come in late': A plus MIN inside LATE gives LAMINATE, but no word of the clue as held defines it",
-    "clue": "Half a minute, 'come in late"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "come in",
+       "at": 15,
+       "note": "to come in is to enter, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "late",
+       "at": 23
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 5
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "Half",
+           "at": 0,
+           "note": "half tells you to keep only the first three of six letters"
+          }
+         ],
+         "parts": [
+          {
+           "words": "minute",
+           "at": 7
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A latecomer is asked to wait a moment before entering.",
+     "walkthrough": "Nothing in the clue defines the answer, which means to cover with a thin protective layer; old Times clues sometimes gave the wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Half"
+    }
    }
   },
   {
@@ -601,9 +701,40 @@
     "enumeration": "8"
    },
    "solution": "HOSTAGES",
-   "annotationWithheld": {
-    "why": "'The army takes a very long time': HOST plus AGES gives HOSTAGES, but no word of the clue as held defines it",
-    "clue": "The army takes a very long time"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 9,
+       "note": "takes means accepts or picks up, so one piece has another joined to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The army",
+       "at": 0,
+       "gives": "HOST",
+       "note": "a host is an old word for an army"
+      },
+      {
+       "words": "a very long time",
+       "at": 15,
+       "gives": "AGES",
+       "note": "ages is an informal way to say a very long time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The troops are extremely slow about getting something done.",
+     "walkthrough": "Nothing in the clue defines the answer, people held captive until a demand is met; old Times clues sometimes gave the wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "takes"
+    }
    }
   },
   {
@@ -619,9 +750,32 @@
     "enumeration": "9"
    },
    "solution": "AMERICANS",
-   "annotationWithheld": {
-    "why": "'Cream is an alternative presentation': CREAM IS AN rearranged gives AMERICANS, but no word of the clue as held defines it",
-    "clue": "Cream is an alternative presentation"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "alternative presentation",
+       "at": 12,
+       "note": "an alternative presentation is another way of setting something out, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cream is an",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pudding can be served another way, with cream.",
+     "walkthrough": "Nothing in the clue defines the answer, people from the United States; old Times clues sometimes gave the wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "presentation"
+    }
    }
   },
   {
@@ -916,9 +1070,32 @@
     "enumeration": "8"
    },
    "solution": "POLITICO",
-   "annotationWithheld": {
-    "why": "'Cool tip I extract from it': COOL TIP I rearranged gives POLITICO, but no word of the clue as held defines it",
-    "clue": "Cool tip I extract from it"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "extract from it",
+       "at": 11,
+       "note": "to extract something from the letters is to get a new word out of them by rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cool tip I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody picks up a clever piece of advice from something they read.",
+     "walkthrough": "Nothing in the clue defines the answer, somebody whose career is in government; old Times clues sometimes gave the wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tip"
+    }
    }
   },
   {
@@ -930,13 +1107,42 @@
    },
    "length": 5,
    "clue": {
-    "text": "Swallowing without that to and-fro movement",
+    "text": "Swallowing without that to-and-fro movement",
     "enumeration": "5"
    },
    "solution": "ALLOW",
-   "annotationWithheld": {
-    "why": "'Swallowing without that to and-fro movement': SWALLOWING less SWING gives ALLOW, but no word of the clue as held defines it",
-    "clue": "Swallowing without that to and-fro movement"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 11,
+       "note": "without means lacking, so some letters are to be taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Swallowing",
+       "at": 0
+      },
+      {
+       "words": "that to-and-fro movement",
+       "at": 19,
+       "gives": "SWING",
+       "note": "a swing is a movement to and fro, like a pendulum's"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody gulps food down with the throat hardly moving.",
+     "walkthrough": "The letters removed are not in one run: two go from the front and three from the end. Nothing in the clue defines the answer, which means to permit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "movement"
+    }
    }
   },
   {
@@ -952,9 +1158,32 @@
     "enumeration": "4"
    },
    "solution": "APSE",
-   "annotationWithheld": {
-    "why": "'Split peas': PEAS rearranged gives APSE, but no word of the clue as held defines it",
-    "clue": "Split peas"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Split",
+       "at": 0,
+       "note": "to split something is to break it up, so the letters are separated and set in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "peas",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "These are the dried pulses used in a thick soup.",
+     "walkthrough": "Nothing in the clue defines the answer, the rounded recess at the east end of a church; old Times clues sometimes gave the wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Split"
+    }
    }
   },
   {

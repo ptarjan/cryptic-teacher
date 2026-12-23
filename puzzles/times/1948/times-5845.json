@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -70,13 +71,44 @@
    },
    "length": 4,
    "clue": {
-    "text": "6 degrees for the commanding officer",
+    "text": "6 degree for the commanding officer",
     "enumeration": "4"
    },
    "solution": "COMA",
-   "annotationWithheld": {
-    "why": "Clue held as '6 degrees for the commanding officer': CO + MA (an arts degree) gives the letters, but no clue word defines the answer.",
-    "clue": "6 degrees for the commanding officer"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "for",
+       "at": 9,
+       "note": "for means intended to go to, so one piece is handed over to be joined to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the commanding officer",
+       "at": 13,
+       "gives": "CO",
+       "note": "CO is the abbreviation for commanding officer"
+      },
+      {
+       "words": "6 degree",
+       "at": 0,
+       "gives": "MA",
+       "note": "6 stands for the answer at 6 across, a branch of study, and the degree in it is an MA, Master of the subject"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The officer in charge is awarded some kind of university honour.",
+     "walkthrough": "The number stands for the answer at 6 across, so solve that first. Nothing in the clue defines the answer, a state of deep unconsciousness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "degree"
+    }
    }
   },
   {
@@ -262,9 +294,39 @@
     "enumeration": "4"
    },
    "solution": "ARTS",
-   "annotationWithheld": {
-    "why": "Clue held as 'He's left a suit': HEARTS less HE gives the letters, but no clue word defines the answer.",
-    "clue": "He's left a suit"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "'s left",
+       "at": 2,
+       "note": "something that has left is gone, so its letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a suit",
+       "at": 10,
+       "gives": "HEARTS",
+       "note": "hearts is one of the four suits in a pack of cards"
+      },
+      {
+       "words": "He",
+       "at": 0,
+       "gives": "HE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man has gone away and forgotten some of his clothes.",
+     "walkthrough": "'Suit' suggests clothing, but it belongs to a pack of cards. Nothing in the clue defines the answer, the subjects studied outside the sciences."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "suit"
+    }
    }
   },
   {
@@ -434,9 +496,33 @@
     "enumeration": "4"
    },
    "solution": "APEX",
-   "annotationWithheld": {
-    "why": "Clue held as 'Become a 15 of an unknown quantity': APE (become an imitator) + X gives the letters, but no clue word defines the answer.",
-    "clue": "Become a 15 of an unknown quantity"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Become a 15 of",
+       "at": 0,
+       "gives": "APE",
+       "note": "15 stands for the answer at 15 across, a mimic, and to act as a mimic of somebody is to ape them"
+      },
+      {
+       "words": "an unknown quantity",
+       "at": 15,
+       "gives": "X",
+       "note": "x is the usual algebraic symbol for an unknown quantity"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is urged to turn into a mysterious number of something.",
+     "walkthrough": "The number stands for the answer at 15 across, so solve that first. Nothing in the clue defines the answer, which means the highest point."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quantity"
+    }
    }
   },
   {
@@ -471,27 +557,21 @@
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "for",
-       "at": 15,
-       "note": "the letters stand in for something else once rearranged, the old-fashioned way of signalling a reshuffle"
-      }
-     ],
      "parts": [
       {
        "words": "Not more hands",
-       "at": 0
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "No more workers are needed for this pair.",
-     "walkthrough": "'for' rearranges NOT MORE HANDS; 'these two' is a pair of relatives.",
-     "definitionFit": "A parent and her male child form a pair, the two people the clue points to."
+     "surface": "A couple already have all the helpers they need.",
+     "walkthrough": "'These two' says only that the answer is a pair, and the letters supply who they are. The clue prints no anagram signal, which was normal in The Times of 1948.",
+     "definitionFit": "The answer names a pair of people, a parent and her boy."
     },
     "features": {
-     "aptDefinition": true,
+     "aptDefinition": false,
      "misdirectedWord": "hands"
     }
    }
@@ -684,10 +764,32 @@
     "enumeration": "6"
    },
    "solution": "CHASTE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Untouched sachet': an anagram of SACHET with no word to signal the anagram; 'Untouched' is the definition.",
-    "clue": "Untouched sachet",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Untouched",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "sachet",
+       "at": 10,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small scented packet has never been opened.",
+     "walkthrough": "'Untouched' seems to describe the packet, but it is the definition. The clue prints no anagram signal, which was normal in The Times of 1948.",
+     "definitionFit": "Both can mean virginal, never having had a lover."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Untouched"
+    }
    }
   },
   {
@@ -699,14 +801,36 @@
    },
    "length": 8,
    "clue": {
-    "text": "The pack mule is sweet",
+    "text": "The packmule is sweet",
     "enumeration": "8"
    },
    "solution": "PLUMCAKE",
-   "annotationWithheld": {
-    "why": "Clue held as 'The pack mule is sweet': an anagram of PACK MULE with no word to signal the anagram; 'sweet' is the definition.",
-    "clue": "The pack mule is sweet",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sweet",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "packmule",
+       "at": 4,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The animal that carries the baggage has a lovely nature.",
+     "walkthrough": "'Sweet' reads as praise for the animal, but here it is something to eat. The clue prints no anagram signal, which was normal in The Times of 1948.",
+     "definitionFit": "It is a rich baked treat full of raisins or currants, so something sugary to eat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sweet"
+    }
    }
   },
   {
