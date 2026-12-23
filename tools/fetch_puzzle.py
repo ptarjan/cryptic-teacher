@@ -2570,6 +2570,11 @@ PRINTED_COUNT_WRONG = {
     ('nation-3442', '22-across'): (
         '3,5', '7',
         "the page's printed grid picture, which is not half-turn symmetric, numbers exactly as the clue list does and gives 22-across seven cells"),
+    ("nation-3167", "15-down"): (
+        "10", "9",
+        "the page's printed grid picture (half-turn symmetric, numbering exactly as the clue list does) "
+        "gives 15-down nine cells where the page prints (10); every other light measures as printed. "
+        "SOBRIQUET, the anagram of ROBS and QUIET the clue asks for, is nine letters"),
     ("nation-247", "6-down"): (
         "6", "5",
         "the page's printed grid picture gives 6-down five cells (row 5 blocks "
