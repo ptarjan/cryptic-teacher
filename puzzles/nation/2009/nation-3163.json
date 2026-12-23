@@ -79,7 +79,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -132,7 +133,6 @@
      "definitionFit": "Well-intended means meant kindly; read literally, it describes a hole whose intended outcome is a water well."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "deep"
@@ -204,7 +204,6 @@
      "definitionFit": "Empiric means based on observation and experiment, the opposite of relying on theory."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "Rip"
     }
@@ -258,7 +257,6 @@
      "definitionFit": "A liaison is a secret love affair, here in the plural."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Setting"
     }
@@ -306,7 +304,6 @@
      "definitionFit": "A nonpareil is a person or thing having no match, so peerless."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "April"
     }
@@ -355,7 +352,6 @@
      "definitionFit": "An ember is a piece of coal or wood left smouldering after a fire has died down."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true
     }
    }
@@ -391,7 +387,6 @@
      "definitionFit": "To debunk is to show up an idea or belief as untrue, which deflates or discourages it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "bed"
@@ -440,7 +435,6 @@
      "definitionFit": "To discuss something is to talk about it with others."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "point"
     }
@@ -495,7 +489,6 @@
      "definitionFit": "Charleston is the state capital of West Virginia, so a resident is a native of that state."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Norfolk"
     }
@@ -542,7 +535,6 @@
      "definitionFit": "Speaking at great length means talking for a very long time, in the fullest detail."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "ramblers"
@@ -591,7 +583,6 @@
      "definitionFit": "To explain something is to make clear its cause or account for it."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "reason"
     }
@@ -634,7 +625,6 @@
      "definitionFit": "To babysit is to mind children in their parents' absence, which means staying with them."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "command"
@@ -673,7 +663,6 @@
      "definitionFit": "A term is both a word with a fixed meaning and one of the parts into which an academic year is split."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -706,64 +695,50 @@
     ],
     "wordplay": {
      "op": "charade",
-     "indicators": [
-      {
-       "text": "started",
-       "at": 76,
-       "note": "the auto group comes at the start of the answer, before everything else"
-      }
-     ],
      "parts": [
       {
-       "words": "the auto group",
+       "words": "the auto group started",
        "at": 61,
        "gives": "AA",
-       "note": "the AAA, or AA, is the motoring association that helps drivers"
+       "note": "AA is the Automobile Association, a motorists' group; started says that it opens the answer"
       },
       {
        "words": "Mr. Reagan",
        "at": 92,
        "gives": "RON",
-       "note": "Ronald Reagan, the president, was known as Ron"
+       "note": "Ronald Reagan, the US president, was known as Ron"
       },
       {
-       "op": "charade",
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "the wrong way",
+         "at": 107,
+         "note": "going the wrong way means travelling backwards, so the letters are read from right to left"
+        }
+       ],
        "parts": [
         {
-         "op": "anagram",
-         "indicators": [
-          {
-           "text": "the wrong way",
-           "at": 107,
-           "note": "the word rub together with the letter from 'Right' are put the wrong way round, out of their written order"
-          }
-         ],
-         "parts": [
-          {
-           "words": "rub",
-           "at": 103,
-           "note": "taken as written"
-          }
-         ]
-        },
-        {
-         "words": "Right",
-         "at": 122,
-         "gives": "R"
+         "words": "rub",
+         "at": 103
         }
        ]
+      },
+      {
+       "words": "Right",
+       "at": 122,
+       "gives": "R"
       }
      ]
     },
     "explanation": {
-     "surface": "A wry remark about an unpopular vice president, with a dig at Reagan being rubbed up the wrong way by a car lobby.",
-     "walkthrough": "Aaron Burr, Jefferson's vice president, killed Alexander Hamilton in a duel in 1804 and was later tried for treason.",
-     "definitionFit": "Burr was the third US vice president, whose reputation was ruined by the Hamilton duel and treason trial."
+     "surface": "An unpopular vice president is compared with a car lobby that began to irritate Reagan.",
+     "walkthrough": "'Rub the wrong way' reads as one idiom for annoying somebody; split it, and only 'rub' gives letters.",
+     "definitionFit": "Jefferson's vice president killed Alexander Hamilton in a duel in 1804 and was later tried for treason."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
-     "misdirectedWord": "group"
+     "misdirectedWord": "rub"
     }
    }
   },
@@ -804,7 +779,6 @@
      "definitionFit": "Being found in contempt of court is a penalty for defying or insulting the court during proceedings."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "held"
@@ -842,7 +816,6 @@
      "definitionFit": "To preclude an event is to make it impossible beforehand, preventing it."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -889,7 +862,6 @@
      "definitionFit": "Ossa is a mountain in Thessaly, which the giants of myth piled on Pelion to reach heaven."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "absurd",
      "misdirectedWord": "written"
@@ -944,7 +916,6 @@
      "definitionFit": "A vendetta is a prolonged feud between people or families, often involving revenge."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Paris"
     }
@@ -981,7 +952,6 @@
      "definitionFit": "Gad as a verb means wander idly; as a noun it is a pointed stick used as a goad."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Chases"
     }
@@ -1029,7 +999,6 @@
      "definitionFit": "To decry something is to condemn it publicly as bad or worthless."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "bemoaned"
     }
@@ -1072,7 +1041,6 @@
      "definitionFit": "To blue-pencil a text is to edit or cut it, which an editor does to passages they dislike."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true
     }
    }
@@ -1125,7 +1093,6 @@
      "definitionFit": "The Chinook people lived around the lower Columbia River in what is now Washington and Oregon."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "common"
     }
@@ -1162,7 +1129,6 @@
      "definitionFit": "The Greek exclamation for a discovery is also the name of a Californian city."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1198,7 +1164,6 @@
      "definitionFit": "Nocturnal describes animals or activities that are active or happen during the hours of darkness."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1269,7 +1234,6 @@
      "definitionFit": "'Not so!' is a colloquial denial, saying a claim is false."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "soon"
     }
@@ -1317,7 +1281,6 @@
      "definitionFit": "To deign is to stoop to do something one considers beneath one's dignity."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "shown"
     }
@@ -1372,7 +1335,6 @@
      "definitionFit": "Aliment is a formal word for food or nourishment, which is what a meal is made of."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "worker"
     }
@@ -1409,7 +1371,6 @@
      "definitionFit": "Detroit is a city, so a place, and the surname of a well-known Broadway character."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Nathan"
     }
@@ -1457,7 +1418,6 @@
      "definitionFit": "The diamondback terrapin and the diamondback rattlesnake are both named for the pattern on their skin or shell."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "absurd",
      "misdirectedWord": "supports"

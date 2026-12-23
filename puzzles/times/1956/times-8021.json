@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -57,7 +58,6 @@
      "definitionFit": "Mobility is the capacity for motion; it was also once a slang term for the rabble."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -98,7 +98,6 @@
      "definitionFit": "Elephants are said never to forget, so they keep their recall for ever."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -116,9 +115,50 @@
     "enumeration": "6"
    },
    "solution": "BARODA",
-   "annotationWithheld": {
-    "why": "Clue 'Graduate on the broken road' is all wordplay (BA + an anagram of ROAD) with no word defining BARODA, an Indian city; there is no preamble to define it",
-    "clue": "Graduate on the broken road"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on the",
+       "at": 9,
+       "note": "in a down entry, a piece that is on another sits directly above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Graduate",
+       "at": 0,
+       "gives": "BA",
+       "note": "a BA, or Bachelor of Arts, is a university graduate"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 16,
+         "note": "something broken is in pieces, so the letters are put together in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "road",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with a degree is travelling along a damaged highway.",
+     "walkthrough": "The clue has no definition, as old Times clues sometimes did not: the wordplay gives a city in Gujarat, in western India, now called Vadodara."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "broken"
+    }
    }
   },
   {
@@ -157,7 +197,6 @@
      "definitionFit": "Liberty is freedom, which only someone unshackled can enjoy."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "bound"
@@ -200,7 +239,6 @@
      "definitionFit": "Thugs were Indian robber-assassins who killed their victims by strangling; the word now means any violent ruffian."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "neck"
@@ -243,7 +281,6 @@
      "definitionFit": "Hillsides and banks are tilted ground, and their incline is plainly visible."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "inclinations"
@@ -263,10 +300,32 @@
     "enumeration": "7"
    },
    "solution": "LATVIAN",
-   "annotationWithheld": {
-    "why": "Clue 'A valiant European' is an anagram of 'valiant' to LATVIAN with no word signalling the anagram; old-style indicator-less clue the grammar cannot express",
-    "clue": "A valiant European",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "European",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "valiant",
+       "at": 2,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brave person from the Continent.",
+     "walkthrough": "Clues of the 1950s could leave an anagram unannounced: the words beside the definition simply have the right letters.",
+     "definitionFit": "Someone from Riga, on the Baltic coast, comes from Europe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "valiant"
+    }
    }
   },
   {
@@ -312,7 +371,6 @@
      "definitionFit": "Pretoria is the administrative capital of South Africa, so it is a place on that continent."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -353,7 +411,6 @@
      "definitionFit": "The missing word is compassion or fellow-feeling, which heeds the shared life of ordinary people."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -371,9 +428,27 @@
     "enumeration": "8"
    },
    "solution": "MARABOUT",
-   "annotationWithheld": {
-    "why": "Clue 'Literally ram' is a reverse clue (MAR ABOUT reads as 'ram' turned round) with no word defining MARABOUT, the stork or Muslim holy man; there is no preamble to define it",
-    "clue": "Literally ram"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reverse",
+     "reading": "MAR + ABOUT",
+     "parts": [
+      {
+       "words": "Literally ram",
+       "at": 0,
+       "note": "ram is the word 'mar' turned about, and 'literally' says to look at its letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It seems to ask for the plain meaning of a male sheep.",
+     "walkthrough": "The clue has no definition, as old Times clues sometimes did not. The word it gives is a large African stork, or a Muslim holy man."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Literally"
+    }
    }
   },
   {
@@ -419,7 +494,6 @@
      "definitionFit": "A current is a flow of water, and a brook or river is exactly such a flow."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Current"
     }
@@ -461,7 +535,6 @@
      "definitionFit": "H. G. Wells wrote 'The Time Machine', about an apparatus for travelling through time."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "timely"
@@ -504,7 +577,6 @@
      "definitionFit": "A rider is an appended clause to a document, and also a person on a horse."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "documentary"
@@ -554,7 +626,6 @@
      "definitionFit": "Manitoba is one of the prairie provinces of Canada, so it is a region located there."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -602,7 +673,6 @@
      "definitionFit": "Copious means abundant, plentiful, given generously."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "measure"
     }
@@ -644,7 +714,6 @@
      "definitionFit": "A sycophant is a toady who fawns on the powerful, so this adjective means flattering and servile."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Fawn"
@@ -701,7 +770,6 @@
      "definitionFit": "A dragoman is an interpreter who acts as a guide for travellers in the Middle East."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -742,7 +810,6 @@
      "definitionFit": "A scorcher is a very hot day, the one that beats all others for heat."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "heat"
@@ -785,7 +852,6 @@
      "definitionFit": "The person at a hotel or office front desk greets and books in arriving guests."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "scruple"
@@ -828,7 +894,6 @@
      "definitionFit": "The missing word is the surname in the title of Pinero's 1911 comedy."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -869,7 +934,6 @@
      "definitionFit": "Études are composed exercises for practising an instrument, called in English by this name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -910,7 +974,6 @@
      "definitionFit": "Liquor is spirits or strong drink; in pharmacy it names a medicinal solution."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -965,7 +1028,6 @@
      "definitionFit": "The Severn is Britain's longest river, flowing through Wales and western England to the Bristol Channel."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1006,7 +1068,6 @@
      "definitionFit": "Browning's poem has a line about 'her geranium flower', the pot plant by the dead girl's bed."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1047,7 +1108,6 @@
      "definitionFit": "Supine means lying face upward, with the back on the ground."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "earth"
@@ -1090,7 +1150,6 @@
      "definitionFit": "A foil is a fencing sword, and as a verb the word means to frustrate or thwart."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Baffling"
@@ -1133,7 +1192,6 @@
      "definitionFit": "A mahout is the Indian keeper and driver of an elephant, the animal proverbial for its memory."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "mount"
     }
@@ -1175,7 +1233,6 @@
      "definitionFit": "Solitude is the state of being alone, which by nature cannot have a companion."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -1225,7 +1282,6 @@
      "definitionFit": "Nervous agitation is the consequence of being emotionally disturbed."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "upset"
@@ -1268,7 +1324,6 @@
      "definitionFit": "A plastron is a stiffened shirt front, or the padded chest protector worn in fencing."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "front"

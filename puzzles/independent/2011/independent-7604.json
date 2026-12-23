@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -255,7 +256,58 @@
     "text": "Genuine pause in hostilities as head of contingent withdraws",
     "enumeration": "4"
    },
-   "solution": "TRUE"
+   "solution": "TRUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Genuine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "withdraws",
+       "at": 51,
+       "note": "to withdraw is to pull out, so something is taken away from the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pause in hostilities",
+       "at": 8,
+       "gives": "TRUCE",
+       "note": "a truce is an agreed pause in fighting"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head of",
+         "at": 32,
+         "note": "the head of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "contingent",
+         "at": 40
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fighting really does stop as the commander of a detachment pulls back.",
+     "walkthrough": "'Head of contingent' looks like the officer in command, but it is only a letter.",
+     "definitionFit": "Something real and not fake can be described like this, as in a real friend."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 6,
@@ -1517,7 +1569,55 @@
     "text": "Headless deity represented as legendary figure",
     "enumeration": "4"
    },
-   "solution": "YETI"
+   "solution": "YETI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "legendary figure",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "represented",
+       "at": 15,
+       "note": "represented is read as 're-presented', shown again in a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Headless",
+         "at": 0,
+         "note": "headless means having lost the head, so the opening letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "deity",
+         "at": 9
+        },
+        {
+         "gives": "D"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A god with no head is shown as a character from myth.",
+     "walkthrough": "'Represented' looks like 'depicted', but it is to be read as presented afresh.",
+     "definitionFit": "The Abominable Snowman of the Himalayas is a creature of legend."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "represented"
+    }
+   }
   },
   {
    "number": 29,

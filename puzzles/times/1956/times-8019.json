@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -652,10 +653,32 @@
     "enumeration": "6"
    },
    "solution": "REALLY",
-   "annotationWithheld": {
-    "why": "Lely R.A. — indeed ! (6): REALLY is an anagram of LELY RA with no word signalling the anagram; the scan prints the same",
-    "clue": "Lely R.A. — indeed !",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "indeed",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Lely R.A.",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is surprised to hear the painter Lely called a Royal Academician.",
+     "walkthrough": "Sir Peter Lely, the court painter, died in 1680, long before the Royal Academy was founded in 1768, hence the astonished 'indeed!'.",
+     "definitionFit": "Both words can express surprise at news, or mean 'in fact'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "indeed"
+    }
    }
   },
   {
@@ -1001,9 +1024,45 @@
     "enumeration": "7"
    },
    "solution": "HANOVER",
-   "annotationWithheld": {
-    "why": "The highwayman's demand is a copper short (7): HAND OVER less D (a copper, an old penny) gives HANOVER, but no word in the clue defines it",
-    "clue": "The highwayman's demand is a copper short"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "is",
+       "at": 24,
+       "note": "'is' ties the phrase before it to its condition, that of having something missing"
+      },
+      {
+       "text": "short",
+       "at": 36,
+       "note": "to be short of something is to lack it, so a letter is left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The highwayman's demand",
+       "at": 0,
+       "gives": "HANDOVER",
+       "note": "a highwayman orders travellers to hand over their money"
+      },
+      {
+       "words": "a copper",
+       "at": 27,
+       "gives": "D",
+       "note": "D is the old abbreviation for a penny, a copper coin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The robber on the road is asking for a penny less than he should.",
+     "walkthrough": "The clue has no definition, as old Times clues sometimes did not. The wordplay gives a German city, whose royal house supplied Britain's kings from George I."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "copper"
+    }
    }
   },
   {
@@ -1060,9 +1119,48 @@
     "enumeration": "6"
    },
    "solution": "TENETS",
-   "annotationWithheld": {
-    "why": "Set broken after ten (6): TEN + ETS (SET rearranged) gives TENETS, but no word in the clue defines it",
-    "clue": "Set broken after ten"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 11,
+       "note": "after says that one piece follows the other in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ten",
+       "at": 17
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 4,
+         "note": "something broken is in pieces, so the letters are put together in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Set",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A collection of things was smashed some time past ten o'clock.",
+     "walkthrough": "The clue has no definition, as old Times clues sometimes did not. The word it gives means principles or beliefs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Set"
+    }
    }
   },
   {
