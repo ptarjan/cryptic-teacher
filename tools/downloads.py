@@ -422,8 +422,9 @@ BOOK_REPRINTS = ROOT / "book-reprints"
 # tools/acquire_book.py's per-book report and public text layer.
 IA_ACQUIRE = ROOT / "ia-acquire"
 # The standing source-discovery job's ledger (probes.jsonl), found.json, leads.jsonl and saved
-# pages (tools/source_discovery.py, tools/source_probes.py).
-SOURCE_DISCOVERY = ROOT / "source-discovery"
+# pages (tools/source_discovery.py, tools/source_probes.py). About 16 MB, locked and appended to all
+# through a run, so it stays on the local disk and off the media share.
+SOURCE_DISCOVERY = Path.home() / ".cache" / "source-discovery"
 # YouTube solve-along subtitles, <channel>/subs/*.vtt (tools/ctc_transcripts.py).
 YOUTUBE = ROOT / "youtube"
 FT_PDF = ROOT / "ft-pdf"
