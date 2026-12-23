@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -176,10 +177,32 @@
     "enumeration": "4"
    },
    "solution": "TEAK",
-   "annotationWithheld": {
-    "why": "Kate Wood (4): an anagram of KATE gives TEAK (Wood), but no clue word signals the anagram",
-    "clue": "Kate Wood",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wood",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Kate",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The clue looks like a woman's full name.",
+     "walkthrough": "The capital W makes the second word look like a surname, but it is the material.",
+     "definitionFit": "It is a hard, durable timber from Asia, used for ships and garden furniture."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wood"
+    }
    }
   },
   {
@@ -195,9 +218,39 @@
     "enumeration": "7"
    },
    "solution": "XANTHUS",
-   "annotationWithheld": {
-    "why": "Vote if so old-fashioned (7): the wordplay is X (vote) + AN (old-fashioned 'if') + THUS (so), but no clue word defines XANTHUS",
-    "clue": "Vote if so old-fashioned"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Vote",
+       "at": 0,
+       "gives": "X",
+       "note": "a cross, written like the letter X, marks a ballot paper"
+      },
+      {
+       "words": "if",
+       "at": 5,
+       "gives": "AN",
+       "note": "an is an archaic word for if, found in Shakespeare"
+      },
+      {
+       "words": "so old-fashioned",
+       "at": 8,
+       "gives": "THUS",
+       "note": "thus is a rather dated way of saying so"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Anyone with outdated tastes is urged to go to the polls.",
+     "walkthrough": "'Old-fashioned' covers the word for 'if' as well as the one for 'so'. No word defines the answer, a river and city of ancient Lycia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Vote"
+    }
    }
   },
   {
@@ -967,9 +1020,57 @@
     "enumeration": "7"
    },
    "solution": "CHATTEL",
-   "annotationWithheld": {
-    "why": "Have a little talk and let's turn up afterwards (7): the wordplay is CHAT (have a little talk) + TEL (let turned up), but no clue word defines CHATTEL and 'Have' would be a verb for a noun",
-    "clue": "Have a little talk and let's turn up afterwards"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 19,
+       "note": "and joins the second piece on to the first"
+      },
+      {
+       "text": "afterwards",
+       "at": 37,
+       "note": "afterwards says that this piece comes later than the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Have a little talk",
+       "at": 0,
+       "gives": "CHAT",
+       "note": "to chat is to talk in a friendly way"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn up",
+         "at": 29,
+         "note": "in a down entry, a word turned up reads from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "let's",
+         "at": 23,
+         "gives": "LET",
+         "note": "the word let, with the 's read as 'is'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people plan to gossip first and arrive at the event later.",
+     "walkthrough": "'Turn up' looks like 'arrive', but in a down entry it is a direction. No word defines the answer, a movable possession: the whole clue is wordplay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
    }
   },
   {

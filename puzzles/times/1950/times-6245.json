@@ -21,7 +21,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -514,10 +515,37 @@
     "enumeration": "9"
    },
    "solution": "MERGANSER",
-   "annotationWithheld": {
-    "why": "Duck and green ... arms (as the scan prints it): GREEN + ARMS is an anagram of the answer, but no clue word signals the anagram; only the dots stand where an indicator would be.",
-    "clue": "Duck and green .. arms",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Duck",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "green",
+       "at": 9,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      },
+      {
+       "words": "arms",
+       "at": 18,
+       "note": "these letters join the same pool; the dots only separate the two words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird is oddly paired with limbs, or weapons, of a green colour.",
+     "walkthrough": "The dots hint that something is missing, but they only separate two words whose letters are used together.",
+     "definitionFit": "This is a fish-eating diving bird with a saw-edged bill, related to the goosander."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arms"
+    }
    }
   },
   {
