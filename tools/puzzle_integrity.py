@@ -332,6 +332,9 @@ PUBLISHED_WRONG = {
         "EGGLESS less its Gs (ELESS, reversed in \"missel evacuated\") fills the five "
         "cells the grid gives it; the preamble says numbers count the full answer, "
         "which has seven letters under a clue printed (6)",
+    ("nation-3178", "9-down: clue says (7) = 7, answer holds 8"):
+        "TENTACLE (NET and CLEAT, each an anagram) fills the eight cells the grid "
+        "gives it; The Nation's own page prints the clue (7)",
 }
 
 # The LENGTH findings that are a light the Guardian never linked, not a mistake in
