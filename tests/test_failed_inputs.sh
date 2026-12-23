@@ -167,6 +167,31 @@ git -C "$sand" checkout -q -- puzzles/hd/undated/hd-1.json   # the run's edits d
 check "hd-1 is skipped once its edits are gone" "$(ledger skipped annotate | grep -c '^hd-1$')" "1"
 rm -rf "$sand/.git"
 
+echo "a pass over the ledger asks one git, and answers as a git a question does"
+git -C "$sand" init -q
+puzzle hd-1 ""; puzzle hd-2 DOG
+git -C "$sand" add puzzles/hd/undated
+git -C "$sand" -c user.name=t -c user.email=t@t commit -qm keyless
+puzzle hd-1 CAT; puzzle hd-3 EMU   # an edit HEAD lacks, a file HEAD lacks
+out=$(cd "$sand" && PYTHONPATH="$REPO/tools" python3 - <<'EOF'
+import failed_inputs as fi
+ids = ["hd-1", "hd-2", "hd-3", "hd-4", "hd-2"]
+each = [fi.committed(i) for i in ids]
+ran, real = [], fi.subprocess.Popen
+class Counted(real):
+    def __init__(self, cmd, *a, **k):
+        ran.append(cmd[3]); super().__init__(cmd, *a, **k)
+fi.subprocess.Popen = Counted
+with fi.one_pass():
+    once = [fi.committed(i) for i in ids]
+print("same:", once == each, [bool(x) for x in each], each[0][1]["entries"][0]["solution"] == "")
+print("shows:", ran.count("show"), "batches:", ran.count("cat-file"), "after:", fi._ONE_GIT)
+EOF
+)
+check "the same puzzles, as committed" "$(grep '^same' <<<"$out")" "same: True [True, True, False, False, True] True"
+check "off one git" "$(grep '^shows' <<<"$out")" "shows: 0 batches: 1 after: None"
+rm -rf "$sand/.git"
+
 echo "a change to the code or data that refused a row makes it due by itself"
 out=$(cd "$sand" && PYTHONPATH="$REPO/tools" python3 - "$sand" <<'EOF'
 import json, os, sys

@@ -46,6 +46,7 @@ annotation fails validation) would lose a tracked record with the rest.
 """
 import yield_cpu  # a nice-19 burn's session yields too
 import argparse
+import contextlib
 import functools
 import hashlib
 import json
@@ -115,6 +116,70 @@ def _git(cwd, *args):
     return r.stdout if r.returncode == 0 else None
 
 
+class _OneGit:
+    """`git show HEAD:<path>` answered by one `git cat-file --batch` a tree, and each folder's tree
+    asked once, for a pass over the ledger: a fork or two a record was 25 to 45 s of every stage of
+    the burn's re-plan on a loaded machine (900 records, 12-23)."""
+
+    def __init__(self):
+        self.tops, self.procs = {}, {}
+
+    def top(self, folder):
+        # Every puzzle file is in the one tree its corpus is in.
+        key = puzzle_paths.PUZZLE_DIR if folder.is_relative_to(puzzle_paths.PUZZLE_DIR) else folder
+        if key not in self.tops:
+            self.tops[key] = _git(folder, "rev-parse", "--show-toplevel")
+        return self.tops[key]
+
+    def show(self, top, name):
+        proc = self.procs.get(top)
+        if proc is None:
+            proc = self.procs[top] = subprocess.Popen(["git", "-C", str(top), "cat-file", "--batch"],
+                                                      stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+        proc.stdin.write(f"HEAD:{name}\n".encode())
+        proc.stdin.flush()
+        head = proc.stdout.readline().split()
+        if len(head) != 3 or not head[2].isdigit():
+            return None   # "HEAD:<path> missing"
+        body = proc.stdout.read(int(head[2]) + 1)[:-1]
+        return body.decode("utf-8") if head[1] == b"blob" else None
+
+    def close(self):
+        for proc in self.procs.values():
+            proc.stdin.close()
+            proc.stdout.close()
+            proc.wait()
+
+
+#: The _OneGit of the pass under way, else None: each question is then a git of its own.
+_ONE_GIT = None
+
+
+@contextlib.contextmanager
+def one_pass():
+    """For a pass over many records: one git answers committed(), and each series' folder is listed
+    once (puzzle_paths.listed_once), not stat'd a year at a time for each record."""
+    global _ONE_GIT
+    if _ONE_GIT is not None:
+        yield
+        return
+    _ONE_GIT = _OneGit()
+    try:
+        with puzzle_paths.listed_once():
+            yield
+    finally:
+        _ONE_GIT.close()
+        _ONE_GIT = None
+
+
+def _top_of(folder):
+    return _ONE_GIT.top(folder) if _ONE_GIT else _git(folder, "rev-parse", "--show-toplevel")
+
+
+def _show(top, name):
+    return _ONE_GIT.show(top, name) if _ONE_GIT else _git(top, "show", f"HEAD:{name}")
+
+
 def committed(pid):
     """Puzzle <pid> as HEAD holds it: ("puzzle", dict) for its file,
     ("clues", dict) for a clues-only file, or None when it is not in a git
@@ -127,8 +192,8 @@ def committed(pid):
     solved again after a recorded failure; repeats of unshipped solves were
     ~3-4% of the burn's spend). So a record hashes what is committed.
     """
-    path = puzzle_paths.find(pid)
-    top = _git(path.parent if path else ROOT, "rev-parse", "--show-toplevel")
+    path = puzzle_paths.find_listed(pid)
+    top = _top_of(path.parent if path else ROOT)
     if top is None:
         return None
     top = Path(top.strip())
@@ -136,7 +201,7 @@ def committed(pid):
     # path reads two tree objects; the `ls-files` glob below reads the whole ~110k-entry
     # index (tens of MB per call, one per ledger record per fingerprint change, 10-17).
     guesses = []
-    for found in (puzzle_paths.find(pid), clues_only.find(pid)):
+    for found in (path, clues_only.find(pid)):
         try:
             rel = Path(found).resolve().relative_to(top.resolve()).as_posix() if found else None
         except (OSError, ValueError):
@@ -144,7 +209,7 @@ def committed(pid):
         if rel and rel.endswith(f"/{pid}.json"):
             guesses.append(rel)
     for name in guesses:
-        text = _git(top, "show", f"HEAD:{name}")
+        text = _show(top, name)
         if text is None:
             continue
         try:
@@ -154,7 +219,7 @@ def committed(pid):
         return ("clues" if name.startswith("clues_only/") else "puzzle", data)
     names = _git(top, "ls-files", "--", f"puzzles/*/*/{pid}.json", f"clues_only/*/{pid}.json")
     for name in (names or "").split():
-        text = _git(top, "show", f"HEAD:{name}")
+        text = _show(top, name)
         if text is None:
             continue   # staged, never committed
         try:
@@ -178,7 +243,7 @@ def puzzle_inputs(pid, held=None):
     if held is not None:
         puzzle = held[1]
     else:
-        path = puzzle_paths.find(pid)
+        path = puzzle_paths.find_listed(pid)
         if path is None:
             # Held as its clues alone: those are its inputs (tools/clues_only.py).
             return clues_only.read(pid) if "-" in str(pid) else None
@@ -289,7 +354,7 @@ def code_version(kind, pid, reason):
         if held:
             date = held[1].get("date")
         else:   # not in a git tree: the file on disk is the only copy
-            path = puzzle_paths.find(other)
+            path = puzzle_paths.find_listed(other)
             try:
                 date = json.loads(path.read_text(encoding="utf-8")).get("date") if path else None
             except (OSError, ValueError):
@@ -395,7 +460,8 @@ def alone(cmd):
 
 def skipped(data, kind):
     """Ids whose recorded failure is on the puzzle as it is now."""
-    return sorted(i for i, rec in data[kind].items() if not due(kind, i, rec))
+    with one_pass():
+        return sorted(i for i, rec in data[kind].items() if not due(kind, i, rec))
 
 
 def spent_retry(held, data, pid):
@@ -487,12 +553,13 @@ def skipped_fingerprint(data):
     """What every answer of `skipped` is a function of, bar the clock: the
     ledger, each recorded puzzle's file (tree and clues-only copy), the tools
     code that versions a refusal, and git HEAD (committed() reads from it).
-    Statting these is cheap; due() per record forks git three times."""
+    Statting these is cheap; due() per record reads the puzzle, and git for the others its reason names."""
     ids = sorted({i for kind in KINDS for i in data[kind]})
     with os.scandir(TOOLS) as it:
         code = sorted((e.name, _stat(e.path)) for e in it if e.name.endswith(".py"))
-    return [_stat(LEDGER), code, (_git(ROOT, "rev-parse", "HEAD") or "").strip(),
-            [(i, _stat(puzzle_paths.find(i) or "-"), _stat(clues_only.find(i) or "-")) for i in ids]]
+    with puzzle_paths.listed_once():
+        files = [(i, _stat(puzzle_paths.find_listed(i) or "-"), _stat(clues_only.find(i) or "-")) for i in ids]
+    return [_stat(LEDGER), code, (_git(ROOT, "rev-parse", "HEAD") or "").strip(), files]
 
 
 def skipped_all(data, now=None, cache=None):

@@ -1317,6 +1317,12 @@ pool_replan() {
     # shell is doing; a timed-out planner exits 124 and its output is discarded.
     plan_left() { local n=$(( POOL_PLAN_SECS - (${EPOCHREALTIME/[.,]/} - t0) / 1000000 )); echo $(( n > 1 ? n : 1 )); }
     unset UNIT_MORE
+    # Seconds of each stage, said at the end: a re-plan over its limit then names the one that took it.
+    local stages="" stage_us=$t0
+    plan_stage() {
+      local now=${EPOCHREALTIME/[.,]/}
+      stages+="${stages:+, }$1 $(( (now - stage_us) / 1000000 ))s"; stage_us=$now
+    }
     # A run lasts days: the backlog is read again, so a puzzle filed or made
     # eligible since the run started joins the queue. An id still queued or in
     # flight is not added again. One this run already finished is, when the
@@ -1328,11 +1334,17 @@ pool_replan() {
     if [ "$POOL_PLANNED" = 1 ]; then
       for id in "${queue[@]:$at}" "${POOL_RUNS[@]}" $(cat "$RUNS"/*.bag 2>/dev/null); do held[$id]=1; done
       mapfile -t blocked < <(python3 tools/failed_inputs.py skipped annotate solve)
-      for id in $(timeout -k 5 "$(plan_left)" python3 tools/prereset_plan.py --backlog \
-          "${blocked[0]:-}" "${blocked[1]:-}" 2>/dev/null); do
+      plan_stage "failures on record"
+      # Half of what is left at most: a slow backlog costs this re-plan its new ids, never the order.
+      timeout -k 5 $(( $(plan_left) / 2 + 1 )) python3 tools/prereset_plan.py --backlog \
+        "${blocked[0]:-}" "${blocked[1]:-}" >"$f.back" 2>/dev/null
+      why=$?
+      [ "$why" = 0 ] || echo "re-plan: the backlog read exited $why, so no new id joins this time" >&2
+      for id in $(cat "$f.back"); do
         [ -n "${held[$id]:-}" ] || { held[$id]=1; echo "$id"; }
       done >"$f.new"
       cat "$f.new" >>"$f.in"
+      plan_stage backlog
     fi
     # Queued ids still waiting on a solution reread leave the queue here (they come back through --backlog once
     # their edition is read); the lockout's requeued/resumed runs and the hand requests stay. If the check fails,
@@ -1344,8 +1356,12 @@ pool_replan() {
       : >"$f.wait"
     fi
     rm -f "$f.in2"
-    timeout -k 5 "$(plan_left)" python3 tools/prereset_plan.py --cover-first "$requeued$resumed" <"$f.in" >"$f.out"
+    plan_stage "waiting on a reread"
+    CT_PLAN_EARLY="$f.early" timeout -k 5 "$(plan_left)" \
+      python3 tools/prereset_plan.py --cover-first "$requeued$resumed" <"$f.in" >"$f.out"
     echo "$?" >"$f.rc"
+    plan_stage order
+    echo "re-plan stages: $stages" >&2
     # The planner's own time, apart from the commits this shell made while it
     # ran: 10-17 a re-plan "took" 1610s, most of it serial commits (the planner
     # was 45-320s), and most of that a corpus walk fresh_rows now skips.
@@ -1379,6 +1395,14 @@ pool_replan() {
     sleep "$POOL_PLAN_POLL"
   done
   wait "$pid" 2>/dev/null
+  # A planner stopped at its limit, here or by its own timeout, may have worked the order out
+  # already, all but the indicator cover (prereset_plan._early): that order is taken.
+  if [ "$RELOAD_ASKED" != 1 ] && [ -s "$f.early" ] && [ "$(cat "$f.rc" 2>/dev/null)" != 0 ]; then
+    mv "$f.early" "$f.out"
+    echo 0 >"$f.rc"
+    touch "$f.done"
+    echo "--- the planner was stopped: its order from before the indicator cover is taken ---"
+  fi
   if [ -e "$f.done" ]; then
     held=()
     for id in "${queue[@]:$at}" "${POOL_RUNS[@]}" $(cat "$RUNS"/*.bag 2>/dev/null); do held[$id]=1; done
@@ -1410,7 +1434,7 @@ pool_replan() {
       echo "--- re-plan done in ${waited}s (planner ${planner_s}s) but discarded, the queue keeps its order: $why ---"
     fi
   fi
-  rm -f "$f" "$f.in" "$f.wait" "$f.new" "$f.out" "$f.done" "$f.rc" "$f.secs"
+  rm -f "$f" "$f.in" "$f.wait" "$f.new" "$f.out" "$f.done" "$f.rc" "$f.secs" "$f.back" "$f.early" "$f.early.tmp"
   POOL_PLAN_BUSY=""
 }
 # The held ids leave the queue in one go when the hold or its release list changes (owner 12-10: the

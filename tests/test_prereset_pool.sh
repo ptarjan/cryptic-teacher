@@ -173,6 +173,11 @@ python3() {
           # sleep is for a length no run waits out, so the verdict never rests on
           # how long it lasts: only the pool's own stop ends it.
           [ -z "${PLAN_HANG:-}" ] || ! grep -q '^start ' "$EVENTS" || sleep "$PLAN_HANG"
+          # PLAN_EARLY: once a run is under way the planner has its order (here reversed) but for the
+          # cover, hands it over as prereset_plan._early does, and hangs.
+          if [ -n "${PLAN_EARLY:-}" ] && grep -q '^start ' "$EVENTS"; then
+            tac >"$CT_PLAN_EARLY"; sleep "$PLAN_EARLY"
+          fi
           # PLAN_UNTIL_REFILL: a re-plan with runs under way works until the pool
           # has started a run after FAIL_ID failed, so that failure is reaped,
           # and its slot refilled, while this planner still runs. A pool that
@@ -444,6 +449,16 @@ check "a stopped re-plan is logged and leaves the order as it was" \
   "1 pooltest-$$-h1 pooltest-$$-h2 pooltest-$$-h3" \
   "$(printf '%s\n' "$out" | grep -cm1 '^--- re-plan still running after') $(awk '$1 == "start" { print $2 }' "$EVENTS" | head -3 | tr '\n' ' ' | sed 's/ $//')"
 grep -q '^ALERT' "$EVENTS" && { echo "FAIL alert raised: $(grep '^ALERT' "$EVENTS")"; fails=$((fails + 1)); }
+# Stopped at the limit with its order worked out but for the indicator cover: that order is taken.
+early_replan() {
+  queue=(a1 a2 a3) at=0
+  echo "start x 0" >"$EVENTS"
+  RELOAD_ASKED=0 POOL_PLANNED=0 PLAN_EARLY="3000.$$" POOL_PLAN_SECS=3 POOL_PLAN_POLL=0.1 pool_replan
+  echo "queue=${queue[*]}"
+}
+early=$(early_replan 2>/dev/null)
+check "a planner stopped after working its order out: the order is taken" "1 queue=a3 a2 a1" \
+  "$(printf '%s\n' "$early" | grep -c '^--- re-plan done in [0-9]*s (planner [0-9?]*s): order taken') $(printf '%s\n' "$early" | grep '^queue=')"
 # A reload asked (USR1/HUP) while the planner runs abandons the re-plan at once, instead of
 # waiting out POOL_PLAN_SECS with old code (reload_due holds while POOL_PLAN_BUSY): the planner is
 # killed, the queue keeps its order, and the busy mark is cleared for run_pool's reload.

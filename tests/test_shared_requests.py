@@ -55,6 +55,13 @@ check("a lifted hold reopens its requests, not the glued clue one",
 q.REQUESTS.write_text(json.dumps({**row("a"), "clues": q.clue_key([("1a", "x")]), "why": ["glued clue"]}) + "\n")
 check("a glued clue row does not stand for a later request of the same clues", ["printedClue"],
       (q.request_reread(puzzle, [("1a", "x")], ["printedClue"], one=True) or {}).get("why"))
+# The clue gate asks after ~1,600 puzzles a plan: the lists are joined once while neither moves.
+first = q._joined()
+check("asked again with no list moved, the same join is handed back", True, q._joined()[0] is first[0])
+check("each puzzle's rows are those of the list", {i: [r for r in q.requests() if r["id"] == i] for i in ids()}, first[1])
+check("a request filed is not filed again", None, q.request_reread(puzzle, [("1a", "x")], ["printedClue"], one=True))
+check("one of other clues is", True, bool(q.request_reread(puzzle, [("2d", "y")], ["printedClue"], one=True)))
+check("and is in the list at once", len(first[0]) + 1, len(q.requests()))
 check("every held row names a puzzle and why", True,
       all(why for why in json.loads((Path(q.__file__).parent / "data" / "reread_by_hand.json").read_text()).values()))
 sys.exit(fails > 0)

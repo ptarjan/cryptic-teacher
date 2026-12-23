@@ -1101,23 +1101,39 @@ def _by_source(known):
     return {(filer, key): row for filer, key, row in known.values()}
 
 
-#: The shared copy's rows as last read whole: the list only grows, so a shorter one is being overwritten.
+#: [the shared copy's rows as last read whole]: the list only grows, so a shorter one is being overwritten.
 _SHARED_KEPT = []
+#: (this machine's rows, the shared copy's, their join, {puzzle id: its rows of the join}) of the last call.
+_REQUESTS_MEMO = [None]
+
+
+def _joined():
+    """(requests(), {puzzle id: its rows of them}), shared: do not mutate. Joined again only when one of the two
+    lists moved (_parsed hands back the same tuple while its file stands): the clue gate asks after ~1,600 puzzles
+    a plan, and joining ~27,000 rows for each was two of the burn's re-plan's ten minutes (12-23)."""
+    own = _parsed(REQUESTS)
+    try:
+        shared = _parsed(SHARED_REQUESTS) if SHARED_REQUESTS else ()
+    except (OSError, ValueError):
+        shared = ()
+    if _SHARED_KEPT and len(shared) < len(_SHARED_KEPT[0]):
+        shared = _SHARED_KEPT[0]
+    _SHARED_KEPT[:] = [shared]
+    hit = _REQUESTS_MEMO[0]
+    if hit is None or hit[0] is not own or hit[1] is not shared:
+        seen = {(r["id"], r.get("clues"), r["requestedAt"]) for r in own}
+        rows = [*own, *(r for r in shared if (r["id"], r.get("clues"), r["requestedAt"]) not in seen)]
+        by_id = {}
+        for r in rows:
+            by_id.setdefault(r["id"], []).append(r)
+        hit = _REQUESTS_MEMO[0] = (own, shared, rows, by_id)
+    return hit[2], hit[3]
 
 
 def requests():
     """This machine's requests, then the shared copy's that it lacks. While the copy cannot be read or is shorter
     than before (being overwritten, the share away) its last whole reading stands."""
-    own = jsonl_rows(REQUESTS)
-    try:
-        shared = jsonl_rows(SHARED_REQUESTS) if SHARED_REQUESTS else []
-    except (OSError, ValueError):
-        shared = []
-    if len(shared) < len(_SHARED_KEPT):
-        shared = _SHARED_KEPT
-    _SHARED_KEPT[:] = list(shared)
-    seen = {(r["id"], r.get("clues"), r["requestedAt"]) for r in own}
-    return own + [r for r in shared if (r["id"], r.get("clues"), r["requestedAt"]) not in seen]
+    return list(_joined()[0])
 
 
 #: Puzzles being corrected by hand from their page images, {id: why}: no reread of one is asked for or open until its
@@ -1442,8 +1458,8 @@ def request_reread(puzzle, clues, why, one=False):
     key = clue_key(clues)
     # A request naming a doubted answer is not swallowed by an earlier one of the same clues that did not (times-4297:
     # asked 12-06 for a shared head, so its 12-07 doubt filed nothing and the queue never knew it).
-    if any(r["id"] == puzzle["id"] and r["clues"] == key and (DOUBTED_ANSWER not in why or DOUBTED_ANSWER in (r.get("why") or ()))
-           for r in requests() if _rereadable(r)):
+    if any(r["clues"] == key and (DOUBTED_ANSWER not in why or DOUBTED_ANSWER in (r.get("why") or ()))
+           for r in _joined()[1].get(puzzle["id"], ()) if _rereadable(r)):
         return None
     req = {"id": puzzle["id"], "filer": found[0], "source": found[1], "clues": key,
            "why": sorted(set(why)), "requestedAt": now()}

@@ -4154,7 +4154,6 @@ def print_backlog(annotate_blocked, solve_blocked):
     import clue_cutoff
     import scan_queue
     began = time.time()
-    prune_redo_list()
     try:
         index = json.loads(INDEX.read_text(encoding="utf-8"))
     except FileNotFoundError:
@@ -4767,10 +4766,11 @@ def cover_first(pinned):
     indicator cover behind its pins: exactly the ids given, which is what
     pool_replan checks before taking the order. /showcase/'s wanted and the
     cover are best_effort(): each gets a share of the time to CT_DEADLINE.
+    The order as it stands before the cover is written to $CT_PLAN_EARLY
+    (_early): a planner stopped at the limit then leaves an order to take.
     The summary goes to stderr, which is the burn's log."""
     import indicator_cover
     from solutions_wanted import mostly_ids
-    prune_redo_list()
     small, cut, finish = small_series(), len(pinned), finish_off_series()
     # fresh_rows, as --backlog's: off the run-start index a puzzle that gained
     # answers since reads as cold and is deferred
@@ -4815,26 +4815,40 @@ def cover_first(pinned):
     queue = [p for p in queue if p not in gone]
     print(f"answered first: {len(cold_tail)} cold or clues-only puzzles go behind "
           f"the other {len(queue)}", file=sys.stderr)
+    uncovered = indicator_cover.order(queue, {}, {}, pinned)[0]
+    _early(all_given(given, uncovered + cold_tail))
     ordered, picks, weight = best_effort(
-        "indicator cover", lambda: indicator_cover.plan(queue, pinned),
-        (indicator_cover.order(queue, {}, {}, pinned)[0], [], {}), 1.0)
+        "indicator cover", lambda: indicator_cover.plan(queue, pinned), (uncovered, [], {}), 1.0)
     reached = set().union(*(m for _, m in picks))
     head = ", ".join(f"{pid} ({len(m)})" for pid, m in picks[:4])
     print(f"indicator cover: {len(picks)} puzzles reach {len(reached)} of {len(weight)} "
           f"unlinked indicators" + (f"; next {head}" if picks else ""), file=sys.stderr)
-    ordered = ordered + cold_tail
-    # Exactly the ids given: one lost on the way (a truncated order) goes
-    # last rather than making pool_replan discard the whole plan, and an
-    # order short of half of them is no plan at all.
+    whole = all_given(given, ordered + cold_tail)
+    if whole is None:
+        return 4
+    print("\n".join(whole), flush=True)
+    return 0
+
+
+def all_given(given, ordered):
+    """`ordered` with exactly the ids given: one lost on the way (a truncated
+    order) goes last rather than making pool_replan discard the whole plan, and
+    an order short of half of them is no plan at all (None)."""
     seen = set(ordered)
     lost = [p for p in given if p not in seen]
     if lost:
         print(f"cover-first: {len(lost)} of {len(given)} ids lost in planning, put last",
               file=sys.stderr)
-    if len(lost) * 2 > len(given):
-        return 4
-    print("\n".join(ordered + lost), flush=True)
-    return 0
+    return None if len(lost) * 2 > len(given) else ordered + lost
+
+
+def _early(ordered):
+    """Write `ordered` whole to $CT_PLAN_EARLY, when set: what pool_replan takes if this process is stopped."""
+    path = os.environ.get("CT_PLAN_EARLY")
+    if path and ordered:
+        tmp = Path(path + ".tmp")
+        tmp.write_text("\n".join(ordered) + "\n", encoding="utf-8")
+        tmp.replace(path)
 
 
 def waiting_ids(given, pinned=(), asked=None, sources=None, cold=(), free=()):
@@ -4964,6 +4978,25 @@ def second_look_lights(limit, rows, scan, skip, index_path, lights=float("inf"))
     return out
 
 
+def plan_command():
+    """--backlog, --waiting or --cover-first: the exit status."""
+    if "--waiting" in sys.argv:  # ids on stdin -> those waiting on a reread; argv after it: ids that stay (pins)
+        pins = sys.argv[sys.argv.index("--waiting") + 1:]
+        given = sys.stdin.read().split()
+        import failed_inputs
+        rows, solve = cold_rows(), failed_inputs.skipped_all(failed_inputs.load())["solve"]
+        cold = cold_waiting(given, rows, solve)
+        for pid in waiting_ids(given, " ".join(pins).split(), cold=cold, free=cold_let_go(rows, cold, solve) & set(given)):
+            print(pid)
+        return 0
+    if "--cover-first" in sys.argv:
+        at = sys.argv.index("--cover-first")
+        return cover_first(" ".join(sys.argv[at + 1:]).split())
+    at = sys.argv.index("--backlog")
+    args = sys.argv[at + 1:] + ["", ""]
+    return print_backlog(args[0], args[1])
+
+
 def main():
     if "--second-look" in sys.argv:
         at = sys.argv.index("--second-look")
@@ -4980,25 +5013,21 @@ def main():
     if "--cover-first" in sys.argv or "--backlog" in sys.argv or "--waiting" in sys.argv:
         # one plan lists the corpus once: each row map asks the same listing
         import puzzle_paths
+        import shape_queue
         puzzle_paths.hold_snapshot()
-    if "--waiting" in sys.argv:  # ids on stdin -> those waiting on a reread; argv after it: ids that stay (pins)
-        pins = sys.argv[sys.argv.index("--waiting") + 1:]
-        given = sys.stdin.read().split()
-        import failed_inputs
-        rows, solve = cold_rows(), failed_inputs.skipped_all(failed_inputs.load())["solve"]
-        cold = cold_waiting(given, rows, solve)
-        for pid in waiting_ids(given, " ".join(pins).split(), cold=cold, free=cold_let_go(rows, cold, solve) & set(given)):
-            print(pid)
-        return 0
+        _lock = single_instance_lock() if "--backlog" in sys.argv else None  # held until the process exits
+        if "--waiting" not in sys.argv:
+            prune_redo_list()
+        # ... and holds the redo list as it then is: it is asked after each queued puzzle, and each
+        # ask stats every shard (249: over two minutes of a re-plan's ten, 12-23).
+        with shape_queue.steady():
+            return plan_command()
     if "--cold-held-many" in sys.argv:  # ids on stdin -> those the burn starts no cold solve of now
         for pid in cold_held_many(sys.stdin.read().split()):
             print(pid)
         return 0
     if "--cold-held" in sys.argv:  # exit 0: the burn starts no cold solve of this id now
         return 0 if cold_held_id(sys.argv[sys.argv.index("--cold-held") + 1]) else 1
-    if "--cover-first" in sys.argv:
-        at = sys.argv.index("--cover-first")
-        return cover_first(" ".join(sys.argv[at + 1:]).split())
     if "--rush" in sys.argv:
         rest = sys.argv[sys.argv.index("--rush") + 1:]
         return set_rush(rest[0] if rest and not rest[0].startswith("-") else None)
@@ -5017,11 +5046,6 @@ def main():
         return 0
     if "--self-test" in sys.argv:
         return self_test()
-    if "--backlog" in sys.argv:
-        at = sys.argv.index("--backlog")
-        args = sys.argv[at + 1:] + ["", ""]
-        _lock = single_instance_lock()  # held until the process exits
-        return print_backlog(args[0], args[1])
     if "--media-held" in sys.argv:
         return 0 if media_held(sys.argv[sys.argv.index("--media-held") + 1]) else 1
     if "--unsolved" in sys.argv:
