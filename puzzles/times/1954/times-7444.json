@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -329,9 +330,69 @@
     "enumeration": "7"
    },
    "solution": "NINNIES",
-   "annotationWithheld": {
-    "why": "In down and in up in three ways (7): NINNIES seems to be IN, NI (in reversed) and the compass points N, E, S, but no defining word is left and the pieces do not fall in clue order",
-    "clue": "In down and in up in three ways"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "pick": 3,
+       "note": "in means that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "three ways",
+       "at": 21,
+       "gives": "NES",
+       "note": "three ways to go on a compass: north, east and south"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "and",
+         "at": 8,
+         "note": "and joins one piece to the next"
+        }
+       ],
+       "parts": [
+        {
+         "words": "In down",
+         "at": 0,
+         "gives": "IN",
+         "note": "in a down entry this word is written downwards, its usual direction"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "up",
+           "at": 15,
+           "note": "in a down entry, up means written from bottom to top, so backwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "in",
+           "at": 12
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone seems to be giving baffling directions for getting about a building.",
+     "walkthrough": "No word defines the answer, as old Times clues allowed: it means simpletons. The three compass points are split, one before the rest and two after."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ways"
+    }
    }
   },
   {
@@ -356,24 +417,18 @@
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "in",
-       "at": 17,
-       "note": "the letters of the phrase are present within the river's name, rearranged"
-      }
-     ],
      "parts": [
       {
        "words": "no reach",
-       "at": 8
+       "at": 8,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "A remark that a river has no stretch of open water.",
-     "walkthrough": "A 'reach' looks like a stretch of river, but 'no reach' is the fodder, rearranged to give the river of the Underworld in Greek myth.",
-     "definitionFit": "The Acheron is a river of the Greek underworld, crossed by Charon's ferry."
+     "surface": "A waterway is said to lack any straight stretch between bends.",
+     "walkthrough": "A 'reach' is a straight stretch of a river, which makes the fodder look like part of the description.",
+     "definitionFit": "It is one of the rivers of Hades in Greek myth, the river of woe."
     },
     "features": {
      "aptDefinition": false,
