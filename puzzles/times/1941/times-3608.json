@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -172,9 +173,45 @@
     "enumeration": "7"
    },
    "solution": "SOLACES",
-   "annotationWithheld": {
-    "why": "'Shoe-strings, and so on' gives SO on LACES with no defining word, and 'and' is then a link word, which a definitionless (wordplay-only) clue may not have; the leaf 'and so' for SO is refused as a link inside a leaf",
-    "clue": "Shoe-strings, and so on"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 14,
+       "note": "and joins one part of the clue to the other, so the pieces stand side by side"
+      },
+      {
+       "text": "on",
+       "at": 21,
+       "note": "in a down light, a piece that is on another sits directly above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "so",
+       "at": 18,
+       "gives": "SO"
+      },
+      {
+       "words": "Shoe-strings",
+       "at": 0,
+       "gives": "LACES",
+       "note": "shoe-strings are the cords that fasten footwear"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is listing small haberdashery items and trails off.",
+     "walkthrough": "'And so on' reads as 'et cetera', but each word does a job: 'on' says which piece comes first. As in some old clues, nothing here defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "on"
+    }
    }
   },
   {
@@ -430,30 +467,31 @@
    },
    "solution": "UTENSIL",
    "annotation": {
-    "wordplayOnly": true,
+    "definitions": [
+     {
+      "text": "Use lint for this",
+      "at": 0
+     }
+    ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "for this",
-       "at": 9,
-       "note": "the letters of the words given are used to make this, so they are rearranged"
-      }
-     ],
      "parts": [
       {
        "words": "Use lint",
-       "at": 0
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
+    "andLit": true,
     "explanation": {
-     "surface": "A household tip: lint is the thing to use here.",
-     "walkthrough": "An old Times anagram with no separate definition: the letters of USE LINT rearrange into a kitchen implement.",
-     "definitionFit": "A utensil is an implement for household or kitchen use, built here only by rearranging letters."
+     "surface": "Someone is told which soft material suits a particular job.",
+     "walkthrough": "The whole clue also hints at the meaning: 'this' is a household implement that a soft cloth might clean or polish.",
+     "definitionFit": "A kitchen tool or other implement is a thing one might wipe or polish with a soft cloth."
     },
     "features": {
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "Use"
     }
    }
   },
