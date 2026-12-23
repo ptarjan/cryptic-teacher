@@ -1076,7 +1076,7 @@ def all_scores(base=None):
     base = load_baseline() if base is None else base
     rows = difficulty_rows()
     # rate() gives no puzzle without a device a rating, whatever its history.
-    fam = history_of(rows, {pid for _, (pid, _, parts) in rows if parts and parts["device"] is not None})
+    fam = history_of(rows, {pid for _, (pid, _, parts) in rows if parts and parts.get("device") is not None})
     comments, cm = load_comments(), base.get("comment_blend") or {}
     # Keyed by ID, not number: two papers can reach the same number and the
     # caller would then get whichever was scored last.
