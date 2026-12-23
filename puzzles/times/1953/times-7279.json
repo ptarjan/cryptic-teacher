@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -56,7 +57,6 @@
      "definitionFit": "The keyboard instrument's full Italian name joins 'soft' and 'loud', two contradictory words."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "contradictory"
     }
@@ -105,7 +105,6 @@
      "definitionFit": "The inner flat of each hand stands for the whole hand, by synecdoche."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -123,9 +122,34 @@
     "enumeration": "9"
    },
    "solution": "ARTICHOKE",
-   "annotationWithheld": {
-    "why": "The garrotter's skilful achievement: ART + I CHOKE is pure wordplay; no clue word defines the vegetable",
-    "clue": "The garrotter's skilful achievement"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "skilful achievement",
+       "at": 16,
+       "gives": "ART",
+       "note": "a work of skill and accomplishment is art"
+      },
+      {
+       "words": "The garrotter's",
+       "at": 0,
+       "gives": "ICHOKE",
+       "note": "a garrotter is a strangler, who could state the job in two words, the first being the pronoun for oneself"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strangler is being admired for the skill of the crime.",
+     "walkthrough": "No word of the clue defines the vegetable: the whole sentence is wordplay, and the possessive hands you what the strangler would say about the work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "garrotter's"
+    }
    }
   },
   {
@@ -141,9 +165,62 @@
     "enumeration": "6"
    },
    "solution": "ORPHIC",
-   "annotationWithheld": {
-    "why": "Choir confused about the start of 1 across: CHOIR rearranged round P is pure wordplay; no clue word defines the answer",
-    "clue": "Choir confused about the start of 1 across"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 15,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confused",
+         "at": 6,
+         "note": "something confused has lost its proper order, so these letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Choir",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "the start of",
+         "at": 21,
+         "note": "the start of a word is its opening letter, so only that is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "1 across",
+         "at": 34,
+         "gives": "PIANOFORTE",
+         "note": "this points to the entry at 1 across in the same grid"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Singers cannot work out where the first across answer begins.",
+     "walkthrough": "'About' looks like 'concerning', but it means 'surrounding'. No word defines the answer, an adjective for the music and mysteries of a legendary Greek singer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -195,7 +272,6 @@
      "definitionFit": "The phrase means an exceptional person; and the numeral 1 in 1000 stands beside three noughts."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "ciphers"
     }
@@ -231,7 +307,6 @@
      "definitionFit": "A sailing vessel's zigzag course into the wind and a small flat-headed nail share the word."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -267,7 +342,6 @@
      "definitionFit": "One sense is a small patch of ground; the other is the storyline every work of fiction must have."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -285,10 +359,32 @@
     "enumeration": "5"
    },
    "solution": "LEASE",
-   "annotationWithheld": {
-    "why": "Lend the easel: 'Lend' defines and EASEL rearranges, but no clue word signals the anagram",
-    "clue": "Lend the easel",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lend",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "easel",
+       "at": 9,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to let a painter borrow a stand for the canvas.",
+     "walkthrough": "The sentence reads as one request about an artist's stand; the first word alone is the definition.",
+     "definitionFit": "Both can mean letting someone else have the use of a thing for a time, though one usually involves rent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "easel"
+    }
    }
   },
   {
@@ -332,7 +428,6 @@
      "definitionFit": "Until 1970 in Britain, legal adulthood came at this birthday, traditionally marked with a key of the door."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -346,13 +441,49 @@
    },
    "length": 7,
    "clue": {
-    "text": "Bother, .a bit of arithmetic turns up",
+    "text": "Bother, a bit of arithmetic turns up",
     "enumeration": "7"
    },
    "solution": "MUSTARD",
-   "annotationWithheld": {
-    "why": "Bother, a bit of arithmetic turns up: DRAT + SUM all turned is pure wordplay; no clue word defines the condiment",
-    "clue": "Bother, .a bit of arithmetic turns up"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turns up",
+       "at": 28,
+       "note": "in a down entry, turning upwards means the letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Bother",
+         "at": 0,
+         "gives": "DRAT",
+         "note": "bother is a mild cry of annoyance, like drat"
+        },
+        {
+         "words": "a bit of arithmetic",
+         "at": 8,
+         "gives": "SUM",
+         "note": "a sum is a small exercise in arithmetic"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone grumbles because a calculation has unexpectedly appeared.",
+     "walkthrough": "'Turns up' sounds like 'appears', but in a down clue it is a literal turn. No word of the clue defines the condiment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
    }
   },
   {
@@ -392,7 +523,6 @@
      "definitionFit": "To slacken is the phrasal verb's sense; when a tenancy ends, the letting is over, read literally as two words."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -410,9 +540,33 @@
     "enumeration": "9"
    },
    "solution": "ENCOURAGE",
-   "annotationWithheld": {
-    "why": "Brief enclosure showing how old we are: ENC + OUR AGE is pure wordplay; no clue word defines the answer",
-    "clue": "Brief enclosure showing how old we are"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Brief enclosure",
+       "at": 0,
+       "gives": "ENC",
+       "note": "enc is the brief form of enclosure, written at the foot of a business letter"
+      },
+      {
+       "words": "showing how old we are",
+       "at": 16,
+       "gives": "OURAGE",
+       "note": "how old we are is the number of years that belongs to us, said in two short words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A short note slipped in with a letter gives away our years.",
+     "walkthrough": "'Brief' means abbreviated here, not short in size. No word of the clue defines the answer, a verb meaning to hearten."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Brief"
+    }
    }
   },
   {
@@ -462,7 +616,6 @@
      "definitionFit": "Cutting an insect into pieces gives portions or segments of its body."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -502,7 +655,6 @@
      "definitionFit": "In the Dickens line, having the key of the public road means being shut out with nowhere to go but outdoors."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -542,7 +694,6 @@
      "definitionFit": "Reaching one's goal, as at the top of the career ladder, is an accomplishment."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "ladder"
     }
@@ -586,7 +737,6 @@
      "definitionFit": "In Carroll's poem the Jabberwock comes through a tulgey forest, named with a four-letter word for a small stand of timber."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -626,7 +776,6 @@
      "definitionFit": "A cascade is a river's sheer plunge, so 'a good drop' describes one, with drop also meaning a drink."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "drop"
@@ -677,7 +826,6 @@
      "definitionFit": "A stot is a Scots and northern English word for a young bullock, a farm animal."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -695,9 +843,50 @@
     "enumeration": "5"
    },
    "solution": "RONDO",
-   "annotationWithheld": {
-    "why": "Do after a negative turn: RON (NOR turned) + DO is pure wordplay; no clue word is left to define the answer",
-    "clue": "Do after a negative turn"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 3,
+       "note": "after puts one piece behind another in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 20,
+         "note": "to turn something is to face it the other way, so its letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a negative",
+         "at": 9,
+         "gives": "NOR",
+         "note": "nor is a negative word, as in 'neither this nor that'"
+        }
+       ]
+      },
+      {
+       "words": "Do",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to act once things have taken a bad turn.",
+     "walkthrough": "'Negative turn' looks like one phrase for a change for the worse. No word of the clue defines the answer, a musical form with a recurring theme."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "negative"
+    }
    }
   },
   {
@@ -735,7 +924,6 @@
      "definitionFit": "Homesickness is the feeling Keats gives the exiled Ruth in his ode."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -753,9 +941,32 @@
     "enumeration": "7"
    },
    "solution": "ESTUARY",
-   "annotationWithheld": {
-    "why": "Sue, try a change: an anagram of SUE TRY is pure wordplay; no clue word defines the answer",
-    "clue": "Sue, try a change"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "change",
+       "at": 11,
+       "note": "change tells you to alter the order of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sue, try a",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman called Sue is urged to do something different for once.",
+     "walkthrough": "The 'a' seems to belong to 'change', but its letter is needed in the fodder. No word of the clue defines the answer, a tidal river mouth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
    }
   },
   {
@@ -793,7 +1004,6 @@
      "definitionFit": "A forest consists of a mass of growing timber plants, so they are its substance."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -811,9 +1021,32 @@
     "enumeration": "4"
    },
    "solution": "ORAL",
-   "annotationWithheld": {
-    "why": "Revealed in a study of morality: ORAL sits inside 'morality', but no clue word defines the answer ('a study' is not an oral)",
-    "clue": "Revealed in a study of morality"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Revealed in",
+       "at": 0,
+       "note": "what is revealed in something can be seen inside it, so look within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a study of morality",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An inquiry into ethics has brought something to light.",
+     "walkthrough": "No word of the clue defines the answer, which means spoken, or names a spoken exam."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Revealed"
+    }
    }
   },
   {
@@ -851,7 +1084,6 @@
      "definitionFit": "The 1536 Pilgrimage of Grace, a Catholic rising in Yorkshire, was led by the lawyer Robert of this surname."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "grace"
     }
@@ -892,7 +1124,6 @@
      "definitionFit": "A low metal guard sits on the hearth before the fire, so it belongs to any hearth."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "character"
@@ -934,7 +1165,6 @@
      "definitionFit": "In Matthew Arnold's poem the Persian hero slays Sohrab without knowing the young man is his son."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -974,7 +1204,6 @@
      "definitionFit": "The proverb about idle hands makes the Prince of Darkness a provider of jobs."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -1015,7 +1244,6 @@
      "definitionFit": "To date a document earlier than its true date is to make it, in slang terms, too previous."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "previous"
     }
@@ -1034,9 +1262,48 @@
     "enumeration": "5"
    },
    "solution": "ERNES",
-   "annotationWithheld": {
-    "why": "Sneerwell? No, badly: SNEER(WELL) losing WELL and rearranged is pure wordplay; no clue word defines the sea eagles",
-    "clue": "Sneerwell ? No, badly"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "badly",
+       "at": 16,
+       "note": "badly means in a faulty way, so the letters are put in the wrong order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "No",
+         "at": 12,
+         "note": "no rejects part of what has just been said, so that part is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sneerwell",
+         "at": 0
+        },
+        {
+         "gives": "WELL"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Asked about Lady Sneerwell, someone replies with a flat and unfavourable no.",
+     "walkthrough": "Lady Sneerwell is the gossip in Sheridan's play The School for Scandal. Read her name as 'sneer well', and the reply objects to the 'well'. No word defines the answer, sea eagles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Sneerwell"
+    }
    }
   },
   {
@@ -1093,7 +1360,6 @@
      "definitionFit": "Medical attention following an injury is the rehabilitation that comes later; precaution taken beforehand would be better."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -1112,9 +1378,38 @@
     "enumeration": "5"
    },
    "solution": "DAGON",
-   "annotationWithheld": {
-    "why": "Day gone without you of old: DAY GONE less YE is pure wordplay; 'of old' is needed for YE, so no word is left to define the god Dagon",
-    "clue": "Day gone without you of old"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 9,
+       "note": "without means lacking, so some letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Day gone",
+       "at": 0
+      },
+      {
+       "words": "you of old",
+       "at": 17,
+       "gives": "YE",
+       "note": "ye is an old word for you"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone laments a day spent apart from a friend of long ago.",
+     "walkthrough": "'Of old' seems to describe the lost day, but it goes with 'you'. The two letters to remove are not side by side. No word defines the answer, a god of the Philistines."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "old"
+    }
    }
   },
   {
@@ -1152,7 +1447,6 @@
      "definitionFit": "In Rossetti's sonnet the dead woman, waking at eternity's dawn, will not find the time lengthy."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1170,9 +1464,33 @@
     "enumeration": "10"
    },
    "solution": "EDITORIALS",
-   "annotationWithheld": {
-    "why": "Tailor dies making them: an anagram of TAILOR DIES, but 'them' points at nothing and no word defines the answer",
-    "clue": "Tailor dies making them"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "making them",
+       "at": 12,
+       "note": "making them says the letters are the material from which something new is made"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tailor dies",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A maker of suits drops dead over the work.",
+     "walkthrough": "'Them' sounds like suits, but it stands for the answer, newspaper leading articles, which no word of the clue defines."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "making"
+    }
    }
   }
  ]
