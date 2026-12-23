@@ -6,6 +6,7 @@
 # what a ledger names, is not here. A script or slice with nothing after the colon reads none.
 #
 #   <script>[ <slice>/<slices>]: <a folder, ending in /> <a folder/*.json: no blog sidecars> <a puzzle, with no suffix> <@name of a line above>
+#       <every:N+K: each Nth puzzle of the corpus from the Kth on, the first being 0, with their sidecars>
 # The groups are of large series, one for each of those shards in turn. A script that reads a large series is dealt to a
 # shard whose group has all it reads of those, or to one with every puzzle (tools/ci_shards.js).
 @times: puzzles/times/*.json puzzles/timesquick/*.json puzzles/timesjumbo/*.json puzzles/timesclub/*.json puzzles/sundaytimes/*.json
@@ -34,6 +35,13 @@ tests/test_group_order.py: puzzles/cryptic/*.json
 tests/test_indicator_doubt.py: puzzles/cryptic/*.json
 tests/test_ft_puzzles.py: puzzles/ftcryptic/*.json
 tests/test_reframed_grid.py: puzzles/independent/*.json
+
+# Each views its slice of a sample of the whole corpus, one puzzle at a time: every 20th in three, every 25th in two.
+tests/test_shim_format.py 0/3: every:60+0
+tests/test_shim_format.py 1/3: every:60+20
+tests/test_shim_format.py 2/3: every:60+40
+tests/test_shim_annotated_stamp.py 0/2: every:50+0
+tests/test_shim_annotated_stamp.py 1/2: every:50+25
 
 tests/test_genius_puzzles.py: puzzles/genius/
 tests/test_linked_enumerations.py: puzzles/book/
@@ -67,3 +75,9 @@ tests/test_sub_solved.py:
 tests/test_unattested_cut.py:
 tests/test_validate_shard.py:
 tests/test_withdrawn_run.sh:
+# These five read no puzzle and came from the fast tier, whose shards end later than these.
+tests/test_code_facts.py:
+tests/test_hidden_function.py:
+tests/test_ocr_vote_checks.py:
+tests/test_own_lattice.py:
+tests/test_scan_keys.py:

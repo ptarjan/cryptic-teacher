@@ -131,7 +131,17 @@ with tempfile.TemporaryDirectory() as tmp:
     _, _, (code, out) = part(root, ["sliced.py 0/2"])
     check("and the other slice, without one, is refused", code, 1)
     table = root / "tests/part_puzzles.txt"
+    for every, there in (("every:2+0", ["a/1990/a-1.blog", "a/1990/a-1.json", "b/1990/b-1.json", "c/undated/c-1.json"]),
+                         ("every:2+1", ["a/1991/a-2.json", "b/1990/b-2.json"])):
+        table.write_text(f"tests/x.py: {every}\n")
+        sh(root, "git", "commit", "-qm", every, "tests/part_puzzles.txt")
+        shutil.rmtree(root / ".git/ct-absent", ignore_errors=True)   # there already, unless the step before was refused
+        _, _, (code, out) = part(root, ["x.py"])
+        held = [name for name in sorted(NAMES)[1:] if "NOT CHECKED OUT" not in (root / name).read_text()]
+        check(f"{every}: that sample of the puzzles in order, with its sidecars", (code, held), (0, [f"puzzles/{name}" for name in there]))
     for said, why in (("tests/x.py: puzzles/d/", "names puzzles this commit does not have: puzzles/d/"),
+                      ("tests/x.py: every:9+9", "names puzzles this commit does not have: every:9+9"),
+                      ("tests/x.py: every:0+1", "not a folder or a puzzle"),
                       ("tests/x.py: puzzles/a/1990/a-9", "names puzzles this commit does not have"),
                       ("tests/x.py: @none", "names @none"), ("tests/x.py: puzzles/", "not a folder or a puzzle"), ("tests/x.py", "no colon")):
         table.write_text(said + "\n")

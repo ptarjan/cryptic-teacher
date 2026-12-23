@@ -23,6 +23,7 @@ import collections
 import concurrent.futures
 import ctypes
 import os
+import re
 import select
 import struct
 import subprocess
@@ -34,6 +35,8 @@ ROOT = Path(__file__).resolve().parent.parent
 TABLE = "tests/part_puzzles.txt"
 #: Under .git: the one file of each folder with absent puzzles, named puzzles,<series>,<year>.
 ABSENT = "ct-absent"
+#: A sample of the corpus: files[K::N] of puzzle_paths.puzzle_files(), whose order `sample` keeps.
+EVERY = re.compile(r"every:([1-9][0-9]*)\+([0-9]+)")
 
 
 def git(*args, stdin=None):
@@ -47,7 +50,8 @@ def git_dir(root=None):
 
 def table(text):
     """{script, or "<script> <i>/<n>" for one slice of it: its patterns}. A pattern ending in / is a folder with all below it,
-    <folder>/*.json the puzzles there without their blog sidecars, another a puzzle's name with no suffix; @name is the patterns of the line `@name: ...` above."""
+    <folder>/*.json the puzzles there without their blog sidecars, every:N+K each Nth puzzle from the Kth on (0 the first) of
+    the whole corpus in name order, with its sidecar, another a puzzle's name with no suffix; @name is the patterns of the line `@name: ...` above."""
     rows = {}
     for line in text.splitlines():
         if not line.strip() or line.startswith("#"):
@@ -61,7 +65,7 @@ def table(text):
                 raise SystemExit(f"{TABLE}: {name} names {p}, which no line above it says")
             patterns += rows[p] if p.startswith("@") else [p]
         for p in patterns:
-            if not p.startswith("puzzles/") or p == "puzzles/":
+            if not EVERY.fullmatch(p) and (not p.startswith("puzzles/") or p == "puzzles/"):
                 raise SystemExit(f"{TABLE}: {name} names {p}, not a folder or a puzzle under puzzles/")
         rows[name] = patterns
     return rows
@@ -77,12 +81,20 @@ def reads(rows, item):
     return rows.get(item, rows.get(item.split(" ")[0]))
 
 
+def sample(names, every):
+    """The puzzles of an every:N+K, with no suffix. A script that lists them in any other order opens one that is not here,
+    and fails."""
+    step, start = map(int, EVERY.fullmatch(every).groups())
+    return {n.removesuffix(".json") for n in sorted(n for n in names if n.endswith(".json"))[start::step]}
+
+
 def wanted(names, patterns):
     """(the names a checkout for these patterns has, the rest). A pattern that fits no name is an error: it was misspelt, or
     what it named has moved, and its script would read none."""
     folders = tuple({p for p in patterns if p.endswith("/")})
     bare = tuple({p.removesuffix("*.json") for p in patterns if p.endswith("/*.json")})
-    files = {p for p in patterns if not p.endswith(("/", "/*.json"))}
+    samples = {p: sample(names, p) for p in set(patterns) if EVERY.fullmatch(p)}
+    files = {p for p in patterns if not p.endswith(("/", "/*.json")) and p not in samples}.union(*samples.values())
     have, rest, met = [], [], set()
     for name in names:
         stem = name.rsplit(".", 1)[0]
@@ -95,7 +107,7 @@ def wanted(names, patterns):
             continue
         have.append(name)
     met.update(f for f in {*folders, *bare} if any(name.startswith(f) for name in have))
-    if lost := {*folders, *bare, *files} - met:
+    if lost := {*folders, *bare, *files, *(p for p, those in samples.items() if not those)} - met:
         raise SystemExit(f"{TABLE} names puzzles this commit does not have: {' '.join(sorted(lost))}")
     return have, rest
 
