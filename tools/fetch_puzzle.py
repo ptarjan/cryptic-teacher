@@ -3624,7 +3624,13 @@ def index_row(path):
     import puzzle_integrity  # lazy: it imports this module
     p = read_puzzle_view(path)
     shim, text = shim_path(path), shim_text(path, p)
-    shim.write_text(text, encoding="utf-8")
+    data = text.encode("utf-8")
+    # Most edits to this code change few shims, and in CI, where the disk is still taking the checkout, to write one waits
+    # some 10 ms for it, twice what making the row takes. One that is the same already is only given the new time.
+    if shim.exists() and shim.read_bytes() == data:
+        os.utime(shim)
+    else:
+        shim.write_bytes(data)
     missing = len(unannotated_clues(p))
     annotated = not missing
     browser = with_blog_facts(p)
