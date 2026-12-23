@@ -2635,6 +2635,25 @@ check("columns read left then right, a row joined, a copy dropped, cut at the so
       f.column_text(f.columns(lines, grid)))
 far = [line("ACROSS", 100, 820), line("1 Nymph (8)", 100, 840), line("9 Gap (5)", 100, 840 + f.GAP + 40)]
 check("a gap ends a column", "ACROSS\n1 Nymph (8)", f.column_text(f.columns(far, grid)))
+# RING_LAST_EDGE: a ringed window's last edge is counted from its words, so a justified line ending a px or two past it is its column's
+# (1940-05-29: column to 3117, "23He is in our" to 3119), read so only on the second read; a box far past it, the end of a line run
+# in from the column before (1946-01-03's advert), or any line of a window not cut at ink gutters, never is.
+ring = f.BandLeft((100, None, 600))
+ring.edges, ring.top = (100, 450, 800), 100
+rows = [[(110, 200, 300, 216, "ACROSS")], [(110, 220, 440, 236, "1 Nymph (8)")], [(460, 200, 700, 216, "DOWN")],
+        [(460, 220, 798, 236, "2 Gap (3)")], [(460, 240, 802, 256, "23 He is in our")], [(460, 280, 860, 296, "Prize notice")]]
+held, overs = [], []
+for ring.ink_edges, second in ((True, True), (True, False), (False, True)):
+    token, overed = f.RING_LAST_EDGE.set(second), f.RING_OVER.set(overs)
+    held.append(f.column_text(f.columns(rows, (100, 600, 800, 900), left=ring)))
+    f.RING_LAST_EDGE.reset(token)
+    f.RING_OVER.reset(overed)
+short = "ACROSS\n1 Nymph (8)\nDOWN\n2 Gap (3)"
+check("a ringed last column holds a line ending just past its edge on the second read, and only that",
+      ([short + "\n23 He is in our", short, short], [1]), (held, overs))
+check("the end of a line run in from the column before is not the last column's", [(460, 240, 802, 256, "a")],
+      f.past_last_edge([(460, 240, 802, 256, "a"), (452, 260, 801, 276, "acres")],
+                       [(460, 240, 802, 256, "a"), (200, 260, 801, 276, "Country Res. 3 acres")], 450, 800, 16))
 # The 1981-86 Times' DOWN heading alone at the foot of the across column, 81-87 px under the last across
 # clue, its first down clues under it (1983-03-02's 1-3 down, lost to the gap): the column goes on to it.
 low = 840 + 16 + f.GAP + 5

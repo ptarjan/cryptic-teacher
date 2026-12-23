@@ -4379,6 +4379,26 @@ def band_order(subs, height=None):
 #: imposing of poetic", "an Italian Irish heirs"). A box whose middle is in the window and which ends past its inner edge by
 #: no more than a line stays in it (centred_lines' rule, which only the "centred" window applied).
 EDGE_OVERHANG = True
+#: RING_LAST_EDGE (columns() and read_puzzle, any paper's ringed read; Gale Telegraph 1940-05-29 No. 4,558, measured on the cached
+#: words): a ringed window's inner edges are the page's ink gutters, its last edge only where the last column's words were counted to
+#: end (ringed_columns), and a justified column's lines end a px or two either side of that: "19This joint" ended 3118 against an edge
+#: of 3117, "23He is in our" 3119, and each was dropped whole, the clue read without its opening line. A second read only
+#: (read_puzzle), as SUB_SOLVED: a page left not whole whose ringed read dropped such a line is read again with EDGE_OVERHANG's slack
+#: at the last edge, that read kept only when it is whole (the slack lets in other print too, and moves which window wins).
+#: RING_OVER collects what the first read left out. A line that ran in from the column before and past the edge (an advert set over
+#: two columns, 1946-01-03, 1 px past) is left out of both reads.
+RING_LAST_EDGE = contextvars.ContextVar("RING_LAST_EDGE", default=False)
+RING_OVER = contextvars.ContextVar("RING_OVER", default=None)
+
+
+def past_last_edge(ws, read, x0, right, height):
+    """The boxes of the row `ws` that start in the ringed last column [x0, right] and end past `right` by no more than a line, their
+    middle inside it, but not the end of a box of `read` (the row before any cut) that ran in from more than a line left of the
+    column (RING_LAST_EDGE)."""
+    line = height or 0
+    ran_in = [o for o in read if o[0] < x0 - line and o[2] > right]
+    return [w for w in ws if x0 <= w[0] and right < w[2] <= right + line and (w[0] + w[2]) / 2 < right
+            and not any(o[2] == w[2] and o[1] < w[3] and w[1] < o[3] for o in ran_in)]
 
 
 #: LINE_CONTINUED (columns(), any paper; FT 1966-06-24, ftcryptic-80: "5 Produces Ancient | Roman", x 658-909 and 946-1027 against a
@@ -4439,6 +4459,7 @@ def columns(lines, grid, third=None, margin=40, above=None, left=None, split=Non
         if ws and INDY_BANNER_LINE.search(" ".join(str(w[4]) for w in ws)):
             continue
         wide_row = wide_over(wide, ws)
+        read = ws  # the row as the recogniser read it, before any cut (RING_LAST_EDGE)
         if getattr(left, "band", None):
             ws = band_unglued(ws, [w[1] for w in main[:-1]])
         if left and isinstance(getattr(left, "under", None), list) and not wide_row:
@@ -4469,10 +4490,17 @@ def columns(lines, grid, third=None, margin=40, above=None, left=None, split=Non
             # EDGE_OVERHANG: a window's inner edge is a gutter found by counting words, not a ruled line: a box that
             # starts in the window with its middle in it and ends past the edge by no more than a line is the window's.
             slack = (height or 0) if EDGE_OVERHANG and side + 1 < len(main) else 0
+            extra = ()
+            if EDGE_OVERHANG and side + 1 == len(main) and getattr(left, "ink_edges", False):
+                extra = [w for w in past_last_edge(ws, read, x0, right, height) if top <= w[1] <= foot]
+                if not RING_LAST_EDGE.get():
+                    if extra and RING_OVER.get() is not None:
+                        RING_OVER.get().append(len(extra))
+                    extra = ()
             part = [w for w in ws if x0 <= w[0] < x1 and top <= w[1] <= foot and (
                 w[2] <= right or slack and (w[0] + w[2]) / 2 < x1 and w[2] <= right + slack
                 or heads_on and head_over(w) or over and w[2] <= over and (w[0] < gx1 - gutter or LINE_CONTINUED and line_continued(
-                    w, [v for us in lines for v in us if x0 <= v[0] < x1 and v[2] <= right], gutter)))]
+                    w, [v for us in lines for v in us if x0 <= v[0] < x1 and v[2] <= right], gutter)) or w in extra)]
             placed[side].append(part)
     for side, (x0, x1, *_) in enumerate(wins):
         # SUB_NUMBERED: a window holding narrow print columns is read as each of them.
@@ -19120,12 +19148,13 @@ def read_puzzle(d, found, hit, solutions, ocr_first=True):
     answers_only fell to after holding the title's held file (FULL_SHORT reads such a puzzle answers-only
     once, never again after that)."""
     _ANSWERS_TRIED.clear()
-    answers = []
-    token = SUB_ANSWERS.set(answers)
+    answers, over = [], []
+    token, overed = SUB_ANSWERS.set(answers), RING_OVER.set(over)
     try:
         verdict, puzzle = _read_puzzle(d, found, hit, solutions, ocr_first)
     finally:
         SUB_ANSWERS.reset(token)
+        RING_OVER.reset(overed)
     if answers and isinstance(puzzle, dict) and not filing_whole(puzzle, verdict):
         token = SUB_SOLVED.set(True)
         try:
@@ -19134,6 +19163,14 @@ def read_puzzle(d, found, hit, solutions, ocr_first=True):
             SUB_SOLVED.reset(token)
         if solved_better((verdict, puzzle), again):
             verdict, puzzle = dict(again[0], subSolved=True), unlinked_head(again[1])
+    if over and isinstance(puzzle, dict) and not filing_whole(puzzle, verdict):
+        token = RING_LAST_EDGE.set(True)
+        try:
+            again = _read_puzzle(d, found, hit, solutions, ocr_first)
+        finally:
+            RING_LAST_EDGE.reset(token)
+        if isinstance(again[1], dict) and filing_whole(again[1], again[0]):  # RING_LAST_EDGE: whole, or the first read stands
+            verdict, puzzle = dict(again[0], lastEdge=True), again[1]
     if isinstance(puzzle, dict) and (hit or {}).get("number") is not None:
         # A list heading the page prints on a line of its own ("DOWN") and a reader joined onto a clue is cut
         # on the readers' cached words (heading_words), not the clue's: "Down Under's a gas!" stays.
