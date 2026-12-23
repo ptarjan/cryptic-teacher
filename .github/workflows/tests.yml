@@ -534,7 +534,8 @@ jobs:
         # GitHub runs 20 jobs at once, over all of the account's repos (a Free account's limit). A code push asks for
         # these, this suite's other six and the fast tier's four: 16. Three more are often taken for longer than a suite
         # lasts, by scheduled fetches and an earlier push's deploy, and with 18 here one or two jobs waited about a
-        # minute, and the verdict with them (three of the four pushes from 0c89da9b84c on, 22 Dec).
+        # minute, and the verdict with them (three of the four pushes from 0c89da9b84c on, 22 Dec). Another repo's CI takes
+        # them too: with 15 jobs of this one running, six of a push waited 32 to 78 s (cf8373ede69, 23 Dec).
         shard: [0, 1, 2, 3, 4, 5]
     timeout-minutes: 45
     env:
