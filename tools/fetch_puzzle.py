@@ -2599,6 +2599,12 @@ PRINTED_COUNT_WRONG = {
         "exactly as the clue list does) gives 8-down 8 cells where the page "
         "prints (6); it mirrors 14-down (8), HACIENDA (\"A CIA nest destroyed\"); "
         "the answer is not proven, so the count is the plain length"),
+    ("nation-3178", "9-down"): (
+        "7", "8",
+        "the page prints (7), but the wordplay is an anagram of NET and one of CLEAT, "
+        "eight letters, for 'the arm of a sea creature': TENTACLE; with 9-down "
+        "at 8 cells, the mirror of 18-down (8), the other answers cross in "
+        "exactly one half-turn symmetric grid, and at 7 in none"),
     ("nation-3189", "12-across"): (
         "7", "6",
         "ERRAND (\"Make a mistake, also go on one\": ERR + AND) fills 12-across "
