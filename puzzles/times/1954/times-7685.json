@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -82,10 +83,32 @@
     "enumeration": "6"
    },
    "solution": "DOCILE",
-   "annotationWithheld": {
-    "why": "'Coiled and subservient' has COILED as anagram fodder but no anagram indicator ('and' is a link); the anagram is unsignalled as printed.",
-    "clue": "Coiled and subservient",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "subservient",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Coiled",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something like a snake lies curled up and obedient.",
+     "walkthrough": "'Coiled' looks like half of a description, but only its letters matter.",
+     "definitionFit": "Both describe someone who is easily led and does as they are told."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Coiled"
+    }
    }
   },
   {
@@ -233,9 +256,33 @@
     "enumeration": "6"
    },
    "solution": "IMPACT",
-   "annotationWithheld": {
-    "why": "'A sort of treaty self-identified' gives I'M + PACT as wordplay, but no clue word defines the answer (an impact or collision); the clue as printed has no definition.",
-    "clue": "A sort of treaty self-identified"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "self-identified",
+       "at": 17,
+       "gives": "IM",
+       "note": "a person who says who they are begins with 'I'm'"
+      },
+      {
+       "words": "A sort of treaty",
+       "at": 0,
+       "gives": "PACT",
+       "note": "a pact is an agreement between nations"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An agreement between nations declares what it is.",
+     "walkthrough": "No word defines the answer; setters of the day sometimes let the wordplay stand alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "self-identified"
+    }
    }
   },
   {
@@ -348,9 +395,37 @@
     "enumeration": "8"
    },
    "solution": "THRENODY",
-   "annotationWithheld": {
-    "why": "'Dry? Not he! (anag.)' gives the anagram of DRY NOT HE, but no clue word defines the answer (a lament); the clue as printed has no definition.",
-    "clue": "Dry? Not he ! (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 15,
+       "note": "this is the usual short form of anagram, telling you to rearrange"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dry",
+       "at": 0,
+       "note": "all three letters go into the mixture"
+      },
+      {
+       "words": "Not he",
+       "at": 5,
+       "note": "all five letters go into the mixture"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "No word defines the answer, which is a song of mourning."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dry"
+    }
    }
   },
   {
@@ -653,9 +728,52 @@
     "enumeration": "12"
    },
    "solution": "STRENGTHENED",
-   "annotationWithheld": {
-    "why": "'The force is apparent though the need obscure' gives STRENGTH plus an anagram of NEED, but no clue word defines the answer (reinforced); the clue as printed has no definition.",
-    "clue": "The force is apparent though the need obscure"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is apparent though",
+       "at": 10,
+       "note": "the first part is in plain view, with a contrasting part to come after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The force",
+       "at": 0,
+       "gives": "STRENGTH",
+       "note": "force here is power or might"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "obscure",
+         "at": 38,
+         "note": "obscure means not clear, so letters are disguised by being rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the need",
+         "at": 29,
+         "gives": "NEED",
+         "note": "the word need is taken from the clue as it stands"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Power is plainly being used, although nobody can see why.",
+     "walkthrough": "No word defines the answer. The clue contrasts the two parts: one is plain to see, the other is disguised."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "force"
+    }
    }
   },
   {
@@ -667,13 +785,45 @@
    },
    "length": 8,
    "clue": {
-    "text": "Awry and 'no need' of a parting",
+    "text": "Awry and no need of a parting",
     "enumeration": "8"
    },
    "solution": "SKEWBALD",
-   "annotationWithheld": {
-    "why": "'Awry and no need of a parting' gives SKEW + BALD as wordplay, but no clue word defines the answer (a piebald-like horse); the clue as printed has no definition.",
-    "clue": "Awry and 'no need' of a parting"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 5,
+       "note": "and simply joins a second part on to the first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Awry",
+       "at": 0,
+       "gives": "SKEW",
+       "note": "skew means slanting or crooked"
+      },
+      {
+       "words": "no need of a parting",
+       "at": 9,
+       "gives": "BALD",
+       "note": "a person with no hair has nothing to part with a comb"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Things have gone wrong, but nobody has to say goodbye.",
+     "walkthrough": "The 'parting' is the line made in combed hair. No word defines the answer, a horse with patches of white and a colour other than black."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "parting"
+    }
    }
   },
   {
@@ -781,14 +931,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "Listens and joins' up",
+    "text": "Listens and joins up",
     "enumeration": "7"
    },
    "solution": "ENLISTS",
-   "annotationWithheld": {
-    "why": "'Listens and joins up' has LISTENS as anagram fodder but no anagram indicator ('and' is a link); the anagram is unsignalled as printed.",
-    "clue": "Listens and joins' up",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "joins up",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Listens",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hears the recruiting talk and enters the army.",
+     "walkthrough": "'Listens' looks like the first of two actions, but only its letters matter.",
+     "definitionFit": "Both describe someone signing on for service in the armed forces."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Listens"
+    }
    }
   },
   {
@@ -1018,9 +1190,38 @@
     "enumeration": "6"
    },
    "solution": "CHOUGH",
-   "annotationWithheld": {
-    "why": "'Cough about an aspirate' gives H inside COUGH as wordplay, but no clue word defines the answer (a crow-like bird); the clue as printed has no definition.",
-    "clue": "Cough about an aspirate"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about can mean surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cough",
+       "at": 0
+      },
+      {
+       "words": "an aspirate",
+       "at": 12,
+       "gives": "H",
+       "note": "an aspirate is the breathed sound of the letter H"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is clearing their throat over how a letter is pronounced.",
+     "walkthrough": "No word defines the answer, a red-legged bird of the crow family."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -1036,9 +1237,40 @@
     "enumeration": "4"
    },
    "solution": "LIEU",
-   "annotationWithheld": {
-    "why": "'Officer short of a lodger' gives LIEUT less its last letter, but no clue word defines the answer (place, stead); 'of a lodger' does not define it as held.",
-    "clue": "Officer short of a lodger"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "short of",
+       "at": 8,
+       "note": "short of means lacking, so something is missing from the longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Officer",
+       "at": 0,
+       "gives": "LIEUTENANT",
+       "note": "a lieutenant is a junior officer in the army"
+      },
+      {
+       "words": "a lodger",
+       "at": 17,
+       "gives": "TENANT",
+       "note": "a tenant pays rent to live in someone's property"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A military man with rooms to let cannot find anybody to rent one.",
+     "walkthrough": "No word defines the answer, which is mostly met in the phrase 'in ... of', meaning 'instead of'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
    }
   },
   {
