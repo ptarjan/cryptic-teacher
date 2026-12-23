@@ -15,7 +15,8 @@ dir=${CT_CHROME_DIR:-/dev/shm/arm-chrome}
 case "${1:-}" in
   key) echo "arm-chrome-$version-${sha:0:8}" ;;
   get)
-    [ ! -x "$dir/chrome" ] || exit 0
+    # Restored: its cache entry was packed with the mark below, and each run took a second to find that entry there already.
+    if [ -x "$dir/chrome" ]; then rm -f "$dir/downloaded"; exit 0; fi
     zip=$(mktemp)
     trap 'rm -f "$zip"' EXIT
     curl -fsSL --retry 4 --max-time 120 -o "$zip" \
