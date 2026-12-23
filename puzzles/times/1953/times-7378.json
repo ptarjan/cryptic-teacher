@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -57,7 +58,6 @@
      "definitionFit": "Blake's poem calls the factories of the Industrial Revolution devilish, the word in his famous phrase about dark mills."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -105,7 +105,6 @@
      "definitionFit": "Under medieval English law, land held in return for fixed farm service or rent rather than knight service was held in this kind of tenure."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Thus"
     }
@@ -147,7 +146,6 @@
      "definitionFit": "The Spanish fort captured by the French and the Paris quarter honouring that battle share one name."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -165,9 +163,43 @@
     "enumeration": "7"
    },
    "solution": "NINEPIN",
-   "annotationWithheld": {
-    "why": "'The Muses nip back for it' (7): NINE (the Muses) + PIN (nip back) gives NINEPIN, but no clue word defines a skittle; 'it' only points at the answer, so there is no definition to annotate.",
-    "clue": "The Muses nip back for it"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The Muses",
+       "at": 0,
+       "gives": "NINE",
+       "note": "Greek myth has nine Muses, the goddesses of the arts"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back for it",
+         "at": 14,
+         "note": "going back for something means retracing your steps, so the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nip",
+         "at": 10
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The goddesses of the arts hurry back to fetch something they left behind.",
+     "walkthrough": "Nothing in the clue defines the answer, a skittle; the wordplay alone gives it, as old Times clues sometimes did."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nip"
+    }
    }
   },
   {
@@ -216,7 +248,6 @@
      "definitionFit": "This double-barred cross was the emblem of the Free French forces and of the French duchy it is named after."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "bars"
     }
@@ -235,9 +266,53 @@
     "enumeration": "7"
    },
    "solution": "RESUMES",
-   "annotationWithheld": {
-    "why": "'The prophet in retreat has swallowed the lot' (7): SEER reversed (REES) round SUM (the lot) gives RESUMES, but no clue word defines the answer, so there is no definition to annotate.",
-    "clue": "The prophet in retreat has swallowed the lot"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "has swallowed",
+       "at": 23,
+       "note": "swallowing something takes it inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "in retreat",
+         "at": 12,
+         "note": "retreating is going backwards, so the letters are read from the end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The prophet",
+         "at": 0,
+         "gives": "SEER",
+         "note": "a seer is someone who foresees the future"
+        }
+       ]
+      },
+      {
+       "words": "the lot",
+       "at": 37,
+       "gives": "SUM",
+       "note": "the sum is the whole amount"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holy man on a retreat has gulped down everything on offer.",
+     "walkthrough": "Nothing in the clue defines the answer, which means 'starts again'; the wordplay alone gives it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "retreat"
+    }
    }
   },
   {
@@ -282,7 +357,6 @@
      "definitionFit": "Symmetrical, well-proportioned facial features are a standard description of a handsome face, and the first word also names the professional army."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -324,7 +398,6 @@
      "definitionFit": "This large ocean fish, the mola, takes its name from the star whose beams are called rays."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Rays"
@@ -367,7 +440,6 @@
      "definitionFit": "A mazer is a medieval wooden drinking bowl, often rimmed with silver, so a kind of dish."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "astonishing"
@@ -410,7 +482,6 @@
      "definitionFit": "Scram is American slang meaning go away quickly, the same as making off."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "hooks"
     }
@@ -452,7 +523,6 @@
      "definitionFit": "The crown was a British coin worth five shillings, twice the familiar half-crown of the saying."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -471,9 +541,30 @@
     "enumeration": "9"
    },
    "solution": "ORGANIZER",
-   "annotationWithheld": {
-    "why": "'Iron graze. (anag.)' (9): an anagram of IRON GRAZE gives ORGANIZER, but the clue has no definition at all, so there is no definition to annotate.",
-    "clue": "Iron graze. (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "this is the usual short form of 'anagram', telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Iron graze",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only letters and a label: nothing in it defines the answer, a person who arranges things, spelt with a Z as The Times then did."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -512,7 +603,6 @@
      "definitionFit": "The grampus is a dolphin-like cetacean known for its noisy spouting, used also of a person who puffs loudly."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "blows"
@@ -579,7 +669,6 @@
      "definitionFit": "The Victorian high bicycle took its name from the large and small coins its two wheels resembled."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -645,7 +734,6 @@
      "definitionFit": "This Latin phrase means a method of operating, a characteristic manner of working."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Roman"
     }
@@ -687,7 +775,6 @@
      "definitionFit": "A person who has risen suddenly to wealth or power, and behaves arrogantly, is a parvenu."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -729,7 +816,6 @@
      "definitionFit": "The French phrase means in the current style and also names a way of preparing food."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -766,7 +852,6 @@
      "definitionFit": "Barbers once burned off split ends as a treatment, and in French the plural of monkey is spelt the same way."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Hair-dos"
     }
@@ -804,7 +889,6 @@
      "definitionFit": "A draughtsman who traces drawings and a luminous bullet both take this name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "shot"
     }
@@ -823,10 +907,34 @@
     "enumeration": "7"
    },
    "solution": "INCISOR",
-   "annotationWithheld": {
-    "why": "'Corin is so cutting' (7): CORIN IS rearranged gives INCISOR, but no word in the clue signals an anagram ('so' cannot), so the parse cannot be given honestly.",
-    "clue": "Corin is so cutting",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "so cutting",
+      "at": 9,
+      "note": "the clue describes what the thing does, while the answer is the thing itself, a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Corin is",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Corin, the old shepherd in As You Like It, makes wounding remarks.",
+     "walkthrough": "'Cutting' suggests sarcasm, but it is meant literally, of a tooth.",
+     "definitionFit": "This is a front tooth, whose job is to bite through food with a sharp edge."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cutting"
+    }
    }
   },
   {
@@ -883,7 +991,6 @@
      "definitionFit": "A cinema advertisement made of clips gives a preview of a film yet to be released."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -924,7 +1031,6 @@
      "definitionFit": "The regimental song claims no hero in the world can compare with a soldier of the Grenadier Guards."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -938,13 +1044,42 @@
    },
    "length": 5,
    "clue": {
-    "text": "Like' a show at. Covent' Garden but timeless",
+    "text": "Like a show at Covent Garden but timeless",
     "enumeration": "5"
    },
    "solution": "OPTIC",
-   "annotationWithheld": {
-    "why": "'Like a show at Covent Garden but timeless' (5): OPERATIC less ERA gives OPTIC, but no clue word is left to define the answer, so there is no definition to annotate.",
-    "clue": "Like' a show at. Covent' Garden but timeless"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "but timeless",
+       "at": 29,
+       "note": "timeless means without time, so a word for a stretch of time is taken out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Like a show at Covent Garden",
+       "at": 0,
+       "gives": "OPERATIC",
+       "note": "Covent Garden is the London home of the Royal Opera, so its shows are operatic"
+      },
+      {
+       "gives": "ERA"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something resembles a London stage production but never dates.",
+     "walkthrough": "'Timeless' sounds like praise for a classic, but it is an instruction to lose a period of time. Nothing in the clue defines the answer, which relates to the eye."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "timeless"
+    }
    }
   },
   {
@@ -983,7 +1118,6 @@
      "definitionFit": "The missing word is a ghost or phantom, which with 'thin' makes Keats's picture of wasted youth."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1020,7 +1154,6 @@
      "definitionFit": "Shakespeare named Anne Page's feeble suitor for his thinness, and the word means slim or meagre."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "slight"
     }

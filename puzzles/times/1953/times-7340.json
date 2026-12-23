@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -131,9 +132,34 @@
     "enumeration": "3"
    },
    "solution": "RAT",
-   "annotationWithheld": {
-    "why": "'Pitch up' (3): TAR (pitch) reversed gives the letters, but no word defines a rodent; the clue is wordplay with no definition.",
-    "clue": "Pitch up"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 6,
+       "note": "in a down clue the letters can climb the grid, so they are read from the bottom"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pitch",
+       "at": 0,
+       "gives": "TAR",
+       "note": "tar is a black sticky substance much like pitch"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Campers are told to put their tent in place.",
+     "walkthrough": "Nothing in the clue defines the answer, a rodent; the wordplay alone gives it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pitch"
+    }
    }
   },
   {
@@ -329,9 +355,39 @@
     "enumeration": "4"
    },
    "solution": "ASIA",
-   "annotationWithheld": {
-    "why": "'As I am without 'em' (4): AS I AM less M ('em) gives the letters, but no word defines the continent; the clue is wordplay with no definition.",
-    "clue": "As I am without 'em"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 8,
+       "note": "to be without something is to lack it, so a letter is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "As I am",
+       "at": 0
+      },
+      {
+       "words": "'em",
+       "at": 16,
+       "gives": "M",
+       "note": "said as a word, this is the name of the letter M"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker is just the same when those people are not there.",
+     "walkthrough": "The dropped H of 'them' disguises the name of a letter. Nothing in the clue defines the answer, a continent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "'em"
+    }
    }
   },
   {
@@ -347,10 +403,32 @@
     "enumeration": "8"
    },
    "solution": "SEEDLING",
-   "annotationWithheld": {
-    "why": "'Leeds gin plant' (8): LEEDS GIN rearranged gives the letters and 'plant' defines, but no word signals the anagram; only 'plant' could, and it is already the definition.",
-    "clue": "Leeds gin plant",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plant",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Leeds gin",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A factory in a Yorkshire city makes spirits.",
+     "walkthrough": "Leeds is a city in the north of England, so 'plant' looks like a distillery there; it is one that grows.",
+     "definitionFit": "It is a very young one, newly grown from a seed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plant"
+    }
    }
   },
   {
@@ -694,9 +772,45 @@
     "enumeration": "5"
    },
    "solution": "CORGI",
-   "annotationWithheld": {
-    "why": "'Note I render on the French horn' (5): COR (French for horn) + G (note) + I gives the letters, but no word defines the dog; the clue is wordplay with no definition.",
-    "clue": "Note I render on the French horn"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "render on",
+       "at": 7,
+       "note": "the rest is delivered on to this piece, so it is added after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the French horn",
+       "at": 17,
+       "gives": "COR",
+       "note": "cor is the French word for a horn"
+      },
+      {
+       "words": "Note",
+       "at": 0,
+       "gives": "G",
+       "note": "G is one of the notes of the musical scale"
+      },
+      {
+       "words": "I",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brass player performs a single sound on an orchestral instrument.",
+     "walkthrough": "The French horn is not only the orchestral instrument: it is also the word the French use for 'horn'. Nothing in the clue defines the answer, a small Welsh dog."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "French"
+    }
    }
   },
   {

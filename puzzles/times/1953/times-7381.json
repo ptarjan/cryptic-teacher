@@ -54,7 +54,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -592,10 +593,33 @@
     "enumeration": "9"
    },
    "solution": "LUSITANIA",
-   "annotationWithheld": {
-    "why": "'Aunt, I sail there': AUNT I SAIL is an anagram of LUSITANIA with 'there' as the definition, but the printed clue has no word to signal the anagram",
-    "clue": "Aunt, I sail there",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "there",
+      "at": 13,
+      "note": "the word only points at a place, so the solver has to work out which one"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Aunt, I sail",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tells their aunt about the route or ship they take.",
+     "walkthrough": "'There' is a thin definition: it can be the liner sunk in 1915, or the Roman province covering most of modern Portugal.",
+     "definitionFit": "It is somewhere one might sail: a Cunard liner, named after a Roman province on the Atlantic coast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "there"
+    }
    }
   },
   {
