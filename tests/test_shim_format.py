@@ -11,8 +11,6 @@
 # harnesses evaluate one, and compared key for key with what Python says the
 # browser should hold.
 # Three slices (tests/_slices.py), each with every third puzzle of the sample.
-# In CI a puzzle whose shim was found right is judged again when its file, what its shim draws on, the code of either
-# side or Node moves (tests/_swept.py); the entries made up here and the fixtures are judged every time.
 import _slices; _slices.start(__file__, globals(), slices=3)
 import copy
 import json
@@ -25,7 +23,6 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 import _path  # puts tools/ on sys.path
-import _swept
 import fetch_puzzle as fp
 import shape_queue
 
@@ -110,25 +107,13 @@ def write_shims(out):
     # every series repeats, so every STRIDE-th file (in sorted order, so the same
     # ones every run) stands for the rest.
     files = fp.puzzle_files()
-    fixtures = sorted(Path("tools/fixtures/format-puzzles").rglob("*.json"))
-    frozen = {f.stem for f in fixtures}
-    global KEPT, KEYS
-    KEPT = _swept.Kept(f"shim_format-{SLICE}", {"fetch_puzzle": {"shim_text", "browser_puzzle", "read_puzzle_file"}}, __file__,
-                       more=subprocess.run(["node", "--version"], capture_output=True, text=True, check=True).stdout)
-    sample = [f for f in files[::STRIDE][SLICE::SLICES] if f.stem not in frozen]
-    keys = {f: KEPT.key(f, *fp.index_row_deps(f, {"id": f.stem})) for f in sample} if KEPT.at else {}
-    for f in sample:
-        if keys.get(f) in KEPT:
-            KEPT.get(keys[f])
-        else:
-            cases.append((f, fp.read_puzzle_file(f)))
-            KEYS.append(keys.get(f))
-    print(f"shim_format: {len(sample)} puzzles of the corpus, {len(sample) - len(KEYS)} of them found right before, as they and the code are now")
+    cases += [(f, fp.read_puzzle_file(f)) for f in files[::STRIDE][SLICE::SLICES]]
 
     # The format fixtures (tools/fixtures/format-puzzles) join the corpus: a file
     # stores no name, series or derived annotation field, and browser_puzzle reads
     # annotation.view_puzzle(), so the browser gets every one of them. Their shims
     # below hold the JavaScript unpack to those derived fields too.
+    fixtures = sorted(Path("tools/fixtures/format-puzzles").rglob("*.json"))
     bad = [] if len(fixtures) >= 4 else [f"found {len(fixtures)} format fixtures, want 4"]
     fixed = {}
     for path in fixtures:
@@ -163,8 +148,6 @@ def write_shims(out):
 
 
 CASES = []
-#: The verdicts kept between runs, and the keys of those this run makes.
-KEPT, KEYS = None, []
 
 
 def render(i):
@@ -184,9 +167,4 @@ def render(i):
 with tempfile.TemporaryDirectory() as tmp:
     os.chdir(REPO)
     write_shims(Path(tmp))
-    status = subprocess.run(["node", "-", tmp], input=JS, text=True).returncode
-    if status == 0:
-        for key in KEYS:
-            KEPT.put(key)
-        KEPT.save()
-    sys.exit(status)
+    sys.exit(subprocess.run(["node", "-", tmp], input=JS, text=True).returncode)

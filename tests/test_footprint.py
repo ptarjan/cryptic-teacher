@@ -88,7 +88,6 @@ with tempfile.TemporaryDirectory() as t:
     check("once its record goes the run's images go at the next pass", has_images(), list("cd"))
 
 # The other limits: absent when off, and their defaults when on.
-import subprocess
 import importlib
 
 with tempfile.TemporaryDirectory() as t:
@@ -126,12 +125,16 @@ with tempfile.TemporaryDirectory() as t:
     check("a backfill just run with work left rests",
           [u.key for u in d.small_order(queue, Ledger, 1001)], ["minute", "annotate:b", "annotate:a"])
 
-    env = {**os.environ, "CT_SMALL_FOOTPRINT": "1", "CT_WORKTREE_ROOT": str(t / "trees"),
-           "CT_LOCAL_CONFIG": str(t / "none.json")}
-    for job in ("coverage.sh", "gale_inbox.sh"):
-        got = subprocess.run(["bash", f"tools/{job}", "sync" if "gale" in job else "daily"], env=env,
-                             capture_output=True, text=True, timeout=60)
-        check(f"on: {job} ends at once and makes no tree", (got.returncode, (t / "trees").exists()), (0, False))
+    # The side jobs take turns: the holder is a live process, and memory must be there.
+    record, me, other = t / "turn", os.getpid(), os.getppid()
+    cfg.write_text(json.dumps({"small_footprint": False}))
+    check("off: a side job never waits and leaves no record", (footprint.turn(0, me, record, lambda: False), record.exists()), (True, False))
+    cfg.write_text(json.dumps({"small_footprint": True}))
+    check("on: short of memory, no turn", footprint.turn(0, me, record, lambda: False), False)
+    check("on: the first has it", footprint.turn(0, me, record, lambda: True), True)
+    check("on: a second does not while the first lives", footprint.turn(0, other, record, lambda: True), False)
+    record.write_text(f"{me} 1")   # a process of that number that started at another time
+    check("on: a dead holder's turn is over", footprint.turn(0, other, record, lambda: True), True)
 
 if fails:
     sys.exit(1)

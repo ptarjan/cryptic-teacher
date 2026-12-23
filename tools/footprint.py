@@ -5,6 +5,7 @@ memory runs the same jobs in less of both.
     python3 tools/footprint.py on            # exit 0 when this machine has it on
     python3 tools/footprint.py burn          # the burn's cap on runs now; nothing when off
     python3 tools/footprint.py short [PATH]  # exit 0 when on and the disk is under the floor
+    python3 tools/footprint.py turn SECS PID # exit 0 when a side job may run as process PID: always when off
 
 Per machine, in the untracked file tools/local_config.py reads
 (~/.config/cryptic-teacher/local.json), default off:
@@ -29,8 +30,12 @@ What it changes:
   * daily units (tools/daily_units.py): one tree, the short units first, a
     backfill with work left resting between runs; with more than one tree,
     model runs and backfills together leave one free.
-  * the coverage and Gale inbox jobs (tools/coverage.sh, tools/gale_inbox.sh)
-    end at once, making no tree.
+  * job trees share their puzzle files with the main checkout
+    (tools/link_tree.py), so a tree is 0.15 GB, not 4.3; where they cannot, the
+    tree is written out whole.
+  * the side jobs, coverage and the Gale inbox (tools/coverage.sh,
+    tools/gale_inbox.sh), run one at a time, and start only with SIDE_FREE of
+    memory available (`turn`); what does not get its turn is skipped quietly.
   * the burn: at most small_footprint_burn_width runs, its two side lanes one
     run each. A run is 230 MB (prereset_plan.RUN_RSS_KB, 387 MB at its peak),
     so 4 + 2 is about 2.3 GB at peak, beside the re-plan (0.7-1.7 GB) and one
@@ -39,8 +44,10 @@ What it changes:
     unit_queue.take_slot) and the burn starts no run. Runs in flight finish,
     and jobs whose tree exists still run.
 """
+import fcntl
 import shutil
 import sys
+import time
 from pathlib import Path
 
 import local_config
@@ -76,6 +83,47 @@ def disk_short(path=None):
     return shutil.disk_usage(path).free < local_config.get("small_footprint_free_gb") * 1024 ** 3
 
 
+#: What a side job wants available before it starts: its own memory and what the
+#: runs beside it may still grow by. On 4.9 GB, with the burn at its ceiling and
+#: a daily unit (above), that is there only between the burn's peaks.
+SIDE_FREE = int(1.2 * 1024 ** 3)
+
+
+def turn(wait, pid, record=None, room=None):
+    """Whether the side job running as process `pid` may go on: at once when
+    off, else once no other side job runs and SIDE_FREE is available, asked for
+    up to `wait` seconds. The turn is the record "pid start-time", which ends
+    with the process, however that ends."""
+    if not on():
+        return True
+    import mem_gate
+    record = record or Path.home() / ".cache" / "cryptic-teacher" / "side-job.turn"
+    room = room or (lambda: mem_gate.room(0, floor=SIDE_FREE - mem_gate.UNIT))   # it adds a UNIT to the floor
+    record.parent.mkdir(parents=True, exist_ok=True)
+    until = time.monotonic() + wait
+    while True:
+        with open(record, "a+") as f:
+            fcntl.flock(f, fcntl.LOCK_EX)
+            f.seek(0)
+            holder = f.read().split()
+            free = len(holder) != 2 or _started(holder[0]) != holder[1]
+            if free and room():
+                f.truncate(0)
+                f.write(f"{pid} {_started(pid)}")
+                return True
+        if time.monotonic() >= until:
+            return False
+        time.sleep(min(15, max(0.1, until - time.monotonic())))
+
+
+def _started(pid):
+    """When process `pid` started, in the kernel's ticks; "" when there is none."""
+    try:
+        return Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()[19]
+    except (OSError, IndexError):
+        return ""
+
+
 def main(argv):
     if argv == ["on"]:
         return 0 if on() else 1
@@ -85,7 +133,9 @@ def main(argv):
         return 0
     if argv[:1] == ["short"] and len(argv) <= 2:
         return 0 if disk_short(*argv[1:]) else 1
-    print("usage: footprint.py on|burn|short [PATH]", file=sys.stderr)
+    if argv[:1] == ["turn"] and len(argv) == 3:
+        return 0 if turn(float(argv[1]), int(argv[2])) else 1
+    print("usage: footprint.py on|burn|short [PATH]|turn SECS PID", file=sys.stderr)
     return 2
 
 

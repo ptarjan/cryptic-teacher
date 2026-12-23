@@ -98,19 +98,6 @@ class Rows:
             if rows:
                 self.bad[table] += problems(pid, rows, puzzle)
 
-    def rows_of(self, pid):
-        """The rows still held against puzzle `pid`, as text: part of what keys a kept verdict of it (tests/_swept.py)."""
-        return repr([sorted(self.left[table].get(pid, [])) for table in ("answers", "clues")])
-
-    def found_right(self, pid):
-        """Whether every row of `pid` has been judged with nothing to say: no table names it among its problems."""
-        return not any(problem.startswith(f"{pid} ") for bad in self.bad.values() for problem in bad)
-
-    def passed(self, pid):
-        """`pid` came, and its rows were found right before: they are not judged again."""
-        for table in ("answers", "clues"):
-            self.left[table].pop(pid, None)
-
     def end(self):
         """The problems of each table, with those of the rows whose puzzle never came."""
         for pid in {*self.left["answers"], *self.left["clues"]}:

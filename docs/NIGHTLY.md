@@ -208,3 +208,13 @@ scheduler runs as.
 
 A machine short of disk or memory sets `small_footprint` in its local.json;
 what that changes, and the keys beside it, are in `tools/footprint.py`.
+
+With it on, a job tree's `puzzles/` is the main checkout's own files under a
+second name, read-only (`tools/link_tree.py` says why that is safe, and falls
+back to an ordinary checkout by itself). To switch it on, set the key; each job's
+next start links its tree, one made whole before too (about a minute, once). To
+switch it off, set it to false: linked trees stay as they are and stay safe, new
+ones are written out whole. To be rid of the links, run
+`python3 tools/tree_sweep.py idle --hours 0 --force`, which removes every tree
+nothing is using or keeps work in, and `git config --unset core.trustctime`.
+`python3 tools/link_tree.py status TREE` says how much of a tree is its own.

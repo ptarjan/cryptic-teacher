@@ -14,7 +14,6 @@ from pathlib import Path
 
 import _path  # puts tools/ on sys.path
 import annotation
-import _swept
 import fetch_puzzle as fp
 import shape_queue
 
@@ -30,15 +29,7 @@ def main():
     files = sorted(fp.puzzle_files())[::STRIDE][mine::of]
     bad = []
     seen = {True: 0, False: 0}
-    # In CI a puzzle both were found to agree on is asked again when it, what they read of it or their code moves.
-    kept = _swept.Kept(f"shim_annotated_stamp-{mine}", {"fetch_puzzle": {"corpus_row", "browser_puzzle", "read_puzzle_file"}}, __file__)
-    before = 0
     for f in files:
-        key = kept.key(f, *fp.index_row_deps(f, {"id": f.stem})) if kept.at else None
-        if key in kept:
-            seen[kept.get(key)] += 1
-            before += 1
-            continue
         # One read and one view of each file, handed to both.
         puzzle = fp.read_puzzle_file(f)
         view = view_puzzle(puzzle)
@@ -49,12 +40,9 @@ def main():
         seen[row] += 1
         if stamp is not row:
             bad.append(f"{Path(f).name}: shim says {stamp!r}, index row says {row!r}")
-        else:
-            kept.put(key, row)
     if bad:
         sys.exit("shim annotated stamp disagrees with the index:\n" + "\n".join(bad))
-    kept.save()
-    print(f"ok: {len(files)} puzzles, {seen[True]} annotated, {seen[False]} not; {before} found so before, as they and the code are now")
+    print(f"ok: {len(files)} puzzles, {seen[True]} annotated, {seen[False]} not")
 
 
 if __name__ == "__main__":

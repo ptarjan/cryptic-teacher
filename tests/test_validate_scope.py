@@ -11,7 +11,6 @@ import _slices; _slices.start(__file__, globals(), slices=3)
 import ast
 import difflib
 import glob
-import hashlib
 import os
 import re
 import subprocess
@@ -21,9 +20,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 os.chdir(REPO)
 import _path  # puts tools/ on sys.path
-import code_reach
 import validate_scope as v
-import _solved
 import code_facts; code_facts.seed()  # what tools/ code reaches is read from the facts kept by each file's bytes, not parsed again here
 
 src = open("tools/validate_annotations.py", encoding="utf-8").read()
@@ -139,8 +136,7 @@ print("test_validate_scope: scope ok")
 # ci-part-end
 
 # The pool prints what the serial run prints, on 500 puzzles spread evenly over the series, oldest to newest:
-# every other one of them in each half. In CI what the serial run printed of the same files by the same code is kept
-# (tests/_solved.py), and the pool runs every time; where the two differ the serial one is run again and has the word.
+# every other one of them in each half.
 COMPARED, HALVES = 500, 2
 
 
@@ -157,29 +153,10 @@ def compared(half):
                            env={**os.environ, "VALIDATE_JOBS": jobs})
         return r.stdout + r.stderr
 
-    folder, serial = os.environ.get("CT_SOLVED"), None
-    if folder:
-        asked = hashlib.sha256(repr((sys.version, code_reach.key("validate_annotations", {"main"}), files)).encode())
-        for file in files:
-            asked.update(hashlib.sha256(Path(file).read_bytes()).digest())
-        kept = Path(folder) / f"{asked.hexdigest()}.json"
-        try:
-            serial = _solved._held(kept)["serial"]
-        except (OSError, ValueError, KeyError, TypeError):
-            pass  # these files by this code are new
-    asked_before = serial
-    if serial is None:
-        # Side by side: the two runs read nothing of each other's.
-        import concurrent.futures
-        with concurrent.futures.ThreadPoolExecutor(max_workers=2) as both:
-            serial, pool = [f.result() for f in [both.submit(run, "1"), both.submit(run, "2")]]
-    else:
-        pool = run("2")
-        if serial != pool:
-            serial = run("1")
-        print(f"test_validate_scope: the serial run's lines {'are those kept' if serial == asked_before else 'were kept, and made again'}")
-    if folder and serial == pool and serial != asked_before:
-        _solved._keep(kept, {"serial": serial})
+    # Side by side: the two runs read nothing of each other's.
+    import concurrent.futures
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as both:
+        serial, pool = [f.result() for f in [both.submit(run, "1"), both.submit(run, "2")]]
     if serial != pool:
         print("test_validate_scope: pool output differs from serial")
         print("\n".join(list(difflib.unified_diff(serial.splitlines(), pool.splitlines(),

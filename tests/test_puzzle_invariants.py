@@ -28,7 +28,6 @@ REPO = Path(__file__).resolve().parent.parent
 os.chdir(REPO)
 import _path  # puts tools/ on sys.path
 import _source_rows
-import _swept
 from groups import entry_id
 import copy
 import corroborate
@@ -245,39 +244,19 @@ def corpus():
     files = list(fetcher.puzzle_files())
     mine = [path for path in files if ours(path.stem)]
     seen = set()
-    # In CI a puzzle nothing was wrong with is read again when its file, its rows of the tables or the code moves.
-    kept = _swept.Kept(f"puzzle_invariants-{SLICE}", {
-        "fetch_puzzle": {"read_puzzle_file"}, "puzzle_integrity": {"check_setter", "date_of"}, "series": {"of"},
-        "check_source_answer_table": {"row_problems"}, "groups": {"entry_id", "is_pointer"}, "provenance": {"OCR_CHANNELS"},
-        "validate_committed": {"edit_distance"},
-        "validate_annotations": {"clue_row_disk_problems", "page_read", "web_page_read", "ocr_misread_edits", "OCR_MISREAD_EDITS"},
-    }, __file__, _source_rows.__file__)
-    before = 0
     for path in mine:
         if path.stem in seen or path.parent.parent.name != series_of(path.stem):
             astray.append(str(path))   # filed twice, or not in its series' folder
         seen.add(path.stem)
-        key = kept.key(path, rows.rows_of(path.stem)) if kept.at else None
-        if key in kept:
-            series, number, day, pid = kept.get(key)
-            held.append((series, number, day and datetime.date.fromisoformat(day), pid))
-            rows.passed(path.stem)
-            before += 1
-            continue
-        z, faults = fetcher.read_puzzle_file(path), len(flags) + len(astray)
+        z = fetcher.read_puzzle_file(path)
         if (series_meta.of(z) or "cryptic") != series_of(path.stem):
             astray.append(z["id"])   # its series' other puzzles may be in another slice
         held.append((series_meta.of(z), z["number"], pi.date_of(z), z["id"]))
         pi.check_setter(z, flags)
         rows.take(path.stem, z)
-        if len(flags) + len(astray) == faults and rows.found_right(path.stem):
-            series, number, day, pid = held[-1]
-            kept.put(key, [series, number, day and day.isoformat(), pid])
-    kept.save()
     pi.check_dates(held, flags)
     print(f"ASTRAY {astray[:5]}")
-    print(f"READ {len(mine)} of {len(files)} puzzles and {rows.count} rows of the source tables, slice {SLICE} of {SLICES}; "
-          f"{before} puzzles as they were when nothing was wrong with them")
+    print(f"READ {len(mine)} of {len(files)} puzzles and {rows.count} rows of the source tables, slice {SLICE} of {SLICES}")
     for table, bad in rows.end().items():
         print(f"ROWS {table} {bad}")
     print("CORPUS " + ("; ".join(f"{f} {pid} {w}" for f, pid, w in flags[:5]) or "clean"))

@@ -15,6 +15,11 @@ fetches and resets it to the wanted revision), but not for ever:
     running, started or waiting.
 The next run's lease rebuilds a missing tree from the shared object store.
 
+A tree whose puzzles are the main checkout's own files (tools/link_tree.py) is
+~0.15 GB, and a re-cut costs an index rebuild, so a shortage takes none of those
+until the disk is under the small footprint's floor (tools/footprint.py): only
+UNUSED_DAYS does. Removing one unlinks names; the main checkout keeps its files.
+
 The safety rule is nightly_worktree.sh's CT_REMOVE_TREE one, plus a guard for
 fetched data: a tree goes only when
   * its lease lock (.<name>.tree.lock in the main checkout) is free (flock -n),
@@ -36,6 +41,9 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+
+import footprint
+import link_tree
 
 #: Ignored paths a tree makes again by itself: the share symlinks
 #: nightly_worktree.sh adds, python bytecode, what ct_generated writes
@@ -104,13 +112,21 @@ def removable(tree):
     return None
 
 
+def spared(root, name):
+    """Whether a shortage leaves this tree: removing it would free next to nothing."""
+    tree = Path(root) / name
+    return tree.is_dir() and link_tree.linked(tree) and not footprint.disk_short(root)
+
+
 def sweep(main, root, names, log=print, dry=False, force=False):
     """Remove each idle tree among `names` under `root`; `main` is the main checkout.
     Does nothing while the disk has room (disk_low), unless `force`.
     Returns the names removed (with `dry`, the names that would be)."""
     gone = []
-    if not force and not disk_low(root):
-        return gone
+    if not force:
+        if not disk_low(root):
+            return gone
+        names = [n for n in names if not spared(root, n)]
     for name in names:
         tree = Path(root) / name
         if not tree.is_dir() or tree.is_symlink():
@@ -167,9 +183,10 @@ def sweep_idle(main, root, hours=IDLE_HOURS, log=print, dry=False, now=None, for
     now = time.time() if now is None else now
     if not (force or disk_low(root)):
         hours = max(hours, UNUSED_DAYS * 24)
+    unused = max(hours, UNUSED_DAYS * 24)
     names = sorted(d.name for d in Path(root).iterdir()
                    if d.is_dir() and not d.is_symlink() and (d / ".git").is_file()
-                   and now - last_run(main, d) > hours * 3600)
+                   and now - last_run(main, d) > (unused if not force and spared(root, d.name) else hours) * 3600)
     return sweep(main, root, names, log=log, dry=dry, force=True)
 
 

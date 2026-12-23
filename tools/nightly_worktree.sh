@@ -393,6 +393,11 @@ if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ "${CT_NO_WORKTREE:-0}" != 1 ]; then
   fi
   rm -f "$_ct_lease.nodisk"
 
+  _ct_link() {  # _ct_link fill|refresh: tools/link_tree.py on this tree; fails with the switch off
+    [ -f "$_ct_main/tools/link_tree.py" ] && [ -f "$_ct_main/tools/footprint.py" ] &&
+      python3 "$_ct_main/tools/footprint.py" on &&
+      python3 "$_ct_main/tools/link_tree.py" "$1" "$_ct_main" "$_ct_tree" 9>&-
+  }
   if [ ! -d "$_ct_tree/.git" ] && [ ! -f "$_ct_tree/.git" ]; then
     # Quiet: the first run checks out 45k files and the progress meter writes a
     # line per percent into a log somebody has to read a failure out of.
@@ -401,14 +406,22 @@ if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ "${CT_NO_WORKTREE:-0}" != 1 ]; then
     # One add at a time: git reads every other tree's record as it adds one, and
     # dies on a record another add has half written ("failed to read .../commondir").
     # The lock covers the record alone; a full tree's files are written after it.
+    # A small footprint links the puzzles to the main checkout's (tools/link_tree.py); where
+    # that cannot be done it has undone itself, and the reset writes them out as anywhere.
     { (
       flock -w 60 5 || exit 1
       git -C "$_ct_main" worktree add -q --detach --no-checkout "$_ct_tree" origin/master 5>&-
     ) 5>"$(git -C "$_ct_main" rev-parse --path-format=absolute --git-common-dir)/ct-worktree-add.lock" &&
-      { [ -n "${CT_SPARSE:-}" ] || git -C "$_ct_tree" reset -q --hard; }; } || {
+      { [ -n "${CT_SPARSE:-}" ] || _ct_link fill || git -C "$_ct_tree" reset -q --hard; }; } || {
       echo "WORKTREE: cannot create $_ct_tree" >&2
       _ct_tree=""
     }
+  fi
+
+  # A tree added and never checked out (its start was killed) is still to be filled.
+  if [ -n "$_ct_tree" ] && [ -z "${CT_SPARSE:-}" ] &&
+    [ ! -e "$(git -C "$_ct_tree" rev-parse --path-format=absolute --git-path index)" ]; then
+    _ct_link fill || true
   fi
 
   # A sparse tree holds only the directories the job reads. A job names them in
@@ -494,6 +507,8 @@ if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ "${CT_NO_WORKTREE:-0}" != 1 ]; then
   fi
 
   if [ -n "$_ct_tree" ]; then
+    # A small footprint shares again, once a day, the puzzles both checkouts have replaced since.
+    [ -n "${CT_SPARSE:-}" ] || _ct_link refresh || true
     # When this tree last started a run: tools/tree_sweep.py removes a tree, when the disk is short,
     # whose job has not run for a while, and this is the clock it reads.
     touch "$(git -C "$_ct_tree" rev-parse --absolute-git-dir)/ct-last-run" 2>/dev/null || true

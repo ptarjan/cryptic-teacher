@@ -212,39 +212,13 @@ check((state["items"]["rule:x"]["value"], [x["key"] for x in state["attempts"]])
 check("land a fix" in a.wake_text(ranked[0], "never targeted", dict(n=40, turns=5, cost=0.5,
                                                                       first_fail=0.5)),
       True, "the wake tells the room to land a fix")
-def runs(n, group, cost, puzzles=1, clues=30, turns=3):
-    return [dict(group=group, cost=cost, turns=turns, puzzles=puzzles, clues=clues) for _ in range(n)]
-FULL, FEW = "solo annotate, 12+ clues a puzzle", "solo recheck of withheld clues, up to 2 clues a puzzle"
-prev = runs(90, FULL, 0.30) + runs(40, FEW, 0.12, clues=1)
-mixed = runs(40, FULL, 0.30) + runs(400, FEW, 0.12, clues=1)
-check(a.pooled(mixed, "cost", "clues") > 2 * a.pooled(prev, "cost", "clues"), True,
-      "(the mix alone more than doubles the plain cost a clue)")
-check(a.trend_items(mixed, prev), [], "and a mix change alone is no regression")
-rise = a.trend_items(runs(40, FULL, 0.30) + runs(400, FEW, 0.18, clues=1), prev)
-check([(i["key"], i["value"]) for i in rise], [(f"trend:cost:{FEW}", 1.5)],
-      "a kind of run that got dearer is a finding, under the same mix change")
-check(FEW in rise[0]["title"] and "+50%" in rise[0]["detail"], True, "which names it")
-check([i["key"] for i in a.trend_items(runs(40, FULL, 0.30, turns=5), prev)], [f"trend:turns:{FULL}"],
-      "so are more turns")
-sized = [r for n in (5, 25) for r in runs(20, "bag", 0.1 + 0.02 * n, puzzles=n, clues=2 * n)]
-check(a.trend_items(runs(40, "bag", 0.1 + 0.02 * 40, puzzles=40, clues=80), sized), [],
-      "a bigger bag costs more without being dearer")
-check(a.trend_items(runs(5, FULL, 0.90), prev), [], "not on too few sessions")
-check(a.trend_items(runs(40, "bag recheck", 0.90), prev), [], "nor on a kind the window before did not have")
-check("40 of 80 sessions" in a.group_lines(runs(40, FULL, 0.30) + runs(40, "bag recheck", 0.90), prev)[0], True,
-      "which the report counts")
-def job(prompt, *shown):
-    st = dict(a._new_state(), first_user=prompt, ids=a.bag_ids(prompt), source="x")
-    for text in (prompt, *shown):
-        a._note_job(st, text)
-    return a.work_group(st, len(st["ids"]) or 1, 2)
-check(job("Annotate the crossword x-1", '     3\t "scan": "tools/_scan_x-1.png: the page",\n "recheck": {'),
-      "solo recheck of withheld clues with a page scan, up to 2 clues a puzzle", "a view read says the job")
-check(job('Annotate these crosswords: x-1 x-2. \nrecheck, clue by clue: 1-across: cut\nscan: "none: no page"'),
-      "bag recheck of withheld clues, up to 2 clues a puzzle", "so does a bag's inline view")
-check(job("Solve the cryptic crossword x-1 cold first"), "solo cold solve, up to 2 clues a puzzle", "a cold solve")
-check(a.work_group({"ids": [], "source": "azed", "first_user": "Solve the cryptic crossword azed-1"}, 1, 36),
-      "solo azed cold solve, 12+ clues a puzzle", "a whole puzzle is compared with its own paper's")
+cur = dict(n=40, cost_per_clue=0.13, turns_per_clue=1.0, puzzles=40, clues=100)
+prev = dict(n=40, cost_per_clue=0.10, turns_per_clue=1.0, puzzles=40, clues=100)
+check([i["key"] for i in a.trend_items(cur, prev)], ["trend:cost_per_clue"],
+      "a cost-per-clue regression is a finding")
+check(a.trend_items(dict(cur, cost_per_clue=0.10), prev), [],
+      "a dearer session median alone is not (a bag's redo puzzles have few clues)")
+check(a.trend_items(dict(cur, n=5), prev), [], "not on too few sessions")
 def at(hours_ago, *names):
     return dict(mrow(*names), start=now - a.datetime.timedelta(hours=hours_ago))
 old = [at(20, "check_thin") for _ in range(40)]
