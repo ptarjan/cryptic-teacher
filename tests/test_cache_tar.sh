@@ -29,7 +29,10 @@ bash "$tool" pack pages "$tmp/pages.tar" >/dev/null
 [ "$(listed "$tmp/pages.tar")" = ".page-cache.pickle puzzles/cryptic/index.html puzzles/times-1/index.html puzzles/times-2/index.html " ] \
   || fail "pages packed: $(listed "$tmp/pages.tar")"
 bash "$tool" pack shims "$tmp/shims.tar" >/dev/null
-[ "$(listed "$tmp/shims.tar")" = "puzzles/shims.md5.json puzzles/times-1.js " ] || fail "shims packed: $(listed "$tmp/shims.tar")"
+[ "$(listed "$tmp/shims.tar")" = "shims-part-0.tar.zst shims-part-1.tar.zst shims-part-2.tar.zst shims-part-3.tar.zst " ] \
+  || fail "shims packed: $(listed "$tmp/shims.tar")"
+in_parts() { for i in 0 1 2 3; do tar -xOf "$1" "shims-part-$i.tar.zst" | tar --zstd -tf -; done | sort | tr '\n' ' '; }
+[ "$(in_parts "$tmp/shims.tar")" = "puzzles/shims.md5.json puzzles/times-1.js " ] || fail "shims in the parts: $(in_parts "$tmp/shims.tar")"
 bash "$tool" pack gz "$tmp/gz.tar" >/dev/null
 [ "$(listed "$tmp/gz.tar")" = "puzzles/shims.gz.json puzzles/times-1.js.gz " ] || fail "gzipped shims packed: $(listed "$tmp/gz.tar")"
 
@@ -47,6 +50,30 @@ cmp -s "$tmp/a/puzzles/times-2/index.html" "$tmp/b/puzzles/times-2/index.html" |
 cmp -s "$tmp/a/.page-cache.pickle" "$tmp/b/.page-cache.pickle" || fail "store differs"
 [ "$(stat -c %Y "$tmp/b/puzzles/times-1.js.gz")" = "$(stat -c %Y "$tmp/a/puzzles/times-1.js.gz")" ] \
   || fail "mtime lost"
+
+# One compressed tar, as the shims were saved before they were packed in parts, unpacks too.
+(cd "$tmp/a" && tar -cf - puzzles/times-1.js puzzles/shims.md5.json | zstd -q -o "$tmp/b/.shim-cache.tar")
+rm "$tmp/b/puzzles/times-1.js"
+bash "$tool" unpack .shim-cache.tar | grep "2 file(s)" >/dev/null && [ -e "$tmp/b/puzzles/times-1.js" ] || fail "unpack shims in one piece"
+
+# The shims in parts: the same files come back, without the gzipped ones where only the shims are asked for, and a part
+# cut off is an error, never a corpus some of whose shims are missing.
+export CACHE_TAR_ROOT=$tmp/c
+mkdir -p "$tmp/c" "$tmp/parts"
+(cd "$tmp/a" && tar -cf - puzzles/times-1.js puzzles/times-1.js.gz | zstd -q -o "$tmp/parts/shims-part-0.tar.zst"
+ tar -cf - puzzles/shims.md5.json | zstd -q -o "$tmp/parts/shims-part-1.tar.zst")
+(cd "$tmp/parts" && tar -cf "$tmp/parts.tar" shims-part-0.tar.zst shims-part-1.tar.zst)
+cp "$tmp/parts.tar" "$tmp/c/.shim-cache.tar"
+bash "$tool" unpack .shim-cache.tar | grep "3 file(s)" >/dev/null || fail "unpack parts count"
+cmp -s "$tmp/a/puzzles/times-1.js" "$tmp/c/puzzles/times-1.js" && [ -e "$tmp/c/puzzles/shims.md5.json" ] || fail "a part's file is missing"
+[ "$(stat -c %Y "$tmp/c/puzzles/times-1.js.gz")" = "$(stat -c %Y "$tmp/a/puzzles/times-1.js.gz")" ] || fail "mtime lost in the parts"
+rm -r "$tmp/c/puzzles"; cp "$tmp/parts.tar" "$tmp/c/.shim-cache.tar"
+CT_SHIMS_JS_ONLY=1 bash "$tool" unpack .shim-cache.tar | grep "2 file(s)" >/dev/null || fail "unpack parts, shims only"
+[ ! -e "$tmp/c/puzzles/times-1.js.gz" ] && [ ! -e "$tmp/c/.shim-cache.tar" ] || fail "a gzipped shim, or the tar, left"
+head -c 20 "$tmp/parts/shims-part-1.tar.zst" > "$tmp/cut" && mv "$tmp/cut" "$tmp/parts/shims-part-1.tar.zst"
+(cd "$tmp/parts" && tar -cf "$tmp/c/.shim-cache.tar" shims-part-0.tar.zst shims-part-1.tar.zst)
+if bash "$tool" unpack .shim-cache.tar >/dev/null 2>&1; then fail "a part cut off passed"; fi
+export CACHE_TAR_ROOT=$tmp/b
 
 # A cold cache: nothing restored is not an error.
 bash "$tool" unpack .page-cache.tar | grep cold >/dev/null || fail "missing tar"

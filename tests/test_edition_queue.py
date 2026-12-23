@@ -193,6 +193,8 @@ check("Gale pages the fetcher downloaded: rank 0, the latest laid out first", [(
       [(u["rel"].split("/")[1], u["rank"]) for u in gr])
 check("the Gale plan keeps to its own ledger", False, (cache / "filed-gale.jsonl").exists())
 
+# What a plan holds and in what order: one slice makes these plans, not each of the eight (4 CPU s apiece).
+# ci-part: 5
 # ---- Paul's order: new first, then re-reads that can change a result, then the whole corpus; newest first
 oc = T / "order"
 def ed(item, name):
@@ -1786,6 +1788,8 @@ f.edition_dirs, f.input_hash, f.linked_solutions, f.text_headings = real[:4]
 f.held_dates = real_held_dates
 f._HELD_PATH.clear()
 f._HELD_PATH.update(real[4])
+# ci-part-end
+os.environ.pop("CT_REFUSAL_REREADS", None)  # as the cases above leave it, in every slice
 
 # ---- the queue's order across papers
 os.utime(g2 / "pages.json", (time.time(), time.time()))

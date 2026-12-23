@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -153,9 +154,50 @@
     "enumeration": "7"
    },
    "solution": "NESTLED",
-   "annotationWithheld": {
-    "why": "'Sent in a way and came first': NEST (anagram of Sent) + LED (came first), but no clue word defines the answer",
-    "clue": "Sent in a way and came first"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 14,
+       "note": "and joins a second part on to the first"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "in a way",
+         "at": 5,
+         "note": "in a way means after some fashion, so the letters appear in a different arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sent",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "came first",
+       "at": 18,
+       "gives": "LED",
+       "note": "whoever came first in a race led the field"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A competitor was dispatched somewhere and won.",
+     "walkthrough": "Every word goes into the building, so nothing defines the answer, which means 'settled snugly'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
    }
   },
   {
@@ -261,9 +303,61 @@
     "enumeration": "8"
    },
    "solution": "THEMATIC",
-   "annotationWithheld": {
-    "why": "'Turn it over in the short raincoat': THE + MA(TI)C, but no clue word defines the answer",
-    "clue": "Turn it over in the short raincoat"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the",
+       "at": 16
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 13,
+         "note": "in puts one part inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "short raincoat",
+         "at": 20,
+         "gives": "MAC",
+         "note": "mac is the shortened form of mackintosh, a British raincoat"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "Turn",
+           "at": 0,
+           "note": "to turn something round is to make it run the other way, so the letters are read backwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "it over",
+           "at": 5,
+           "gives": "IT",
+           "note": "'it' supplies its own two letters, and 'over' only completes the phrase 'turn it over'"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to flip an object inside a skimpy waterproof.",
+     "walkthrough": "'short' describes the word for the coat, not its length. Nothing defines the answer, which means 'relating to a subject'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
    }
   },
   {
@@ -373,10 +467,32 @@
     "enumeration": "10"
    },
    "solution": "SLEEVELESS",
-   "annotationWithheld": {
-    "why": "'Lee's vessel like a waistcoat': an anagram of LEE'S VESSEL with no word signalling the rearrangement (1949 style)",
-    "clue": "Lee's vessel like a waistcoat",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like a waistcoat",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Lee's vessel",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Lee has a boat shaped like a garment.",
+     "walkthrough": "A British waistcoat is what Americans call a vest.",
+     "definitionFit": "The garment has no covering for the arms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vessel"
+    }
    }
   },
   {
@@ -392,10 +508,32 @@
     "enumeration": "7"
    },
    "solution": "TARANTO",
-   "annotationWithheld": {
-    "why": "'Not a rat from Italy': an anagram of NOT A RAT with no word signalling the rearrangement (1949 style)",
-    "clue": "Not a rat from Italy",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from Italy",
+      "at": 10,
+      "note": "the phrase tells where the place is, not what it is"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Not a rat",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some other creature has arrived from Rome.",
+     "definitionFit": "It is a port and naval base in the heel of the country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rat"
+    }
    }
   },
   {
@@ -581,9 +719,45 @@
     ]
    },
    "solution": "SMARTSET",
-   "annotationWithheld": {
-    "why": "'Try sheep up': TEST + RAMS reversed, but no clue word defines the answer",
-    "clue": "Try sheep up"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 10,
+       "note": "in a down clue, up means the letters are read from the bottom to the top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Try",
+         "at": 0,
+         "gives": "TEST",
+         "note": "to try something is to test it"
+        },
+        {
+         "words": "sheep",
+         "at": 4,
+         "gives": "RAMS",
+         "note": "rams are male sheep"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farmer is told to have a go with the flock on higher ground.",
+     "walkthrough": "Nothing defines the answer, a name for fashionable society."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -681,9 +855,33 @@
     "enumeration": "10"
    },
    "solution": "MANCHESTER",
-   "annotationWithheld": {
-    "why": "'Order to garrison the old walled city': MAN (garrison) + CHESTER (old walled city), but no clue word defines the answer",
-    "clue": "Order to garrison the old walled city"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Order to garrison",
+       "at": 0,
+       "gives": "MAN",
+       "note": "man, as a command, tells someone to supply a place with troops"
+      },
+      {
+       "words": "the old walled city",
+       "at": 18,
+       "gives": "CHESTER",
+       "note": "Chester, in north-west England, still has its Roman and medieval walls"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A commander is told to station troops in an ancient fortified town.",
+     "walkthrough": "Nothing defines the answer, a much larger city in the same part of England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Order"
+    }
    }
   },
   {
@@ -717,9 +915,40 @@
     "enumeration": "7"
    },
    "solution": "NAPKINS",
-   "annotationWithheld": {
-    "why": "'The family sleeps in': KIN inside NAPS, but no clue word defines the answer",
-    "clue": "The family sleeps in"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in puts one part inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sleeps",
+       "at": 11,
+       "gives": "NAPS",
+       "note": "naps are short sleeps"
+      },
+      {
+       "words": "The family",
+       "at": 0,
+       "gives": "KIN",
+       "note": "kin are a person's relatives"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The whole household stays in bed late.",
+     "walkthrough": "'sleeps in' reads as one phrase; split it. Nothing defines the answer, which is table linen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -960,9 +1189,52 @@
     "enumeration": "7"
    },
    "solution": "MAINTOP",
-   "annotationWithheld": {
-    "why": "'Mother seems to be in the highest gear, and quite at sea': MA + IN + TOP, but 'the highest gear' gives TOP and no other words fairly define the answer",
-    "clue": "Mother seems to be in the highest gear, and quite at sea"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quite at sea",
+      "at": 44,
+      "note": "the phrase tells where the thing is found, not what it is"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "seems to be",
+       "at": 7,
+       "note": "the words join one part to the next, as if stating where someone is"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mother",
+       "at": 0,
+       "gives": "MA",
+       "note": "ma is an informal word for mother"
+      },
+      {
+       "words": "in",
+       "at": 19
+      },
+      {
+       "words": "the highest gear",
+       "at": 22,
+       "gives": "TOP",
+       "note": "top is what British drivers call the highest gear of a car"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mum is driving flat out and has no idea what she is doing.",
+     "walkthrough": "'at sea' suggests bewilderment; here it is literal, for the answer is a part of a sailing ship.",
+     "definitionFit": "It is a platform on the principal mast of a sailing ship, so it is found on the ocean."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sea"
+    }
    }
   },
   {

@@ -29,7 +29,7 @@ kept in step by hand. A line no pattern matches is shown as its first words.
 --wake is the scheduled form. It saves the report to .annotate_audit/ (ignored
 by git) and wakes the room every run with exactly one fix target, chosen by
 pick(): a finding the room was woken about that has since clearly grown (or a
-median cost/turns regression that is new or worse) comes first; otherwise the
+cost or turns regression in one kind of run that is new or worse) comes first; otherwise the
 highest-ranked finding not woken in the last COOLDOWN_DAYS, so successive days
 work down the ranking instead of re-sending one item. Only findings touching at
 least FIX_FLOOR of sessions qualify; when none does, it stays quiet. Each wake
@@ -88,7 +88,7 @@ FIX_FLOOR = 0.03           # a finding must touch this share of sessions to be a
 COOLDOWN_DAYS = 7          # a woken finding is skipped this long unless it has grown
 KEEP_ATTEMPTS = 60
 WORSE_RATIO, WORSE_POINTS = 1.25, 0.10   # "clearly worse" than when last woken
-REGRESSION = 0.15          # median cost or turns up this much vs the window before
+REGRESSION = 0.15          # a kind of run's cost or turns up this much over what the window before says (group_rises)
 FORGET_DAYS = 7            # a finding gone this long is new again if it returns
 KEEP_REPORTS = 30
 WHOLE_CLUES = 12           # a solo run that wrote this many clues annotated a puzzle, not a few redone clues
@@ -446,6 +446,32 @@ def _slim_usage(usage):
     return {k: usage[k] for k in USAGE_KEYS if k in usage}
 
 
+#: What a run's prompt or view holds when it was handed a page image to read, or clues to look at
+#: again (annotate_check's view as JSON, or the lines of a bag's).
+SCAN_SHOWN = re.compile(r'\bscan"?: "tools/_scan_')
+RECHECK_SHOWN = re.compile(r'recheck, clue by clue: |"recheck": \{')
+
+
+def _note_job(st, text):
+    """Mark what the text a run was shown says its job is (work_group)."""
+    st["scan"] = st.get("scan") or bool(SCAN_SHOWN.search(text))
+    st["recheck"] = st.get("recheck") or bool(RECHECK_SHOWN.search(text))
+
+
+def work_group(st, puzzles, clues):
+    """The kind of run a session was, by what it was handed and the clues a puzzle it wrote: cost and
+    turns are compared only within one. A redo of 2 clues a puzzle with a page scan to read is another
+    job than a whole puzzle from clean text, and a whole Azed is another job than a whole FT."""
+    job = ("recheck of withheld clues" if st.get("recheck")
+           else "cold solve" if st["first_user"].startswith("Solve the cryptic") else "annotate")
+    each = clues / puzzles
+    band = ("no" if not clues else "up to 2" if each <= 2 else "2-5" if each <= 5
+            else "5-12" if each < WHOLE_CLUES else f"{WHOLE_CLUES}+")
+    whole = not st["ids"] and clues >= WHOLE_CLUES    # a whole puzzle's cost goes by its paper
+    return (f"{'bag' if st['ids'] else 'solo'} {st['source'] + ' ' if whole else ''}{job}{' with a page scan' if st.get('scan') else ''}, "
+            f"{band} clues a puzzle")
+
+
 def _derive(st):
     """What _finish reads of the first prompt, kept in place of the prompt (a bag's runs to 5 KB)."""
     fu = st["first_user"]
@@ -555,15 +581,17 @@ def _advance(st, path, offset, kind):
             if rec.get("type") == "user":
                 content = msg.get("content")
                 if st["first_user"] is None:
-                    st["first_user"] = text_of(content) if isinstance(content, (str, list)) else ""
+                    st["first_user"] = fu_text = text_of(content) if isinstance(content, (str, list)) else ""
                     if session_kind(st["first_user"]) != kind:
                         _reject(st)
                         break
                     _derive(st)
+                    _note_job(st, fu_text)
                 for b in content if isinstance(content, list) else []:
                     if not isinstance(b, dict) or b.get("type") != "tool_result":
                         continue
                     text = text_of(b.get("content"))
+                    _note_job(st, text)
                     if b.get("tool_use_id") in st["check_ids"]:
                         st["check_outs"].append((st["calls"][b["tool_use_id"]][1], _pack(text)))
                         # 11-21: when the first check report came back: wall time after it is the
@@ -623,6 +651,7 @@ def _finish(st, templates, retired=()):
         model=model, turns=len(turns),
         puzzles=len(ids) or 1, clues=clues_written(writes),
         source=st["source"],
+        group=work_group(st, len(ids) or 1, clues_written(writes)),
         whole=not ids and clues_written(writes) >= WHOLE_CLUES,
         wall_min=st["active_s"] / 60,
         wall_after_check_min=st["active_after_check_s"] / 60 if st.get("t_check") else 0.0,
@@ -709,7 +738,7 @@ def bag_reports(out):
 _CACHE_DIR = pathlib.Path(os.environ.get("CT_MTIME_CACHE_DIR") or pathlib.Path.home() / ".cache" / "ct-mtime")
 _SESSION_CACHE_FILE = _CACHE_DIR / "audit-sessions.pickle"
 _LOCK_FILE = _CACHE_DIR / "annotate_audit.lock"
-_CACHE_VERSION = 5
+_CACHE_VERSION = 6
 KEEP_CACHE_DAYS = 10
 _SESSION_CACHE = {}     # (path, kind) -> (mtime, packed entry), or the unpacked {"ino", "size", "offset", "mtime", "state"}
 _cache_loaded = False
@@ -1050,22 +1079,65 @@ def recent_findings(rows, now):
     return out
 
 
-def trend_items(cur, prev):
-    """A median that regressed against the previous window, as a finding."""
-    out = []
-    if cur["n"] < MIN_SESSIONS or prev["n"] < MIN_SESSIONS:
+def group_rises(cur_rows, prev_rows, field):
+    """[(group, sessions, spent, expected, earlier sessions)] for `field` ("cost" or "turns") in each
+    kind of run (work_group) that has MIN_SESSIONS in both windows. Expected is what the earlier
+    window's sessions of that kind say these sessions, puzzles and clues take (annotate_ledger's fit
+    of a session's, a puzzle's and a clue's share, as its slowdown alarm does), so neither the mix of
+    kinds nor the sizes within one can raise it."""
+    from annotate_ledger import least_squares, work   # imports this module, so only at call time
+
+    def by_group(rows):
+        out = collections.defaultdict(list)
+        for r in rows:
+            if r.get(field) is not None:
+                out[r["group"]].append((work(dict(r, sessions=1)), r[field]))
         return out
-    # Per clue is the fair figure: a bag's redo puzzles have ~3 clues, a fresh one ~27.
-    for field, label, fmt in (("cost_per_clue", "cost per clue", "${:.3f}"),
-                              ("turns_per_clue", "turns per clue", "{:.2f}")):
-        a, b = cur[field], prev[field]
-        if a is not None and b and a >= b * (1 + REGRESSION):
-            out.append({"key": f"trend:{field}", "title": f"{label} regressed", "share": 1.0, "value": a,
-                            "detail": f"{fmt.format(a)} over {cur['n']} sessions vs "
-                                   f"{fmt.format(b)} over {prev['n']} ({a / b - 1:+.0%}); "
-                                   f"{cur['puzzles']} puzzles, {cur['clues']} clues vs "
-                                   f"{prev['puzzles']} puzzles, {prev['clues']} clues"})
+    before, out = by_group(prev_rows), []
+    for group, now in sorted(by_group(cur_rows).items()):
+        then = before.get(group, [])
+        if len(now) < MIN_SESSIONS or len(then) < MIN_SESSIONS:
+            continue
+        coef = least_squares([x for x, _ in then], [y for _, y in then], [1] * len(then))
+        if not coef:
+            continue
+        said = lambda pairs: sum(c * v for x, _ in pairs for c, v in zip(coef, x))
+        # the fit's own miss on the rows it was fitted on is not a rise
+        expected = said(now) * sum(y for _, y in then) / said(then) if said(then) else 0
+        if expected:
+            out.append((group, len(now), sum(y for _, y in now), expected, len(then)))
     return out
+
+
+TREND_FIELDS = (("cost", "cost", "${:,.2f}"), ("turns", "turns", "{:,.0f}"))
+
+
+def trend_items(cur_rows, prev_rows):
+    """A kind of run that got dearer than its own kind was in the window before, as a finding; the
+    one with the most spent over expectation first."""
+    out = []
+    for field, label, fmt in TREND_FIELDS:
+        rises = group_rises(cur_rows, prev_rows, field)
+        for group, n, spent, expected, earlier in sorted(rises, key=lambda g: g[3] - g[2]):
+            if spent >= expected * (1 + REGRESSION):
+                out.append({"key": f"trend:{field}:{group}", "title": f"{label} regressed: {group}",
+                            "share": 1.0, "value": round(spent / expected, 3),
+                            "detail": f"{fmt.format(spent)} over {n} sessions, where the {earlier} of this kind "
+                                      f"in the window before say {fmt.format(expected)} for the same puzzles "
+                                      f"and clues ({spent / expected - 1:+.0%})"})
+    return out
+
+
+def group_lines(cur_rows, prev_rows):
+    """The report's cost by kind of run: each comparable kind against expectation, and how many
+    sessions are of a kind with no baseline (a new kind of work is seen here, not ranked)."""
+    rises = group_rises(cur_rows, prev_rows, "cost")
+    seen = sum(n for _, n, _, _, _ in rises)
+    lines = [f"  cost by kind of run, against its own kind in the window before; {len(cur_rows) - seen} of "
+             f"{len(cur_rows)} sessions are of a kind with under {MIN_SESSIONS} in a window:"]
+    lines += [f"    {group}: ${spent:,.2f} over {n} sessions, expected ${expected:,.2f} ({spent / expected - 1:+.0%})"
+              for group, n, spent, expected, _ in sorted(rises, key=lambda g: -g[2])]
+    return lines
 
 
 def grown(item, last):
@@ -1177,7 +1249,7 @@ def whole_fail_line(cur, prev):
             + ", ".join(f"{k} {rate(k)}" for k in top)]
 
 
-def report(cur, prev, ranked, trends, hours, n_prev_note):
+def report(cur, prev, ranked, trends, hours, n_prev_note, groups=()):
     def delta(field, fmt):
         a, b = cur[field], prev[field]
         if a is None:
@@ -1201,6 +1273,7 @@ def report(cur, prev, ranked, trends, hours, n_prev_note):
                      f"{cur['turns_after_check'] or 0:.0f} turns; first-turn context "
                      f"{(cur['first_ctx'] or 0) / 1000:.1f}k tokens")
     lines += whole_fail_line(cur.get("whole_fail") or {}, prev.get("whole_fail") or {})
+    lines += groups
     lines.append("")
     lines.append("ranked by share of sessions touched — the first line is what to fix next:")
     for i, f in enumerate(trends + ranked[:15], 1):
@@ -1358,14 +1431,14 @@ def _main(argv=None):
     prev_rows = [r for r in rows if r["start"] < now - window]
     cur, prev = summarise(cur_rows), summarise(prev_rows)
     ranked = findings(cur_rows)
-    trends = trend_items(cur, prev)
+    trends = trend_items(cur_rows, prev_rows)
     note = "" if cur["n"] >= MIN_SESSIONS else f" — under {MIN_SESSIONS}, so no wake"
 
     if args.json:
         json.dump({"current": cur, "previous": prev, "trends": trends, "findings": ranked},
                   sys.stdout, indent=1, default=str)
         return 0
-    text = report(cur, prev, ranked, trends, args.hours, note)
+    text = report(cur, prev, ranked, trends, args.hours, note, group_lines(cur_rows, prev_rows))
     gone = collections.Counter(n for r in cur_rows for n in set(r["first_rules"])
                                if n.startswith(SUPERSEDED))
     if gone:
