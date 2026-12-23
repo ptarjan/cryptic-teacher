@@ -15,8 +15,31 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-23",
+  "check": "28 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "MODIFIER",
+    "sure": 96,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "FIGUREOFSPEECH",
+    "sure": 99,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "START",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +52,30 @@
    "clue": {
     "text": "Something to change, e.g. the alarm of alarm clock",
     "enumeration": "8"
+   },
+   "solution": "MODIFIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something to change",
+      "at": 0,
+      "meaning": "a thing whose job is to alter or adjust something else"
+     },
+     {
+      "text": "e.g. the alarm of alarm clock",
+      "at": 21,
+      "meaning": "in grammar, a word such as 'alarm' here narrows down the noun that follows it"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone wants to replace the noisy bell on a bedside clock.",
+     "walkthrough": "The clue wants you to picture bedside hardware, but it is talking about the word 'alarm', which tells you what sort of clock is meant. Read 'to change' as 'that serves to change'.",
+     "definitionFit": "One sense is an agent that alters things; the other is the grammatical term for a word qualifying a noun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "alarm"
+    }
    }
   },
   {
@@ -42,6 +89,60 @@
    "clue": {
     "text": "Errors made by young girl locking e.g. cats up",
     "enumeration": "8"
+   },
+   "solution": "MISSTEPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Errors",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "locking",
+       "at": 26,
+       "note": "locking something in means enclosing it, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "young girl",
+       "at": 15,
+       "gives": "MISS",
+       "note": "miss is a word for a young girl"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 44,
+         "note": "in a down entry, up means the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "e.g. cats",
+         "at": 34,
+         "gives": "PETS",
+         "note": "cats are an example of pets"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A child wrongly shuts the family animals away.",
+     "walkthrough": "'Locking up' looks like one action, but its two halves do separate jobs.",
+     "definitionFit": "These are blunders, wrong moves made along the way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "locking"
+    }
    }
   },
   {
@@ -55,6 +156,48 @@
    "clue": {
     "text": "Misgivings about the French garments being seen in Shakespeare's plays?",
     "enumeration": "8"
+   },
+   "solution": "DOUBLETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "garments being seen in Shakespeare's plays",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 11,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Misgivings",
+       "at": 0,
+       "gives": "DOUBTS",
+       "note": "misgivings are doubts"
+      },
+      {
+       "words": "the French",
+       "at": 17,
+       "gives": "LE",
+       "note": "le is a French word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is uneasy at Gallic costumes turning up in Hamlet or Macbeth.",
+     "walkthrough": "'Misgivings about the French' sounds like a prejudice, with 'about' meaning 'concerning'. Break the phrase before 'garments'.",
+     "definitionFit": "They are close-fitting jackets worn by men in Elizabethan times, so actors in period costume often wear them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -78,6 +221,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FIGUREOFSPEECH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Proclamatory personage",
+      "at": 0,
+      "meaning": "a person known for making orations, taken over-literally from the parts of the phrase"
+     },
+     {
+      "text": "a metaphorical turn of phrase",
+      "at": 32,
+      "meaning": "an expression not meant literally, such as a simile or metaphor"
+     }
+    ],
+    "explanation": {
+     "surface": "A pompous public orator treats the crowd to a flowery expression.",
+     "walkthrough": "The first half is a fanciful reading: a personage who is all about addressing an audience. The second half is the everyday meaning.",
+     "definitionFit": "A notable person given to oratory fits the words fancifully, while a metaphor is the standard example of the literary device."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "personage"
+    }
    }
   },
   {
@@ -91,6 +259,12 @@
    "clue": {
     "text": "Huge event is organised, to Last week's solution be opened by former partner",
     "enumeration": "9"
+   },
+   "solution": "EXTENSIVE",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Huge event is organised, to Last week's solution be opened by former partner'. The stray words 'Last week's solution' ran in from a neighbouring part of the page, and there is no scan to read the clue from.",
+    "clue": "Huge event is organised, to Last week's solution be opened by former partner",
+    "answer": "EXTENSIVE"
    }
   },
   {
@@ -104,6 +278,44 @@
    "clue": {
     "text": "Charlatan's humiliation almost complete",
     "enumeration": "4"
+   },
+   "solution": "SHAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Charlatan",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "almost complete",
+       "at": 24,
+       "note": "something almost complete lacks its very last part, so the final letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "humiliation",
+       "at": 12,
+       "gives": "SHAME",
+       "note": "humiliation is shame, the feeling of disgrace"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fraud has been very nearly humbled in public.",
+     "definitionFit": "Both words can be used of a person who is a fake, an impostor passing as the real thing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "complete"
+    }
    }
   },
   {
@@ -117,6 +329,41 @@
    "clue": {
     "text": "Henry wasn't well acclaimed",
     "enumeration": "6"
+   },
+   "solution": "HAILED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "acclaimed",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Henry",
+       "at": 0,
+       "gives": "H",
+       "note": "H is the abbreviation for henry, the unit of inductance"
+      },
+      {
+       "words": "wasn't well",
+       "at": 6,
+       "gives": "AILED",
+       "note": "someone who wasn't well ailed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Henry got a poor reception.",
+     "walkthrough": "'Well acclaimed' runs together on the page, but the break comes between those two words.",
+     "definitionFit": "Both mean greeted or praised with enthusiasm, as a hero might be."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "well"
+    }
    }
   },
   {
@@ -130,6 +377,60 @@
    "clue": {
     "text": "Change partner having admitted upsetting union",
     "enumeration": "6"
+   },
+   "solution": "MUTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Change",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "having admitted",
+       "at": 15,
+       "note": "admitting something means letting it in, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "partner",
+       "at": 7,
+       "gives": "MATE",
+       "note": "a mate is a partner"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upsetting",
+         "at": 31,
+         "note": "in a down entry, upsetting turns the letters upside down, so they read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "union",
+         "at": 41,
+         "gives": "TU",
+         "note": "TU is the abbreviation for trade union"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Swap your spouse after confessing that the marriage is distressing.",
+     "walkthrough": "'Change partner' looks like an instruction, and 'admitted' like a confession; here it means 'let in'.",
+     "definitionFit": "To alter in form, as a gene or virus does, is to change."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "admitted"
+    }
    }
   },
   {
@@ -141,8 +442,42 @@
    },
    "length": 4,
    "clue": {
-    "text": "Not working for me, he A regularly disappears",
+    "text": "Not working for me, he regularly disappears",
     "enumeration": "4"
+   },
+   "solution": "FREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not working",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "alternate",
+     "indicators": [
+      {
+       "text": "regularly disappears",
+       "at": 23,
+       "note": "letters vanish at regular intervals, so every second one is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "for me, he",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unreliable employee keeps going missing on the boss.",
+     "walkthrough": "'Not working for me' reads as a boss's complaint; the definition stops after two words.",
+     "definitionFit": "Someone who is off duty is at liberty and available."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disappears"
+    }
    }
   },
   {
@@ -162,6 +497,52 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ROBINSONCRUSOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one landed on island",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Birds",
+       "at": 0,
+       "gives": "ROBINS",
+       "note": "robins are small red-breasted birds"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "flying",
+         "at": 16,
+         "note": "flying things are up in the air and moving about, so the letters are unsettled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "on course",
+         "at": 6
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A flock is migrating, and a single bird touches down on an isle.",
+     "walkthrough": "'One' seems to be one of the birds, but it is a person, and he was stranded there rather than coming in to land.",
+     "definitionFit": "Daniel Defoe's fictional castaway was shipwrecked and lived for years on a remote island."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "landed"
+    }
    }
   },
   {
@@ -175,6 +556,51 @@
    "clue": {
     "text": "Shock to head of Government was painful",
     "enumeration": "5"
+   },
+   "solution": "STUNG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "was painful",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Shock",
+       "at": 0,
+       "gives": "STUN",
+       "note": "to shock someone is to stun them"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head of",
+         "at": 9,
+         "note": "the head of a word is its leading letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Government",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dreadful news reached the prime minister and hurt.",
+     "walkthrough": "The 'head of Government' sounds like a prime minister, but only a letter is needed.",
+     "definitionFit": "A cut or a remark that smarted hurt sharply, in the past tense as the clue has it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -188,6 +614,40 @@
    "clue": {
     "text": "Person of violence getting into Parliament-error is transparent",
     "enumeration": "9"
+   },
+   "solution": "TERRORIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Person of violence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "getting into",
+       "at": 19,
+       "note": "getting into something means being found within it, so look inside the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Parliament-error is transparent",
+       "at": 32
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A violent intruder breaches Westminster security through an obvious blunder.",
+     "walkthrough": "The hyphen and the sentence break disguise a run of letters that crosses all four of the last words.",
+     "definitionFit": "Such a person uses bombings or killings to spread fear for political ends."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "transparent"
+    }
    }
   },
   {
@@ -201,6 +661,40 @@
    "clue": {
     "text": "An elector looking out for liberalism",
     "enumeration": "9"
+   },
+   "solution": "TOLERANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "liberalism",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "looking out",
+       "at": 11,
+       "note": "out can mean disordered, so letters looking out are not in their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "An elector",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A voter is on the watch for progressive politics.",
+     "walkthrough": "'Looking out for' reads as one phrase meaning 'seeking'; split it, and 'for' merely joins the wordplay to the definition.",
+     "definitionFit": "Liberalism in the broad sense is open-minded acceptance of other people's views and habits."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "looking"
+    }
    }
   },
   {
@@ -214,6 +708,73 @@
    "clue": {
     "text": "Sluggish person at table beginning to drop off before end of repast",
     "enumeration": "5"
+   },
+   "solution": "INERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sluggish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 47,
+       "note": "before tells you that what has been made so far comes ahead of what follows"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "beginning to drop off",
+         "at": 25,
+         "note": "the beginning is to fall away, so the opening letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "person at table",
+         "at": 9,
+         "gives": "DINER",
+         "note": "someone sitting at table for a meal is a diner"
+        },
+        {
+         "gives": "D"
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end of",
+         "at": 54,
+         "note": "the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "repast",
+         "at": 61
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drowsy guest starts nodding off before the meal is over.",
+     "walkthrough": "'Drop off' suggests falling asleep; here it means falling away.",
+     "definitionFit": "Both describe something with little or no power to move or act."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drop"
+    }
    }
   },
   {
@@ -237,6 +798,54 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PUTTORIGHTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Set on the proper course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "little cherub",
+       "at": 26,
+       "gives": "PUTTO",
+       "note": "a putto is a chubby naked infant, often winged, in Renaissance art"
+      },
+      {
+       "op": "homophone",
+       "spelt": "RIGHTS",
+       "indicators": [
+        {
+         "text": "do we hear",
+         "at": 52,
+         "note": "asking what we hear means a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "uses a pen",
+         "at": 40,
+         "gives": "WRITES",
+         "note": "someone who uses a pen writes"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tiny angel, already sent the right way, is rumoured to be an author.",
+     "walkthrough": "The Italian art term is the hard part; its plural is 'putti'. 'Set' can be past or present, so the definition does not settle the tense.",
+     "definitionFit": "To correct a thing that has gone astray is to restore it to its proper state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Set"
+    }
    }
   },
   {
@@ -250,6 +859,57 @@
    "clue": {
     "text": "Has to keep quiet and longs for contentment",
     "enumeration": "9"
+   },
+   "solution": "HAPPINESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "contentment",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to keep",
+       "at": 4,
+       "note": "to keep something is to hold it, so one piece holds the others inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Has",
+       "at": 0
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "quiet",
+         "at": 12,
+         "gives": "P",
+         "note": "P is the musical abbreviation for piano, meaning quiet"
+        },
+        {
+         "words": "longs",
+         "at": 22,
+         "gives": "PINES",
+         "note": "someone who longs for a thing pines for it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone must stay silent while yearning for peace of mind.",
+     "walkthrough": "'Has to keep quiet' reads as an obligation to say nothing; each of its words does a separate job.",
+     "definitionFit": "Both name the state of being pleased and satisfied with life."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "keep"
+    }
    }
   },
   {
@@ -263,6 +923,59 @@
    "clue": {
     "text": "Resident officer and soldier perhaps collecting trophy",
     "enumeration": "8"
+   },
+   "solution": "OCCUPANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Resident",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "collecting",
+       "at": 37,
+       "note": "collecting something means taking it in, so the other pieces go round it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "officer",
+         "at": 9,
+         "gives": "OC",
+         "note": "OC is the abbreviation for officer commanding"
+        },
+        {
+         "words": "soldier perhaps",
+         "at": 21,
+         "gives": "ANT",
+         "note": "a soldier is one kind of ant, and 'perhaps' marks it as an example"
+        }
+       ]
+      },
+      {
+       "words": "trophy",
+       "at": 48,
+       "gives": "CUP",
+       "note": "a cup is a common kind of trophy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two military men living on site pick up a prize.",
+     "walkthrough": "'Resident officer' looks like a job title, and the soldier like his comrade; this soldier is an insect.",
+     "definitionFit": "It is the person who lives in a building or holds a property."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "soldier"
+    }
    }
   },
   {
@@ -276,6 +989,55 @@
    "clue": {
     "text": "One owed money in Devon town a little short, right?",
     "enumeration": "8"
+   },
+   "solution": "CREDITOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One owed money",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "a little short",
+         "at": 29,
+         "note": "a word that is a little short lacks its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Devon town",
+         "at": 18,
+         "gives": "CREDITON",
+         "note": "Crediton is a town in Devon, a county in south-west England"
+        },
+        {
+         "gives": "N"
+        }
+       ]
+      },
+      {
+       "words": "right",
+       "at": 45,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is a lender in the West Country out of pocket?",
+     "walkthrough": "'A little short' suggests being short of cash. 'Owed' is easily misread as 'owing', which would point to the opposite party.",
+     "definitionFit": "It is a person or firm to whom a debt is due."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
    }
   },
   {
@@ -295,6 +1057,40 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SLEEPINGCAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "railway carriage",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "that's broken",
+       "at": 13,
+       "note": "something broken is in pieces, and those pieces can be reassembled in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Replace sign",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A damaged notice on a train needs to be swapped for a new one.",
+     "walkthrough": "'Replace' looks like the instruction, but it is part of the letters to be rearranged.",
+     "definitionFit": "It is a railway vehicle fitted with beds or berths for overnight passengers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Replace"
+    }
    }
   },
   {
@@ -308,6 +1104,48 @@
    "clue": {
     "text": "Monster's practical joke interrupting lecturer",
     "enumeration": "6"
+   },
+   "solution": "DRAGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Monster",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "interrupting",
+       "at": 25,
+       "note": "interrupting means breaking into something, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lecturer",
+       "at": 38,
+       "gives": "DON",
+       "note": "a don is a university teacher, especially at Oxford or Cambridge"
+      },
+      {
+       "words": "practical joke",
+       "at": 10,
+       "gives": "RAG",
+       "note": "a rag is a prank, an old British student word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beastly prank disrupts a university class.",
+     "walkthrough": "The 's looks like a possessive, but it only links the definition to the wordplay.",
+     "definitionFit": "It is a fire-breathing beast of legend, one example of a monster."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "interrupting"
+    }
    }
   },
   {
@@ -321,6 +1159,43 @@
    "clue": {
     "text": "Man has terrible old wife",
     "enumeration": "6"
+   },
+   "solution": "FELLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "terrible",
+       "at": 8,
+       "gives": "FELL",
+       "note": "fell is an old adjective meaning cruel or terrible, as in 'one fell swoop'"
+      },
+      {
+       "words": "old",
+       "at": 17,
+       "gives": "O"
+      },
+      {
+       "words": "wife",
+       "at": 21,
+       "gives": "W"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A husband is stuck with a dreadful spouse of long standing.",
+     "definitionFit": "Both are informal ways to refer to a male person, like chap or bloke."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -334,6 +1209,48 @@
    "clue": {
     "text": "Official woman about to come to the fore",
     "enumeration": "5"
+   },
+   "solution": "REEVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Official",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to come to the fore",
+       "at": 21,
+       "note": "coming to the fore means moving to the front, so this piece is placed first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "about",
+       "at": 15,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the head of a business letter"
+      },
+      {
+       "words": "woman",
+       "at": 9,
+       "gives": "EVE",
+       "note": "Eve is the first woman in the Bible"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman in public office is on the point of becoming prominent.",
+     "walkthrough": "'Official woman' and 'about to' both look like natural units, and both have to be broken up.",
+     "definitionFit": "In medieval England this was a local officer, such as a manor's overseer or a king's representative in a shire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -353,6 +1270,49 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "WHIPROUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "collection",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "A clue to",
+       "at": 0,
+       "note": "a clue to something points at it indirectly, so describe each part of what comes next, one after the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cat",
+       "at": 10,
+       "gives": "WHIP",
+       "note": "a cat, short for cat-o'-nine-tails, is a lash once used for flogging"
+      },
+      {
+       "words": "o's",
+       "at": 13,
+       "gives": "ROUND",
+       "note": "the letter O is a circle, so it is round"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Evidence points to the hoard of a Roman statesman.",
+     "walkthrough": "The clue works backwards: the solution would itself serve as a clue for the name 'Cato', which has to be split into 'Cat' and 'o'.",
+     "definitionFit": "In Britain it is an informal gathering of money from a group, say for a colleague's leaving present."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Cato's"
+    }
    }
   },
   {
@@ -366,6 +1326,43 @@
    "clue": {
     "text": "Instruction to stop misery can be heard",
     "enumeration": "4"
+   },
+   "solution": "WHOA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Instruction to stop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "WHOA",
+     "indicators": [
+      {
+       "text": "can be heard",
+       "at": 27,
+       "note": "what can be heard is taken by its sound, not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "misery",
+       "at": 20,
+       "gives": "WOE",
+       "note": "woe is misery or great sorrow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An order to end the suffering is audible.",
+     "walkthrough": "'Stop misery' reads as one command; the break falls between those two words.",
+     "definitionFit": "It is the call a rider gives to bring a horse to a halt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stop"
+    }
    }
   },
   {
@@ -379,6 +1376,40 @@
    "clue": {
     "text": "Sugar clogs a tea — needs to be stirred",
     "enumeration": "9"
+   },
+   "solution": "GALACTOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sugar",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "needs to be stirred",
+       "at": 20,
+       "note": "stirring mixes things up, so these letters must be mixed into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "clogs a tea",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Undissolved sweetener is clogging a hot drink that wants a spoon.",
+     "walkthrough": "The tea-making instruction is really addressed to the letters.",
+     "definitionFit": "It is a simple sugar that combines with glucose to form the lactose in milk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stirred"
+    }
    }
   },
   {
@@ -392,6 +1423,30 @@
    "clue": {
     "text": "Begin talks for arms reduction",
     "enumeration": "5"
+   },
+   "solution": "START",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Begin",
+      "at": 0,
+      "meaning": "to get going or set something in motion"
+     },
+     {
+      "text": "talks for arms reduction",
+      "at": 6,
+      "meaning": "the Strategic Arms Reduction Talks between the USA and the USSR, known by their initials"
+     }
+    ],
+    "explanation": {
+     "surface": "An order is given to open disarmament negotiations.",
+     "walkthrough": "The clue reads as one instruction; cut it after the first word. The talks led to a nuclear arms treaty signed in 1991.",
+     "definitionFit": "One sense is to commence; the other is the acronym of the Cold War superpowers' nuclear negotiations."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Begin"
+    }
    }
   },
   {
@@ -405,6 +1460,47 @@
    "clue": {
     "text": "Animal that's small and weak caught in trap",
     "enumeration": "4"
+   },
+   "solution": "NEWT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Animal that's small",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "caught in",
+       "at": 29,
+       "note": "something caught in another thing is held inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "trap",
+       "at": 39,
+       "gives": "NET",
+       "note": "a net is used to trap animals"
+      },
+      {
+       "words": "weak",
+       "at": 24,
+       "gives": "W"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tiny, feeble creature has been snared.",
+     "walkthrough": "'Small and weak' looks like one description of the creature; split it, as only the first adjective describes the animal.",
+     "definitionFit": "It is a little amphibian of the salamander family, usually only a few inches long."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "weak"
+    }
    }
   },
   {
@@ -418,6 +1514,39 @@
    "clue": {
     "text": "Forceful speaker, possibly oratress",
     "enumeration": "8"
+   },
+   "solution": "ASSERTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Forceful speaker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 18,
+       "note": "possibly suggests one of several possible arrangements of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "oratress",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A powerful voice on the platform might belong to a woman.",
+     "definitionFit": "Someone who states things firmly and confidently is speaking with force."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "possibly"
+    }
    }
   }
  ]
