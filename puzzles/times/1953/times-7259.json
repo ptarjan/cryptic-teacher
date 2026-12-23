@@ -62,7 +62,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -421,9 +422,50 @@
     "enumeration": "10"
    },
    "solution": "MESSENGERS",
-   "annotationWithheld": {
-    "why": "Green's upset following the mess (10) for MESSENGERS: MESS + ENGERS (GREENS rearranged) builds the answer, but no clue word defines it; every word is wordplay and there is no preamble",
-    "clue": "Green's upset following the mess"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 14,
+       "note": "following means coming after, so the other part is placed second"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the mess",
+       "at": 24,
+       "gives": "MESS",
+       "note": "the word is used as it stands, without its article"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 8,
+         "note": "something upset has been knocked over and disturbed, so letters are put into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Green's",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mr Green is distressed after an awful muddle.",
+     "walkthrough": "No word of the clue defines the answer: it is all wordplay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -894,9 +936,37 @@
     "enumeration": "6"
    },
    "solution": "NABOTH",
-   "annotationWithheld": {
-    "why": "Scots negative with both (6) for NABOTH: NA + BOTH builds the answer, but no clue word defines the biblical name and there is no preamble",
-    "clue": "Scots negative with both"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 15,
+       "note": "with means in company, so the two parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Scots negative",
+       "at": 0,
+       "gives": "NA",
+       "note": "na is a Scots form of no or not"
+      },
+      {
+       "words": "both",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people both get a refusal from north of the border.",
+     "walkthrough": "Nothing in the clue defines the answer. He is the man in the Bible whose vineyard King Ahab coveted."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1237,10 +1307,32 @@
     "enumeration": "5"
    },
    "solution": "HANSE",
-   "annotationWithheld": {
-    "why": "A hen's guild (5) for HANSE: the letters of A HEN'S rearranged give the answer and 'guild' defines it, but no clue word signals the rearrangement or a sound-alike, so the wordplay has no indicator",
-    "clue": "A hen's guild",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "guild",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "A hen's",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trade association has been formed for a farmyard bird.",
+     "definitionFit": "This was a medieval merchants' association, best known from the league of north German trading towns."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "hen's"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -115,10 +116,32 @@
     "enumeration": "7"
    },
    "solution": "STUTTER",
-   "annotationWithheld": {
-    "why": "True, T.T.s hesitate to speak (7): STUTTER is an anagram of TRUE TTS but no word signals the anagram; 'hesitate' would have to be both indicator and part of the definition",
-    "clue": "True, T.T.s hesitate to speak",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hesitate to speak",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "True, T.T.s",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Loyal teetotallers are shy about saying anything.",
+     "walkthrough": "'T.T.s' are teetotallers, people who drink no alcohol, but here only the letters matter.",
+     "definitionFit": "Someone with this speech impediment halts and repeats sounds before getting words out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "True"
+    }
    }
   },
   {
@@ -902,9 +925,48 @@
     "enumeration": "7"
    },
    "solution": "KEYNOTE",
-   "annotationWithheld": {
-    "why": "It's in Asiatic Turkey, not Europe (7): KEY from the end of 'Turkey' + NOT + E (Europe) gives the letters, but no clue word defines KEYNOTE; 'It's' cannot stand for it",
-    "clue": "It's in Asiatic Turkey, not Europe"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "It's in",
+         "at": 0,
+         "note": "being in something means lying within it, so look for a run of letters inside the words that follow"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Asiatic Turkey",
+         "at": 8,
+         "gives": "KEY"
+        }
+       ]
+      },
+      {
+       "words": "not",
+       "at": 24
+      },
+      {
+       "words": "Europe",
+       "at": 28,
+       "gives": "E",
+       "note": "E is an abbreviation for Europe or European"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A geography lesson places something on the eastern side of the Bosporus.",
+     "walkthrough": "Turkey lies partly in Europe and partly in Asia; the Asiatic part is the eastern end, so take the right-hand end of the word. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Turkey"
+    }
    }
   },
   {

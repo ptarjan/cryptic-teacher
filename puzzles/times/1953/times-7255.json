@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -67,7 +68,6 @@
      "definitionFit": "A rose garden is literally a planted bed, and the idiom means a comfortable, easy situation."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "making"
@@ -110,7 +110,6 @@
      "definitionFit": "The game Drake was playing on the Hoe was lawn bowls, the famous preliminary to the sea fight."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -151,7 +150,6 @@
      "definitionFit": "Stoker's vampire count takes the form of a bat, so he is literally bat-like."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "batty"
@@ -171,9 +169,32 @@
     "enumeration": "8"
    },
    "solution": "FIDELITY",
-   "annotationWithheld": {
-    "why": "It develops a tidy life (8): an anagram of TIDY LIFE with no word defining FIDELITY; the old-style clue is wordplay only",
-    "clue": "It develops a tidy life"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It develops a",
+       "at": 0,
+       "note": "to develop is to change into a new form, so letters are worked into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tidy life",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some habit leads a person to live in an orderly way.",
+     "walkthrough": "No word of the clue defines the answer: it is all wordplay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "develops"
+    }
    }
   },
   {
@@ -189,9 +210,52 @@
     "enumeration": "5"
    },
    "solution": "OVOLO",
-   "annotationWithheld": {
-    "why": "Half a quantity in ciphers (5): VOL (half of VOLUME) in O O gives OVOLO, but no clue word defines the moulding; wordplay only",
-    "clue": "Half a quantity in ciphers"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in means inside, so one part is enclosed by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ciphers",
+       "at": 19,
+       "gives": "OO",
+       "note": "a cipher is an old word for zero, and two zeros look like a pair of Os"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Half a",
+         "at": 0,
+         "note": "half tells you to keep only three of a word's six letters, here the opening ones"
+        }
+       ],
+       "parts": [
+        {
+         "words": "quantity",
+         "at": 7,
+         "gives": "VOLUME",
+         "note": "a volume is an amount or quantity"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Part of an amount has been written in secret code.",
+     "walkthrough": "'Ciphers' suggests secret codes, but it is an old word for noughts. No word defines the answer, a rounded moulding in architecture."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ciphers"
+    }
    }
   },
   {
@@ -207,9 +271,50 @@
     "enumeration": "9"
    },
    "solution": "EMBASSIES",
-   "annotationWithheld": {
-    "why": "I seem confused about fish (9): an anagram of I SEEM round BASS gives EMBASSIES, but no clue word defines it; wordplay only",
-    "clue": "I seem confused about fish"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 16,
+       "note": "about can mean surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confused",
+         "at": 7,
+         "note": "confused means muddled, so letters are mixed into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I seem",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "fish",
+       "at": 22,
+       "gives": "BASS",
+       "note": "a bass is a fish of sea or river"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone admits to being muddled over seafood.",
+     "walkthrough": "No word of the clue defines the answer: it is all wordplay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -225,9 +330,40 @@
     "enumeration": "4"
    },
    "solution": "HANS",
-   "annotationWithheld": {
-    "why": "Employees a penny short (4): HANDS (employees) less D (penny) gives HANS, but no clue word defines HANS, so the clue has wordplay only and no definition",
-    "clue": "Employees a penny short"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "short",
+       "at": 18,
+       "note": "short of something means lacking it, so a letter is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Employees",
+       "at": 0,
+       "gives": "HANDS",
+       "note": "hands are workers, as in farm hands or factory hands"
+      },
+      {
+       "words": "a penny",
+       "at": 10,
+       "gives": "D",
+       "note": "D was the abbreviation for a penny in Britain's old money, from the Latin denarius"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The staff wages are out by a very small sum.",
+     "walkthrough": "No word of the clue defines the answer, a German man's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
    }
   },
   {
@@ -284,7 +420,6 @@
      "definitionFit": "Withdrawn from a race and clawed at an itch are both senses of the same past participle."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -326,7 +461,6 @@
      "definitionFit": "The word names a cormorant in Scotland, a neck garment, and a tapered woodworking joint."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "jointly"
@@ -369,7 +503,6 @@
      "definitionFit": "Kipling is describing the wooded country of Sussex and Kent, the old forest region of south-east England."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -410,7 +543,6 @@
      "definitionFit": "The adjective means circular or spherical, shaped like an orb."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "off"
     }
@@ -429,9 +561,40 @@
     "enumeration": "9"
    },
    "solution": "SCULLIONS",
-   "annotationWithheld": {
-    "why": "Rows round a particle (9): SCULLS round ION gives SCULLIONS, but no clue word defines it; wordplay only",
-    "clue": "Rows round a particle"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 5,
+       "note": "round means surrounding, so one part encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rows",
+       "at": 0,
+       "gives": "SCULLS",
+       "note": "to scull is to row a boat with a pair of oars"
+      },
+      {
+       "words": "a particle",
+       "at": 11,
+       "gives": "ION",
+       "note": "an ion is an electrically charged particle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Quarrels break out over a tiny speck.",
+     "walkthrough": "'Rows' can look like quarrels or lines, but it is about oars. No word defines the answer, an old name for kitchen servants."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rows"
+    }
    }
   },
   {
@@ -470,7 +633,6 @@
      "definitionFit": "The proverb 'might is right' treats force and justice as the same thing."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -528,7 +690,6 @@
      "definitionFit": "A government subsidy paid to support a local service or body is a classic form of money help."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -576,7 +737,6 @@
      "definitionFit": "Godolphin is a man's surname, borne by the English statesman Sidney Godolphin."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "absurd"
     }
@@ -614,7 +774,6 @@
      "definitionFit": "Nierstein is a Rhine wine town; its sound matches being close to Brighton's Steine."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -662,7 +821,6 @@
      "definitionFit": "Byron names Cain's wife Adah in his drama, following Jewish tradition."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "turn"
     }
@@ -681,10 +839,30 @@
     "enumeration": "8"
    },
    "solution": "ENCOMIUM",
-   "annotationWithheld": {
-    "why": "I commune for praise (8): ENCOMIUM is an anagram of I COMMUNE, but no clue word signals the anagram ('for' is a link)",
-    "clue": "I commune for praise",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "praise",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "I commune",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A devout person prays in order to glorify.",
+     "definitionFit": "It is a formal speech or piece of writing that pays glowing tribute to someone."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -719,7 +897,6 @@
      "definitionFit": "Flair and verve are a sense of the noun, and the punctuation mark marks the gap in quotations."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -738,9 +915,50 @@
     "enumeration": "7"
    },
    "solution": "SCUTARI",
-   "annotationWithheld": {
-    "why": "Variation on an air tail first (7): SCUT then an anagram of AIR gives SCUTARI, but no clue word defines the town; wordplay only",
-    "clue": "Variation on an air tail first"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "first",
+       "at": 25,
+       "note": "first means this part is placed at the front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tail",
+       "at": 20,
+       "gives": "SCUT",
+       "note": "a scut is the short tail of a rabbit, hare or deer"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Variation on an",
+         "at": 0,
+         "note": "a variation is an altered version, so letters are given a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "air",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A composer reworks a melody, beginning with its end.",
+     "walkthrough": "The musical 'air' supplies only its letters. No word defines the answer, the district of Istanbul where Florence Nightingale nursed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "air"
+    }
    }
   },
   {
@@ -785,7 +1003,6 @@
      "definitionFit": "To impersonate someone is to pose as them, which is presenting them falsely."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -826,7 +1043,6 @@
      "definitionFit": "The angels climbing and descending the ladder are its comings and goings, the movement of a busy road."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -867,7 +1083,6 @@
      "definitionFit": "The noun means both a sleeping bunk aboard and a ship's mooring space."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -909,7 +1124,6 @@
      "definitionFit": "Johnson pairs the flea with another bloodsucking insect parasite."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -927,9 +1141,27 @@
     "enumeration": "9"
    },
    "solution": "SURROGATE",
-   "annotationWithheld": {
-    "why": "Rogue's art (anag.) (9): an anagram giving SURROGATE with no definition; wordplay only",
-    "clue": "Rogue's art (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "anag. is short for anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rogue's art",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -968,7 +1200,6 @@
      "definitionFit": "The rotating part of a machine or helicopter spins, and the word is a palindrome."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -1028,7 +1259,6 @@
      "definitionFit": "A single pulse of the heart, which speeds up when someone is smitten."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1087,7 +1317,6 @@
      "definitionFit": "Shakespeare's shepherd blows on his fingertip to warm it in the cold."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1128,7 +1357,6 @@
      "definitionFit": "In Greek legend she is the wife of Hector, prince of Troy."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "hectoring"
