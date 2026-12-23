@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -434,9 +435,32 @@
     "enumeration": "8"
    },
    "solution": "MENTALLY",
-   "annotationWithheld": {
-    "why": "'Chaps agree (8)' gives MEN + TALLY, but no clue word defines MENTALLY: the clue is wordplay alone",
-    "clue": "Chaps agree"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Chaps",
+       "at": 0,
+       "gives": "MEN",
+       "note": "chaps is an informal British word for men"
+      },
+      {
+       "words": "agree",
+       "at": 6,
+       "gives": "TALLY",
+       "note": "to tally is to match or correspond, as two accounts should"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some fellows are all of the same opinion.",
+     "walkthrough": "No word defines the answer: the Times of the 1950s allowed a clue that was wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -942,10 +966,32 @@
     "enumeration": "7"
    },
    "solution": "RINGENT",
-   "annotationWithheld": {
-    "why": "'Ten grin when gaping (7)': RINGENT is TEN GRIN rearranged, but no word signals the anagram",
-    "clue": "Ten grin when gaping",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gaping",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Ten grin",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group of people smile broadly with their mouths open.",
+     "walkthrough": "The answer is a rare word used mainly by botanists, so rely on the letters and the crossings.",
+     "definitionFit": "Botanists use this word for flowers whose lips are spread wide like an open mouth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "grin"
+    }
    }
   },
   {
@@ -1275,9 +1321,51 @@
     "enumeration": "8"
    },
    "solution": "TUNGSTEN",
-   "annotationWithheld": {
-    "why": "'Stung it might have been in half a score (8)' gives an anagram of STUNG + TEN, but no clue word defines TUNGSTEN",
-    "clue": "Stung it might have been in half a score"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "'in' brings the parts together in one word"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "it might have been",
+         "at": 6,
+         "note": "saying what something might have been suggests it could take another form, so letters are mixed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Stung",
+         "at": 0,
+         "note": "this word supplies five letters and no meaning of its own"
+        }
+       ]
+      },
+      {
+       "words": "half a score",
+       "at": 28,
+       "gives": "TEN",
+       "note": "a score is twenty, so half of it is ten"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something may have been attacked by ten insects.",
+     "walkthrough": "'Score' is the old word for twenty, not a result. No word defines the answer: the Times of the 1950s allowed a clue that was wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "score"
+    }
    }
   },
   {

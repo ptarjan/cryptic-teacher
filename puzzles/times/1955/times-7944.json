@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -166,13 +167,42 @@
    },
    "length": 4,
    "clue": {
-    "text": "They, are barred in street trading",
+    "text": "They are barred in street trading",
     "enumeration": "4"
    },
    "solution": "ROWS",
-   "annotationWithheld": {
-    "why": "They are barred in street trading (4): ROWS has no definition; the clue says that ROWS with BAR in front gives BARROWS, used in street trading, and the grammar has no form for that",
-    "clue": "They, are barred in street trading"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "They are barred in",
+       "at": 0,
+       "note": "'barred' is read as 'with BAR attached', so those three letters must come off again to leave what is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "street trading",
+       "at": 19,
+       "gives": "BARROWS",
+       "note": "barrows are the handcarts from which British street traders sell their goods"
+      },
+      {
+       "gives": "BAR"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain people are forbidden to sell goods from the pavement.",
+     "walkthrough": "'Barred' looks like 'forbidden', but here it means 'given a BAR'. No word defines the answer: the Times of the 1950s allowed a clue that was wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "barred"
+    }
    }
   },
   {
@@ -277,9 +307,38 @@
     "enumeration": "4"
    },
    "solution": "DIES",
-   "annotationWithheld": {
-    "why": "Sweet if canned (4): DIES has no definition; the clue says CAN + DIES gives CANDIES, sweets, and the grammar has no form for that",
-    "clue": "Sweet if canned"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "if canned",
+       "at": 6,
+       "note": "'canned' is read as 'with CAN attached', so those three letters must come off again to leave what is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sweet",
+       "at": 0,
+       "gives": "CANDIES",
+       "note": "candies are sweets, chiefly in American use; the clue word stands for sweet things in general"
+      },
+      {
+       "gives": "CAN"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tinned food tends to have a sugary taste.",
+     "walkthrough": "'Canned' suggests a tin, but here it means 'given a CAN'. No word defines the answer: the Times of the 1950s allowed a clue that was wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "canned"
+    }
    }
   },
   {
@@ -830,10 +889,32 @@
     "enumeration": "8"
    },
    "solution": "HACIENDA",
-   "annotationWithheld": {
-    "why": "Had a nice ranch (8): HACIENDA is an anagram of HAD A NICE defined by ranch, but the clue has no word signalling the anagram, and the grammar requires one",
-    "clue": "Had a nice ranch",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ranch",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Had a nice",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone once owned a pleasant cattle farm.",
+     "walkthrough": "It reads as one plain statement about owning property; only the last word is there for its meaning.",
+     "definitionFit": "This is the Spanish word for a large estate or cattle farm, as found in Latin America."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nice"
+    }
    }
   },
   {
@@ -1107,9 +1188,39 @@
     "enumeration": "4"
    },
    "solution": "BARB",
-   "annotationWithheld": {
-    "why": "Barbara lets go the painter (4): BARB is BARBARA less ARA (painter), but no word defines BARB except Barbara itself, which is already the wordplay's fodder",
-    "clue": "Barbara lets go the painter"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "lets go",
+       "at": 8,
+       "note": "to let go of something is to release it, so some letters are dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Barbara",
+       "at": 0
+      },
+      {
+       "words": "the painter",
+       "at": 16,
+       "gives": "ARA",
+       "note": "ARA stands for Associate of the Royal Academy, a title held by artists"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl releases the rope that ties up her boat, or drops an artist.",
+     "walkthrough": "A painter is also a boat's mooring rope, which 'lets go' suggests; the artist is wanted. No word defines the answer: the Times of the 1950s allowed a clue that was wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "painter"
+    }
    }
   },
   {

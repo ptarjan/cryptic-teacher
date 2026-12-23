@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -853,10 +854,32 @@
     "enumeration": "5"
    },
    "solution": "STOUR",
-   "annotationWithheld": {
-    "why": "'River tours' (5): STOUR is an anagram of TOURS, but no clue word signals the anagram",
-    "clue": "River tours",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "River",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "tours",
+       "at": 6,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sightseeing trips by boat along a waterway.",
+     "walkthrough": "'River tours' sounds like a boat trip; the setter leaves the solver to see that the second word is only a set of letters.",
+     "definitionFit": "Several English waterways bear this name, one of them flowing between Suffolk and Essex."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tours"
+    }
    }
   },
   {
@@ -872,9 +895,33 @@
     "enumeration": "9"
    },
    "solution": "FORTITUDE",
-   "annotationWithheld": {
-    "why": "'For duet it is rearranged' (9): FORTITUDE is an anagram of FOR DUET IT signalled by 'rearranged', but no clue word is left to define FORTITUDE",
-    "clue": "For duet it is rearranged"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is rearranged",
+       "at": 12,
+       "note": "to be rearranged is to be put in a new order, so letters get mixed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "For duet it",
+       "at": 0,
+       "note": "these three words supply all nine letters and no meaning of their own"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of music has been adapted so that two people can play it.",
+     "walkthrough": "'Rearranged' suggests a musical arrangement for two players. No word defines the answer: the Times of the 1950s allowed a clue that was wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rearranged"
+    }
    }
   },
   {

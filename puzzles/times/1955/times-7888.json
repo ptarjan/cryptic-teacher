@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -64,7 +65,6 @@
      "definitionFit": "To set information out in ordered columns and rows is to arrange it as a table."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Arrange"
     }
@@ -113,7 +113,6 @@
      "definitionFit": "Tipcat is an old children's game, played for amusement."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "absurd",
      "misdirectedWord": "puss"
@@ -163,7 +162,6 @@
      "definitionFit": "A man who works on a canal barge is a boatman."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -203,7 +201,6 @@
      "definitionFit": "To treat someone as a celebrity is to make a lion of them, as Snug made one of himself."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Snug"
@@ -251,7 +248,6 @@
      "definitionFit": "A tine is one point of a fork, a prong."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Constantine"
     }
@@ -292,7 +288,6 @@
      "definitionFit": "Mary Queen of Scots belonged to the royal house whose name she bore as her surname."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -353,7 +348,6 @@
      "definitionFit": "A delay between cause and effect is a retardation."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -389,7 +383,6 @@
      "definitionFit": "Pimento is another name for the Jamaican spice berry; heavily spiced food is all seasoning."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -430,7 +423,6 @@
      "definitionFit": "Milton's adjective for Death means dreadful or fearsome."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -448,9 +440,31 @@
     "enumeration": "8"
    },
    "solution": "PURLOINS",
-   "annotationWithheld": {
-    "why": "Spurn oil (anag.): the clue gives only anagram fodder and 'anag.'; no word defines the answer, so there is no definition to annotate",
-    "clue": "Spurn oil (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "this is the usual short form of 'anagram', telling you to mix the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Spurn oil",
+       "at": 0,
+       "note": "these two words supply all eight letters and no meaning of their own"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "No word defines the answer: the Times of the 1950s sometimes printed only the letters and the label '(anag.)'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -489,7 +503,6 @@
      "definitionFit": "Hamlet's line about his uncle names one who grins as possibly being a villain at heart."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Denmark"
@@ -539,7 +552,6 @@
      "definitionFit": "Shellac is a resin dissolved in alcohol and used as a varnish."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Bill"
     }
@@ -558,9 +570,50 @@
     "enumeration": "6"
    },
    "solution": "ACETIC",
-   "annotationWithheld": {
-    "why": "All the card and half the ticket: ACE + TIC is the whole clue; no word defines the answer, so there is no definition to annotate",
-    "clue": "All the card and half the ticket"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 13,
+       "note": "'and' adds the next part on to the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "All the card",
+       "at": 0,
+       "gives": "ACE",
+       "note": "an ace is a playing card, and 'all' says that the whole word is used"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half the",
+         "at": 17,
+         "note": "half of a six-letter word is three letters, here the opening three"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ticket",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a complete card but only part of a ticket.",
+     "walkthrough": "No word defines the answer: the Times of the 1950s allowed a clue that was wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "card"
+    }
    }
   },
   {
@@ -599,7 +652,6 @@
      "definitionFit": "Shakespeare's Caesar's ghost names this Macedonian battle site as the place they will meet."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -635,10 +687,33 @@
     "enumeration": "12"
    },
    "solution": "GENEALOGICAL",
-   "annotationWithheld": {
-    "why": "College again is in the nature of a come-down: an anagram of COLLEGE AGAIN with definition 'in the nature of a come-down', but no clue word signals the anagram",
-    "clue": "College again is in the nature of a come-down",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the nature of a come-down",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "College again",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Going back to university feels like a blow to one's pride.",
+     "walkthrough": "A 'come-down' is usually a humiliation; here it is a coming down through the generations, a line of descent.",
+     "definitionFit": "The word concerns family descent, the way a line comes down from its ancestors."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "come-down"
+    }
    }
   },
   {
@@ -684,7 +759,6 @@
      "definitionFit": "Something out of date is no longer stocked or sold."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -739,7 +813,6 @@
      "definitionFit": "A lined wooden shoe is an article worn on the body, one item of attire."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -790,7 +863,6 @@
      "definitionFit": "A certificate declaring a ship free of infection is literally a doctor's invoice for wellness."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "fees"
@@ -810,9 +882,43 @@
     "enumeration": "7"
    },
    "solution": "OPALINE",
-   "annotationWithheld": {
-    "why": "A brief communication under the observation post: OP + A LINE is the whole clue; no word defines the answer, so there is no definition to annotate",
-    "clue": "A brief communication under the observation post"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "under",
+       "at": 22,
+       "note": "in a down answer, what is under comes later"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the observation post",
+       "at": 28,
+       "gives": "OP",
+       "note": "OP is the military abbreviation for observation post"
+      },
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "brief communication",
+       "at": 2,
+       "gives": "LINE",
+       "note": "a line is a short letter, as in 'drop me a line'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A short message has been left beneath a military lookout.",
+     "walkthrough": "This is a down clue, so 'under' is literal. No word defines the answer: the Times of the 1950s allowed a clue that was wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -850,7 +956,6 @@
      "definitionFit": "In English dialect a carrier or carter is called this, and carrying was Barkis's trade."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -891,7 +996,6 @@
      "definitionFit": "Landor's verb in that line is the past tense of struggle or contend."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -931,7 +1035,6 @@
      "definitionFit": "Kipling's noun means kinds or races of people."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -978,7 +1081,6 @@
      "definitionFit": "Turning away from the centre is turning in an outbound direction, the manner the clue points to."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Tudor"
     }
@@ -1015,7 +1117,6 @@
      "definitionFit": "Teasing talk is chaff; one following Banting's diet to lose weight was a bant-er."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "reduces"
@@ -1053,7 +1154,6 @@
      "definitionFit": "A fellow is a chap in old slang; a small sheltered inlet extends inland from the sea."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "runs"
     }
@@ -1095,7 +1195,6 @@
      "definitionFit": "Alchemists sought a magic potion promising everlasting life, an antique guarantee of longevity."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "assurance"
@@ -1138,7 +1237,6 @@
      "definitionFit": "A round window in a ship's side is, read in parts, a gap on the left side."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -1179,7 +1277,6 @@
      "definitionFit": "Roman legions carried bird standards, the symbols of Rome's armies in Cowper's line."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1220,7 +1317,6 @@
      "definitionFit": "Someone who handles onions without crying is dry-eyed."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "onions"

@@ -57,7 +57,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -258,10 +259,33 @@
     "enumeration": "8"
    },
    "solution": "DISPOSAL",
-   "annotationWithheld": {
-    "why": "'An old spa is evidently not required' (8): DISPOSAL is an anagram of OLD SPA IS, but the clue as printed has no word that signals an anagram, so the wordplay cannot be explained honestly",
-    "clue": "An old spa is evidently not required",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "evidently not required",
+      "at": 14,
+      "note": "the phrase describes things that are to be got rid of, where the answer is the getting rid"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "old spa is",
+       "at": 3,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A former health resort no longer has any customers.",
+     "walkthrough": "The definition is loose: it describes the things thrown out, while the answer is the act of throwing them out.",
+     "definitionFit": "Things nobody needs any more are ready for throwing away."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spa"
+    }
    }
   },
   {
@@ -1237,10 +1261,32 @@
     "enumeration": "8"
    },
    "solution": "ROSEMARY",
-   "annotationWithheld": {
-    "why": "'So merry a girl' (8): ROSEMARY is an anagram of SO MERRY A, but 'merry' would have to be both fodder and anagram indicator, and no other word signals the anagram",
-    "clue": "So merry a girl",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "girl",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "So merry a",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman is in very high spirits.",
+     "walkthrough": "'Merry' looks like a signal to mix letters, but it is itself among the letters to be mixed.",
+     "definitionFit": "This is a woman's first name as well as a herb used in cooking."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "merry"
+    }
    }
   },
   {

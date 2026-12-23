@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -671,9 +672,31 @@
     "enumeration": "8"
    },
    "solution": "INDEBTED",
-   "annotationWithheld": {
-    "why": "Clue as held 'Ted in bed (anag.)' gives an anagram of TEDINBED but no word defines the answer.",
-    "clue": "Ted in bed (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "this is the usual short form of 'anagram', telling you to mix the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ted in bed",
+       "at": 0,
+       "note": "these three words supply all eight letters and no meaning of their own"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "No word defines the answer: the Times of the 1950s sometimes printed only the letters and the label '(anag.)'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -728,10 +751,33 @@
     "enumeration": "12"
    },
    "solution": "ANTEDILUVIAN",
-   "annotationWithheld": {
-    "why": "Clue as held 'I valued it, Ann, but that was long ago' has fodder I VALUED IT ANN for the answer but no anagram indicator.",
-    "clue": "I valued it, Ann, but that was long ago",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that was long ago",
+      "at": 22,
+      "note": "the phrase describes something belonging to a very remote time"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "I valued it, Ann",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man tells Ann that he once treasured something, though no longer.",
+     "walkthrough": "The remark to Ann is only a supply of letters, comma and all; the wistful ending is the definition.",
+     "definitionFit": "Literally it means from before Noah's Flood, hence extremely old."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "valued"
+    }
    }
   },
   {
