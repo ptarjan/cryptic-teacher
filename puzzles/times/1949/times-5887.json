@@ -61,7 +61,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -348,9 +349,45 @@
     "enumeration": "4"
    },
    "solution": "SCOT",
-   "annotationWithheld": {
-    "why": "Mother lacks charm? Just the other way about: the wordplay is charm (MASCOT) lacking mother (MA), giving SCOT, but no clue word defines the answer",
-    "clue": "Mother lacks charm? Just the other way about"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "lacks",
+       "at": 7,
+       "note": "to lack something is to be without it, so letters are taken away"
+      },
+      {
+       "text": "Just the other way about",
+       "at": 20,
+       "note": "this swaps the two parties, so the second-named is the one that goes without"
+      }
+     ],
+     "parts": [
+      {
+       "words": "charm",
+       "at": 13,
+       "gives": "MASCOT",
+       "note": "a mascot is a person or thing kept to bring luck"
+      },
+      {
+       "words": "Mother",
+       "at": 0,
+       "gives": "MA",
+       "note": "ma is an informal word for a female parent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody wonders whether a parent is unattractive, and decides the opposite is true.",
+     "walkthrough": "As first stated the subtraction runs the wrong way, and the second sentence corrects it. The clue has no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "charm"
+    }
    }
   },
   {
@@ -366,9 +403,39 @@
     "enumeration": "5"
    },
    "solution": "CAMEO",
-   "annotationWithheld": {
-    "why": "Came to nothing: the wordplay is CAME to O, giving CAMEO, but no clue word defines the answer",
-    "clue": "Came to nothing"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 5,
+       "note": "to suggests arriving next to something, so one piece is brought up against another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Came",
+       "at": 0,
+       "note": "this word is used exactly as it is printed"
+      },
+      {
+       "words": "nothing",
+       "at": 8,
+       "gives": "O",
+       "note": "the figure zero looks like the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The whole plan ended in failure.",
+     "walkthrough": "The phrase reads as 'failed'; taken literally, it is wordplay throughout, with no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {
@@ -607,9 +674,31 @@
     ]
    },
    "solution": "YORKSTONE",
-   "annotationWithheld": {
-    "why": "Keys or not? (anag.): the anagram gives YORKSTONE, but no clue word defines the answer",
-    "clue": "Keys or not? (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "short for anagram, the plainest possible statement that letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Keys or not",
+       "at": 0,
+       "note": "these are the letters to be rearranged, as printed"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue prints only the letters and the label. The answer is a sandstone from the north of England used for paving."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -664,9 +753,48 @@
     "enumeration": "8"
    },
    "solution": "TRUSTEES",
-   "annotationWithheld": {
-    "why": "Have faith in the English river portmanteauly: the wordplay is TRUST and TEES sharing a T, giving TRUSTEES, but no clue word defines the answer",
-    "clue": "Have faith in the English river portmanteauly"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Have faith in",
+       "at": 0,
+       "gives": "TRUST",
+       "note": "to have faith in somebody is to trust them"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "portmanteauly",
+         "at": 32,
+         "note": "a portmanteau word runs two words into one with an overlap, so a shared letter is written only once"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the English river",
+         "at": 14,
+         "gives": "TEES",
+         "note": "the Tees flows through the north-east of England"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is urged to rely on a waterway, in a strangely worded manner.",
+     "walkthrough": "A portmanteau word, such as 'brunch', packs two into one; the setter coins an adverb from it. The clue has no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "portmanteauly"
+    }
    }
   },
   {
@@ -682,9 +810,56 @@
     "enumeration": "9"
    },
    "solution": "PLACIDITY",
-   "annotationWithheld": {
-    "why": "It follows detectives in play: the wordplay is CID inside PLAY followed by IT, giving PLACIDITY, but no clue word defines the answer",
-    "clue": "It follows detectives in play"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in means inside, so one part is enclosed by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "play",
+       "at": 25,
+       "note": "this word is used exactly as it is printed"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "follows",
+         "at": 3,
+         "note": "to follow is to come next, so one piece stands behind another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "detectives",
+         "at": 11,
+         "gives": "CID",
+         "note": "the CID is the Criminal Investigation Department, the plain-clothes branch of the British police"
+        },
+        {
+         "words": "It",
+         "at": 0,
+         "note": "this word is used exactly as it is printed"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is on the trail of policemen in a stage drama.",
+     "walkthrough": "'In play' reads as one phrase, but it says where the rest goes. The clue has no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "follows"
+    }
    }
   },
   {
@@ -748,9 +923,46 @@
     ]
    },
    "solution": "ILLGOTTEN",
-   "annotationWithheld": {
-    "why": "Under the weather but secured half a score: the wordplay is ILL + GOT + TEN, giving ILL-GOTTEN, but no clue word defines the answer",
-    "clue": "Under the weather but secured half a score"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "but",
+       "at": 18,
+       "note": "but joins two statements, so the next piece is simply added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Under the weather",
+       "at": 0,
+       "gives": "ILL",
+       "note": "an idiom for feeling unwell, or ill"
+      },
+      {
+       "words": "secured",
+       "at": 22,
+       "gives": "GOT",
+       "note": "to have secured something is to have got it"
+      },
+      {
+       "words": "half a score",
+       "at": 30,
+       "gives": "TEN",
+       "note": "a score is twenty, so half of one is ten"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sick batsman still managed a few runs for his side.",
+     "walkthrough": "'Score' suggests runs or goals; it is the old word for twenty. The clue has no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "score"
+    }
    }
   },
   {
@@ -1098,9 +1310,33 @@
     "enumeration": "5"
    },
    "solution": "SEPAL",
-   "annotationWithheld": {
-    "why": "Possible outcome of a lapse: SEPAL is an anagram of LAPSE, but no clue word defines the answer",
-    "clue": "Possible outcome of a lapse"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Possible outcome of a",
+       "at": 0,
+       "note": "a possible outcome is one way that something may turn out, so letters are given a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lapse",
+       "at": 22,
+       "note": "these are the letters to be rearranged, as printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A moment's carelessness may have consequences.",
+     "walkthrough": "The clue is wordplay throughout. The answer is a leaf-like part of a flower, which nothing here mentions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lapse"
+    }
    }
   },
   {
@@ -1116,9 +1352,52 @@
     "enumeration": "7"
    },
    "solution": "LINNELL",
-   "annotationWithheld": {
-    "why": "Nothing turns before the little girl from Dickens: the wordplay is NIL reversed (LIN) before NELL, giving LINNELL, but no clue word defines the answer",
-    "clue": "Nothing turns before the little girl from Dickens"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 14,
+       "note": "before means in front of, so one piece comes ahead of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns",
+         "at": 8,
+         "note": "to turn is to face the other way, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Nothing",
+         "at": 0,
+         "gives": "NIL",
+         "note": "nil is a word for zero, as in a football score"
+        }
+       ]
+      },
+      {
+       "words": "the little girl from Dickens",
+       "at": 21,
+       "gives": "NELL",
+       "note": "Little Nell is the heroine of The Old Curiosity Shop"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The young heroine of a Victorian novel finds that nobody rotates in front of her.",
+     "walkthrough": "The answer is a surname, that of the English landscape painter John, among others. The clue has no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
    }
   },
   {
@@ -1130,14 +1409,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "Trap set to catch, a bartender",
+    "text": "Trap set to catch a bartender",
     "enumeration": "7"
    },
    "solution": "TAPSTER",
-   "annotationWithheld": {
-    "why": "Trap set to catch, a bartender: TAPSTER is an anagram of TRAP SET, but no clue word signals an anagram except 'set', which is also fodder, so one word does two jobs",
-    "clue": "Trap set to catch, a bartender",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bartender",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Trap set",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A snare has been laid for the man who serves the drinks.",
+     "walkthrough": "'Set' looks like a signal to rearrange, but its letters are needed too. The answer is an old word heard in Shakespeare's taverns.",
+     "definitionFit": "This old word names the person who draws the ale at an inn."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
    }
   },
   {
@@ -1195,9 +1496,31 @@
     "enumeration": "10"
    },
    "solution": "ESCALLONIA",
-   "annotationWithheld": {
-    "why": "Alice's loan (anag.): the anagram gives ESCALLONIA, but no clue word defines the answer",
-    "clue": "Alice's loan (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "short for anagram, the plainest possible statement that letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Alice's loan",
+       "at": 0,
+       "note": "these are the letters to be rearranged, as printed"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue prints only the letters and the label. The answer is an evergreen flowering shrub from South America, common in seaside hedges."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]

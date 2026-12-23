@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -584,10 +585,32 @@
     "enumeration": "10"
    },
    "solution": "ALTOGETHER",
-   "annotationWithheld": {
-    "why": "'In every way, a great hotel (10)' for ALTOGETHER: GREAT HOTEL is an anagram with no indicator word; only 'In every way' could signal it, and that is the definition, so it would do two jobs.",
-    "clue": "In every way, a great hotel",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In every way",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "great hotel",
+       "at": 16,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A guest praises splendid accommodation without any reservation.",
+     "walkthrough": "The first phrase reads as praise for the hotel; it is the whole definition, an adverb.",
+     "definitionFit": "Both mean completely, or in all respects."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
    }
   },
   {
@@ -612,30 +635,23 @@
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "in",
-       "at": 31,
-       "note": "found in the letters of the words that follow, which are rearranged to make it"
-      }
-     ],
      "parts": [
       {
        "words": "Old Ted",
        "at": 34,
-       "note": "the six letters of these two words make the anagram fodder"
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "An elderly man named Ted shows signs of going gaga.",
-     "walkthrough": "'Old' looks like a description of Ted, but both words are the fodder: 'in' points to the letters of OLD TED, which rearrange.",
-     "definitionFit": "To toddle is to walk with short unsteady steps, as small children and the very elderly do."
+     "surface": "An elderly man called Edward is showing signs of senility.",
+     "walkthrough": "'Second childhood' is a phrase for senility; an old person's unsteady steps recall an infant's.",
+     "definitionFit": "To walk with short unsteady steps is what infants do, so in an old person it hints at infancy come again."
     },
     "features": {
      "aptDefinition": true,
      "joke": "pun",
-     "misdirectedWord": "Old"
+     "misdirectedWord": "Suggestion"
     }
    }
   },
