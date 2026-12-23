@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -52,7 +53,6 @@
      "definitionFit": "One sense is the Danish capital; the other is the Duke of Wellington's famous chestnut war horse, a charger in the old military sense."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "charger"
@@ -144,7 +144,6 @@
      "definitionFit": "Being low on cash pushes a person towards extreme frugality and meanness with spending."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -202,7 +201,6 @@
      "definitionFit": "Nutria is the trade name for the pelt of the coypu, a South American rodent."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Air"
     }
@@ -257,7 +255,6 @@
      "definitionFit": "In the Book of Revelation this is the site of the last great conflict between good and evil."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -306,7 +303,6 @@
      "definitionFit": "Ella is a woman's forename, so it is one example of a personal name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Gamp"
@@ -326,9 +322,38 @@
     "enumeration": "4"
    },
    "solution": "OTIC",
-   "annotationWithheld": {
-    "why": "'I enter the Officers' Training Corps' (4) gives I inside OTC but has no word defining OTIC (of the ear); the definition seems lost from the held clue",
-    "clue": "I enter the Officers' Training Corps"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "enter",
+       "at": 2,
+       "note": "to enter is to go inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Officers' Training Corps",
+       "at": 8,
+       "gives": "OTC",
+       "note": "OTC is the abbreviation for the Officers' Training Corps, a British body giving students military training"
+      },
+      {
+       "words": "I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student signs up for military training at university.",
+     "walkthrough": "'Enter' sounds like enlisting, but it is meant physically. No part of the clue defines the answer, an adjective meaning to do with the ear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "enter"
+    }
    }
   },
   {
@@ -367,7 +392,6 @@
      "definitionFit": "This archaic word means a small village, much the same as a hamlet."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Hamlet"
@@ -410,7 +434,6 @@
      "definitionFit": "A slogan or pet word, here read as a word that stands for a catch in the game."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -450,7 +473,6 @@
      "definitionFit": "People dependent on a substance or practice are in thrall to their habit."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -491,7 +513,6 @@
      "definitionFit": "An old Russian measure of length, roughly a kilometre."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "curtain"
@@ -559,7 +580,6 @@
      "definitionFit": "Clumsy and inept in social dealings, so lacking tact."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "absurd"
     }
@@ -601,7 +621,6 @@
      "definitionFit": "Railing at someone is ranting abuse; iron bars of a fence also hem people in."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "scoldings"
@@ -639,7 +658,6 @@
      "definitionFit": "The Hebrew word, from Laban's parting with Jacob, became a farewell motto, and it is also a biblical town."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -657,10 +675,33 @@
     "enumeration": "10"
    },
    "solution": "SALAMANDER",
-   "annotationWithheld": {
-    "why": "'The red-man, alas, was fireproof' (10): RED-MAN ALAS is anagram fodder and 'was fireproof' the definition, leaving no word to signal the anagram",
-    "clue": "The red-man, alas, was fireproof",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "was fireproof",
+      "at": 19,
+      "note": "the phrase describes a creature by what legend said it could do, so it points to the creature itself"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "red-man, alas",
+       "at": 4,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody regrets that a man coloured red could not be burnt.",
+     "walkthrough": "No clue word tells you to rearrange 'red-man, alas'. The past tense 'was' fits because the fire-resisting power belongs to old legend.",
+     "definitionFit": "In ancient and medieval legend this lizard-like animal could live in flames unharmed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "red-man"
+    }
    }
   },
   {
@@ -699,7 +740,6 @@
      "definitionFit": "Placed in front of stone it gives the gem that names Collins's detective novel."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "inscribed"
@@ -742,7 +782,6 @@
      "definitionFit": "Splintered fragments or flimsy timber, here read as the wood of a game of cricket."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "cricket"
@@ -791,7 +830,6 @@
      "definitionFit": "A notion is a thought or concept."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -832,7 +870,6 @@
      "definitionFit": "The trunk of the human body, without head or limbs."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "members"
@@ -875,7 +912,6 @@
      "definitionFit": "The missing word means kinsfolk, the squire's family members."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -916,7 +952,6 @@
      "definitionFit": "A young hare, a creature that runs and lives in a form."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "form"
@@ -966,7 +1001,6 @@
      "definitionFit": "This aromatic plant is a staple of the herb garden."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -984,9 +1018,33 @@
     "enumeration": "4"
    },
    "solution": "OBAN",
-   "annotationWithheld": {
-    "why": "'Zero debarred' (4) gives O plus BAN at best, with 'debarred' doing both the wordplay and nothing for the definition: no word defines the Scottish town OBAN",
-    "clue": "Zero debarred"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Zero",
+       "at": 0,
+       "gives": "O",
+       "note": "the figure 0 looks like the letter O"
+      },
+      {
+       "words": "debarred",
+       "at": 5,
+       "gives": "BAN",
+       "note": "to debar somebody is to ban them, though the clue's past tense is loose"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nothing at all has been forbidden.",
+     "walkthrough": "The setter is loose: 'debarred' strictly gives 'banned', not the shorter form needed. No part of the clue defines the answer, a Scottish port."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Zero"
+    }
    }
   },
   {
@@ -1025,7 +1083,6 @@
      "definitionFit": "A flirtatious, inviting look is called the ___ eye, so the word means happy and welcoming."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1066,7 +1123,6 @@
      "definitionFit": "The cold season of the year, which Byron says lasts until July in England."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "absurd"
     }
@@ -1108,7 +1164,6 @@
      "definitionFit": "A warm bed, literally, needs no warming; the word also means a breeding ground."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "bottle"
@@ -1151,7 +1206,6 @@
      "definitionFit": "Shabby in ordinary use, it is also the first part of the Dickens girl's name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "completed"
     }
@@ -1193,7 +1247,6 @@
      "definitionFit": "A tin box, and the shell filled with small shot that cannons once fired."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "shot"
@@ -1213,9 +1266,33 @@
     "enumeration": "5"
    },
    "solution": "RANKS",
-   "annotationWithheld": {
-    "why": "'A thoroughly bad sibilant' (5) gives RANK (thoroughly bad) plus S (a sibilant letter) but has no word defining RANKS",
-    "clue": "A thoroughly bad sibilant"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A thoroughly bad",
+       "at": 0,
+       "gives": "RANK",
+       "note": "rank can mean utterly bad, as in rank injustice"
+      },
+      {
+       "words": "sibilant",
+       "at": 17,
+       "gives": "S",
+       "note": "s is a sibilant, a consonant made with a hissing sound"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speaker or actor makes a dreadful hiss.",
+     "walkthrough": "'Bad' seems to describe the hiss, but the adjective and the hissing letter are separate pieces. No part of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bad"
+    }
    }
   },
   {
@@ -1252,7 +1329,6 @@
      "definitionFit": "To surrender possession of something, especially land or rights, is to give it up."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1298,7 +1374,6 @@
      "definitionFit": "Recovering health is one sense; being repaired, as darned clothes are, is the other."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -1346,7 +1421,6 @@
      "definitionFit": "A prickle on a rose stem is a sharp point."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "point"
     }
@@ -1388,7 +1462,6 @@
      "definitionFit": "Periods of time, here the time of life for dancing."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1428,7 +1501,6 @@
      "definitionFit": "Those who use violence to spread fear for political ends."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }

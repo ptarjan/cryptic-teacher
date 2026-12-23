@@ -65,7 +65,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -77,13 +78,59 @@
    },
    "length": 12,
    "clue": {
-    "text": "Who's against'a flat-bottomed boat? Nearly everyone",
+    "text": "Who's against a flat-bottomed boat? Nearly everyone",
     "enumeration": "12"
    },
    "solution": "CONTRAPUNTAL",
-   "annotationWithheld": {
-    "why": "Who's against a flat-bottomed boat? Nearly everyone: CONTRA + PUNT + AL(l) builds the answer, but no clue word defines it (old-style pure-wordplay clue)",
-    "clue": "Who's against'a flat-bottomed boat? Nearly everyone"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Who's against",
+       "at": 0,
+       "gives": "CONTRA",
+       "note": "a contra is an opponent, from the Latin word for against"
+      },
+      {
+       "words": "a flat-bottomed boat",
+       "at": 14,
+       "gives": "PUNT",
+       "note": "a punt is a flat-bottomed boat pushed along with a pole"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Nearly",
+         "at": 36,
+         "note": "nearly means not completely, so the last letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "everyone",
+         "at": 43,
+         "gives": "ALL",
+         "note": "everyone means all the people"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poll finds that hardly anybody approves of a certain river craft.",
+     "walkthrough": "The question and its answer are really three pieces in a row. No part of the clue defines the answer, an adjective for music in which melodies are interwoven."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Nearly"
+    }
    }
   },
   {
@@ -129,7 +176,6 @@
      "definitionFit": "The possessive pronoun signals possession, and the person possessing a thing holds title to it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "make-up"
@@ -165,7 +211,6 @@
      "definitionFit": "A drinking glass of this name is clear and breakable; a gymnast who does somersaults is also given the name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "absurd",
      "misdirectedWord": "transparent"
@@ -185,9 +230,50 @@
     "enumeration": "7"
    },
    "solution": "AMNESIA",
-   "annotationWithheld": {
-    "why": "Men confused in a continent: ASIA around an anagram of MEN builds the answer, but no clue word defines it (old-style pure-wordplay clue)",
-    "clue": "Men confused in a continent"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in says that one piece sits within another, which is split to receive it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a continent",
+       "at": 16,
+       "gives": "ASIA",
+       "note": "Asia is the largest of the continents"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confused",
+         "at": 4,
+         "note": "confused means muddled, so the letters are put out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Men",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bewildered travellers are lost somewhere in Africa or Asia.",
+     "walkthrough": "No part of the clue defines the answer, a loss of memory, though 'confused' gives a faint suggestion of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "confused"
+    }
    }
   },
   {
@@ -203,9 +289,32 @@
     "enumeration": "7"
    },
    "solution": "UNSEALS",
-   "annotationWithheld": {
-    "why": "United Nations waxy devices: UN + SEALS builds the answer, but no clue word defines it (old-style pure-wordplay clue)",
-    "clue": "United Nations waxy devices"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "United Nations",
+       "at": 0,
+       "gives": "UN"
+      },
+      {
+       "words": "waxy devices",
+       "at": 15,
+       "gives": "SEALS",
+       "note": "seals are emblems stamped in wax to close or authenticate documents"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An international body has some gadgets made of wax.",
+     "walkthrough": "'Devices' suggests gadgets, but a device is also an emblem, here one pressed into wax. No part of the clue defines the answer, a verb meaning opens."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "devices"
+    }
    }
   },
   {
@@ -258,7 +367,6 @@
      "definitionFit": "The huntsman's traditional shout on sighting the fox is what one hears during a fox hunt."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Heard"
     }
@@ -314,7 +422,6 @@
      "definitionFit": "Logrolling is the practice of trading favours, especially votes among politicians, so someone who does it gives help in exchange for help."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "pigeon"
     }
@@ -362,7 +469,6 @@
      "definitionFit": "A deck of fifty-two cards for games such as bridge is also called a pack."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "pack"
@@ -382,9 +488,58 @@
     "enumeration": "9"
    },
    "solution": "MONUMENTS",
-   "annotationWithheld": {
-    "why": "Get half undressed in brief spaces of time: MOMENTS around NU (half of NUDE) builds the answer, but no clue word defines it (old-style pure-wordplay clue)",
-    "clue": "Get half undressed in brief spaces of time"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Get",
+       "at": 0,
+       "note": "get tells you to obtain a piece ready for placing"
+      },
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in says that one piece sits within another, which is split to receive it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "brief spaces of time",
+       "at": 22,
+       "gives": "MOMENTS",
+       "note": "moments are very short periods"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half",
+         "at": 4,
+         "note": "half means only one of two equal parts is kept, here the opening one"
+        }
+       ],
+       "parts": [
+        {
+         "words": "undressed",
+         "at": 9,
+         "gives": "NUDE",
+         "note": "a nude person is undressed"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has to strip off some clothes in a great hurry.",
+     "walkthrough": "'Half undressed' suggests a shirtless person, but it means half of a word for undressed. No part of the clue defines the answer, structures put up as memorials."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "undressed"
+    }
    }
   },
   {
@@ -433,7 +588,6 @@
      "definitionFit": "The idiom means to live on one's income, which is a struggle for most households."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "whiting"
@@ -453,9 +607,50 @@
     "enumeration": "5"
    },
    "solution": "LEGAL",
-   "annotationWithheld": {
-    "why": "A turn of age in the fifties: L + EGA (age turned) + L builds the answer, but no clue word defines it (old-style pure-wordplay clue)",
-    "clue": "A turn of age in the fifties"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in says that one piece sits within another, which is split to receive it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the fifties",
+       "at": 17,
+       "gives": "LL",
+       "note": "L is fifty in Roman numerals, so two of them make fifties"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "A turn of",
+         "at": 0,
+         "note": "a turn sends something back the way it came, so letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "age",
+         "at": 10
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody reaches a milestone in middle life, or an era changes in the 1950s.",
+     "walkthrough": "The fifties look like a decade, or a person's time of life, but they are Roman numerals. No part of the clue defines the answer, a word meaning lawful."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fifties"
+    }
    }
   },
   {
@@ -494,7 +689,6 @@
      "definitionFit": "The island chain stretching from Hokkaido to Kamchatka has a name that is close in sound to an island of mongrels."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Dogs"
@@ -531,7 +725,6 @@
      "definitionFit": "Split, it asks whether there is a corpse to examine; whole, it is a pronoun naming no particular person."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "impersonal"
@@ -551,10 +744,32 @@
     "enumeration": "7"
    },
    "solution": "ETRURIA",
-   "annotationWithheld": {
-    "why": "True air of locality: the answer is an anagram of 'True air' with 'locality' as definition, but no clue word signals the anagram ('of' cannot); old-style clue",
-    "clue": "True air of locality",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "locality",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "True air",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A place has a genuine atmosphere of its own.",
+     "walkthrough": "'Locality' is a very broad definition. No clue word tells you to rearrange 'True air'.",
+     "definitionFit": "It was the region of ancient Italy where the Etruscans lived, and it is also a district of Stoke-on-Trent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "air"
+    }
    }
   },
   {
@@ -599,7 +814,6 @@
      "definitionFit": "Both words describe knowledge that is obscure and hard to grasp, little known to most people."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "tried"
     }
@@ -639,7 +853,6 @@
      "definitionFit": "A swollen thing has grown bigger, as a tyre or balloon does when air is pumped in."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -680,7 +893,6 @@
      "definitionFit": "The exclamation is an old euphemism for the devil used as an intensifier, as in 'what the deuce'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -722,7 +934,6 @@
      "definitionFit": "In classical thought each of earth, air, fire and water was a basic constituent of matter."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -776,7 +987,6 @@
      "definitionFit": "The glazing bars between panes of a sliding sash window carry this name, so it is found in the frame."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Girdle"
     }
@@ -795,9 +1005,36 @@
     "enumeration": "7"
    },
    "solution": "HOMERIC",
-   "annotationWithheld": {
-    "why": "Eric told where to go, it seems: 'Home, Eric' said aloud builds the answer, but no clue word defines it (old-style pure-wordplay clue)",
-    "clue": "Eric told where to go, it seems"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "HOMERIC",
+     "indicators": [
+      {
+       "text": "it seems",
+       "at": 23,
+       "note": "it seems warns that the words only give the impression of the answer, by their sound"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Eric told where to go",
+       "at": 0,
+       "gives": "HOMEERIC",
+       "note": "picture an order sending Eric back to his own house, the destination first and then his name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Eric has been rudely sent packing.",
+     "walkthrough": "'Told where to go' sounds like a rude dismissal, but he is only being sent to his house. No part of the clue defines the answer, an adjective for epic poetry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "told"
+    }
    }
   },
   {
@@ -870,7 +1107,6 @@
      "definitionFit": "Meindert Hobbema was a seventeenth-century Dutch landscape artist."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Singular"
     }
@@ -912,7 +1148,6 @@
      "definitionFit": "The number is a thousand thousands, the figure Sloppy repeats in his praise of her mangling."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "squared"
     }
@@ -954,7 +1189,6 @@
      "definitionFit": "Polite behaviour, by the old proverb, is what turns a person into a gentleman."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "making"
     }
@@ -995,7 +1229,6 @@
      "definitionFit": "This is the surname of the narrator-hero of Kidnapped, a Robert Louis Stevenson novel."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1036,7 +1269,6 @@
      "definitionFit": "Slicing this bulb releases a compound that makes the eyes stream."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -1055,9 +1287,51 @@
     "enumeration": "5"
    },
    "solution": "EXILE",
-   "annotationWithheld": {
-    "why": "Eel wriggles round eleven: an anagram of EEL around XI builds the answer, but no clue word defines it (old-style pure-wordplay clue)",
-    "clue": "Eel wriggles round eleven"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 13,
+       "note": "round means surrounding, so one piece goes about another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wriggles",
+         "at": 4,
+         "note": "to wriggle is to twist about, so the letters move into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Eel",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "eleven",
+       "at": 19,
+       "gives": "XI",
+       "note": "XI is eleven in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A slippery fish squirms its way about a cricket or football team.",
+     "walkthrough": "The eleven could be a sports side, but it is the Roman numeral. No part of the clue defines the answer, a banished person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "eleven"
+    }
    }
   },
   {
@@ -1096,7 +1370,6 @@
      "definitionFit": "Brief, concise remarks or utterances are short pieces of speech."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "shortcomings"
@@ -1146,7 +1419,6 @@
      "definitionFit": "Hospitality, hosting and amusing guests, is the business of an inn."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
