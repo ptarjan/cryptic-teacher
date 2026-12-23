@@ -1,12 +1,10 @@
 """CLIPPED_ABOVE: a cached reading of the narrow window keeps its box unless its own words showed it cut (clip)."""
 import json
-import os
-import sys
 
 from PIL import Image
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "tools"))
-import file_archive_org_puzzles as fa  # noqa: E402
+import _path  # puts tools/ on sys.path
+import file_archive_org_puzzles as fa
 
 
 def test_clip_reads_the_wide_window_once(tmp_path, monkeypatch):
