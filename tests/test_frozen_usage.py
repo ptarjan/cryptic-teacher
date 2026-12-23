@@ -18,10 +18,13 @@ WORDS = "zzqplorb"
 
 
 class LiveOnlyPair(unittest.TestCase):
-    def setUp(self):
+    @classmethod
+    def setUpClass(cls):   # once: the live lexicon is 85,000 words, and no test changes it
         pairs, usage = base._attested()
-        self.grown = (pairs | {(WORDS.upper(), "ZZQP"), (WORDS.upper(), "ZZQPLORBY")},
-                      {**usage, WORDS.upper(): {"ZZQP": 9, "ZZQPLORBY": 9}})
+        cls.grown = (pairs | {(WORDS.upper(), "ZZQP"), (WORDS.upper(), "ZZQPLORBY")},
+                     {**usage, WORDS.upper(): {"ZZQP": 9, "ZZQPLORBY": 9}})
+
+    def setUp(self):
         self.saved = base._attested, V._attested, inside._attested
         base._attested = V._attested = inside._attested = lambda: self.grown
         fix_shape_notes._ABBR.clear()
