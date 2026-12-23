@@ -38,6 +38,7 @@ import puzzle_paths
 import reprints
 import series as series_meta
 import shape_queue
+from json_merge import write_atomic
 
 TOOLS = Path(__file__).resolve().parent
 
@@ -365,7 +366,7 @@ def main(argv=None):
                                            original, generator=generator)
         except Exception as e:
             for f, data in kept.items():
-                f.write_bytes(data)
+                write_atomic(f, data)
             print(f"{rid}: {oid} refused, {rid} put back: {e}", file=sys.stderr)
             continue
         if gone := reprints.lost(reprint, fetch_puzzle.read_puzzle_file(puzzle_paths.find(oid))):

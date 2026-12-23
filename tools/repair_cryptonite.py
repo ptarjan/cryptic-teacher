@@ -44,6 +44,7 @@ import sys
 from pathlib import Path
 
 import check_cryptonite as cc
+from json_merge import write_atomic
 import file_cryptonite as fc
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -260,7 +261,7 @@ def run(data_dir, fix=False, only=None):
                 path = ROOT / puzzle["_path"]
                 full = json.loads(path.read_text(encoding="utf-8"))
                 apply_edits(full, edits)
-                path.write_text(dump(full), encoding="utf-8")
+                write_atomic(path, dump(full))
     if fix and ledger:
         old = json.loads(LEDGER.read_text(encoding="utf-8")) if LEDGER.exists() else {}
         old.update(ledger)

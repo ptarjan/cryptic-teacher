@@ -95,6 +95,7 @@ from fetch_puzzle import (read_puzzle_view, enumeration_separators, grade_model_
                           puzzle_path, read_puzzle_file, still_worth_refreshing,
                           write_puzzle_file)
 from groups import entry_id
+from json_merge import write_atomic
 
 INDEX_URL = "https://www.private-eye.co.uk/crossword"
 PUZ_URL = "https://www.private-eye.co.uk/pictures/crossword/download/{num}.puz"
@@ -1089,7 +1090,7 @@ def stamp_date(path, day):
         raise ValueError(f"{path.name}: no top-level date line to write")
     dest = puzzle_paths.file_for(json.loads(text)) if puzzle_paths.in_corpus(path) else path
     dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_text(text)
+    write_atomic(dest, text)
     if dest != path:
         path.unlink()
 

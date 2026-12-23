@@ -56,6 +56,7 @@ import re
 import sys
 from pathlib import Path
 from groups import entry_id, pointer_target
+from json_merge import write_atomic
 
 
 # "7,6" / "4-5" / "9,5,4": each count and the punctuation that follows it. The
@@ -374,8 +375,7 @@ def main(argv=None):
         for line in changes:
             print(f"  {line}")
         if not args.check:
-            path.write_text(json.dumps(record, indent=1, ensure_ascii=False) + "\n",
-                            encoding="utf-8")
+            write_atomic(path, json.dumps(record, indent=1, ensure_ascii=False) + "\n")
     return 1 if (args.check and pending) else 0
 
 

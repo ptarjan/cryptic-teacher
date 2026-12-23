@@ -19,6 +19,7 @@ from collections import Counter
 from pathlib import Path
 
 import validate_definition as V
+from json_merge import write_atomic
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -88,7 +89,7 @@ def main():
         total += n
         nfiles += 1
         if args.write:
-            p.write_text(new, encoding="utf-8")
+            write_atomic(p, new)
             pending.append(f)
             if len(pending) >= args.batch:
                 commit()

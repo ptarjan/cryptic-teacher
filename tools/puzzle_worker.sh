@@ -100,6 +100,14 @@ worker_bag_drop() {   # sidfile id
   rest=$(grep -vxF -- "$2" "$bag")
   if [ -n "$rest" ]; then printf '%s\n' "$rest" >"$bag"; else rm -f "$bag"; fi
 }
+# Copy $1 over $2 by a rename, never by writing into $2: a puzzle file may be one inode with
+# other checkouts' copies (tools/link_tree.py), and is then read-only. The copy is writable.
+worker_put_file() {   # src dest
+  local part; part="$(dirname "$2")/.$(basename "$2").$$.part"
+  cp -p "$1" "$part" && chmod u+w "$part" && mv -f "$part" "$2" && return 0
+  rm -f "$part"
+  return 1
+}
 worker_stale() { [ -n "$(find "$1" -mmin +1440 2>/dev/null)" ]; }
 
 # Copy what an interrupted run left in tree $1 beside its record (sid file $2)
@@ -172,7 +180,7 @@ worker_put_back() {   # id what notefile sidfile
     if git diff --quiet "$(cat "$rec.aside/base")" HEAD -- "${specs[@]}" 2>/dev/null; then
       for m in $(worker_bag_ids "$sidfile"); do restore_puzzle "$m"; done
       while IFS= read -r p; do
-        mkdir -p "$(dirname "$p")" && cp -p "$rec.aside/files/$p" "$p"
+        mkdir -p "$(dirname "$p")" && worker_put_file "$rec.aside/files/$p" "$p"
       done < <(cd "$rec.aside/files" && find . -type f | sed 's|^\./||')
       while IFS= read -r p; do rm -f "$p"; done <"$rec.aside/deleted"
       for m in $(worker_bag_ids "$sidfile"); do python3 tools/own_rows.py graft "$m" "$rec.aside/rows"; done
@@ -992,7 +1000,7 @@ worker_look_reopen() {   # id entry...
     rm -rf "$sran" "$srows"
     return 0
   fi
-  cp "$sran" "$sfile"
+  worker_put_file "$sran" "$sfile"
   [ -d "$srows" ] && { python3 tools/own_rows.py graft "$id" "$srows" || true; }
   rm -rf "$sran" "$srows"
   return 1
@@ -1656,7 +1664,7 @@ _worker_finish() {
         [ "$verdict" != alert ] || alert "$what $id shipped without $dropped, which failed twice, so that puzzle is parked on them: $pending"
       else
         # Put the run's file back as it was, for the discard below to salvage.
-        cp "$vlog.file" "$pfile"
+        worker_put_file "$vlog.file" "$pfile"
         cp "$vlog.first" "$vlog"
         dropped=""
       fi
