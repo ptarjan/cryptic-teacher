@@ -5,7 +5,8 @@ one "<item>/<edition dir>" a line when that edition's folder (and its saved read
 
   - The queue leaves out a unit whose edition or "needs" are not ready: it waits, never tried.
   - In a unit's process (guard) a miss under the copy raises NotCopied instead: the unit defers with no row, the
-    need goes to <ready>.wants, and the copier fetches that file or folder. It answers in <ready>.got: "file",
+    need goes to <ready>.wants, and the copier fetches that file or folder. A missed edition asks for every edition
+    of the unit's item within REACH days too, so the unit waits once for them all. It answers in <ready>.got: "file",
     "dir" (exists, not listed), "listed" (every file of the folder is here) or "gone" (not on the share: from
     then on it reads as absent). A read error there is never answered, so its unit keeps waiting.
   - "Gale crosswords" is beside the share's root and is not copied: a unit that reaches it waits.
@@ -18,6 +19,7 @@ import datetime
 import io
 import json
 import os
+import re
 import sys
 import time
 
@@ -26,8 +28,12 @@ EVERY = 60
 EDITIONS = "archive_org_editions"
 READINGS = "archiveorg-source"
 GALE = "!gale-crosswords"
+#: Days either side of an edition whose editions of its item a unit on it reads: the numbers the neighbouring issues
+#: cite (file_archive_org_puzzles.CITED_NEAR_DAYS, 10) and the issues printing its solutions (HOST_REACH, 11). The
+#: copier brings one a round trip in plan order: unasked, no unit got past its first missing neighbour (12-23).
+REACH = 11
 
-_STATE = {"path": None, "at": 0.0, "ready": set(), "got": {}, "wants": {}, "sig": None}
+_STATE = {"path": None, "at": 0.0, "ready": set(), "got": {}, "wants": {}, "wants_at": 0, "sig": None}
 _KEYS = {}
 #: The NotCopied this unit process raised, if any (check).
 _HIT = [None]
@@ -63,14 +69,28 @@ def refresh(now=None, force=False):
     _STATE.update(path=p, at=now)
     if sig == _STATE["sig"]:
         return
-    got, wants = {}, {}
+    got = {}
     for line in _rows(p + ".got"):
         r = json.loads(line)
         got.setdefault(r["need"], set()).add(r["state"])
-    for line in _rows(p + ".wants"):
+    _STATE.update(sig=sig, ready=set(_rows(p)), got=got, wants={}, wants_at=0)
+    _new_wants()
+
+
+def _new_wants():
+    """Take in the rows appended to <ready>.wants since the last look: a unit that just deferred waits at once, not
+    from the next refresh (12-23: one restarted every second meanwhile). version() stays."""
+    p = _STATE["path"] + ".wants"
+    if _size(p) <= _STATE["wants_at"]:
+        return
+    with io.open(p, "rb") as f:
+        f.seek(_STATE["wants_at"])
+        data = f.read()
+    end = data.rfind(b"\n") + 1
+    for line in data[:end].split(b"\n")[:-1]:
         r = json.loads(line)
-        wants.setdefault(r["unit"], set()).add((r["need"], r["op"]))
-    _STATE.update(sig=sig, ready=set(_rows(p)), got=got, wants=wants)
+        _STATE["wants"].setdefault(r["unit"], set()).add((r["need"], r["op"]))
+    _STATE["wants_at"] += end
 
 
 def version(now=None):
@@ -113,6 +133,11 @@ def waits(unit):
     if not path():
         return False
     refresh()
+    _new_wants()
+    return _waits(unit)
+
+
+def _waits(unit):
     if unit.get("kind") == "fetch" or unit.get("paper") in ("listener", "trove", "nationmag"):
         return True
     ready = _STATE["ready"]
@@ -123,7 +148,11 @@ def waits(unit):
 
 def ready_only(units):
     """`units` without those that wait."""
-    return [u for u in units if not waits(u)] if path() else units
+    if not path():
+        return units
+    refresh()
+    _new_wants()
+    return [u for u in units if not _waits(u)]
 
 
 class NotCopied(BaseException):
@@ -131,9 +160,34 @@ class NotCopied(BaseException):
     here and unit_main may turn it into "that file is not there" and record a verdict. args: (need, op)."""
 
 
+def _near(rel):
+    """The editions ("<item>/<date>") of `rel`'s item dated within REACH days of it and not copied, nearest first."""
+    item, _, name = rel.partition("/")
+    try:
+        day = datetime.date.fromisoformat(name)
+    except ValueError:
+        return []
+    listed, out = {}, []
+    for k in sorted(range(-REACH, REACH + 1), key=abs)[1:]:
+        other = day + datetime.timedelta(days=k)
+        folder = re.sub(r"(?:19|20)\d\d(?=UKEnglish$)", str(other.year), item)
+        if folder not in listed:
+            try:
+                listed[folder] = set(os.listdir(os.path.join(os.environ["CT_DOWNLOADS"], EDITIONS, folder)))
+            except FileNotFoundError:
+                listed[folder] = set()
+        if other.isoformat() in listed[folder] and f"{folder}/{other.isoformat()}" not in _STATE["ready"]:
+            out.append(f"{folder}/{other.isoformat()}")
+    return out
+
+
 def want(unit, need, op="read"):
+    asked = [(need, op)]
+    if _edition_of(need):
+        refresh()
+        asked += [(f"{EDITIONS}/{rel}", "list") for rel in _near(unit.get("rel") or "") if f"{EDITIONS}/{rel}" != need]
     with io.open(path() + ".wants", "a") as f:
-        f.write(json.dumps({"unit": _key(unit), "need": need, "op": op}) + "\n")
+        f.write("".join(json.dumps({"unit": _key(unit), "need": n, "op": o}) + "\n" for n, o in asked))
     _STATE["sig"], _STATE["at"] = None, 0.0
 
 
