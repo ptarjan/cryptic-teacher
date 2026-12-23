@@ -14,10 +14,12 @@ import tempfile
 from pathlib import Path
 from urllib.parse import quote, urlencode
 
+import local_config
+
 API = "https://api.cloudflare.com/client/v4/accounts"
 ROOT = Path(__file__).resolve().parent.parent
 NAMESPACE = "85f9de552ea64b229c113df624fb6ca0"
-SECRET_PY = "/home/household/github/household/tools/secret.py"
+SECRET_PY = local_config.path("household_dir") + "/tools/secret.py"
 # One scoped API token (Workers KV Storage: Edit) kept in the vault. It does
 # not expire hourly like wrangler's OAuth login, so there is nothing to refresh.
 VAULT_ITEM = "cloudflare-crosswords-kv"
