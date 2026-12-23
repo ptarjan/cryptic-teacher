@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -264,9 +265,61 @@
     "enumeration": "5"
    },
    "solution": "ECLAT",
-   "annotationWithheld": {
-    "why": "Clue '22, perhaps, be I removed' gives CELIBATE (22) less B, E, I rearranged to ECLAT, but no word defines ECLAT",
-    "clue": "22, perhaps, be I removed"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 4,
+       "note": "perhaps suggests one possibility among several, so the letters may be arranged another way"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "removed",
+         "at": 18,
+         "note": "removed means taken away, so some letters are dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "22",
+         "at": 0,
+         "gives": "CELIBATE",
+         "note": "the answer to 22 across, which means unmarried"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "I",
+           "at": 16,
+           "note": "this single letter is to be dropped as well"
+          },
+          {
+           "words": "be",
+           "at": 13,
+           "note": "these two letters are to be dropped"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker of a grand old-fashioned phrase imagines being taken away.",
+     "walkthrough": "The number points to another clue's answer. No word here defines this answer, which means brilliant display or success."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "be"
+    }
    }
   },
   {
@@ -641,10 +694,32 @@
     "enumeration": "9"
    },
    "solution": "EPHEMERAL",
-   "annotationWithheld": {
-    "why": "'A mere help of brief significance': the anagram of 'A mere help' has no indicator, since 'of brief significance' is needed whole as the definition",
-    "clue": "A mere help of brief significance",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of brief significance",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "A mere help",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A minor bit of assistance does not matter for long.",
+     "walkthrough": "The first three words sound like a modest description of assistance, but they serve only as letters.",
+     "definitionFit": "Something that matters only for a moment soon passes and is forgotten."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "help"
+    }
    }
   },
   {
@@ -660,9 +735,56 @@
     "enumeration": "8"
    },
    "solution": "PILOTAGE",
-   "annotationWithheld": {
-    "why": "Clue 'I get a great deal in a page' gives I + LOT inside PAGE, but no word defines PILOTAGE",
-    "clue": "I get a great deal in a page"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in puts what goes before it within what comes after"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a page",
+       "at": 22,
+       "gives": "PAGE",
+       "note": "a page is used here as the plain word for one side of a leaf"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "get",
+         "at": 2,
+         "note": "to get something is to acquire it, so one piece has the next attached to it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I",
+         "at": 0
+        },
+        {
+         "words": "a great deal",
+         "at": 6,
+         "gives": "LOT",
+         "note": "a lot means a large amount"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reader or writer finds that a single sheet holds plenty.",
+     "walkthrough": "Every word is wordplay and none is a definition; the answer is the work of guiding ships."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "deal"
+    }
    }
   },
   {
@@ -678,9 +800,41 @@
     "enumeration": "8"
    },
    "solution": "TEACAKES",
-   "annotationWithheld": {
-    "why": "Clue 'The beverage, it seems, coagulates' gives TEA + CAKES, but no word defines TEACAKES",
-    "clue": "The beverage, it seems, coagulates"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "it seems",
+       "at": 14,
+       "note": "it seems says that the pieces, put side by side, appear to make this statement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The beverage",
+       "at": 0,
+       "gives": "TEA",
+       "note": "tea is a common hot drink"
+      },
+      {
+       "words": "coagulates",
+       "at": 24,
+       "gives": "CAKES",
+       "note": "to cake is to set into a solid mass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's drink has gone unpleasantly solid in the cup.",
+     "walkthrough": "The clue has no definition, only a sentence the answer appears to state when it is split in two; the answer is a British currant bun, eaten toasted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "coagulates"
+    }
    }
   },
   {
@@ -740,9 +894,33 @@
     ]
    },
    "solution": "STARTURN",
-   "annotationWithheld": {
-    "why": "Clue 'Set going the maker of the drink in 16' gives START + URN, but no word defines STARTURN",
-    "clue": "Set going the maker of the drink in 16"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Set going",
+       "at": 0,
+       "gives": "START",
+       "note": "to set something going is to start it"
+      },
+      {
+       "words": "the maker of the drink in 16",
+       "at": 10,
+       "gives": "URN",
+       "note": "16 down contains a hot drink, and a large metal vessel for making it is an urn"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody switches on whoever or whatever prepares the drinks.",
+     "walkthrough": "The 'maker' is a vessel, not a person. No word defines the answer, which is the leading performer or act in a show."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "maker"
+    }
    }
   },
   {
@@ -987,13 +1165,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Study' what's bound to win",
+    "text": "Study what's bound to win",
     "enumeration": "7"
    },
    "solution": "CONCERT",
-   "annotationWithheld": {
-    "why": "Clue 'Study' what's bound to win' gives CON + CERT, but no word defines CONCERT",
-    "clue": "Study' what's bound to win"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Study",
+       "at": 0,
+       "gives": "CON",
+       "note": "to con is an old word for studying or learning by heart"
+      },
+      {
+       "words": "what's bound to win",
+       "at": 6,
+       "gives": "CERT",
+       "note": "a cert is British betting slang for a horse that is sure to win"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A punter is told to look closely at the certain winner.",
+     "walkthrough": "Both pieces are verbs or slang a modern solver may not know. No word defines the answer, a musical performance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bound"
+    }
    }
   },
   {

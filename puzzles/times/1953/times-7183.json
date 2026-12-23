@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -477,7 +478,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Le Sage's gas' bill",
+    "text": "Le Sage's gas bill",
     "enumeration": "3,4",
     "separators": [
      {
@@ -487,10 +488,33 @@
     ]
    },
    "solution": "GILBLAS",
-   "annotationWithheld": {
-    "why": "Le Sage's gas' bill: GIL BLAS is an anagram of 'gas bill' with no anagram indicator in the clue as held, so the parse needs an unsignalled operation",
-    "clue": "Le Sage's gas' bill",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Le Sage's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "gas bill",
+       "at": 10,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A French writer has received a demand for payment from the gas company.",
+     "walkthrough": "Alain-René Le Sage was a French novelist, and his possessive points to his best-known book.",
+     "definitionFit": "The French author's picaresque novel, published from 1715, bears this title."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "bill"
+    }
    }
   },
   {
@@ -650,8 +674,9 @@
    },
    "solution": "ANON",
    "annotationWithheld": {
-    "why": "See. 7: ANON's clue only points to 7 down, which uses ANON as wordplay rather than defining it, so no definition or wordplay for ANON is held",
-    "clue": "See. 7"
+    "why": "The page prints only 'See 7 (4)': a bare cross-reference to 7 down, whose own clue ('Feminine 14? We know her name') points back here. No clue word defines ANON, gives its letters or signals an operation, so there is no wordplay to write.",
+    "clue": "See. 7",
+    "answer": "ANON"
    }
   },
   {
@@ -1019,9 +1044,31 @@
     "enumeration": "9"
    },
    "solution": "ENTREMETS",
-   "annotationWithheld": {
-    "why": "Ten metres (anag.): ENTREMETS is the anagram of 'Ten metres' but the clue as held has no definition, so it cannot be annotated with a def",
-    "clue": "Ten metres (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "anag. is short for anagram, the plain instruction to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ten metres",
+       "at": 0,
+       "note": "these two words supply all the letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue gives only letters and an instruction; the answer is a word for side dishes, or a dish between courses."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1220,9 +1267,51 @@
     "enumeration": "7"
    },
    "solution": "INSPECT",
-   "annotationWithheld": {
-    "why": "A short-term speculation in problematical tin: SPEC inside an anagram of TIN gives INSPECT, but every word goes to the wordplay and no definition is held",
-    "clue": "A short-term speculation in problematical tin"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "in puts one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "problematical",
+         "at": 28,
+         "note": "something problematical is unsettled and doubtful, so the letters it goes with are disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tin",
+         "at": 42
+        }
+       ]
+      },
+      {
+       "words": "A short-term speculation",
+       "at": 0,
+       "gives": "SPEC",
+       "note": "spec is a shortened term for speculation, as in 'on spec'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An investor takes a quick gamble on a troublesome metal.",
+     "walkthrough": "'Short-term' is no comment on time: it asks for a shortened form of the word 'speculation'. No word defines the answer, which means examine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "short-term"
+    }
    }
   },
   {
