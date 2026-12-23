@@ -20,6 +20,9 @@
 # uncompressed copy of every page (~3GB) before unpacking it: the restores of
 # several caches at once are bound by the runner's disk writes. tar reads
 # either form by itself, so a store packed uncompressed still unpacks.
+#
+# The shims may also be a plain tar of four zstd-compressed ones (shims-part-0.tar.zst ...), unpacked side by side:
+# ~115,000 small files are one core's work to write, 11.3 s on a busy runner against 8 for the four (lab 51267173112).
 set -euo pipefail
 cd "${CACHE_TAR_ROOT:-$(dirname "$0")/..}"  # CACHE_TAR_ROOT: tests/test_cache_tar.sh
 case "${1:-}" in
@@ -51,7 +54,21 @@ case "${1:-}" in
       echo "cache_tar: no $2 (a cold cache)"; exit 0
     fi
     # CT_SHIMS_JS_ONLY: without the shims' gzipped copies, which only the deploy ships (half the files).
-    n=$(tar -xvf "$2" ${CT_SHIMS_JS_ONLY:+--exclude='*.js.gz'} | wc -l)
+    out() { tar -xvf "$@" ${CT_SHIMS_JS_ONLY:+--exclude='*.js.gz'} | wc -l; }
+    if [ "$(head -c 11 "$2" | tr -d '\0')" = shims-part- ]; then
+      counts=$(mktemp -d) running=()
+      for part in $(tar -tf "$2"); do
+        { tar -xOf "$2" "$part" | out - --zstd > "$counts/$part"; } &
+        running+=($!)
+      done
+      failed=0
+      for one in "${running[@]}"; do wait "$one" || failed=1; done
+      n=$(cat "$counts"/* | awk '{ n += $1 } END { print n + 0 }')
+      rm -rf "$counts"
+      [ "$failed" = 0 ] || { echo "cache_tar: a part of $2 did not unpack" >&2; exit 1; }
+    else
+      n=$(out "$2")
+    fi
     rm -f "$2"   # not shipped, and ~200MB of disk
     echo "cache_tar: $n file(s) from $2"
     ;;
