@@ -1,85 +1,127 @@
 #!/usr/bin/env python3
-# A commit made from a stale tree is refused; ordinary edits, deletions and reverts are not.
+# A push that puts files back to an older version is refused; ordinary pushes are not.
 #
 #     python3 tests/test_clobber_guard.py
 #
-# Rebuilds 2026-10-16's 456d5a0397 in a scratch repo: history of 10 files grows
-# over four commits, then a commit whose parent is current carries the OLD files
-# plus one real edit. tools/clobber_guard.py must refuse it, name the old commit,
-# and pass a normal edit, a small deletion, a "Revert" and CLOBBER_OK=1.
+# Rebuilds b5f290e9f9e (2026-12-23) in a scratch clone: a tree behind master does
+# `git reset --soft origin/master` and commits its old index. tools/push_checked.sh
+# and tools/push_puzzle_commit.sh must push nothing, and the recovery commands in
+# the refusal must publish the real change alone. Then the legitimate pushes: a
+# redo of one puzzle, ledgers and .blog pages going back, `git revert`, CLOBBER_OK.
 import os
+import re
+import shutil
 import subprocess
 import sys
 import tempfile
 
-HERE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")
-sys.path.insert(0, HERE)
-import clobber_guard as G
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 fails = 0
-def check(name, ok):
+def check(name, ok, said=""):
     global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
+    print(("  ok: " if ok else "  FAIL: ") + name + ("" if ok or not said else "\n" + said))
     fails += not ok
 
-repo = tempfile.mkdtemp()
-os.chdir(repo)
-env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t")
-os.environ.update(env)
-os.environ.pop("CLOBBER_OK", None)
+tmp = tempfile.mkdtemp()
+os.environ.update(GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t",
+                  GIT_COMMITTER_EMAIL="t@t", PUSH_NOW="1", PUSH_BATCH_FLUSHER="0")
+for name in ("CLOBBER_OK", "GITHUB_ACTIONS", "CI_WAIT"):
+    os.environ.pop(name, None)
+
+def run(*a, **env):
+    return subprocess.run(a, capture_output=True, text=True, env=dict(os.environ, **env))
 
 def git(*a):
-    return subprocess.run(["git", *a], capture_output=True, text=True, check=True).stdout.strip()
+    r = run("git", *a)
+    if r.returncode:
+        sys.exit(f"git {' '.join(a)}: {r.stderr}")
+    return r.stdout.strip()
 
 def commit(msg, files, drop=()):
     for name, text in files.items():
-        os.makedirs(os.path.dirname(name) or ".", exist_ok=True)
+        os.makedirs(os.path.dirname(name), exist_ok=True)
         open(name, "w").write(text)
     for name in drop:
         os.remove(name)
-    git("add", "-A")
+    git("add", "-A", "puzzles", "code", "tools/data")
     git("commit", "-q", "-m", msg)
     return git("rev-parse", "HEAD")
 
-git("init", "-q", "-b", "master")
-commit("seed", {f"puzzles/p{i}.json": "v0\n" for i in range(10)} | {"tools/a.py": "a0\nb0\n", "tools/b.py": "x\n"})
-old = commit("files filed", {f"puzzles/p{i}.json": "v1\n" for i in range(10)})
-commit("burn edit", {"tools/a.py": "a0\nb1\n"})
-commit("more filed", {f"puzzles/q{i}.json": "q\n" for i in range(6)})
-head = git("rev-parse", "HEAD")
+def published():
+    git("fetch", "-q", "origin", "master")
+    return git("rev-parse", "origin/master")
 
-# The stale commit: the seed's files (old tree), one real edit, parent = head.
-os.environ["GIT_INDEX_FILE"] = os.path.join(repo, "stale-index")
-git("read-tree", git("rev-parse", "master~3"))
-blob = subprocess.run(["git", "hash-object", "-w", "--stdin"], input="x\nocr\n", capture_output=True,
-                      text=True, check=True).stdout.strip()
-git("update-index", "--cacheinfo", f"100644,{blob},tools/b.py")
-tree = git("write-tree")
-del os.environ["GIT_INDEX_FILE"]
-stale = git("commit-tree", tree, "-p", head, "-m", "OCR change")
-check("a stale-tree commit is refused", G.check(stale) is not None)
-check("it names the older commit it rolled back to", G.check(stale) is not None and git("rev-parse", "--short", "master~3") in G.check(stale))
+def push(msg=None, **env):
+    return run("tools/push_checked.sh", *(["-m", msg] if msg else []), **env)
 
-# The same real edit made on the current tree is fine.
-fine = commit("OCR change", {"tools/b.py": "x\nocr\n"})
-check("the same edit on the current tree passes", G.check(fine) is None)
-many = commit("File six", {f"puzzles/r{i}.json": "r\n" for i in range(6)})
-check("a commit adding files passes", G.check(many) is None)
-gone = commit("Drop two", {}, drop=["puzzles/r0.json", "puzzles/r1.json"])
-check("a small deletion passes", G.check(gone) is None)
-check("five puzzles deleted outright pass (nothing older to roll back to)",
-      G.check(commit("Drop q", {}, drop=[f"puzzles/q{i}.json" for i in range(5)])) is None)
+def passes(name, r):
+    check(name, r.returncode == 0 and published() == git("rev-parse", "HEAD"), r.stderr)
 
-# Rolling back on purpose.
-rev = git("commit-tree", git("rev-parse", stale + "^{tree}"), "-p", git("rev-parse", "HEAD"), "-m", "Revert the burn's filing")
-check("a Revert subject passes", G.check(rev) is None)
-os.environ["CLOBBER_OK"] = "1"
-check("CLOBBER_OK=1 passes", G.check(stale) is None)
-os.environ.pop("CLOBBER_OK")
+git("init", "-q", "--bare", f"{tmp}/origin.git")
+git("--git-dir", f"{tmp}/origin.git", "symbolic-ref", "HEAD", "refs/heads/master")
+git("clone", "-q", f"{tmp}/origin.git", f"{tmp}/work")
+os.chdir(f"{tmp}/work")
+git("symbolic-ref", "HEAD", "refs/heads/master")
+os.makedirs("tools")
+for tool in ("push_checked.sh", "push_puzzle_commit.sh", "clobber_guard.py", "yield_cpu.sh"):
+    shutil.copy(f"{ROOT}/tools/{tool}", "tools/")
+commit("seed", {"code/a.py": "a0\n", "code/own.py": "1\n2\n3\n4\n5\n",
+                "puzzles/p0.json": "clues\n", "puzzles/p1.json": "clues\n",
+                "puzzles/p0.blog": "old page\n", "tools/data/ledger.json": "[]\n"})
+git("push", "-q", "origin", "HEAD:master")
+base = git("rev-parse", "HEAD")
 
-# Via the command line.
-r = subprocess.run([sys.executable, os.path.join(HERE, "clobber_guard.py"), stale], capture_output=True, text=True)
-check("the command exits 4 and says why", r.returncode == 4 and "stale tree" in r.stderr)
-r = subprocess.run([sys.executable, os.path.join(HERE, "clobber_guard.py"), fine], capture_output=True, text=True)
-check("the command exits 0 on a good commit", r.returncode == 0)
+# Master moves on: code, two annotations, a new puzzle.
+commit("fix a", {"code/a.py": "a1\n"})
+commit("Annotate 2 puzzles", {"puzzles/p0.json": "annotated\n", "puzzles/p1.json": "annotated\n",
+                              "puzzles/p0.blog": "new page\n", "tools/data/ledger.json": "[1]\n"})
+commit("File p9", {"puzzles/p9.json": "clues\n"})
+git("push", "-q", "origin", "HEAD:master")
+tip = git("rev-parse", "HEAD")
+
+# A tree still at `base` edits its own file, then reset --soft onto the new master.
+git("checkout", "-q", "-B", "stale", base)
+open("code/own.py", "w").write("1\n2\nmine\n4\n5\n")
+git("add", "code/own.py")
+git("reset", "-q", "--soft", "origin/master")
+
+r = push("my small change")
+check("push_checked.sh refuses the stale commit", r.returncode == 4 and r.stdout.startswith("FAILED"), r.stderr)
+check("nothing reached origin", published() == tip)
+check("it names the files and the commit undone", "code/a.py" in r.stderr and "puzzles/p9.json" in r.stderr
+      and "fix a" in r.stderr, r.stderr)
+check("ledgers and .blog pages are not counted", "ledger" not in r.stderr and ".blog" not in r.stderr, r.stderr)
+
+p = run("tools/push_puzzle_commit.sh", git("rev-parse", "HEAD"))
+check("push_puzzle_commit.sh refuses it too", p.returncode == 4, p.stderr)
+check("nothing reached origin, nor the batch",
+      published() == tip and run("git", "rev-parse", "-q", "--verify", "refs/push-batch/tip").returncode != 0)
+
+# The recovery, as printed.
+steps = re.findall(r"^    ((?:git |mine=)[^#\n]*)", r.stderr, re.M)
+done = run("bash", "-ec", "\n".join(steps))
+check("the printed recovery runs", done.returncode == 0 and len(steps) == 6, done.stderr + str(steps))
+passes("and the recovered commit pushes", push())
+check("with the real change alone", git("diff", "--name-only", tip, "HEAD") == "code/own.py")
+
+# Legitimate pushes.
+commit("Redo p0", {"puzzles/p0.json": "clues\n"})
+passes("one puzzle back to its bare clues passes", push())
+commit("Ledger and page as before", {"tools/data/ledger.json": "[]\n", "puzzles/p0.blog": "old page\n"})
+passes("a ledger and a cached page going back pass", push())
+commit("a change", {"code/a.py": "a2\n"})
+passes("an ordinary edit passes", push())
+git("revert", "--no-edit", "HEAD")
+passes("git revert passes", push())
+commit("a2 again", {"code/a.py": "a2\n"})
+r = push()
+check("an unannounced roll-forward to old bytes is refused", r.returncode == 4, r.stderr)
+passes("CLOBBER_OK=1 lets it through", push(CLOBBER_OK="1"))
+commit("Two puzzles at once", {"puzzles/p1.json": "clues\n"}, drop=["puzzles/p9.json"])
+r = push()
+check("two puzzles put back are refused (one of them a filed one deleted)", r.returncode == 4, r.stderr)
+git("commit", "-q", "--amend", "-m", "Restore two puzzles")
+passes("a subject starting Restore passes", push())
+
 sys.exit(1 if fails else 0)
