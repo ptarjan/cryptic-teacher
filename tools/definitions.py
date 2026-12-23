@@ -725,6 +725,7 @@ def set_clue_text(holder, text, label=""):
     is placed again when the puzzle is written (place_puzzle), which refuses one the new text lost.
 
     The text is stored in the house dash and ellipsis spelling (dashes.normal), whatever the caller read."""
+    import annotation
     import dashes  # lazy: dashes imports enumeration, which this module's users import
     text = dashes.normal(text)
     clue = holder["clue"]
@@ -735,10 +736,12 @@ def set_clue_text(holder, text, label=""):
     placed = None
     carried = []
     try:
-        if (isinstance(ann, dict) and isinstance(ann.get("definitions"), list) and not holder.get("definitionSource")
+        if whole := bool(isinstance(ann, dict) and annotation.whole_source(holder)):
+            pass    # none of its annotation quotes this text: the whole clue is printed at another number
+        elif (isinstance(ann, dict) and isinstance(ann.get("definitions"), list) and not holder.get("definitionSource")
                 and all(isinstance(d, dict) for d in ann["definitions"]) and text.strip()):
             placed = place(ann["definitions"], text)
-        if isinstance(ann, dict) and text.strip():
+        if isinstance(ann, dict) and not whole and text.strip():
             carried = _carried(ann, old, text)
     except ValueError as err:
         raise ValueError(f"{label or 'clue'}: new clue text {text!r} breaks its annotation: {err}") from None
@@ -756,7 +759,8 @@ def set_clue_text(holder, text, label=""):
         ann["definitions"] = placed
     for s, at in carried:
         s["at"] = at
-    drop_unheld_misdirected_word(ann, text)
+    if not whole:
+        drop_unheld_misdirected_word(ann, text)
     return True
 
 
@@ -846,12 +850,18 @@ def carry_changed_texts(old, puzzle):
     (set_clue_text on a copy of the old entry), so a writer that changes the text and keeps
     the annotation (a reread adding " — ") does not leave the wordplay's offsets on the
     old text. An entry whose spans cannot be carried is left as it is. Itself when nothing
-    changes, else a copy."""
+    changes, else a copy. An entry whose whole clue is printed at another number (annotation.as_read) is
+    carried by that clue's text, whose words its annotation quotes."""
+    import annotation
     import copy
+    ids = ({entry_id(e) for e in (old or {}).get("entries") or ()}, {entry_id(e) for e in puzzle.get("entries") or ()})
     was = {entry_id(e): e for e in (old or {}).get("entries") or ()}
     out = None
     for i, e in enumerate(puzzle.get("entries") or ()):
         h = was.get(entry_id(e))
+        if h is not None and (sid := annotation.whole_source(e)) and sid == annotation.whole_source(h) \
+                and all(sid in held for held in ids):
+            e, h = annotation.as_read(e, puzzle), annotation.as_read(h, old)
         text = (e.get("clue") or {}).get("text")
         if (h is None or not isinstance(e.get("annotation"), dict) or not isinstance(text, str)
                 or e["annotation"] != h.get("annotation") or text == (h.get("clue") or {}).get("text")):

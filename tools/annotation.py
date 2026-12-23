@@ -83,6 +83,40 @@ def wordplay_letters(ann, entry):
     return _letters(ann.get("answer") or (entry or {}).get("solution"))
 
 
+def whole_source(entry, ann=None):
+    """The id of the entry at whose number `entry`'s whole clue is printed: the `wordplaySource` and the
+    `definitionSource` when both name the same entry (a preamble that says clues are wrongly numbered,
+    Listener 1591), else None. `ann`, an annotation not yet on the entry, may still carry the two fields."""
+    held = {**(entry or {}), **{k: ann[k] for k in ("wordplaySource", "definitionSource")
+                                if isinstance(ann, dict) and k in ann}}
+    sid = held.get("wordplaySource")
+    return sid if sid and sid == held.get("definitionSource") else None
+
+
+def as_read(entry, puzzle, ann=None):
+    """`entry` with the clue it is solved from: when its whole clue is printed at another entry's number
+    (whole_source), a copy holding that entry's printed `clue` and neither source field, so whoever reads the
+    clue against the annotation reads an ordinary entry; else `entry` itself. The stored clue stays as printed.
+    Raises wordplay.WordplayError for a source the puzzle does not hold."""
+    sid = whole_source(entry, ann)
+    if not sid:
+        return entry
+    src = source_entry({"wordplaySource": sid}, puzzle)
+    out = {k: v for k, v in entry.items() if k not in ("wordplaySource", "definitionSource")}
+    out["clue"] = src.get("clue") or {}
+    return out
+
+
+def puzzle_as_read(puzzle):
+    """`puzzle` with every entry as_read; itself when no whole clue is printed elsewhere. An entry whose source
+    the puzzle does not hold is left, for the check that names it (preamble_grants.clue_source_problems)."""
+    entries = puzzle.get("entries") or []
+    if not any(whole_source(e) for e in entries):
+        return puzzle
+    ids = {entry_id(e) for e in entries}
+    return {**puzzle, "entries": [as_read(e, puzzle) if whole_source(e) in ids else e for e in entries]}
+
+
 def source_entry(entry, puzzle):
     """The entry whose printed clue holds `entry`'s wordplay (its `wordplaySource`: a
     preamble that swaps the wordplay between clues), or None when it builds from its own.
@@ -106,6 +140,8 @@ def wordplay_clue(entry, puzzle):
     src = source_entry(entry, puzzle)
     if src is None:
         return own, []
+    if whole_source(entry):    # the whole clue is this entry's: its annotation marks the definition, not the source's
+        return (src.get("clue") or {}).get("text") or "", []
     ann = src.get("annotation") if isinstance(src.get("annotation"), dict) else {}
     keep = [(d["at"], d["text"]) for d in ann.get("definitions") or []
             if isinstance(d, dict) and isinstance(d.get("at"), int) and isinstance(d.get("text"), str)]
@@ -149,7 +185,7 @@ def held_definitions(entry, puzzle):
     me = entry_id(entry or {})
     out = []
     for e in (puzzle or {}).get("entries") or []:
-        if e.get("definitionSource") != me or entry_id(e) == me:
+        if e.get("definitionSource") != me or entry_id(e) == me or whole_source(e):
             continue
         ann = e.get("annotation") if isinstance(e.get("annotation"), dict) else {}
         out += [(d["at"], d["text"]) for d in ann.get("definitions") or []
@@ -1066,6 +1102,7 @@ def view(ann, entry, puzzle=None):
     import wordplay
     if "seeClue" in ann:
         return see_clue_view(ann, entry, puzzle)
+    entry = as_read(entry, puzzle)    # a whole clue printed at another number is read as this entry's own
     clue = ((entry or {}).get("clue") or {}).get("text") or ""
     # A wordplay quotes the clue `wordplaySource` names, its definition this entry's own.
     wclue, kept = wordplay_clue(entry, puzzle)
@@ -1580,7 +1617,6 @@ def from_model(m, entry, puzzle=None):
                     "type, link words, indicators' `for`, blocks and assembly are worked out from `wp`")
         raise wordplay.WordplayError(f"unknown key{'s' if len(unknown) > 1 else ''} "
                                      f"{', '.join(unknown)}{hint}")
-    clue = ((entry or {}).get("clue") or {}).get("text") or ""
     entry = dict(entry or {})
     if isinstance(m.get("alteration"), dict):
         entry["alteration"] = m["alteration"]
@@ -1594,9 +1630,12 @@ def from_model(m, entry, puzzle=None):
     elif "definitionSource" in m:
         raise wordplay.WordplayError("`definitionSource` is the id of the entry whose printed clue holds "
                                      "this clue's definition (\"14-across\"), a string")
+    entry = as_read(entry, puzzle)    # both sources one entry: the whole clue is printed there
+    clue = ((entry or {}).get("clue") or {}).get("text") or ""
     if entry.get("definitionSource") and entry.get("wordplaySource"):
         raise wordplay.WordplayError("an entry with a `definitionSource` builds its wordplay from its own clue: "
-                                     "leave out `wordplaySource`")
+                                     "leave out `wordplaySource` (or, where the preamble says clues are wrongly "
+                                     "numbered, name in both the one entry whose number the whole clue is printed at)")
     wclue, kept = wordplay_clue(entry, puzzle)
     dclue = definition_clue(entry, puzzle)
     held_here = held_definitions(entry, puzzle) if puzzle else []
@@ -1748,9 +1787,10 @@ def refuse_bare_repeated_indicator(ann, entry, puzzle=None):
     the copy (`<in#1>`, `<in#2>`); either answer passes, nothing is moved for it."""
     import indicator_doubt
     import wordplay
+    entry = as_read(entry, puzzle, ann)
     if not isinstance(ann, dict) or not ann.get("wordplay") or entry.get("wordplaySource"):
         return
-    entry = {**entry, **{k: ann[k] for k in ("definitionSource",) if k in ann}}    # a fresh annotation still carries it
+    entry = {**entry, **{k: ann[k] for k in ("definitionSource",) if k in ann and not whole_source(ann)}}    # a fresh annotation still carries it
     wclue = wordplay_clue(entry, puzzle)[0]
     taken = [(d["at"], d["at"] + len(d["text"])) for d in ann.get("definitions") or []
              if "at" in d and not entry.get("definitionSource")] + [(at, at + len(t)) for at, t in held_definitions(entry, puzzle)]

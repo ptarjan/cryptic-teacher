@@ -686,7 +686,8 @@ const { BACKLOG, CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, a
       }
       // The definition may legitimately be interrupted — an &lit's indicator sits
       // inside it — so what is required of it is that none of it goes unmarked.
-      const d0 = (ann.definitions || [])[0];
+      // One printed in another clue (definitionSource) has its `at` there, and nothing of it to light here.
+      const d0 = e.definitionSource ? null : (ann.definitions || [])[0];
       const def = d0 && d0.text;
       const defAt = d0 ? cpToIdx(clueText(e), d0.at) : -1;
       assert(!d0 || clueText(e).slice(defAt, defAt + def.length) === def,

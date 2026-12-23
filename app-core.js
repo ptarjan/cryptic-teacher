@@ -1396,6 +1396,11 @@
     if (ann && h.alteration) ann = { ...ann, alteration: h.alteration, entered: h.solution };
     // A preamble that swaps wordplay between clues: the wordplay is quoted from another entry's clue.
     const src = ann && h.wordplaySource ? byId[h.wordplaySource] : null;
+    // Both sources one entry: the whole clue is printed there (a preamble that says clues are wrongly numbered).
+    if (src && h.definitionSource === h.wordplaySource) {
+      const text = (src.clue && src.clue.text) || "";
+      return { ...ann, wordplaySource: h.wordplaySource, wordplayClue: text, definitionSource: h.definitionSource, definitionClue: text };
+    }
     if (src) return { ...ann, wordplaySource: h.wordplaySource, wordplayClue: (src.clue && src.clue.text) || "" };
     // The mirror: a preamble that prints this clue's definition in another clue (`definitionSource`), the wordplay
     // staying in its own: the definitions' words (and their `at`) are that clue's.

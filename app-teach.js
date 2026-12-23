@@ -1094,13 +1094,17 @@
     // A preamble that swaps wordplay between clues: the wordplay's words (and their `at`) are the
     // source clue's, whose own definition belongs to another answer.
     const wclue = ann.wordplayClue != null ? ann.wordplayClue : clue;
-    const srcNote = ann.wordplaySource
+    // Both name one entry: the whole clue is printed at that number, by a preamble that says clues are wrongly numbered.
+    const wholeAt = ann.wordplaySource && ann.wordplaySource === ann.definitionSource
+      ? ann.wordplaySource.replace("-across", "A").replace("-down", "D") : "";
+    const wholeNote = (cls) => `<p class="${cls}">The clue for this answer is printed at ${esc(wholeAt)}: “${escClue(ann.wordplayClue || "")}” (the preamble says some clues are wrongly numbered).</p>`;
+    const srcNote = wholeAt ? wholeNote("wp-source") : ann.wordplaySource
       ? `<p class="wp-source">The wordplay for this answer is printed in the clue of ${esc(ann.wordplaySource.replace("-across", "A").replace("-down", "D"))}: “${escClue(ann.wordplayClue || "")}” (the preamble swaps wordplay between clues).</p>`
       : "";
     const steps = [];
     // The mirror: the definition is printed in another entry's clue (the preamble puts it there), this clue's own
     // words being the wordplay.
-    const defNote = ann.definitionSource
+    const defNote = wholeAt ? wholeNote("def-source") : ann.definitionSource
       ? `<p class="def-source">The definition for this answer is printed in the clue of ${esc(ann.definitionSource.replace("-across", "A").replace("-down", "D"))}: “${escClue(ann.definitionClue || "")}” (the preamble puts a definition in another clue).</p>`
       : "";
 
@@ -1154,8 +1158,10 @@
       steps.push({
         key: "definition",
         label: LABELS.definition,
-        html: defNote + `<p>The definition is <mark class="def">${escClue(defs[0].text)}</mark>, in that clue; the words of
-          this clue are the wordplay.</p>`
+        html: defNote + (wholeAt
+          ? `<p>${defs.length > 1 ? "The definitions are" : "The definition is"} ${defs.map((d) => `<mark class="def">${escClue(d.text)}</mark>`).join(" and ")}, in that clue. The words printed at this number clue another answer.</p>`
+          : `<p>The definition is <mark class="def">${escClue(defs[0].text)}</mark>, in that clue; the words of
+          this clue are the wordplay.</p>`)
       });
     } else if (ann.definedByPreamble) {
       // Nothing in the clue to point at, so the rung tells rather than asks.

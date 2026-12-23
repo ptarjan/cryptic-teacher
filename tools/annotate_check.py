@@ -357,9 +357,11 @@ def view_line(e, leaders, model=()):
         solution += f" ({e['solutionConfidence']})"
     if e.get("alteration"):
         solution += f" (alteration from {e['alteration']['from']})"
-    if e.get("wordplaySource"):
+    if annotation.whole_source(e):
+        solution += f" (whole clue printed at {e['wordplaySource']})"
+    elif e.get("wordplaySource"):
         solution += f" (wordplay in the clue of {e['wordplaySource']})"
-    if e.get("definitionSource"):
+    if e.get("definitionSource") and not annotation.whole_source(e):
         solution += f" (definition in the clue of {e['definitionSource']})"
     return f"{eid} | {group} | {solution} | {words}"
 
@@ -458,6 +460,7 @@ def keep_words(puzzle, only):
     for e in puzzle["entries"]:
         eid = entry_id(e)
         if eid in only and e.get("annotation"):
+            e = annotation.as_read(e, puzzle)
             words = validate_annotations.redo_keep_words(e["annotation"], (e.get("clue") or {}).get("text"))
             if words:
                 out[eid] = " ".join(words)
@@ -915,6 +918,20 @@ def corrected_puzzle(path, ann, data=DATA):
         else:
             clue["text"] = clue_to_mend(clue_rows.get(f"{puzzle.get('id')}/{eid}"), clue.get("text") or "")
     return puzzle
+
+
+def read_by_id(entries, ann):
+    """{entry id: the entry as `ann`'s clue is read against it} (annotation.as_read): one whose whole clue is
+    printed at another number (`wordplaySource` and `definitionSource` naming one entry) holds that clue.
+    The mends measure a hint against these; a source the puzzle lacks is left for the apply to name."""
+    out = {}
+    for e in entries:
+        a = ann.get(entry_id(e)) if isinstance(ann, dict) else None
+        try:
+            out[entry_id(e)] = annotation.as_read(e, {"entries": entries}, a)
+        except wordplay.WordplayError:
+            out[entry_id(e)] = e
+    return out
 
 
 def mend_misprinted_clues(path, pending, data=DATA):
@@ -1477,7 +1494,9 @@ def seen_as(a, entry, entries):
     """The model-shape clue `a` as the checks read it: translated
     (apply_annotations.normalize) and viewed (annotation.view)."""
     stored = normalize(a, entry, entries)
-    here = {**entry, **{k: stored[k] for k in ("alteration", "wordplaySource", "definitionSource") if k in stored}}
+    entry = annotation.as_read(entry, {"entries": entries}, stored)
+    here = {**entry, **{k: stored[k] for k in ("alteration", "wordplaySource", "definitionSource") if k in stored
+                          and not (k != "alteration" and annotation.whole_source(stored))}}
     return annotation.view(stored, here, {"entries": entries})
 
 
@@ -1563,7 +1582,7 @@ def mend_wp_syntax(path, pending):
         entries = corrected_puzzle(path, ann)["entries"]
     except (ValueError, OSError, KeyError):
         return []
-    clues = {entry_id(e): (e.get("clue") or {}).get("text") for e in entries}
+    clues = {i: (e.get("clue") or {}).get("text") for i, e in read_by_id(entries, ann).items()}
     changed = []
     for eid, a in (ann.items() if isinstance(ann, dict) else ()):
         wp = a.get("wp") if isinstance(a, dict) else None
@@ -1597,7 +1616,7 @@ def mend_model_shapes(path, pending):
         entries = corrected_puzzle(path, ann)["entries"]
     except (ValueError, OSError, KeyError):
         return {}
-    by_id = {entry_id(e): e for e in entries}
+    by_id = read_by_id(entries, ann)
     changed = {}
     for eid, a in (ann.items() if isinstance(ann, dict) else ()):
         e = by_id.get(eid) or {}
@@ -1637,7 +1656,7 @@ def mend_cryptic_definition_notes(path, pending):
         entries = corrected_puzzle(path, ann)["entries"]
     except (ValueError, OSError, KeyError):
         return []
-    by_id = {entry_id(e): e for e in entries}
+    by_id = read_by_id(entries, ann)
     changed = []
     for eid, a in (ann.items() if isinstance(ann, dict) else ()):
         if not (annotation.is_model(a) and isinstance(a.get("notes"), dict) and eid in by_id
@@ -1674,7 +1693,7 @@ def mend_jokingly(path, pending):
         entries = corrected_puzzle(path, ann)["entries"]
     except (ValueError, OSError, KeyError, TypeError):
         return []
-    clues = {entry_id(e): str((e.get("clue") or {}).get("text") or "").lower() for e in entries}
+    clues = {i: str((e.get("clue") or {}).get("text") or "").lower() for i, e in read_by_id(entries, ann).items()}
     changed = []
     for eid, a in (ann.items() if isinstance(ann, dict) else ()):
         walk = a.get("walkthrough") if isinstance(a, dict) and annotation.is_model(a) else None
@@ -1704,7 +1723,7 @@ def mend_misdirected_word(path, pending):
         entries = corrected_puzzle(path, ann)["entries"]
     except (ValueError, OSError, KeyError, TypeError):
         return [], []
-    clues = {entry_id(e): str((e.get("clue") or {}).get("text") or "") for e in entries}
+    clues = {i: str((e.get("clue") or {}).get("text") or "") for i, e in read_by_id(entries, ann).items()}
     widened, dropped = [], []
     for eid, a in (ann.items() if isinstance(ann, dict) else ()):
         if eid not in clues or not (isinstance(a, dict) and annotation.is_model(a)):
@@ -1763,7 +1782,7 @@ def mend_bare_signals(path, pending):
         entries = puzzle["entries"]
     except (ValueError, OSError, KeyError):
         return []
-    by_id = {entry_id(e): e for e in entries}
+    by_id = read_by_id(entries, ann)
     changed = [eid for eid, a in (ann.items() if isinstance(ann, dict) else ())
                if eid in by_id and mend_bare_signal.mend_model(a, by_id[eid], entries, puzzle)]
     if changed:
@@ -1815,7 +1834,7 @@ def mend_wordplay_only(path, pending):
         return []
     if not style_profile.of(puzzle).allows_flag("wordplayOnly"):
         return []       # this source/era's profile refuses the flag (docs/STYLE_PROFILES.md 4.3): the run must find the def
-    by_id = {entry_id(e): e for e in entries}
+    by_id = read_by_id(entries, ann)
     changed = []
     for eid, a in (ann.items() if isinstance(ann, dict) else ()):
         if not (annotation.is_model(a) and a.get("wp") and not a.get("def") and eid in by_id
@@ -1850,7 +1869,7 @@ def mend_and_lit(path, pending):
         entries = corrected_puzzle(path, ann)["entries"]
     except (ValueError, OSError, KeyError):
         return []
-    by_id = {entry_id(e): e for e in entries}
+    by_id = read_by_id(entries, ann)
     changed = []
     for eid, a in (ann.items() if isinstance(ann, dict) else ()):
         if not (annotation.is_model(a) and eid in by_id and isinstance(a.get("wp"), str) and isinstance(a.get("def"), str)
@@ -1882,7 +1901,7 @@ def mend_phrase_recut(path, pending):
         entries = corrected_puzzle(path, ann)["entries"]
     except (ValueError, OSError, KeyError):
         return []
-    by_id = {entry_id(e): e for e in entries}
+    by_id = read_by_id(entries, ann)
     changed = []
     for eid, a in (ann.items() if isinstance(ann, dict) else ()):
         if not (annotation.is_model(a) and eid in by_id):
@@ -1909,7 +1928,7 @@ def mend_bare_cryptic_definition(path, pending):
         entries = corrected_puzzle(path, ann)["entries"]
     except (ValueError, OSError, KeyError):
         return []
-    by_id = {entry_id(e): e for e in entries}
+    by_id = read_by_id(entries, ann)
     changed = []
     for eid, a in (ann.items() if isinstance(ann, dict) else ()):
         if not (annotation.is_model(a) and eid in by_id):
@@ -1996,7 +2015,7 @@ def mend_fit_labels(path, pending):
         entries = corrected_puzzle(path, ann)["entries"]
     except (ValueError, OSError, KeyError):
         return []
-    by_id = {entry_id(e): e for e in entries}
+    by_id = read_by_id(entries, ann)
     changed = []
     for eid, a in (ann.items() if isinstance(ann, dict) else ()):
         if not (isinstance(a, dict) and eid in by_id):
@@ -2027,9 +2046,9 @@ def unname_block_notes(path, pending):
         entries = corrected_puzzle(path, ann)["entries"]
     except (ValueError, OSError, KeyError):
         return []
-    clues = {entry_id(e): (e.get("clue") or {}).get("text") or "" for e in entries
+    clues = {i: (e.get("clue") or {}).get("text") or "" for i, e in read_by_id(entries, ann).items()
              if isinstance(e.get("clue"), dict)}
-    by_id = {entry_id(e): e for e in entries}
+    by_id = read_by_id(entries, ann)
     changed = []
     for eid, a in (ann.items() if isinstance(ann, dict) else ()):
         if annotation.is_model(a) and isinstance(a.get("notes"), dict) and eid in by_id:

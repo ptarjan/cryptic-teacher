@@ -84,11 +84,11 @@
     "additionalProperties": false,
     "properties": {
      "grants": {
-      "description": "`noDefinition`: the clue may have no defining word. `letterStep`: its wordplay gains or loses letters no clue word moves. `buildsEntry`: its wordplay builds the altered form entered. `partnerClue`: the clue's printed text also holds the clue run together with it, whose entry (`wordplaySource` = this one) files the partner's words. An op's name: the clue needs no indicator for that op.",
+      "description": "`noDefinition`: the clue may have no defining word. `letterStep`: its wordplay gains or loses letters no clue word moves. `buildsEntry`: its wordplay builds the altered form entered. `partnerClue`: the clue's printed text also holds the clue run together with it, whose entry (`wordplaySource` = this one) files the partner's words. `clueElsewhere`: the clue is wrongly numbered, so the whole clue of the entry is printed at the number of another entry this covers (its `wordplaySource` and `definitionSource` both name it). An op's name: the clue needs no indicator for that op.",
       "type": "array",
       "minItems": 1,
       "items": {
-       "enum": ["noDefinition", "letterStep", "buildsEntry", "partnerClue", "anagram", "hidden", "reversal", "first", "last", "homophone", "deletion", "container", "substitution"]
+       "enum": ["noDefinition", "letterStep", "buildsEntry", "partnerClue", "clueElsewhere", "anagram", "hidden", "reversal", "first", "last", "homophone", "deletion", "container", "substitution"]
       }
      },
      "clues": {
@@ -698,12 +698,12 @@
      }
     },
     "wordplaySource": {
-     "description": "The entry whose printed clue holds this entry's wordplay, in a puzzle whose preamble swaps wordplay between clues (genius-81: every clue's wordplay sits in another clue with the same initial; azed-2189: each clue's wordplay builds another word of the same length). This entry's definition is in its own clue; the wordplay's clue words, and their `at`, are the source clue's. Its id, \"<number>-<direction>\". Across the puzzle the sources are a permutation (tools/puzzle_integrity.check_wordplay_sources), within the group the puzzle's `wordplaySwap` declares.",
+     "description": "The entry whose printed clue holds this entry's wordplay, in a puzzle whose preamble swaps wordplay between clues (genius-81: every clue's wordplay sits in another clue with the same initial; azed-2189: each clue's wordplay builds another word of the same length). This entry's definition is in its own clue; the wordplay's clue words, and their `at`, are the source clue's. Its id, \"<number>-<direction>\". Across the puzzle the sources are a permutation (tools/puzzle_integrity.check_wordplay_sources), within the group the puzzle's `wordplaySwap` declares. Beside a `definitionSource` naming the same entry, the whole clue is printed there: valid only where `preambleGrants` gives both entries `clueElsewhere` (preamble_grants.clue_source_problems).",
      "type": "string",
      "pattern": "^[0-9]+-(across|down)$"
     },
     "definitionSource": {
-     "description": "The entry whose printed clue holds this entry's definition, in a puzzle whose preamble says a definition belongs to another word of the same length (Listener 2310: the wordplay stays at the entry's own number). This entry's wordplay is in its own clue; the definition's clue words, and their `at`, are the source clue's. Its id, \"<number>-<direction>\". Across the puzzle the sources are a permutation within the group the puzzle's `definitionSwap` declares (tools/puzzle_integrity.check_definition_sources), and the field is valid only where the preamble grants it (definitions.definition_elsewhere). Never beside `wordplaySource`.",
+     "description": "The entry whose printed clue holds this entry's definition, in a puzzle whose preamble says a definition belongs to another word of the same length (Listener 2310: the wordplay stays at the entry's own number). This entry's wordplay is in its own clue; the definition's clue words, and their `at`, are the source clue's. Its id, \"<number>-<direction>\". Across the puzzle the sources are a permutation within the group the puzzle's `definitionSwap` declares (tools/puzzle_integrity.check_definition_sources), and the field is valid only where the preamble grants it (definitions.definition_elsewhere). Beside `wordplaySource` only when both name the same entry: the whole clue is printed there (see `wordplaySource`).",
      "type": "string",
      "pattern": "^[0-9]+-(across|down)$"
     },

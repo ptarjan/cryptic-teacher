@@ -86,6 +86,7 @@ def unquoted_numbers(ann, clue, foreign=()):
 def plan(puzzle, entry):
     """None when the clue is not this shape; ("fix", leaf, offset, text) when unambiguous;
     ("ambiguous", why) otherwise."""
+    entry = annotation.as_read(entry, puzzle)    # a whole clue printed at another number
     ann = entry.get("annotation")
     clue = (entry.get("clue") or {}).get("text")
     if not isinstance(ann, dict) or not isinstance(clue, str) or _theme_source(puzzle):

@@ -288,6 +288,11 @@ def validate_puzzle(puzzle, corpus=False):
     treed = {_tag_of(puzzle, where) for where, _, ann in puzzle_schema.annotations(puzzle)
              if ann.get("wordplay")}
     held = {entry_id(e) for e in puzzle["entries"] if e.get("annotation")}
+    # A whole clue printed at another entry's number (the preamble says clues are wrongly numbered) is held to that
+    # rule here, on the file as stored; every check below then reads each entry with the clue it is solved from.
+    schema_errors += [f"{eid.split('-')[0]}{'A' if eid.endswith('across') else 'D'}: {why}"
+                      for eid, why in preamble_grants.clue_source_problems(puzzle)]
+    puzzle = annotation.puzzle_as_read(puzzle)
     puzzle, tree_errors, tree_warnings = tree_view(puzzle)
     # A tree that does not give its answer is left out of the view, and its
     # `wordplay:` error names the clue; it is not also a blank.

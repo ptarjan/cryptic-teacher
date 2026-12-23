@@ -510,11 +510,28 @@ def findings(entry, ann=None, pid=None):
     """The precise detectors' findings on `ann` (default: the entry's own
     annotation) as "detector: what" strings; [] when they pass it. Given the
     puzzle id `pid`, the findings of a shape rule its profile exempts (a few Azed/Genius ones) are dropped."""
+    entry = _as_read(entry, pid)
     got = _findings(_whole_light(entry, _linked_puzzle(entry, pid)), ann, _misplaced(entry, pid), _running_text(pid),
                     _partner(entry, pid))
     if pid and _bare_anagram_signal(entry, entry.get("annotation") if ann is None else ann, pid):
         got = got + ["bareAnagramSignal: " + WHY["bareAnagramSignal"]]
     return [f for f in got if not exempt(pid, f.split(":")[0])] if pid else got
+
+
+def _as_read(entry, pid, puzzle=None):
+    """annotation.as_read: an entry whose whole clue is printed at another number is judged by that clue. The puzzle is
+    read only for such an entry."""
+    import annotation
+    if not annotation.whole_source(entry):
+        return entry
+    if puzzle is None:
+        import json
+        import puzzle_paths
+        path = puzzle_paths.find_listed(pid) if pid else None
+        if not path:
+            return entry
+        puzzle = json.loads(open(path, encoding="utf-8").read())
+    return annotation.as_read(entry, puzzle)
 
 
 def _bare_anagram_signal(entry, ann, pid):
@@ -1201,6 +1218,8 @@ def settled(entry, reason, puzzle=None):
     is never settled: only the model can say those are done (a double definition has
     no tree, and settles a shape rule's row). "model-fixable" and
     "walkthrough" are re-checked (the tree gives the answer now; no walkthrough gap)."""
+    if puzzle is not None and str(reason).strip() != CLUE_MENDED:    # that reason is about the text printed here
+        entry = _as_read(entry, puzzle.get("id"), puzzle)
     ann = entry.get("annotation")
     if str(reason).strip() == CLUE_MENDED:
         # tools/mend_run_on_clues queued the clue because it held the next clue's print; the row is stale

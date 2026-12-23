@@ -26,6 +26,9 @@ from groups import entry_id
 NO_DEFINITION, LETTER_STEP, BUILDS_ENTRY = "noDefinition", "letterStep", "buildsEntry"
 #: "Clues to the pairs of across answers have been run together": one entry's printed text holds its partner's clue too.
 PARTNER_CLUE = "partnerClue"
+#: "All clues to words of six and seven letters are wrongly numbered" (Listener 1470, 1591, 1694): the whole clue of a
+#: covered entry is printed at another covered entry's number, which its annotation names (annotation.whole_source).
+CLUE_ELSEWHERE = "clueElsewhere"
 
 GROUPS = ("across", "down")
 
@@ -92,6 +95,49 @@ def partner_spans(puzzle, eid):
     return out
 
 
+def misnumbered(puzzle):
+    """{entry id: entry} of the clues the preamble says are wrongly numbered (clueElsewhere)."""
+    return {entry_id(e): e for e in (puzzle or {}).get("entries") or [] if allows(puzzle, CLUE_ELSEWHERE, entry_id(e))}
+
+
+def clue_fits(entry, source):
+    """Whether the letter count printed with `source`'s clue can be `entry`'s: a clue printed at the wrong number keeps
+    its own count. True where none is printed, or the entry is linked or altered (its count is not its light's)."""
+    count = sum(int(n) for n in re.findall(r"\d+", str((source.get("clue") or {}).get("enumeration") or "")))
+    return not count or bool(entry.get("group") or entry.get("alteration")) or count == entry.get("length", count)
+
+
+def clue_source_problems(puzzle):
+    """[(entry id, what is wrong)] for the entries whose whole clue is filed as printed at another number
+    (annotation.whole_source): only where the preamble grants clueElsewhere, from one clue it covers to another,
+    with that clue's own letter count, and each printed clue solved to one answer only (an annotated entry with no
+    source uses its own)."""
+    import annotation
+    ids = {entry_id(e): e for e in puzzle.get("entries") or []}
+    sources = {i: s for i, e in ids.items() if (s := annotation.whole_source(e))}
+    out, covered = [], misnumbered(puzzle) if sources else {}
+    used = {i: i for i, e in ids.items() if sources and e.get("annotation") and not e.get("wordplaySource")}
+    for i, src in sources.items():
+        says = "wordplaySource and definitionSource both name " + repr(src)
+        if i not in covered:
+            out.append((i, f"{says}, but the puzzle's preamble, as read in preambleGrants, does not say this entry's clue "
+                           f"is wrongly numbered (clueElsewhere): the clue is the one printed at its own number"))
+        elif src == i:
+            out.append((i, f"{says}, the entry itself: leave both fields out"))
+        elif src not in ids:
+            out.append((i, f"{says}, which is no entry of the puzzle"))
+        elif src not in covered:
+            out.append((i, f"{says}, whose clue the preamble does not say is wrongly numbered"))
+        elif not (ids[src].get("clue") or {}).get("text"):
+            out.append((i, f"{says}, which has no clue words"))
+        elif not clue_fits(ids[i], ids[src]):
+            out.append((i, f"{says}, whose clue is for ({ids[src]['clue']['enumeration']}), not {ids[i].get('length')} letters"))
+        elif src in used:
+            out.append((i, f"{says}, whose clue is also {used[src]}'s: each printed clue is one answer's"))
+        used.setdefault(src, i)
+    return out
+
+
 def _device_kinds(node, granted_ops):
     """The grants a wordplay tree's preamble-signed ops draw on."""
     if not isinstance(node, dict):
@@ -111,6 +157,8 @@ def used(puzzle, entry):
         out.add(NO_DEFINITION)
     if (entry.get("alteration") or {}).get("builds") == "entered":
         out.add(BUILDS_ENTRY)
+    if entry.get("wordplaySource") and entry.get("wordplaySource") == entry.get("definitionSource"):
+        out.add(CLUE_ELSEWHERE)
     return out
 
 

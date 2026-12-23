@@ -508,7 +508,7 @@ tree.
 - `preambleGrants` (puzzle level) is what the preamble lets clues leave out, one item per statement:
   `grants` (`noDefinition`, `letterStep`, `buildsEntry`, `partnerClue` (the clue's text also holds the clue run
   together with it, filed by the entry whose `wordplaySource` is this one: those words, and the stretch between them and
-  this clue's last filed word, are no link words; `read_preamble.py --again` adds it), or the name of an op that needs no indicator: `anagram`, `hidden`, `reversal`, `first`, `last`, `homophone`, `deletion`, `container`, `substitution`; a preamble whose hidden word is swapped for its synonym signs `hidden` and `substitution`, times-1945),
+  this clue's last filed word, are no link words; `read_preamble.py --again` adds it), `clueElsewhere` (the clue is wrongly numbered: see `definitionSource`), or the name of an op that needs no indicator: `anagram`, `hidden`, `reversal`, `first`, `last`, `homophone`, `deletion`, `container`, `substitution`; a preamble whose hidden word is swapped for its synonym signs `hidden` and `substitution`, times-1945),
   `words` (the preamble's phrase that says so, verbatim), and the clues it covers: `clues` (entry ids,
   `across`, `down`; absent, any clue) and `count` (the most it can cover, when the preamble gives a number and
   not which). `letters` on a `letterStep` says which letters, when not one. `[]`: read, grants nothing; absent:
@@ -538,12 +538,20 @@ tree.
   in its own clue, its definition in the named entry's clue, whose clue words and `at` offsets the
   `definitions` quote; the words of this clue that define another entry are left to that entry (they are no
   link words). Strict by default: valid only where the preamble says a definition belongs to another word
-  (`definitions.definition_elsewhere`), never beside `wordplaySource`, and a definition takes no indicator of its
+  (`definitions.definition_elsewhere`), beside `wordplaySource` only as in the next item, and a definition takes no indicator of its
   own there. Every reader of those offsets takes the clue from `annotation.definition_clue` (`definitions.held_clues`
   yields it); the own clue's text can change without them, and an edit of the source clue places them again on write.
   The puzzle's `definitionSwap.within` (`initial`, `length`, `any`) names the group; `puzzle_integrity`
   flag SWAPPED holds the sources to a permutation within it. `tools/apply_solution.py` lets such a puzzle's fill
   state a definition printed in another clue of the same length.
+- `wordplaySource` and `definitionSource` naming the same entry: this entry's whole clue is printed at that entry's
+  number, in a puzzle whose preamble says clues are wrongly numbered (Listener 1470, 1591, 1694: "All clues to words of six and
+  seven letters are wrongly numbered"). Each `clue` stays stored where it was printed. Valid only where `preambleGrants`
+  gives both entries `clueElsewhere`, with that clue's own letter count, and each printed clue is one answer's
+  (`preamble_grants.clue_source_problems`, held by the validator and by `puzzle_integrity` flag SWAPPED); no
+  `wordplaySwap` or `definitionSwap` goes with it. A reader takes such an entry through `annotation.as_read` (or the
+  puzzle through `puzzle_as_read`), which hands it the clue it is solved from. `tools/apply_solution.py` lets a fill state a
+  definition found at an end of any covered clue of that letter count, no two answers taking one clue.
 - `"definedByPreamble": true` replaces `definitions` on an answer the preamble
   defines and the clue does not. It is valid only where `preambleGrants` gives
   the clue `noDefinition`, and never beside `definitions`.

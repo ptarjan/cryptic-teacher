@@ -564,8 +564,10 @@ def landed(ann, entry, entries, eid, errors, puzzle=None, fired=None):
     as "<eid>: why" (None back). `puzzle`, when given, lets a flag the puzzle cannot
     honour be dropped (drop_spare_preamble_flag). `fired`, a dict, gains {rule: [eid]} for each
     repairs.RULES repair kept (mend_rules)."""
+    import annotation
     try:
         rules = []
+        entry = annotation.as_read(entry, {"entries": entries}, ann)    # the clue it is solved from
         # An op the puzzle's preamble itself signs (a "mixture of the letters" puzzle) is marked device, before the
         # repairs too: a bare anagram they take for one missing its indicator gets a spare clue word for it, and
         # that word was another route's (listener-2284 22-down: "comic" of "Greek comic").
@@ -609,7 +611,11 @@ def cut_letter_gate(new, entry, entries, puzzle, was=None, relisted=None):
 
 def sourced(new, entry):
     """Whether the wordplay of annotation `new` quotes another clue than `entry`'s own
-    (a `wordplaySource`, on the entry or still on the annotation)."""
+    (a `wordplaySource`, on the entry or still on the annotation). Not so when the whole clue is printed
+    elsewhere: `entry` is then handed over as read (annotation.as_read), holding that clue."""
+    import annotation
+    if annotation.whole_source(entry, new):
+        return False
     return bool(entry.get("wordplaySource") or (isinstance(new, dict) and new.get("wordplaySource")))
 
 
@@ -617,10 +623,11 @@ def carry_indicators(new, entry):
     """`new` with an indicator the redo trimmed ("after leaving" -> "leaving") given back the
     words the annotation on file had on it, so the redo gate's dropped_words (the biggest
     first-check refusal in the audit) never fires on a trim. Else `new` as it was."""
+    import annotation
     old = entry.get("annotation")
     if not isinstance(new, dict) or not isinstance(old, dict) or sourced(new, entry):
         return new
-    if entry.get("definitionSource") or new.get("definitionSource"):
+    if (entry.get("definitionSource") or new.get("definitionSource")) and not annotation.whole_source(entry, new):
         return new    # its definitions are offsets in another clue: no span of this one to keep clear of
     return V.carry_old_indicators(old, new, (entry.get("clue") or {}).get("text", ""))
 
@@ -967,7 +974,9 @@ def apply(path, annotations, by=None, only=None, partial=False):
         else:
             new = landed(ann, entry, puzzle["entries"], entry_id(entry), errors, puzzle, mended)
             if new is not None:
-                keep_spelling(new, entry, was)
+                import annotation
+                read = annotation.as_read(entry, puzzle, new)
+                keep_spelling(new, read, was)
                 new, moved, why = cut_letter_gate(new, entry, puzzle["entries"], puzzle, was,
                                                   relisted.get(entry_id(entry)))
                 if moved:
@@ -975,7 +984,7 @@ def apply(path, annotations, by=None, only=None, partial=False):
                 if why:
                     errors.append(f"{entry_id(entry)}: {why}")
                     new = None
-            if new is not None and (why := redo_refusal(entry, new, relisted, puzzle.get("id"))):
+            if new is not None and (why := redo_refusal(read, new, relisted, puzzle.get("id"))):
                 errors.append(f"{entry_id(entry)}: {why}")
                 new = None
             old = (was.get("annotation") if (

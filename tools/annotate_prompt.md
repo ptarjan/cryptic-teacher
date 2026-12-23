@@ -237,7 +237,13 @@ that definition is printed. Write `"definitionSource": "24-across"` (that entry'
 quoted from that clue, and the words of the entry's own clue that define another answer are left out of the wp and
 the link words. Across the puzzle the sources are a permutation; beside the entry ids, give
 `"definitionSwap": {"within": "length"}` (`initial`, or `any`). Use it only where the preamble says so: the check refuses it
-anywhere else, and never with `wordplaySource`.
+anywhere else, and with `wordplaySource` only as below.
+
+A preamble that says clues are wrongly numbered (Listener 1591: "All clues to words of six and seven letters are wrongly
+numbered"), where the puzzle's `preambleGrants` gives those entries `clueElsewhere`: the entry's whole clue is printed at another
+number. Write that entry's id in both, `"wordplaySource": "4-down", "definitionSource": "4-down"`; the `def`, every `[clue words]`,
+the indicators and `misdirectedWord` are then words of that clue, and nothing is taken from the clue at the entry's own number.
+Never write a `printedClue` to move a clue. Each printed clue belongs to one answer; no `wordplaySwap` or `definitionSwap` is needed.
 
 Letters the puzzle's preamble supplies are a bare piece with no clue words: `[can]LOO + E`.
 A puzzle's `themeClue` names the clue that states its theme; treat it as a preamble.

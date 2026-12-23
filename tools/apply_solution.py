@@ -505,6 +505,32 @@ def _anagram_beside(answer, before, after):
     return (few(after) and _anagram_in(answer, before)) or (few(before) and _anagram_in(answer, after))
 
 
+def _at_an_end(text, d, spots, answer):
+    """Whether the definition `d`, found in the clue `text` at `spots`, sits at an end of it, or mid-clue where the
+    letters beside it prove it."""
+    return any(_only_links(text[:i]) or _only_links(text[i + len(d):])
+               or _spooner_after(text[:i], text[i + len(d):])
+               or _hidden_beside(answer, text[:i], text[i + len(d):])
+               or _anagram_beside(answer, text[:i], text[i + len(d):])
+               for i in spots)
+
+
+def _unplaced(homes):
+    """The keys of `homes`, entry id -> the clues that can be its own, left when each clue is one entry's: a matching."""
+    taken = {}
+
+    def place(eid, seen):
+        for src in sorted(homes[eid]):
+            if src not in seen:
+                seen.add(src)
+                if src not in taken or place(taken[src], seen):
+                    taken[src] = eid
+                    return True
+        return False
+
+    return [eid for eid in homes if not place(eid, set())]
+
+
 def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=None):
     """Every answer's stated definition as problems: missing, not words of its
     clue, or in the middle of it. A definition sits at one end of a cryptic
@@ -540,6 +566,9 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
     # `definitionSource`, which the hints file); strict everywhere else.
     elsewhere = definition_elsewhere(puzzle)
     # Nor does one that defines the answer itself leave a definition to state (nation-3331's colours).
+    # The clues a preamble says are wrongly numbered (Listener 1591): each one's definition is in a clue printed at one
+    # of their numbers, with its letter count, and no two answers take the same clue.
+    moved, homes = preamble_grants.misnumbered(puzzle), {}
     left_out, or_none = [], "; if the preamble defines this answer and the clue does not, give none"
     for entry in puzzle["entries"]:
         eid = entry_id(entry)
@@ -555,6 +584,19 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
                 deferred.append(eid)
             else:
                 problems.append(f"{eid}: no definition given")
+            continue
+        if eid in moved:
+            printed = {i: _fold(LINKED_PREFIX.sub("", x["clue"].get("text", ""))) for i, x in moved.items()
+                       if preamble_grants.clue_fits(entry, x)}
+            held = {i: [m.start() for m in re.finditer(re.escape(d), t)] for i, t in printed.items() if d in t}
+            homes[eid] = {i for i, spots in held.items()
+                          if _at_an_end(printed[i], d, spots, normalise((answers or {}).get(eid) or ""))}
+            if not homes[eid]:
+                del homes[eid]
+                problems.append(f"{eid}: the definition {definitions[eid]!r} is not "
+                                + (f"at an end of the clue it is in ({', '.join(sorted(held))}): state all of it, or reparse"
+                                   if held else "words of any clue of its letter count that the preamble says is "
+                                   "wrongly numbered; give them verbatim"))
             continue
         text = _fold(clue)
         spots = [m.start() for m in re.finditer(re.escape(d), text)]
@@ -574,11 +616,7 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
                     "verbatim from the clue, wherever it sits in it")
         elif anywhere:
             pass    # the preamble puts the definition anywhere in the clue; it was found verbatim above
-        elif not any(_only_links(text[:i]) or _only_links(text[i + len(d):])
-                     or _spooner_after(text[:i], text[i + len(d):])
-                     or _hidden_beside(normalise((answers or {}).get(eid) or ""), text[:i], text[i + len(d):])
-                     or _anagram_beside(normalise((answers or {}).get(eid) or ""), text[:i], text[i + len(d):])
-                     for i in spots):
+        elif not _at_an_end(text, d, spots, normalise((answers or {}).get(eid) or "")):
             if middle is not None:
                 middle.append(eid)
             problems.append(
@@ -587,6 +625,9 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
                 "so this answer is probably the word the wordplay starts from: reparse "
                 "until every clue word has a job. If the definition does reach an end, "
                 f"state all of it{or_none if undefined else ''}")
+    problems += [f"{eid}: the definition {definitions[eid]!r} is only in a clue another answer's definition takes "
+                 f"({', '.join(sorted(homes[eid]))}): each wrongly numbered clue belongs to one answer"
+                 for eid in _unplaced(homes)]
     return problems + preamble_grants.over(puzzle, {preamble_grants.NO_DEFINITION: left_out})
 
 
@@ -1010,7 +1051,8 @@ def main():
     refused = check_definitions(puzzle, defs, middle, deferred, fill)
     rest += check_printed(puzzle, fill, typos) + check_filed(puzzle, fill) + typo_problems
     if not misplaced_definitions(puzzle):
-        known = {*froms, *provenance.printed_answers(puzzle)}
+        # A wrongly numbered clue's answer is not tested against the words printed at its own number.
+        known = {*froms, *provenance.printed_answers(puzzle), *preamble_grants.misnumbered(puzzle)}
         rest += check_hidden(puzzle, fill, defs, cells, rejects, known)
         rest += check_replaced(puzzle, fill, defs, cells, unswapped, known)
         rest += check_anagram(puzzle, fill, defs, cells, uncompounded, known)

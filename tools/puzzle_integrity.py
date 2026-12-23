@@ -78,7 +78,9 @@ The flags, in the order they matter:
             itself, is used twice, or lies outside the group `wordplaySwap.within`
             declares (same initial / same length). Likewise the `definitionSource` of a
             puzzle whose preamble says a definition belongs to another word (the mirror:
-            the definition printed in another clue, the wordplay at home).
+            the definition printed in another clue, the wordplay at home). An entry whose
+            two sources name one entry has its whole clue printed there: only where
+            `preambleGrants` says those clues are wrongly numbered (clueElsewhere).
   SETTER    a byline that is a placeholder ("Unknown"), carries whitespace or a
             copyright notice, or is null in a series whose source prints one
             on every puzzle (series.py `bylined`).
@@ -198,6 +200,7 @@ from datetime import datetime, timedelta, timezone
 from itertools import combinations, pairwise, zip_longest
 from pathlib import Path
 
+import annotation
 import boilerplate
 import count_leak
 import cryptic_epoch
@@ -1281,7 +1284,7 @@ def check_wordplay_sources(puzzle, flags):
     pid = puzzle.get("id")
     entries = puzzle.get("entries") or []
     ids = {f"{e.get('number')}-{e.get('direction')}": e for e in entries}
-    sourced = {i: e for i, e in ids.items() if e.get("wordplaySource")}
+    sourced = {i: e for i, e in ids.items() if e.get("wordplaySource") and not annotation.whole_source(e)}
     swap = puzzle.get("wordplaySwap")
     if not sourced:
         if swap:
@@ -1314,6 +1317,12 @@ def check_wordplay_sources(puzzle, flags):
                       f"permute the sourced entries: each is some entry's source exactly once"))
 
 
+def check_clue_sources(puzzle, flags):
+    """Entries whose whole clue is printed at another number (a `wordplaySource` and a `definitionSource` naming one
+    entry): preamble_grants.clue_source_problems, the rule the validator holds a hint to as well."""
+    flags += [("SWAPPED", puzzle.get("id"), f"{i}: {why}") for i, why in preamble_grants.clue_source_problems(puzzle)]
+
+
 def check_definition_sources(puzzle, flags):
     """Entries' `definitionSource` (a preamble that puts a definition in another clue of the puzzle while the
     wordplay stays home; the mirror of check_wordplay_sources): only where the preamble says a definition belongs
@@ -1324,7 +1333,7 @@ def check_definition_sources(puzzle, flags):
     pid = puzzle.get("id")
     entries = puzzle.get("entries") or []
     ids = {f"{e.get('number')}-{e.get('direction')}": e for e in entries}
-    sourced = {i: e for i, e in ids.items() if e.get("definitionSource")}
+    sourced = {i: e for i, e in ids.items() if e.get("definitionSource") and not annotation.whole_source(e)}
     swap = puzzle.get("definitionSwap")
     if not sourced:
         if swap:
@@ -1520,6 +1529,7 @@ def check_puzzle(puzzle, today, flags):
     check_extra_cells(puzzle, flags)
     check_alterations(puzzle, flags)
     check_wordplay_sources(puzzle, flags)
+    check_clue_sources(puzzle, flags)
     check_definition_sources(puzzle, flags)
     check_puzzle_text(puzzle, flags)
     check_preamble(puzzle, flags)
@@ -1567,7 +1577,7 @@ def annotation_quotes(ann):
 def check_annotation_quotes(puzzle, flags):
     """Every word an annotation quotes is in its clue, so editing a clue's text
     without its annotation is refused on write and at commit (.githooks/pre-commit)."""
-    for e in puzzle.get("entries") or []:
+    for e in annotation.puzzle_as_read(puzzle).get("entries") or []:
         ann = e.get("annotation")
         if not isinstance(ann, dict):
             continue
