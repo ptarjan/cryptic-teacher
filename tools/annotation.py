@@ -101,20 +101,24 @@ def as_read(entry, puzzle, ann=None):
     sid = whole_source(entry, ann)
     if not sid:
         return entry
-    src = source_entry({"wordplaySource": sid}, puzzle)
+    return _with_clue_of(entry, source_entry({"wordplaySource": sid}, puzzle))
+
+
+def _with_clue_of(entry, source):
+    """A copy of `entry` holding `source`'s printed clue and neither source field."""
     out = {k: v for k, v in entry.items() if k not in ("wordplaySource", "definitionSource")}
-    out["clue"] = src.get("clue") or {}
-    return out
+    return {**out, "clue": source.get("clue") or {}}
 
 
 def puzzle_as_read(puzzle):
     """`puzzle` with every entry as_read; itself when no whole clue is printed elsewhere. An entry whose source
-    the puzzle does not hold is left, for the check that names it (preamble_grants.clue_source_problems)."""
+    the puzzle does not hold is left, for the check that names it (preamble_grants.clue_source_problems), so nothing
+    here raises: the integrity rows' code reaches no wordplay definition through it (tests/test_view_digest.py)."""
     entries = puzzle.get("entries") or []
     if not any(whole_source(e) for e in entries):
         return puzzle
-    ids = {entry_id(e) for e in entries}
-    return {**puzzle, "entries": [as_read(e, puzzle) if whole_source(e) in ids else e for e in entries]}
+    ids = {entry_id(e): e for e in entries}
+    return {**puzzle, "entries": [_with_clue_of(e, ids[s]) if (s := whole_source(e)) in ids else e for e in entries]}
 
 
 def source_entry(entry, puzzle):
