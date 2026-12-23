@@ -180,14 +180,37 @@ _LISTINGS = {}
 RELIST_AFTER = 600
 
 
+def _listing(folder):
+    """The names in `folder`, from a copy on the local disk that every process shares. The folder itself is
+    listed only when the copy is older than RELIST_AFTER seconds and the folder has changed since: through the
+    Mac's file share one listing takes over 25 s and loads the media disk, and every check needed one."""
+    mtime = os.stat(folder).st_mtime
+    kept = _index_dir() / f"listing-{hashlib.sha1(str(folder).encode()).hexdigest()}.json"
+    try:
+        copy = json.loads(kept.read_text())
+        if copy["mtime"] == mtime or 0 <= time.time() - copy["at"] < RELIST_AFTER:
+            return copy["names"]
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    copy = {"mtime": mtime, "at": time.time(), "names": os.listdir(folder)}
+    try:
+        kept.parent.mkdir(parents=True, exist_ok=True)
+        part = kept.with_suffix(f".{os.getpid()}")
+        part.write_text(json.dumps(copy))
+        os.replace(part, kept)
+    except OSError:
+        pass  # no room for the copy: this process still has its listing
+    return copy["names"]
+
+
 def _rapid_matches(rapid, pattern, fresh):
-    """The files of folder `rapid` named like `pattern`, sorted, from the listing this process holds. The
-    folder is listed once per process; `fresh` lists it again only when the held listing is older than
+    """The files of folder `rapid` named like `pattern`, sorted, from the listing this process holds
+    (_listing); `fresh` lists it again only when the held listing is older than
     RELIST_AFTER seconds (a name written since is found by clue_box's own name probe)."""
     held = _LISTINGS.get(rapid)
     if held is None or (fresh and time.monotonic() - held[1] > RELIST_AFTER):
         try:
-            held = (os.listdir(rapid), time.monotonic())
+            held = (_listing(rapid), time.monotonic())
         except FileNotFoundError:
             return []
         _LISTINGS[rapid] = held

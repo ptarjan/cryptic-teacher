@@ -188,5 +188,25 @@ late = crops / "rapid" / f"{d.name}_99999.ch.json"
 late.write_text(json.dumps({"box": [1, 2, 3, 4], "words": []}))
 check("a reading made after the listing is found by a new listing", scan_crop.clue_box(d, 99999, crops)[0] == (1, 2, 3, 4))
 
+# The listing is shared on the local disk: another process (this one with its own listing dropped) does not list the folder.
+listed.clear()
+os.listdir = lambda p=".": listed.append(str(p)) or real_listdir(p)
+try:
+    scan_crop._listing(crops / "rapid")
+    first = len(listed)
+    scan_crop._LISTINGS.clear()
+    again = scan_crop._rapid_matches(crops / "rapid", f"{d.name}_18826.*.json", False)
+    check("a second process reuses the kept listing", first <= 1 and len(listed) == first and bool(again))
+    kept = next((tmp / "index").glob("listing-*.json"))
+    old = json.loads(kept.read_text())
+    kept.write_text(json.dumps({**old, "at": 0}))
+    scan_crop._listing(crops / "rapid")
+    check("an old listing of an unchanged folder is reused", len(listed) == first or old["mtime"] != (crops / "rapid").stat().st_mtime)
+    kept.write_text(json.dumps({**old, "at": 0, "mtime": 0}))
+    check("an old listing of a changed folder is made again",
+          late.name in scan_crop._listing(crops / "rapid") and len(listed) > first)
+finally:
+    os.listdir = real_listdir
+
 print(f"scan_crop: {'all checks passed' if not fails else f'{fails} FAILED'}")
 sys.exit(fails > 0)
