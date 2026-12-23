@@ -99,7 +99,7 @@ GRID_WIDTH = 720
 
 #: A Gale article opens from its document id.
 DOC_URL = "https://go.gale.com/ps/retrieve.do?docId=GALE%7C{}&prodId=TTDA&userGroupName=alberta_portal"
-DOC_ID = re.compile(r"GALE[\W_]{0,3}([A-Z]{2}\d{8,12})", re.IGNORECASE)
+DOC_ID = re.compile(r"GALE[\W_]{0,3}([A-Z]{2}(?:[A-Z]{4})?\d{8,12})", re.IGNORECASE)
 #: Text only a Gale download's citation page prints.
 GALE_TEXT = re.compile(r"Gale Document Number|link\.gale\.com|Gale Primary Sources|Gale, a Cengage"
                        r"|Times Digital Archive|Listener Historical Archive", re.IGNORECASE)

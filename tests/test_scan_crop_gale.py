@@ -73,6 +73,10 @@ try:
 except scan_crop.NoCrop:
     check("a PDF in another series' folder is not the Times'", True)
 placeholder(gale / "Independent" / "Fetched" / "GALE_FQ4202731560.pdf")
+long_pdf = pdf.with_name("GALE_NOZODX966931640.pdf")
+long_pdf.write_bytes(b"")
+check("a docId of six letters (times-2687) finds its PDF",
+      scan_crop.gale_pdf(puzzle("times-1", "NOZODX966931640")) == long_pdf)
 check("a link.gale.com permalink names the docId too",
       scan_crop.gale_pdf(puzzle("independent-4939", url="https://link.gale.com/apps/doc/FQ4202731560/INDA?u=x")).name
       == "GALE_FQ4202731560.pdf")

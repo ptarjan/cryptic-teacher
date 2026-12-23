@@ -36,7 +36,7 @@ MEDIA_ROOT = (ROOT if os.environ.get("CT_DOWNLOADS") or not local_config.path("m
 GALE_CROSSWORDS = ROOT.parent / "Gale crosswords"
 #: The Gale docId in a puzzle's source.url: "docId=GALE%7CCS52504471" (a Times page) or ".../apps/doc/FQ4202731560/INDA"
 #: (the other archives' permalink); the page is GALE_<docId>.pdf in its paper's Fetched folder.
-GALE_DOC_ID = re.compile(r"(?:docId=GALE(?:%7C|\|)|/apps/doc/)([A-Z]{2}\d{8,12})", re.IGNORECASE)
+GALE_DOC_ID = re.compile(r"(?:docId=GALE(?:%7C|\|)|/apps/doc/)([A-Z]{2}(?:[A-Z]{4})?\d{8,12})", re.IGNORECASE)
 #: The Times Jumbo puzzle pages (GALE_<docId>.pdf, tools/gale_fetch.py) and, apart, the solutions
 #: the Times printed a week or two later (the same naming).
 TIMES_JUMBO_FETCHED = GALE_CROSSWORDS / "TimesJumbo" / "Fetched"

@@ -157,7 +157,7 @@ TIMES_JUMBO_SOLUTIONS_DIR = f"{GALE_ROOT}/TimesJumbo/Solutions"
 MEPHISTO_DIR = f"{GALE_ROOT}/Mephisto/Fetched"
 MEPHISTO_SOLUTIONS_DIR = f"{GALE_ROOT}/Mephisto/Solutions"
 CHANNEL = os.environ.get("GALE_FETCH_CHANNEL", "web.cryptic-crosswords")
-DOC = re.compile(r"[A-Z]{2}\d{8,12}", re.IGNORECASE)
+DOC = re.compile(r"[A-Z]{2}(?:[A-Z]{4})?\d{8,12}", re.IGNORECASE)
 
 
 class Stop(Exception):
