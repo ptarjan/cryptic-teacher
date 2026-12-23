@@ -34,6 +34,7 @@ ASK = """A cryptic crossword's preamble may change the rules for some of its clu
 - "numeralsAsFigures": the preamble says answers are written in the grid with figures in place of Roman numerals ("figures must be substituted for any of the following Roman numerals"). Not this: digits or numbers in the grid by any other rule, or Roman numerals in the clues only.
 - "definitionAnywhere": the preamble says each clue's definition may be at any place in it, or that each clue holds a definition and other indications of the answer "not necessarily in this order". Not this: clues that only have extra or misprinted words, or definitions moved to another clue.
 - "anagram", "hidden", "reversal", "first", "last", "homophone", "deletion", "container", "substitution": the preamble says every such clue works that way, so no clue word need signal it.
+- Printer's Devilry ("each clue is a passage from which the printer has removed a hidden answer, closing the gap") signs two things: the clue defines nothing, and its answer is what the printer deleted. Grant ["noDefinition", "deletion"], for every clue of this kind that the preamble does not except.
 - A preamble that says each clue hides a word "a synonym of which is the answer" signs two steps: grant ["hidden", "substitution"] (the hidden word, then its synonym swapped in: sub(hid(...), HIDDEN, ANSWER)), with "noDefinition" when the clue has no other defining words.
 
 Reply with one JSON object and nothing else:
@@ -58,7 +59,7 @@ def ask(puzzle, read):
     for _ in range(2):
         grants = read(prompt + ("\nYour last reply was refused:\n" + "\n".join(wrong) if wrong else "")).get("grants")
         new = puzzle_schema.order({**puzzle, "preambleGrants": grants})
-        wrong = [p for p in puzzle_schema.validate(new) if "preambleGrants" in p] or preamble_grants.problems(new)
+        wrong = [p for p in puzzle_schema.validate(new) if "preambleGrants" in p] or preamble_grants.problems(new) + preamble_grants.devilry_problems(new)
         if not wrong:
             return new
     raise ValueError("; ".join(wrong))

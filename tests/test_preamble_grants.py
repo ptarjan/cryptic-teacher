@@ -126,6 +126,24 @@ try:
 except ValueError:
     same("a second bad quote is no reading", "refused", "refused")
 
+# Printer's Devilry: a fresh reading that leaves out `deletion` goes back; a committed one is not judged.
+PD = "Each clue, except 2 Down, is a passage from which the printer has removed a hidden answer, closing the gap."
+ONLY = {"grants": ["noDefinition"], "clues": ["across"], "words": "the printer has removed a hidden answer"}
+BOTH = {**ONLY, "grants": ["noDefinition", "deletion"]}
+devil = {k: v for k, v in puzzle(preamble=PD).items() if k != "preambleGrants"}
+replies, asked = [{"grants": [ONLY]}, {"grants": [BOTH]}], []
+same("a Devilry reading without deletion is asked for again",
+     read_preamble.ask(devil, lambda prompt: (asked.append(prompt), replies.pop(0))[1])["preambleGrants"], [BOTH])
+same("and names the clues lacking it", "for 1-across, 4-across, 5-across" in asked[1], True)
+same("deletion in a grant of its own will do",
+     G.devilry_problems(puzzle(preamble=PD, grants=[ONLY, {**ONLY, "grants": ["deletion"]}])), [])
+same("a committed reading without it still validates", G.problems(puzzle(preamble=PD, grants=[ONLY])), [])
+same("another sentence's undefined clue needs no deletion",
+     G.devilry_problems(puzzle(preamble=PD + " " + SAYS, grants=[BOTH, {**TWO, "clues": ["2-down"]}])), [])
+named = "This is a Printer’s Devilry puzzle, in which the letters of each light are left out."
+quote = {"grants": ["noDefinition"], "words": "the letters of each light are left out"}
+same("the form's name marks its sentence", len(G.devilry_problems(puzzle(preamble=named, grants=[quote]))), 1)
+
 # partnerClue: a run-together clue's partner words are no link words; an ordinary clue's stray words still are.
 import validate_shape_warn as VW
 RT = "Clues to the pairs of across answers have been run together."

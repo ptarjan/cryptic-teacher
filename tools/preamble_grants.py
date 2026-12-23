@@ -49,6 +49,28 @@ def wants_partner(puzzle):
         and not any(PARTNER_CLUE in g["grants"] for g in puzzle["preambleGrants"])
 
 
+#: Printer's Devilry: the printer deleted the answer from each passage, so no clue word signals the deletion either.
+DEVILRY = re.compile(r"\bprinter[’']s devilry\b|\bprinter\b[^.]{0,40}\b(?:removed|omitted|deleted)\b", re.I)
+
+
+def devilry_problems(puzzle):
+    """Problems of a fresh reading only (read_preamble.ask), never of a committed one: words saying the printer
+    deleted the answer sign `noDefinition` for a clue and not `deletion`."""
+    preamble = " ".join(str(puzzle.get("preamble") or "").split())
+    said = [s for s in re.split(r"(?<=\.)\s+", preamble) if DEVILRY.search(s)]
+    out = []
+    for g in puzzle.get("preambleGrants") or []:
+        words = " ".join(str(g.get("words") or "").split())
+        if NO_DEFINITION not in g["grants"] or not (DEVILRY.search(words) or any(words in s for s in said)):
+            continue
+        lacking = [entry_id(e) for e in puzzle.get("entries") or []
+                   if covers(g, entry_id(e)) and not allows(puzzle, "deletion", entry_id(e))]
+        if lacking:
+            out.append(f"preambleGrants: {g['words']!r} is Printer's Devilry, where the answer is what the printer "
+                       f"deleted: grant \"deletion\" as well as \"noDefinition\" for {', '.join(lacking)}")
+    return out
+
+
 def unread(puzzle):
     """Whether the puzzle prints a preamble nobody has read for grants."""
     return bool(puzzle.get("preamble")) and "preambleGrants" not in puzzle
