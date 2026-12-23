@@ -24071,6 +24071,8 @@ def cut_mended_text(readers, puzzle):
 #: (_known). The clue is taken only where one reader's count sums to the light's length (a linked group's), no suspect word stands, and every
 #: line is so settled: else it stays cut. The old text need hold none of the new words (a held copy is often damaged), but its head must.
 _COUNT_LETTER = re.compile(r"\s[(\uff08\[][A-Za-z][)\uff09\]]\W{0,2}$")
+#: A count a reader opened or closed with a brace ("{8}", "(3}"): it ends a relay chain as a bracketed one does.
+_COUNT_BRACE = re.compile(r"(?:\{\s*\d{1,2}(?:\s*[,.\-]\s*\d{1,2})*\s*[)\uff09}\]]?|\d\})\s*$")
 RELAY = True
 RELAY_WORDS = True
 _COUNT_TAIL = re.compile(r"\s*[(\uff08\[{]?\s*(\d{1,2}(?:\s*[,.\-\u2013:;]\s*\d{1,2})*)\s*[)\uff09\]]?\s*$")
@@ -24198,7 +24200,13 @@ def _relay_chain(windows, number, head):
             a = _squeeze(" ".join(_line_words(ln[4])[1]))[:8]
             k = min(len(a), len(head), 8)
             return k >= 3 and (a[:k] == head[:k] or ocr_clues.within_one(a[:k], head[:k]))
-        spots = [sp for sp in spots if any(heads(ln) for ln in sp)]
+        def shared(ln):
+            return len(os.path.commonprefix([_squeeze(" ".join(_line_words(ln[4])[1])), head]))
+        # HEAD_DAMAGED: a held copy damaged inside its first letters ("He is associated with chosen" for "He is chosen") matches no
+        # spot: the one that shares the most of them, three at least as above, is the clue's (never the answers list's "13 Fruit")
+        most = max(shared(ln) for sp in spots for ln in sp)
+        spots = [sp for sp in spots if any(heads(ln) for ln in sp)] \
+            or [sp for sp in spots if most >= 3 and any(shared(ln) == most for ln in sp)]
         if len(spots) != 1:
             return None
     if not spots:
@@ -24239,7 +24247,7 @@ def _relay_chain(windows, number, head):
         return None
     out, cur = [near(best)], best
     for _ in range(6):
-        if any(_COUNT_END.search(w[4]) or _COUNT_LETTER.search(w[4]) for w in out[-1]):
+        if any(_COUNT_END.search(w[4]) or _COUNT_LETTER.search(w[4]) or _COUNT_BRACE.search(w[4]) for w in out[-1]):
             return out
         c = (cur[1] + cur[3]) / 2
         nxt = [w for w in pool if abs((w[1] + w[3]) / 2 - c - pitch) < 0.3 * pitch and 0 < w[0] - best[0] < indent + itol and _clue_number(w[4]) is None]
@@ -24250,6 +24258,37 @@ def _relay_chain(windows, number, head):
     return None
 
 
+#: LIGATURE_READ (relay only): the print's "fi" and "ffi" are one piece of type, which both RapidOCR readers take for one letter
+#: ("nnally", "omcer", "ofcer", "frm", "Alter" for "filter"), alike, so no vote can put it back. (read, printed).
+LIGATURE_READS = (("m", "ffi"), ("n", "fi"), ("f", "ffi"), ("f", "fi"))
+
+
+def _ligature_word(word, mid):
+    """`word` with the ligature a reader took for one letter put back (LIGATURE_READ): a word no list has that exactly one of
+    LIGATURE_READS makes a known one; `mid` (the word opens no sentence), a capital "A" before letters that "fi" makes a word
+    ("a Arm holder": "a firm holder") is the ligature though the word read is one. Else `word` as read."""
+    m = re.fullmatch(r"([^A-Za-z]*)([A-Za-z]+(?:['\u2019]s)?)([^A-Za-z]*)", word)
+    if not m:
+        return word
+    front, core, back = m.groups()
+    low = core.lower()
+    if mid and re.fullmatch(r"A[a-z]{2,}", core) and _known(core) and _known("fi" + low[1:]):
+        return f"{front}fi{low[1:]}{back}"
+    if len(core) < 3 or back.startswith("-") or _known(core) or mid and core[0].isupper():  # "Nico" is a name, not "Fico"  # "fre-" of "fre- quently" is a broken word's front
+        return word
+    got = {low[:x.start()] + printed + low[x.end():] for read, printed in LIGATURE_READS for x in re.finditer(read, low)}
+    got = [g for g in got if _known(g)]
+    if len(got) != 1:
+        return word
+    return front + (got[0][0].upper() + got[0][1:] if core[0].isupper() else got[0]) + back
+
+
+def _ligatured_line(text):
+    words = text.split()
+    return " ".join(_ligature_word(w, bool(i) and not re.search(r"[.?!:\"'\u201d\u2019\u2014-]$", words[i - 1]))
+                    for i, w in enumerate(words))
+
+
 def _line_body(text, first, last):
     """`text`'s words, the clue's number off a first line's front and the count off a last line's end."""
     if first:
@@ -24257,7 +24296,7 @@ def _line_body(text, first, last):
         text = m.group(2) if m else text
     if last:
         text = _COUNT_LETTER.sub("", _COUNT_TAIL.sub("", text))
-    return text.replace("_", " ").strip()
+    return _ligatured_line(text.replace("_", " ").strip())
 
 
 def _known_as(text, seen):
@@ -24515,8 +24554,9 @@ def relay_printed(readers, number, head):
     # every window's line that opens on the clue's number, either reader's, cut at a window's edge or not: a held word any of them prints is
     # a word the print may hold (sundaytimes-1977 "wanted, or" stood in a window's first line the chain's furthest-right variant had lost)
     for by in _cut_lines(readers[:2]):
-        for ws, _, _, _, _ in by.get(number, ()):
-            out |= set(ws)
+        for ws, _, _, edge, _ in by.get(number, ()):
+            # WINDOW_STUB: the last word of a line its window cut is a stub ("so ma" of "so marked"), no word the print holds
+            out |= set(ws[:-1] if edge else ws)
     return out
 
 
@@ -24603,6 +24643,10 @@ def suspect_relay_ok(new, held, bad, printed, band=frozenset()):
     if any((a not in have or b not in have) and uni.get(a + b, 0) > uni.get(b, 0) for a, b in zip(laid, laid[1:])):
         return None
     sound = [w for w in words if w not in bad and not any(len(b) > 2 and b in w for b in bad)]
+    # HELD_PIECES: two laid words run together ("aboutwith") and the front of a word broken at a line's end ("tar-" of "target")
+    # are not words the laid clue lacks
+    pairs = {a + b for a, b in zip(laid, laid[1:])}
+    sound = [w for w in sound if not (_squeeze(w) in pairs or re.search(r"[A-Za-z]-$", w) and any(n.startswith(_squeeze(w)) for n in laid))]
     for w in map(_squeeze, sound):
         if (w in printed or w in band) and not any(w == n or len(w) > 2 and (n.endswith(w) or ocr_clues.within_one(w, n)) for n in laid):
             return None
