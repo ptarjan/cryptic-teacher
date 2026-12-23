@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -160,9 +161,40 @@
     "enumeration": "7"
    },
    "solution": "SEAWEED",
-   "annotationWithheld": {
-    "why": "Veneration in the germ (7): the wordplay AWE inside SEED gives the letters, but no clue word defines the answer as held",
-    "clue": "Veneration in the germ"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the germ",
+       "at": 14,
+       "gives": "SEED",
+       "note": "a germ can be a seed, the part from which a plant grows"
+      },
+      {
+       "words": "Veneration",
+       "at": 0,
+       "gives": "AWE",
+       "note": "veneration is awe, deep respect"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Even a microbe can feel deep respect.",
+     "walkthrough": "Nothing here defines the answer: old Times clues sometimes gave the wordplay alone. The word built is a marine plant; the 'germ' is the botanical kind, as in wheat germ."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "germ"
+    }
    }
   },
   {
@@ -312,14 +344,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "I posted something to'the bank",
+    "text": "I posted something to the bank",
     "enumeration": "7"
    },
    "solution": "DEPOSIT",
-   "annotationWithheld": {
-    "why": "I posted something to the bank (7): an anagram of I POSTED, but no clue word signals the rearrangement as held",
-    "clue": "I posted something to'the bank",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "something to the bank",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "I posted",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "I sent an item by mail to my bank.",
+     "walkthrough": "The sentence reads straight through as a letter in the post; stop after 'posted', and the rest is the definition.",
+     "definitionFit": "Money paid into an account is something handed over to a bank."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "posted"
+    }
    }
   },
   {
@@ -341,9 +395,39 @@
     ]
    },
    "solution": "LOGCABIN",
-   "annotationWithheld": {
-    "why": "Record the taxi's arrival (3,5): LOG + CAB + IN gives the letters, but no clue word defines the answer as held",
-    "clue": "Record the taxi's arrival"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Record",
+       "at": 0,
+       "gives": "LOG",
+       "note": "a log is a record, such as a ship's journal"
+      },
+      {
+       "words": "the taxi's",
+       "at": 7,
+       "gives": "CAB",
+       "note": "a taxi is a cab"
+      },
+      {
+       "words": "arrival",
+       "at": 18,
+       "gives": "IN",
+       "note": "in can mean arrived, as when a train is in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Make a note of when the hired car gets here.",
+     "walkthrough": "Nothing here defines the answer: old Times clues sometimes gave the wordplay alone. The phrase built is a frontiersman's timber dwelling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Record"
+    }
    }
   },
   {
@@ -936,9 +1020,49 @@
     "enumeration": "7"
    },
    "solution": "CURLEWS",
-   "annotationWithheld": {
-    "why": "Dirty dog, Lewis, I've left him (7): CUR + LEWIS less I gives the letters, but no clue word defines the answer as held",
-    "clue": "Dirty dog, Lewis, I've left him"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Dirty dog",
+       "at": 0,
+       "gives": "CUR",
+       "note": "a cur is a mongrel, and also a contemptible person"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "left him",
+         "at": 23,
+         "note": "having left means having gone away, so something is taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lewis",
+         "at": 11
+        },
+        {
+         "words": "I've",
+         "at": 18,
+         "gives": "I",
+         "note": "I've is 'I have': the 'have' belongs with the next word, leaving I"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tells a scoundrel called Lewis that they have walked out on another man.",
+     "walkthrough": "Nothing here defines the answer: old Times clues sometimes gave the wordplay alone. The word built names wading birds with long curved bills."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {

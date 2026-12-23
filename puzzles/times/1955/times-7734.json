@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -34,9 +35,37 @@
     "enumeration": "7"
    },
    "solution": "HERRING",
-   "annotationWithheld": {
-    "why": "A German gentleman in the German capital: HERR + IN + G builds the answer but no clue word is left to define a fish",
-    "clue": "A German gentleman in the German capital"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A German gentleman",
+       "at": 0,
+       "gives": "HERR",
+       "note": "Herr is the German for Mr or gentleman"
+      },
+      {
+       "words": "in",
+       "at": 19
+      },
+      {
+       "words": "the German capital",
+       "at": 22,
+       "gives": "G",
+       "note": "the capital letter of the word German is G"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man from Germany is visiting Berlin.",
+     "walkthrough": "'German capital' suggests Berlin or Bonn, but it is only the capital letter. Nothing defines the answer, a North Sea food fish: old Times clues sometimes gave the wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
    }
   },
   {
@@ -94,9 +123,38 @@
     "enumeration": "7"
    },
    "solution": "ROMANIC",
-   "annotationWithheld": {
-    "why": "Man, I am taken in by a bird that never existed: R(OMANI)C... ROC around MAN + I builds the answer but no clue word is left to define it",
-    "clue": "Man, I am taken in by a bird that never existed"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "am taken in by",
+       "at": 7,
+       "note": "being taken in by something can mean being put inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a bird that never existed",
+       "at": 22,
+       "gives": "ROC",
+       "note": "the roc is the giant legendary bird of the Arabian Nights"
+      },
+      {
+       "words": "Man, I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone confesses to being fooled by a mythical creature.",
+     "walkthrough": "'taken in' reads as 'deceived', but it is meant literally. Nothing defines the answer, a word for Latin-derived languages: old Times clues sometimes gave the wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "taken"
+    }
    }
   },
   {
@@ -523,10 +581,33 @@
     "enumeration": "10"
    },
    "solution": "BALLISTICS",
-   "annotationWithheld": {
-    "why": "Cab is still essential to artillerymen: CAB IS STILL is an anagram of the answer but no word signals the anagram ('essential' belongs to the definition)",
-    "clue": "Cab is still essential to artillerymen",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "essential to artillerymen",
+      "at": 13,
+      "note": "this describes the answer, a noun, as something gunners cannot do without"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Cab is still",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gunners still cannot manage without a taxi.",
+     "walkthrough": "The sentence runs straight on, but it breaks after 'still'.",
+     "definitionFit": "Gunners rely on the science of how projectiles fly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "still"
+    }
    }
   },
   {
