@@ -1390,8 +1390,9 @@ pool_replan() {
     fi
     pool_topup
     # Not past the budget: every run finished is one more serial commit, and
-    # the turn must come back round to the check above.
-    while [ $(( (${EPOCHREALTIME/[.,]/} - t0) / 1000000 )) -lt "$POOL_PLAN_SECS" ] && [ "$RELOAD_ASKED" != 1 ] &&
+    # the turn must come back round to the check above. Nor past an order that is ready: a bag's
+    # commit is minutes in which the pool launches off the old one (nine of them, 12-23).
+    while [ ! -e "$f.done" ] && [ $(( (${EPOCHREALTIME/[.,]/} - t0) / 1000000 )) -lt "$POOL_PLAN_SECS" ] && [ "$RELOAD_ASKED" != 1 ] &&
           p=$(pool_finished) && [ -n "$p" ]; do pool_reap; done
     sleep "$POOL_PLAN_POLL"
   done

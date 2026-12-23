@@ -459,6 +459,19 @@ early_replan() {
 early=$(early_replan 2>/dev/null)
 check "a planner stopped after working its order out: the order is taken" "1 queue=a3 a2 a1" \
   "$(printf '%s\n' "$early" | grep -c '^--- re-plan done in [0-9]*s (planner [0-9?]*s): order taken') $(printf '%s\n' "$early" | grep '^queue=')"
+# An order ready while a finished run is committed is taken before the next is: the stub's commit lasts
+# until the order is there, and there is always one more finished run.
+ready_replan() {
+  queue=(a1 a2 a3) at=0
+  pool_topup() { :; }
+  pool_finished() { echo 1; }
+  pool_reap() { echo reaped; until [ -e "$f.done" ]; do sleep 0.05; done; sleep 0.1; }   # f: pool_replan's own
+  RELOAD_ASKED=0 POOL_PLANNED=0 PLAN_REVERSE=1 POOL_PLAN_SECS=60 POOL_PLAN_POLL=0.1 pool_replan
+  echo "queue=${queue[*]}"
+}
+ready=$(ready_replan 2>/dev/null)
+check "an order that is ready is taken before another finished run is committed" "1 queue=a3 a2 a1" \
+  "$(( $(printf '%s\n' "$ready" | grep -c '^reaped') <= 1 )) $(printf '%s\n' "$ready" | grep '^queue=')"
 # A reload asked (USR1/HUP) while the planner runs abandons the re-plan at once, instead of
 # waiting out POOL_PLAN_SECS with old code (reload_due holds while POOL_PLAN_BUSY): the planner is
 # killed, the queue keeps its order, and the busy mark is cleared for run_pool's reload.
