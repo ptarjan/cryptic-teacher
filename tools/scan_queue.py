@@ -1116,11 +1116,34 @@ def requests():
     return own + [r for r in shared if (r["id"], r.get("clues"), r["requestedAt"]) not in seen]
 
 
+#: Puzzles being corrected by hand from their page images, {id: why}: no reread of one is asked for or open until its
+#: row is deleted.
+BY_HAND = Path(__file__).resolve().parent / "data" / "reread_by_hand.json"
+#: A request for this alone is never open, held or not: the hand correction of its puzzle is the work it asked for.
+#: The rows stay in the lists (requests() would bring a deleted one back from the shared copy).
+HAND_ONLY_WHY = "glued clue"
+
+
+@functools.lru_cache(maxsize=4)
+def by_hand(path):
+    """The ids of BY_HAND (`path`)."""
+    with open(path, encoding="utf-8") as f:
+        return frozenset(json.load(f))
+
+
+def _rereadable(r):
+    """Whether request `r` asks for anything a re-read may answer."""
+    return r.get("why") != [HAND_ONLY_WHY]
+
+
 def open_requests():
-    """The requests whose source has not been read since."""
+    """The requests whose source has not been read since, of puzzles not held for hand correction (BY_HAND)."""
+    held = by_hand(BY_HAND)
     by = _sorted_sources(sources())[1]
     out = []
     for r in requests():
+        if r["id"] in held or not _rereadable(r):
+            continue
         row = by.get((r["filer"], r["source"]))
         if row is None or read_before(row, when(r["requestedAt"])):
             out.append(r)
@@ -1383,7 +1406,9 @@ def redo_requests():
 
 
 def all_open_requests():
-    return open_requests() + flagged_requests() + redo_requests() + vote_mended_requests() + count_left_requests()
+    held = by_hand(BY_HAND)
+    derived = flagged_requests() + redo_requests() + vote_mended_requests() + count_left_requests()
+    return open_requests() + [r for r in derived if r["id"] not in held]
 
 
 def request_reread(puzzle, clues, why, one=False):
@@ -1392,7 +1417,8 @@ def request_reread(puzzle, clues, why, one=False):
     misread. Returns the request filed, or None: not an OCR channel
     (provenance.OCR_CHANNELS, read off source.retrievedFrom), no filer
     ledger names its source (a book has no re-read), or these clues were
-    asked about already, or the puzzle is in reread_unfixable.json. `one`:
+    asked about already, or the puzzle is in reread_unfixable.json or held for hand
+    correction (BY_HAND). `one`:
     the caller asks about this puzzle alone, so its source is read off the
     ledgers (source_of), not out of every row held (sources())."""
     import provenance
@@ -1400,6 +1426,8 @@ def request_reread(puzzle, clues, why, one=False):
         return None
     import clue_cutoff
     if puzzle["id"] in clue_cutoff.unfixable():  # tools/data/reread_unfixable.json: a reread cannot mend it
+        return None
+    if puzzle["id"] in by_hand(BY_HAND):
         return None
     found = source_of(puzzle["id"]) if one else sources().get(puzzle["id"])
     if found is None:
@@ -1411,7 +1439,7 @@ def request_reread(puzzle, clues, why, one=False):
     # A request naming a doubted answer is not swallowed by an earlier one of the same clues that did not (times-4297:
     # asked 12-06 for a shared head, so its 12-07 doubt filed nothing and the queue never knew it).
     if any(r["id"] == puzzle["id"] and r["clues"] == key and (DOUBTED_ANSWER not in why or DOUBTED_ANSWER in (r.get("why") or ()))
-           for r in requests()):
+           for r in requests() if _rereadable(r)):
         return None
     req = {"id": puzzle["id"], "filer": found[0], "source": found[1], "clues": key,
            "why": sorted(set(why)), "requestedAt": now()}
