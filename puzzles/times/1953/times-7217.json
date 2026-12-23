@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -189,7 +190,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Idle,.. see, and sheltered",
+    "text": "Idle, see, and sheltered",
     "enumeration": "3,4",
     "separators": [
      {
@@ -199,10 +200,33 @@
     ]
    },
    "solution": "LEESIDE",
-   "annotationWithheld": {
-    "why": "Clue 'Idle, see, and sheltered' (scan agrees): IDLE + SEE rearranged give LEESIDE, defined by 'sheltered', but no clue word signals an anagram, so the parse has an unindicated operation.",
-    "clue": "Idle,.. see, and sheltered",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sheltered",
+      "at": 15,
+      "note": "describes the side of a ship or hill turned away from the wind"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Idle, see",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is lazing about, looking on, safely out of the weather.",
+     "walkthrough": "The commas make a list of three descriptions, but the first two words are only there for their letters.",
+     "definitionFit": "The side away from the wind is the one protected from it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Idle"
+    }
    }
   },
   {
@@ -837,9 +861,53 @@
     "enumeration": "7"
    },
    "solution": "RHUBARB",
-   "annotationWithheld": {
-    "why": "Clue 'Wallace's Ben gets confused with his horse' (scan agrees): HUR (from Lew Wallace's Ben-Hur) rearranged plus BARB gives RHUBARB, but no clue word defines the answer.",
-    "clue": "Wallace's Ben gets confused with his horse"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 28,
+       "note": "with means alongside, so one part is set next to another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "gets confused",
+         "at": 14,
+         "note": "something confused has lost its proper order, so letters are to be mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Wallace's Ben",
+         "at": 0,
+         "gives": "HUR",
+         "note": "Lew Wallace wrote the novel 'Ben-Hur', so his Ben's other name is HUR"
+        }
+       ]
+      },
+      {
+       "words": "his horse",
+       "at": 33,
+       "gives": "BARB",
+       "note": "a barb is a breed of horse from North Africa"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Ben cannot tell himself apart from his mount.",
+     "walkthrough": "No word defines the plant. Wallace is Lew Wallace, the American author whose hero was a chariot racer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Wallace's"
+    }
    }
   },
   {
@@ -855,9 +923,48 @@
     "enumeration": "7"
    },
    "solution": "AMOUNTS",
-   "annotationWithheld": {
-    "why": "Clue 'Cracked nut swallowed by Amos' (scan agrees): NUT rearranged inside AMOS gives AMOUNTS, but no clue word defines the answer.",
-    "clue": "Cracked nut swallowed by Amos"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "swallowed by",
+       "at": 12,
+       "note": "what is swallowed ends up inside the swallower, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Amos",
+       "at": 25
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Cracked",
+         "at": 0,
+         "note": "something cracked is broken up, so letters are to be rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nut",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Amos has eaten a nut that was already out of its shell.",
+     "walkthrough": "No word defines the answer: the whole clue is a recipe for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cracked"
+    }
    }
   },
   {
@@ -997,14 +1104,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "Progress of a glib man'",
+    "text": "Progress of a glib man",
     "enumeration": "7"
    },
    "solution": "AMBLING",
-   "annotationWithheld": {
-    "why": "Clue 'Progress of a glib man' (scan agrees): GLIB MAN rearranged gives AMBLING, defined by 'Progress', but no clue word signals an anagram.",
-    "clue": "Progress of a glib man'",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Progress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "glib man",
+       "at": 14,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A smooth talker is getting on in life.",
+     "walkthrough": "'Progress' suggests a career, but it is plain movement on foot.",
+     "definitionFit": "Walking along at a leisurely pace is one way of moving forward."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Progress"
+    }
    }
   },
   {
@@ -1291,9 +1420,35 @@
     "enumeration": "4"
    },
    "solution": "ALBA",
-   "annotationWithheld": {
-    "why": "Clue 'Flowerless alabaster' (scan agrees): ALABASTER less ASTER (a flower), its letters taken out in order, gives ALBA, but no clue word defines the answer.",
-    "clue": "Flowerless alabaster"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Flowerless",
+       "at": 0,
+       "note": "without a flower: the letters of a garden bloom, in order but not all together, are taken out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "alabaster",
+       "at": 11
+      },
+      {
+       "gives": "ASTER"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of white stone has no blooms carved on it.",
+     "walkthrough": "The flower to remove is an ASTER, and its letters are not all side by side in the stone. No word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Flowerless"
+    }
    }
   },
   {
@@ -1309,9 +1464,30 @@
     "enumeration": "10"
    },
    "solution": "OSSIFRAGES",
-   "annotationWithheld": {
-    "why": "Clue 'A fig's roses (anag.)' (scan agrees): the letters of A FIG'S ROSES give OSSIFRAGES, but the clue has no definition.",
-    "clue": "A fig's roses (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 15,
+       "note": "the setter's label, short for anagram: the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A fig's roses",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The word is an old name for ospreys or for the lammergeier, a bone-breaking vulture."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]
