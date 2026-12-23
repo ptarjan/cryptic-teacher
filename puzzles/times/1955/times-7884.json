@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -686,17 +687,11 @@
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "in",
-       "at": 19,
-       "note": "'in' here signals that the letters are put into a new form, rearranged into the place named"
-      }
-     ],
      "parts": [
       {
        "words": "I drank",
-       "at": 0
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
       },
       {
        "words": "a cod",
@@ -705,12 +700,13 @@
      ]
     },
     "explanation": {
-     "surface": "Someone drank and ate fish on a mountain holiday.",
-     "walkthrough": "The letters of I DRANK and A COD, joined by 'with', rearrange into the range in upstate New York.",
-     "definitionFit": "A mountain range in north-eastern New York State, often spoken of with the plural article."
+     "surface": "A traveller shares a drink with a fish high in the hills.",
+     "walkthrough": "The answer is the singular form of the name, as used before 'Mountains'.",
+     "definitionFit": "This is the name of a range in the north of New York State."
     },
     "features": {
-     "aptDefinition": false
+     "aptDefinition": false,
+     "joke": "absurd"
     }
    }
   },
@@ -727,9 +723,49 @@
     "enumeration": "7"
    },
    "solution": "ASSISTS",
-   "annotationWithheld": {
-    "why": "A donkey is the reverse of a saint (7): ASS + IS + TS (saint reversed) builds the letters, but no word in the clue defines the answer",
-    "clue": "A donkey is the reverse of a saint"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A donkey",
+       "at": 0,
+       "gives": "ASS",
+       "note": "ass is another name for the animal"
+      },
+      {
+       "words": "is",
+       "at": 9
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "the reverse of",
+         "at": 12,
+         "note": "the reverse of something is that thing turned round, so letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a saint",
+         "at": 27,
+         "gives": "ST",
+         "note": "St is the abbreviation for saint"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stubborn animal is nothing like a holy person.",
+     "walkthrough": "'The reverse of' looks like 'the opposite of', but it acts on the letters. No part of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reverse"
+    }
    }
   },
   {
@@ -957,34 +993,29 @@
    "annotation": {
     "definitions": [
      {
-      "text": "In roads from Greece",
-      "at": 0
+      "text": "from Greece",
+      "at": 9,
+      "note": "the phrase describes people by their origin, so it stands for a people who came from there"
      }
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "from",
-       "at": 9,
-       "note": "'from' here means made out of, so the letters before it are the raw material for a new arrangement"
-      }
-     ],
      "parts": [
       {
        "words": "In roads",
-       "at": 0
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
-    "andLit": true,
     "explanation": {
-     "surface": "Roads leading in from Greece, or incursions launched from there.",
-     "walkthrough": "The letters of IN ROADS rearranged give the ancient people; read whole, the clue recalls the Dorian invasions that made inroads into Greece.",
-     "definitionFit": "The ancient Hellenic people who moved into Greece from the north and settled the Peloponnese."
+     "surface": "Incursions are being made by an army out of Greece.",
+     "walkthrough": "'In roads' suggests 'inroads', a military advance.",
+     "definitionFit": "They were one of the main peoples of the ancient Hellenic world, along with the Ionians and Aeolians."
     },
     "features": {
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "roads"
     }
    }
   },

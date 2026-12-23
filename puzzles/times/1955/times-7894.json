@@ -67,7 +67,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -573,9 +574,41 @@
     "enumeration": "5"
    },
    "solution": "SEDGE",
-   "annotationWithheld": {
-    "why": "Othello was absent from the last battle on English soil: SEDGEMOOR less MOOR gives SEDGE, but no word defines the plant; every word is wordplay",
-    "clue": "Othello was absent from the last battle on English soil"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "was absent from",
+       "at": 8,
+       "note": "to be absent is to be missing, so letters have to be taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the last battle on English soil",
+       "at": 24,
+       "gives": "SEDGEMOOR",
+       "note": "Sedgemoor, fought in Somerset in 1685, is often called the last pitched battle in England"
+      },
+      {
+       "words": "Othello",
+       "at": 0,
+       "gives": "MOOR",
+       "note": "Othello is the Moor of Venice in Shakespeare's play"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shakespeare's general failed to turn up for a historic English fight.",
+     "walkthrough": "Sedgemoor ended the Duke of Monmouth's rebellion against James II. No part of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Othello"
+    }
    }
   },
   {
@@ -600,25 +633,19 @@
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "in this",
-       "at": 14,
-       "note": "the setter points to a state in which the letters are thrown into disorder and re-formed"
-      }
-     ],
      "parts": [
       {
        "words": "Men last even",
-       "at": 0
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "andLit": true,
     "explanation": {
-     "surface": "People endure even in bondage.",
-     "walkthrough": "No usual anagram signal appears; the clue reads as a whole, with 'Men last even' rearranged to give the state men endure.",
-     "definitionFit": "Bondage, the condition of being made a slave, is a state men may survive in."
+     "surface": "People manage to survive even under terrible conditions.",
+     "walkthrough": "The whole clue also works as the definition: 'this' is a condition that people endure.",
+     "definitionFit": "Being held in bondage is a condition that human beings have nevertheless managed to survive."
     },
     "features": {
      "aptDefinition": false
@@ -722,9 +749,50 @@
     "enumeration": "8"
    },
    "solution": "IMMOLATE",
-   "annotationWithheld": {
-    "why": "I get a decoration, nothing tardy: I + MM + O + LATE gives IMMOLATE, but no word defines it; every word is wordplay or link",
-    "clue": "I get a decoration, nothing tardy"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "get",
+       "at": 2,
+       "note": "to get something is to acquire it, so the next piece is joined on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I",
+       "at": 0
+      },
+      {
+       "words": "a decoration",
+       "at": 6,
+       "gives": "MM",
+       "note": "MM is the Military Medal, a British award for bravery"
+      },
+      {
+       "words": "nothing",
+       "at": 20,
+       "gives": "O",
+       "note": "O looks like a zero, so it stands for nothing"
+      },
+      {
+       "words": "tardy",
+       "at": 28,
+       "gives": "LATE",
+       "note": "tardy means late"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is awarded a medal without any delay.",
+     "walkthrough": "'Decoration' is a medal, not an ornament. No part of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "decoration"
+    }
    }
   },
   {
