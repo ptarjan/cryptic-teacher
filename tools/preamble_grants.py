@@ -29,6 +29,9 @@ PARTNER_CLUE = "partnerClue"
 #: "All clues to words of six and seven letters are wrongly numbered" (Listener 1470, 1591, 1694): the whole clue of a
 #: covered entry is printed at another covered entry's number, which its annotation names (annotation.whole_source).
 CLUE_ELSEWHERE = "clueElsewhere"
+#: "Figures must be substituted for any of the following Roman numerals" (Listener 1313): a covered entry may be altered
+#: by a `numeral` step, its Roman numerals written as figures.
+NUMERALS_AS_FIGURES = "numeralsAsFigures"
 
 GROUPS = ("across", "down")
 
@@ -159,6 +162,8 @@ def used(puzzle, entry):
         out.add(BUILDS_ENTRY)
     if entry.get("wordplaySource") and entry.get("wordplaySource") == entry.get("definitionSource"):
         out.add(CLUE_ELSEWHERE)
+    if any(step.get("op") == "numeral" for step in (entry.get("alteration") or {}).get("steps") or []):
+        out.add(NUMERALS_AS_FIGURES)
     return out
 
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Roman numerals entered as figures (Listener 1313): the preamble's words state digits and the `numeral`
-# alteration step, the step verifies each figure, and it stands nowhere the preamble does not say so.
+# alteration step, the step verifies each figure, and it stands nowhere preambleGrants does not give numeralsAsFigures.
 #
 #     python3 tests/test_numeral_alteration.py
 import copy
@@ -29,10 +29,14 @@ PRE = ("Before insertion in the diagram, figures must be substituted for any of 
 op = pi.ALTERATION_OPS["numeral"]
 
 same("its words state digits", fetch_puzzle.digits_stated({"preamble": PRE}), True)
-same("and the numeral step", pi.states_numerals({"preamble": PRE}), True)
-for text in ("The theme is historical figures.", "Figures must be read backwards.",
-             "Roman numerals appear in some clues."):
-    same(f"{text!r} states no numeral step", pi.states_numerals({"preamble": text}), False)
+GRANT = {"grants": ["numeralsAsFigures"],
+         "words": "figures must be substituted for any of the following Roman numerals"}
+GRANTED = {"preamble": PRE, "preambleGrants": [GRANT]}
+same("the grant states the numeral step", pi.states_numerals(GRANTED, "1-across"), True)
+for what, held_by in (("the preamble's words alone", {"preamble": PRE}),
+                      ("an empty reading", {"preamble": PRE, "preambleGrants": []}),
+                      ("a grant of other entries", {"preamble": PRE, "preambleGrants": [{**GRANT, "clues": ["down"]}]})):
+    same(f"{what} states no numeral step", pi.states_numerals(held_by, "1-across"), False)
 
 for word, entry in (("IXION", "910N"), ("SILICIOUS", "S15011010US"), ("MIX", "100110"), ("OD", "0500"),
                     ("SMILING", "S10001501NG"), ("ALIVE", "A54E"), ("ALIVE", "A504E"), ("ALIVE", "A515E"),
@@ -46,8 +50,8 @@ for word, entry, why in (("IXION", "911N", "a wrong value"), ("MIX", "1001", "a 
     same(f"{word} as {entry} is refused: {why}", op(word, entry), False)
 
 
-def flags(preamble, frm, entry, digits=True):
-    p = {"id": "x-1", "preamble": preamble, "entries": [
+def flags(frm, entry, digits=True, grants=(GRANT,)):
+    p = {"id": "x-1", "preamble": PRE, "preambleGrants": list(grants), "entries": [
         {"number": 1, "direction": "across", "length": len(entry), "solution": entry,
          "alteration": {"from": frm, "steps": [{"op": "numeral"}]}, "clue": {"text": "Clue"}}]}
     if digits:
@@ -57,14 +61,14 @@ def flags(preamble, frm, entry, digits=True):
     return [f[0] for f in out]
 
 
-same("the step stands under the preamble", flags(PRE, "IXION", "910N"), [])
-same("a wrong figure is flagged", flags(PRE, "IXION", "990N"), ["ALTERED"])
-same("so is one with digits not waived", flags(PRE, "IXION", "910N", digits=False), ["ALTERED"])
-same("and the step under another preamble", flags("Squares contain digits.", "IXION", "910N"), ["ALTERED"])
+same("the step stands under the grant", flags("IXION", "910N"), [])
+same("a wrong figure is flagged", flags("IXION", "990N"), ["ALTERED"])
+same("so is one with digits not waived", flags("IXION", "910N", digits=False), ["ALTERED"])
+same("and the step without the grant, the preamble's words the same", flags("IXION", "910N", grants=()), ["ALTERED"])
 same("a fill reads TOO as T00 by the numeral step, not a substitution",
-     genius_puzzles.steps_for("TOO", "T00", pi.fill_ops({"preamble": PRE})), [{"op": "numeral"}])
-same("a fill of another puzzle is offered no numeral step",
-     "numeral" in pi.fill_ops({"preamble": "Answers are reversed."}), False)
+     genius_puzzles.steps_for("TOO", "T00", pi.fill_ops(GRANTED, "1-across")), [{"op": "numeral"}])
+same("a fill of a puzzle without the grant is offered no numeral step",
+     "numeral" in pi.fill_ops({"preamble": PRE}, "1-across"), False)
 
 held = fetch_puzzle.read_puzzle_file(Path(__file__).resolve().parent.parent
                                      / "puzzles/listener/1955/listener-1313.json")
@@ -76,6 +80,11 @@ cells = {(e["position"]["x"] + i * (e["direction"] == "across"),
           e["position"]["y"] + i * (e["direction"] == "down")): c
          for e in held["entries"] for i, c in enumerate(e["solution"])}
 same("its digits total 112, as its preamble says", sum(int(c) for c in cells.values() if c.isdigit()), 112)
+ungranted = copy.deepcopy(held)
+ungranted["preambleGrants"] = []
+out = []
+pi.check_alterations(ungranted, out)
+same("without its grant listener-1313 is refused", {f[0] for f in out}, {"ALTERED"})
 spoilt = copy.deepcopy(held)
 next(e for e in spoilt["entries"] if "alteration" in e)["alteration"]["from"] += "I"
 out = []

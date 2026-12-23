@@ -1250,7 +1250,7 @@ def _numbered(before, after):
 #: before that change, or is not filed.
 ALTERATION_OPS = {
     "symbol": _symbolised,
-    # Roman numerals written as figures: only where the preamble says so (states_numerals).
+    # Roman numerals written as figures: only under the numeralsAsFigures grant (states_numerals).
     "numeral": _numbered,
     "reversal": lambda before, after: before[::-1] == after != before,
     "anagram": lambda before, after: sorted(before) == sorted(after) and before != after,
@@ -1274,21 +1274,16 @@ def replaces_word(puzzle):
     return bool(REPLACED_WORD.search((puzzle or {}).get("preamble") or ""))
 
 
-#: A preamble that has Roman numerals in answers entered as figures: Listener 1313 "figures must be
-#: substituted for any of the following Roman numerals (whether singly or in groups)".
-NUMERALS_AS_FIGURES = re.compile(r"(?i)\bfigures\s+must\s+be\s+substituted\s+for\b[^.:]{0,60}?\bRoman\s+numerals\b")
+def states_numerals(puzzle, eid):
+    """Whether the puzzle's preambleGrants gives entry `eid` numeralsAsFigures: the one case a `numeral`
+    alteration step stands. The preamble's wording alone grants nothing."""
+    return preamble_grants.allows(puzzle, preamble_grants.NUMERALS_AS_FIGURES, eid)
 
 
-def states_numerals(puzzle):
-    """Whether the puzzle's preamble says Roman numerals are entered as figures (NUMERALS_AS_FIGURES):
-    the one case a `numeral` alteration step stands."""
-    return bool(NUMERALS_AS_FIGURES.search((puzzle or {}).get("preamble") or ""))
-
-
-def fill_ops(puzzle):
-    """The ops a fill's step may be read as (genius_puzzles.steps_for): every op, `numeral` only where the
-    preamble states it."""
-    return set(ALTERATION_OPS) - (set() if states_numerals(puzzle) else {"numeral"})
+def fill_ops(puzzle, eid):
+    """The ops a fill's step for entry `eid` may be read as (genius_puzzles.steps_for): every op, `numeral`
+    only where the puzzle grants it."""
+    return set(ALTERATION_OPS) - (set() if states_numerals(puzzle, eid) else {"numeral"})
 
 
 def check_alterations(puzzle, flags):
@@ -1327,9 +1322,9 @@ def check_alterations(puzzle, flags):
                 flags.append(("ALTERED", pid, (f"{where}: step {n} is a `replacement`, but the preamble does "
                               f"not say the answer is replaced by another word")))
                 break
-            if step.get("op") == "numeral" and not states_numerals(puzzle):
-                flags.append(("ALTERED", pid, (f"{where}: step {n} is a `numeral`, but the preamble does "
-                              f"not say Roman numerals are entered as figures")))
+            if step.get("op") == "numeral" and not states_numerals(puzzle, where):
+                flags.append(("ALTERED", pid, (f"{where}: step {n} is a `numeral`, but the puzzle's preambleGrants "
+                              f"does not give this entry numeralsAsFigures")))
                 break
             if op is None or not op(word, after):
                 flags.append(("ALTERED", pid, (f"{where}: step {n} {step.get('op')!r} does "

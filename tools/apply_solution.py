@@ -843,7 +843,8 @@ def promote_clues_only(record, fill):
                 import genius_puzzles
                 import puzzle_integrity
                 builds = definitions.wordplay_builds_entry(puzzle, entry_id(e))
-                steps = genius_puzzles.steps_for(frm, entered, puzzle_integrity.fill_ops(puzzle), replace=builds)
+                steps = genius_puzzles.steps_for(frm, entered, puzzle_integrity.fill_ops(puzzle, entry_id(e)),
+                                                 replace=builds)
                 if not steps:
                     return None, None, [f"{entry_id(e)}: no alteration turns {frm} into {entered}"]
                 e["alteration"] = {"from": frm, "steps": steps,
@@ -891,7 +892,7 @@ def promote_jigsaw(record, fill):
         frm = normalise(v["from"]) if isinstance(v, dict) and v.get("from") else None
         if frm:
             entered = normalise(v["answer"])
-            steps = genius_puzzles.steps_for(frm, entered, puzzle_integrity.fill_ops(puzzle))
+            steps = genius_puzzles.steps_for(frm, entered, puzzle_integrity.fill_ops(puzzle, entry_id(e)))
             if not steps:
                 return None, None, [f"{entry_id(e)}: no alteration turns {frm} into {entered}"]
             e["alteration"] = {"from": frm, "steps": steps}
@@ -1118,7 +1119,7 @@ def main():
             import genius_puzzles
             import puzzle_integrity
             builds = definitions.wordplay_builds_entry(puzzle, entry_id(entry))
-            steps = genius_puzzles.steps_for(frm, new, puzzle_integrity.fill_ops(puzzle), replace=builds,
+            steps = genius_puzzles.steps_for(frm, new, puzzle_integrity.fill_ops(puzzle, entry_id(entry)), replace=builds,
                                              whole=puzzle_integrity.replaces_word(puzzle))
             if not steps:
                 raise SystemExit(f"{entry_id(entry)}: no alteration turns {frm} into {new}")
