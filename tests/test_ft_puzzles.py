@@ -157,6 +157,14 @@ rec = {"entries": [{"number": n, "direction": d, "answer": a, "clue": "c (9)", "
 split = F.tg.split_by(rec, TINY)
 print("RUNON_SPLIT", [(e["number"], e["direction"], e["answer"]) for e in split["entries"]
                       if (e["number"], e["direction"]) in runon], "unsplit" in split)
+# fifteensquared-214562 typed the anagram mark onto the answer itself. Below
+# the clue a marked word is the wordplay's letters, so 15 has no answer.
+print("MARKED", show("""
+<table><tr><td>DOWN</td></tr>
+<tr><td>14</td><td><span>*SECATEURS</span></td><td>Uses crate ordering garden tool (9)</td></tr>
+<tr><td colspan="2"></td><td>*USES CRATE (anagram indicated by ordering)</td></tr>
+<tr><td>15</td><td></td><td>Pure sort of small packet (6)</td></tr>
+<tr><td colspan="2"></td><td>*CHASTE</td></tr></table>"""))
 print("CUTS", [[(n, d, w) for (n, d), w in c] for c in F.tg.splits(
     {"lights": [[18, "across"], [23, None]], "answer_printed": "PUTRID"})])
 print("RUNON_CUTS", [[w for _l, w in c] for c in F.tg.splits(
@@ -291,6 +299,9 @@ check("a linked answer shared out at the grid's light break",
 check("a one-word answer run across two lights, its second light's direction unsaid, split by the grid",
       "[(2, 'down', 'BGLQV'), (3, 'down', 'DINSX')] False",
       field('RUNON_SPLIT'))
+check("an answer typed with the blog's anagram mark is read; marked letters under the clue are not",
+      '14d=SECATEURS|Uses crate ordering garden tool (9)',
+      field('MARKED'))
 check('a one-word answer cut between letters, no light under three, an unsaid direction both ways',
       "[[(18, 'across', 'PUT'), (23, 'across', 'RID')], [(18, 'across', 'PUT'), (23, 'down', 'RID')]]",
       field('CUTS'))

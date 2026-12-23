@@ -247,10 +247,25 @@ def read_counted(lines):
             answer = printed
             break
     if answer is None and enum:
+        answer = marked_answer(lines, enum, clue)
+    if answer is None and enum:
         answer = answer_by_count(lines, enum, clue)
     if answer is None and enum:
         answer = wrapped_answer(lines, enum, clue)
     return clue, enum, answer
+
+
+def marked_answer(lines, enum, clue):
+    """An answer typed with the blog's anagram or homophone mark on it,
+    "*SECATEURS" in the answer's cell. Only a line above the clue is read:
+    "*USES CRATE" below it is the wordplay's letters, not the answer."""
+    for ln in lines:
+        if ln is clue:
+            return None
+        bare = re.sub(r"^\s*[*~]\s*|\s*[*~]\s*$", "", ln)
+        if bare != ln and WHOLE_ANSWER.fullmatch(bare) and enum_of(bare) == enum:
+            return " ".join(bare.split())
+    return None
 
 
 def wrapped_answer(lines, enum, clue):
