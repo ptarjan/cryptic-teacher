@@ -1702,6 +1702,23 @@ laid, _ = oc.as_printed({"a": "ACROSS\n1 Not 8 singing monk (3,7)\nDOWN\n2 Pet (
                         {"1-across": ("Not 8 singing monk", "3,7", None)}, {}, fa.parse, {"1-across": 10})
 check("as_printed: the filed clue takes the a a reading prints", "Not a singing monk", laid["1-across"][0])
 
+# A lone I one reading prints and another glues to the next word stays: a third reading that lost the clue has no say
+# (times-1450 3D, filed "A friend and in one are iridescent").
+got = oc.vote("A friend and I in one are iridescent",
+              [["A", "friend", "and", "I", "in", "one", "are", "iridescent"],
+               ["A", "friend", "and", "Tin", "one", "are", "iridescent"],
+               ["well", "cornered"]])[0]
+check("vote: the lone I stands when half the readings printing the clue have it", "A friend and I in one are iridescent", got)
+
+# NEIGHBOUR_TAIL: a held clue's words that end another clue's broken word go; its own words stay.
+for was, now, other, want in (
+        ("Sing less a little less goats", "Sing less a little less", "Provided by scapegoats", True),
+        ("tremely learned ?", "Is a pear become a flowering plant", "The way to be extremely learned?", True),
+        ("A place that is largely made of resin", "A place that largely made of resin", "This is it", False),
+        ("A little learned ?", "Is a pear", "The way to be a little learned ?", False),
+        ("The end of the part", "The end of the", "Set apart", False)):
+    check(f"neighbour_tail: {was}", want, fa.neighbour_tail(was, now, [other]))
+
 print(f"FAILS {fails}")
 if fails:
     print("test_ocr_vote_checks: failed")

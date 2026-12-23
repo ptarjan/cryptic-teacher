@@ -48140,6 +48140,9 @@ def keep_held_clues(puzzle, old):
             continue
         if linked_head_mended(h, e, was):
             continue  # LINKED_HEAD_MENDED: the reading's linked clue (head, words, count) replaces the held clue's
+        if neighbour_tail(held["text"], now.get("text"), [t for k, t in texts.items() if k != lid and not k.endswith("~")]) \
+                and not count_slipped(held, now, h.get("solution") or e.get("solution")) and (now.get("enumeration") or not held.get("enumeration")):
+            continue  # NEIGHBOUR_TAIL: the held words end another clue's broken word: the reread's clue is the light's
         if fuller_reading(held["text"], now.get("text"), {k: t for k, t in texts.items() if k.rstrip("~") != lid}, now.get("asPrinted") or ()) \
                 and not count_slipped(held, now, h.get("solution") or e.get("solution")) and (now.get("enumeration") or not held.get("enumeration")):
             continue  # FULLER_READING: the reread keeps the held words in order and adds words no other clue has: it is the clue
@@ -48846,6 +48849,33 @@ def words_dropped(was, now):
                     break
         out += rest
     return out
+
+
+#: NEIGHBOUR_TAIL (mend_held and keep_held_clues, any paper): the fewest letters a stray last word has to be taken for the second
+#: half of another clue's word, the fewest that word has before it, and the fewest letters of a whole held clue that is such a tail.
+TAIL_WORD_LETTERS, TAIL_STEM_LETTERS, TAIL_CLUE_LETTERS = 4, 3, 8
+
+
+def neighbour_tail(was, now, others):
+    """NEIGHBOUR_TAIL: whether the held clue text `was` holds the end of another clue's line-broken word, which the reread `now` does
+    not: `was` is all the tail of a clue of `others` (the reread's other clues' texts), opening inside one of its words ("tremely
+    learned ?" of "... extremely learned?"), or `was` is `now` and one more word, the second half of one of their words ("a little less
+    goats" beside "Provided by scapegoats", "in Hants monies" beside "Dramatic harmonies")."""
+    old = [m.group().lower() for m in CLUE_TOKEN.finditer(was or "")]
+    new = [m.group().lower() for m in CLUE_TOKEN.finditer(now or "")]
+    if not old or not new:
+        return False
+    words = [[m.group().lower() for m in CLUE_TOKEN.finditer(t)] for t in others if t]
+    whole = "".join(old)
+    if len(whole) >= TAIL_CLUE_LETTERS and whole != "".join(new):
+        for theirs in words:
+            joined = "".join(theirs)
+            starts = {sum(map(len, theirs[:k])) for k in range(len(theirs))}
+            if joined.endswith(whole) and len(joined) > len(whole) and len(joined) - len(whole) not in starts:
+                return True
+    if len(old) != len(new) + 1 or old[:-1] != new or len(old[-1]) < TAIL_WORD_LETTERS:
+        return False
+    return any(w.endswith(old[-1]) and len(w) - len(old[-1]) >= TAIL_STEM_LETTERS for theirs in words for w in theirs)
 
 
 def _printed_take(word, pool):
@@ -50306,6 +50336,8 @@ def corrected_clues(puzzle, old, skip=()):
                                            now[lid].get("asPrinted") or ())
                         or ft_fragments_mended((old.get("source") or {}).get("publisher"), was.get("text"), now[lid]["text"],
                                                now[lid].get("asPrinted") or ())
+                        or neighbour_tail(was.get("text"), now[lid]["text"], [t for k, t in texts.items() if k != lid and not k.endswith("~")])
+                        and not count_slipped(was, now[lid], e.get("solution"))
                         or book_marks(was.get("text"), now[lid]["text"], (books.get(lid) or (None,))[0])
                         or count_dropped(was.get("text"), now[lid]["text"], e.get("length"),
                                          lights, now[lid].get("asPrinted") or ())):

@@ -2641,9 +2641,9 @@ def vote(clue, others, keep_known=False, families=None, rates=None, clues=(), nu
             # is a speck or a misread clue number.
             drop.add(i)
             continue
-        if (i and a == "i" and len(got) * 2 < len(others)
+        if (i and a == "i" and len(got) * 2 < printing
                 and all(v.lower() == "i" for v in got.values())):
-            # A lone I most readings see nothing at is a speck.
+            # A lone I most readings printing the clue see nothing at is a speck: a reading that lost the clue has no say.
             drop.add(i)
             continue
         before = next((low[k] for k in range(i - 1, -1, -1) if low[k] not in MARKS + BREAK), None)
