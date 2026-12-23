@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -62,7 +63,6 @@
      "definitionFit": "The leading string section of an orchestra plays instruments with strings, and leads the concert players."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "concerted"
@@ -105,7 +105,6 @@
      "definitionFit": "The idiom 'the inner man' names a person's appetite, which is pleased by a hearty meal."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "fed"
@@ -125,10 +124,32 @@
     "enumeration": "7"
    },
    "solution": "SPIRAEA",
-   "annotationWithheld": {
-    "why": "'As I reap a plant (7)': AS I REAP rearranged gives the plant, but no clue word signals the anagram",
-    "clue": "As I reap a plant",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a plant",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "As I reap",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A harvester is talking about gathering in a crop.",
+     "walkthrough": "'Reap' makes the plant sound like a cereal crop, but it is there only for its letters.",
+     "definitionFit": "It is a garden shrub of the rose family with sprays of small white or pink flowers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reap"
+    }
    }
   },
   {
@@ -166,7 +187,6 @@
      "definitionFit": "Cabinet-makers glue thin layers of fine wood over plainer timber to give furniture an attractive surface."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Cabinets"
@@ -208,7 +228,6 @@
      "definitionFit": "A rower propels a boat with oars, so he is the man to take you out on the water."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "row"
@@ -250,7 +269,6 @@
      "definitionFit": "The front teeth of the jaw are the ones with sharp edges used for biting through food."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Head"
@@ -307,7 +325,6 @@
      "definitionFit": "A replacement component kept in reserve is a single piece of machinery, a bit for when one fails."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "thin"
     }
@@ -354,7 +371,6 @@
      "definitionFit": "The trainer who rehearses a choir deals constantly with the repeated sung sections of songs."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "refrain"
@@ -397,7 +413,6 @@
      "definitionFit": "A retired person lives on a regular allowance paid after their working life ends."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "P.A.Y.E."
@@ -446,7 +461,6 @@
      "definitionFit": "Elite fee-charging British boarding schools divide pupils into residential houses, though the name suggests pubs."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "inns"
@@ -466,9 +480,40 @@
     "enumeration": "5"
    },
    "solution": "CLASH",
-   "annotationWithheld": {
-    "why": "'The ready money is only about 20s. (5)': CASH around L (a pound, 20 shillings) gives the letters, but no clue word defines the answer",
-    "clue": "The ready money is only about 20s."
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is only about",
+       "at": 16,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The ready money",
+       "at": 0,
+       "gives": "CASH",
+       "note": "cash is money ready to spend, in notes and coins"
+      },
+      {
+       "words": "20s.",
+       "at": 30,
+       "gives": "L",
+       "note": "twenty shillings made one pound in old British money, and L stands for a pound"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is roughly a pound to spend.",
+     "walkthrough": "'About' looks like 'roughly', but it means 'around'. No word of the clue defines the answer, which older Times puzzles allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -484,9 +529,38 @@
     "enumeration": "7"
    },
    "solution": "BEREAVE",
-   "annotationWithheld": {
-    "why": "'Collaboration of Abe and Vere (7)': ABE and VERE rearranged give the letters, but no clue word defines the answer",
-    "clue": "Collaboration of Abe and Vere"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Collaboration of",
+       "at": 0,
+       "note": "in a collaboration the parties work together, so their letters are mixed into one result"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Abe",
+       "at": 17,
+       "note": "the name is taken just as printed"
+      },
+      {
+       "words": "Vere",
+       "at": 25,
+       "note": "the name is taken just as printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people called Abe and Vere work together on something.",
+     "walkthrough": "The two names are nobody in particular: they were chosen for their letters. No word of the clue defines the answer, which older Times puzzles allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Collaboration"
+    }
    }
   },
   {
@@ -524,7 +598,6 @@
      "definitionFit": "A professional who kneads muscles knows the right direction to rub a client's body."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "rub"
@@ -566,7 +639,6 @@
      "definitionFit": "Advances that intrude on others' ground, which split in two would also mean being on the streets."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Highway"
@@ -609,7 +681,6 @@
      "definitionFit": "Doors that turn on a central axis make anyone passing through travel round in a circle."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "roundsmen"
@@ -652,7 +723,6 @@
      "definitionFit": "The people who conquered England in 1066 are the speakers contrasting themselves with the English Saxons."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -705,7 +775,6 @@
      "definitionFit": "In Soviet Russia the elected councils of workers and soldiers gave the state its name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "is"
     }
@@ -724,9 +793,39 @@
     "enumeration": "7"
    },
    "solution": "ENOUNCE",
-   "annotationWithheld": {
-    "why": "'Renounced without beginning or end (7)': RENOUNCED losing its first and last letters gives the letters, but no clue word defines the answer",
-    "clue": "Renounced without beginning or end"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without beginning or end",
+       "at": 10,
+       "note": "without its beginning or end, a word lacks its first and last letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Renounced",
+       "at": 0,
+       "note": "the word is taken just as printed"
+      },
+      {
+       "gives": "R"
+      },
+      {
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is given up for all eternity.",
+     "walkthrough": "'Without beginning or end' suggests eternity, but it describes the word before it. No word of the clue defines the answer, which older Times puzzles allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "end"
+    }
    }
   },
   {
@@ -772,7 +871,6 @@
      "definitionFit": "The spice from crocus stigmas gives its name to a deep orange-gold colour."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "material"
     }
@@ -813,7 +911,6 @@
      "definitionFit": "The Egyptian slab found in 1799 carries the same decree in Greek and Egyptian scripts, enabling decipherment."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -853,7 +950,6 @@
      "definitionFit": "A solo musical performance is not a concert by an ensemble, and the word also means a narration."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "concerted"
@@ -903,7 +999,6 @@
      "definitionFit": "Something lofty and inspiring awe is raised to the heights in grandeur."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Linden"
@@ -929,9 +1024,33 @@
     ]
    },
    "solution": "HOLDOFF",
-   "annotationWithheld": {
-    "why": "'Grip, but not on the stage (4,3)': HOLD (grip) plus OFF (not on stage) gives the letters, but no clue word defines the answer",
-    "clue": "Grip, but not on the stage"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Grip",
+       "at": 0,
+       "gives": "HOLD",
+       "note": "to grip something is to hold it"
+      },
+      {
+       "words": "but not on the stage",
+       "at": 6,
+       "gives": "OFF",
+       "note": "an actor who is not on the stage is off"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something enthrals people, though not in the theatre.",
+     "walkthrough": "'Grip' suggests a play that enthrals its audience, but here it is a grasp of the hand. No word of the clue defines the answer, which older Times puzzles allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Grip"
+    }
    }
   },
   {
@@ -947,9 +1066,40 @@
     "enumeration": "7"
    },
    "solution": "CABARET",
-   "annotationWithheld": {
-    "why": "'Naked, and just about to get the cat (7)': BARE inside CAT gives the letters, but no clue word defines the answer",
-    "clue": "Naked, and just about to get the cat"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "and just about to get",
+       "at": 7,
+       "note": "about can mean around, so one piece is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the cat",
+       "at": 29,
+       "gives": "CAT",
+       "note": "the word cat is taken just as printed"
+      },
+      {
+       "words": "Naked",
+       "at": 0,
+       "gives": "BARE",
+       "note": "bare means naked"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with no clothes on is going to be whipped.",
+     "walkthrough": "'The cat' suggests the cat-o'-nine-tails, a whip once used for floggings, and 'about to get' sounds like 'soon to receive'. No word of the clue defines the answer, which older Times puzzles allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -987,7 +1137,6 @@
      "definitionFit": "A light theatrical entertainment of sketches, songs and dances is put on with spectacle and frivolity."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "players"
@@ -1030,7 +1179,6 @@
      "definitionFit": "In Greek myth the giant hunter was slain by the huntress goddess Artemis, the Romans' Diana."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Diana's"
     }
@@ -1067,7 +1215,6 @@
      "definitionFit": "A gun dog bred to fetch shot birds, so one that brings back the shooter's haul of game."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "bag"
@@ -1111,7 +1258,6 @@
      "definitionFit": "The old English ballad's title names the woman by the verdant cloth over her arms."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "arms"

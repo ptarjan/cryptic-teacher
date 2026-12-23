@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -57,7 +58,6 @@
      "definitionFit": "A sweepstake is a lottery-style bet whose pooled money goes to the winners, nothing to do with burning anyone."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "black"
@@ -94,7 +94,6 @@
      "definitionFit": "The same word names a fruit-and-spirit cordial built on rum and a low woody bush."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Rum"
@@ -124,10 +123,32 @@
     ]
    },
    "solution": "EARLOFMAR",
-   "annotationWithheld": {
-    "why": "'A farm role for a Jacobite': A FARM ROLE rearranged gives the answer, but no clue word signals an anagram ('for' is only a link)",
-    "clue": "A farm role for a Jacobite",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a Jacobite",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "A farm role",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A follower of the exiled Stuarts finds work on the land.",
+     "walkthrough": "'Farm role' suggests a ploughman or a shepherd, but the words are only letters to rearrange. Jacobites were supporters of the exiled Stuart kings in Britain.",
+     "definitionFit": "This Scottish nobleman led the 1715 rising in support of the Stuart claimant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "role"
+    }
    }
   },
   {
@@ -143,9 +164,36 @@
     "enumeration": "6"
    },
    "solution": "POLICE",
-   "annotationWithheld": {
-    "why": "'Polar ice melted in the middle': POLAR ICE with the middle AR gone gives the letters, but no clue word is left to define the answer",
-    "clue": "Polar ice melted in the middle"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "melted in the middle",
+       "at": 10,
+       "note": "what has melted in the middle has lost something from its centre, so central letters disappear"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Polar ice",
+       "at": 0,
+       "note": "these two words are taken just as printed, as a row of letters"
+      },
+      {
+       "gives": "AR"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Arctic ice cap is thawing at its centre.",
+     "walkthrough": "'Melted' looks like an anagram signal, but the letters stay in order and only the centre goes. No word of the clue defines the answer, which older Times puzzles allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "melted"
+    }
    }
   },
   {
@@ -184,7 +232,6 @@
      "definitionFit": "The turtledove is a small dove, and the dove is the traditional emblem of peace."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "shell"
@@ -225,7 +272,6 @@
      "definitionFit": "Motorcycles were started with a downward stamp of the foot on the starter pedal, hence 'kick-start'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Start"
     }
@@ -265,7 +311,6 @@
      "definitionFit": "Old British slang 'do a guy' meant to decamp or run away, so it is the past tense of running off."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "guy"
     }
@@ -314,7 +359,6 @@
      "definitionFit": "Lotto is a game of chance played with numbered cards, like bingo."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Zoar-ward"
     }
@@ -360,7 +404,6 @@
      "definitionFit": "Black Beauty is a black horse in the novel; a dark horse is also an unexpected winner."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Beauty"
@@ -403,7 +446,6 @@
      "definitionFit": "Bedouin are nomadic Arab peoples of the desert."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Sleepy"
     }
@@ -445,7 +487,6 @@
      "definitionFit": "Rural means of the countryside, which an industrial coalfield region is not."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Ruhr"
     }
@@ -481,7 +522,6 @@
      "definitionFit": "Edward Rochester is Jane Eyre's employer and love in the novel, and the Kent city on the Medway shares his name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Novel"
     }
@@ -500,10 +540,33 @@
     "enumeration": "8"
    },
    "solution": "BROCCOLI",
-   "annotationWithheld": {
-    "why": "'Cool crib in the garden': COOL CRIB rearranged gives the answer, but no word signals the anagram; 'in the garden' can only be the definition",
-    "clue": "Cool crib in the garden",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the garden",
+      "at": 10,
+      "note": "a loose definition: it says where the thing grows, not what it is"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Cool crib",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A baby's cot stands in the shade outdoors.",
+     "walkthrough": "'Crib' suggests a baby's bed out on the lawn, but the first two words are only letters to rearrange.",
+     "definitionFit": "It is a green vegetable, the sort of thing found growing in a kitchen plot."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crib"
+    }
    }
   },
   {
@@ -542,7 +605,6 @@
      "definitionFit": "Moloch was the Canaanite deity to whom children were sacrificed by fire."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "cool"
@@ -585,7 +647,6 @@
      "definitionFit": "Belladonna is deadly nightshade, a poisonous plant, whose Italian name means 'beautiful lady'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "bluestocking"
@@ -639,7 +700,6 @@
      "definitionFit": "Mrs Gummidge is the elderly, self-pitying widow who lives with Mr Peggotty in Dickens's David Copperfield."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Sticky"
     }
@@ -680,7 +740,6 @@
      "definitionFit": "Oliver Goldsmith's poem The Deserted Village laments villagers leaving the countryside."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "rural"
     }
@@ -712,9 +771,41 @@
     "enumeration": "5"
    },
    "solution": "INFER",
-   "annotationWithheld": {
-    "why": "'Hell ? No, no': INFERNO without NO gives the letters, but no clue word is left to define the answer",
-    "clue": "Hell ? No, no"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "No",
+       "at": 7,
+       "note": "saying no to something refuses it, so it is left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hell",
+       "at": 0,
+       "gives": "INFERNO",
+       "note": "an inferno is hell, as in Dante's poem"
+      },
+      {
+       "words": "no",
+       "at": 11,
+       "gives": "NO",
+       "note": "this is the very word that is refused, taken as its two letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is horrified at the thought of eternal damnation.",
+     "walkthrough": "The repeated 'no' sounds like mere protest, but one refuses the other. No word of the clue defines the answer, which older Times puzzles allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "No"
+    }
    }
   },
   {
@@ -753,7 +844,6 @@
      "definitionFit": "The fingertip is the end of the finger, where the nail is, and a tip is a gratuity."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "nail"
@@ -796,7 +886,6 @@
      "definitionFit": "Shavian means relating to George Bernard Shaw, who used the epic's opening as the title of his play Arms and the Man."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Aeneid"
     }
@@ -838,7 +927,6 @@
      "definitionFit": "To lurch once meant to lurk or prowl about, as poachers and their dogs do."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "said"
@@ -858,9 +946,39 @@
     "enumeration": "4"
    },
    "solution": "VOLE",
-   "annotationWithheld": {
-    "why": "'Violet loses it': VIOLET without IT gives the letters, but no clue word is left to define the answer",
-    "clue": "Violet loses it"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "loses",
+       "at": 7,
+       "note": "to lose something is to be without it, so letters are dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Violet",
+       "at": 0,
+       "note": "the name is taken just as printed, letter by letter"
+      },
+      {
+       "words": "it",
+       "at": 13,
+       "note": "the pronoun is taken as its own two letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl called Violet mislays something or flies into a temper.",
+     "walkthrough": "'Loses it' sounds like a loss of temper, but 'it' is literally what goes. No word of the clue defines the answer, which older Times puzzles allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "it"
+    }
    }
   },
   {
@@ -897,7 +1015,6 @@
      "definitionFit": "Queen Anne style is a recognised period style in English furniture and building, named after the monarch."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Stylish"
     }
@@ -916,10 +1033,32 @@
     "enumeration": "6"
    },
    "solution": "ESTHER",
-   "annotationWithheld": {
-    "why": "'There's a queen': THERE'S rearranged gives the answer, but no clue word signals an anagram",
-    "clue": "There's a queen",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a queen",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "There's",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody points out a monarch.",
+     "walkthrough": "'There's' looks like a plain introduction to the definition, but it supplies every letter.",
+     "definitionFit": "In the Bible she is the Jewish wife of King Ahasuerus of Persia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "There's"
+    }
    }
   },
   {
@@ -956,7 +1095,6 @@
      "definitionFit": "Shrove Tuesday is the day before Lent begins, named for being shriven, or absolved, at confession."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Tuesday"
     }
@@ -998,7 +1136,6 @@
      "definitionFit": "A raft is a flat floating platform that drifts with the current."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Platforms"
@@ -1041,7 +1178,6 @@
      "definitionFit": "Odysseus, the Greek hero of the Odyssey, spent ten years wandering before reaching Ithaca after the Trojan War."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Paris"
     }
@@ -1097,7 +1233,6 @@
      "definitionFit": "To spot something is to see or notice it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "vessel"
     }
@@ -1116,9 +1251,35 @@
     "enumeration": "4"
    },
    "solution": "LIMA",
-   "annotationWithheld": {
-    "why": "'The mail needs sorting': MAIL rearranged gives the letters, but no clue word is left to define the answer",
-    "clue": "The mail needs sorting"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "needs sorting",
+       "at": 9,
+       "note": "something that needs sorting is out of order, so its letters must be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The mail",
+       "at": 0,
+       "gives": "MAIL",
+       "note": "the word mail is taken just as printed, with 'the' only introducing it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The letters at the post office must be put in order.",
+     "walkthrough": "Mail is made of letters, and here it is the letters of the word that want sorting. No word of the clue defines the answer, which older Times puzzles allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sorting"
+    }
    }
   },
   {
@@ -1157,7 +1318,6 @@
      "definitionFit": "Inflation is a general rise in prices, and also the filling of a tyre with air."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Tyre"
@@ -1200,7 +1360,6 @@
      "definitionFit": "Hatto was a tenth-century archbishop of Mainz, a churchman of legend."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "recipient"
@@ -1241,7 +1400,6 @@
      "definitionFit": "Hush is the exclamation used to call for silence."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "please"
     }
@@ -1283,7 +1441,6 @@
      "definitionFit": "Paragraphs are the indented sections that divide a column of text into breaks."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "columns"
     }

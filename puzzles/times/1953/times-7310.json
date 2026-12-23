@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -205,9 +206,31 @@
     "enumeration": "7"
    },
    "solution": "EXPLOIT",
-   "annotationWithheld": {
-    "why": "Ilex top (anag.): the letters of 'Ilex top' rearrange into the answer, but the clue has no definition",
-    "clue": "Ilex top (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 10,
+       "note": "this is short for anagram, an open instruction to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ilex top",
+       "at": 0,
+       "note": "the two words are taken just as printed, seven letters in all"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "No word of the clue defines the answer: a bare anagram with its label was an accepted kind of clue in older Times puzzles."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -223,10 +246,33 @@
     "enumeration": "7"
    },
    "solution": "CUBICLE",
-   "annotationWithheld": {
-    "why": "Ice club at bedtime.: the letters of 'Ice club' rearrange into the answer and 'at bedtime' hints at the definition, but no word signals the anagram",
-    "clue": "Ice club at bedtime.",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at bedtime",
+      "at": 9,
+      "note": "a loose definition: it says when the place is used, not what it is"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Ice club",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Skaters go to their club late in the evening.",
+     "walkthrough": "'Ice club' suggests a skating rink, but the words are only letters to rearrange.",
+     "definitionFit": "It is a small partitioned sleeping space, as in a school dormitory, where one goes for the night."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "club"
+    }
    }
   },
   {
@@ -1061,13 +1107,63 @@
    },
    "length": 5,
    "clue": {
-    "text": "A' thousand on a couch but a man short",
+    "text": "A thousand on a couch but a man short",
     "enumeration": "5"
    },
    "solution": "MOTTO",
-   "annotationWithheld": {
-    "why": "A thousand on a couch but a man short: M plus OTTOMAN less MAN gives the letters, but no word is left to define the answer",
-    "clue": "A' thousand on a couch but a man short"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 11,
+       "note": "in a down clue, on puts one piece above the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A thousand",
+       "at": 0,
+       "gives": "M",
+       "note": "M is the Roman numeral for 1,000"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "short",
+         "at": 32,
+         "note": "to be short of something is to lack it, so letters are missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a couch",
+         "at": 14,
+         "gives": "OTTOMAN",
+         "note": "an ottoman is a low upholstered seat without a back"
+        },
+        {
+         "words": "a man",
+         "at": 26,
+         "gives": "MAN",
+         "note": "the word man is taken just as printed"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A huge crowd is on a sofa, with one person missing.",
+     "walkthrough": "'A man short' sounds like a team lacking a player, but it is the couch that lacks him. No word of the clue defines the answer, which older Times puzzles allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "short"
+    }
    }
   },
   {
@@ -1083,10 +1179,32 @@
     "enumeration": "9"
    },
    "solution": "TESTACEAN",
-   "annotationWithheld": {
-    "why": "Can't tease this creature: the letters of 'Can't tease' rearrange into the answer, defined by 'this creature', but no word signals the anagram",
-    "clue": "Can't tease this creature",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this creature",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Can't tease",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This is an animal that nobody is able to provoke.",
+     "walkthrough": "The clue reads as a remark about an animal's temper, but 'tease' is there only for its letters.",
+     "definitionFit": "It is an animal with a hard shell, from the Latin word for a shell or tile."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tease"
+    }
    }
   },
   {

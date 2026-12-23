@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -244,9 +245,39 @@
     "enumeration": "7"
    },
    "solution": "PRESSES",
-   "annotationWithheld": {
-    "why": "Princesses not incorporated (7): the wordplay PRINCESSES less INC gives PRESSES, but no clue word defines the answer",
-    "clue": "Princesses not incorporated"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not",
+       "at": 11,
+       "note": "not rules something out, so letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Princesses",
+       "at": 0,
+       "note": "the word is taken just as printed"
+      },
+      {
+       "words": "incorporated",
+       "at": 15,
+       "gives": "INC",
+       "note": "Inc. is the abbreviation for incorporated in an American company name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Royal ladies have been left out of something.",
+     "walkthrough": "'Not incorporated' looks like one phrase meaning left out; split it, and the second word is a business abbreviation. No word of the clue defines the answer, which older Times puzzles allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "incorporated"
+    }
    }
   },
   {
@@ -503,10 +534,32 @@
     "enumeration": "9"
    },
    "solution": "STEPHANIE",
-   "annotationWithheld": {
-    "why": "She hates pine (9): an anagram of HATES PINE gives STEPHANIE, but no clue word signals the anagram",
-    "clue": "She hates pine",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "hates pine",
+       "at": 4,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman cannot bear a certain kind of wood.",
+     "walkthrough": "'Pine' suggests timber or trees, but it is there only for its letters. The definition is just the one word 'She'.",
+     "definitionFit": "The pronoun stands for any woman, and this is a woman's first name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pine"
+    }
    }
   },
   {
@@ -616,9 +669,31 @@
     "enumeration": "10"
    },
    "solution": "AFFILIATED",
-   "annotationWithheld": {
-    "why": "Ideal if fat (anag.) (10): the anagram gives AFFILIATED but no clue word defines the answer",
-    "clue": "Ideal if fat (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "this is short for anagram, an open instruction to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ideal if fat",
+       "at": 0,
+       "note": "the three words are taken just as printed, ten letters in all"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "No word of the clue defines the answer: a bare anagram with its label was an accepted kind of clue in older Times puzzles."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1187,10 +1262,39 @@
     "enumeration": "5"
    },
    "solution": "NAIVE",
-   "annotationWithheld": {
-    "why": "I've an artless appearance (5): an anagram of I'VE AN gives NAIVE, but no clue word signals the anagram unless 'appearance' does double duty",
-    "clue": "I've an artless appearance",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "artless",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "appearance",
+       "at": 16,
+       "note": "an appearance is the form something takes, so these letters take on another form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I've an",
+       "at": 0,
+       "note": "the words are taken just as printed, without the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker admits to looking innocent.",
+     "walkthrough": "'Artless appearance' reads as one phrase, but only its first word is the definition; the second is a gentle hint that letters change their form.",
+     "definitionFit": "Someone without guile or cunning is innocent and unsophisticated."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "appearance"
+    }
    }
   },
   {
@@ -1246,10 +1350,33 @@
     "enumeration": "10"
    },
    "solution": "NEWSREADER",
-   "annotationWithheld": {
-    "why": "Warder seen before the microphone (10): an anagram of WARDER SEEN gives NEWSREADER, but no clue word signals the anagram",
-    "clue": "Warder seen before the microphone:",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "before the microphone",
+      "at": 12,
+      "note": "a loose definition: it says where the person sits to work"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Warder seen",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prison guard is spotted about to broadcast.",
+     "walkthrough": "'Seen' looks like part of the scene in the studio, but it belongs to the letters to rearrange, not to the definition.",
+     "definitionFit": "This broadcaster sits at a studio mike to deliver the bulletin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "seen"
+    }
    }
   }
  ]

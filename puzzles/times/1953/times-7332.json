@@ -50,7 +50,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -586,9 +587,39 @@
     "enumeration": "7"
    },
    "solution": "LAGOTIC",
-   "annotationWithheld": {
-    "why": "'Got in without orders': GOT inside LAIC gives the letters, but every word is wordplay and no clue word defines LAGOTIC (hare-eared); the puzzle has no preamble to supply it",
-    "clue": "Got in without orders"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 4,
+       "note": "in tells you that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "without orders",
+       "at": 7,
+       "gives": "LAIC",
+       "note": "laic describes someone not in holy orders, a member of the laity"
+      },
+      {
+       "words": "Got",
+       "at": 0,
+       "note": "the word is taken just as printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody entered although nobody had told them to.",
+     "walkthrough": "'Orders' looks like commands, but these are the holy orders of the clergy. No word of the clue defines the answer, a rare term for hare-eared; older Times puzzles allowed that."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "orders"
+    }
    }
   },
   {
@@ -770,9 +801,45 @@
     "enumeration": "7"
    },
    "solution": "PANAMAS",
-   "annotationWithheld": {
-    "why": "'Uncle turns and takes forty winks': SAM + A NAP reversed gives the letters, but no clue word defines PANAMAS (hats) and there is no preamble",
-    "clue": "Uncle turns and takes forty winks"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turns",
+       "at": 6,
+       "note": "to turn is to face the other way, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Uncle",
+         "at": 0,
+         "gives": "SAM",
+         "note": "Uncle Sam is the figure who stands for the United States"
+        },
+        {
+         "words": "and takes forty winks",
+         "at": 12,
+         "gives": "ANAP",
+         "note": "forty winks is a short sleep, so what is taken is a nap"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A relative rolls over in bed and has a short sleep.",
+     "walkthrough": "'Turns' looks as if it applies to the uncle alone, but it turns the whole run. No word of the clue defines the answer, which older Times puzzles allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
    }
   },
   {
@@ -866,9 +933,33 @@
     "enumeration": "6"
    },
    "solution": "LOBATE",
-   "annotationWithheld": {
-    "why": "'Able to change': an anagram of ABLE TO gives the letters, but no clue word defines LOBATE (having lobes) and there is no preamble",
-    "clue": "Able to change"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "change",
+       "at": 8,
+       "note": "to change is to become different, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Able to",
+       "at": 0,
+       "note": "the two words are taken just as printed, six letters in all"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person is capable of altering their ways.",
+     "walkthrough": "The clue reads as one smooth phrase, but only its last word is an instruction. No word of the clue defines the answer, a term for having lobes; older Times puzzles allowed that."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
    }
   },
   {
@@ -1159,10 +1250,32 @@
     "enumeration": "10"
    },
    "solution": "INCOMMODES",
-   "annotationWithheld": {
-    "why": "'Some dim N.C.O. hinders one': SOME DIM NCO rearranges to the answer and 'hinders one' defines it, but no clue word signals the anagram",
-    "clue": "Some dim N.C.O. hinders one",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hinders one",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Some dim N.C.O.",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A slow-witted corporal or sergeant gets in somebody's way.",
+     "walkthrough": "An N.C.O. is a non-commissioned officer, such as a corporal, but here the initials are only letters to rearrange with the words before them.",
+     "definitionFit": "To put a person to trouble or inconvenience is to get in their way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dim"
+    }
    }
   }
  ]
