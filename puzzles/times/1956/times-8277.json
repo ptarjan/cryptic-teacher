@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -66,7 +67,6 @@
      "definitionFit": "Dividend warrants are documents paying out earnings on money invested, so they concern the return on capital."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "warrants"
     }
@@ -115,7 +115,6 @@
      "definitionFit": "An independent, self-reliant person is one who follows a personal path rather than the crowd."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -156,7 +155,6 @@
      "definitionFit": "Novels traditionally conclude happily with a marriage, so the conclusions of stories are meant."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -196,7 +194,6 @@
      "definitionFit": "Soldiers armed with lances fight with a sharp tip on every weapon."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "point"
@@ -239,7 +236,6 @@
      "definitionFit": "Carroll's character is a footman shaped like a creature with gills and fins."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -279,7 +275,6 @@
      "definitionFit": "The people living next door have their houses alongside one's own."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "places"
     }
@@ -321,7 +316,6 @@
      "definitionFit": "A demand from an audience for a repeat performance is the English counterpart of the French cry."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "bis"
     }
@@ -362,7 +356,6 @@
      "definitionFit": "A tombstone inscription commemorates someone who has died and so can never read it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "past"
@@ -414,7 +407,6 @@
      "definitionFit": "Mendelssohn's piece is the music played as a bride and groom leave the church."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "one"
     }
@@ -456,7 +448,6 @@
      "definitionFit": "People who evade duties or blows are called evaders, and Dickens's best-known one was Artful."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "artful"
     }
@@ -497,7 +488,6 @@
      "definitionFit": "A slope means the ground is not flat, so a runner cannot do his best on the level."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "level"
@@ -550,7 +540,6 @@
      "definitionFit": "A glasshouse for growing grapevines is a structure found among garden buildings."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "keeping"
     }
@@ -599,7 +588,6 @@
      "definitionFit": "A deficiency stays a deficiency however long it persists, the word itself always saying 'short'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "long"
@@ -637,7 +625,6 @@
      "definitionFit": "Achievement is a goal reached, and in obsolete legal usage the same word meant attainder, the outlaw's condemnation."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "reached"
     }
@@ -678,7 +665,6 @@
      "definitionFit": "Cutting up a specimen for study is literally working it into pieces."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Piecework"
@@ -698,9 +684,41 @@
     "enumeration": "4"
    },
    "solution": "SHED",
-   "annotationWithheld": {
-    "why": "Shouted \" not out \" (4): SHOUTED less OUT gives the letters, but no clue word is left to define the answer",
-    "clue": "Shouted \" not out \""
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not",
+       "at": 10,
+       "note": "not rules something out, so the letters it applies to are left off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Shouted",
+       "at": 0,
+       "gives": "SHOUTED",
+       "note": "taken as it is printed, before anything is removed"
+      },
+      {
+       "words": "out",
+       "at": 14,
+       "gives": "OUT",
+       "note": "taken as it is printed, these are the letters to be lost"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricket umpire loudly turns down an appeal.",
+     "walkthrough": "In cricket, 'not out' is the umpire's ruling that a batsman may stay in. Here the two words work separately, and nothing defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "not"
+    }
    }
   },
   {
@@ -738,7 +756,6 @@
      "definitionFit": "The knob turned to open an entrance is a grip on the route inside."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Handle"
@@ -787,7 +804,6 @@
      "definitionFit": "Jason and the Argonauts sailed in a vessel of that name in Greek legend."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "cargo"
     }
@@ -802,14 +818,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "A'low rig in the East",
+    "text": "A low rig in the East",
     "enumeration": "7"
    },
    "solution": "GWALIOR",
-   "annotationWithheld": {
-    "why": "A low rig in the East (7): the letters of A LOW RIG rearrange to the answer, but no clue word signals an anagram",
-    "clue": "A'low rig in the East",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the East",
+      "at": 10,
+      "note": "it says only where the place is; the answer is a city in India"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "A low rig",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A squat drilling platform or ship's tackle somewhere in Asia.",
+     "walkthrough": "The definition gives only a location. The place is a city in central India, famous for its hill fort.",
+     "definitionFit": "The city is in India, which British writers of the time called part of the East."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rig"
+    }
    }
   },
   {
@@ -869,7 +908,6 @@
      "definitionFit": "A preparation rubbed into the scalp is meant to preserve one's hair."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -911,7 +949,6 @@
      "definitionFit": "The phrase means arranged and in progress, and literally describes travelling aboard a locomotive's carriages."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "set"
     }
@@ -969,7 +1006,6 @@
      "definitionFit": "Fabric or material is called stuff, and fine woven cloth is one sense."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "beg"
     }
@@ -1020,7 +1056,6 @@
      "definitionFit": "A people of one nation can be called a race in older usage, here the inhabitants of a Mediterranean country."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "race"
     }
@@ -1078,7 +1113,6 @@
      "definitionFit": "The Latin tag means for the time being, a temporary arrangement."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "More"
     }
@@ -1125,7 +1159,6 @@
      "definitionFit": "At a great distance is the meaning of the word."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "life"
     }
@@ -1190,7 +1223,6 @@
      "definitionFit": "A travelling show with rides is an amusement fair, and fair also means reasonable rather than excessive."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "excessive"
@@ -1239,7 +1271,6 @@
      "definitionFit": "A woodworker's workbench is where tables and chairs are made, unlike a court bench that judges."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "try"

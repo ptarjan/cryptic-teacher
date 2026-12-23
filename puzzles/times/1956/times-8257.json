@@ -61,7 +61,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -602,10 +603,32 @@
     "enumeration": "7"
    },
    "solution": "REGIMEN",
-   "annotationWithheld": {
-    "why": "Clue 'Merge in government' (scan agrees): MERGE IN rearranges to the answer, but no word signals the anagram; 'in' is fodder, so no indicator can be named.",
-    "clue": "Merge in government",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "government",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Merge in",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Departments are to be combined within the administration.",
+     "walkthrough": "'In' looks like a joining word, but it is part of the letters to be rearranged.",
+     "definitionFit": "In an older sense it means rule or a system of governing, not only a course of diet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Merge"
+    }
    }
   },
   {
@@ -812,13 +835,36 @@
    },
    "length": 11,
    "clue": {
-    "text": "Nye's.. Cornish (anag.)",
+    "text": "Nye's Cornish (anag.)",
     "enumeration": "11"
    },
    "solution": "SYNCHRONISE",
-   "annotationWithheld": {
-    "why": "Clue as held 'Nye's.. Cornish (anag.)' (scan: 'Nye's Cornish (anag.)'): every word is anagram fodder and there is no definition to annotate.",
-    "clue": "Nye's.. Cornish (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 15,
+       "note": "anag. is short for anagram, a plain label telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nye's Cornish",
+       "at": 0,
+       "gives": "NYESCORNISH",
+       "note": "these two words are simply the letters to be used"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only a labelled anagram: no word defines the answer, which means to make things happen at the same time."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -896,9 +942,60 @@
     "enumeration": "9"
    },
    "solution": "INAMORATA",
-   "annotationWithheld": {
-    "why": "Clue 'In morning or at half that' (scan agrees): IN + AM + OR + AT + half of 'that' or 'at' takes every word, leaving no definition.",
-    "clue": "In morning or at half that"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "In",
+       "at": 0,
+       "note": "taken as it is printed"
+      },
+      {
+       "words": "morning",
+       "at": 3,
+       "gives": "AM",
+       "note": "a.m. marks the hours before noon"
+      },
+      {
+       "words": "or",
+       "at": 11,
+       "note": "taken as it is printed"
+      },
+      {
+       "words": "at",
+       "at": 14,
+       "note": "taken as it is printed"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half",
+         "at": 17,
+         "note": "half means that only one of two equal parts is used, here the opening one"
+        }
+       ],
+       "parts": [
+        {
+         "words": "that",
+         "at": 22,
+         "gives": "AT",
+         "note": "that points back to the word printed just before 'half', which is 'at'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is offered before noon, or else at half the price.",
+     "walkthrough": "'That' does not mean the four letters printed: it refers back to 'at'. No word defines the answer, a woman who is loved."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "that"
+    }
    }
   },
   {
@@ -964,9 +1061,40 @@
     "enumeration": "7"
    },
    "solution": "TATTERS",
-   "annotationWithheld": {
-    "why": "Clue 'All's missing at the horse-mart' (scan agrees): TATTERSALL'S less ALL'S uses every word, leaving no definition.",
-    "clue": "All's missing at the horse-mart:"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "missing at",
+       "at": 6,
+       "note": "what is missing at a place is absent from it, so those letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the horse-mart",
+       "at": 17,
+       "gives": "TATTERSALLS",
+       "note": "this is London's famous firm of racehorse auctioneers, founded in 1766"
+      },
+      {
+       "words": "All's",
+       "at": 0,
+       "gives": "ALLS",
+       "note": "taken as it is printed, these are the letters to be lost"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everything has disappeared from the place where horses are sold.",
+     "walkthrough": "You need the name of the old London horse auctioneers. No word defines the answer, which means torn rags."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "All's"
+    }
    }
   },
   {

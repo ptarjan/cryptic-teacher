@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -57,7 +58,6 @@
      "definitionFit": "The word describes the position second from the end, which is what 'at last, almost' describes."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -98,7 +98,6 @@
      "definitionFit": "The science of the races and cultures of people is literally a study of humankind."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -116,10 +115,32 @@
     "enumeration": "5"
    },
    "solution": "URBAN",
-   "annotationWithheld": {
-    "why": "'A burn of civic character': URBAN is an anagram of A BURN, but no clue word signals the anagram",
-    "clue": "A burn of civic character",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of civic character",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "A burn",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small stream, or a scald, that belongs to the city.",
+     "walkthrough": "'Burn' may suggest a Scottish stream or an injury, but it only supplies letters. Setters of the 1950s often left an anagram unannounced.",
+     "definitionFit": "Something of civic character belongs to a town or city."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "burn"
+    }
    }
   },
   {
@@ -172,7 +193,6 @@
      "definitionFit": "To give a book or person a title is to name them, so the participle is naming."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "bird"
     }
@@ -213,7 +233,6 @@
      "definitionFit": "The Italian phrase means 'my lady' and names the Virgin Mary in art."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -231,9 +250,73 @@
     "enumeration": "9"
    },
    "solution": "TORMENTIL",
-   "annotationWithheld": {
-    "why": "'When nonsense is reversed men get lit up': rev(ROT) + MEN + rev(LIT) builds the plant, but no clue word defines it",
-    "clue": "When nonsense is reversed men get lit up"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "get",
+       "at": 30,
+       "note": "to get something is to acquire it, so further letters are added on"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "When",
+         "at": 0,
+         "note": "when sets a condition: the next part is used once the change described has happened"
+        },
+        {
+         "text": "is reversed",
+         "at": 14,
+         "note": "to be reversed is to be turned back to front, so the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nonsense",
+         "at": 5,
+         "gives": "ROT",
+         "note": "rot is an informal British word for nonsense"
+        }
+       ]
+      },
+      {
+       "words": "men",
+       "at": 26
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 38,
+         "note": "in a down entry, up means the letters climb the grid and so read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lit",
+         "at": 34,
+         "gives": "LIT",
+         "note": "taken as it is printed, before anything is done to it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Once silly talk is turned on its head, a group of men become drunk or excited.",
+     "walkthrough": "'Lit up' looks like slang for drunk, but the two words do separate jobs. No word defines the answer, a yellow-flowered wild plant, as Times clues of this period allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lit"
+    }
    }
   },
   {
@@ -273,7 +356,6 @@
      "definitionFit": "A lull is a pause in effort; and a lease that has run out means the letting period is finished."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -315,7 +397,6 @@
      "definitionFit": "Chaucer's Oxford scholar tells one of the stories on the Canterbury journey."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -355,7 +436,6 @@
      "definitionFit": "A dwelling with people living in it is occupied, and clothes being worn are occupied by their wearer, dressed in the habit."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -374,9 +454,45 @@
     "enumeration": "5"
    },
    "solution": "INFER",
-   "annotationWithheld": {
-    "why": "'There's no end missing from the fiery hereafter': INFERNO less NO builds the word, but no clue word defines it",
-    "clue": "There's no end missing from the fiery hereafter"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "There's",
+       "at": 0,
+       "note": "there's simply announces the state of affairs that the rest of the clue describes"
+      },
+      {
+       "text": "end missing from",
+       "at": 11,
+       "note": "if the end is missing from a word, its closing letters have been taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the fiery hereafter",
+       "at": 28,
+       "gives": "INFERNO",
+       "note": "an inferno is hell, the burning afterlife of Dante's poem"
+      },
+      {
+       "words": "no",
+       "at": 8,
+       "gives": "NO",
+       "note": "taken as it is printed, these are the letters to be lost"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hell goes on for ever: the flames of the afterlife never stop.",
+     "walkthrough": "'No end missing' sounds like a claim that the end is there; in fact 'no' is the end that is missing. Nothing in the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "no"
+    }
    }
   },
   {
@@ -420,7 +536,6 @@
      "definitionFit": "The honey badger of Africa and Asia is also called by this name, so it is one kind of badger."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -461,7 +576,6 @@
      "definitionFit": "In older English the past participle meant flushed or elated, as with drink, which fits the quoted line."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -507,7 +621,6 @@
      "definitionFit": "Willet runs the Maypole, a tavern, so his job is keeping a hostelry."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -548,7 +661,6 @@
      "definitionFit": "In American usage to root for a team is to cheer it on, so the gerund is cheering."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "cheering"
@@ -568,9 +680,32 @@
     "enumeration": "9"
    },
    "solution": "IRRADIATE",
-   "annotationWithheld": {
-    "why": "'Dire Tiara (anag.)': the clue gives only anagram fodder and no definition of the answer",
-    "clue": "Dire Tiara (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "anag. is short for anagram, a plain label telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dire Tiara",
+       "at": 0,
+       "gives": "DIRETIARA",
+       "note": "these two words are simply the letters to be used"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only a labelled anagram: no word defines the answer, which means to light up or expose to rays."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -609,7 +744,6 @@
      "definitionFit": "The letter H is the one commonly dropped in speech, and the plural of its name is wanted."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -656,7 +790,6 @@
      "definitionFit": "Newly married couples are conventionally described as a cheerful twosome."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -703,7 +836,6 @@
      "definitionFit": "The laurel is named for the colour bay, a shade of chestnut, yet it yields no nuts."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -745,7 +877,6 @@
      "definitionFit": "The type is a blustering diehard conservative, often an old army officer, named after a cartoon character."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -763,9 +894,62 @@
     "enumeration": "7"
    },
    "solution": "EMBARGO",
-   "annotationWithheld": {
-    "why": "'Turn me from the scene of refreshment and depart': rev(ME) + BAR + GO builds the word, but no clue word defines it",
-    "clue": "Turn me from the scene of refreshment and depart"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 8,
+       "note": "from says that what comes next leads on out of this part, so the two are joined"
+      },
+      {
+       "text": "and",
+       "at": 38,
+       "note": "and adds one more part on to the end of what is already there"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Turn",
+         "at": 0,
+         "note": "to turn something is to make it face the other way, so its letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "me",
+         "at": 5,
+         "note": "taken as it is printed, before anything is done to it"
+        }
+       ]
+      },
+      {
+       "words": "the scene of refreshment",
+       "at": 13,
+       "gives": "BAR",
+       "note": "a bar is a place where drinks are served"
+      },
+      {
+       "words": "depart",
+       "at": 42,
+       "gives": "GO",
+       "note": "to depart is to go"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks to be sent away from the pub and to go home.",
+     "walkthrough": "It reads as one plea to be steered out of a pub. No word defines the answer, a ban on trade."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Turn"
+    }
    }
   },
   {
@@ -809,7 +993,6 @@
      "definitionFit": "A soliped is a solid-hoofed animal such as a horse, whose hoof is a single piece rather than cloven."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -864,7 +1047,6 @@
      "definitionFit": "Something soaked through in liquid is drenched, very wet."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -900,7 +1082,6 @@
      "definitionFit": "A town in the Netherlands, and the tin-glazed pottery it made famous, shown on cupboards."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -941,7 +1122,6 @@
      "definitionFit": "Dropped letters are not pronounced, so they cannot be heard."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -981,7 +1161,6 @@
      "definitionFit": "Carroll's heroine says these words in Wonderland as she grows taller."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1022,7 +1201,6 @@
      "definitionFit": "The regiment's title carried the adjective meaning faithful, the word missing from the name as given."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1062,7 +1240,6 @@
      "definitionFit": "The midday meal, often taken with wine, comes before a muddled afternoon."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1110,7 +1287,6 @@
      "definitionFit": "The Italian feminine for first, as in prima donna, the first lady of an opera company."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1128,9 +1304,32 @@
     "enumeration": "9"
    },
    "solution": "REPENTANT",
-   "annotationWithheld": {
-    "why": "'Pet tanner (anag.)': the clue gives only anagram fodder and no definition of the answer",
-    "clue": "Pet tanner (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "anag. is short for anagram, a plain label telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pet tanner",
+       "at": 0,
+       "gives": "PETTANNER",
+       "note": "these two words are simply the letters to be used"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only a labelled anagram: no word defines the answer, which means sorry for one's sins."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1146,9 +1345,44 @@
     "enumeration": "13"
    },
    "solution": "HEREFORDSHIRE",
-   "annotationWithheld": {
-    "why": "'Here for coppers make an engagement': HERE + FOR + DS + HIRE builds the county, but no clue word defines it",
-    "clue": "Here for coppers make an engagement"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Here",
+       "at": 0,
+       "note": "taken as it is printed"
+      },
+      {
+       "words": "for",
+       "at": 5,
+       "note": "taken as it is printed"
+      },
+      {
+       "words": "coppers",
+       "at": 9,
+       "gives": "DS",
+       "note": "D stood for a penny in old British money, so several copper coins are DS"
+      },
+      {
+       "words": "make an engagement",
+       "at": 17,
+       "gives": "HIRE",
+       "note": "to engage someone is to hire them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In this very place, the police become betrothed.",
+     "walkthrough": "'Coppers' suggests policemen getting betrothed, but they are old pennies and the engagement is a job. No word defines the answer, an English county."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "coppers"
+    }
    }
   }
  ]
