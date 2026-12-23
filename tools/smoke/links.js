@@ -566,7 +566,7 @@ const { BACKLOG, CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, a
     // Read off the buttons themselves rather than off any internal list: what
     // is being checked is precisely what a solver can see without paying.
     const names = new Map();   // label -> first clue that showed it
-    const seenTypes = new Set();
+    let asked = 0, opened = 0;   // annotated clues of the puzzles swept, and how many of them the sweep could open
 
     // Riding along on the same sweep: once every rung is bought, every fragment
     // the annotation named must be VISIBLY marked in the clue, on whole words.
@@ -722,10 +722,11 @@ const { BACKLOG, CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, a
       const began = Date.now();
       watchdog.setPuzzle(id);
       reopenForSweep(id);
+      asked += withAnn.length;
       for (const e of withAnn) {
         const row = registry["clue-" + entryId(e)];
         if (!row || !row.listeners.click) continue;
-        seenTypes.add(String(e.annotation.type));
+        opened++;
         row.listeners.click[0]();
         // The ladder numbers its rungs in LADDER's order, on every clue in the
         // corpus. Checked by the NUMBER on each button rather than by the
@@ -794,7 +795,13 @@ const { BACKLOG, CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, a
       }
       watchdog.slow(id, began, assert);
     }
-    assert(seenTypes.size > 20, "the sweep saw the corpus's variety of types: " + seenTypes.size);
+    // The variety is counted over all the puzzles loaded, which hold the sample every slice shares. A slice sweeps only
+    // its own of them, and which it owes turns on the push: ten puzzles with few annotated clues show 14 types, and
+    // nothing is wrong (run 51278048653). Of its own, what must hold is that their clues opened.
+    const loadedTypes = new Set(Object.values(puzzles).flatMap((p) => (p.entries || [])
+      .filter((e) => e.annotation).map((e) => String(e.annotation.type))));
+    assert(loadedTypes.size > 20, "the puzzles loaded hold the corpus's variety of types: " + loadedTypes.size);
+    assert(opened >= asked * 0.9, `the sweep opened the clues of its puzzles: ${opened} of ${asked}`);
     shape("a clue whose definition's words occur twice in it", repeatedDefs.length);
     // Five rungs exist, so five names exist. A sixth means a branch phrased a
     // label for its clue type, whatever the wording turned out to be.
