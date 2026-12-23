@@ -47525,8 +47525,11 @@ def decide(verdict, puzzle, series, puzzles, held, commit, path=filer_path, befo
         # has. Its lights move to the new grid first; the reading then merges into the file as into any on its own grid.
         moved = grid_mended(puzzle, held_path)
         if moved is not None:
-            verdict["gridMended"] = moved[1]
-            commit(held_at, moved[0], verdict)
+            # gridMended only for a mend the write gate took (times-23431, -23239: refused, yet the ledger said mended).
+            if commit(held_at, moved[0], verdict):
+                verdict["gridMended"] = moved[1]
+            else:
+                verdict["gridMendRefused"] = moved[1]
     if held_path.exists() and not verdict.get("answersOnly") and puzzle.get("preamble"):
         # PREAMBLE_FILL: a note this reading printed reaches a held file of this tool's, on the same grid, that has none
         # (improves() does not look at preambles, so a reread with the clues unchanged was skipped as held). A held note stays.
@@ -48101,12 +48104,37 @@ def half_turn(grid):
     return all(row == other[::-1] for row, other in zip(grid, grid[::-1]))
 
 
+def lit_cells(e):
+    """(direction, the cells) of a light: what it is on the page, whatever a misread grid numbered it."""
+    x, y, across = e["position"]["x"], e["position"]["y"], e["direction"] == "across"
+    return e["direction"], frozenset((x + n * across, y + n * (not across)) for n in range(e["length"]))
+
+
+def one_clue(a, b):
+    """Whether clue texts `a` and `b` are two readings of one clue: one's words run in the other (words_run), or more than
+    half the words of the longer stand in both."""
+    if not words_of(a) or not words_of(b):
+        return False
+    if words_run(a, b):
+        return True
+    x, y = (collections.Counter(re.findall(r"[a-z]+", words_spaced(t))) for t in (a, b))
+    return 2 * sum((x & y).values()) > max(sum(x.values()), sum(y.values()))
+
+
 def grid_mended(puzzle, path, tool=TOOL):
-    """(the file at `path` with its lights on `puzzle`'s grid, the lights that moved), or None: the file is `tool`'s, its
+    """(the file at `path` with its lights on `puzzle`'s grid, the lights that changed), or None: the file is `tool`'s, its
     grid the picture's (gridOrigin published, no hand-read light) and off half-turn symmetry, and `puzzle`'s grid, of the
-    same size, is symmetric and only adds white cells to it or only takes some away (a light cut short by a speckled cell
-    read as a block: times-252, 164-166, 183, 192), every light with a clue still there under its number. A light whose
-    cells are the same keeps all it has; one whose cells changed keeps its clue and loses its answer and annotation."""
+    same size, is symmetric and only adds white cells to it or only takes some away (a light cut short or split by a
+    speckled cell read as a block: times-252, 164-166, telegraph-17636, independent-4363).
+
+    The misread grid numbered its lights wrongly too, so lights are carried by their cells and clues by their words, not by
+    number: each distinct held clue must land on exactly one light of `puzzle` in its own direction (where the reading has
+    the same words; else the light that keeps its number and some of its cells), so a clue filed on two lights is filed
+    once. A light with the same number, cells and clue keeps all it has. One whose number moved, whose clue was filed twice
+    or whose held count does not fit its new length takes the reading's clue; an answer and annotation stay only where both
+    the cells and the clue are the ones they were filed with. A changed light whose clue's count does not fit its length
+    says the new grid is not the print's: None."""
+    import fetch_puzzle
     old = json.loads(path.read_text())
     src = old.get("source") or {}
     if src.get("acquiredBy") != tool or src.get("gridOrigin") != "published" or provenance.hand_lights(old) \
@@ -48118,28 +48146,74 @@ def grid_mended(puzzle, path, tool=TOOL):
     changes = {(a, b) for h, n in zip(held, new) for a, b in zip(h, n) if a != b}
     if len(changes) != 1:
         return None
-    was = {entry_id(e): e for e in old["entries"]}
-    now = {entry_id(e) for e in puzzle["entries"]}
-    if any(i not in now for i, e in was.items() if ((e.get("clue") or {}).get("text") or "").strip()):
-        return None
-    entries, moved, changed = [], [], {}
+
+    def text(e):
+        return ((e.get("clue") or {}).get("text") or "").strip()
+
+    def fits(e, clue):
+        counts = enumeration.counts((clue or {}).get("enumeration") or "")
+        return not counts or sum(counts) == e["length"]
+
+    held_at = {lit_cells(e): e for e in old["entries"]}
+    carried = {}  # words: the held lights filed with that clue
+    for h in old["entries"]:
+        if text(h):
+            carried.setdefault(words_of(text(h)), []).append(h)
+    landed = {}  # entry id of `puzzle`: (the held light whose clue lands there, whether it was filed on two)
+    for words, lights in carried.items():
+        ways = {h["direction"] for h in lights}
+        there = [e for e in puzzle["entries"] if e["direction"] in ways and words_of(text(e)) == words] \
+            or [e for e in puzzle["entries"] if e["direction"] in ways and one_clue(text(lights[0]), text(e))]
+        if not there:
+            there = [e for e in puzzle["entries"] if any(
+                entry_id(e) == entry_id(h) and lit_cells(e)[0] == h["direction"] and lit_cells(e)[1] & lit_cells(h)[1]
+                for h in lights)]
+        if len(there) != 1:
+            return None
+        lid = entry_id(there[0])
+        # Two held texts on one light are two readings of its clue, or the grid does not explain them.
+        if lid in landed and not one_clue(text(landed[lid][0]), text(lights[0])):
+            return None
+        own = next((h for h in lights if entry_id(h) == lid), lights[0])
+        if lid not in landed or entry_id(own) == lid:
+            landed[lid] = (own, len(lights) > 1 or lid in landed)
+
+    entries, changed_lights, stood = [], [], set()
     for e in puzzle["entries"]:
-        h = was.get(entry_id(e))
-        if h is None:
-            e = {**copy.deepcopy(e), "solution": None}
-            moved.append(entry_id(e))
-        elif (h["length"], h["position"]) == (e["length"], e["position"]):
-            e = h
-        else:
-            if h.get("solution"):
-                changed[entry_id(h)] = None
-            e = {**h, "length": e["length"], "position": e["position"], "solution": None}
-            e.pop("annotation", None)
-            moved.append(entry_id(e))
-        entries.append(e)
+        lid = entry_id(e)
+        same = held_at.get(lit_cells(e))  # the held light on these very cells
+        h, twice = landed.get(lid, (None, False))
+        if same is not None and entry_id(same) == lid and (h is same or h is None and not text(same)):
+            entries.append(same)
+            stood.add(lid)
+            continue
+        out = {**copy.deepcopy(e), "solution": None}
+        out.pop("annotation", None)
+        if h is not None and (not text(e) or entry_id(h) == lid and not twice
+                              and (fits(e, h.get("clue")) or not fits(e, e.get("clue")))):
+            out["clue"] = copy.deepcopy(h["clue"])
+        if same is not None and words_of(text(same)) == words_of(text(out)):
+            out["solution"] = same.get("solution")
+            if same.get("annotation"):
+                out["annotation"] = copy.deepcopy(same["annotation"])
+        linked = len(out.get("group") or ()) > 1 or fetch_puzzle.is_continuation(text(out))
+        if not linked and not fits(out, out.get("clue")):
+            return None
+        entries.append(out)
+        changed_lights.append(lid)
+    # A linked clue names its lights by number: one naming a light that moved takes the reading's.
+    now = {entry_id(e): e for e in puzzle["entries"]}
+    for n, e in enumerate(entries):
+        if len(e.get("group") or ()) > 1 and not set(e["group"]) <= stood:
+            entries[n] = {**e, "group": copy.deepcopy(now[entry_id(e)].get("group") or [entry_id(e)])}
+    was = {entry_id(e): e.get("solution") for e in old["entries"] if e.get("solution")}
+    is_now = {entry_id(e): e.get("solution") for e in entries}
+    changed = {lid: None for lid, word in was.items() if is_now.get(lid) != word}
+    printed = ((old.get("solutions") or {}).get("printed") or {}).values()
+    changed.update({lid: word for lid, word in is_now.items() if word and was.get(lid) != word and word in printed})
     old["entries"] = entries
     sync_printed(old, changed)
-    return old, sorted(moved)
+    return old, sorted(changed_lights)
 
 
 def preamble_filled(puzzle, path, tool=TOOL):
