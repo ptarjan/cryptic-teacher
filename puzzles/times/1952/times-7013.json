@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -40,9 +41,47 @@
     ]
    },
    "solution": "CUFFLINKS",
-   "annotationWithheld": {
-    "why": "Cuffley, Ridley, for golf (4,5): reads as CUFFLEY rid of LEY plus LINKS (golf), but no clue word defines the answer and 'Ridley' would need splitting",
-    "clue": "Cuffley, Ridley, for golf"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Ridley",
+         "at": 9,
+         "note": "split after three letters it says to be rid of the last three, so they are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Cuffley",
+         "at": 0
+        },
+        {
+         "gives": "LEY"
+        }
+       ]
+      },
+      {
+       "words": "for golf",
+       "at": 17,
+       "gives": "LINKS",
+       "note": "links are a seaside course, the ground used for the game"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people, or two places, are named as ready for a round on the course.",
+     "walkthrough": "'Ridley' must be cut in two, as 'rid' and 'ley'. Nothing in the clue defines the answer, the fasteners worn at a shirt's wrists."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Ridley"
+    }
    }
   },
   {
@@ -80,7 +119,6 @@
      "definitionFit": "A pleasure liner taking passengers on a sea holiday and a fast naval fighting ship share this name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -121,7 +159,6 @@
      "definitionFit": "Jean-Henri Fabre, French entomologist, was hailed by Victor Hugo as the Homer of insects for his vivid writing."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -139,41 +176,10 @@
     "enumeration": "3"
    },
    "solution": "LEA",
-   "annotation": {
-    "definitions": [
-     {
-      "text": "Mead",
-      "at": 0
-     }
-    ],
-    "wordplay": {
-     "op": "anagram",
-     "indicators": [
-      {
-       "text": "from",
-       "at": 5,
-       "note": "made from means rebuilt out of, so the letters are rearranged"
-      }
-     ],
-     "parts": [
-      {
-       "words": "beer",
-       "at": 10,
-       "gives": "ALE",
-       "note": "ale is a kind of beer"
-      }
-     ]
-    },
-    "explanation": {
-     "surface": "Honey wine brewed from beer.",
-     "walkthrough": "'Mead' looks like the drink beside 'beer', but here it is the old poetic word for a meadow; ALE rearranged gives the answer.",
-     "definitionFit": "Mead and lea are both poetic words for a grassy meadow."
-    },
-    "features": {
-     "answerInScene": false,
-     "aptDefinition": false,
-     "misdirectedWord": "Mead"
-    }
+   "annotationWithheld": {
+    "why": "Mead from beer (3): the only parse is an anagram of ALE, a synonym of 'beer' that is not printed, and no word signals the anagram ('from' cannot)",
+    "clue": "Mead from beer",
+    "answer": "LEA"
    }
   },
   {
@@ -222,7 +228,6 @@
      "definitionFit": "A pawnbroker was nicknamed 'uncle', and an uncle's sibling's daughters are his relatives of that kind."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -269,7 +274,6 @@
      "definitionFit": "Bars of soap are traditionally called cakes, and worked in water they give a frothy bubbling lather."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "cakes"
@@ -319,7 +323,6 @@
      "definitionFit": "Slang 'wheels' means a vehicle, and a cart or carriage is one such conveyance."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Wit"
     }
@@ -366,7 +369,6 @@
      "definitionFit": "The dish of melted cheese on toast carries the name of a small furry animal though no meat is in it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Animal"
@@ -419,7 +421,6 @@
      "definitionFit": "The answer is a market town located in Surrey, so the county stands for a place within it."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -478,7 +479,6 @@
      "definitionFit": "Something just coming into being is described as nascent, a synonym of beginning or emerging."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -518,7 +518,6 @@
      "definitionFit": "Taking offence is the idiom, and its noun comes from Latin umbra, shade, the opposite of sunny."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -577,7 +576,6 @@
      "definitionFit": "To mention something indirectly is to hint at it, the sense of this verb."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -618,7 +616,6 @@
      "definitionFit": "The Kent port sits on a headland and its name joins a word for steep with an old word for a cape."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "nose"
     }
@@ -665,7 +662,6 @@
      "definitionFit": "Scotland's national poet was famed for his many love affairs, and his surname means catches fire."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -701,7 +697,6 @@
      "definitionFit": "In French a halle is a covered market hall, and Halle is also a city in Saxony-Anhalt in Germany."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -740,7 +735,6 @@
      "definitionFit": "Both words name an equal-sided parallelogram with oblique angles, the diamond figure."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -792,7 +786,6 @@
      "definitionFit": "Hopeful people do not fall into gloom, the old meaning of having the vapours."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "vapours"
     }
@@ -841,7 +834,6 @@
      "definitionFit": "A dreamer with notions of a perfect society is someone pursuing high principles and visions."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -859,9 +851,31 @@
     "enumeration": "8"
    },
    "solution": "OCCLUDED",
-   "annotationWithheld": {
-    "why": "Duce cold (anag.) (8): the clue gives anagram fodder only, with no definition of the answer",
-    "clue": "Duce cold (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "the usual short form of anagram, telling you openly to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Duce cold",
+       "at": 0,
+       "note": "the letters to rearrange, printed as they stand"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue gives only the letters and the label, with nothing to define the answer, which means blocked or shut off."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -899,7 +913,6 @@
      "definitionFit": "Competitive pricing means reduced, while the price of a cut is literally a charge for scissor work."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -949,7 +962,6 @@
      "definitionFit": "A young cod is called by this name, so the cod is rejuvenated in it."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true
     }
    }
@@ -1007,7 +1019,6 @@
      "definitionFit": "These body tissues work by contracting, which is why they are called contractors."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Contractors"
@@ -1056,7 +1067,6 @@
      "definitionFit": "Being opposed or reluctant is the meaning of this adjective."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1096,7 +1106,6 @@
      "definitionFit": "Discharging from the armed forces is the word's meaning, and it splits to suggest taking away from the mob."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -1151,7 +1160,6 @@
      "definitionFit": "To rise into the air is the verb's sense, a way of getting up."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1198,7 +1206,6 @@
      "definitionFit": "A shingled bob is cut short, so a long lock of hair does not belong on it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "shingle"
@@ -1218,9 +1225,31 @@
     "enumeration": "7"
    },
    "solution": "INSURED",
-   "annotationWithheld": {
-    "why": "Sun ride (anag.) (7): the clue gives anagram fodder only, with no definition of the answer",
-    "clue": "Sun ride (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 10,
+       "note": "the usual short form of anagram, telling you openly to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sun ride",
+       "at": 0,
+       "note": "the letters to rearrange, printed as they stand"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue gives only the letters and the label, with nothing to define the answer, which means covered against loss."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1258,7 +1287,6 @@
      "definitionFit": "Bertrand, Earl and philosopher, Sir E. John the soil scientist, and George William the poet AE all bore this surname."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1322,7 +1350,6 @@
      "definitionFit": "Air and vapours are substances in the atmosphere, plural of a word for vaporous matter."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Atmospheric"
     }
@@ -1364,7 +1391,6 @@
      "definitionFit": "Performers of pieces for two, walking in pairs, would form a line of couples like a school crocodile."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "crocodile"
