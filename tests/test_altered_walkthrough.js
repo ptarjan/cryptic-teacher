@@ -7,7 +7,8 @@
      (500ETR1TA50), which only the closing "Entered as" line shows;
    - a numeral alteration is said in plain words, not as "numeral";
    - where the clue is printed at another number, the walkthrough says so before
-     it quotes any of that clue's words, with the Pieces step open or not. */
+     it quotes any of that clue's words, with the Pieces step open or not;
+   - the newcomer tour names the word the pieces make, then the entered form. */
 "use strict";
 const fs = require("fs");
 const os = require("os");
@@ -19,7 +20,7 @@ let failures = 0;
 const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; return !!ok; };
 
 // The app is one closed scope: a hook on a copy of it reaches the ladder.
-const HOOK = "window.__hooked = { byId, annOf, ladderFor, showHint, refreshAll, formulaOf, buildingBlocks };\n";
+const HOOK = "window.__hooked = { byId, annOf, ladderFor, showHint, refreshAll, formulaOf, buildingBlocks, typeItLine };\n";
 const hooked = path.join(os.tmpdir(), "ct-altered-app-" + process.pid + ".js");
 fs.writeFileSync(hooked, appSrc.read(path.join(__dirname, "..")).replace(/\}\)\(\);\n$/, HOOK + "})();\n"));
 process.on("exit", () => { try { fs.unlinkSync(hooked); } catch (_) { /* gone */ } });
@@ -50,6 +51,8 @@ const text = (html) => html.replace(/<[^>]*>/g, "").replace(/\s+/g, " ");
   });
   const ann = t.L.annOf(t.entry("11-across"));
   const after = t.L.formulaOf(ann, t.L.buildingBlocks(ann)).after;
+  const line = t.L.typeItLine(t.entry("11-across"));
+  check(line.includes("they make DETRITAL, entered as 500ETR1TA50. Type it"), "11-across: the tour names the word, then the entry: " + line);
   check(after === "then Roman numerals written as figures → grid entry (11)", "11-across: the formula's tail reads: " + after);
 }
 
