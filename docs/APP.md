@@ -889,7 +889,9 @@ times as long. So:
   (`row_cache.VERDICTS`). The digests themselves are all made again by
   such an edit, and the index's rows by one to their own code: in
   tests.yml each job makes a part and takes the others' through a cache
-  named by the run (`tools/row_share.py`).
+  named by the run (`tools/row_share.py`). An index row's making writes
+  the puzzle's shim: a share carries the shims that changed, and a shim
+  that did not is not written again (`fetch_puzzle.index_row`).
 - **The puzzle pages are reused, not re-rendered.** pages.yml restores
   last build's `puzzles/<id>/index.html` files and `tools/page_cache.py`'s
   store. A page is rendered again only when its own inputs moved (its
