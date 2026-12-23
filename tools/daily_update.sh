@@ -421,7 +421,11 @@ unit_checks() {
   fi
   # The scan crops past grid_ocr_cache.CROP_CAPS (annotation runs cut 1-2 GB a day).
   # The filer's queue caps them hourly, but only on a machine whose queue runs.
-  if step crop_cap; then
+  # A `.copying` file in the crop folder means it is part-filled by a copy from another
+  # machine: nothing is evicted until the copy ends and the file is removed.
+  if [ -e "$HOME/.cache/archive_org_crops/.copying" ]; then
+    echo "step crop_cap skipped: the crop folder is still being copied in"
+  elif step crop_cap; then
     python3 tools/file_archive_org_puzzles.py --crop-cap evict 2>&1 || true
   fi
   return 0
