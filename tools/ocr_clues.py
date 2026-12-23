@@ -2384,7 +2384,9 @@ def vote(clue, others, keep_known=False, families=None, rates=None, clues=(), nu
         return clue, "no words"
     # A word parted from the next ("orig inallyby") may join its other
     # half once parted ("orig inally"): join_split again.
-    clue = join_split(parted(clue, others), others)
+    clue = split_joined(join_split(parted(clue, others), others), others)
+    first = next(iter(tokens(clue)), "")
+    others = [[number_glued(t, first, number) for t in theirs] for theirs in others]
     mine, spans = [], []  # spans: each token's (start, text) in the clue
     k = 0
     for t in marked(clue, breaks=True):
@@ -2937,6 +2939,11 @@ def vote(clue, others, keep_known=False, families=None, rates=None, clues=(), nu
         elif new and i == 0 and old[0].isupper():
             new = new[0].upper() + new[1:]
         gap = speckless(text[k:at])
+        # A "&" glued to a word the vote respells was part of its misreading
+        # ("it's &s" for "as", "ide&" for "idea"), not "R&D" or "&c".
+        respelt = others and new and new != old
+        if respelt and len(new) > len(old) and new.lower().endswith(old.lower()) and re.search(r"(?<![A-Za-z])&$", gap):
+            gap = gap[:-1]
         if (new != old and gap.endswith("(") and len(new) == len(old) + 1 and ")" not in text[at:]
                 and (new[1:].lower() == old.lower() or within_one(new[1:].lower(), old.lower()))):
             # The word's first letter read as a bracket the clue never closes
@@ -2958,6 +2965,8 @@ def vote(clue, others, keep_known=False, families=None, rates=None, clues=(), nu
             # The word's last letter read as a bracket the clue never opened
             # ("vita)" for "vital", "Vessc)" for "Vessel"): the vote put the
             # letter back, so the bracket goes.
+            k += 1
+        if respelt and len(new) == len(old) + 1 and new.lower().startswith(old.lower()) and re.match(r"&(?![A-Za-z])", text[k:]):
             k += 1
     out += (" " + adds[len(mine)][0] if adds.get(len(mine)) else "") + speckless(text[k:count_cut])
     if count_cut is not None:
@@ -3371,7 +3380,7 @@ def join_split(clue, others):
     held = [{w.lower() for w in t} for t in others]
     k = 0
     while True:
-        m = re.compile(r"(?<![\w'‘’])([A-Za-z]+)(-? |[,.:] ?| ?[\u2013\u2014] ?)([A-Za-z]+)\b").search(clue, k)
+        m = re.compile(r"(?<![\w'‘’])([A-Za-z]+)([-=]? |=|[,.:] ?| ?[\u2013\u2014] ?)([A-Za-z]+)\b").search(clue, k)
         if not m:
             return clue
         a, b = m.group(1).lower(), m.group(3).lower()
@@ -3832,6 +3841,109 @@ def _whole_cleaned(stream):
     return clean(HEADING.sub("0", stream))
 
 
+def number_glued(word, first, number):
+    """`first` when `word` is the clue's own `number` read as letters and run
+    onto the clue's first word, a capital ("lA" for 1's "A county race"),
+    else `word`."""
+    head = word[:-len(first)] if first[:1].isupper() and len(word) > len(first) and word.endswith(first) else ""
+    return first if head and number_read((head,), number, "start") else word
+
+
+def split_joined(clue, others):
+    """`clue` with a word two readings' words were run into parted: the other
+    readings print two words at its place (the clue's word before or after it
+    beside them), which the vote would else replace with one of the two,
+    losing the other ("apart" for "a part", "fguretbat" for "figure tbst").
+    A known word is parted only where no reading prints it there and two
+    print two words spelling it letter for letter; a non-word where two
+    readings print two words there with one word alike, one pair joining to
+    it within a letter or as PRINTS_SIMILAR and more like it than either word
+    alone. align() is not asked: at a clue's end it pairs the next word with
+    the second of the two ("teach all" for "teachal! wrongly")."""
+    words = [w for w in marked(clue) if w not in MARKS]
+    low = [w.lower() for w in words]
+    puts = [[t.lower() for t in theirs if t not in MARKS] for theirs in others]
+    spans, at = [], 0
+    for w in words:
+        at = clue.find(w, at)
+        spans.append(at)
+        at += len(w)
+    cuts = []
+    for i, w in enumerate(low):
+        if len(w) < 3 or not w.isalpha():
+            continue
+        before, after = low[i - 1] if i else None, low[i + 1] if i + 1 < len(low) else None
+
+        def beside(put, j, n):
+            """Whether the `n` words of `put` at `j` have the clue's word before or after them."""
+            return j and put[j - 1] == before or put[j + n:j + n + 1] == [after]
+
+        if any(t == w and beside(put, j, 1) for put in puts for j, t in enumerate(put)):
+            continue
+        exact = known(w)
+        two, close = [], []  # each reading's two words there; those joining to the word
+        for put in puts:
+            here = [(x, y) for j, (x, y) in enumerate(itertools.pairwise(put))
+                    if x.isalpha() and y.isalpha() and beside(put, j, 2)]
+            fits = [(x, y) for x, y in here if (x + y == w if exact else (
+                        (within_one(w, x + y) or similar(w, x + y) >= PRINTS_SIMILAR)
+                        and similar(w, x + y) > max(similar(w, x), similar(w, y))))]
+            close += fits[:1]
+            two.append(fits[:1] if exact else here)
+        if not close:
+            continue
+        x, y = max(close, key=lambda t: (similar(w, t[0] + t[1]), close.count(t)))
+        # A print breaks no word after one letter, so a one-letter word is a
+        # word apart ("a part"): spelt so by the word's own letters, or two
+        # readings print the same two words.
+        single = min(len(x), len(y)) == 1
+        if single and x + y != w and close.count((x, y)) < 2:
+            continue
+        if exact and not single:
+            # A known word two readings broke over a line end ("foot wear")
+            # stays, as parted() has it, unless the corpus's clues print the
+            # two words more than it.
+            freq, pairs, _ = clue_lm()
+            if pairs.get(f"{x} {y}", 0) <= freq.get(w, 0):
+                continue
+        if sum(any(a == x or b == y for a, b in here) for here in two) < 2:
+            continue
+        k = max(range(1, len(w)), key=lambda k: similar(w[:k], x) + similar(w[k:], y))
+        cuts.append(spans[i] + k)
+    for k in reversed(cuts):
+        clue = clue[:k] + " " + clue[k:]
+    return clue
+
+
+#: A word, the word before it, and a light's direction after them with no
+#: number between, or a short garble where one stands: "to 3l across".
+CITE_LOST = re.compile(r"\b(?P<a>[A-Za-z]+)[^\w\n]{1,3}(?P<b>[A-Za-z]+)(?P<gap> +(?:[A-Za-z]?\d[A-Za-z0-9]? +)?)(?P<way>across|down)\b",
+                       re.IGNORECASE)
+
+
+def cited_back(text, readings):
+    """`text` with the number a clue cites before "across" or "down" put back
+    where the vote lost it or kept a garble of it: the number two of the clue's
+    `readings` (raw texts) or more, and more than print any other, print
+    there, after the same two words. marked() reads a cited number as no
+    token, so the vote can neither add one nor, re-laying a print, keep one."""
+    def put(m):
+        gap = m["gap"].strip()
+        found = collections.Counter()
+        around = re.compile(rf"\b{m['a']}\W+{m['b']}\W+(\d{{1,2}})\s*{m['way']}\b", re.IGNORECASE)
+        for raw in readings:
+            found.update({hit[1] for hit in around.finditer(raw or "")})
+        top = found.most_common(2)
+        if not top or top[0][1] < 2 or len(top) > 1 and top[1][1] == top[0][1]:
+            return m.group()
+        number = top[0][0]
+        if gap and not (len(gap) == len(number) and not gap.isalpha()
+                        and all(c == d or c.lower() in DIGIT_LETTERS.get(d, "") for d, c in zip(number, gap))):
+            return m.group()
+        return m.string[m.start():m.start("gap")] + f" {number} " + m["way"]
+    return CITE_LOST.sub(put, text)
+
+
 def reconcile(laid, streams, lengths=None, keep_known=False, uncounted=False, names=None, mine=None,
               rates=None):
     """The laid clues with each clue's text put to every reading; returns
@@ -3929,6 +4041,8 @@ def reconcile(laid, streams, lengths=None, keep_known=False, uncounted=False, na
         got, how = agree(text, other, keep_known, engines, rates, [w for k, w in words_of.items() if k != lid],
                          str(own), enum, counted=not uncounted)
         got = trimmed(cut_at_count(got, enum), lid)
+        if got is not None:
+            got = cited_back(got, [laid[lid][0]] + [s if isinstance(s, str) else s.get(lid) for s in streams])
         if got is not None and unpaired(got) is not None:
             raw = [s for s in streams if isinstance(s, str)] + [s.get(lid) or "" for s in streams if isinstance(s, dict)]
             got = bracket_reopened(got, raw) or got
