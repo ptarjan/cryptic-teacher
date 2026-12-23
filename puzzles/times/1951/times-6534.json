@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -269,9 +270,30 @@
     "enumeration": "7"
    },
    "solution": "RESCUER",
-   "annotationWithheld": {
-    "why": "Cue errs (anag.) (7): the clue is a bare labelled anagram with no definition, so no word defines RESCUER",
-    "clue": "Cue errs (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 10,
+       "note": "this is the usual short form of anagram, a plain instruction to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cue errs",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The setter gives only the letters and a label; clues of this period could do without a definition."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -489,10 +511,34 @@
     "enumeration": "10"
    },
    "solution": "INCUNABULA",
-   "annotationWithheld": {
-    "why": "Una in 'a club bookmaking (10): UNA IN A CLUB rearranged gives INCUNABULA, but no word but 'bookmaking' can signal the anagram, and it must also be the definition, doing two jobs",
-    "clue": "Una in 'a club bookmaking",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bookmaking",
+      "at": 15,
+      "note": "bookmaking is an activity, while the answer is the products of its earliest days"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Una in 'a club",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Una spends her time at a club taking bets.",
+     "walkthrough": "'Bookmaking' suggests taking bets, but here it is the literal making of books.",
+     "definitionFit": "These are books printed in the infancy of the craft, before 1501."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bookmaking"
+    }
    }
   },
   {
@@ -514,9 +560,36 @@
     ]
    },
    "solution": "ASCOTRACES",
-   "annotationWithheld": {
-    "why": "A man from the North hastens (5,5): A + SCOT + RACES builds ASCOT RACES, but the clue is wordplay alone and no word defines the race meeting",
-    "clue": "A man from the North hastens"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "man from the North",
+       "at": 2,
+       "gives": "SCOT",
+       "note": "seen from England, a man from the North can be a native of Scotland"
+      },
+      {
+       "words": "hastens",
+       "at": 21,
+       "gives": "RACES",
+       "note": "to hasten is to go at speed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A northerner is in a hurry.",
+     "walkthrough": "The clue is wordplay alone: no words in it define the answer, a famous event at a racecourse in Berkshire, England."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -677,9 +750,40 @@
     "enumeration": "6"
    },
    "solution": "SECTOR",
-   "annotationWithheld": {
-    "why": "A religious body with an alternative (6): SECT + OR builds SECTOR, but the clue is wordplay alone and no word defines it",
-    "clue": "A religious body with an alternative"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 17,
+       "note": "with joins one piece to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A religious body",
+       "at": 0,
+       "gives": "SECT",
+       "note": "a sect is a group that shares a religious belief"
+      },
+      {
+       "words": "an alternative",
+       "at": 22,
+       "gives": "OR",
+       "note": "the word 'or' introduces an alternative"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A church group is offering its members another choice.",
+     "walkthrough": "The clue is wordplay alone: no words in it define the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "alternative"
+    }
    }
   },
   {

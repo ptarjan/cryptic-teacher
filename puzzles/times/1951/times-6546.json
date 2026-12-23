@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -112,9 +113,50 @@
     "enumeration": "9"
    },
    "solution": "FORTUNATE",
-   "annotationWithheld": {
-    "why": "Make it loud about aunt, she's confused (9): FORTE round UNAT (aunt confused) gives the letters, but no clue word defines FORTUNATE",
-    "clue": "Make it loud about aunt, she's confused"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Make it loud",
+       "at": 0,
+       "gives": "FORTE",
+       "note": "forte is the musical instruction to play loudly"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "she's confused",
+         "at": 25,
+         "note": "someone confused is muddled, so the letters just before are to be mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "aunt",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to speak up because an elderly relative has lost the thread.",
+     "walkthrough": "'About' looks like 'concerning', and the relative seems to need shouting at. The clue is wordplay alone: no words in it define the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -184,9 +226,38 @@
     "enumeration": "7"
    },
    "solution": "NOTHING",
-   "annotationWithheld": {
-    "why": "Thin in the end of 5 (7): THIN inside NOG (the end of 5, EGGNOG) gives the letters, but no clue word defines NOTHING",
-    "clue": "Thin in the end of 5"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the end of 5",
+       "at": 8,
+       "gives": "NOG",
+       "note": "5 across is a drink made with eggs; its second word is an old name for strong ale"
+      },
+      {
+       "words": "Thin",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something grows narrow towards the finish of the number five.",
+     "walkthrough": "The 5 is the clue at 5 across, not a number. The clue is wordplay alone: no words in it define the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "5"
+    }
    }
   },
   {
@@ -273,9 +344,30 @@
     "enumeration": "8"
    },
    "solution": "GRATUITY",
-   "annotationWithheld": {
-    "why": "I try a tug (anag) (8): a pure anagram with no definition of GRATUITY",
-    "clue": "I try a tug (anag)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 13,
+       "note": "this is the usual short form of anagram, a plain instruction to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I try a tug",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The setter gives only the letters and a label; clues of this period could do without a definition."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -451,9 +543,86 @@
     "enumeration": "9"
    },
    "solution": "TRAFALGAR",
-   "annotationWithheld": {
-    "why": "The turn of art before the folded flag and most of it following (9): the wordplay gives TRA + FALG (flag folded) + AR (most of 'it', art), but no clue word defines TRAFALGAR",
-    "clue": "The turn of art before the folded flag and most of it following"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 16,
+       "note": "before says that one piece stands ahead of the next"
+      },
+      {
+       "text": "following",
+       "at": 54,
+       "note": "following says that the last piece comes at the end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "The turn of",
+         "at": 0,
+         "note": "a turn sends something back the other way, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "art",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "the folded",
+         "at": 23,
+         "note": "folding a thing changes the order of its parts, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "flag",
+         "at": 34
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "and most of",
+         "at": 39,
+         "note": "most of a word is the word without its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 51,
+         "gives": "ART",
+         "note": "it stands for art, mentioned earlier in the clue"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At a ceremony, an artistic performance comes first, then the folded banner with a crowd behind it.",
+     "walkthrough": "'It' points back to 'art', which is used twice, once turned and once cut short. The clue is wordplay alone: no words in it define the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -517,9 +686,32 @@
     "enumeration": "5"
    },
    "solution": "UNTIE",
-   "annotationWithheld": {
-    "why": "It occurs in every one of the counties of England (5): UNTIE is hidden in 'counties', but no clue word defines it",
-    "clue": "It occurs in every one of the counties of England"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "It occurs in every one of",
+       "at": 0,
+       "note": "something that occurs in other words can be found within their letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the counties of England",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some feature is common to all the English shires.",
+     "walkthrough": "The clue sounds like a geography question, but it is about the printed word 'counties'. It is wordplay alone: no words in it define the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "occurs"
+    }
    }
   },
   {
@@ -570,10 +762,32 @@
     "enumeration": "4"
    },
    "solution": "ROAD",
-   "annotationWithheld": {
-    "why": "Dora for travel (4): ROAD is an anagram of DORA with no clue word signalling the anagram",
-    "clue": "Dora for travel",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for travel",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Dora",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman called Dora is the one to choose for a journey.",
+     "walkthrough": "The clue reads as a recommendation of Dora, but her name is there only for its letters.",
+     "definitionFit": "A highway exists to carry people and vehicles from place to place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dora"
+    }
    }
   },
   {
@@ -589,9 +803,30 @@
     "enumeration": "10"
    },
    "solution": "AGITATIONS",
-   "annotationWithheld": {
-    "why": "A goat's in it (anag.) (10): a pure anagram with no definition of AGITATIONS",
-    "clue": "A goat's in it (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 16,
+       "note": "this is the usual short form of anagram, a plain instruction to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A goat's in it",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The setter gives only the letters and a label; clues of this period could do without a definition."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1075,9 +1310,30 @@
     "enumeration": "9"
    },
    "solution": "EQUATIONS",
-   "annotationWithheld": {
-    "why": "A question (anag.) (9): a pure anagram with no definition of EQUATIONS",
-    "clue": "A question (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 12,
+       "note": "this is the usual short form of anagram, a plain instruction to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A question",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The setter gives only the letters and a label; clues of this period could do without a definition."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {

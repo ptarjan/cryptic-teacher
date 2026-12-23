@@ -52,7 +52,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -200,9 +201,40 @@
     "enumeration": "9"
    },
    "solution": "ACROSTICS",
-   "annotationWithheld": {
-    "why": "Dolorous affliction in just what the word is not (9): 'Dolorous affliction' gives TIC (tic douloureux) and 'what the word is not' gives ACROSS (it is a down light), but no word left in the clue defines ACROSTICS",
-    "clue": "Dolorous affliction in just what the word is not"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "just what the word is not",
+       "at": 23,
+       "gives": "ACROSS",
+       "note": "this answer is entered as a down light, so it does not run across"
+      },
+      {
+       "words": "Dolorous affliction",
+       "at": 0,
+       "gives": "TIC",
+       "note": "tic douloureux is a painful complaint of the nerves of the face"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painful illness is described as exactly the opposite of what its name says.",
+     "walkthrough": "'The word' is the answer itself as it sits in the grid, in the Down list. The clue is wordplay alone: no words in it define the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "word"
+    }
    }
   },
   {
@@ -620,10 +652,32 @@
     "enumeration": "6"
    },
    "solution": "OBTAIN",
-   "annotationWithheld": {
-    "why": "Get in boat (6): OBTAIN is an anagram of 'in boat' defined by 'Get', but no clue word signals the rearrangement",
-    "clue": "Get in boat",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "in boat",
+       "at": 4,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to climb aboard a small vessel.",
+     "walkthrough": "'Get in' reads as one phrase, so the break between 'Get' and 'in' is hard to see.",
+     "definitionFit": "Both mean to acquire something or come into possession of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Get"
+    }
    }
   },
   {

@@ -65,7 +65,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -81,10 +82,33 @@
     "enumeration": "11"
    },
    "solution": "DELIBERATED",
-   "annotationWithheld": {
-    "why": "Rebel died at discussion in the past: REBEL DIED AT is an anagram of DELIBERATED, but no word signals it; Rebel would have to be both fodder and indicator",
-    "clue": "Rebel died at discussion in the past",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "discussion in the past",
+      "at": 14,
+      "note": "'in the past' marks a past tense; the phrase is a noun, while the answer is a verb"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Rebel died at",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A revolutionary lost his life during talks long ago.",
+     "walkthrough": "The dead rebel is there only for the letters, and 'in the past' is about grammar, not history.",
+     "definitionFit": "To have talked a matter over at length is to have held a debate about it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "past"
+    }
    }
   },
   {
