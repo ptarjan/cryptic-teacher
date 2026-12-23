@@ -354,10 +354,13 @@ PR.pending_path = _path
 
 # mephisto-3264 (11-15..17): a pending row on a puzzle that awaits its preamble is no one's to
 # redo (shape_due answers []), yet the planner re-picked it hourly and the launch skipped it.
+_real_pending, _real_flagged = Q.pending, Q._still_flagged_here
 Q._live_cache.clear()
 Q._still_flagged_here = lambda pid: pid != "preamble-1"
 Q.pending = lambda: {"preamble-1": {"1a": "x"}, "live-1": {"1a": "x"}}
 check("puzzle_ids leaves out a puzzle with nothing a run can redo", Q.puzzle_ids() == {"live-1"})
+Q.pending, Q._still_flagged_here = _real_pending, _real_flagged
+Q._live_cache.clear()
 
 # The list as a folder of shards (12-03: as one file the burn grew it past the 512 KB size gate):
 # a row lives in its puzzle's shard (sharded_table.shard_of), a run rewrites only that shard.
