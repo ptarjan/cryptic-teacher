@@ -302,6 +302,11 @@ to 1959). A band needs a share of about 5% or more and hand-read cases.
 No hand-read case had a separate signal word. Page crops checked: sundaytimes-1453, 1652, 1753,
 times-12066, ftcryptic-373, ftcryptic-1467, listener-1039: each clue reads as held.
 
+Where a band allows the bare form, an anagram whose indicators are only link words ("in", "for",
+"as", "use"; validate_shape_ops.BARE_SIGNAL_WORDS) is refused: runs had named one to pass the old
+refusal. "make", "may be", "might", "into" and "used" are not refused. Stored cases wait in the
+redo list as `bareAnagramSignal`.
+
 ## 3. Profile design
 
 ### 3.1 Principles

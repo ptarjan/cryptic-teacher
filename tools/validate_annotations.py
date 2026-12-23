@@ -203,7 +203,7 @@ from validate_shape_ops import (
     _moved_letter_ops, _SUBSTITUTE_WORD, _CONTAINER_WORD, _self_signed_ops, _HOLDER_WORD,
     _self_holding_containers, _lone_implicit_op, _lone_bare_sound, _lone_bare_first, _leaf_words,
     _paired_ends, _indicator_inside_run, _picks_with_indicator, _outer_in_boundary_container,
-    _chained_deletions, _substituting_containers, check_unsignalled_anagram, unindicated_ops, unindicated_marked_ops, unindicated_op_names, cdef_repeats, bad_arity, _claimed,
+    _chained_deletions, _substituting_containers, check_unsignalled_anagram, bare_word_anagram_signals, check_bare_word_anagram_signal, unindicated_ops, unindicated_marked_ops, unindicated_op_names, cdef_repeats, bad_arity, _claimed,
     span_overlaps, span_overlap_pairs, span_overlap_text, _with_places, in_definition, leaf_folds,
     repeated_selections, single_leaf, DEVICE_NOTE, bare_in_charade, anagram_of_container, _unchecked_ops,
     _spoon_swap_ok, step_verified, _verified_substitution, _verified_leaf, _SELECT_COMPOUND,
@@ -635,6 +635,9 @@ def _uncovered_hint(key, ann, clue):
     return f". The wordplay leaves these clue words uncovered, so the `def` is among them: {', '.join(left)}"
 
 
+#: The redo list's reason class for a link word filed as an anagram indicator (check_bare_word_anagram_signal).
+BARE_SIGNAL_RULE = "bareAnagramSignal"
+
 #: The redo list's reason for a stored clue a refused flag newly fails (docs/STYLE_PROFILES.md 4.3, 4.4).
 FLAG_REFUSAL_REASON = {"wordplayOnly": "wordplayOnly outside era",
                        "definedByPreamble": "definedByPreamble outside preamble device"}
@@ -652,6 +655,16 @@ def _file_queued(msgs, errors, warnings, pid, tag, why):
     """File a published clue's findings: a warning when the redo list holds the clue under `why`, else an error."""
     for m in msgs:
         (warnings if queued_for(pid, tag, why) else errors).append(m)
+
+
+def check_bare_signal_where_unsignalled(style, pid, tag, ann, errors, warnings):
+    """check_bare_word_anagram_signal where the profile lets the anagram go unsignalled, the sources it was
+    measured on; a warning while the clue waits in the redo list."""
+    if style.level("anagram.unsignalled") == "error":
+        return
+    found = []
+    check_bare_word_anagram_signal(tag, ann, found)
+    _file_queued(found, errors, warnings, pid, tag, BARE_SIGNAL_RULE)
 
 
 def preamble_flag_refused(puzzle, entry):
@@ -936,6 +949,7 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
         emit(style, "indicator.documented", errors, warnings, check_indicators, tag, wann, wc, errors, warnings)
         emit(style, "indicator.required", errors, warnings, check_unmarked_hidden_word, tag, wann, wc, errors)
         emit(style, "anagram.unsignalled", errors, warnings, check_unsignalled_anagram, tag, ann, errors)
+        emit(style, "indicator.documented", errors, warnings, check_bare_signal_where_unsignalled, style, puzzle.get("id"), tag, ann, errors, warnings)
         emit(style, "explanation.walkthrough", errors, warnings, check_no_answer_in_early_rungs, tag, wann, wc, errors, warnings)
         emit(style, "explanation.blockNotes", errors, warnings, check_month_names_its_date, tag, ann, puzzle.get("date"), errors)
         emit(style, "explanation.blockNotes", errors, warnings, check_block_notes_dont_name_the_answer, tag, ann, errors, warnings, light_solutions(e, by_id))

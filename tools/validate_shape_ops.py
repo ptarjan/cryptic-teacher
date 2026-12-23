@@ -609,6 +609,38 @@ def check_unsignalled_anagram(tag, ann, errors):
                       f"the clue's indicator word, or parse the clue another way")
 
 
+#: Words that join or point and never say "rearrange": articles, prepositions, pronouns, conjunctions, auxiliaries
+#: and "use". Before anagrams could be filed unsignalled, runs named one as the indicator to pass the check
+#: ("Sterile as a spear", `ana<as>`). "make", "may be", "might", "into" and "used" are left to a reader.
+BARE_SIGNAL_WORDS = frozenset(
+    "a an the in on at of to for as from by with and or is are be being was were it it's this that these those "
+    "there there's here here's what how when so not no has have does do did use he she they them their his her "
+    "its you your my our we".split())
+
+
+def bare_word_anagram_signals(tree):
+    """The indicator texts of each anagram whose indicators are all made of BARE_SIGNAL_WORDS alone. One real
+    word beside them ("in a" + "way", "might" + "be") leaves the anagram signalled."""
+    out = []
+    for node in _walk(tree):
+        texts = [str(i.get("text") or "") for i in node.get("indicators") or [] if isinstance(i, dict)]
+        if node.get("op") != "anagram" or not texts:
+            continue
+        words = [re.findall(r"[a-z']+", t.lower().replace("\u2019", "'")) for t in texts]
+        if all(w and set(w) <= BARE_SIGNAL_WORDS for w in words):
+            out += texts
+    return out
+
+
+def check_bare_word_anagram_signal(tag, ann, errors):
+    """A link word filed as an anagram indicator. Called where the profile lets the anagram go unsignalled."""
+    texts = [t for tree in annotation.trees(ann) for t in bare_word_anagram_signals(tree)]
+    if texts:
+        errors.append(f"{tag}: {', '.join(map(repr, dict.fromkeys(texts)))} cannot signal an anagram. Name the "
+                      f"clue's real indicator word; if it prints none, file the bare `ana` with the note "
+                      f"\"{NO_SIGNAL_NOTE}\"")
+
+
 def _chained_deletions(tree):
     """ids of bare deletions on the first-part chain under a deletion that has an indicator (round 17
     OPAL): del<Piss taken out of>(del(del(Pop Sails, P), I), S) - one indicator for the run of cuts."""

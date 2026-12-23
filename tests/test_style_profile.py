@@ -316,6 +316,23 @@ check("the anagram adjacency rules are shape rules no source relaxes",
           for r in ("shape.anaApart", "shape.anaIndInFodder")))
 
 
+# A link word filed as the anagram indicator is refused where the anagram may go unsignalled.
+def bare_signal(texts, series="sundaytimes", date="1954-11-07", pid="sundaytimes-1"):
+    ann = {"wordplay": {"op": "anagram", "indicators": [{"text": t} for t in texts],
+                        "parts": [{"words": "Conifers"}]}}
+    errors, warnings = [], []
+    V.check_bare_signal_where_unsignalled(S.of({"id": pid, "date": date}), pid, "16D", ann, errors, warnings)
+    return errors
+
+
+check("a bare function word cannot signal an anagram",
+      all(bare_signal([t]) for t in ("in", "As", "use", "for", "in this", "there's")))
+check("a real indicator, alone or beside a link word, is not refused",
+      not any(bare_signal(t) for t in (["out"], ["about"], ["upset"], ["makes"], ["in a", "way"], ["might", "be"], ["in a mess"])))
+check("the refusal covers only the sources that may file an unsignalled anagram",
+      not bare_signal(["in"], date="1985-01-01"))
+
+
 def gate_run(pid, rule_fn, queued_reason=None, links=None):
     """errors and warnings a published or authored puzzle files when `rule_fn` (a stubbed check) fails."""
     ann = {"type": "anagram", "answer": "X", "blocks": [{"x": 1}]}

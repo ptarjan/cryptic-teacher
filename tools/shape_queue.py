@@ -512,7 +512,21 @@ def findings(entry, ann=None, pid=None):
     puzzle id `pid`, the findings of a shape rule its profile exempts (a few Azed/Genius ones) are dropped."""
     got = _findings(_whole_light(entry, _linked_puzzle(entry, pid)), ann, _misplaced(entry, pid), _running_text(pid),
                     _partner(entry, pid))
+    if pid and _bare_anagram_signal(entry, entry.get("annotation") if ann is None else ann, pid):
+        got = got + ["bareAnagramSignal: " + WHY["bareAnagramSignal"]]
     return [f for f in got if not exempt(pid, f.split(":")[0])] if pid else got
+
+
+def _bare_anagram_signal(entry, ann, pid):
+    """validate_annotations.check_bare_word_anagram_signal's finding, for a source that may file the anagram
+    unsignalled: a redo that names the link word again is refused."""
+    return bool(ann) and _style_of_id(pid).level("anagram.unsignalled") != "error" and _names_bare_signal(ann)
+
+
+def _names_bare_signal(ann):
+    import annotation
+    import validate_annotations as V
+    return bool(ann) and any(V.bare_word_anagram_signals(tree) for tree in annotation.trees(ann))
 
 
 def _linked_puzzle(entry, pid):
@@ -876,6 +890,9 @@ WHY = {"noIndicator": "noIndicator debt: an op has no indicator word (docs/STYLE
                       "anagram may have no signal: say so in the fodder's note, \"no word signals the "
                       "shuffle\". Each cut of two deletions needs its own "
                       "word; a '?' is no indicator",
+       "bareAnagramSignal": "a link word is filed as the anagram indicator: name the clue's real indicator "
+                            "word; if it prints none, file the bare ana() with the note \"no word signals the "
+                            "shuffle; setters of the day left that out\"",
        "anaSynonym": "a synonym is scrambled inside an anagram: only the clue's own words are "
                      "the fodder, the synonym joins the result in a charade",
        "nestedContainer": "a container holds another container as its holder: join the pieces "
@@ -1148,6 +1165,8 @@ def _walkthrough_gap(entry, ann):
 #: walkthrough now follows it.
 _ENTRY_RULES = {"model-fixable": lambda e, a: _bad_tree(e, a),
                 "walkthrough": _walkthrough_gap,
+                # rows are filed only where the profile allows the unsignalled form, so no profile is read here
+                "bareAnagramSignal": lambda e, a: _names_bare_signal(a),
                 # "the repaired tree gives the answer but the validator holds it back": stale once the
                 # tree gives the answer, no walkthrough step is unnamed and no detector fires (round 12:
                 # times-15476 7d ICARIAN was a correct tree still queued)
