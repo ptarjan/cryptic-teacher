@@ -218,7 +218,7 @@ jobs:
             rm -f .git/shallow.lock; sleep 3
           done
           # What starts the restores, ahead of the rest.
-          git checkout -q refs/remotes/origin/master -- .github tools/cache_bg.sh tools/bg_job.sh tools/cache_tar.sh tools/ci_shards.js tools/arm_chrome.sh
+          git checkout -q refs/remotes/origin/master -- .github tools/cache_bg.sh tools/bg_job.sh tools/cache_tar.sh tools/ci_shards.js tools/arm_chrome.sh tools/part_checkout.py
       # Each puzzle file's schema verdict by its content (row_cache): a push checks what it changed. The integrity
       # check's two stores: the cross-puzzle facts, which check.yml reads too, and each puzzle's own findings. The
       # index's rows, and the index `tests-passed` builds without the puzzle files, which is held to one built here.
@@ -245,7 +245,7 @@ jobs:
       - &checkout
         name: Check out
         shell: bash
-        run: |
+        run: &checkout-run |
           set -euo pipefail
           # Writing ~54k files is inflating and writing, which parallel checkout
           # spreads over the cores (checkout.workers=0 is one per core).
@@ -688,20 +688,24 @@ jobs:
                 echo "::warning title=Cache restore failed::facts$s: carrying on without"
             done'
           echo "ACTIONS_RUNTIME_TOKEN=" >> "$GITHUB_ENV"
-      - *checkout
-      - *write-behind
-      - *smoke-setup
-      - name: Run this shard of the test scripts
+      - name: Check out
+        if: ${{ matrix.shard < 4 }}
+        shell: bash
+        run: *checkout-run
+      # The shards past LATE_SHARDS (tools/ci_shards.js) check out only the puzzles their scripts read: writing all ~146k
+      # files is 8 to 13 s. tools/part_checkout.py says how one that reads another fails.
+      - name: Check out all but the puzzles
+        if: ${{ matrix.shard >= 4 }}
+        shell: bash
+        run: |
+          python3 tools/part_checkout.py tree refs/remotes/origin/master
+          git update-ref refs/ct/base HEAD
+      - name: List this shard's scripts
+        shell: bash
         env:
           SHARD: ${{ matrix.shard }}
           SHARDS: ${{ strategy.job-total }}
         run: |
-          # The shims are the index build's to wait for; the scripts beside it read the others.
-          bash tools/cache_bg.sh wait restore rows clue answers formulas facts
-          if [ "$SHARD" = 0 ]; then bash tools/bg_job.sh wait restore-chrome; export CHROMIUM=/dev/shm/arm-chrome/chrome; fi
-          touch "$RUNNER_TEMP/restored"
-          export CT_FORMULA_PASSES="$HOME/.cache/cryptic-teacher/formula-passes.json" CT_SOLVED="$HOME/.cache/cryptic-teacher/solved"
-          python3 tools/code_facts.py warm   # once, and not in each of the scripts that ask
           # What tests/fast_tier.txt lists runs in fast-tests.yml, and the two readers of
           # the built pages in the smoke and pages jobs.
           # The shell looks each one up: a grep a script was 3 s of every shard, before its first script started.
@@ -718,6 +722,23 @@ jobs:
           # as it is built, beside the rest, which start at once.
           printf '%s\n' "${all[@]}" | node tools/ci_shards.js "$SHARD" "$SHARDS" early > "$RUNNER_TEMP/early"
           printf '%s\n' "${all[@]}" | node tools/ci_shards.js "$SHARD" "$SHARDS" late > "$RUNNER_TEMP/late"
+      - name: Check out the puzzles this shard's scripts read
+        if: ${{ matrix.shard >= 4 }}
+        shell: bash
+        run: python3 tools/part_checkout.py puzzles < "$RUNNER_TEMP/early"
+      - *write-behind
+      - *smoke-setup
+      - name: Run this shard of the test scripts
+        env:
+          SHARD: ${{ matrix.shard }}
+          SHARDS: ${{ strategy.job-total }}
+        run: |
+          # The shims are the index build's to wait for; the scripts beside it read the others.
+          bash tools/cache_bg.sh wait restore rows clue answers formulas facts
+          if [ "$SHARD" = 0 ]; then bash tools/bg_job.sh wait restore-chrome; export CHROMIUM=/dev/shm/arm-chrome/chrome; fi
+          touch "$RUNNER_TEMP/restored"
+          export CT_FORMULA_PASSES="$HOME/.cache/cryptic-teacher/formula-passes.json" CT_SOLVED="$HOME/.cache/cryptic-teacher/solved"
+          python3 tools/code_facts.py warm   # once, and not in each of the scripts that ask
           # A shard dealt none of them builds no index.
           index=()
           if [ -s "$RUNNER_TEMP/late" ]; then

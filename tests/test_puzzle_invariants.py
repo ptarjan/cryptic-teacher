@@ -12,7 +12,9 @@
 # cross-puzzle DATE check is asked of synthetic rows and then of the corpus.
 #
 # Three slices (tests/_slices.py): the corpus is shared out by series, whole ones, since the DATE check compares the
-# puzzles of one series only. The cases before it are quick, and run in each.
+# puzzles of one series only. Slices 1 and 2 have the series tests/part_puzzles.txt gives them, so that each can run in a
+# checkout with no others (tools/part_checkout.py); slice 0 has all the rest, and the cases on single puzzles.
+# As each puzzle is read, what SOURCE_ANSWER_WRONG and SOURCE_CLUE_WRONG say of it is held against it too (_source_rows.py).
 import _slices; _slices.start(__file__, globals(), slices=3)
 import contextlib
 import io
@@ -25,12 +27,14 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 os.chdir(REPO)
 import _path  # puts tools/ on sys.path
+import _source_rows
 from groups import entry_id
 import copy
 import corroborate
 import datetime
 import fetch_puzzle as fetcher
 import json
+import part_checkout
 import puzzle_integrity as pi
 import quotes
 import series as series_meta
@@ -50,7 +54,7 @@ def same(what, got, want):
         fails += 1
 
 
-def sweep():
+def cases():
 
 
     tmp = Path(tempfile.mkdtemp())
@@ -223,29 +227,47 @@ def sweep():
     dates("book-years", [("book", 1001, None, "book-1001"),
                          ("book", 1002, None, "book-1002")])
 
+
+def series_of(name):
+    return name.rpartition("-")[0]
+
+
+def corpus():
+    groups = [set(), part_checkout.group("@times"), part_checkout.group("@british")]
+    assert SLICES == len(groups)
+
+    def ours(pid):
+        return next((i for i, group in enumerate(groups) if series_of(pid) in group), 0) == SLICE
+
+    rows = _source_rows.Rows(ours)
     held, flags, astray = [], [], []
-    by_name = {}
-    for path in fetcher.puzzle_files():
-        by_name.setdefault(path.name.rpartition("-")[0], []).append(path)
-    shares = [[] for _ in range(SLICES)]
-    for name in sorted(by_name, key=lambda n: (-len(by_name[n]), n)):   # the largest first, each to the smallest share
-        min(shares, key=len).extend(by_name[name])
-    for path in shares[SLICE]:
+    files = list(fetcher.puzzle_files())
+    mine = [path for path in files if ours(path.stem)]
+    seen = set()
+    for path in mine:
+        if path.stem in seen or path.parent.parent.name != series_of(path.stem):
+            astray.append(str(path))   # filed twice, or not in its series' folder
+        seen.add(path.stem)
         z = fetcher.read_puzzle_file(path)
-        if (series_meta.of(z) or "cryptic") != path.name.rpartition("-")[0]:
+        if (series_meta.of(z) or "cryptic") != series_of(path.stem):
             astray.append(z["id"])   # its series' other puzzles may be in another slice
         held.append((series_meta.of(z), z["number"], pi.date_of(z), z["id"]))
         pi.check_setter(z, flags)
+        rows.take(path.stem, z)
     pi.check_dates(held, flags)
     print(f"ASTRAY {astray[:5]}")
-    print(f"READ {len(shares[SLICE])} of {sum(map(len, shares))} puzzles, slice {SLICE} of {SLICES}")
+    print(f"READ {len(mine)} of {len(files)} puzzles and {rows.count} rows of the source tables, slice {SLICE} of {SLICES}")
+    for table, bad in rows.end().items():
+        print(f"ROWS {table} {bad}")
     print("CORPUS " + ("; ".join(f"{f} {pid} {w}" for f, pid, w in flags[:5]) or "clean"))
 
 
 buf = io.StringIO()
 try:
     with contextlib.redirect_stdout(buf):
-        sweep()
+        if SLICE == 0:
+            cases()
+        corpus()
 finally:
     shutil.rmtree(tmp_dirs[0], ignore_errors=True) if tmp_dirs else None
 out = buf.getvalue().rstrip("\n")
@@ -255,41 +277,45 @@ def grep(pattern):
     return "\n".join(l for l in out.splitlines() if re.search(pattern, l))
 
 
-print("every puzzle write runs the corpus sweep's per-puzzle checks")
-same("curly quotes in clue text and its annotation are written straight, annotations kept", grep('^STRAIGHT '), "STRAIGHT True")
-same("a healthy puzzle writes", grep('^WROTE healthy$'), "WROTE healthy")
-same("a group held by its leader alone writes", grep(' leader-holds-group'), "WROTE leader-holds-group")
-same("a continuation holding the group is refused", grep(' continuation-holds-group'), "REFUSED continuation-holds-group SHAPE")
-same("a placeholder setter is refused", grep(' placeholder-setter'), "REFUSED placeholder-setter SETTER")
-same("a syndication suffix on a setter is refused", grep(' licensed-setter'), "REFUSED licensed-setter SETTER")
-same("a setter with stray whitespace is refused", grep(' padded-setter'), "REFUSED padded-setter SETTER")
-same("a bylined series with no setter writes (no setter never holds a write)", grep(' bylined-null-setter'), "WROTE bylined-null-setter")
-same("a Genius with no setter writes", grep(' genius-null-setter'), "WROTE genius-null-setter")
-same("an unsolved Genius with no setter writes (no source names one)", grep(' genius-unsolved-nosetter'), "WROTE genius-unsolved-nosetter")
-same("a Genius series.py lists as unbylined writes with no setter", grep(' genius-unbylined-84'), "WROTE genius-unbylined-84")
-same("a complete scanned puzzle with no byline and no answers writes", grep(' scan-no-byline-no-answers'), "WROTE scan-no-byline-no-answers")
-same("a feed puzzle with no date is refused", grep(' feed-undated'), "REFUSED feed-undated SHAPE")
-same("a blog's braces in a clue are refused", grep(' braced-clue'), "REFUSED braced-clue SHAPE")
-same("HTML in a clue is refused", grep(' markup-clue'), "REFUSED markup-clue SHAPE")
-same("a C1 control character is refused", grep(' c1-clue'), "REFUSED c1-clue SHAPE")
-same("a crossing conflict is refused", grep(' crossing-conflict'), "REFUSED crossing-conflict CROSS")
-same("a re-fetch may not blank a clue the file has", grep(' refetch-blanks-a-clue'), "REFUSED refetch-blanks-a-clue SHAPE")
-same("a re-fetch keeps the file's acquiredOn", grep('^ACQUIRED '), "ACQUIRED 2020-01-01")
-same("a blog clue without its count is refused", grep(' blog-clue-no-enumeration'), "REFUSED blog-clue-no-enumeration SHAPE")
-same("a prize with no date is refused: the filer always fits one", grep(' prize-not-yet-dated'), "REFUSED prize-not-yet-dated SHAPE")
-same("30098's deliberately blank 12-across writes", grep(' 30098-blank-12a'), "WROTE 30098-blank-12a")
-same("23053's corrected answer writes", grep(' 23053-corrected'), "WROTE 23053-corrected")
-same("rising dates pass", grep('^DATES rising '), "DATES rising 0")
-same("two numbers on one day are flagged", grep('^DATES same-day '), "DATES same-day 1")
-same("a later number dated earlier is flagged", grep('^DATES backwards '), "DATES backwards 1")
-same("book years are not a sequence", grep('^DATES book-years '), "DATES book-years 0")
-same("each file is named by its series, which the slices go by", grep('^ASTRAY '), "ASTRAY []")
+if SLICE == 0:
+    print("every puzzle write runs the corpus sweep's per-puzzle checks")
+    same("curly quotes in clue text and its annotation are written straight, annotations kept", grep('^STRAIGHT '), "STRAIGHT True")
+    same("a healthy puzzle writes", grep('^WROTE healthy$'), "WROTE healthy")
+    same("a group held by its leader alone writes", grep(' leader-holds-group'), "WROTE leader-holds-group")
+    same("a continuation holding the group is refused", grep(' continuation-holds-group'), "REFUSED continuation-holds-group SHAPE")
+    same("a placeholder setter is refused", grep(' placeholder-setter'), "REFUSED placeholder-setter SETTER")
+    same("a syndication suffix on a setter is refused", grep(' licensed-setter'), "REFUSED licensed-setter SETTER")
+    same("a setter with stray whitespace is refused", grep(' padded-setter'), "REFUSED padded-setter SETTER")
+    same("a bylined series with no setter writes (no setter never holds a write)", grep(' bylined-null-setter'), "WROTE bylined-null-setter")
+    same("a Genius with no setter writes", grep(' genius-null-setter'), "WROTE genius-null-setter")
+    same("an unsolved Genius with no setter writes (no source names one)", grep(' genius-unsolved-nosetter'), "WROTE genius-unsolved-nosetter")
+    same("a Genius series.py lists as unbylined writes with no setter", grep(' genius-unbylined-84'), "WROTE genius-unbylined-84")
+    same("a complete scanned puzzle with no byline and no answers writes", grep(' scan-no-byline-no-answers'), "WROTE scan-no-byline-no-answers")
+    same("a feed puzzle with no date is refused", grep(' feed-undated'), "REFUSED feed-undated SHAPE")
+    same("a blog's braces in a clue are refused", grep(' braced-clue'), "REFUSED braced-clue SHAPE")
+    same("HTML in a clue is refused", grep(' markup-clue'), "REFUSED markup-clue SHAPE")
+    same("a C1 control character is refused", grep(' c1-clue'), "REFUSED c1-clue SHAPE")
+    same("a crossing conflict is refused", grep(' crossing-conflict'), "REFUSED crossing-conflict CROSS")
+    same("a re-fetch may not blank a clue the file has", grep(' refetch-blanks-a-clue'), "REFUSED refetch-blanks-a-clue SHAPE")
+    same("a re-fetch keeps the file's acquiredOn", grep('^ACQUIRED '), "ACQUIRED 2020-01-01")
+    same("a blog clue without its count is refused", grep(' blog-clue-no-enumeration'), "REFUSED blog-clue-no-enumeration SHAPE")
+    same("a prize with no date is refused: the filer always fits one", grep(' prize-not-yet-dated'), "REFUSED prize-not-yet-dated SHAPE")
+    same("30098's deliberately blank 12-across writes", grep(' 30098-blank-12a'), "WROTE 30098-blank-12a")
+    same("23053's corrected answer writes", grep(' 23053-corrected'), "WROTE 23053-corrected")
+    same("rising dates pass", grep('^DATES rising '), "DATES rising 0")
+    same("two numbers on one day are flagged", grep('^DATES same-day '), "DATES same-day 1")
+    same("a later number dated earlier is flagged", grep('^DATES backwards '), "DATES backwards 1")
+    same("book years are not a sequence", grep('^DATES book-years '), "DATES book-years 0")
+same("each file is in its series' folder, named by its series, which the slices go by, and there once", grep('^ASTRAY '), "ASTRAY []")
 print(grep('^READ '))
+same("the answer table is not empty", bool(fetcher.SOURCE_ANSWER_WRONG), True)
+same("every SOURCE_ANSWER_WRONG key names a real entry whose stored answer is the corrected one", grep('^ROWS answers '), "ROWS answers none")
+same("every SOURCE_CLUE_WRONG key holds its printed clue on disk and corrects something", grep('^ROWS clues '), "ROWS clues none")
 same("the corpus's setters and dates are clean", grep('^CORPUS '), "CORPUS clean")
 
 if fails:
     print("\n".join([l for l in out.splitlines()
-                     if not re.match(r"(WROTE|REFUSED|DATES|ACQUIRED|ASTRAY|READ|CORPUS) ", l)][:20]))
+                     if not re.match(r"(WROTE|REFUSED|DATES|ACQUIRED|ASTRAY|READ|ROWS|CORPUS) ", l)][:20]))
     print(f"puzzle_invariants: {fails} check(s) failed")
     sys.exit(1)
 print("puzzle_invariants: all checks passed")

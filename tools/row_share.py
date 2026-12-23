@@ -243,6 +243,8 @@ def helped(name):
         time.sleep(0.3)
     if told(m) != "cold" or os.environ.get("CT_ROWS_JOB") not in m.jobs[1:]:
         return False
+    import part_checkout
+    part_checkout.whole()   # a shard with some of the puzzles has the others after all, on such a push
     _alone[0] = ns
     try:
         m.whole()

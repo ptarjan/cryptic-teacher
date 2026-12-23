@@ -28,7 +28,8 @@ def main():
         root = Path(tmp) / "repo"
         (root / "tools").mkdir(parents=True)
         (root / "tests").mkdir()
-        shutil.copy(REPO / "tools" / "run_scripts.py", root / "tools")
+        for name in ("run_scripts.py", "part_checkout.py"):
+            shutil.copy(REPO / "tools" / name, root / "tools")
         (root / ".gitignore").write_text("built\norder\n")
         (root / "index.html").write_text("page")
         say = 'echo "$(basename "$0" .sh) ${CT_INDEX_BUILDING:-0}" >> order\n'

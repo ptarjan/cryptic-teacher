@@ -41,6 +41,9 @@ for where, jobs in ((wf, ("annotate",)), (tests, ("generated", "smoke", "pages",
                 sys.exit(f"test_ci_checkout: {job} does not fetch the commit, take the restores' files out and then the rest")
             open(f"{sys.argv[2]}/split.sh", "w").write(fetch["run"] + rest["run"])
             open(f"{sys.argv[2]}/early", "w").write("\n".join(early.split(" -- ")[1].split()) + "\n")
+            # Some of the shards check out a part (tests/test_ci_coverage.js holds the two conditions to each other).
+            if (rest.get("if") is not None) != (job == "test"):
+                sys.exit(f"test_ci_checkout: {job}'s Check out is under the condition {rest.get('if')}")
             got["Check out"] = {**fetch, "name": "Check out", "run": whole + rest["run"][len(SAFE):]}
         if where is wf:  # a shard of the check has its own puzzles alone: two lines more, and an env for them
             own = got["Check out"]

@@ -1,0 +1,65 @@
+# The puzzles each of these scripts reads (tools/part_checkout.py), by a trace of each with and without its kept answers
+# (lab 51248596193, 23 Dec). tests.yml's last shards run only these, and check out only what the ones they are dealt read.
+# Every other puzzle is there as a name alone: a script may list, glob and count them all, and one that opens another
+# fails the run and is named. So a script belongs here when WHAT it reads is settled, not only which it read today: one
+# that takes the first puzzle or a sample of a series has the whole series, and one that reads what changed lately, or
+# what a ledger names, is not here. A script or slice with nothing after the colon reads none.
+#
+#   <script>[ <slice>/<slices>]: <a folder, ending in /> <a folder/*.json: no blog sidecars> <a puzzle, with no suffix> <@name of a line above>
+# The groups are a third of the corpus each. A script that reads a series of the first is dealt to the first of those shards,
+# or to one with every puzzle, and one of the second to the second (tools/ci_shards.js).
+@times: puzzles/times/*.json puzzles/timesquick/*.json puzzles/timesjumbo/*.json puzzles/timesclub/*.json puzzles/sundaytimes/*.json
+@british: puzzles/cryptic/*.json puzzles/ftcryptic/*.json puzzles/independent/*.json
+
+# Each reads whole series (tests/test_puzzle_invariants.py names the two groups); slice 0, all the others, is not here.
+tests/test_puzzle_invariants.py 1/3: @times
+tests/test_puzzle_invariants.py 2/3: @british
+
+tests/test_validate_scope.py: puzzles/times/*.json
+tests/test_no_media_scans.py: puzzles/times/*.json puzzles/listener/
+tests/test_scan_queue.py: puzzles/times/*.json
+tests/test_plan_parallel.py: puzzles/times/*.json
+tests/test_edition_commit.py: puzzles/times/*.json
+tests/test_enjoyment_page.py: puzzles/times/*.json
+tests/test_unsignalled_mend.py: puzzles/times/*.json
+tests/test_times_grids.py: @times
+tests/test_queue_debt.py: puzzles/times/*.json puzzles/genius/ puzzles/listener/ puzzles/azed/
+
+tests/test_file_trove_puzzles.sh: puzzles/cryptic/*.json
+tests/test_group_order.py: puzzles/cryptic/*.json
+tests/test_indicator_doubt.py: puzzles/cryptic/*.json
+tests/test_ft_puzzles.py: puzzles/ftcryptic/*.json
+tests/test_reframed_grid.py: puzzles/independent/*.json
+
+tests/test_genius_puzzles.py: puzzles/genius/
+tests/test_linked_enumerations.py: puzzles/book/
+tests/test_see_pointer.py: puzzles/nation/
+tests/test_writeup_keyed.py: puzzles/azed/
+tests/test_recheck_withheld.py: puzzles/azed/
+tests/test_shape_queue.py: puzzles/azed/
+tests/test_annotate_partial.py: puzzles/azed/ puzzles/ftcryptic/1994/ftcryptic-8476
+tests/test_annotate_withheld.py: puzzles/azed/
+tests/test_clue_bag.py: puzzles/azed/
+tests/test_drop_restores_hint.py: puzzles/azed/
+tests/test_null_keeps_committed.py: puzzles/azed/
+tests/test_og_card_key.py: puzzles/azed/
+tests/test_redo_unchanged.py: puzzles/azed/
+tests/test_hidden_mechanical.py: puzzles/azed/ puzzles/genius/ puzzles/mephisto/2023/mephisto-3264 puzzles/times/1983/times-16149
+tests/test_repair_fetched.py: puzzles/cyclops/2009/cyclops-401
+
+tests/test_book_clue_losses.py:
+tests/test_broken_words.py:
+tests/test_closeup_cut.py:
+tests/test_clue_cutoff_concise.py:
+tests/test_clue_cutoff_digits.py:
+tests/test_cut_letters.py:
+tests/test_grid_halfturn.py:
+tests/test_in_phrase_note_mend.py:
+tests/test_ios_prize_gale.py:
+tests/test_look_alike.py:
+tests/test_push_conflict.sh:
+tests/test_puzzle_rows.sh:
+tests/test_sub_solved.py:
+tests/test_unattested_cut.py:
+tests/test_validate_shard.py:
+tests/test_withdrawn_run.sh:

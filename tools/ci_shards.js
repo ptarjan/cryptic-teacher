@@ -17,7 +17,6 @@
 // time on four cores, so it ends when its CPU seconds are done: wall seconds at that crowding say how crowded a runner
 // was, not what a script costs, and dealt by them one fast shard had 260 core-seconds and another 130 (23 Dec).
 const COST = {
-  "tests/test_source_answer_wrong.py": [44.3, 45],
   "tests/test_validate_scope.py 0/3": [36.1, 27],
   "tests/test_validate_scope.py 1/3": [35.2, 38],
   "tests/test_file_archive_org_puzzles.py 1/3": [28.1, 37],
@@ -43,10 +42,7 @@ const COST = {
   "tests/test_edition_queue.py 4/8": [15.6, 48],
   "tests/test_puzzle_invariants.py 2/3": [15.2, 37],
   "tests/test_solve_queue_clues.sh": [15.2, 30],
-  "tests/test_source_answer_wrong.py 0/3": [14.8, 32],
   "tests/test_puzzle_invariants.py 1/3": [14.4, 30],
-  "tests/test_source_answer_wrong.py 1/3": [14.4, 27],
-  "tests/test_source_answer_wrong.py 2/3": [14.3, 21],
   "tests/test_shim_annotated_stamp.py 1/2": [14, 29],
   "tests/test_ocr_remote.py": [13.8, 24],
   "tests/test_edition_queue.py 7/8": [13.2, 32],
@@ -177,7 +173,7 @@ const SLICED = { "tests/test_durable.sh": 3, "tests/test_edition_queue.py": 8,
   "tests/test_file_archive_org_puzzles.py": 3,"tests/test_file_trove_puzzles.sh": 3,
   "tests/test_prereset_pool.sh": 3, "tests/test_paper_mode.js": 3, "tests/test_letter_facts.sh": 3,
   "tests/test_shim_format.py": 3, "tests/test_shim_annotated_stamp.py": 2,
-  "tests/test_validate_scope.py": 3, "tests/test_puzzle_invariants.py": 3, "tests/test_source_answer_wrong.py": 3 };
+  "tests/test_validate_scope.py": 3, "tests/test_puzzle_invariants.py": 3 };
 const deal = (files) => files.flatMap((f) => (SLICED[f]
   ? Array.from({ length: SLICED[f] }, (_, i) => `${f} ${i}/${SLICED[f]}`) : [f]));
 
@@ -222,6 +218,41 @@ const CHROME = new Set(["tests/test_offline_library.js", "tests/test_phone_scrol
 const VERDICT_LATE = 60;
 const fast = (files, count) => shards(deal(files), count, [...Array(count - 1).fill(0), VERDICT_LATE]);
 
+// The shards from LATE_SHARDS on read no index, and check out only the puzzles their scripts read (tools/part_checkout.py):
+// they are dealt nothing that tests/part_puzzles.txt does not list, and start their scripts sooner than the others by the time
+// in which a shard does this many CPU seconds.
+const PART_SOONER = 32;
+function partReads() {
+  const text = require("fs").readFileSync(require("path").join(__dirname, "..", "tests", "part_puzzles.txt"), "utf8");
+  const rows = {};
+  for (const line of text.split("\n")) {
+    if (!line.trim() || line.startsWith("#")) continue;
+    const at = line.indexOf(":");
+    rows[line.slice(0, at)] = line.slice(at + 1).split(/\s+/).filter(Boolean).flatMap((p) => rows[p] || [p]);
+  }
+  const reads = (f) => rows[f] || rows[f.split(" ")[0]];
+  // The table's groups (@name) are of a third of the corpus each: the scripts that read of the first have the first of these
+  // shards for their home, those of the second the second, so that no shard checks out two.
+  const groups = Object.keys(rows).filter((k) => k.startsWith("@")).map((k) => new Set(rows[k].map((p) => p.split("/")[1])));
+  const home = (f) => groups.findIndex((g) => reads(f).some((p) => /[/*]/.test(p.split("/")[2] || "/") && g.has(p.split("/")[1])));
+  return { reads, home };
+}
+
+// The scripts off the index, dealt to level the shards, each of which already carries its `load`.
+function dealEarly(files, count, load) {
+  const { reads, home } = partReads();
+  const bins = load.map((cost, i) => ({ part: i >= LATE_SHARDS, cost: cost - (i >= LATE_SHARDS ? PART_SOONER : 0), files: [] }));
+  const parts = bins.filter((b) => b.part);
+  const may = (b, f) => !b.part || (reads(f) && (home(f) < 0 || b === parts[home(f) % parts.length]));
+  const heaviest = (list) => list.sort((a, b) => cost(b) - cost(a) || (a < b ? -1 : 1));
+  for (const f of [...heaviest(files.filter((x) => !reads(x))), ...heaviest(files.filter((x) => reads(x)))]) {
+    const bin = bins.filter((b) => may(b, f)).reduce((least, b) => (b.cost < least.cost ? b : least));
+    bin.cost += cost(f);
+    bin.files.push(f);
+  }
+  return bins.map((b) => longest(b.files));
+}
+
 // The two parts of tests.yml's shards. The late one is dealt first, since those scripts wait for the
 // index and end last; the early ones then level the shards.
 function parts(files, count) {
@@ -232,10 +263,10 @@ function parts(files, count) {
   late[0].unshift(...chrome);
   while (late.length < count) late.push([]);
   const load = late.map((s) => (s.length ? INDEX_COST : 0) + sum(s));
-  return { late, early: shards(deal(files.filter((f) => !set.has(f) && !CHROME.has(f))), count, load) };
+  return { late, early: dealEarly(deal(files.filter((f) => !set.has(f) && !CHROME.has(f))), count, load) };
 }
 
-module.exports = { deal, shards, fast, parts, lateSet, SLICED, LATE_SHARDS, CHROME };
+module.exports = { deal, shards, fast, parts, partReads, lateSet, SLICED, LATE_SHARDS, CHROME };
 
 if (require.main === module) {
   const [index, count] = [Number(process.argv[2]), Number(process.argv[3])];

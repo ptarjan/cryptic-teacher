@@ -30,6 +30,8 @@ import threading
 import time
 from pathlib import Path
 
+import part_checkout
+
 ROOT = Path(__file__).resolve().parent.parent
 RUNNERS = {".sh": ["bash"], ".py": ["python3", "-u"], ".js": ["node"]}
 TIMEOUT_SECONDS = 600
@@ -235,6 +237,22 @@ def main():
 
     watcher = threading.Thread(target=watch, daemon=True)
     watcher.start()
+    # A checkout with some of the puzzles (tools/part_checkout.py): the others are names alone, and a script that opened
+    # one read no puzzle, whatever it then said. Its kernel's word is taken while the scripts run, to name them.
+    absent, trips = part_checkout.watch(ROOT), {}
+
+    def listen(wait):
+        for folder in absent.opened(wait):
+            with RUNNING_LOCK:
+                trips.setdefault(folder, set()).update(RUNNING)
+
+    def listener():
+        while not stop.is_set():
+            listen(0.1)
+
+    ear = threading.Thread(target=listener, daemon=True)
+    if absent:
+        ear.start()
     turns, say = Turns(items, late, args.build and shlex.split(args.build)), threading.Lock()
 
     def work():
@@ -278,6 +296,15 @@ def main():
         elif page_bytes() != turns.page:
             failed.append("(a script changed index.html after the index build)")
     stop.set()
+    if absent:
+        ear.join()
+        listen(0)   # what the last script did
+        for folder, scripts in sorted(trips.items()):
+            item = f"(a puzzle of {folder}/ was opened and is not checked out)"
+            failed.append(item)
+            why[item] = [f"running then: {', '.join(sorted(scripts)) or 'unknown'}",
+                         f"say in {part_checkout.TABLE} what the script reads, or take its line out"]
+        print(f"(absent puzzles are watched: {len(absent.folders)} folders, {len(trips)} opened)")
     if not args.probe and not had_corpus and corpus.exists():
         print("puzzles/ appeared in a checkout that has none, so later scripts read an empty corpus. "
               f"Running when it appeared: {', '.join(seen) or 'unknown'}")
