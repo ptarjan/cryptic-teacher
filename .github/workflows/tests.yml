@@ -94,8 +94,94 @@ jobs:
       # pages.yml saves its object store; a restore fetches only what was pushed since
       # (the same script as its own; tests/test_ci_checkout.sh tests that one). The
       # network is needed here, so `shell: bash`.
+      # actions/cache downloads the 1 GB store and only then unpacks it: 9 s of the 27 before a script
+      # started. This fetches the same cache entry in ranges and unpacks them as they come: 3-4 s
+      # (lab 51240497518). Anything wrong, and the step below restores it as before.
+      # tests/test_stream_cache.js runs this script against a server of its own.
+      - &stream-git
+        name: Stream the git store
+        id: stream
+        continue-on-error: true
+        timeout-minutes: 3
+        uses: actions/github-script@v8
+        env:
+          CACHE_PATHS: |-
+            .git/objects
+            .git/shallow
+            .git/refs/ct
+          CACHE_PREFIX: git-store-
+        with:
+          script: |
+            const { spawn } = require('child_process')
+            const fs = require('fs')
+            const path = require('path')
+            const ws = process.env.GITHUB_WORKSPACE
+            const CHUNK = 8 << 20, AT_ONCE = 16
+            const stop = new AbortController()
+            const deadline = setTimeout(() => stop.abort(new Error('not done in 90s')), 90000)
+            let unpack
+            try {
+              // The cache's version is a hash of its paths and compression, as actions/cache makes it.
+              const version = require('crypto').createHash('sha256')
+                .update([...process.env.CACHE_PATHS.split('\n'), 'zstd-without-long', '1.0'].join('|')).digest('hex')
+              const service = process.env.ACTIONS_RESULTS_URL.replace(/\/$/, '')
+              const found = await (await fetch(service + '/twirp/github.actions.results.api.v1.CacheService/GetCacheEntryDownloadURL', {
+                method: 'POST', signal: stop.signal,
+                headers: { authorization: 'Bearer ' + process.env.ACTIONS_RUNTIME_TOKEN, 'content-type': 'application/json' },
+                body: JSON.stringify({ key: process.env.CACHE_PREFIX + process.env.GITHUB_SHA, restore_keys: [process.env.CACHE_PREFIX], version }),
+              })).json()
+              if (!found.ok) throw new Error('no cache entry')
+              const url = found.signed_download_url
+              // Bytes first..last, whole or not at all; three tries.
+              const range = async (first, last) => {
+                for (let attempt = 1; ; attempt++) {
+                  try {
+                    const res = await fetch(url, { headers: { range: `bytes=${first}-${last}` }, signal: AbortSignal.any([stop.signal, AbortSignal.timeout(20000)]) })
+                    if (res.status !== 206) throw new Error('HTTP ' + res.status)
+                    const body = Buffer.from(await res.arrayBuffer())
+                    const size = Number(res.headers.get('content-range').split('/')[1])
+                    if (body.length !== Math.min(last + 1, size) - first) throw new Error('a short range')
+                    return { body, size }
+                  } catch (e) {
+                    if (attempt === 3 || stop.signal.aborted) throw e
+                  }
+                }
+              }
+              const { size } = await range(0, 0)
+              unpack = spawn('bash', ['-c', 'set -o pipefail; zstd -d -q | tar -xPf - -C "$0"', ws], { stdio: ['pipe', 'inherit', 'inherit'] })
+              const unpacked = new Promise((done, fail) => {
+                unpack.on('error', fail)
+                unpack.on('close', (code, sig) => code === 0 ? done() : fail(new Error('unpacking failed: ' + (code ?? sig))))
+              })
+              unpacked.catch(() => stop.abort(new Error('unpacking failed')))
+              unpack.stdin.on('error', () => {})
+              const coming = []
+              const write = async () => {
+                const { body } = await coming.shift()
+                if (!unpack.stdin.write(body)) await require('events').once(unpack.stdin, 'drain', { signal: stop.signal })
+              }
+              for (let at = 0; at < size; at += CHUNK) {
+                const part = range(at, at + CHUNK - 1)
+                part.catch(() => {})   // read in order, below
+                coming.push(part)
+                if (coming.length === AT_ONCE) await write()
+              }
+              while (coming.length) await write()
+              unpack.stdin.end()
+              await unpacked
+              core.setOutput('ok', 'true')
+              core.info(`streamed ${found.matched_key}: ${Math.round(size / 1e6)} MB`)
+            } catch (e) {
+              stop.abort(e)
+              if (unpack) unpack.kill()
+              fs.rmSync(path.join(ws, '.git'), { recursive: true, force: true })
+              core.warning(`the git store was not streamed (${e.message}); restoring it the plain way`)
+            } finally {
+              clearTimeout(deadline)
+            }
       - &restore-git
         name: Restore the git store
+        if: ${{ steps.stream.outputs.ok != 'true' }}
         uses: actions/cache/restore@v5
         with:
           path: |
@@ -316,6 +402,7 @@ jobs:
           log="$RUNNER_TEMP/early-pip.log"; : > "$log"
           nohup bash -c '"$0" -m pip install --disable-pip-version-check -q $PACKAGES; touch "$1.done"' \
             "$py/bin/python3" "$log" > "$log" 2>&1 < /dev/null &
+      - *stream-git
       - *restore-git
       - *fetch
       # The index's two stores, restored beside the steps below as pages.yml does it
@@ -432,6 +519,7 @@ jobs:
     steps:
       - *late-writes
       - *early-pip
+      - *stream-git
       - *restore-git
       - *fetch
       # The deploy's four big stores, as the smoke job restores its two.
@@ -546,6 +634,7 @@ jobs:
     steps:
       - *late-writes
       - *early-pip
+      - *stream-git
       - *restore-git
       - *fetch
       # The deploy's stores, restored beside the setup as the smoke job does it: the index's two, the

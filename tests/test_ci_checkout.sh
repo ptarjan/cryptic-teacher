@@ -51,6 +51,16 @@ for where, jobs in ((wf, ("annotate",)), (tests, ("generated", "smoke", "pages",
                 if own["run"].count(line) != 1:
                     sys.exit(f"test_ci_checkout: annotate's checkout lacks: {line}")
                 own["run"] = own["run"].replace(line, "")
+        if where is tests:
+            # tests.yml streams the store first (tests/test_stream_cache.js) and restores it the build's way when that fails.
+            stream = got.get("Stream the git store") or {}
+            restore = got["Restore the git store"] = dict(got["Restore the git store"])
+            if not (restore.pop("if", None) == "${{ steps.stream.outputs.ok != 'true' }}" and stream.get("id") == "stream"
+                    and stream.get("continue-on-error") is True
+                    and stream["env"]["CACHE_PATHS"] == steps["Restore the git store"]["with"]["path"].rstrip("\n")
+                    and steps["Restore the git store"]["with"]["key"].startswith(stream["env"]["CACHE_PREFIX"] + "$")
+                    and listed.index("Stream the git store") + 1 == listed.index("Restore the git store")):
+                sys.exit(f"test_ci_checkout: {job} does not stream the git store and fall back on the build's restore of it")
         for name in ("Restore the git store", "Check out"):
             if norm(got.get(name)) != norm(steps[name]):
                 sys.exit(f"test_ci_checkout: {job} does not run the build's {name} step")
