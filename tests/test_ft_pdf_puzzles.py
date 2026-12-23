@@ -327,7 +327,7 @@ with tempfile.TemporaryDirectory() as td:
     td = Path(td)
     (td / "pdf").mkdir()
     for n in (999901, 999902):
-        (td / "pdf" / f"{n}.pdf").write_bytes(b"")
+        (td / "pdf" / f"{n}.pdf").write_text(str(n))
     (td / "index.json").write_text(json.dumps({"puzzles": {
         "999901": {"date": None, "url": URL}, "999902": {"date": "2010-06-15", "url": URL}}}))
     saved = (F.INDEX, F.PDFS, F.LEDGER, F.blog_posts, F.fitted_dates, F.neighbour_date, F.read_pdf)
@@ -336,8 +336,8 @@ with tempfile.TemporaryDirectory() as td:
     F.fitted_dates = lambda *a: {}
     F.neighbour_date = lambda *a: None
 
-    def read_pdf(path):
-        if path.stem == "999902":
+    def read_pdf(data):
+        if data == b"999902":
             raise ValueError("garbled")
         return dict(pdf, number=999901)
     F.read_pdf = read_pdf
@@ -501,14 +501,14 @@ for _n, _src, _sol, _pre in ((1, "newspaper", {"origin": "unsolved"}, False), (2
     if _pre:
         _p["preamble"] = "Has one"
     (_tmp / "puzzles" / F.SERIES / "2010" / f"ftcryptic-{_n}.json").write_text(json.dumps(_p))
-_saved = (F.TOOLS, F.pdf_path, F.read_pdf, F.write_puzzle_file, F.INDEX)
+_saved = (F.TOOLS, F.PDFS, F.read_pdf, F.write_puzzle_file, F.INDEX)
 _wrote = {}
 try:
     F.TOOLS = _tmp / "tools"
-    F.pdf_path = lambda n: _tmp / f"{n}.pdf"
+    F.PDFS = _tmp
     for _n in (1, 2):
-        (_tmp / f"{_n}.pdf").write_text("")
-    F.read_pdf = lambda path: {"number": int(path.stem), "preamble": "Asterisked clues lack definition"}
+        (_tmp / f"{_n}.pdf").write_text(str(_n))
+    F.read_pdf = lambda data: {"number": int(data), "preamble": "Asterisked clues lack definition"}
     F.write_puzzle_file = lambda path, puzzle, dry_run=False: _wrote.update({puzzle["id"]: puzzle["solutions"]})
     F.INDEX = _tmp / "none.json"
     check("preamble backlog: every puzzle without a note", sorted(F.preamble_backlog()), [1, 2])
@@ -517,7 +517,7 @@ try:
     check("preamble fill: no check to append to", _wrote["ftcryptic-1"]["check"].startswith("preamble read from"), True)
     check("preamble fill: check appended", _wrote["ftcryptic-2"]["check"].startswith("c; preamble read from"), True)
 finally:
-    F.TOOLS, F.pdf_path, F.read_pdf, F.write_puzzle_file, F.INDEX = _saved
+    F.TOOLS, F.PDFS, F.read_pdf, F.write_puzzle_file, F.INDEX = _saved
 
 # A clue printed with no enumeration runs into the next clue's line unless read leniently.
 _noenum = ("ACROSS\n1 Fabric\n4 Show (5)\n5 Gear (5)\nDOWN\n1 Fire (5)\n2 Child (5)\n3 Gets closer (5)\n")
@@ -578,6 +578,136 @@ try:
     check("damage other than NULs raises", False, True)
 except ValueError:
     check("damage other than NULs raises", True, True)
+
+# A run with nothing new opens nothing on the media disk: here a temp folder stands for it.
+import contextlib
+import os
+
+
+@contextlib.contextmanager
+def patched(*changes):
+    was = [(obj, name, getattr(obj, name)) for obj, name, _ in changes]
+    for obj, name, value in changes:
+        setattr(obj, name, value)
+    try:
+        yield
+    finally:
+        for obj, name, value in was:
+            setattr(obj, name, value)
+
+
+_td = Path(tempfile.mkdtemp()).resolve()
+_media, _ssd = _td / "media", _td / "ssd" / "manifest"
+_cache, _blog = _media / "ft-pdf", _media / "fifteensquared"
+(_cache / "pdf").mkdir(parents=True)
+(_blog / "posts").mkdir(parents=True)
+_touched, _watching = [], [False]
+
+
+def _seen(path):
+    if _watching[0] and isinstance(path, (str, os.PathLike)) and os.fspath(path).startswith(str(_media) + os.sep):
+        _touched.append(os.path.relpath(os.fspath(path), _media))
+
+
+sys.addaudithook(lambda event, args: _seen(args[0]) if event in ("open", "os.listdir", "os.scandir") else None)
+_stat = os.stat
+
+
+def _watched_stat(path, *a, **k):
+    _seen(path)
+    return _stat(path, *a, **k)
+
+
+_judged, _version = [], ["v1"]
+
+
+def _refusing(n, pdf, post, *a):
+    _judged.append(n)
+    return None, F.refuse("numbering-differs", "the numbering differs")
+
+
+def run(step):
+    """(the media files touched, the PDFs judged, what `step` returned)."""
+    del _touched[:], _judged[:]
+    _watching[0] = True
+    try:
+        got = step()
+    finally:
+        _watching[0] = False
+    return sorted(_touched), sorted(_judged), got
+
+
+def filing(**kw):
+    return F.file(log=lambda *a: None, **kw)
+
+
+def add_pdf(n, at):
+    (_cache / "pdf" / f"{n}.pdf").write_text(str(n))
+    F.media_manifest.record_file("ft-pdf", _cache / "pdf" / f"{n}.pdf", how="live", at=at)
+
+
+def add_post(pid, n, at):
+    post = {"id": pid, "date": "2010-06-16T00:00:00", "title": {"rendered": f"Financial Times {n:,} by Nobody"},
+            "content": {"rendered": ""}, "categories": [7]}
+    (_blog / "posts" / f"{pid}.json").write_text(json.dumps(post))
+    F.media_manifest.record("posts-fifteensquared", _blog / "posts" / f"{pid}.json",
+                            **dict(F.media_manifest.post_row(post), at=at))
+
+
+_unsolved = _td / "ftcryptic-99901.json"
+_unsolved.write_text(json.dumps({"id": "ftcryptic-99901", "entries": [{"number": 1}]}))
+
+with patched((F.downloads, "ROOT", _media), (F.media_manifest, "DIR", _ssd), (F, "CACHE", _cache),
+             (F, "PDFS", _cache / "pdf"), (F, "INDEX", _cache / "index.json"),
+             (F, "LEDGER", _cache / "attempts.jsonl"), (F.fsq, "CACHE", _blog), (F.fsq, "POSTS", _blog / "posts"),
+             (F.fsq, "cached_categories",
+              lambda: json.loads((_blog / "categories.json").read_text())),
+             (F, "READ_PAUSE", 0), (F, "read_pdf", lambda data: {"data": data}), (F, "assemble", _refusing),
+             (F, "fitted_dates", lambda *a: {}), (F, "solution_rows", lambda data: {}),
+             (F, "parser_version", lambda files: _version[0]),
+             (F.puzzle_paths, "puzzle_files", lambda *a: [_unsolved]), (os, "stat", _watched_stat)):
+    (_blog / "categories.json").write_text(json.dumps({F.ft_puzzles.CATEGORY: 7}))
+    (_cache / "index.json").write_text(json.dumps({"puzzles": {
+        str(n): {"date": "2010-06-15", "url": URL} for n in (99901, 99902)}}))
+    (_cache / "fetch_failed.json").write_text("{}")
+    for _n in (99901, 99902):
+        add_pdf(_n, 100)
+    add_post(1, 99901, 100)
+    add_post(2, 99950, 100)     # no PDF: never read
+
+    def all_steps():
+        F.fetch(log=lambda *a: None)
+        _, skipped = filing()
+        F.unsolved_by_print(log=lambda *a: None)
+        return dict(skipped)
+
+    _reads, _due, _first = run(all_steps)
+    check("first run judges every PDF", _due, [99901, 99902])
+    check("first run reads each PDF and only a due number's post once",
+          [p for p in _reads if p.endswith((".pdf", ".json")) and p.startswith(("ft-pdf/pdf", "fifteensquared/posts"))],
+          ["fifteensquared/posts/1.json", "ft-pdf/pdf/99901.pdf", "ft-pdf/pdf/99902.pdf"])
+    check("the ledger and index moved to the SSD",
+          (sorted(p.name for p in _cache.glob("*.json*") if p.name != "fetch_failed.json"),
+           (_ssd / "ft-pdf-attempts.jsonl").exists()), ([], True))
+    check("a repeat run touches nothing on the media disk, and counts the refusals as before",
+          run(all_steps), ([], [], _first))
+    check("--numbers retries regardless, from the copies",
+          run(lambda: filing(numbers=(99902, 99902)))[:2], ([], [99902]))
+    _version[0] = "v2"
+    check("a changed parser makes every PDF due, read from the copies", run(all_steps)[:2], ([], [99901, 99902]))
+    add_pdf(99902, 200)
+    check("a changed PDF is read again, alone", run(all_steps)[:2], (["ft-pdf/pdf/99902.pdf"], [99902]))
+    add_post(1, 99901, 200)
+    check("a changed post makes its puzzle alone due", run(all_steps)[:2],
+          (["fifteensquared/posts/1.json"], [99901]))
+
+    def unreadable(data):
+        raise OSError(5, "bad sector")
+
+    _version[0] = "v3"
+    with patched((F, "read_pdf", unreadable)):
+        filing()
+    check("a read error is not remembered", run(filing)[1], [99901, 99902])
 
 if not fails:
     print("all passed")

@@ -419,18 +419,20 @@ def blog_rows():
 def ft_pdf_rows():
     """(number, date, cause) of every FT puzzle the PDF index lists."""
     try:
-        index = json.loads((FT_PDF / "index.json").read_text())["puzzles"]
+        index = json.loads(media_manifest.ssd_file(FT_PDF / "index.json", "ft-pdf-index.json",
+                                                   move=False).read_text())["puzzles"]
     except (OSError, ValueError, KeyError):
         return
     try:
-        failed = ft_pdf_failed.load(FT_PDF / "fetch_failed.json")
+        failed = ft_pdf_failed.load(media_manifest.ssd_file(FT_PDF / "fetch_failed.json",
+                                                    "ft-pdf-fetch_failed.json", move=False))
     except OSError:
         failed = {}
     # The PDFs fetched, off the ft-pdf manifest (ft_pdf_puzzles.fetch_one
     # appends to it): no stat of each number's file on the media disk.
     pdfs = media_manifest.folder_files("ft-pdf", FT_PDF / "pdf", "*.pdf")
     last = {}
-    for r in jsonl(FT_PDF / "attempts.jsonl"):
+    for r in jsonl(media_manifest.ssd_file(FT_PDF / "attempts.jsonl", "ft-pdf-attempts.jsonl", move=False)):
         last[str(r.get("number"))] = r
     for n, meta in index.items():
         a = last.get(n)

@@ -503,7 +503,7 @@ def listing_dates(fitted):
     The page is the paper's own record; the blog fit puts a Saturday prize on
     the Monday it was written up, which pushes the next numbers a day late.
     A listing that repeats a day (two numbers, one date) is not trusted."""
-    path = downloads.FT_PDF / "index.json"
+    path = media_manifest.ssd_file(downloads.FT_PDF / "index.json", "ft-pdf-index.json", move=False)
     if not path.exists():
         return {}
     listed = {int(n): v["date"] for n, v in json.loads(path.read_text())["puzzles"].items() if v.get("date")}

@@ -28,15 +28,27 @@ independently of the blog.
 
 Three steps, each reading the one before off disk, so a run killed anywhere
 resumes: index.json, then pdf/<number>.pdf, then puzzles/.
+
+The PDFs and posts are on the media disk, which is slow and is spared: what is
+held comes off tools/media_manifest.py's manifests, the index and ledgers live
+beside them on the SSD, and each PDF and post that must be read is read there
+once and kept on the SSD (local_bytes). A refusal is remembered with what it
+was judged on (judged_on), and what a PDF prints as solutions with the PDF and
+reader that read it (printed_of), so a run with nothing new opens nothing on
+the media disk.
 """
 import argparse
 import collections
 import datetime
+import errno
 import functools
+import hashlib
 import html
 import http.client
+import importlib.metadata
 import io
 import json
+import os
 import re
 import sys
 import time
@@ -71,6 +83,17 @@ LEDGER = CACHE / "attempts.jsonl"
 GENERATOR = "tools/ft_pdf_puzzles.py"
 #: The acquirer a puzzle names when its PDF came from Wayback, not media.ft.com.
 GENERATOR_WAYBACK = "tools/ft_pdf_puzzles.py --wayback"
+#: Seconds between two reads of the media disk (local_bytes).
+READ_PAUSE = 0.5
+#: The tools/ files that can change a refusal's verdict (parser_version). Not
+#: the whole import closure, which reaches nearly every module here.
+PARSER_FILES = ("ft_pdf_puzzles.py", "file_blog_puzzles.py", "reconstruct_grid.py",
+                "parse_timesforthetimes.py", "times_grids.py", "ft_puzzles.py", "groups.py",
+                "enumeration.py", "clue_text.py", "pdf_matrix.py", "data/lexicon.tsv")
+#: And the write gate's, for a refusal it made (a "write-*" cause).
+GATE_FILES = ("puzzle_integrity.py", "puzzle_schema.py")
+#: The files that can change what solution_rows reads off a PDF.
+PRINTER_FILES = ("ft_pdf_puzzles.py", "pdf_matrix.py")
 CDX = "https://web.archive.org/cdx/search/cdx"
 #: The listing's address changed with the site: /arts/crossword to 2013, then
 #: /life-arts/crossword, then /crossword, which listed PDFs to early 2018 and
@@ -170,8 +193,9 @@ def index(log=print, stride_days=0):
     PDFs, so `stride_days` skips a capture that comes less than that many days
     after the last one read or already held: one request per stride, not per
     capture. A number the strided run leaves out is read by a rerun at 0."""
-    CACHE.mkdir(parents=True, exist_ok=True)
-    idx = json.loads(INDEX.read_text()) if INDEX.exists() else {"puzzles": {}, "read": []}
+    index_file = local(INDEX)
+    index_file.parent.mkdir(parents=True, exist_ok=True)
+    idx = json.loads(index_file.read_text()) if index_file.exists() else {"puzzles": {}, "read": []}
     done = set(idx["read"])
     caps = captures()
     log(f"{len(caps)} capture(s) of the crossword page, {len(done)} already read")
@@ -193,7 +217,7 @@ def index(log=print, stride_days=0):
         for number, day, url in page_links(page):
             idx["puzzles"].setdefault(str(number), {"date": day, "url": url})
         idx["read"].append(key)
-        INDEX.write_text(json.dumps(idx, indent=0, sort_keys=True))
+        index_file.write_text(json.dumps(idx, indent=0, sort_keys=True))
     log(f"index: {len(idx['puzzles'])} puzzle PDF(s)")
     return idx
 
@@ -285,7 +309,8 @@ def orphans(log=print, rows=None, wanted=None, seen_name="orphans_seen.json"):
     linked article pages Wayback mostly lacks) and index each under the number
     its own header prints, undated. `rows` ([(timestamp, url)]) replaces the
     2006-2013 CDX scan; `wanted` keeps only those puzzle numbers."""
-    idx = json.loads(INDEX.read_text())
+    index_file = local(INDEX)
+    idx = json.loads(index_file.read_text())
     known = {v["url"] for v in idx["puzzles"].values()}
     seen_file = CACHE / seen_name
     seen = set(json.loads(seen_file.read_text())) if seen_file.exists() else set()
@@ -317,7 +342,7 @@ def orphans(log=print, rows=None, wanted=None, seen_name="orphans_seen.json"):
         (PDFS / f"{number}.how").write_text("wayback")
         media_manifest.record_file("ft-pdf", pdf_path(number), how="wayback")
         idx["puzzles"][str(number)] = {"date": held and held.get("date"), "url": url}
-        INDEX.write_text(json.dumps(idx, indent=0, sort_keys=True))
+        index_file.write_text(json.dumps(idx, indent=0, sort_keys=True))
         got += 1
         log(f"  {number}: {url}")
     log(f"orphans: {got} new puzzle PDF(s)")
@@ -405,6 +430,89 @@ def pdf_path(number):
     return PDFS / f"{number}.pdf"
 
 
+# ------------------------------------------------------------------ what is held
+
+def local(path, move=True):
+    """The index, ledger or failure list `path` of CACHE, on the SSD (media_manifest.ssd_file)."""
+    return media_manifest.ssd_file(path, f"ft-pdf-{path.name}", move)
+
+
+def read_index(move=False):
+    return json.loads(local(INDEX, move).read_text())
+
+
+def held():
+    """{number: manifest row} of the PDFs held, off the ft-pdf manifest: no listing or stat of
+    the media disk."""
+    return {int(k[:-4]): r for k, r in media_manifest.folder_files("ft-pdf", PDFS, "*.pdf").items()
+            if k[:-4].isdigit()}
+
+
+def stamp(number, row):
+    """What tells one copy of a held PDF from another: its manifest row's time, or (a test's
+    folder, whose rows carry none) the file's own."""
+    if media_manifest.on_media(PDFS):
+        return row.get("at")
+    st = pdf_path(number).stat()
+    return [st.st_mtime_ns, st.st_size]
+
+
+def local_bytes(src, name, at):
+    """The bytes of `src`. One on the media disk is read there once, paced, and kept beside the
+    manifests as ft-pdf-copies/<name>, its modification time `at` (the source's manifest row):
+    a later read of the same row is of the copy."""
+    if not media_manifest.on_media(src):
+        return src.read_bytes()
+    at = at or 0
+    copy = media_manifest.DIR.parent / "ft-pdf-copies" / name
+    try:
+        if abs(copy.stat().st_mtime - at) < 1e-3:
+            return copy.read_bytes()
+    except FileNotFoundError:
+        pass
+    time.sleep(READ_PAUSE)
+    data = src.read_bytes()
+    copy.parent.mkdir(parents=True, exist_ok=True)
+    tmp = copy.with_name(f".{name}.{os.getpid()}.tmp")
+    tmp.write_bytes(data)
+    os.utime(tmp, (at, at))
+    os.replace(tmp, copy)
+    return data
+
+
+def pdf_bytes(number, row):
+    return local_bytes(pdf_path(number), f"{number}.pdf", row.get("at"))
+
+
+def how_of(number, row):
+    """"live" or "wayback": the manifest row's, else read off <number>.how once and recorded."""
+    if not row.get("how"):
+        f = PDFS / f"{number}.how"
+        row["how"] = f.read_text().strip() if f.exists() else "live"
+        if media_manifest.on_media(PDFS):
+            media_manifest.record_file("ft-pdf", pdf_path(number), how=row["how"], at=row.get("at"))
+    return row["how"]
+
+
+def read_failed(e):
+    """Whether OSError `e` is one file's own trouble, to be tried again another run (a bad
+    sector), rather than the media disk being away or refusing, which defers the run."""
+    return e.errno == errno.EIO or not downloads.media_failure(e)
+
+
+@functools.cache
+def parser_version(files):
+    try:
+        pypdf = importlib.metadata.version("pypdf")
+    except importlib.metadata.PackageNotFoundError:
+        pypdf = ""
+    return media_manifest.source_version(*files, extra=pypdf.encode())
+
+
+def digest(*parts):
+    return hashlib.sha1(json.dumps(parts, sort_keys=True).encode()).hexdigest()[:16]
+
+
 #: Why a PDF could not be fetched: fetch_failed.json's {number: {"cause", "how"}}.
 #: Only "transient" is tried again; the rest are Wayback's or the FT's settled
 #: answer (every snapshot of a paywalled page is the paywall; CDX lists no copy
@@ -439,7 +547,6 @@ def pdf_of_page(page):
 def fetch_one(number, url):
     """(path, how) fetched, or (None, {"cause": FETCH_CAUSES key, "how": why}):
     media.ft.com first, then Wayback's copy."""
-    PDFS.mkdir(parents=True, exist_ok=True)
     if url.endswith(".html"):
         url, cause, why = pdf_of_page(url)
         if url is None:
@@ -456,6 +563,7 @@ def fetch_one(number, url):
         if data[:5] != b"%PDF-":
             why.append(f"{how}: not a PDF")
             continue
+        PDFS.mkdir(parents=True, exist_ok=True)
         pdf_path(number).write_bytes(data)
         (PDFS / f"{number}.how").write_text(how)
         media_manifest.record_file("ft-pdf", pdf_path(number), how=how)
@@ -465,17 +573,18 @@ def fetch_one(number, url):
 
 def fetch(limit=None, numbers=None, log=print, only=None):
     """Download the indexed PDFs not yet held: those in `only` when given."""
-    idx = json.loads(INDEX.read_text())["puzzles"]
+    idx = read_index(move=True)["puzzles"]
     todo = sorted((int(n) for n in idx), reverse=True)
     if numbers:
         todo = [n for n in todo if numbers[0] <= n <= numbers[1]]
     if only is not None:
         todo = [n for n in todo if n in only]
-    failed_file = CACHE / "fetch_failed.json"
+    failed_file = local(CACHE / "fetch_failed.json")
     failed = ft_pdf_failed.load(failed_file)
+    pdfs = held()
     got = 0
     for n in todo:
-        if pdf_path(n).exists() or failed.get(str(n), {}).get("cause") not in (None, "transient"):
+        if n in pdfs or failed.get(str(n), {}).get("cause") not in (None, "transient"):
             continue
         if limit is not None and got >= limit:
             break
@@ -1201,23 +1310,48 @@ def blog_answers(rendered, clues, words=False):
     return out
 
 
-def blog_posts():
-    """{number: post} of every cached weekday-FT write-up; a number two posts
-    claim is left out, since nothing says which is the puzzle."""
+def ft_category():
+    """fifteensquared's weekday-FT category id, off the media disk once: an id never changes."""
+    if not media_manifest.on_media(fsq.CACHE):
+        return fsq.cached_categories()[ft_puzzles.CATEGORY]
+    memo = media_manifest.DIR / "ft-pdf-category.json"
+    try:
+        return json.loads(memo.read_text())
+    except (FileNotFoundError, ValueError):
+        pass
     cat = fsq.cached_categories()[ft_puzzles.CATEGORY]
+    memo.parent.mkdir(parents=True, exist_ok=True)
+    memo.write_text(json.dumps(cat))
+    return cat
+
+
+def blog_posts():
+    """{number: posts-manifest row} of every cached weekday-FT write-up, opening none of them
+    (load_post does); a number two posts claim is left out, since nothing says which is the puzzle."""
+    cat = ft_category()
     by, claims = {}, collections.Counter()
-    for f in fsq.category_post_files(cat):
-        post = json.loads(f.read_text(encoding="utf-8"))
-        if cat not in post.get("categories", []):
+    for row in media_manifest.posts(fsq.POSTS).values():
+        if cat not in row.get("categories", []):
             continue
-        title = html.unescape(post.get("title", {}).get("rendered", ""))
+        title = html.unescape(row.get("title") or "")
         if ft_puzzles.OTHER_PUZZLE.search(title):
             continue
         n = ft_puzzles.post_number(title)
         if n:
             claims[n] += 1
-            by[n] = post
-    return {n: p for n, p in by.items() if claims[n] == 1}
+            by[n] = row
+    return {n: r for n, r in by.items() if claims[n] == 1}
+
+
+def load_post(row):
+    """The post a blog_posts row names."""
+    name = f"post-{row['id']}.json"
+    data = local_bytes(fsq.POSTS / f"{row['id']}.json", name, row.get("at"))
+    try:
+        return json.loads(data.decode("utf-8"))
+    except ValueError:    # a torn read is not kept
+        (media_manifest.DIR.parent / "ft-pdf-copies" / name).unlink(missing_ok=True)
+        raise
 
 
 # ------------------------------------------------------------------ join
@@ -1522,16 +1656,58 @@ def write_cause(e):
     return f"write-{flags[0][0].lower()}" if flags else "write-refused"
 
 
+def puzzle_digest(pid):
+    """What a refusal that leaned on puzzle `pid` saw of it: its date and content."""
+    path = puzzle_paths.find(pid)
+    if not path or not path.exists():
+        return None
+    p = json.loads(path.read_text(encoding="utf-8"))
+    return [p.get("date"), puzzle_integrity.content_hash(p)]
+
+
+def judged_on(number, cause, leans, pdfs, date, url, how, post):
+    """A digest of everything a refusal of `number` was decided on. While it stands, `file`
+    does not read the PDF again."""
+    files = PARSER_FILES + (GATE_FILES if cause.startswith("write-") else ())
+    printed = ([stamp(m, pdfs[m]) for m in range(number, number + SOLUTION_WINDOW + 1) if m in pdfs]
+               if cause.startswith("backsolve") else None)    # printed_grid read these
+    return digest(parser_version(files), stamp(number, pdfs[number]), date and date.isoformat(), url, how,
+                  post and [post.get("id"), post.get("at")], [[p, puzzle_digest(p)] for p in leans], printed)
+
+
+def read_ledger(path):
+    """{number: its last row} of the attempts ledger."""
+    out = {}
+    try:
+        text = path.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return out
+    for ln in text.splitlines():
+        try:
+            row = json.loads(ln)
+            out[row["number"]] = row
+        except (ValueError, KeyError, TypeError):
+            continue        # a torn last line
+    return out
+
+
+def skip_reason(why):
+    return re.sub(r"\d+[ad]\b.*|\(.*", "", why).strip()
+
+
 def file(write=True, limit=None, numbers=None, log=print):
-    """File every fetched PDF not yet in puzzles/, newest first. (filed, skipped)."""
-    idx = json.loads(INDEX.read_text())["puzzles"]
+    """File every fetched PDF not yet in puzzles/, newest first. (filed, skipped). One refused
+    before is not read again while what it was judged on stands, unless `numbers` asks."""
+    idx = read_index(move=write)["puzzles"]
     posts = blog_posts()
-    todo = sorted((int(p.stem) for p in PDFS.glob("*.pdf")), reverse=True)
+    pdfs = held()
+    todo = sorted(pdfs, reverse=True)
     if numbers:
         todo = [n for n in todo if numbers[0] <= n <= numbers[1]]
     filed, skipped = [], collections.Counter()
     on_disk = None
-    ledger = LEDGER.open("a") if write else None
+    ledger_file = local(LEDGER, move=write)
+    ledger = read_ledger(ledger_file)
     fitted = fitted_dates([n for n in todo if not puzzle_path(SERIES, n).exists()
                            and not idx.get(str(n), {}).get("date")], idx, posts)
     for n in todo:
@@ -1540,7 +1716,6 @@ def file(write=True, limit=None, numbers=None, log=print):
             continue
         if limit is not None and len(filed) >= limit:
             break
-        how = (PDFS / f"{n}.how").read_text().strip() if (PDFS / f"{n}.how").exists() else "live"
         entry = idx.get(str(n), {})
         # The FT's own crossword page printed the day beside the link.
         # A listing that gave two numbers one day (a Saturday prize listed on
@@ -1548,17 +1723,37 @@ def file(write=True, limit=None, numbers=None, log=print):
         shared = entry.get("date") and sum(1 for v in idx.values() if v.get("date") == entry["date"]) > 1
         date = (datetime.date.fromisoformat(entry["date"]) if entry.get("date") and not shared
                 else neighbour_date(n, dict(idx, **{str(n): {}})) or fitted.get(n))
+        leans, full = [], ""
         try:
-            pdf = read_pdf(pdf_path(n))
-            puzzle, why = assemble(n, pdf, posts.get(n), date, entry.get("url"), how)
-        except Exception as e:                        # a malformed PDF is one puzzle
-            puzzle, why = None, refuse("unreadable", f"unreadable: {type(e).__name__}: {e}"[:160])
+            how = how_of(n, pdfs[n])
+            judged = date, entry.get("url"), how, posts.get(n)
+            last = ledger.get(n)
+            if (numbers is None and last and not last.get("filed") and last.get("key")
+                    == judged_on(n, last.get("cause") or "", last.get("leans") or [], pdfs, *judged)):
+                skipped[skip_reason(last["why"])] += 1
+                continue
+            post = load_post(posts[n]) if n in posts else None
+            data = pdf_bytes(n, pdfs[n])
+            try:
+                pdf = read_pdf(data)
+                puzzle, why = assemble(n, pdf, post, date, entry.get("url"), how)
+            except (OSError, MemoryError):
+                raise                                     # not the PDF's verdict
+            except Exception as e:                        # a malformed PDF is one puzzle
+                puzzle, why = None, refuse("unreadable", f"unreadable: {type(e).__name__}: {e}"[:160])
+        except OSError as e:
+            if not read_failed(e):
+                raise
+            skipped["read failed, tried again next run"] += 1
+            log(f"  {n}: read failed: {e}")
+            continue
         if puzzle is not None:
             if on_disk is None:
                 on_disk = ft_puzzles.held_by_content()
             key = puzzle_integrity.content_hash(puzzle)
             if key in on_disk:
                 puzzle, why = None, refuse("reprint", f"reprint of {on_disk[key]}")
+                full = why
         if puzzle is not None:
             # A dry run runs the write's own checks, so it cannot promise
             # what the write then refuses.
@@ -1568,6 +1763,7 @@ def file(write=True, limit=None, numbers=None, log=print):
                                   generator=GENERATOR if how == "live" else GENERATOR_WAYBACK,
                                   dry_run=not write)
             except ValueError as e:
+                full = str(e)
                 puzzle, why = None, refuse(write_cause(e),
                                            f"refused on write: {str(e).split(': ', 1)[-1][:120]}")
         if puzzle is not None:
@@ -1575,13 +1771,17 @@ def file(write=True, limit=None, numbers=None, log=print):
             filed.append(puzzle["id"])
             log(f"  filed {puzzle['id']}")
         else:
-            skipped[re.sub(r"\d+[ad]\b.*|\(.*", "", why).strip()] += 1
+            skipped[skip_reason(why)] += 1
             log(f"  {n}: {why}")
-        if ledger:
+        if write:
             row = {"number": n, "filed": puzzle is not None, "why": why}
             if puzzle is None:
-                row["cause"] = why.cause
-            ledger.write(json.dumps(row) + "\n")
+                leans = sorted(set(re.findall(r"\b[a-z]+-\d+\b", full)) - {f"{SERIES}-{n}"})
+                row.update(cause=why.cause, leans=leans,
+                           key=judged_on(n, why.cause, leans, pdfs, *judged))
+            ledger_file.parent.mkdir(parents=True, exist_ok=True)
+            with ledger_file.open("a") as f:
+                f.write(json.dumps(row) + "\n")
     return filed, skipped
 
 
@@ -1597,7 +1797,7 @@ def redate(write=True, log=print):
     want = ft_puzzles.listing_dates({n: datetime.date.fromisoformat(r["date"]) for n, (_, r) in held.items()})
     # A puzzle the listing gave no day, still on a day the listing gives another
     # number, is a run's tail the Saturday shift pushed: dated by the sequence.
-    idx = json.loads(INDEX.read_text())["puzzles"]
+    idx = read_index()["puzzles"]
     taken = {d.isoformat() for d in want.values()}
     for n, (_, r) in held.items():
         if n not in want and not idx.get(str(n), {}).get("date") and r["date"] in taken:
@@ -1639,16 +1839,17 @@ def fill_preambles(write=True, numbers=None, log=print):
     """Give each backlog puzzle whose PDF is cached the note that PDF prints.
     (filled ids, {why not: count}). The note is read as the puzzle's own only
     when the PDF is this puzzle's number."""
-    idx = json.loads(INDEX.read_text())["puzzles"] if INDEX.exists() else {}
+    idx = read_index()["puzzles"] if local(INDEX, move=False).exists() else {}
+    pdfs = held()
     filled, skipped = [], collections.Counter()
     for n, path in sorted(preamble_backlog().items()):
         if numbers and not numbers[0] <= n <= numbers[1]:
             continue
-        if not pdf_path(n).exists():
+        if n not in pdfs:
             skipped["no PDF held"] += 1
             continue
         try:
-            pdf = read_pdf(pdf_path(n))
+            pdf = read_pdf(pdf_bytes(n, pdfs[n]))
         except Exception as e:
             skipped[f"unreadable: {type(e).__name__}"] += 1
             continue
@@ -1738,23 +1939,55 @@ def solution_rows(path_or_bytes):
     return out
 
 
+#: {memo file, or None off the media disk: {PDF number: [key, {number: rows}]}}
 _PRINTED = {}
 
 
-def printed_rows(number, log=print):
+def printed_memo():
+    """(the memo file of what each PDF prints, its entries); no file for a test's own folder."""
+    path = media_manifest.DIR / "ft-pdf-printed.jsonl" if media_manifest.on_media(PDFS) else None
+    if path not in _PRINTED:
+        memo = _PRINTED[path] = {}
+        if path and path.exists():
+            for ln in path.read_text(encoding="utf-8").splitlines():
+                try:
+                    r = json.loads(ln)
+                    memo[r["pdf"]] = [r["key"], {int(k): v for k, v in r["rows"].items()}]
+                except (ValueError, KeyError, TypeError, AttributeError):
+                    continue        # a torn last line
+    return path, _PRINTED[path]
+
+
+def printed_of(number, row, log=print):
+    """solution_rows of held PDF `number`, remembered (nothing and unreadable too) until the PDF
+    or the reader changes. An OSError reading it is raised, never remembered."""
+    path, memo = printed_memo()
+    key = digest(parser_version(PRINTER_FILES), stamp(number, row))
+    if number in memo and memo[number][0] == key:
+        return memo[number][1]
+    data = pdf_bytes(number, row)
+    try:
+        rows = solution_rows(data)
+    except (OSError, MemoryError):
+        raise
+    except Exception as e:
+        log(f"  {number}: solution unreadable: {type(e).__name__}: {str(e)[:80]}")
+        rows = {}
+    memo[number] = [key, rows]
+    if path:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("a", encoding="utf-8") as f:
+            f.write(json.dumps({"pdf": number, "key": key, "rows": rows}) + "\n")
+    return rows
+
+
+def printed_rows(number, log=print, pdfs=None):
     """The solution rows of puzzle `number` as the first held PDF after it that prints its
     "Solution N" gives them (solution_rows), or None."""
+    pdfs = held() if pdfs is None else pdfs
     for m in range(number, number + SOLUTION_WINDOW + 1):
-        if not pdf_path(m).exists():
-            continue
-        if m not in _PRINTED:
-            try:
-                _PRINTED[m] = solution_rows(pdf_path(m))
-            except Exception as e:
-                log(f"  {m}: solution unreadable: {type(e).__name__}: {str(e)[:80]}")
-                _PRINTED[m] = {}
-        if number in _PRINTED[m]:
-            return _PRINTED[m][number]
+        if m in pdfs and number in (rows := printed_of(m, pdfs[m], log)):
+            return rows[number]
     return None
 
 
@@ -1791,6 +2024,7 @@ def unsolved_by_print(write=True, numbers=None, log=print):
     (ids filled, {why not: ids})."""
     import hand_answers
     filled, left = [], collections.defaultdict(list)
+    pdfs = held()
     for path in puzzle_paths.puzzle_files(SERIES):
         n = int(path.stem.rsplit("-", 1)[1])
         if numbers and not numbers[0] <= n <= numbers[1]:
@@ -1800,7 +2034,14 @@ def unsolved_by_print(write=True, numbers=None, log=print):
         lacking = [e for e in puzzle["entries"] if not e.get("solution")]
         if not lacking:
             continue
-        got = printed_rows(n, log)
+        try:
+            got = printed_rows(n, log, pdfs)
+        except OSError as e:
+            if not read_failed(e):
+                raise
+            log(f"  {puzzle['id']}: read failed: {e}")
+            left["read failed, tried again next run"].append(puzzle["id"])
+            continue
         if got is None:
             left["no later PDF prints its solution"].append(puzzle["id"])
             continue
@@ -1854,7 +2095,8 @@ def main(argv=None):
     if a.step in ("index", "all"):
         index(stride_days=a.stride_days)
     if a.step == "unlisted":
-        unlisted(n for n in preamble_backlog() if not pdf_path(n).exists()
+        pdfs = held()
+        unlisted(n for n in preamble_backlog() if n not in pdfs
                  and (not numbers or numbers[0] <= n <= numbers[1]))
     if a.step in ("orphans", "all"):
         orphans()

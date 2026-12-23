@@ -174,7 +174,10 @@ spot a gap by hand. It reads caches and puzzle files only and takes seconds.
   rebuilt grid's filer writes `filings.jsonl` beside `grids.jsonl`, one row
   per grid with a `file_blog_puzzles.CAUSES` key or `filed`.
   `ft_pdf_puzzles.py fetch` records a `FETCH_CAUSES` key per failure in
-  `fetch_failed.json`; only `transient` is fetched again.
+  `fetch_failed.json`; only `transient` is fetched again. Its index, ledger
+  and failures live beside the media manifests on the SSD
+  (`media_manifest.ssd_file`, `ft-pdf-*`), and `file` reads a refused PDF
+  again only when what it was judged on has changed.
 - **Reading it**: `python3 tools/coverage.py` lists the recoverable buckets
   first, largest first. Then come the unrecoverable ones, then each series'
   exist/filed/missing. `--json` writes the same data.

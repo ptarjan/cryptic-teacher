@@ -1542,7 +1542,7 @@ def refile_ft(adapter, pid, path, number, found):
         return None
     if adapter.posts is None:
         adapter.posts = fpp.blog_posts()
-        adapter.index = json.loads(fpp.INDEX.read_text())["puzzles"]
+        adapter.index = fpp.read_index()["puzzles"]
     entry = adapter.index.get(str(number), {})
     how_file = fpp.PDFS / f"{number}.how"
     how = how_file.read_text().strip() if how_file.exists() else "live"
@@ -1551,7 +1551,8 @@ def refile_ft(adapter, pid, path, number, found):
             else fpp.neighbour_date(number, adapter.index)
             or (datetime.date.fromisoformat(old["date"]) if old.get("date") else None))
     pdf = fpp.read_pdf(adapter.raw_file(number))
-    post = adapter.posts.get(number)
+    row = adapter.posts.get(number)
+    post = fpp.load_post(row) if row else None
     new, why = fpp.assemble(number, pdf, post, date, entry.get("url"), how)
     notes = []
     if why and post is not None:

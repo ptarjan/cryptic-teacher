@@ -619,22 +619,35 @@ def trove_ledger(cache):
     on the media disk, so nothing scheduled spins that disk to read or lock it;
     <cache>/filed.jsonl for a test's own folder. The first call that finds the
     old <cache>/filed.jsonl and no new ledger moves it, rows and all."""
-    if not on_media(cache):
-        return Path(cache) / "filed.jsonl"
-    new = DIR / "trove-filed.jsonl"
-    if not new.exists():
-        old = Path(cache) / "filed.jsonl"
-        if old.exists():
-            DIR.mkdir(parents=True, exist_ok=True)
-            tmp = new.with_suffix(".moving")
-            tmp.write_bytes(old.read_bytes())
-            if tmp.stat().st_size != old.stat().st_size:
-                tmp.unlink()
-                raise OSError(f"copy of {old} to {new} came short")
-            tmp.replace(new)  # the new ledger exists only whole
-            old.unlink()
-            for stale in (old.with_suffix(".lock"), old.with_suffix(".tmp")):
-                stale.unlink(missing_ok=True)
+    old = Path(cache) / "filed.jsonl"
+    return ssd_file(old, "trove-filed.jsonl", stale=(".lock", ".tmp"))
+
+
+def ssd_file(old, name, move=True, stale=()):
+    """Where the small state file `old` of a media folder lives: DIR/<name> on
+    the SSD, or `old` itself when it is not on the media disk (a test's own
+    folder). The first `move` call that finds `old` and no DIR/<name> moves it
+    whole, dropping `old`'s `stale` siblings (by suffix). Without `move` (a
+    reader) nothing is touched, and `old` stands until a writer has moved it."""
+    old = Path(old)
+    if not on_media(old):
+        return old
+    new = DIR / name
+    if new.exists():
+        return new
+    if not move:
+        return old
+    DIR.mkdir(parents=True, exist_ok=True)
+    if old.exists():
+        tmp = new.with_suffix(".moving")
+        tmp.write_bytes(old.read_bytes())
+        if tmp.stat().st_size != old.stat().st_size:
+            tmp.unlink()
+            raise OSError(f"copy of {old} to {new} came short")
+        tmp.replace(new)  # the new file exists only whole
+        old.unlink()
+        for suffix in stale:
+            old.with_suffix(suffix).unlink(missing_ok=True)
     return new
 
 

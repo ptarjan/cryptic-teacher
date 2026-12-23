@@ -268,6 +268,7 @@ def assemble(number, pdf_, post, date, url, how):
         e["solution"] = None
     return {**blank, "solutions": {"origin": "unsolved"}}, None
 fpp.assemble, fpp.read_pdf = assemble, lambda path: pdf
+fpp.load_post = lambda row: row
 cv.read_puzzle_file = lambda path: copy.deepcopy(held)
 written = {}
 fetch_puzzle.write_puzzle_file = lambda path, puzzle, **kw: written.update(puzzle=puzzle, **kw)
