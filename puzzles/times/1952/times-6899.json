@@ -59,7 +59,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -371,8 +372,9 @@
    },
    "solution": "BOA",
    "annotationWithheld": {
-    "why": "'Vacant graduate': no definition, and 'Vacant' would have to give the O (nothing) and also say that it goes inside BA; BOA is only a likely answer.",
-    "clue": "Vacant graduate"
+    "why": "'Vacant graduate', printed so on the scan: 'graduate' gives BA, and 'Vacant' has to give the O (nothing) and also say that it goes inside, so one word does two jobs and no other word signals the container.",
+    "clue": "Vacant graduate",
+    "answer": "BOA"
    }
   },
   {
@@ -836,10 +838,39 @@
     "enumeration": "8"
    },
    "solution": "MARTELLO",
-   "annotationWithheld": {
-    "why": "'Towering meat roll Napoleon could not tackle': MARTELLO is an anagram of 'meat roll', but the clue as held has no anagram indicator; its other words all belong to the definition.",
-    "clue": "Towering meat roll Napoleon could not tackle",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Towering",
+      "at": 0,
+      "meaning": "being a kind of tower"
+     },
+     {
+      "text": "Napoleon could not tackle",
+      "at": 19,
+      "meaning": "a defence that the French emperor never managed to attack"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "meat roll",
+       "at": 9,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A giant sausage roll is too much even for Napoleon to eat.",
+     "walkthrough": "'Tackle' suggests eating, but the emperor was kept off by small round forts built along the English coast against his invasion.",
+     "definitionFit": "The word names the round coastal towers built in Britain against Napoleon's threatened invasion."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "tackle"
+    }
    }
   },
   {
@@ -941,10 +972,32 @@
     "enumeration": "6"
    },
    "solution": "SNATCH",
-   "annotationWithheld": {
-    "why": "'Chants a bit of song': SNATCH ('a bit of song') is an anagram of 'Chants', but the clue as held has no anagram indicator.",
-    "clue": "Chants a bit of song",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bit of song",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Chants",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody intones part of a tune.",
+     "walkthrough": "'Chants' looks like the verb of the sentence, but it only supplies letters.",
+     "definitionFit": "A fragment of music overheard or hummed is called this, as in a few bars of a tune."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Chants"
+    }
    }
   },
   {
