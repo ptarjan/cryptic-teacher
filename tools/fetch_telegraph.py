@@ -58,8 +58,7 @@ import mtime_cache
 import puzzle_paths
 import series as series_meta
 from validate_base import letters as _letters
-from fetch_puzzle import (read_puzzle_view,
-    duplicated_clues,
+from fetch_puzzle import (duplicated_clues,
     flatten_clue,
     is_continuation,
     puzzle_files,
@@ -612,8 +611,10 @@ def holes(rows):
     """The calendar rows to file: those puzzles/ lacks, those it holds only
     as the blog filer rebuilt them, and those it holds unsolved."""
     def mine(f):
-        p = read_puzzle_view(f)
-        ok = (p.get("series") in PAPER and not unsolved(p)
+        # The file as stored: a view evaluates every annotation's wordplay, and
+        # nothing asked here is derived but the series, which the id holds.
+        p = read_puzzle_file(f)
+        ok = (series_meta.parse_id(p["id"])[0] in PAPER and not unsolved(p)
               and (p.get("source") or {}).get("acquiredBy") == TOOL)
         return p["id"] if ok else None
 

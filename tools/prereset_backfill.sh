@@ -2591,7 +2591,8 @@ fi
 # nothing left to annotate wastes exactly as much as a window that stops early,
 # and the papers publish four or five a day against a burn that clears far more,
 # so the queue empties on its own. tools/extend_archive.py walks each paper
-# backwards until the queue is deeper than the best week this job has had.
+# backwards until the queue is as deep as what the burn annotated in the last
+# seven days (and never empty).
 #
 # Here rather than when the queue runs dry: fetching mid-pool would race the
 # reindex the running annotators read through.

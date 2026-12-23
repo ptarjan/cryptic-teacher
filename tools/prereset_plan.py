@@ -3151,6 +3151,13 @@ def backlog_self_test():
             print(f"FAIL backlog(ledgers {annotate}, {solve}, series {only}) = {got} "
                   f"(want {want})", file=sys.stderr)
             bad += 1
+    # extend_archive's queue depth: cold solves and clues-only rows count, the ledgers hold out.
+    got = [p["id"] for p in queued_now(_SCAN, {"annotate": ["times-29600"], "solve": ["times-21042"]},
+                                       held=[_HELD])]
+    want = ["times-20994", "book-6999", "canberra-500"]
+    if not os.environ.get("CT_SERIES") and sorted(got) != sorted(want):
+        print(f"FAIL queued_now = {got} (want {want})", file=sys.stderr)
+        bad += 1
     return bad
 
 
@@ -3468,6 +3475,23 @@ def backlog(rows, annotate_blocked=(), solve_blocked=(), only=(), index=None):
     todo = without_copies(todo, rows, index)
     todo = without_reprint_twins(todo)
     return round_robin(todo) + reannotate_tier(rows, annotate_blocked, only, {p["id"] for p in todo})
+
+
+def queued_now(rows, held_out=None, held=None):
+    """backlog() off the index `rows` as they stand, for a caller that needs the
+    queue's depth and not the run's plan (tools/extend_archive.py): the clues-only
+    puzzles and the two failure ledgers as print_backlog takes them, without the
+    holds that wait on a re-read or cost a pass over the corpus (scan requests,
+    copies, clue_cutoff), so it can read a little deeper than the plan.
+    held_out ({"annotate": ids, "solve": ids}) and held (clues-only rows) are for
+    the tests."""
+    if held_out is None:
+        import failed_inputs
+        held_out = failed_inputs.skipped_all(failed_inputs.load())
+    if held is None:
+        held = clues_only_rows({r["id"] for r in rows})
+    return backlog(rows + held, held_out["annotate"], held_out["solve"],
+                   os.environ.get("CT_SERIES", "").split())
 
 
 def without_copies(todo, rows, index=None, read=None):
