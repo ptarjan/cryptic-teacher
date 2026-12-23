@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -121,10 +122,32 @@
     "enumeration": "9"
    },
    "solution": "PRECISIAN",
-   "annotationWithheld": {
-    "why": "A prince is a puritan (9): 'A prince is' rearranged gives the answer, but no clue word signals the anagram",
-    "clue": "A prince is a puritan",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a puritan",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "A prince is",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A member of the royal family has very strict morals.",
+     "walkthrough": "The clue reads as a statement about a royal, but its first three words are only letters to rearrange.",
+     "definitionFit": "This old word meant someone rigidly exact in religious observance, and was used of the English Puritans."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "prince"
+    }
    }
   },
   {
@@ -401,9 +424,52 @@
     "enumeration": "6"
    },
    "solution": "MANTUA",
-   "annotationWithheld": {
-    "why": "Mother cloaks her confused sister (6): MA around ANTU (AUNT rearranged) gives the letters, but no clue word defines the answer",
-    "clue": "Mother cloaks her confused sister"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "cloaks her",
+       "at": 7,
+       "note": "to cloak is to wrap round, so one piece surrounds another; 'her' only links the two people"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mother",
+       "at": 0,
+       "gives": "MA",
+       "note": "ma is an informal word for a mother"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confused",
+         "at": 18,
+         "note": "confused means muddled, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sister",
+         "at": 27,
+         "gives": "AUNT",
+         "note": "your mother's sister is your aunt"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman wraps a coat round her bewildered sibling.",
+     "walkthrough": "The sister is the mother's, so she is named from the child's point of view. No word defines the answer, an Italian city and also a loose gown."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cloaks"
+    }
    }
   },
   {
@@ -656,9 +722,50 @@
     "enumeration": "8"
    },
    "solution": "NAINSOOK",
-   "annotationWithheld": {
-    "why": "A sin, possibly, in the corner (8): wordplay is N(AINS)OOK, an anagram of 'A sin' inside NOOK, but no clue word defines the fabric",
-    "clue": "A sin, possibly, in the corner"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in means one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the corner",
+       "at": 20,
+       "gives": "NOOK",
+       "note": "a nook is a corner or recess"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "possibly",
+         "at": 7,
+         "note": "possibly suggests another arrangement, so the letters are put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A sin",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A naughty child may have been sent to stand facing the wall.",
+     "walkthrough": "No word defines the answer, a fine cotton cloth from India; older Times puzzles allowed that."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "corner"
+    }
    }
   },
   {
@@ -1139,13 +1246,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "One way to put, more by",
+    "text": "One way to put more by",
     "enumeration": "6"
    },
    "solution": "EMBRYO",
-   "annotationWithheld": {
-    "why": "One way to put more by (6): 'more by' rearranged gives the answer, but no clue word defines it",
-    "clue": "One way to put, more by"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "One way to put",
+       "at": 0,
+       "note": "one way to put something is one way of arranging it, so the letters are set out differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "more by",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is offering a method of saving extra money.",
+     "walkthrough": "'Put by' means to save, which hides the signal: 'put' here means arrange. No word defines the answer, an unborn creature; older Times puzzles allowed that."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "put"
+    }
    }
   },
   {

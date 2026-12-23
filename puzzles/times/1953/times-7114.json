@@ -54,7 +54,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1179,10 +1180,33 @@
     "enumeration": "9"
    },
    "solution": "CARNIVORE",
-   "annotationWithheld": {
-    "why": "Held as printed, 'Corn I aver is not for him': CARNIVORE is an anagram of CORN I AVER, but no clue word signals the anagram and the fodder is also needed in the definition.",
-    "clue": "Corn I aver is not for him",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Corn I aver is not for him",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Corn I aver",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "The speaker insists that somebody should not be given grain.",
+     "walkthrough": "The first three words supply the letters, and the whole clue also describes the answer, a creature that would turn down grain.",
+     "definitionFit": "He eats meat, so a plant food such as grain would not suit him."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "aver"
+    }
    }
   },
   {
