@@ -64,7 +64,7 @@ for (module, fn), roots in MAPS.items():
     plain = code_reach.reach(module, set(roots), opaque=code_reach.TRANSPORT)
     check(f"{module}.{fn}: without the opaque it would be keyed on the JSON", ("style_profile", "bands") in plain)
 check("a map not listed is still keyed on the JSON",
-      JSON in {p.name for p in row_cache.keyed_inputs("showcase", {"_file_facts", "_file_facts_deps"})[0]})
+      JSON in {p.name for p in row_cache.keyed_inputs("fetch_puzzle", {"read_puzzle_view"})[0]})
 
 # 3. An edit to a Times band, then to a band that names no series.
 tmp = Path(tempfile.mkdtemp())

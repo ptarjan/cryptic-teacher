@@ -1308,6 +1308,7 @@ pool_replan() {
     # without (prereset_plan.best_effort); the next re-plan resumes off the
     # stored rows rather than starting again.
     export CT_DEADLINE=$(( t0 / 1000000 + POOL_PLAN_SECS * 7 / 10 ))
+    export CT_ROW_TIMES=1  # each row cache says how many rows it held and made (tools/row_cache.py)
     # The kill below is only looked at between this shell's loop turns, and a
     # turn can sit in pool_reap for minutes (a commit is a validation per
     # puzzle, serial, with swap full): 11-04 14:39 a re-plan "up to 600s" took

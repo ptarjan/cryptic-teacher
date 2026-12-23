@@ -93,15 +93,15 @@ def mark_counts(puz):
     return out
 
 
-def file_facts(puz):
-    """facts() as the file alone states them; with_meta() adds the index's."""
+def printed_facts(puz):
+    """The facts the puzzle's print states, off its raw file or its view alike: no
+    annotation is read, nor the series registry."""
     ents = puz["entries"]
     cont = puzzle_tags.continuations(ents)
     tags = puzzle_tags.tags(puz)
     day = series_meta.puzzle_day(puz)
-    series = series_meta.of(puz) or "cryptic"
     return {
-        "id": puz["id"], "series": series, "number": puz["number"],
+        "id": puz["id"], "number": puz["number"],
         "day": day.toordinal() if day else None,
         # A book puzzle's year is the book's, not the day the paper printed it.
         "dated": "date" in puz,
@@ -109,10 +109,14 @@ def file_facts(puz):
                        and not e["clue"].get("missing")),
         "longest": longest_answer(puz),
         "tags": [k for k in puzzle_tags.TAGS if k in tags],
-        "difficulty": None,
-        "joy": None,
-        "annotated": False,
-        "marks": mark_counts(puz),
+    }
+
+
+def series_facts(puz):
+    """The facts the puzzle's series states, off `puz` or its printed_facts()."""
+    series = series_meta.of(puz) or "cryptic"
+    return {
+        "series": series,
         # A round issue number means something only where the number counts
         # issues: not a date (the Canberra Times), not our own day count
         # (Metro, numberIsDayCount), not a book's volume * 1000 + position.
@@ -120,6 +124,11 @@ def file_facts(puz):
                         or "numberIsDayCount" in series_meta.meta(series)
                         or series_meta.number_date(series, puz["number"])),
     }
+
+
+def file_facts(puz):
+    """facts() as the file alone states them; with_meta() adds the index's."""
+    return {**printed_facts(puz), **series_facts(puz), "marks": mark_counts(puz)}
 
 
 @functools.cache
@@ -289,28 +298,12 @@ def wanted(all_facts):
             for f, _ in cards if not f["annotated"]]
 
 
-def _file_facts(path):
-    from fetch_puzzle import read_puzzle_view
-    return file_facts(read_puzzle_view(path))
-
-
-def _file_facts_deps(path, row):
-    """What file_facts() read besides the file (tools/row_cache.py): whether
-    a blog found a nina in the puzzle."""
-    return row["id"] in puzzle_tags.blogged_ninas()
-
-
 def corpus_facts(index):
-    """facts() for every listed puzzle with all its answers (the index's
-    hasSolutions), which build_seo_pages gathers as it renders their pages.
-    Each file's part is reused while the file, the code and the book registry
-    it was read under stand (tools/row_cache.py)."""
-    import hashlib
-
-    import row_cache
+    """facts() but its "marks" (which no section reads) for every listed puzzle with all its
+    answers (the index's hasSolutions), which build_seo_pages gathers as it renders their
+    pages. The part each file states is a stored row (tools/plan_rows.py)."""
+    import plan_rows
     from puzzle_paths import puzzle_files
     meta = {p["id"]: p for p in index["puzzles"] if p.get("hasSolutions")}
-    paths = [p for p in puzzle_files() if p.stem in meta]
-    salt = hashlib.sha1(series_meta.BOOKS_FILE.read_bytes()).hexdigest()[:16]
-    parts = row_cache.cached_map("showcase", _file_facts, paths, salt=salt, deps=_file_facts_deps)
-    return [with_meta(f, meta[f["id"]]) for f in parts if f["id"] in meta]
+    found = (r["facts"] for r in plan_rows.rows([p for p in puzzle_files() if p.stem in meta]))
+    return [with_meta({**f, **series_facts(f)}, meta[f["id"]]) for f in found if f["id"] in meta]

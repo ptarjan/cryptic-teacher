@@ -27,7 +27,7 @@ import blog_store
 import indicator_keys
 import puzzle_schema
 from annotation import OP_TYPE, _walk, definition_indicator_type
-from fetch_puzzle import puzzle_files, read_puzzle_file
+from fetch_puzzle import puzzle_files
 from indicator_keys import clue_pairs
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -38,10 +38,6 @@ def entry_pairs(lex, indicators):
     """The (type, key) pairs one clue's indicators give: the pairs the
     /indicators/ page links it under (indicator_keys.clue_pairs)."""
     return set(clue_pairs(lex, indicators))
-
-
-#: The lexicon _file_pairs() reads, set by linked_pairs() before its workers fork.
-_LEX = {}
 
 
 def stored_indicators(ann):
@@ -59,33 +55,24 @@ def stored_indicators(ann):
                for d in ann.get("definitions") or [] for i in d.get("indicators") or []])
 
 
-def _file_pairs(path):
-    """The (type, key) pairs one puzzle file's annotations link under _LEX.
-    The raw file, not read_puzzle_view(): the view evaluates every tree, and
-    its code reach (the whole wordplay engine) changes most days, which made
-    each re-plan after a code change read the corpus cold, past the burn's
-    POOL_PLAN_SECS. This reach is the tree walk alone."""
-    out = set()
-    for _, _, ann in puzzle_schema.annotations(read_puzzle_file(path)):
-        out |= entry_pairs(_LEX, stored_indicators(ann))
-    return out
+def phrases(puz):
+    """The indicators a puzzle's annotations name, off its raw file: sorted (type, the phrase's
+    words, space-joined) pairs. No lexicon is read, so a row holding them stands when it changes."""
+    return sorted({(i["for"], indicator_keys.indicator_key(i["text"]))
+                   for _, _, ann in puzzle_schema.annotations(puz)
+                   for i in stored_indicators(ann) if i["for"]})
 
 
 def linked_pairs(lex, skip=frozenset()):
-    """Every (type, key) pair one of our annotations already links, reading
+    """Every (type, key) pair one of our annotations already links, over
     each puzzle file not in `skip` (the queue: nothing there is annotated).
-    Each file's pairs are reused while the file, the code and the lexicon
-    stand (tools/row_cache.py)."""
-    import row_cache
-    global _LEX
-    _LEX = lex
-    salt = hashlib.sha1(json.dumps(lex, sort_keys=True).encode()).hexdigest()[:16]
-    try:
-        rows = row_cache.cached_map("indicator_cover", _file_pairs,
-                                    [p for p in puzzle_files() if p.stem not in skip], salt=salt)
-    finally:
-        _LEX = {}
-    return set().union(*rows)
+    Each file's phrases are a stored row (tools/plan_rows.py); which key of
+    `lex` a phrase stands for is looked up here, once a phrase."""
+    import plan_rows
+    found = set()
+    for row in plan_rows.rows([p for p in puzzle_files() if p.stem not in skip]):
+        found.update(map(tuple, row["indicators"]))
+    return entry_pairs(lex, [{"for": t, "text": phrase} for t, phrase in found])
 
 
 #: blog_pairs' scan of every post, which takes seconds the burn pays each wave;

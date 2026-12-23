@@ -892,6 +892,10 @@ times as long. So:
   named by the run (`tools/row_share.py`). An index row's making writes
   the puzzle's shim: a share carries the shims that changed, and a shim
   that did not is not written again (`fetch_puzzle.index_row`).
+  The burn's re-plan has minutes and shares them, so its rows
+  (`tools/plan_rows.py`: the showcase's facts and the indicator cover's
+  phrases, one read a file) are off the raw file and keyed on no view and
+  no data file: a lexicon is looked up after the rows are read.
 - **The puzzle pages are reused, not re-rendered.** pages.yml restores
   last build's `puzzles/<id>/index.html` files and `tools/page_cache.py`'s
   store. A page is rendered again only when its own inputs moved (its

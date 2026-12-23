@@ -322,9 +322,11 @@ DERIVED = {"build_abbreviations.table": lambda: __import__("build_abbreviations"
 #: never what a row does with it: an edit to stamp(), which says when to read them again, made all ~111k rows again (418 s).
 #: shim_record.md5, sidecar_blob and answer_rows are asked by the deps alone, which hold their answers: code that gives
 #: another answer has the row made again, and code that gives the same one has not moved it.
+#: puzzle_tags.blogged_ninas reads one table of every puzzle's ninas: plan_row_deps says whether the row's own is in it.
 VERDICTS = {("fetch_puzzle", "index_row"): ("shape_queue.verdict", "row_cache.verdict_code", "solver_pick.load",
                                             "shape_queue._listed_by_puzzle", "shim_record.md5",
-                                            "fetch_puzzle.sidecar_blob", "fetch_puzzle.answer_rows")}
+                                            "fetch_puzzle.sidecar_blob", "fetch_puzzle.answer_rows"),
+            ("plan_rows", "plan_row"): ("puzzle_tags.blogged_ninas",)}
 
 
 #: Maps whose rows carry style_profile.series_hash(id) in their deps, so style_profile.bands
