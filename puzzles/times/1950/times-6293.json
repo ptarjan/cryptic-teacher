@@ -50,7 +50,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -117,10 +118,32 @@
     "enumeration": "5"
    },
    "solution": "WANED",
-   "annotationWithheld": {
-    "why": "Dan we got less (5): WANED is DAN WE rearranged, defined by 'got less', but no word of the clue signals the anagram",
-    "clue": "Dan we got less",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "got less",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Dan we",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker complains to Dan about receiving a smaller share.",
+     "walkthrough": "'We got' reads as one phrase, but the clue divides between those two words.",
+     "definitionFit": "What grew smaller, as the moon does after it is full, got less."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "got"
+    }
    }
   },
   {
@@ -763,9 +786,50 @@
     "enumeration": "7"
    },
    "solution": "SETTETH",
-   "annotationWithheld": {
-    "why": "These are confused about an abstainer (7): SE(TT)ETH from THESE rearranged around TT, but no word of the clue defines SETTETH",
-    "clue": "These are confused about an abstainer"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 19,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "are confused",
+         "at": 6,
+         "note": "things that are confused are mixed up, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "These",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "an abstainer",
+       "at": 25,
+       "gives": "TT",
+       "note": "TT is the abbreviation for teetotal or teetotaller, someone who drinks no alcohol"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people cannot make up their minds about a man who does not drink.",
+     "walkthrough": "'Confused about' reads as one phrase, but the two words do separate jobs. Nothing in the clue defines the answer, an old biblical form of 'sets'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -34,10 +35,32 @@
     "enumeration": "6"
    },
    "solution": "AUSTER",
-   "annotationWithheld": {
-    "why": "As true as a wind (6): AUSTER is an anagram of 'As true', but no word signals the anagram; only 'wind' could, and it is also needed as the definition, so one word does two jobs",
-    "clue": "As true as a wind",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a wind",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "As true",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is compared with a wind for its honesty or steadiness.",
+     "walkthrough": "The clue mimics a proverbial comparison. The answer is the Latin name of a wind, used by English poets.",
+     "definitionFit": "It is the poets' name for the one that blows from the south."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "true"
+    }
    }
   },
   {
@@ -1061,9 +1084,32 @@
     "enumeration": "5"
    },
    "solution": "HIRER",
-   "annotationWithheld": {
-    "why": "Ingredient of Yorkshire relish (5): HIRER is hidden in 'YorksHIRE Relish' with 'Ingredient of' signalling it, but no clue word defines HIRER",
-    "clue": "Ingredient of Yorkshire relish"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Ingredient of",
+       "at": 0,
+       "note": "an ingredient is a part contained in the whole, so a run of letters is taken from inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Yorkshire relish",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks what goes into a bottled sauce from the north of England.",
+     "walkthrough": "Yorkshire Relish was a popular bottled sauce made in Leeds. Nothing in the clue defines the answer, a person who rents or employs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ingredient"
+    }
    }
   },
   {
