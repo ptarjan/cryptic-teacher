@@ -28,4 +28,4 @@ def due(row):
                and not v.get("refused") and not v.get("skip") for v in row.get("verdicts") or ())
 
 
-REASON = Reason(TEXT, rank=2, unfiled_first=True, newest_landed=True, kept=True, corrects=True, due=due)
+REASON = Reason(TEXT, rank=1, unfiled_first=True, newest_landed=True, blanket=True, kept=True, due=due)
