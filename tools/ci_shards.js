@@ -247,6 +247,12 @@ const INDEX_COST = 40;
 // one that fetches it (tools/arm_chrome.sh). They read the index, and are the longest that do: they start first there.
 const CHROME = new Set(["tests/test_offline_library.js", "tests/test_phone_scroll.js"]);
 
+// The fast tier's shards: fast-tests.yml's, and the last is run by tests.yml's `tests-passed`, once it has built the early
+// index and before the others' verdicts are in, on a runner that did nothing meanwhile. Its scripts start some 24 s after
+// the others', in which a shard does this many script seconds.
+const VERDICT_LATE = 240;
+const fast = (files, count) => shards(deal(files), count, [...Array(count - 1).fill(0), VERDICT_LATE]);
+
 // The two parts of tests.yml's shards. The late one is dealt first, since those scripts wait for the
 // index and end last; the early ones then level the shards.
 function parts(files, count) {
@@ -260,7 +266,7 @@ function parts(files, count) {
   return { late, early: shards(deal(files.filter((f) => !set.has(f) && !CHROME.has(f))), count, load) };
 }
 
-module.exports = { deal, shards, parts, lateSet, SLICED, LATE_SHARDS, CHROME };
+module.exports = { deal, shards, fast, parts, lateSet, SLICED, LATE_SHARDS, CHROME };
 
 if (require.main === module) {
   const [index, count] = [Number(process.argv[2]), Number(process.argv[3])];
@@ -275,9 +281,9 @@ if (require.main === module) {
     console.error("ci_shards: no test files on stdin: the globs matched nothing");
     process.exit(2);
   }
-  // `early` or `late` as a third argument: only the scripts off, or on, tests/needs_index.txt.
+  // `early` or `late` as a third argument: only the scripts off, or on, tests/needs_index.txt. `fast`: the fast tier's deal.
   const part = process.argv[4];
-  if (part && part !== "early" && part !== "late") { console.error("ci_shards: the part is early or late"); process.exit(2); }
-  const mine = (part ? parts(files, count)[part] : shards(deal(files), count))[index];
+  if (part && !["early", "late", "fast"].includes(part)) { console.error("ci_shards: the part is early, late or fast"); process.exit(2); }
+  const mine = (part === "fast" ? fast(files, count) : part ? parts(files, count)[part] : shards(deal(files), count))[index];
   if (mine.length) console.log(mine.join("\n"));
 }

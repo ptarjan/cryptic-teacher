@@ -193,21 +193,45 @@ class Wiring(unittest.TestCase):
         self.assertEqual(verdict(jobs("failure") + jobs(attempt=2)[-1:]), (0, 1))
         self.assertEqual(verdict(jobs() + jobs("failure", attempt=2)[-1:]), (1, 1))
 
-    def test_the_fast_verdict_job_is_the_last_shard_and_counts_the_others(self):
-        # It runs its own share of the scripts, so the shard it names must be the one the matrix leaves out.
+    def test_the_verdict_jobs_run_the_last_two_fast_shards(self):
+        # Each runs a share of the scripts, so the shards they name must be the two the matrix leaves out.
         import yaml
         jobs = yaml.safe_load((ROOT / ".github/workflows/fast-tests.yml").read_text(encoding="utf-8"))["jobs"]
         self.assertEqual(set(jobs), {"fast", "fast-passed"})
         others = jobs["fast"]["strategy"]["matrix"]["shard"]
         self.assertEqual(others, list(range(len(others))))
-        self.assertEqual(jobs["fast-passed"]["env"], {"SHARD": len(others), "SHARDS": len(others) + 1})
-        self.assertEqual(jobs["fast"]["env"]["SHARDS"], len(others) + 1)
+        count = len(others) + 2
+        self.assertEqual(jobs["fast-passed"]["env"], {"SHARD": count - 2, "SHARDS": count})
+        self.assertEqual(jobs["fast"]["env"]["SHARDS"], count)
+        both = yaml.safe_load((ROOT / ".github/workflows/tests.yml").read_text(encoding="utf-8"))
+        full = both["jobs"]["tests-passed"]
+        self.assertEqual(full["env"], {"SHARD": count - 1, "SHARDS": count})
         self.assertEqual(self.verdict_step("fast-tests.yml")["env"]["JOBS"], len(others))
         # What makes the tree and runs the scripts is the same in both, and nothing lets a red script by.
         named = lambda job: {s.get("name"): s for s in jobs[job]["steps"]}
         for step in ("Check out all but the puzzles", "Run this shard's scripts side by side"):
             self.assertEqual(named("fast")[step], named("fast-passed")[step])
             self.assertNotIn("continue-on-error", named("fast")[step])
+        # tests.yml's: the same steps, on a tree cleared of the index, run and red whatever went before.
+        names = [s.get("name") for s in full["steps"]]
+        steps = dict(zip(names, full["steps"]))
+        order = ["Build the index the other jobs take", "Clear the index and its puzzles away", "Have the puzzles the scripts name",
+                 "Run this shard's scripts side by side", "Wait for the other jobs and report what they concluded"]
+        self.assertEqual(sorted(order, key=names.index), order)
+        for step in order[2:4]:
+            self.assertEqual(steps[step]["run"], named("fast")[step]["run"])
+        for step in order[1:4]:
+            self.assertEqual(steps[step]["if"], "always()")
+            self.assertNotIn("continue-on-error", steps[step])
+        # The last shard is tests.yml's only where that runs too: the two start on the same events and paths, and a run
+        # started by hand is dealt among its own jobs.
+        ask = named("fast")["Run this shard's scripts side by side"]["env"]
+        self.assertEqual(ask["ALONE"], "${{ github.event_name == 'workflow_dispatch' }}")
+        self.assertEqual(steps["Run this shard's scripts side by side"]["env"], {"PROBE": "false", "ALONE": "false"})
+        on = lambda text: text.get("on", text.get(True))   # YAML 1.1 reads the key as a boolean
+        mine = on(yaml.safe_load((ROOT / ".github/workflows/fast-tests.yml").read_text(encoding="utf-8")))
+        self.assertEqual(set(mine), {"push", "pull_request", "workflow_dispatch"})
+        self.assertEqual((mine["push"], mine["pull_request"]), (on(both)["push"], on(both)["pull_request"]))
 
     def test_a_verdict_job_reports_on_every_run(self):
         # The red-CI alarm is cleared by the job that went red succeeding: one skipped on a green run

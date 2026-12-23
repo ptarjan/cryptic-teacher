@@ -64,7 +64,10 @@ jobs:
   # A script that reads the corpus fails here for want of it, which is what
   # keeps the manifest honest. Each runner runs its scripts side by side
   # (tools/run_scripts.py), and the scripts are spread over these jobs as the
-  # corpus tier's are (tools/ci_shards.js). The verdict is `fast-passed`, which is the last of the shards.
+  # corpus tier's are (tools/ci_shards.js). The verdict on these is `fast-passed`, which runs a shard too. The last shard is
+  # run by tests.yml's `tests-passed`, which every push and pull request starts beside this one and whose runner is idle once
+  # it has built the early index: a red script there is red there. A run started by hand has no such other: its own
+  # shards run the whole list (ALONE).
   fast:
     name: ${{ format('fast {0}', matrix.shard) }}
     # An Arm runner takes about half the time an x64 one does (tests.yml says why). No script of this tier drives a browser.
@@ -72,11 +75,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3]   # tests.yml says why no more
+        shard: [0, 1, 2]   # tests.yml says why no more
     timeout-minutes: 15
     env:
       SHARD: ${{ matrix.shard }}
-      SHARDS: &shards 5   # these and fast-passed
+      SHARDS: &shards 5   # these, fast-passed and tests.yml's tests-passed
     defaults: &offline
       run:
         shell: bash .github/offline.sh {0}
@@ -176,6 +179,7 @@ jobs:
         name: Run this shard's scripts side by side
         env:
           PROBE: ${{ inputs.tier_probe }}
+          ALONE: ${{ github.event_name == 'workflow_dispatch' }}
         run: |
           bash tools/cache_bg.sh wait restore facts
           touch "$RUNNER_TEMP/restored"
@@ -193,7 +197,9 @@ jobs:
           else
             grep -v '^#' tests/fast_tier.txt | grep . > "$RUNNER_TEMP/list"
           fi
-          node tools/ci_shards.js "$SHARD" "$SHARDS" < "$RUNNER_TEMP/list" > "$RUNNER_TEMP/mine"
+          part=fast
+          if [ "$ALONE" = true ]; then part=""; SHARDS=$((SHARDS - 1)); fi   # tests.yml, which has the last one, runs too otherwise
+          node tools/ci_shards.js "$SHARD" "$SHARDS" $part < "$RUNNER_TEMP/list" > "$RUNNER_TEMP/mine"
           # A manifest shorter than the shard count leaves some shards nothing
           # to run (the splitter prints an empty line for such a shard, so the test is for
           # a script, not for a non-empty file); that is said, not passed over in silence.
@@ -238,7 +244,7 @@ jobs:
           path: ${{ runner.temp }}/passed-${{ matrix.shard }}
           retention-days: 1
 
-  # The one check that means the fast tier is green. It runs the last shard's scripts itself, on a runner it has from
+  # The one check that means this workflow is green. It runs a shard's scripts itself, on a runner it has from
   # the start, and then asks for the others' conclusions: a job that needed them was created when the last had ended
   # and then waited for a runner, 10 s of every verdict.
   fast-passed:
@@ -250,7 +256,7 @@ jobs:
       contents: read
     timeout-minutes: 20
     env:
-      SHARD: 4
+      SHARD: 3
       SHARDS: *shards
     defaults: *offline
     steps:
@@ -267,8 +273,8 @@ jobs:
       - uses: actions/upload-artifact@v6
         if: ${{ inputs.tier_probe }}
         with:
-          name: tier-probe-4
-          path: ${{ runner.temp }}/passed-4
+          name: tier-probe-3
+          path: ${{ runner.temp }}/passed-3
           retention-days: 1
       # The script is tests-passed's in tests.yml (tests/test_ci_scope.py runs both). One of this job's own that failed
       # has made it red already.
@@ -278,7 +284,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           ME: fast-passed
-          JOBS: 4   # all but this one, a matrix's each (tests/test_ci_scope.py counts them)
+          JOBS: 3   # all but this one, a matrix's each (tests/test_ci_scope.py counts them)
         run: |
           # "<status> <conclusion> <name>" of each job, its newest attempt. GitHub not answering is asked again.
           ask() {

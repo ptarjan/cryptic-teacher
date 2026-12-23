@@ -5,7 +5,8 @@
 #   smoke       tools/smoke_test.js, but for its checks of the built pages, a third of the puzzles on each of three runners
 #   pages       builds the site's pages, then those checks and tests/test_og_tags.js
 #   test        every other script, six at a time on each runner
-#   tests-passed  the one verdict, reported on every run: the red-CI alarm keys on it
+#   tests-passed  the one verdict, reported on every run: the red-CI alarm keys on it. While it waits for the others it
+#                 builds the early index, then runs the fast tier's last shard (fast-tests.yml has the other shards)
 #
 # No job needs another's output: tests-passed builds the index the others read (tools/light_index.py), a smoke job does
 # when it cannot, and the shards and pages take the one that comes in time, and build their
@@ -527,7 +528,7 @@ jobs:
       fail-fast: false   # a red shard must not hide a second one
       matrix:
         # GitHub runs 20 jobs at once, over all of the account's repos (a Free account's limit). A code push asks for
-        # these, this suite's other six and the fast tier's five: 17. Three more are often taken for longer than a suite
+        # these, this suite's other six and the fast tier's four: 16. Three more are often taken for longer than a suite
         # lasts, by scheduled fetches and an earlier push's deploy, and with 18 here one or two jobs waited about a
         # minute, and the verdict with them (three of the four pushes from 0c89da9b84c on, 22 Dec).
         shard: [0, 1, 2, 3, 4, 5]
@@ -679,6 +680,8 @@ jobs:
     runs-on: ubuntu-24.04-arm   # not ubuntu-slim: that one queued a minute (22 Dec)
     # First it builds the index the other jobs wait for, without the puzzle files (tools/light_index.py): it is there
     # when their full checkouts are. Any of that failing is a warning, not a red run: they build their own.
+    # Then the fast tier's last shard (tools/ci_shards.js, `fast`), in a checkout made again as fast-tests.yml's is, for a
+    # runner fewer. Those scripts being red makes this job red whatever the others say.
     # Then the verdict. It counts every job of the run (JOBS), not only this one: a job that needs them all is created
     # when the last has ended and then waits for a runner, 8 to 11 s of every verdict. So it has its runner from the
     # start and asks GitHub for the others' conclusions until all are in.
@@ -687,10 +690,24 @@ jobs:
       actions: read
       contents: read
     timeout-minutes: 50   # past the longest any other job may take
+    env:
+      SHARD: 4    # of the fast tier's; both as in fast-tests.yml (tests/test_ci_scope.py)
+      SHARDS: 5
     defaults:
       run:
         shell: bash .github/offline.sh {0}
     steps:
+      # The packages are for the fast tier's scripts, and the index is what others wait for: this gives way to all of it.
+      - name: Start installing the packages
+        shell: bash
+        env:
+          PACKAGES: &fast-packages numpy pillow pypdf opencv-python-headless setproctitle pyyaml ruff
+        run: |
+          py=$(ls -d /opt/hostedtoolcache/Python/3.12.*/*64 2>/dev/null | sort -V | tail -n 1)
+          [ -n "$py" ] || exit 0
+          log="$RUNNER_TEMP/early-pip.log"; : > "$log"
+          nohup nice -n 19 bash -c '"$0" -m pip install --disable-pip-version-check -q $PACKAGES; touch "$1.done"' \
+            "$py/bin/python3" "$log" > "$log" 2>&1 < /dev/null &
       # What git holds of an earlier push, but for the contents of puzzles/: 50 MB, there in a second, where
       # asking GitHub for all of it took 9. These two steps are fast-tests.yml's, which saves the store.
       - name: Restore the light git store
@@ -748,6 +765,13 @@ jobs:
           restore() { CB_KEY="$2-$SHA" CB_RESTORE_KEYS="$2-" CB_PATH="$3" bash tools/cache_bg.sh bg restore "$1"; }
           restore rows row-cache $'.git/ct-rows.sqlite*\n~/.cache/cryptic-teacher/code_reach'
           restore sidecars sidecar-hashes '~/.cache/cryptic-teacher/sidecar-hashes.json'
+          # The fast scripts' own (fast-tests.yml), put in place when the index is built: it restores one of the folders too.
+          CB_PATH=$'~/.cache/cryptic-teacher/code_reach\n~/.cache/cryptic-teacher/solved' bash tools/bg_job.sh start restore-facts bash -c '
+            until [ -e "$RUNNER_TEMP/index-over" ]; do sleep 0.2; done
+            for s in "f$SHARD-" ""; do
+              CB_KEY="test-facts-$s$SHA" CB_RESTORE_KEYS="test-facts-$s" bash tools/cache_bg.sh run restore "facts$s" ||
+                echo "::warning title=Cache restore failed::facts$s: carrying on without"
+            done'
           CB_KEY="$LIGHT" CB_PATH='~/light-index.tar' bash tools/bg_job.sh start light-index \
             bash -c 'until [ -e ~/light-index.tar ]; do sleep 0.1; done; bash tools/cache_bg.sh run save light'
           mkdir -p "$RUNNER_TEMP/ask"
@@ -780,6 +804,86 @@ jobs:
         with:
           path: ~/.cache/cryptic-teacher/sidecar-hashes.json
           key: sidecar-hashes-${{ steps.light-index.outputs.sidecars }}
+      # The tree as a fast shard's checkout leaves it: no index, no row store, none of the puzzles that were fetched. The
+      # early index is a file in the home folder, whose save goes on.
+      - name: Clear the index and its puzzles away
+        if: always()
+        shell: bash
+        run: |
+          rm -rf puzzles .git/ct-rows.sqlite*
+          git clean -ffdxq
+          git reset -q --hard
+          touch "$RUNNER_TEMP/index-over"
+          [ -z "$(git status --porcelain)" ] || { git status --short | head; echo "::error::the tree is not as it was checked out"; exit 1; }
+      - name: Have the puzzles the scripts name
+        if: always()
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "${TOKEN:-}" | base64 -w0)"
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.extraheader GIT_CONFIG_VALUE_0
+          grep '^/' tests/light_puzzles.txt | git sparse-checkout add --stdin
+          echo "$(find puzzles -type f | wc -l) puzzle file(s) here"
+      - uses: ./.github/actions/setup
+        if: always()
+        with:
+          node-version: "24"
+          pip: *fast-packages
+      - name: Run this shard's scripts side by side
+        if: always()
+        env:
+          PROBE: "false"
+          ALONE: "false"
+        run: |
+          bash tools/cache_bg.sh wait restore facts
+          touch "$RUNNER_TEMP/restored"
+          export CT_SOLVED="$HOME/.cache/cryptic-teacher/solved"
+          python3 tools/code_facts.py warm   # once, and not in each of the scripts that ask
+          if [ "$PROBE" = true ]; then
+            # Everything the globs match but the two page readers, which need the pages.
+            all=()
+            for t in tests/test_*.sh tests/test_*.js tests/test_*.py tools/*_test.sh tools/*_test.js; do
+              [ -e "$t" ] || continue
+              case "$t" in tools/smoke_test.js|tests/test_og_tags.js) continue ;; esac
+              all+=("$t")
+            done
+            printf '%s\n' "${all[@]}" > "$RUNNER_TEMP/list"
+          else
+            grep -v '^#' tests/fast_tier.txt | grep . > "$RUNNER_TEMP/list"
+          fi
+          part=fast
+          if [ "$ALONE" = true ]; then part=""; SHARDS=$((SHARDS - 1)); fi   # tests.yml, which has the last one, runs too otherwise
+          node tools/ci_shards.js "$SHARD" "$SHARDS" $part < "$RUNNER_TEMP/list" > "$RUNNER_TEMP/mine"
+          # A manifest shorter than the shard count leaves some shards nothing
+          # to run (the splitter prints an empty line for such a shard, so the test is for
+          # a script, not for a non-empty file); that is said, not passed over in silence.
+          if ! grep -q . "$RUNNER_TEMP/mine" && [ "$(grep -c . "$RUNNER_TEMP/list")" -lt "$SHARDS" ]; then
+            echo "tests/fast_tier.txt lists fewer scripts than there are fast shards: shard $SHARD has none"
+            exit 0
+          fi
+          # Six at a time on four cores: the longest wait on clocks and processes for half their time.
+          if [ "$PROBE" = true ]; then
+            python3 tools/run_scripts.py --jobs 8 --probe "$RUNNER_TEMP/passed-$SHARD" < "$RUNNER_TEMP/mine"
+          else
+            python3 tools/run_scripts.py --jobs 8 < "$RUNNER_TEMP/mine"
+          fi
+      - name: Say what this shard has to save
+        id: made
+        if: ${{ always() && github.event_name == 'push' && github.ref == 'refs/heads/master' }}
+        run: |
+          python3 tools/code_facts.py asked
+          [ -z "$(find ~/.cache/cryptic-teacher/code_reach ~/.cache/cryptic-teacher/solved -type f -newer "$RUNNER_TEMP/restored" 2>/dev/null)" ] ||
+            echo "facts=true" >> "$GITHUB_OUTPUT"
+      - name: Save what the scripts asked of the code, and the grids they solved
+        if: ${{ always() && steps.made.outputs.facts == 'true' }}
+        uses: actions/cache/save@v5
+        with:
+          path: |
+            ~/.cache/cryptic-teacher/code_reach
+            ~/.cache/cryptic-teacher/solved
+          key: test-facts-f${{ env.SHARD }}-${{ github.sha }}
       - name: Wait for the other jobs and report what they concluded
         if: always()
         shell: bash

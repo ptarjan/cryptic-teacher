@@ -30,7 +30,7 @@
 "use strict";
 const fs = require("fs");
 const path = require("path");
-const { deal, shards, parts, lateSet, SLICED, LATE_SHARDS, CHROME } = require("../tools/ci_shards.js");
+const { deal, shards, fast, parts, lateSet, SLICED, LATE_SHARDS, CHROME } = require("../tools/ci_shards.js");
 const ROOT = path.join(__dirname, "..");
 const WORKFLOWS = path.join(ROOT, ".github/workflows");
 
@@ -184,12 +184,16 @@ fastTier.forEach((f) => {
   assert(!fastSeen.has(f), `tests/fast_tier.txt lists ${f} twice`);
   fastSeen.add(f);
 });
-// The fast jobs are a matrix and the verdict job (tests/test_ci_scope.py holds the count to both): between them they
-// run every script of the list, each slice of a sliced one, once.
+// The fast jobs are a matrix, its verdict job and tests.yml's (tests/test_ci_scope.py holds each to its shard): between
+// them they run every script of the list, each slice of a sliced one, once. So do a hand-started run's own, one fewer.
 const fastShards = Number((read("fast-tests.yml").match(/^\s*SHARDS: &shards (\d+)/m) || [])[1]);
-const fastWant = deal(fastTier), fastDealt = shards(fastWant, fastShards).flat();
-assert(fastShards > 1 && fastDealt.length === fastWant.length && new Set(fastDealt).size === fastWant.length &&
-  fastWant.every((f) => fastDealt.includes(f)), `the ${fastShards} fast shards run each script of tests/fast_tier.txt once`);
+const fastWant = deal(fastTier), fastDeals = [fast(fastTier, fastShards), shards(fastWant, fastShards - 1)];
+fastDeals.forEach((bins) => {
+  const dealt = bins.flat();
+  assert(fastShards > 2 && bins.every((b) => b.length) && dealt.length === fastWant.length &&
+    new Set(dealt).size === fastWant.length && fastWant.every((f) => dealt.includes(f)),
+    `the ${bins.length} fast shards run each script of tests/fast_tier.txt once`);
+});
 
 /* --- the shards partition what the globs matched --- */
 // Asserting the splitter is only worth anything while the workflow is the thing
