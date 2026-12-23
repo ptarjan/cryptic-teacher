@@ -30,8 +30,10 @@ class PerPaperPlanChild(unittest.TestCase):
                 eq.own_child("x", lambda: 1 / 0)
 
     def test_tree_ticks_counts_children(self):
-        self.assertIsNotNone(plan_fork.tree_ticks(os.getpid()))
-        self.assertGreaterEqual(plan_fork.tree_ticks(os.getpid()), plan_fork.cpu_ticks(os.getpid()))
+        own = plan_fork.cpu_ticks(os.getpid())  # read first: ticks only grow, so one passing between the reads is no failure
+        tree = plan_fork.tree_ticks(os.getpid())
+        self.assertIsNotNone(tree)
+        self.assertGreaterEqual(tree, own)
 
 
 if __name__ == "__main__":
