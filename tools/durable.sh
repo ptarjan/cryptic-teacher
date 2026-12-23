@@ -81,6 +81,11 @@ durable_checkpoint() {  # durable_checkpoint <what>: commit what is filed, push 
     rc=$?
     if [ "$rc" = 3 ]; then
       durable_set_aside "$c"
+    elif [ "$rc" = 4 ]; then
+      # tools/clobber_guard.py refused it, as it would every time: set it aside so later ones still go out.
+      git update-ref "refs/durable/conflicts/$c" "$c"
+      . "$_durable_dir/alert.sh" 2>/dev/null &&
+        alert "durable: \"$(git log -1 --format=%s "$c")\" was refused by tools/clobber_guard.py (it puts files back to an older version); not published, kept as refs/durable/conflicts/$c"
     elif [ "$rc" != 0 ]; then
       echo "durable: push of $(git log -1 --format=%s "$c") failed; it stays committed here and is retried at the next checkpoint"
       durable_push_failed "$c"

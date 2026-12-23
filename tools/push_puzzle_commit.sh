@@ -14,6 +14,9 @@
 # where it is; the next `git rebase origin/master`, run when the tree is quiet,
 # drops it as patch-identical to the one pushed here.
 #
+# Exit 4: the replayed commit would put files back to an older version
+# (tools/clobber_guard.py, which says how to recover); nothing is pushed or batched.
+#
 # Batching: every push starts 9 CI jobs, and the burn pushing each puzzle alone
 # (244 pushes an hour, 10-21) backed Actions up four hours. So pushes from this
 # machine go out at most once per PUSH_BATCH_SECS (600; 300 until 12-03, when
@@ -492,6 +495,11 @@ for attempt in 1 2 3 4 5 6 7 8 9 10; do
     sha=$onto
   else
     sha=$(make_commit "$tree" "$onto" "$commit") || exit 1
+    # What would land, against what it lands on: a commit from a stale tree is refused (exit 4).
+    python3 "$here/clobber_guard.py" "$onto" "$sha" || {
+      rc=$?
+      [ "$rc" = 4 ] || echo "push_puzzle_commit: tools/clobber_guard.py $(how_it_ended "$rc") checking $(git log -1 --format=%s "$commit")" >&2
+      exit "$rc"; }
   fi
   publish "$sha" "$base"; rc=$?
   [ $rc = 0 ] && exit "$final"
