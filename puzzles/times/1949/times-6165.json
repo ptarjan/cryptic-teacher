@@ -61,7 +61,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -77,10 +78,32 @@
     "enumeration": "11"
    },
    "solution": "CALCEOLARIA",
-   "annotationWithheld": {
-    "why": "A real calico flower: 'A real calico' is an exact anagram of the answer and 'flower' is the definition, so no clue word is left to signal the anagram. The scan prints the clue this way. An unsignalled anagram cannot be filed without an indicator.",
-    "clue": "A real calico flower",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flower",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "A real calico",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bloom has been made out of genuine cotton cloth.",
+     "walkthrough": "'Calico flower' suggests a cloth imitation, but the last word stands alone and means a true plant.",
+     "definitionFit": "It is a garden plant with pouched, slipper-shaped blooms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "calico"
+    }
    }
   },
   {
@@ -205,38 +228,28 @@
      {
       "text": "very civic",
       "at": 18,
-      "note": "an adjective phrase standing for the people it describes, those deeply involved in running a town"
+      "note": "an adjective standing for the people it describes, those who serve a town"
      }
     ],
     "wordplay": {
-     "op": "charade",
-     "indicators": [
-      {
-       "text": "of the",
-       "at": 4,
-       "note": "men belonging to something can be named with that thing first, as men of the sea are seamen"
-      }
-     ],
+     "op": "phrase",
+     "reading": "ALDER MEN",
      "parts": [
       {
-       "words": "trees",
-       "at": 11,
-       "gives": "ALDER",
-       "note": "the alder is a tree that grows by water"
-      },
-      {
-       "words": "Men",
+       "words": "Men of the trees",
        "at": 0,
-       "note": "taken as written"
+       "note": "an alder is a waterside tree, so people belonging to such trees could be named after it"
       }
      ]
     },
     "explanation": {
-     "surface": "Foresters turn out to be public-spirited citizens.",
-     "definitionFit": "These were senior members of an English town council, so nobody was more bound up with municipal life."
+     "surface": "Foresters turn out to be full of public spirit.",
+     "walkthrough": "The Men of the Trees was a real tree-planting society founded in the 1920s, which makes the surface natural.",
+     "definitionFit": "They were senior members of a town or city council, so municipal business was their life."
     },
     "features": {
      "aptDefinition": false,
+     "joke": "pun",
      "misdirectedWord": "trees"
     }
    }

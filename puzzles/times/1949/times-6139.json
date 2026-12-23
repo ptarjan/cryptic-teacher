@@ -52,7 +52,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -594,10 +595,31 @@
     "enumeration": "4"
    },
    "solution": "USED",
-   "annotationWithheld": {
-    "why": "Held as 'Second-hand dues' (4), answer USED. 'Second-hand' is the definition and 'dues' the anagram fodder, so no word is left to signal the anagram unless 'Second-hand' does two jobs.",
-    "clue": "Second-hand dues",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Second-hand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "dues",
+       "at": 12,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Subscription fees have already been through another person's hands.",
+     "definitionFit": "Goods that are not new have already had a previous owner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dues"
+    }
    }
   },
   {
@@ -864,9 +886,53 @@
     "enumeration": "7"
    },
    "solution": "ENNOBLE",
-   "annotationWithheld": {
-    "why": "Held as 'The good turn does not agree with him in French' (7), answer ENNOBLE. LE BON ('The good' in French) rearranged gives NOBLE, but 'in French' would then also have to supply EN, and no words in the clue define the answer.",
-    "clue": "The good turn does not agree with him in French"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "does not agree with",
+       "at": 14,
+       "note": "the two parts stand side by side although their genders clash, one feminine and one masculine"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 9,
+         "note": "to turn is to face the other way, so the word is read from its far end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The good",
+         "at": 0,
+         "gives": "BONNE",
+         "note": "bonne is the French for good, in its feminine form"
+        }
+       ]
+      },
+      {
+       "words": "him in French",
+       "at": 34,
+       "gives": "LE",
+       "note": "le is the French for him"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A kindness done to a man does him no good in France.",
+     "walkthrough": "'In French' covers both parts of the clue. The joke is grammatical: a feminine adjective cannot agree with a masculine word. No word defines the answer, which means 'to raise to the peerage'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "agree"
+    }
    }
   },
   {

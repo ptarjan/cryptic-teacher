@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -451,9 +452,33 @@
     "enumeration": "7"
    },
    "solution": "VARLETS",
-   "annotationWithheld": {
-    "why": "'Travels for a change' is pure wordplay (anagram of TRAVELS) with no defining word for VARLETS, and the puzzle has no preamble to define it",
-    "clue": "Travels for a change"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for a change",
+       "at": 8,
+       "note": "a change is wanted, so the letters are put into a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Travels",
+       "at": 0,
+       "note": "this word supplies all seven letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes a trip in order to have a break from routine.",
+     "walkthrough": "No word defines the answer, an old term for rascals or menial servants. 'For a change' looks like the reason for a holiday."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
    }
   },
   {
@@ -559,10 +584,32 @@
     "enumeration": "8"
    },
    "solution": "BORDEAUX",
-   "annotationWithheld": {
-    "why": "'A rude box of wine': anagram of A RUDE BOX with no indicator word; 'rude' would have to be both fodder and indicator",
-    "clue": "A rude box of wine",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wine",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "A rude box",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crudely made crate holds bottles for the cellar.",
+     "walkthrough": "'Rude' looks like a signal to disturb the letters, but it is itself part of them.",
+     "definitionFit": "It is the product of the famous French region of that name, whose reds are called claret in Britain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rude"
+    }
    }
   },
   {
@@ -886,9 +933,54 @@
     "enumeration": "8"
    },
    "solution": "FALSETTO",
-   "annotationWithheld": {
-    "why": "'False to Tito? Don't include me !' is pure wordplay (FALSE + TITO less I) with no defining word for FALSETTO, and the puzzle has no preamble to define it",
-    "clue": "False to Tito? Don't include me !"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 6,
+       "note": "one part is joined on to another, so they stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "False",
+       "at": 0
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Don't include",
+         "at": 15,
+         "note": "something is to be left out of a longer word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tito",
+         "at": 9
+        },
+        {
+         "words": "me",
+         "at": 29,
+         "gives": "I",
+         "note": "the speaker, as a subject, is I"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asked to betray the Yugoslav leader Tito wants no part in it.",
+     "walkthrough": "No word defines the answer, an unnaturally high singing voice. Tito was the ruler of Yugoslavia when the clue appeared."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "False"
+    }
    }
   },
   {
@@ -1219,9 +1311,31 @@
     "enumeration": "10"
    },
    "solution": "MERCANTILE",
-   "annotationWithheld": {
-    "why": "'I enter calm (anag.)' is pure wordplay with no defining word for MERCANTILE, and the puzzle has no preamble to define it",
-    "clue": "I enter calm (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "the printed label is short for anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I enter calm",
+       "at": 0,
+       "note": "these three words supply all ten letters"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Nothing defines the answer, a word meaning 'to do with trade'; the clue is only letters and a label."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
