@@ -373,5 +373,23 @@ out="$(srun "$tmp/trees")"
 check "a batch that origin/master has moved past is not used as it stands" \
   "$(git -C "$st" rev-parse HEAD)" "$(git -C "$tmp/main" rev-parse origin/master)"
 
+# 8. A sparse job that salvages, in a tree made this minute: the tree has no index yet, so every
+#    puzzle reads as deleted, and salvaging that commits (and next time pushes) a "Drop" of each one.
+sed 's/^CT_SALVAGE_PATHS=""$/CT_SALVAGE_PATHS=""; CT_SPARSE=tools/' "$tmp/main/tools/salvagetask.sh" > "$tmp/main/tools/sparsetask.sh"
+chmod +x "$tmp/main/tools/sparsetask.sh"
+mkdir -p "$tmp/main/puzzles/s/2001"
+echo '{"id": "s-1"}' > "$tmp/main/puzzles/s/2001/s-1.json"
+git -C "$tmp/main" add -A
+git -C "$tmp/main" -c user.email=t@t -c user.name=t commit -qm "sparse task"
+git -C "$tmp/main" push -q origin HEAD:master
+export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t
+out="$(ALERT_ENV_FILE=/nonexistent CT_WORKTREE_ROOT="$tmp/trees" bash "$tmp/main/tools/sparsetask.sh" 2>&1)"
+sp="$tmp/trees/sparsetask"
+check "a new sparse salvaging job runs" "$(echo "$out" | grep -c '^RAN IN ')" 1
+check "and drops no puzzle" "$(git -C "$sp" reflog --format=%gs | grep -c 'Drop')" 0
+check "and is on origin/master, clean" \
+  "$(git -C "$sp" rev-parse HEAD) $(git -C "$sp" status --porcelain | wc -l | tr -d ' ')" "$(git -C "$tmp/origin.git" rev-parse master) 0"
+check "and leaves puzzles/ out of the tree" "$([ -e "$sp/puzzles" ] && echo yes || echo no)" no
+
 [ "$fails" = 0 ] && echo "NIGHTLY WORKTREE PASSED" || echo "$fails check(s) failed"
 exit $((fails > 0))

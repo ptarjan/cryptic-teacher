@@ -450,6 +450,15 @@ if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ "${CT_NO_WORKTREE:-0}" != 1 ]; then
     elif [ "$(git -C "$_ct_tree" config --worktree --get core.sparseCheckout 2>/dev/null)" = true ]; then
       git -C "$_ct_tree" sparse-checkout disable >/dev/null 2>&1 || true
     fi
+    # A tree just added with --no-checkout has no index, and git then reads every
+    # file of HEAD as staged for deletion: the salvage below would commit a "Drop"
+    # for each puzzle, and the next run push them. It has nothing to salvage.
+    if [ ! -e "$(git -C "$_ct_tree" rev-parse --path-format=absolute --git-path index)" ]; then
+      git -C "$_ct_tree" reset -q --hard || {
+        echo "WORKTREE: cannot check out $_ct_tree" >&2
+        _ct_tree=""
+      }
+    fi
   fi
 
   if [ -n "$_ct_tree" ]; then
