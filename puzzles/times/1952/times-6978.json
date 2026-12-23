@@ -77,7 +77,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -978,10 +979,32 @@
     "enumeration": "7"
    },
    "solution": "THANAGE",
-   "annotationWithheld": {
-    "why": "'Ah, agent of a thane': anagram of AH AGENT defined by 'of a thane', but the clue as held has no word left to signal the anagram",
-    "clue": "Ah, agent of a thane",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of a thane",
+      "at": 10,
+      "note": "'of' has the sense of belonging to, so this phrase points to a noun for what such a lord holds"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Ah, agent",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone greets the representative of a Scottish lord.",
+     "walkthrough": "A thane was a landholding lord, as Macbeth was of Cawdor. No word signals the anagram, which was normal in The Times of 1952.",
+     "definitionFit": "The noun names the rank, or the land, belonging to such a lord."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
