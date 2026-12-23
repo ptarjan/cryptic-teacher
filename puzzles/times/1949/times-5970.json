@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -356,10 +357,33 @@
     "enumeration": "6"
    },
    "solution": "TITLES",
-   "annotationWithheld": {
-    "why": "Nominally, it's let (6): 'it's let' is the anagram fodder but no clue word signals the anagram, so the parse has no indicator",
-    "clue": "Nominally, it's let",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nominally",
+      "at": 0,
+      "note": "an adverb where the answer is a noun: it points loosely to the names by which things go"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "it's let",
+       "at": 11,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A property is rented out, though only in name.",
+     "walkthrough": "The definition is loose: 'nominally' means 'in name', and the answer is a plural noun for names.",
+     "definitionFit": "Something true nominally is true in name, and these are names given to books, films or nobles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "let"
+    }
    }
   },
   {
@@ -673,9 +697,50 @@
     "enumeration": "8"
    },
    "solution": "CARNIVAL",
-   "annotationWithheld": {
-    "why": "Half a river intertwined with a canal (8): RIV, half of 'river', woven into CANAL gives the answer, but no clue word is left to define it",
-    "clue": "Half a river intertwined with a canal"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "intertwined with",
+       "at": 13,
+       "note": "things intertwined are woven in and out of each other, so the letters mix together"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Half a",
+         "at": 0,
+         "note": "half of something means only part of it is wanted, here the opening three of six letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "river",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "words": "a canal",
+       "at": 30,
+       "gives": "CANAL",
+       "note": "the waterway is used as its own letters, without the article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two waterways, one natural and one man-made, wind around each other.",
+     "walkthrough": "No word defines the answer, as sometimes happened in Times puzzles of the day: every word of the clue is wordplay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "canal"
+    }
    }
   },
   {

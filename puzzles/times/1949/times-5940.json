@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -547,27 +548,22 @@
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "it with",
-       "at": 11,
-       "note": "to say something 'with' a new medium is to express the same words in another form, so the letters are rearranged into a fresh shape"
-      }
-     ],
      "parts": [
       {
        "words": "Regan said",
-       "at": 0
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "Regan, the daughter in King Lear, sends a floral message.",
-     "walkthrough": "The surface echoes the old florists' slogan 'say it with flowers'; 'it with' turns REGANSAID into the blooms. Regan is one of Lear's daughters.",
-     "definitionFit": "Gardenias are fragrant white blooms of an evergreen shrub."
+     "surface": "King Lear's daughter delivers her message by bouquet.",
+     "walkthrough": "'Say it with flowers' was a famous florists' slogan, here given to one of King Lear's cruel daughters.",
+     "definitionFit": "They are shrubs with fragrant white or yellow blooms."
     },
     "features": {
      "aptDefinition": false,
+     "joke": "absurd",
      "misdirectedWord": "Regan"
     }
    }
@@ -585,9 +581,45 @@
     "enumeration": "5"
    },
    "solution": "BRACE",
-   "annotationWithheld": {
-    "why": "'No cereal for the Boat Race (5)': BOAT RACE without OAT gives the letters, but no word in the clue defines a brace",
-    "clue": "No cereal for the Boat Race"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "No",
+       "at": 0,
+       "note": "no means that something is absent, so letters are to be taken away"
+      },
+      {
+       "text": "for",
+       "at": 10,
+       "note": "for points to what goes without, the thing that suffers the loss"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Boat Race",
+       "at": 14,
+       "gives": "BOATRACE",
+       "note": "the event is used as its own letters, without the article"
+      },
+      {
+       "words": "cereal",
+       "at": 3,
+       "gives": "OAT",
+       "note": "an oat is a cereal grain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The rowing crews must go without their breakfast flakes.",
+     "walkthrough": "The Boat Race is the yearly rowing match between Oxford and Cambridge on the Thames. No word defines the answer: the whole clue is wordplay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cereal"
+    }
    }
   },
   {
@@ -968,10 +1000,32 @@
     "enumeration": "7"
    },
    "solution": "ASHANTI",
-   "annotationWithheld": {
-    "why": "'As a hint, it's in the Dark Continent (7)': the letters of 'As a hint' rearrange to ASHANTI, but no word signals the anagram",
-    "clue": "As a hint, it's in the Dark Continent",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's in the Dark Continent",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "As a hint",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A helpful pointer: look for the thing in Africa.",
+     "walkthrough": "'The Dark Continent' is a dated Victorian name for Africa. The region lies in what is now Ghana, called the Gold Coast when the clue appeared.",
+     "definitionFit": "It is a region and former kingdom of West Africa, in modern Ghana."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hint"
+    }
    }
   },
   {
@@ -987,9 +1041,32 @@
     "enumeration": "7"
    },
    "solution": "DEMERIT",
-   "annotationWithheld": {
-    "why": "'It makes me tired (7)': the answer's letters rearrange to ME TIRED, but 'It' is the only candidate definition and does not define DEMERIT",
-    "clue": "It makes me tired"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It makes",
+       "at": 0,
+       "note": "the word sought makes the ones that follow, once its letters are put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "me tired",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone complains that a thing is wearing them out.",
+     "walkthrough": "No word defines the answer: 'it' is the answer itself, and the rest says what its letters can be turned into."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "makes"
+    }
    }
   },
   {
@@ -1102,9 +1179,50 @@
     "enumeration": "5"
    },
    "solution": "NEEDS",
-   "annotationWithheld": {
-    "why": "'Seen, in retrospect, investing a copper (5)': SEEN reversed round D (a copper penny) gives NEEDS, but no word in the clue defines the answer",
-    "clue": "Seen, in retrospect, investing a copper"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "investing",
+       "at": 21,
+       "note": "to invest a place is to besiege or surround it, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "in retrospect",
+         "at": 6,
+         "note": "retrospect is a look backwards, so letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Seen",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "a copper",
+       "at": 31,
+       "gives": "D",
+       "note": "a copper is a penny, and D was the abbreviation for an old penny"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Looking back, someone was noticed putting a small coin into shares.",
+     "walkthrough": "'Investing' sounds financial, but it has its military sense of surrounding. No word defines the answer: the whole clue is wordplay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "investing"
+    }
    }
   },
   {
