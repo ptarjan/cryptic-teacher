@@ -161,6 +161,7 @@ commit("Tidy", {"code/note.py": "nothing like it\n"}, drop=["code/helper.py"])
 r = guard(at, "HEAD")
 check("a plain deletion of a recently added file is red", r.returncode == G.RED and "code/helper.py" in r.stdout,
       r.stdout + r.stderr)
+commit("an ordinary last commit", {"code/note.py": "still nothing like it\n"})      # judged again below
 
 # Too short a history is said, not passed.
 git("push", "-q", "-f", "origin", "HEAD:master")
