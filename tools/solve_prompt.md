@@ -67,6 +67,6 @@ Your final message is one line naming each non-CONFIDENT entry with its grade (e
 
 Never invent wordplay to promote a GUESS: your annotation states it as authoritative. If you cannot pass the check honestly, annotate nothing more, name
 the entries that beat you, and withdraw:
-`python3 tools/annotate_check.py <ID> --withdraw "<why>"`: the file is restored
+`python3 tools/annotate_check.py <ID> --withdraw "<why>" [--grant <kind>]`: the file is restored
 and nothing ships. No git.
 Waiting for the key is fine.

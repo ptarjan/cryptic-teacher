@@ -129,6 +129,35 @@ worker_apply "$id" "$d/nofill" "$d/out" "$d/verdict" "$d/$id.sid" >/dev/null
 check "no fill written: nothing to keep, no error" "$([ -e "$kept" ] && echo kept || echo none)" none
 unset CT_MAIN_CHECKOUT
 
+echo "a withdrawal naming a missing grant has the preamble read again (listener-1149, 12-23)"
+grant_run() {   # reading-made
+  reset
+  echo "41 clues are homophones" >"tools/_withdrawn_$id.txt"
+  echo '{"grants": ["homophone"], "clues": []}' >"tools/_withdrawn_$id.grant"
+  READ=$1
+  worker_withdraw "$id" "41 clues are homophones" >"$d/said"
+  READ=1
+}
+grant_run 1
+check "recorded first, then read, staged and committed" \
+  "$(grep -o 'failed_inputs.py record\|read_preamble.py\|^STAGE\|^COMMIT' "$calls" | tr '\n' ' ')" \
+  "failed_inputs.py record read_preamble.py STAGE COMMIT "
+check "the reader gets the claim and the reason" \
+  "$(grep -c -- "--missing tools/_withdrawn_$id.grant --why 41 clues are homophones $id\$" "$calls")" 1
+check "not said as a withdrawal to triage" "$(grep -c 'withdrew its own work' "$d/said") $(grep -c 'queued again' "$d/said")" "0 1"
+grant_run 0
+check "no new grant: nothing committed, held as any withdrawal" \
+  "$(grep -c '^COMMIT\|^STAGE' "$calls") $(grep -c 'withdrew its own work' "$d/said")" "0 1"
+check "the claim is consumed" "$([ -e "tools/_withdrawn_$id.grant" ] && echo kept || echo gone)" gone
+command python3 tools/annotate_check.py genius-268 --withdraw "puns" --grant homophone --clues 7-down,across >/dev/null 2>&1
+check "the CLI keeps the claim beside the reason" \
+  "$(cat tools/_withdrawn_genius-268.grant) / $(cat tools/_withdrawn_genius-268.txt)" \
+  '{"grants": ["homophone"], "clues": ["7-down", "across"]} / puns'
+rm -f tools/_withdrawn_genius-268.txt tools/_withdrawn_genius-268.grant
+command python3 tools/annotate_check.py genius-268 --withdraw "puns" --grant pun >/dev/null 2>&1
+check "an unknown grant is refused and nothing is withdrawn" \
+  "$? $([ -e tools/_withdrawn_genius-268.txt ] && echo withdrawn || echo not)" "2 not"
+
 echo "a clues-only solve withdrawn over its unread preamble keeps its fill (book-4025, 12-06)"
 unread_run() {   # why
   reset

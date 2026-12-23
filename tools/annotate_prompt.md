@@ -430,7 +430,10 @@ Working here:
 - Withdraw only a puzzle that cannot be annotated as a whole: more than half its clues
   withheld, or a device (misplaced clues, letters added to every clue) the puzzle file
   does not describe. Run the check with `--withdraw "<why>"` and stop: the puzzle file is
-  put back and nothing you wrote ships. Never use git. One unsound clue is never a reason
+  put back and nothing you wrote ships. Never use git. When what stops you is a rule the
+  preamble lifts and `preambleGrants` does not (every clue a homophone with no indicator), add
+  `--grant homophone` (the grant's name; repeat for more) and `--clues 7-down,across` if not
+  all: the preamble is then read again, and the puzzle queued again if it grants it. One unsound clue is never a reason
   to withdraw: a word doing two jobs (cryptic-29757 10-across, 'across the channel' as both
   container indicator and FRANCE) is `{"withheld": "<why>"}` for that clue, and the rest ships.
   When the preamble makes one word of each clue redundant (Genius), file it as `removedWord`

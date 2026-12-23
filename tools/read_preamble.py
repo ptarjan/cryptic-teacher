@@ -12,10 +12,21 @@ is never the one that says what they may leave out. A puzzle held as its clues a
 a grant names clues by number and its record has none, so it is read once its solve has given the grid
 (tools/puzzle_worker.sh worker_file_unread). Exits 1 when a reading could not be had; the
 puzzle then waits for the next run.
+
+    python3 tools/read_preamble.py --missing tools/_withdrawn_ID.grant --why "..." ID
+
+reads a preamble a second time for a run that withdrew naming the grant it lacked (annotate_check.py
+--withdraw --grant; tools/puzzle_worker.sh worker_reread_preamble). The run's claim only sends the reader
+back: what is filed is what this reading grants of the named kinds, checked as any reading is, added to
+the earlier one. Once per puzzle and preamble (.failed_fills/<id>.reread). The id is printed when a grant
+was added; nothing is, when the reading adds none, and the puzzle stays held.
 """
 import argparse
+import hashlib
 import json
+import os
 import sys
+from pathlib import Path
 
 import preamble_grants
 import puzzle_paths
@@ -34,6 +45,7 @@ ASK = """A cryptic crossword's preamble may change the rules for some of its clu
 - "numeralsAsFigures": the preamble says answers are written in the grid with figures in place of Roman numerals ("figures must be substituted for any of the following Roman numerals"). Not this: digits or numbers in the grid by any other rule, or Roman numerals in the clues only.
 - "definitionAnywhere": the preamble says each clue's definition may be at any place in it, or that each clue holds a definition and other indications of the answer "not necessarily in this order". Not this: clues that only have extra or misprinted words, or definitions moved to another clue.
 - "anagram", "hidden", "reversal", "first", "last", "homophone", "deletion", "container", "substitution": the preamble says every such clue works that way, so no clue word need signal it.
+- Clues that work by sound are "homophone" though the preamble never uses the word: it says a part of the clue clues a word that sounds like the answer (a homonym, homophone or pun of it), or clues the parts of the answer "split by sound". When it sorts the clues into kinds and every kind has such a part ("some clues are in two parts ... other clues are in three parts ..."), that is every clue: one grant, with no "clues" and no "count".
 - Printer's Devilry ("each clue is a passage from which the printer has removed a hidden answer, closing the gap") signs two things: the clue defines nothing, and its answer is what the printer deleted. Grant ["noDefinition", "deletion"], for every clue of this kind that the preamble does not except.
 - A preamble that says each clue hides a word "a synonym of which is the answer" signs two steps: grant ["hidden", "substitution"] (the hidden word, then its synonym swapped in: sub(hid(...), HIDDEN, ANSWER)), with "noDefinition" when the clue has no other defining words.
 
@@ -50,11 +62,19 @@ Reply with one JSON object and nothing else:
 """
 
 
-def ask(puzzle, read):
+REREAD = """
+An earlier reading of this preamble was too narrow, or a solver has misread the preamble: a run solving the puzzle gave up
+saying {clues} need {kinds}. What it said is below. It is a claim, not the preamble: read the preamble again yourself
+and grant only what its own words say, to the clues they cover.
+The run said: {why}
+"""
+
+
+def ask(puzzle, read, hint=""):
     """The grants `read` (prompt -> reply object) finds in `puzzle`'s preamble, checked."""
     clues = "\n".join(f"{entry_id(e)}: {printed(e['clue'])}{' = ' + e['solution'] if e.get('solution') else ''}"
                       for e in puzzle["entries"])
-    prompt = f"{ASK}\nPreamble:\n{puzzle['preamble']}\n\nClues:\n{clues}\n"
+    prompt = f"{ASK}\nPreamble:\n{puzzle['preamble']}\n\nClues:\n{clues}\n{hint}"
     wrong = []
     for _ in range(2):
         grants = read(prompt + ("\nYour last reply was refused:\n" + "\n".join(wrong) if wrong else "")).get("grants")
@@ -65,6 +85,44 @@ def ask(puzzle, read):
     raise ValueError("; ".join(wrong))
 
 
+def widened(puzzle, grants, kinds):
+    """The part of the reading `grants` that gives a clue one of `kinds` which `puzzle`'s reading does not."""
+    ids = [entry_id(e) for e in puzzle["entries"]]
+    out = []
+    for g in grants:
+        got = [k for k in g["grants"] if k in kinds
+               and any(preamble_grants.covers(g, i) and not preamble_grants.allows(puzzle, k, i) for i in ids)]
+        if got:
+            keep = {k: v for k, v in g.items() if k != "letters" or preamble_grants.LETTER_STEP in got}
+            out.append({**keep, "grants": got})
+    return out
+
+
+def reread_mark(pid):
+    return Path(os.environ.get("CT_MAIN_CHECKOUT") or puzzle_paths.ROOT) / ".failed_fills" / f"{pid}.reread"
+
+
+def reread(puzzle, asked, why, read, mark):
+    """`puzzle` with what a second reading of its preamble adds of the kinds a withdrawn run named (`asked`:
+    {"grants": [...], "clues": [...]}), or None when it adds nothing or this preamble was read again before
+    (`mark`, written once a reading is had, so a failed model call does not use it up)."""
+    if not puzzle.get("preamble"):
+        return None
+    said = hashlib.sha256(puzzle["preamble"].encode()).hexdigest()[:16]
+    if mark.exists() and mark.read_text().strip() == said:
+        print(f"read_preamble: {puzzle['id']}: this preamble was already read again once", file=sys.stderr)
+        return None
+    hint = REREAD.format(kinds=" and ".join(f'"{k}"' for k in asked["grants"]),
+                         clues=", ".join(asked.get("clues") or []) or "some clues", why=" ".join(why.split())[:2000])
+    new = ask(puzzle, read, hint)
+    mark.parent.mkdir(parents=True, exist_ok=True)
+    mark.write_text(said + "\n")
+    add = widened(puzzle, new["preambleGrants"], asked["grants"])
+    if not add:
+        return None
+    return puzzle_schema.order({**puzzle, "preambleGrants": (puzzle.get("preambleGrants") or []) + add})
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("ids", nargs="+")
@@ -73,7 +131,10 @@ def main(argv=None):
     ap.add_argument("--again", action="store_true",
                     help="also read a puzzle whose preamble says clues are run together and whose reading grants no partnerClue; "
                          "its earlier grants stay and the new partnerClue ones are added")
+    ap.add_argument("--missing", type=Path, help="the grant a withdrawn run lacked (its .grant file): read the one ID again")
+    ap.add_argument("--why", default="", help="with --missing: the run's stated reason")
     args = ap.parse_args(argv)
+    asked = json.loads(args.missing.read_text()) if args.missing else None
     failed = 0
     for pid in args.ids:
         path = puzzle_paths.find(pid)
@@ -82,14 +143,20 @@ def main(argv=None):
             continue
         puzzle = read_puzzle_file(path)
         again = args.again and preamble_grants.wants_partner(puzzle)
-        if not (preamble_grants.unread(puzzle) or again):
+        if not (asked or preamble_grants.unread(puzzle) or again):
             continue
         from author_trial import claude, parse_object
+
+        def model(p):
+            return parse_object(claude(p, args.model, args.effort, timeout=600))
         try:
-            new = ask(puzzle, lambda p: parse_object(claude(p, args.model, args.effort, timeout=600)))
+            new = reread(puzzle, asked, args.why, model, reread_mark(pid)) if asked else ask(puzzle, model)
         except (ValueError, RuntimeError, OSError, TimeoutError) as e:
             print(f"read_preamble: {pid}: {e}", file=sys.stderr)
             failed = 1
+            continue
+        if new is None:
+            print(f"read_preamble: {pid}: the second reading grants nothing new", file=sys.stderr)
             continue
         if again:
             keep = [g for g in new["preambleGrants"] if preamble_grants.PARTNER_CLUE in g["grants"]]

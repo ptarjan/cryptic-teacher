@@ -202,4 +202,46 @@ got = apply_solution.check_definitions(rivet(preambleGrants=[flag]), {"27-across
 same("flagged or not, the definition is words of the clue", ["is not words of the clue" in p for p in got], [True])
 same("the grant is words of the preamble", G.problems(rivet(preambleGrants=[flag])), [])
 
+# A run withdrawn for a grant the reading missed (annotate_check.py --withdraw --grant): the preamble is read
+# once more, and only what that reading grants of the named kind is filed.
+import tempfile
+import failed_inputs
+
+SOUND = "In every clue the two parts of the answer are clued, split by sound."
+HOMOPHONE = {"grants": ["homophone"], "words": "split by sound"}
+missed = puzzle(grants=[], preamble=SOUND)
+asked_for = {"grants": ["homophone"], "clues": []}
+with tempfile.TemporaryDirectory() as tmp:
+    mark, prompts = Path(tmp) / "t-1.reread", []
+
+    def reader(*grants):
+        return lambda prompt: (prompts.append(prompt), {"grants": list(grants)})[1]
+    got = read_preamble.reread(missed, asked_for, "41 clues are homophones", reader(HOMOPHONE), mark)
+    same("a signed grant is filed", got["preambleGrants"], [HOMOPHONE])
+    same("the reader is told what the run said, as a claim",
+         ["41 clues are homophones" in prompts[0], "It is a claim" in prompts[0]], [True, True])
+    hashes = [failed_inputs.input_hash("t-1", ("puzzle", x)) for x in (missed, got)]
+    same("and the puzzle's inputs change, so its record is due", hashes[0] != hashes[1], True)
+    same("a second withdrawal does not read the same preamble again",
+         [read_preamble.reread(missed, asked_for, "again", reader(HOMOPHONE), mark), len(prompts)], [None, 1])
+    changed = {**missed, "preamble": SOUND + " Numbers give lengths."}
+    same("a changed preamble is read again",
+         read_preamble.reread(changed, asked_for, "x", reader(HOMOPHONE), mark) is not None, True)
+    mark.unlink()
+    same("a reading that grants nothing files nothing, whatever the run claims",
+         read_preamble.reread(missed, asked_for, "they are homophones", reader(), mark), None)
+    mark.unlink()
+    try:
+        read_preamble.reread(missed, asked_for, "x", reader({**HOMOPHONE, "words": "all clues are puns"}), mark)
+        same("a grant in words the preamble does not print is refused", "filed", "refused")
+    except ValueError:
+        same("a grant in words the preamble does not print is refused", mark.exists(), False)
+    both = {**HOMOPHONE, "grants": ["noDefinition", "homophone"]}
+    same("only the named kind is taken",
+         read_preamble.reread(missed, asked_for, "x", reader(both), mark)["preambleGrants"], [HOMOPHONE])
+    mark.unlink()
+    held_already = puzzle(grants=[HOMOPHONE], preamble=SOUND)
+    same("a grant already held is nothing new",
+         read_preamble.reread(held_already, asked_for, "x", reader(HOMOPHONE), mark), None)
+
 sys.exit(1 if fails else 0)

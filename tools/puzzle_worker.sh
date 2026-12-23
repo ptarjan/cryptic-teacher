@@ -335,7 +335,7 @@ worker_annotate() {   # id log sidfile task [note] [fill]
     # (tools/blog_prefetch.py: one lookup, short timeout, a miss is remembered, never fails).
     [ -n "$fill" ] || timeout 60 python3 tools/blog_prefetch.py "$id" >>"$log" 2>&1 || true
     # A fresh conversation has withdrawn nothing (worker_withdrawn).
-    for m in $bag; do rm -f "tools/_withdrawn_$m.txt"; done
+    for m in $bag; do rm -f "tools/_withdrawn_$m.txt" "tools/_withdrawn_$m.grant"; done
     if [ -n "$fill" ]; then
       kind=solve
       rm -f "$fill"
@@ -473,7 +473,7 @@ worker_read_filed() {   # id verdict why
     discard_puzzle "$id"
     return 1
   fi
-  rm -f "tools/_ann_$id.json" "tools/_puzzle_$id.json" "tools/_withdrawn_$id.txt"
+  rm -f "tools/_ann_$id.json" "tools/_puzzle_$id.json" "tools/_withdrawn_$id.txt" "tools/_withdrawn_$id.grant"
   echo "filed solved, preamble read, hints at the next run — $why" >>"$verdict"
 }
 
@@ -1332,7 +1332,6 @@ worker_kept_fill() {   # id
 # against the puzzle's inputs: the run said it cannot do this honestly, so the
 # same work is not bought again until its clues change or its key is filed.
 worker_withdraw() {   # id why [fill]
-  echo "  [$1] the run withdrew its own work, so nothing it wrote ships — $2"
   local kept=""
   worker_keep_fill "$1" "${3:-}"
   if [ -s "${3:-}" ]; then
@@ -1343,6 +1342,33 @@ worker_withdraw() {   # id why [fill]
   rm -f "tools/_ann_$1.json" "tools/_withdrawn_$1.txt"
   python3 tools/failed_inputs.py record annotate "$1" --judged --withdrawn \
     --reason "the run withdrew its own work: $2$kept" || true
+  # The record is made against the puzzle as it was, so a grant added now is a changed input and the
+  # puzzle is due again by itself. Said in other words than a withdrawal: nobody has to triage it.
+  if worker_reread_preamble "$1" "$2"; then
+    echo "  [$1] its run lacked a grant the preamble gives: read again and granted, so it is queued again$kept — $2"
+  else
+    echo "  [$1] the run withdrew its own work, so nothing it wrote ships — $2"
+  fi
+}
+
+# A run that withdrew naming the grant it lacked (annotate_check.py --withdraw --grant, $2: its reason)
+# has the preamble read once more (tools/read_preamble.py --missing: the reader decides, not the run) and
+# a grant it adds committed. 0 when committed; 1 for no such claim, no new grant, or a failed step.
+worker_reread_preamble() {   # id why
+  local id="$1" asked="tools/_withdrawn_$1.grant" read
+  local -a specs
+  [ -s "$asked" ] || return 1
+  read=$(python3 tools/read_preamble.py --model "$WORKER_MODEL" --effort "${WORKER_EFFORT:-medium}" --missing "$asked" --why "$2" "$id")
+  rm -f "$asked"
+  [ -n "$read" ] || return 1
+  puzzle_specs "$id" specs
+  index_lock
+  if ! stage_puzzle "$id"; then
+    index_unlock
+    restore_puzzle "$id"
+    return 1
+  fi
+  worker_commit "Read the preamble of $id again" "${specs[@]}" || { restore_puzzle "$id"; return 1; }
 }
 
 # A run that failed or was stopped. One cut off by a lockout usually leaves

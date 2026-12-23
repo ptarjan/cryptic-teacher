@@ -2409,10 +2409,34 @@ def withdrawn_path(path):
     return default_input(path).with_name(f"_withdrawn_{path.stem}.txt")
 
 
-def withdraw(path, why):
+def withdraw(path, args):
     """Mark this run's work on puzzle `path` as taken back: the harness puts
-    the puzzle file back as committed and ships nothing the run wrote."""
-    withdrawn_path(path).write_text((why.strip() or "no reason given") + "\n")
+    the puzzle file back as committed and ships nothing the run wrote.
+
+    `args` is the reason, and for a run stopped only by a rule the preamble
+    lifts and `preambleGrants` does not, `--grant KIND` (once per kind) and
+    `--clues ids`: kept in a .grant file beside the marker, for the harness to
+    have the preamble read again (tools/read_preamble.py --missing)."""
+    why, grants, clues = [], [], []
+    args = iter(args)
+    for a in args:
+        if a == "--grant":
+            grants.append(next(args, ""))
+        elif a == "--clues":
+            clues += [c for c in re.split(r"[,\s]+", next(args, "")) if c]
+        else:
+            why.append(a)
+    kinds = puzzle_schema.SCHEMA["properties"]["preambleGrants"]["items"]["properties"]["grants"]["items"]["enum"]
+    if unknown := [g for g in grants if g not in kinds]:
+        print(f"not withdrawn: no grant is called {', '.join(map(repr, unknown))}. The kinds are {', '.join(kinds)}. "
+              f"Run it again with one of those, or with no --grant.")
+        return 2
+    asked = withdrawn_path(path).with_suffix(".grant")
+    if grants:
+        asked.write_text(json.dumps({"grants": grants, "clues": clues}) + "\n")
+    else:
+        asked.unlink(missing_ok=True)
+    withdrawn_path(path).write_text((" ".join(why).strip() or "no reason given") + "\n")
     shown = path.relative_to(ROOT) if path.is_relative_to(ROOT) else path
     print(f"withdrawn: when this run ends, {shown} is put back as committed and "
           f"nothing this run wrote ships. Do not edit it or run git. Stop now: end "
@@ -2471,7 +2495,7 @@ def main(argv):
               "`direction`, no `id`: see them with `annotate_check.py --show <ID> 6-down`.)", file=sys.stderr)
         return 0
     if argv[1:2] == ["--withdraw"]:
-        return withdraw(resolve_puzzle(argv[0]), " ".join(argv[2:]))
+        return withdraw(resolve_puzzle(argv[0]), argv[2:])
     by = []
     if "--partial" in argv:   # a bag run: write the clues that pass, report the rest
         argv.remove("--partial")
