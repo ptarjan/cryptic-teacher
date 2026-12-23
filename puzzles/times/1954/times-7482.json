@@ -56,7 +56,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -90,7 +91,6 @@
      "definitionFit": "Faggots are British meatballs of offal, and also bundles of sticks bound together for burning."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -163,7 +163,6 @@
      "definitionFit": "A question-word definition: the answer is a place, a Sudanese town on the White Nile."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "fashion"
     }
@@ -221,7 +220,6 @@
      "definitionFit": "Ranks such as earl or baron, which Defoe calls shadows beside the empty crowns."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -239,10 +237,33 @@
     "enumeration": "7"
    },
    "solution": "AGELESS",
-   "annotationWithheld": {
-    "why": "Sea-legs don't grow older: AGELESS is an anagram of SEA-LEGS, but no clue word signals the anagram.",
-    "clue": "Sea-legs don't grow older",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "don't grow older",
+      "at": 9,
+      "note": "a verb phrase saying what is true of people whom time does not touch"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Sea-legs",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor's steadiness on deck does not fade with the years.",
+     "walkthrough": "Sea-legs are the ability to walk steadily on a moving ship, but here the word is wanted only for its letters.",
+     "definitionFit": "Things that never seem to show their years stay for ever young."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sea-legs"
+    }
    }
   },
   {
@@ -279,7 +300,6 @@
      "definitionFit": "A glove-maker's products are worn with a hand inside them."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "hand"
@@ -321,7 +341,6 @@
      "definitionFit": "A peer's rank, and the name of Thomas ___, founder of the London cricket ground that bears his name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "cricketing"
     }
@@ -361,7 +380,6 @@
      "definitionFit": "Assistants to a boxer or duellist share a name with sixtieths of a minute."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Timely"
@@ -402,7 +420,6 @@
      "definitionFit": "The biological term for the total transformation of a larva into an adult insect."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "change"
@@ -457,7 +474,6 @@
      "definitionFit": "A retractable keel lowered through a dinghy's hull to keep it steady and stop it drifting sideways."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "directors"
     }
@@ -503,7 +519,6 @@
      "definitionFit": "A deep red pigment used by painters, whose name reads as a coloured inland water."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Sea"
     }
@@ -559,7 +574,6 @@
      "definitionFit": "Things disclosed are secrets brought into the open, which is what revelations are."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "end"
     }
@@ -596,7 +610,6 @@
      "definitionFit": "The southern tip of South America is Cape ___, and a brass instrument or car hooter is something you blow."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -644,7 +657,6 @@
      "definitionFit": "The Carthaginian queen of Virgil's Aeneid and Purcell's opera, a classic tragic heroine."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "achievement"
     }
@@ -663,9 +675,51 @@
     "enumeration": "7"
    },
    "solution": "AERATES",
-   "annotationWithheld": {
-    "why": "Tea's upset round the period: A(ERA)TES gives the letters, but no clue word defines the answer.",
-    "clue": "Tea's upset round the period"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 12,
+       "note": "round means on every side, so one part goes on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 6,
+         "note": "to upset something is to knock it over, so its letters are spilt into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tea's",
+         "at": 0,
+         "gives": "TEAS"
+        }
+       ]
+      },
+      {
+       "words": "the period",
+       "at": 18,
+       "gives": "ERA",
+       "note": "an era is a long period of history"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tea gets spilt at about that time of day.",
+     "walkthrough": "No word defines the answer, which old Times clues allowed: it means puts air or gas into a liquid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -744,7 +798,6 @@
      "definitionFit": "Saltash is a Cornish town, and Cornwall is part of England's south-western region."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "up"
     }
@@ -784,7 +837,6 @@
      "definitionFit": "Evil spirits, which Poe's Annabel Lee places down under the sea."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Located"
     }
@@ -833,7 +885,6 @@
      "definitionFit": "Rancid food is rotten, spoilt beyond use."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "bad"
     }
@@ -852,9 +903,68 @@
     "enumeration": "13"
    },
    "solution": "CONSTERNATION",
-   "annotationWithheld": {
-    "why": "Study people with the rest broken in the middle: CON + STER (anagram of REST) + NATION gives the letters, but no clue word defines the answer.",
-    "clue": "Study people with the rest broken in the middle"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 13,
+       "note": "with brings in a further part to go along with the others"
+      },
+      {
+       "text": "in the middle",
+       "at": 34,
+       "note": "in the middle means having something on either side, so one part is placed between two others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Study",
+         "at": 0,
+         "gives": "CON",
+         "note": "to con is an old verb meaning to study or learn by heart"
+        },
+        {
+         "words": "people",
+         "at": 6,
+         "gives": "NATION",
+         "note": "a nation is a people, a body sharing a country"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 27,
+         "note": "something broken is in pieces, so the letters are put together in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the rest",
+         "at": 18,
+         "gives": "REST",
+         "note": "the four letters of 'rest' are used as they are printed"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Observe a group of people while everybody else is split down the centre.",
+     "walkthrough": "No word defines the answer, which old Times clues allowed: it means dismay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Study"
+    }
    }
   },
   {
@@ -894,7 +1004,6 @@
      "definitionFit": "Palmists read character from the palm, and an offhand remark is made casually without thought."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -933,7 +1042,6 @@
      "definitionFit": "The sky's conditions, sun and cloud, which Shelley pictures as a blue roof."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -972,7 +1080,6 @@
      "definitionFit": "A strainer lets only fine particles or liquid pass, trapping larger matter."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "fine"
@@ -1047,7 +1154,6 @@
      "definitionFit": "To revile is to attack verbally, a synonym of abuse as a verb."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "liver"
     }
@@ -1066,9 +1172,50 @@
     "enumeration": "6"
    },
    "solution": "OSCULE",
-   "annotationWithheld": {
-    "why": "Zero introducing clues amiss: O + an anagram of CLUES gives the letters, but no clue word defines the answer.",
-    "clue": "Zero introducing clues amiss"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "introducing",
+       "at": 5,
+       "note": "to introduce something is to come before it, so this part stands at the front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Zero",
+       "at": 0,
+       "gives": "O",
+       "note": "the letter O looks like the figure nought"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "amiss",
+         "at": 23,
+         "note": "amiss means wrong or out of order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "clues",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nothing leads in to a set of faulty hints.",
+     "walkthrough": "No word defines the answer, which old Times clues allowed: it is a small mouth-like opening, such as those in a sponge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "introducing"
+    }
    }
   },
   {
@@ -1119,7 +1266,6 @@
      "definitionFit": "Loutish, boorish behaviour shows a lack of manners."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "bite"
     }
@@ -1186,7 +1332,6 @@
      "definitionFit": "A woman's name, the prophetess and judge of the Book of Judges."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "York"
     }
@@ -1234,7 +1379,6 @@
      "definitionFit": "A sea fish of the cod family, so a fishy one."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "fishy"
@@ -1294,7 +1438,6 @@
      "definitionFit": "A clipped form of examination, a test or scrutiny of one's knowledge."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "give"
     }
@@ -1334,7 +1477,6 @@
      "definitionFit": "A chair one sits on, and a constituency held in parliament."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "candidate"
@@ -1375,7 +1517,6 @@
      "definitionFit": "A card game where players call out on matching cards, also a casual photo."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "game"
@@ -1395,9 +1536,33 @@
     "enumeration": "11"
    },
    "solution": "EXHIBITIONS",
-   "annotationWithheld": {
-    "why": "Niobe hit six (anag.): the fodder gives the letters, but no clue word defines the answer.",
-    "clue": "Niobe hit six (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 15,
+       "note": "anag. is the printed abbreviation telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Niobe hit six",
+       "at": 0,
+       "note": "the eleven letters of these three words are used as printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The weeping mother of Greek myth strikes half a dozen.",
+     "walkthrough": "The clue is only a labelled anagram, with no word to define the answer, which means public displays."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hit"
+    }
    }
   },
   {
@@ -1413,9 +1578,32 @@
     "enumeration": "7"
    },
    "solution": "DRUMMER",
-   "annotationWithheld": {
-    "why": "Penny wine-glass: D (old penny) + RUMMER gives the letters, but no clue word defines the answer.",
-    "clue": "Penny wine-glass"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Penny",
+       "at": 0,
+       "gives": "D",
+       "note": "d was the abbreviation for an old British penny, from the Latin denarius"
+      },
+      {
+       "words": "wine-glass",
+       "at": 6,
+       "gives": "RUMMER",
+       "note": "a rummer is a large drinking glass with a short stem"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "No word defines the answer, which old Times clues allowed: it is a musician who plays percussion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Penny"
+    }
    }
   },
   {
@@ -1452,7 +1640,6 @@
      "definitionFit": "A cathedral's governing clergy, and a numbered section of a bound book."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "bound"

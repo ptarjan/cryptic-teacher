@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -853,9 +854,39 @@
     "enumeration": "5"
    },
    "solution": "THONG",
-   "annotationWithheld": {
-    "why": "'Lisping song' (5): the lisped form of 'song' gives the letters, but no clue word defines a strap or sandal, so the clue has wordplay and no definition",
-    "clue": "Lisping song"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "Lisping",
+       "at": 0,
+       "note": "someone who lisps says 'th' in place of 's', so that change is made in the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "song",
+       "at": 8
+      },
+      {
+       "gives": "S"
+      },
+      {
+       "gives": "TH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody sings with a speech impediment.",
+     "walkthrough": "No word defines the answer, which old Times clues allowed: it is a narrow strip of leather."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Lisping"
+    }
    }
   },
   {
@@ -979,10 +1010,31 @@
     "enumeration": "8"
    },
    "solution": "IMITATED",
-   "annotationWithheld": {
-    "why": "'A diet, Tim, lacking originality' (8): the anagram of A DIET TIM has no indicator unless 'lacking originality' does double duty as definition and anagram signal",
-    "clue": "A diet, Tim, lacking originality",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lacking originality",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "A diet, Tim",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tim is offered a plan for losing weight that has nothing new about it.",
+     "definitionFit": "Something copied from someone else's work has nothing new or individual in it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "diet"
+    }
    }
   },
   {
@@ -998,9 +1050,40 @@
     "enumeration": "6"
    },
    "solution": "HENDON",
-   "annotationWithheld": {
-    "why": "'Briefly honourable about 5' (6): HON around END (5 down) gives the letters, but no clue word defines the London district, so the clue has wordplay and no definition",
-    "clue": "Briefly honourable about 5"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 19,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Briefly honourable",
+       "at": 0,
+       "gives": "HON",
+       "note": "Hon. is the short form of Honourable, as in a title"
+      },
+      {
+       "words": "5",
+       "at": 25,
+       "gives": "END",
+       "note": "the number points to the light at 5 down, whose answer means a finish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody behaves well for a short time at around five o'clock.",
+     "walkthrough": "'About 5' looks like a time of day, but 5 is another clue in this grid. No word defines the answer, which old Times clues allowed: it is a district of north London."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -1049,9 +1132,32 @@
     "enumeration": "9"
    },
    "solution": "GREENGAGE",
-   "annotationWithheld": {
-    "why": "'Inexperienced pledge' (9): GREEN + GAGE is pure wordplay; no clue word defines the plum, so there is no definition",
-    "clue": "Inexperienced pledge"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Inexperienced",
+       "at": 0,
+       "gives": "GREEN",
+       "note": "green can mean new to something and untrained"
+      },
+      {
+       "words": "pledge",
+       "at": 14,
+       "gives": "GAGE",
+       "note": "a gage is an old word for something handed over as security"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "No word defines the answer, which old Times clues allowed: it is a kind of plum."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Inexperienced"
+    }
    }
   },
   {

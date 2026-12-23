@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -70,7 +71,6 @@
      "definitionFit": "The spring holiday at universities and schools had ended by the date the puzzle ran, so it lay in the past."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "caveat"
     }
@@ -111,7 +111,6 @@
      "definitionFit": "A woman who performs on stage, such as one cast as Ophelia, ends in a word for a lock of hair."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -151,7 +150,6 @@
      "definitionFit": "A stretch of land or ground, where rain comes down; the word itself ends with those four letters."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "finally"
     }
@@ -203,7 +201,6 @@
      "definitionFit": "A dried grape is a small sweet fruit."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -244,7 +241,6 @@
      "definitionFit": "Cleopatra killed herself with the bite of a small venomous Egyptian snake."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "bitten"
     }
@@ -263,9 +259,44 @@
     "enumeration": "7"
    },
    "solution": "AVERNUS",
-   "annotationWithheld": {
-    "why": "Clue as held 'Hail to the Fleet and us' gives AVE + RN + US but no word defines the underworld lake; the clue has no definition",
-    "clue": "Hail to the Fleet and us"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 18,
+       "note": "and adds one more item to the end of what has already been set down"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hail",
+       "at": 0,
+       "gives": "AVE",
+       "note": "'ave' is the Latin greeting, as in 'Ave Maria'"
+      },
+      {
+       "words": "the Fleet",
+       "at": 8,
+       "gives": "RN",
+       "note": "RN stands for the Royal Navy, Britain's fleet"
+      },
+      {
+       "words": "us",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A toast is raised to the navy and to ourselves.",
+     "walkthrough": "No word defines the answer, which old Times clues allowed: it is the lake near Naples that the Romans took for an entrance to the underworld."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hail"
+    }
    }
   },
   {
@@ -299,7 +330,6 @@
      "definitionFit": "From the Latin for island, it means both surrounded by water and limited in outlook."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Parochial"
     }
@@ -335,7 +365,6 @@
      "definitionFit": "Dropping the head while dozing, and the same head movement meaning agreement."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -381,7 +410,6 @@
      "definitionFit": "Read literally, a verdict should be fair in a lawsuit; as a phrase, it means as a precaution against a possibility."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "verdict"
@@ -419,7 +447,6 @@
      "definitionFit": "The verb means to speak words; the adjective means total or absolute."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Say"
     }
@@ -460,7 +487,6 @@
      "definitionFit": "The word means both favourably struck by something and stamped or printed by pressure, as type marks paper."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -506,7 +532,6 @@
      "definitionFit": "Sir Walter Scott wrote a Crusades novel named after a magic amulet, which is a lucky charm."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -548,7 +573,6 @@
      "definitionFit": "A county town in north Wales whose name is also an old spelling for fungus growth on things that have gone stale."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -589,7 +613,6 @@
      "definitionFit": "A boy or young man; Housman's verse collection gave this word for a youth a lasting place in poetry."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -613,10 +636,31 @@
     ]
    },
    "solution": "DISHWASHER",
-   "annotationWithheld": {
-    "why": "Clue as held 'He works in kitchen precincts, and wishes hard': WISHES HARD rearranges to the answer but no word signals an anagram except 'works', which is part of the definition",
-    "clue": "He works in kitchen precincts, and wishes hard",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He works in kitchen precincts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "wishes hard",
+       "at": 35,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A kitchen worker longs fervently for something better.",
+     "definitionFit": "Someone employed to clean the plates and pans does the job at a restaurant's sink."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wishes"
+    }
    }
   },
   {
@@ -653,7 +697,6 @@
      "definitionFit": "Prying into other people's affairs is described as poking one's nose in, so a snooper is going about with nose first."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -699,7 +742,6 @@
      "definitionFit": "The proverb says every kind of person is needed to make up the world, so each variety plays its part."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -735,7 +777,6 @@
      "definitionFit": "The word means a tune and also the mixture of gases we breathe."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "atmosphere"
     }
@@ -784,7 +825,6 @@
      "definitionFit": "To 'do' someone is slang for cheating or tricking them, so the past tense means tricked."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "way"
     }
@@ -803,10 +843,32 @@
     "enumeration": "4"
    },
    "solution": "DOLT",
-   "annotationWithheld": {
-    "why": "Clue as held \"He's a fool, 'tis told\": TOLD rearranges to the answer but no clue word signals an anagram",
-    "clue": "He's a fool, 'tis told",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's a fool",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "told",
+       "at": 18,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gossip has it that a certain man is an idiot.",
+     "walkthrough": "'Told' suggests a word heard aloud, but nothing here is a matter of sound: its four letters are simply rearranged.",
+     "definitionFit": "It is an old word for a stupid person, a blockhead."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "told"
+    }
    }
   },
   {
@@ -844,7 +906,6 @@
      "definitionFit": "A forebear is the founder of a family line, drawn at the head of a family tree."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "trees"
@@ -885,7 +946,6 @@
      "definitionFit": "A tutor or school that drills pupils intensively for an examination packs them with facts like food into a bag."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -933,7 +993,6 @@
      "definitionFit": "Covert, unseen movement or action is secrecy in practice."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "spilling"
     }
@@ -983,7 +1042,6 @@
      "definitionFit": "An ancient burial mound heaped over a tomb is a kind of grave."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Grave"
     }
@@ -1020,7 +1078,6 @@
      "definitionFit": "The word means rising to one's feet and also a popular revolt."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Getting"
     }
@@ -1060,7 +1117,6 @@
      "definitionFit": "An archaic, literary word for clothing or apparel."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Old"
     }
@@ -1101,7 +1157,6 @@
      "definitionFit": "The edible centre of a nut, reached by cracking the shell, is a mouthful to eat."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "cracking"
@@ -1152,7 +1207,6 @@
      "definitionFit": "A woman's given name, so a particular female person can be referred to as 'her'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1192,7 +1246,6 @@
      "definitionFit": "Desperate measures are extreme lengths, and the farthest points or limbs of something are its ends."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -1241,7 +1294,6 @@
      "definitionFit": "A foolish, easily deceived person, a nitwit."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "natural"
     }
@@ -1281,7 +1333,6 @@
      "definitionFit": "Any wrongful act or moral offence counts as a transgression."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "wrong"
     }
@@ -1317,7 +1368,6 @@
      "definitionFit": "The word means a black pitch-like substance and, as slang, a sailor."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Jack"
     }
@@ -1354,7 +1404,6 @@
      "definitionFit": "The name comes from the Greek for tranquillity and is a female given name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Peace"
     }
@@ -1401,7 +1450,6 @@
      "definitionFit": "The aurora borealis is a natural glow in the sky of the far north, not a painter's window light."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
