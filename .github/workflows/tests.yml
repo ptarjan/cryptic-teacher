@@ -142,6 +142,7 @@ jobs:
         env:
           SHA: ${{ github.sha }}
           LIGHT: &light index-light-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          SAID: &said rows-share-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}-integrity-said
         run: |
           restore() { CB_KEY="$2-$SHA" CB_RESTORE_KEYS="$2-" CB_PATH="$3" bash tools/cache_bg.sh bg restore "$1"; }
           restore schema schema-rows '~/.cache/cryptic-teacher/schema-rows.sqlite*'
@@ -149,7 +150,10 @@ jobs:
           restore judged judged-rows '~/.cache/cryptic-teacher/judged-rows.sqlite*'
           restore rows row-cache $'.git/ct-rows.sqlite*\n~/.cache/cryptic-teacher/code_reach'
           # On a push that leaves a map of the corpus cold, this job's part of its rows goes out and the others' come in.
-          bash tools/bg_job.sh start row-share bash -c 'for m in views index ratings; do { until [ -e ~/rows-share/$m/made ]; do sleep 0.5; done; exec python3 tools/row_share.py net $m; } & done; wait'
+          bash tools/bg_job.sh start row-share bash -c 'for m in views index ratings integrity; do { until [ -e ~/rows-share/$m/made ]; do sleep 0.5; done; exec python3 tools/row_share.py net $m; } & done; wait'
+          # The integrity check's rows are in this job's store alone: it says whether they are cold, and two shards help.
+          CB_KEY="$SAID" CB_PATH='~/rows-share/integrity/said' bash tools/bg_job.sh start tell-integrity \
+            bash -c 'until [ -s ~/rows-share/integrity/said ]; do sleep 0.3; done; bash tools/cache_bg.sh run save said'
           CB_POLL=60 CB_KEY="$LIGHT" CB_PATH='~/light-index.tar' bash tools/cache_bg.sh bg restore light
           echo "ACTIONS_RUNTIME_TOKEN=" >> "$GITHUB_ENV"
       - &checkout
@@ -327,7 +331,7 @@ jobs:
         run: |
           restore() { CB_KEY="$2-$SHA" CB_RESTORE_KEYS="$2-" CB_PATH="$3" CB_UNPACK="${4:-}" bash tools/cache_bg.sh bg restore "$1"; }
           restore rows row-cache $'.git/ct-rows.sqlite*\n~/.cache/cryptic-teacher/code_reach'
-          bash tools/bg_job.sh start row-share bash -c 'for m in views index ratings; do { until [ -e ~/rows-share/$m/made ]; do sleep 0.5; done; exec python3 tools/row_share.py net $m; } & done; wait'
+          bash tools/bg_job.sh start row-share bash -c 'for m in views index ratings integrity; do { until [ -e ~/rows-share/$m/made ]; do sleep 0.5; done; exec python3 tools/row_share.py net $m; } & done; wait'
           CB_UNPACK_AFTER="$RUNNER_TEMP/checked-out" CT_SHIMS_JS_ONLY=1 restore shims puzzle-shims .shim-cache.tar 1
           # The index, built by `tests-passed` while this job checks out; the rest is for a push it cannot do.
           CB_POLL=32 CB_KEY="$LIGHT" CB_PATH='~/light-index.tar' bash tools/cache_bg.sh bg restore light
@@ -441,7 +445,7 @@ jobs:
         run: |
           restore() { CB_KEY="$2-$SHA" CB_RESTORE_KEYS="$2-" CB_PATH="$3" CB_UNPACK="${4:-}" bash tools/cache_bg.sh bg restore "$1"; }
           restore rows row-cache $'.git/ct-rows.sqlite*\n~/.cache/cryptic-teacher/code_reach'
-          bash tools/bg_job.sh start row-share bash -c 'for m in views index ratings; do { until [ -e ~/rows-share/$m/made ]; do sleep 0.5; done; exec python3 tools/row_share.py net $m; } & done; wait'
+          bash tools/bg_job.sh start row-share bash -c 'for m in views index ratings integrity; do { until [ -e ~/rows-share/$m/made ]; do sleep 0.5; done; exec python3 tools/row_share.py net $m; } & done; wait'
           CB_UNPACK_AFTER="$RUNNER_TEMP/checked-out" CT_SHIMS_JS_ONLY=1 restore shims puzzle-shims .shim-cache.tar 1
           # The index comes from the smoke job that has it first, as the shards take it (below).
           CB_POLL=110 CB_KEY="$HANDED" CB_PATH='~/handed-index.tar' bash tools/cache_bg.sh bg restore handed
@@ -556,13 +560,14 @@ jobs:
           SHARD: ${{ matrix.shard }}
           LIGHT: *light
           HANDED: *handed
+          SAID: *said
           CB_PATH: |-   # of the facts; each other restore names its own
             ~/.cache/cryptic-teacher/code_reach
             ~/.cache/cryptic-teacher/solved
         run: |
           restore() { CB_KEY="$2-$SHA" CB_RESTORE_KEYS="$2-" CB_PATH="$3" CB_UNPACK="${4:-}" bash tools/cache_bg.sh bg restore "$1"; }
           restore rows row-cache $'.git/ct-rows.sqlite*\n~/.cache/cryptic-teacher/code_reach'
-          bash tools/bg_job.sh start row-share bash -c 'for m in views index ratings; do { until [ -e ~/rows-share/$m/made ]; do sleep 0.5; done; exec python3 tools/row_share.py net $m; } & done; wait'
+          bash tools/bg_job.sh start row-share bash -c 'for m in views index ratings integrity; do { until [ -e ~/rows-share/$m/made ]; do sleep 0.5; done; exec python3 tools/row_share.py net $m; } & done; wait'
           # Only the shards with scripts that read the index unpack the shims and take it from the smoke job that has
           # it first, 19 to 24 s from here (tools/ci_shards.js, LATE_SHARDS). When it has not come in 32 s (that job
           # waits for a runner, or makes every row again) each builds its own (tools/ci_corpus_index.sh).
@@ -570,6 +575,8 @@ jobs:
             CB_UNPACK_AFTER="$RUNNER_TEMP/checked-out" CT_SHIMS_JS_ONLY=1 restore shims puzzle-shims .shim-cache.tar 1
             CB_POLL=110 CB_KEY="$HANDED" CB_PATH='~/handed-index.tar' bash tools/cache_bg.sh bg restore handed
             CB_POLL=32 CB_KEY="$LIGHT" CB_PATH='~/light-index.tar' bash tools/cache_bg.sh bg restore light
+          else   # the others hear whether the integrity check's rows are cold (tools/row_share.py, INTEGRITY_JOBS)
+            CB_POLL=120 CB_KEY="$SAID" CB_PATH='~/rows-share/integrity/said' bash tools/cache_bg.sh bg restore said
           fi
           if [ "$SHARD" = 0 ]; then
             bash tools/bg_job.sh start restore-chrome bash -c 'CB_KEY=$(bash tools/arm_chrome.sh key) CB_PATH=/dev/shm/arm-chrome bash tools/cache_bg.sh run restore chrome; bash tools/arm_chrome.sh get'
@@ -626,10 +633,20 @@ jobs:
               --build "env CT_INDEX_LIGHT='$HOME/light-index.tar' CT_INDEX_TAKE='$HOME/handed-index.tar' 'CT_SHIMS_WAIT=bash tools/cache_bg.sh wait restore shims' bash tools/ci_corpus_index.sh")
           else
             export CT_INDEX_BUILDING=1   # tools/reindex.js: one that wants it fails and says so, and never builds its own
+            # Its part of the integrity check's rows, on a push that leaves them cold (tools/row_share.py, asked).
+            bash tools/bg_job.sh start integrity-part python3 tools/row_share.py asked integrity
           fi
           # More than the four cores: the longest scripts (the queue's, the pool's) wait on clocks and processes
           # for half their time.
-          python3 tools/run_scripts.py --jobs 6 "${index[@]}" < "$RUNNER_TEMP/early"
+          rc=0; python3 tools/run_scripts.py --jobs 6 "${index[@]}" < "$RUNNER_TEMP/early" || rc=$?
+          # That part, once asked for, is made and sent before the job ends. Its failing fails nothing: `generated` makes it.
+          if grep -qs cold ~/rows-share/integrity/said; then
+            BG_JOB_TIMEOUT=300 bash tools/bg_job.sh wait integrity-part || true
+            if [ -e ~/rows-share/integrity/made ]; then
+              for _ in $(seq 150); do [ ! -e ~/rows-share/integrity/sent ] || break; sleep 0.2; done
+            fi
+          fi
+          exit "$rc"
       # One save an hour of each (a save whose key is taken is skipped), by a shard that wrote it.
       - name: Say what this shard has to save
         id: made

@@ -45,6 +45,8 @@ check("which waits for every map that is shared", re.findall(r"for m in ([\w ]+)
       [" ".join(m.name for m in row_share.SHARED.values())] * workflow.count("tools/row_share.py net"))
 check("the index's rows are made by those that build one, or wait for it", sorted(row_share.INDEX_JOBS),
       sorted(n for n in named if n not in {"generated", *(f"tests-{i}" for i in range(late, 99))}))
+check("the integrity check's rows are made by the job that reads them and the shards that build no index", list(row_share.INTEGRITY_JOBS),
+      ["generated", *(f"tests-{i}" for i in range(late, len(matrix["shard"])))])
 for ns, m in row_share.SHARED.items():
     module, fn = ns.split(".")
     check(f"{ns} is a function of its module", callable(getattr(__import__(module), fn, None)), True)
@@ -227,6 +229,72 @@ check("a shim that is not its row's is made here", fresh("shims-bad", row_share.
 # Rows of this code, and a disk that has the old code's shims still: the push after, before a deploy has saved the new ones.
 check("rows whose shims are not here are shared out as rows not held are", fresh("shims-one", row_share.JOBS[OWN], others),
       sorted([*(s for s in of(OWN) if odd(s)), wrong]))
+
+# A map one job alone reads: that one says whether it is cold, and the others make their parts on its word.
+code_reach.key = lambda *a, **k: "code asked"
+M = row_share.Shared("parsed", row_share.JOBS, lambda: mapped(), asked=True)
+row_share.SHARED, row_share.ASKED_S, row_share.LATE_CHUNK = {"row_cache.parse": M}, 0.5, 2
+READER, HELPER = row_share.JOBS[0], row_share.JOBS[1]
+
+
+def parse(path):
+    made.append(path.stem)
+    return {"id": path.stem, "v": json.loads(path.read_text())["v"]}
+
+
+def deps(path, row):
+    return extra.get(row["id"])
+
+
+check("its reader, with no part from another, makes all", run("asked-all", READER), sorted(every))
+check("and says it is cold", row_share.told(M), "cold")
+check("and makes none the next time", run("asked-all", READER), [])
+check("and says it is warm", row_share.told(M), "warm")
+check("another job that asks for the map makes its rows itself", run("asked-other", HELPER), sorted(every))
+check("and says and gives out nothing", (row_share.told(M), row_share.there(M, "made")), ("", False))
+
+
+def helper(word):
+    made.clear()
+    shutil.rmtree(tmp / "share", ignore_errors=True)
+    shutil.rmtree(tmp / "helper", ignore_errors=True)
+    (tmp / "helper").unlink(missing_ok=True)
+    row_cache.STORE, os.environ["CT_ROWS_JOB"] = tmp / "helper", HELPER
+    if word:
+        row_share.say(M, word)
+    with contextlib.redirect_stderr(io.StringIO()):
+        gave = row_share.helped("parsed")
+    check(f"asked ({word}): what is given out is what is said to be", row_share.there(M, "1.sqlite"), bool(gave))
+    return sorted(made)
+
+
+for word in ("", "warm"):
+    check(f"no part is made on the word {word!r}", helper(word), [])
+check("a part is, once it is cold", helper("cold"), sorted(of(1)))
+shutil.copy(row_share.folder(M) / "1.sqlite", tmp / "asked-1")
+check("which the reader takes, and makes the others", run("asked-take", READER, {1: tmp / "asked-1"}),
+      sorted(set(every) - set(of(1))))
+# One that comes while the reader is making it is taken: no more than the rows begun by then are made here.
+real, came = row_share.write_share, []
+
+
+def comes(path, inner=parse):
+    row = inner(path)
+    if path.stem in of(1) and not came:
+        came.append(path.stem)
+        shutil.copy(tmp / "asked-1", row_share.folder(M) / "1.sqlite")
+        (row_share.folder(M) / "here-1").touch()
+    return row
+
+
+comes.__name__, plain = "parse", parse
+parse = comes
+got = run("asked-midway", READER)
+parse = plain
+check("a late part that comes while it is made here is taken", (len(came), len(got) < len(every) or len(of(1)) <= 2), (1, True))
+made.clear()
+row_share.alone()
+check("`part` leaves such a map alone", made, [])
 
 shutil.rmtree(tmp, ignore_errors=True)
 for f in fails:

@@ -3,6 +3,7 @@
 
     row_share.py net MAP    # with the cache credentials: saves this job's share of the map's rows and brings the others'
     row_share.py part       # this job's parts alone, where it waits for another's index (tools/ci_corpus_index.sh)
+    row_share.py asked MAP  # its part of a map that only the first of the map's jobs reads, if that one says it is cold
 
 An edit to the code that views a puzzle (tools/wordplay.py) left each of ten jobs to make all ~111,000 digests, 160 s
 of all its cores, and one to the code of an index row each of eight to make all the index's (a push that touched
@@ -16,6 +17,10 @@ have served had an earlier run saved it. A share that is late is made by the job
 
 An index row also writes the puzzle's shim, whose hash is in the row's deps. A share holds the text of each shim its
 making changed, and the taker writes it; a shim here that is still not the row's fails the deps, and the row is made here.
+
+The integrity check's rows (95 s of a whole runner, 23 Dec) are read by `generated` alone, whose store no other job holds. So it
+says whether they are cold (the file `said`, a cache of the run too), and the two shards of the scripts that build no
+index, which wait for that word beside their work, then make a part each. Without the word, or a part, it makes the rows as it did.
 
 A job not in a map's jobs makes no part and takes them all. The map has no network, so a process begun beside the
 cache restores has (net), and the two speak through files in DIR/MAP: made (this job's share is written, if it has
@@ -38,6 +43,9 @@ from pathlib import Path
 JOBS = ("generated", "pages", *(f"smoke-{n}" for n in range(3)), *(f"tests-{n}" for n in range(1, 4)))
 #: Of the index's rows and the ratings': `generated` holds no shims and builds no index of its own when there is no early one.
 INDEX_JOBS = ("tests-0", *JOBS[1:])
+#: Of the integrity check's: the one that reads them, then those that help: the shards that build no index. The others make
+#: the parts of the maps above when those are cold too, as they mostly are, and would end last.
+INTEGRITY_JOBS = ("generated", "tests-4", "tests-5")
 
 
 class Shared(typing.NamedTuple):
@@ -45,6 +53,7 @@ class Shared(typing.NamedTuple):
     jobs: tuple
     whole: typing.Callable          # the map over the whole corpus
     shims: bool = False             # whether its function writes the puzzles' shims
+    asked: bool = False             # whether jobs[0] alone reads it, and the others make their parts on its word
 
 
 def _digests():
@@ -65,15 +74,30 @@ def _ratings():
     difficulty.difficulty_rows()
 
 
+def _integrity_rows():
+    import puzzle_integrity
+    import puzzle_paths
+    files = puzzle_integrity.listing()
+    puzzle_integrity._TODAY = puzzle_integrity.newest_today()
+    puzzle_integrity._judge([puzzle_paths.PUZZLE_DIR.parent / name for name in files], files)
+
+
 #: The maps shared, as row_cache names each, in the order `part` makes them: the rest start from the digests.
 SHARED = {"view_digest.digest_row": Shared("views", JOBS, _digests),
           "fetch_puzzle.index_row": Shared("index", INDEX_JOBS, _index_rows, shims=True),
-          "difficulty.difficulty_row": Shared("ratings", INDEX_JOBS, _ratings)}
+          "difficulty.difficulty_row": Shared("ratings", INDEX_JOBS, _ratings),
+          "puzzle_integrity._file_row": Shared("integrity", INTEGRITY_JOBS, _integrity_rows, asked=True)}
 DIR = "~/rows-share"
 #: A map that lacks fewer rows than this makes them itself: a store a day old lacks thousands, and no job shares those.
 TAKE_MIN = 20000
 #: How long the others' shares are asked for, and how long none may come before a map makes one itself.
 POLL_S, GAP_S = 120, 8
+#: How long a job waits for the word of an `asked` map before it makes no part.
+ASKED_S = 240
+#: Of a late part of such a map the reader makes this many rows at a time, and takes the part should it come meanwhile: its
+#: two helpers have scripts to run beside, and a part made whole here ended after the one that was on its way (lab
+#: 51225047912: 196 s, and 184 with no help at all).
+LATE_CHUNK = 4096
 
 
 class PartMade(Exception):
@@ -144,6 +168,10 @@ def fill(conn, ns, prefix, lack, make):
     waiting (its job waits for a runner) made here too. How many rows that was; 0 for a map that is not shared
     or lacks few."""
     m = SHARED.get(ns)
+    if m and m.asked and _alone[0] != ns:
+        if os.environ.get("CT_ROWS_JOB") != m.jobs[0]:
+            return 0   # a script of the job that asks for the map is not the reader
+        say(m, "cold" if len(lack) >= TAKE_MIN else "warm")
     if m is None or len(lack) < TAKE_MIN:
         if m and _alone[0] == ns:
             raise PartMade(False)
@@ -173,6 +201,11 @@ def fill(conn, ns, prefix, lack, make):
         if came := [k for k in left if there(m, f"here-{k}")]:
             n += sum(copied(conn, prefix, folder(m) / f"{k}.sqlite") for k in came)
             left, last = [k for k in left if k not in came], time.monotonic()
+        elif time.monotonic() - last > GAP_S and m.asked:
+            some, parts[left[0]] = parts[left[0]][:LATE_CHUNK], parts[left[0]][LATE_CHUNK:]
+            make(some)
+            if not parts[left[0]]:
+                late.append(left.pop(0))
         elif time.monotonic() - last > GAP_S:
             late.append(left.pop((m.jobs.index(job) if job in m.jobs else 0) % len(left)))   # not the same one in each job
             make(parts[late[-1]])
@@ -185,13 +218,48 @@ def fill(conn, ns, prefix, lack, make):
     return len(lack)
 
 
+def say(m, word):
+    folder(m).mkdir(parents=True, exist_ok=True)
+    tmp = folder(m) / ".said"
+    tmp.write_text(word)
+    os.replace(tmp, folder(m) / "said")
+
+
+def told(m):
+    """What the reader of an `asked` map said of it: "cold", "warm", or "" when no word has come."""
+    try:
+        return (folder(m) / "said").read_text()
+    except OSError:
+        return ""
+
+
+def helped(name):
+    """This job's part of the `asked` map `name`, made and given out once its reader has said it is cold. Whether it was."""
+    ns, m = next((ns, m) for ns, m in SHARED.items() if m.name == name)
+    began = time.monotonic()
+    while told(m) not in ("cold", "warm"):
+        if time.monotonic() - began > ASKED_S:
+            return False
+        time.sleep(0.3)
+    if told(m) != "cold" or os.environ.get("CT_ROWS_JOB") not in m.jobs[1:]:
+        return False
+    _alone[0] = ns
+    try:
+        m.whole()
+    except PartMade as done:
+        return done.args[0]
+    finally:
+        _alone[0] = None
+    return False
+
+
 def alone():
     """This job's part of each map, made and given out, where the store lacks the rows. When it lacks the digests, those
     alone: the other maps ask for the whole corpus's first."""
     import puzzle_paths
     with puzzle_paths.holding():
         for ns, m in SHARED.items():
-            if os.environ.get("CT_ROWS_JOB") not in m.jobs:
+            if m.asked or os.environ.get("CT_ROWS_JOB") not in m.jobs:
                 continue
             _alone[0] = ns
             try:
@@ -225,8 +293,11 @@ def net(name):
     began, job, left = time.monotonic(), os.environ.get("CT_ROWS_JOB"), list(range(len(m.jobs)))
     if job in m.jobs:
         left.remove(own := m.jobs.index(job))
-        if there(m, f"{own}.sqlite"):
+        if there(m, f"{own}.sqlite") and not (m.asked and own == 0):
             cache("save", m, own)
+            (folder(m) / "sent").touch()
+        if m.asked and own:
+            return   # none of the others' parts is of use to it
     while left and time.monotonic() - began < POLL_S and not there(m, "enough"):
         with ThreadPoolExecutor(3) as pool:   # each ask is a node process: one to a share took two of the cores
             list(pool.map(lambda k: bring(m, k), left))
@@ -241,5 +312,8 @@ if __name__ == "__main__":
         # row_cache.cached_map asks the module it imports, not this one.
         import row_share
         row_share.alone()
+    elif sys.argv[1:2] == ["asked"] and sys.argv[2:]:
+        import row_share
+        print(f"row share: a part of {sys.argv[2]} made here: {row_share.helped(sys.argv[2])}")
     else:
         sys.exit(__doc__.split("\n\n")[1])
