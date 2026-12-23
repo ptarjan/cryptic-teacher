@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# The deploy's full annotation check runs as 6 shards (`--shard i/n`), one step
+# The deploy's full annotation check runs as shards (`--shard i/n`), a runner
 # each. Every puzzle must be checked by exactly one: the shards are disjoint,
 # their union is the whole corpus, the split does not move between runs, and
 # a malformed or mixed-up --shard is refused rather than checking nothing.
@@ -85,5 +85,28 @@ try:
     assert written == [], "a failing full --tighten records nothing"
 finally:
     va.resolve_puzzle, va.check_all, va.load_backlog, va.write_backlog, va.puzzle_files = saved
+
+# The full check's workers: every path's report, in order; and one that is killed (a runner out of memory) ends the check
+# with an error, where a multiprocessing.Pool waited for its answers until the job's time was up.
+import signal
+from concurrent.futures.process import BrokenProcessPool
+
+many = [Path(f"p-{i}.json") for i in range(va.POOL_MIN + 5)]
+saved = va.check_one, os.environ.get("VALIDATE_JOBS")
+os.environ["VALIDATE_JOBS"] = "2"
+try:
+    va.check_one = lambda path, corpus, allowed, requeue=(): (path.stem, None, False)
+    assert [text for text, _, _ in va.check_all(many, [], {})] == [p.stem for p in many]
+    va.check_one = lambda path, corpus, allowed, requeue=(): (
+        os.kill(os.getpid(), signal.SIGKILL) if path == many[100] else (path.stem, None, False))
+    try:
+        list(va.check_all(many, [], {}))
+    except BrokenProcessPool:
+        pass
+    else:
+        raise AssertionError("a killed worker's puzzles were passed over")
+finally:
+    va.check_one = saved[0]
+    os.environ.pop("VALIDATE_JOBS") if saved[1] is None else os.environ.update(VALIDATE_JOBS=saved[1])
 
 print(f"test_validate_shard: ok ({len(paths)} puzzles)")

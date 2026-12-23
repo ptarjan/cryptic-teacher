@@ -51,7 +51,7 @@ And checks that need the whole puzzle in hand:
 Usage: python3 tools/validate_annotations.py [--unscoped] [--tighten] [puzzle-number ...]
        python3 tools/validate_annotations.py --explain [check-name]
 With no arguments, validates every puzzle that has at least one annotation.
-`--shard i/n` (the deploy runs 0/4 .. 3/4) does that for the puzzles whose id
+`--shard i/n` (the deploy runs 0/3 .. 2/3) does that for the puzzles whose id
 hashes to i of n; the ratchet is per puzzle, so each shard enforces its own
 slice and the backlog totals it prints are the slice's.
 `--tighten` records what the run saw in annotation_backlog.json, lowering
@@ -1528,9 +1528,11 @@ def check_all(paths, corpus, allowed, requeue=()):
         for path in paths:
             yield check_one(path, corpus, allowed, requeue)
         return
+    import concurrent.futures
     _POOL_JOB = (corpus, allowed, requeue)
-    with multiprocessing.get_context("fork").Pool(jobs) as pool:
-        yield from pool.imap(_pool_one, paths, POOL_CHUNK)
+    # Not multiprocessing.Pool: when a worker is killed (memory), that one waits for its answers for ever, and this raises.
+    with concurrent.futures.ProcessPoolExecutor(jobs, multiprocessing.get_context("fork")) as pool:
+        yield from pool.map(_pool_one, paths, chunksize=POOL_CHUNK)
 
 
 def shard_of(stem, n):
