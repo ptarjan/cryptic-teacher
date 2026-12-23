@@ -63,7 +63,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -442,10 +443,32 @@
     "enumeration": "5"
    },
    "solution": "PERDU",
-   "annotationWithheld": {
-    "why": "'Hidden drupe': PERDU is an anagram of 'drupe' and means 'hidden', but the clue has no anagram indicator unless 'Hidden' is both definition and indicator.",
-    "clue": "Hidden drupe",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hidden",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "drupe",
+       "at": 7,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stone fruit, such as a plum, is out of sight.",
+     "walkthrough": "'Hidden' looks like a hint to search inside the clue, but it is the definition. A drupe is a fruit with a stone.",
+     "definitionFit": "It is a word borrowed from French, meaning concealed or lost to view, used of soldiers lying in ambush."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hidden"
+    }
    }
   },
   {

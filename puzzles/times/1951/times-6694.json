@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -238,9 +239,39 @@
     "enumeration": "4"
    },
    "solution": "AMID",
-   "annotationWithheld": {
-    "why": "'7 makes it neat' (4): pure wordplay with no definition (AMID + NEAT rearranged = ANIMATED, 'it' standing for the answer); the schema needs a def or a preamble and the puzzle has neither.",
-    "clue": "7 makes it neat"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "makes it",
+       "at": 2,
+       "note": "one set of letters is made up of the answer's letters together with some others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "7",
+       "at": 0,
+       "gives": "ANIMATED",
+       "note": "the number points to the answer at 7 down, a word meaning lively"
+      },
+      {
+       "words": "neat",
+       "at": 11,
+       "note": "these four letters are the ones to take away from the longer word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Seven of something tidies a thing up.",
+     "walkthrough": "The clue has no definition: 'it' stands for the answer, whose letters join those of 'neat' to make the word at 7 down."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "7"
+    }
    }
   },
   {
@@ -807,9 +838,44 @@
     "enumeration": "10"
    },
    "solution": "CANTILEVER",
-   "annotationWithheld": {
-    "why": "'Opposed, and clever about it' (10): pure wordplay with no definition (CLEVER around ANTI = CANTILEVER); the schema needs a def or a preamble and the puzzle has neither.",
-    "clue": "Opposed, and clever about it"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 9,
+       "note": "and tells you that two parts are to be combined"
+      },
+      {
+       "text": "about it",
+       "at": 20,
+       "note": "about can mean surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "clever",
+       "at": 13,
+       "note": "this word is used just as it is printed"
+      },
+      {
+       "words": "Opposed",
+       "at": 0,
+       "gives": "ANTI",
+       "note": "anti describes someone who is against a thing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is against a plan and is being shrewd in resisting it.",
+     "walkthrough": "The clue has no definition, only building instructions. The word they build is a projecting beam fixed at one end, as in some bridges."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -878,9 +944,40 @@
     "enumeration": "7"
    },
    "solution": "LEVERET",
-   "annotationWithheld": {
-    "why": "'Always allowed in' (7): pure wordplay with no definition (EVER inside LET = LEVERET); the schema needs a def or a preamble and the puzzle has neither.",
-    "clue": "Always allowed in"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in puts one part inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "allowed",
+       "at": 7,
+       "gives": "LET",
+       "note": "let means permitted"
+      },
+      {
+       "words": "Always",
+       "at": 0,
+       "gives": "EVER",
+       "note": "ever can mean at all times, as in 'ever hopeful'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is never refused entry.",
+     "walkthrough": "The clue has no definition, only building instructions. The word they build is a young hare."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -934,13 +1031,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "Say, love's in a, tangle",
+    "text": "Say, love's in a tangle",
     "enumeration": "7"
    },
    "solution": "SAVELOY",
-   "annotationWithheld": {
-    "why": "'Say, love's in a tangle' (7): pure wordplay with no definition (SAY + LOVE rearranged = SAVELOY); the schema needs a def or a preamble and the puzzle has neither.",
-    "clue": "Say, love's in a, tangle"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in a tangle",
+       "at": 12,
+       "note": "things in a tangle are twisted out of their proper order, as these letters are"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Say",
+       "at": 0,
+       "note": "this word gives its own letters to the mixture"
+      },
+      {
+       "words": "love's",
+       "at": 5,
+       "gives": "LOVE",
+       "note": "the 's is short for 'is', so only the word before it gives letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Admit it: a romance has become hopelessly complicated.",
+     "walkthrough": "The clue has no definition, only building instructions. The word they build is a highly seasoned British sausage, sold in fish and chip shops."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tangle"
+    }
    }
   },
   {
@@ -1132,10 +1259,32 @@
     "enumeration": "7"
    },
    "solution": "SETEBOS",
-   "annotationWithheld": {
-    "why": "'So beset as a god' (7): SETEBOS is an anagram of SO BESET with no separate anagram indicator; only 'beset' could signal it, and it is also fodder, so one word does two jobs.",
-    "clue": "So beset as a god",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a god",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "So beset",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is as harassed as a deity.",
+     "walkthrough": "In The Tempest this is the deity of Caliban's mother, the witch Sycorax; Browning wrote a poem about Caliban's thoughts on him.",
+     "definitionFit": "Caliban names this being in The Tempest as the deity his mother worshipped."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "beset"
+    }
    }
   },
   {
