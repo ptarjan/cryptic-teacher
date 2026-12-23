@@ -22,7 +22,8 @@
   "check": "grid rebuilt from the blog's light list (unique); every answer written into it with each crossing agreeing"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -66,7 +67,6 @@
      "definitionFit": "The young of a frog or toad lives in water as a larva before it grows legs."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "European"
     }
@@ -104,7 +104,6 @@
      "definitionFit": "The verb sense is confronting a problem, the noun sense is the ropes and pulleys of a hoist."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -166,7 +165,6 @@
      "definitionFit": "A face or delivery showing no emotion reveals nothing of what the speaker thinks."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "vessel"
     }
@@ -213,7 +211,6 @@
      "definitionFit": "Definition by generalisation: something recurring every eight years happens at a fixed, regular interval."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "translated"
     }
@@ -260,7 +257,6 @@
      "definitionFit": "Definition by association: Drake sailed her round the world under Elizabeth I, so she belongs to that reign."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "misdirectedWord": "works"
     }
@@ -312,7 +308,6 @@
      "definitionFit": "This river rises near Johannesburg and flows to the Indian Ocean through Mozambique."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "river"
     }
@@ -339,46 +334,47 @@
      }
     ],
     "wordplay": {
-     "op": "cycling",
-     "unchecked": true,
-     "gives": "LIE",
+     "op": "move",
      "indicators": [
       {
        "text": "delaying",
-       "note": "to delay something is to put it off"
-      },
-      {
-       "text": "start of",
-       "note": "start of Easter names the opening letter of that word, the one held back to the end"
+       "at": 7,
+       "note": "delaying something makes it come later, so a letter moves further on"
       }
      ],
      "parts": [
       {
-       "op": "charade",
+       "words": "Priest",
+       "at": 0,
+       "gives": "ELI",
+       "note": "Eli is the priest in the Bible who brought up Samuel"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start of",
+         "at": 16,
+         "note": "the start of a word is its first letter"
+        }
+       ],
        "parts": [
         {
-         "words": "Priest",
-         "gives": "LI",
-         "note": "Eli, the priest who raised Samuel, a crossword regular, with his E held back"
-        },
-        {
          "words": "Easter",
-         "gives": "E",
-         "note": "the E, first letter of Easter, moved to the end"
+         "at": 25
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A priest putting off the first telling of the Easter story.",
-     "walkthrough": "The E at the start of ELI is also the start of Easter; delaying it to the back turns the priest into the answer.",
-     "definitionFit": "Plain synonym in the sense of telling stories: an untruth."
+     "surface": "A clergyman holds up the opening of the Resurrection narrative.",
+     "walkthrough": "'Easter Story' looks like one phrase, the Gospel account; split it, and only the last word is the definition.",
+     "definitionFit": "A story can be an untruth, as when a child is told off for telling stories."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "Easter"
+     "misdirectedWord": "Story"
     }
    }
   },
@@ -429,7 +425,6 @@
      "definitionFit": "A common Welsh first name, so a woman one might meet in a Welsh town."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "misdirectedWord": "good"
     }
@@ -512,7 +507,6 @@
      "definitionFit": "An ocarina is a small egg-shaped vessel flute, played by blowing, so it is a wind instrument."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "wings"
     }
@@ -559,7 +553,6 @@
      "definitionFit": "Outposts are remote settlements or territories far from the centre."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -611,7 +604,6 @@
      "definitionFit": "A coastline is the boundary of a country where it meets the sea."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Begin"
     }
@@ -664,7 +656,6 @@
      "definitionFit": "A graft is a shoot inserted into another plant to grow on it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Shoot"
     }
@@ -715,7 +706,6 @@
      "definitionFit": "The lupin is a flowering garden plant."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Blooming"
@@ -785,7 +775,6 @@
      "definitionFit": "Andantino is the musical direction for a moderately gentle, walking pace."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "love"
     }
@@ -837,7 +826,6 @@
      "definitionFit": "Disinterest means impartial detachment, having no stake in the outcome."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Detachment"
     }
@@ -899,7 +887,6 @@
      "definitionFit": "Antiperspirant, as an adjective, describes something that prevents sweating."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -945,7 +932,6 @@
      "definitionFit": "Identical twins come from one egg and look alike."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "broadcasting"
     }
@@ -1012,7 +998,6 @@
      "definitionFit": "Escargot, a snail, is classic French food."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true
     }
    }
@@ -1095,7 +1080,6 @@
      "definitionFit": "Doing something single-handedly means doing it unaided."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "run"
     }
@@ -1144,7 +1128,6 @@
      "definitionFit": "Nautili, plural of nautilus, are shelled cephalopod molluscs."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -1211,7 +1194,6 @@
      "definitionFit": "A lenient person is merciful and permissive, the same as being tolerant of faults."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "fast"
     }
@@ -1267,7 +1249,6 @@
      "definitionFit": "A collect is a brief liturgical prayer said on a particular day, so it is one kind of prayer."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "collect"
@@ -1321,7 +1302,6 @@
      "definitionFit": "The word comes from Latin for overflowing, a supply more than enough."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "ball"
     }
@@ -1369,7 +1349,6 @@
      "definitionFit": "Daleks are the chief alien adversaries of Doctor Who."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true
     }
    }
@@ -1406,7 +1385,6 @@
      "definitionFit": "Pavarotti was a tenor, and tenor also means the general course or drift."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1443,7 +1421,6 @@
      "definitionFit": "To grill someone is to interrogate them hard; to grill food is to cook it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "cook"
     }
@@ -1521,7 +1498,6 @@
      "definitionFit": "Treachery is betrayal of trust, and infidelity is betrayal of a partner or cause, so they are synonyms."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "test"
     }
@@ -1559,7 +1535,6 @@
      "definitionFit": "To tat is to make lace by knotting thread with a shuttle."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1621,7 +1596,6 @@
      "definitionFit": "A spinney is a small wood or copse, and a thicket is a dense growth of shrubs and trees."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "leader"
     }
@@ -1691,7 +1665,6 @@
      "definitionFit": "The 1962 satellite that first relayed live television across the Atlantic."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "deserters"
     }

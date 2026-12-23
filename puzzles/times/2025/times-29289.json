@@ -22,7 +22,8 @@
   "check": "grid rebuilt from the blog's light list (unique); every answer written into it with each crossing agreeing; the blog titled it No 28289, which the sequence puts at 29289"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -78,7 +79,6 @@
      "definitionFit": "An occasion is a particular happening or event, so it matches incident."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "over"
     }
@@ -162,7 +162,6 @@
      "definitionFit": "Chamomile is a daisy-like plant whose dried flowers are steeped to brew a herbal infusion."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "misdirectedWord": "milk"
     }
@@ -209,7 +208,6 @@
      "definitionFit": "An alembic is an old distilling apparatus used by alchemists and early chemists."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "breaking"
     }
@@ -240,26 +238,27 @@
      "parts": [
       {
        "op": "first",
-       "unchecked": true,
-       "gives": "IG",
        "indicators": [
         {
          "text": "originally",
-         "note": "take the original, that is first, letters"
+         "at": 5,
+         "note": "originally means at the origin, so only the opening letter of each word is wanted"
         }
        ],
        "parts": [
         {
-         "unchecked": true,
-         "words": "originally included guest",
-         "gives": "IG",
-         "select": "first",
-         "note": "first letters of Included and Guest"
+         "words": "included",
+         "at": 16
+        },
+        {
+         "words": "guest",
+         "at": 25
         }
        ]
       },
       {
        "words": "facilities",
+       "at": 31,
        "gives": "LOO",
        "note": "'the facilities' is a polite word for the toilet; a loo is a toilet"
       }
@@ -271,7 +270,6 @@
      "definitionFit": "An igloo is a dome-shaped Inuit dwelling, a home."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "facilities"
     }
@@ -318,7 +316,6 @@
      "definitionFit": "Nod means sleep, as in the land of Nod or a quick nod in an armchair."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "regularly"
     }
@@ -384,7 +381,6 @@
      "definitionFit": "To misuse something is to treat it wrongly, so wrong as a verb (to do wrong by) matches it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Reflect"
     }
@@ -452,7 +448,6 @@
      "definitionFit": "Macedonia was the ancient kingdom of Philip II and Alexander the Great."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "party"
@@ -490,7 +485,6 @@
      "definitionFit": "A common fork-tailed bird, and the verb for gulping a drink, which 'down' is a plain synonym of."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "down"
@@ -554,7 +548,6 @@
      "definitionFit": "A skein is the collective noun for geese in flight."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "hide"
     }
@@ -607,7 +600,6 @@
      "definitionFit": "A single contest in a sport, such as a football fixture, is called either."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "home"
     }
@@ -675,7 +667,6 @@
      "definitionFit": "A lady chapel is a chapel dedicated to the Virgin Mary within a larger church."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Couple"
     }
@@ -728,7 +719,6 @@
      "definitionFit": "Hot-blooded means passionate and easily roused, so wild in temper."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "running"
     }
@@ -766,7 +756,6 @@
      "definitionFit": "A kitchen cabinet for crockery, and the theatre worker who dresses the cast."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "one"
@@ -816,7 +805,6 @@
      "definitionFit": "The lynx is a wild cat that hunts hares and deer."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Hunter"
     }
@@ -867,7 +855,6 @@
      "definitionFit": "Discrete means separate and distinct."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Separated"
     }
@@ -943,7 +930,6 @@
      "definitionFit": "The worm burrows and moves through the soil, so it travels under the ground."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Underground"
@@ -997,7 +983,6 @@
      "definitionFit": "Newish means fairly new, somewhat recent."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "old"
     }
@@ -1044,7 +1029,6 @@
      "definitionFit": "To superpose is to place one thing over another."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "attitude"
     }
@@ -1092,7 +1076,6 @@
      "definitionFit": "A teaser is short for brain-teaser, a puzzling question."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "time"
@@ -1140,7 +1123,6 @@
      "definitionFit": "A salient is a part of a front line or fortification that projects forward."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "projection"
     }
@@ -1197,7 +1179,6 @@
      "definitionFit": "A stanhope is a light, open, horse-drawn carriage, named after its designer."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true
     }
    }
@@ -1258,7 +1239,6 @@
      "definitionFit": "A definition by location: the answer is a real market town north of London, in the English county of Hertfordshire."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "in"
     }
@@ -1286,39 +1266,28 @@
     ],
     "wordplay": {
      "op": "cycling",
-     "unchecked": true,
-     "gives": "IDOL",
      "indicators": [
       {
-       "text": "behind",
-       "note": "the named letter goes to the back"
+       "text": "length behind",
+       "at": 32,
+       "note": "L is the abbreviation for length, and behind says that this letter drops back to the rear of the word"
       }
      ],
      "parts": [
       {
-       "op": "charade",
-       "parts": [
-        {
-         "words": "swimming pool",
-         "gives": "IDO",
-         "note": "a lido is a public open-air swimming pool; its L is the letter that moves"
-        },
-        {
-         "words": "length",
-         "gives": "L",
-         "note": "L = length, shifted from the front of LIDO to the back"
-        }
-       ]
+       "words": "swimming pool",
+       "at": 17,
+       "gives": "LIDO",
+       "note": "a lido is an open-air public swimming pool in Britain"
       }
      ]
     },
     "explanation": {
-     "surface": "The favourite lad is in the pool, a length behind the others.",
-     "walkthrough": "'Blue-eyed boy' is a British phrase for a favourite, someone who can do no wrong.",
-     "definitionFit": "'blue-eyed boy' is British slang for someone adored and favoured, which is what an idol is."
+     "surface": "A favourite lad is swimming, a length down on the others.",
+     "walkthrough": "'Length behind' sounds like a swimmer losing a race; the length is a single letter that goes to the back.",
+     "definitionFit": "A blue-eyed boy is somebody's favourite, a person who is adored and can do no wrong."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "length"
     }
@@ -1364,7 +1333,6 @@
      "definitionFit": "A stage or screen play is one kind of show."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "before"
@@ -1428,7 +1396,6 @@
      "definitionFit": "Hereditary means passed down from one generation to the next, as a bequest is."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "present"
     }
@@ -1494,7 +1461,6 @@
      "definitionFit": "A datum is a single piece of information, one given fact used as a basis for reasoning."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1583,7 +1549,6 @@
      "definitionFit": "Malevolent describes someone wishing harm on others, close in sense to spiteful."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "heartless"
     }
@@ -1636,7 +1601,6 @@
      "definitionFit": "A plain synonym, both verbs: to bring something to a close, as in finishing or ending a job."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "marks"
     }
@@ -1683,7 +1647,6 @@
      "definitionFit": "A tire, the metal rim round a cartwheel, is one kind of hoop."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "tire"
@@ -1731,7 +1694,6 @@
      "definitionFit": "A bantam is a small fighting cock, and a bantamweight is a boxer."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "coverage"
@@ -1785,7 +1747,6 @@
      "definitionFit": "A plain synonym in verb form: both mean to lord it over people and order them about."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "pit"
     }

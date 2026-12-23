@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1242,7 +1243,7 @@
         {
          "text": "in",
          "at": 17,
-         "note": "in puts that letter inside the word for the Mediterranean"
+         "note": "in puts one piece within the letters of another"
         }
        ],
        "parts": [
@@ -1253,10 +1254,20 @@
          "note": "the Mediterranean is an example of a sea"
         },
         {
-         "words": "attending",
-         "at": 7,
-         "gives": "T",
-         "note": "read as att-ending, the ending of att is the letter T"
+         "op": "last",
+         "indicators": [
+          {
+           "text": "ending",
+           "at": 10,
+           "note": "the ending of something is its final letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "att",
+           "at": 7
+          }
+         ]
         }
        ]
       },
@@ -1269,12 +1280,13 @@
      ]
     },
     "explanation": {
-     "surface": "A ship is in attendance somewhere in the Mediterranean, possibly in French waters.",
-     "walkthrough": "'attending' has to be read as att-ending to give T; the blogger suspects the setter meant AT, which does not fit.",
-     "definitionFit": "A ship driven by steam power is a type of vessel."
+     "surface": "A ship is on duty somewhere off the south coast of France.",
+     "walkthrough": "'attending' has to be split as 'att-ending'. Solvers objected at the time that 'att' is not a word.",
+     "definitionFit": "A ship driven by its boilers and engine is one kind of vessel."
     },
     "features": {
      "aptDefinition": false,
+     "joke": "pun",
      "misdirectedWord": "attending"
     }
    }

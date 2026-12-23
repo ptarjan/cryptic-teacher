@@ -22,7 +22,8 @@
   "check": "grid rebuilt from the blog's light list (unique); every answer written into it with each crossing agreeing"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -66,7 +67,6 @@
      "definitionFit": "A speculative claim is conjecture offered without supporting evidence, which is exactly what lacking proof describes."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "parking"
     }
@@ -119,7 +119,6 @@
      "definitionFit": "A psalm is a sacred song or hymn, especially one of those collected in the biblical Book of Psalms."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "climbing"
     }
@@ -182,7 +181,6 @@
      "definitionFit": "The opossum is an American marsupial, carrying its young in a pouch like a kangaroo."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "puddle"
     }
@@ -225,7 +223,6 @@
      "definitionFit": "In the saying, the cooking pan is where you start before landing in the flames, so it precedes the fire as things worsen."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Fire"
@@ -295,7 +292,6 @@
      "definitionFit": "An electron gun produces a focused stream of electrons, as in an old cathode-ray television, so it literally makes a beam."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "beamer"
@@ -344,7 +340,6 @@
      "definitionFit": "A sap is an informal word for a gullible, foolish person, so it can stand in for a fool."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "step"
     }
@@ -395,7 +390,6 @@
      "definitionFit": "A locus is a particular position or place, the exact point where something is situated or happens."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "bulk"
     }
@@ -452,7 +446,6 @@
      "definitionFit": "Lymph is the clear bodily liquid carried by the lymphatic system, essential to immunity."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "drained"
     }
@@ -499,7 +492,6 @@
      "definitionFit": "A cantata is a musical composition for voices and instruments, typically with solo arias, performed in church or concert."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "May"
     }
@@ -539,7 +531,6 @@
      "definitionFit": "The fielder stationed between second and third base is named for the position, and the word splits into two garments."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "outfit"
@@ -589,7 +580,6 @@
      "definitionFit": "Anodyne describes something bland and inoffensive, deliberately unlikely to upset or provoke anyone."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "eat"
     }
@@ -652,7 +642,6 @@
      "definitionFit": "Pimento is another name for allspice, the dried berry used as a spice, and also a sweet red pepper."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "love"
     }
@@ -699,7 +688,6 @@
      "definitionFit": "Freemasons wear ceremonial aprons, echoing stonemasons' working aprons, so the question mark signals a definition by example."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "apron"
     }
@@ -762,7 +750,6 @@
      "definitionFit": "To take heart is to gain encouragement or comfort, which is close to drawing satisfaction or reassurance from something."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "organ"
     }
@@ -815,7 +802,6 @@
      "definitionFit": "Krugerrands are South African gold coins, bought chiefly as an investment in the precious metal."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Shopping"
     }
@@ -862,7 +848,6 @@
      "definitionFit": "An ism is an informal word for any distinctive theory, belief system or ideology, taken from words ending in that suffix."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "leads"
     }
@@ -945,7 +930,6 @@
      "definitionFit": "Importunate describes someone persistently pressing demands, just as an insistent person keeps urging and will not let a request drop."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "snubbed"
     }
@@ -997,7 +981,6 @@
      "definitionFit": "Proud can mean projecting above a surface, as a nail stands proud, and protuberant means bulging outward."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "Proud"
     }
@@ -1025,34 +1008,36 @@
     ],
     "wordplay": {
      "op": "spoonerism",
+     "spelt": "ERSTWHILE",
      "indicators": [
       {
        "text": "Spooner's",
-       "note": "the Reverend Spooner swapped the starting sounds of words, so opening sounds trade places"
+       "at": 4,
+       "note": "Spooner was the Oxford don known for swapping the opening sounds of words"
       }
      ],
      "parts": [
       {
        "words": "most useless",
-       "gives": "WHERST",
-       "note": "most useless is worst; the Spooner swap hands its W sound to the next word"
+       "at": 14,
+       "gives": "WORST",
+       "note": "the most useless of a group is the worst"
       },
       {
-       "words": "key?",
-       "gives": "ILE",
-       "note": "a key is a small low island, as in the Florida Keys, and it picks up the W sound"
+       "words": "key",
+       "at": 27,
+       "gives": "ISLE",
+       "note": "a key is a low island, as in the Florida Keys"
       }
      ]
     },
     "explanation": {
-     "surface": "A doddering clergyman asks which island key is the least use.",
-     "walkthrough": "'Key' tempts you towards locks or music; it is a low island. Moving the W sound from the first word to the second gives the answer.",
-     "definitionFit": "Erstwhile means former or of an earlier time, so an erstwhile friend is an old one."
+     "surface": "The Reverend Spooner has an ancient key that opens nothing.",
+     "walkthrough": "'Key' looks like something for a lock; it is an island. The second word has no opening consonant, so the W simply crosses over.",
+     "definitionFit": "An old friend or colleague is a former one."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
-     "joke": "absurd",
      "misdirectedWord": "key"
     }
    }
@@ -1130,7 +1115,6 @@
      "definitionFit": "To second-guess someone is to predict what they will do or think, which is to anticipate them."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "extra"
     }
@@ -1193,7 +1177,6 @@
      "definitionFit": "To figure something is to calculate it, work it out with numbers, which is what computing means."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "figure"
     }
@@ -1230,7 +1213,6 @@
      "definitionFit": "The short word is informal both for dancing to popular music and for a light blow to the head."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "hit"
@@ -1296,7 +1278,6 @@
      "definitionFit": "A session in British slang is a prolonged spell of heavy drinking, and a booze-up is exactly that party."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "session"
     }
@@ -1343,7 +1324,6 @@
      "definitionFit": "Semilunar combines Latin for half and moon, describing a crescent form such as the semilunar valves of the heart."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Numeral"
     }
@@ -1396,7 +1376,6 @@
      "definitionFit": "A laird is the Scottish term for a person who owns a large landed estate."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "fat"
     }
@@ -1448,7 +1427,6 @@
      "definitionFit": "A whorl is a spiral pattern of ridges forming part of a fingerprint, so it is one element of the mark a finger leaves."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "impression"
@@ -1503,7 +1481,6 @@
      "definitionFit": "A bed in geology is a stratum of rock, one horizontal band, which is also called a layer."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "bed"
     }
@@ -1566,7 +1543,6 @@
      "definitionFit": "A don is a university lecturer, so donnish means learned and scholarly, which is what erudite describes."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "about"
     }
@@ -1603,7 +1579,6 @@
      "definitionFit": "The word means a goal one intends, as in 'to that purpose', and also death or finish, slangily called curtains."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "curtains"
@@ -1651,7 +1626,6 @@
      "definitionFit": "Naivety is a lack of worldly experience, a trusting simplicity close in sense to innocence."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Silly"
     }
@@ -1704,7 +1678,6 @@
      "definitionFit": "A rage is a craze or fashion, as in 'all the rage', and a trend is a current fashion."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "rage"
     }
@@ -1766,7 +1739,6 @@
      "definitionFit": "Distemper is a viral disease of dogs and other animals, and complaint is a general word for an illness."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "check"
     }
