@@ -679,7 +679,8 @@ def source_held(pid, cache=None, crops=None):
     the share does not answer (nothing then says the page is gone, but nothing says it is there): the crop is not given up
     on a doubt. grid_ocr_cache.evict_crops evicts a clue crop only where this is true; the .json, .box and .miss stay."""
     cache, crops = cache or filer.CACHE, crops or filer.CROPS
-    if downloads.share_unreachable():
+    import local_mirror
+    if downloads.share_unreachable() or local_mirror.path():  # a partial copy cannot say the page is still there
         return False
     d = crops / "clues"
     try:

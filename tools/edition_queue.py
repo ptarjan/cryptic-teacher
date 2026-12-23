@@ -594,12 +594,15 @@ def unit_main(spec):
     import local_mirror
     local_mirror.guard()
     try:
-        return unit_status(unit, lambda: run_unit(unit, Path(spec["cache"]), spec["puzzles"] and Path(spec["puzzles"]),
-                                                  scan_queue.when(spec["reread"])))
+        status = unit_status(unit, lambda: run_unit(unit, Path(spec["cache"]), spec["puzzles"] and Path(spec["puzzles"]),
+                                                    scan_queue.when(spec["reread"])))
+        local_mirror.check()
+        return status
     except local_mirror.NotCopied as e:
-        local_mirror.want(unit, e.args[0])
-        log(f"{unit['kind']} {unit['rel']}: waits for the copy of {e.args[0]}")
-        return EXITS["deferred"]
+        local_mirror.want(unit, *e.args)
+        print(f"{unit['kind']} {unit['rel']}: waits for the copy of {e.args[0]}", file=sys.stderr, flush=True)  # log() comes later in this file
+        import edition_commit
+        return edition_commit.EXITS["deferred"]
 
 
 def load_reach(names, reach):
@@ -5972,12 +5975,8 @@ class _Poller:
         import local_mirror
         if local_mirror.path():
             # Never plan against a partial copy: the planner reads pages all over the corpus and takes a refused
-            # one as "no". The saved plan stands; each unit re-checks it is current as it starts.
-            # Read directly, not by last_plan: its key holds the cache's folder, which moved; units name editions only.
-            try:
-                return tuple(json.loads(Path(self.plan_file).read_text())["plan"])
-            except (FileNotFoundError, ValueError, KeyError):
-                raise SystemExit(f"CT_LOCAL_MIRROR: no saved plan at {self.plan_file}, and none is made against a partial copy")
+            # one as "no". The saved plan stands.
+            return local_mirror.saved_plan(self.plan_file)
         self.notice_refetches(notes)
         sc, rd = plan_on_disk(self.papers, self.cache, self.reread, notes)
         return sc, rd, self.plan_fetch_units(notes)
@@ -6672,6 +6671,9 @@ def plan_version(code):
 def keep_plan(path, key, made, at, took=0.0):
     """Save plan `made` (scans, reads, fetches), made at `at` (time.time())
     in `took` seconds, for a run with `key`'s arguments."""
+    import local_mirror
+    if local_mirror.path():
+        return  # the saved plan and the time it was made stay as they are (local_mirror.saved_plan)
     tmp = Path(f"{path}.tmp")
     # Streamed to the file: json.dumps made the whole ~40 MB text (and its encoder's chunks) on the heap
     # at each plan, the fragmentation the parent kept as resident memory.

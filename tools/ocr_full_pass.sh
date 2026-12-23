@@ -265,7 +265,7 @@ mkdir -p "$HOME/.cache/archive_org_crops/unfiled"
 # itself). The cryptic-gale-inbox plugin does the same every minute.
 # OCR_FULL_PASS_NO_SYNC=1 skips it on a host that cannot reach the Mac
 # folder (the desktop): the plugin there publishes the same page.
-if [ -z "${OCR_FULL_PASS_NO_SYNC:-}" ]; then
+if [ -z "${OCR_FULL_PASS_NO_SYNC:-}" ] && [ -z "${CT_LOCAL_MIRROR:-}" ]; then
   python3 tools/gale_inbox.py sync ||
     echo "gale_inbox sync failed (rc=$?); the progress page is not refreshed"
 fi
@@ -291,9 +291,21 @@ finish() {  # finish <rc>: say so and exit
 # work on this host's CPU, so each starts only while a core is idle
 # (edition_queue.local_cpu, mem_gate.idle_room); the burn keeps the rest.
 TROVE_WORKERS="${OCR_FULL_PASS_TROVE_WORKERS:-6}"
-slices "editions off archive.org and Gale, Trove articles, Listener pages, and their fetches" python3 tools/edition_queue.py run \
-  --reread "$REREAD_BEFORE" --out "$HOME/.cache/archive_org_crops/unfiled" --trove-workers "$TROVE_WORKERS" \
-  --fetch archive.org --fetch trove --fetch nation || finish 1
+run_slices() {
+  slices "editions off archive.org and Gale, Trove articles, Listener pages, and their fetches" python3 tools/edition_queue.py run \
+    --reread "$REREAD_BEFORE" --out "$HOME/.cache/archive_org_crops/unfiled" --trove-workers "$TROVE_WORKERS" \
+    --fetch archive.org --fetch trove --fetch nation
+}
+if [ -n "${CT_LOCAL_MIRROR:-}" ]; then
+  # A copy of the share still filling (tools/local_mirror.py): a pass that ran out of copied units waits for more.
+  # The steps after the pass read share folders the copy does not hold whole, so none of them runs.
+  while :; do
+    run_slices || finish 1
+    sleep "${CT_LOCAL_MIRROR_WAIT:-900}" &
+    wait $! || finish 0
+  done
+fi
+run_slices || finish 1
 # Fill the canberra files' empty answers from solution grids fetched since
 # they were filed (a puzzle's solution prints in a later article).
 nice -n 19 python3 tools/trove_solution_ocr.py --fill ||

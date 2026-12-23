@@ -1,120 +1,292 @@
-"""The queue reading a PC copy of the media share (CT_LOCAL_MIRROR=<ready file>): a unit whose editions are
-not all copied yet is left out of the queue and waits, never tried, so nothing is recorded about it.
+"""The queue reading a PC copy of the media share (CT_LOCAL_MIRROR=<ready file>, CT_DOWNLOADS=<the copy>).
 
-The ready file is appended to by tools_local/media_copy.py, one "<item>/<edition dir>" a line, after that
-edition's folder is complete. Unset: every function here is a no-op. Fetches (they would write new editions into
-the copy) and the Listener, Trove and Nation units (what they read is not all copied) wait while it is set."""
+Nothing the copy does not hold reads as absent. tools_local/media_copy.py fills it and appends to the ready file
+one "<item>/<edition dir>" a line when that edition's folder (and its saved readings) is complete.
+
+  - The queue leaves out a unit whose edition or "needs" are not ready: it waits, never tried.
+  - In a unit's process (guard) a miss under the copy raises NotCopied instead: the unit defers with no row, the
+    need goes to <ready>.wants, and the copier fetches that file or folder. It answers in <ready>.got: "file",
+    "dir" (exists, not listed), "listed" (every file of the folder is here) or "gone" (not on the share: from
+    then on it reads as absent). A read error there is never answered, so its unit keeps waiting.
+  - "Gale crosswords" is beside the share's root and is not copied: a unit that reaches it waits.
+  - Fetches and the Listener, Trove and Nation units wait while the copy is in use.
+  - No new plan is made: the saved one stands, less the reads done since it was made.
+
+Unset: every function here is a no-op."""
 import builtins
+import datetime
 import io
 import json
 import os
+import sys
 import time
 
-#: Seconds between looks at the ready file (a new line lays the whole queue out again).
+#: Seconds between looks at the ready and got files (a change lays the whole queue out again).
 EVERY = 60
+EDITIONS = "archive_org_editions"
+READINGS = "archiveorg-source"
+GALE = "!gale-crosswords"
 
-_STATE = {"path": None, "pos": 0, "ready": set(), "at": 0.0}
+_STATE = {"path": None, "at": 0.0, "ready": set(), "got": {}, "wants": {}, "sig": None}
+_KEYS = {}
+#: The NotCopied this unit process raised, if any (check).
+_HIT = [None]
 
 
 def path():
     return os.environ.get("CT_LOCAL_MIRROR") or None
 
 
-def version(now=None):
-    """The number of editions ready, the file read at most every EVERY seconds; 0 when off."""
-    p = path()
-    if not p:
-        return 0
-    now = time.monotonic() if now is None else now
-    if _STATE["path"] != p:
-        _STATE.update(path=p, pos=0, ready=set(), at=0.0)
-    elif now - _STATE["at"] < EVERY:
-        return len(_STATE["ready"])
-    _STATE["at"] = now
+def _rows(p):
+    """The whole lines of `p`, none when it is missing."""
     try:
-        with open(p, "rb") as f:
-            if os.fstat(f.fileno()).st_size < _STATE["pos"]:
-                _STATE.update(pos=0, ready=set())
-            f.seek(_STATE["pos"])
+        with io.open(p, "rb") as f:
             data = f.read()
     except FileNotFoundError:
-        _STATE.update(pos=0, ready=set())
+        return []
+    return data[:data.rfind(b"\n") + 1].decode().split("\n")[:-1]
+
+
+def _size(p):
+    try:
+        return os.stat(p).st_size
+    except FileNotFoundError:
         return 0
-    end = data.rfind(b"\n") + 1
-    _STATE["ready"].update(data[:end].decode().split("\n")[:-1])
-    _STATE["pos"] += end
-    return len(_STATE["ready"])
 
 
-def waits(unit):
-    """Whether `unit` must wait for the copy."""
+def refresh(now=None, force=False):
+    p = path()
+    now = time.monotonic() if now is None else now
+    if _STATE["path"] == p and not force and now - _STATE["at"] < EVERY:
+        return
+    sig = (p, _size(p), _size(p + ".got"), _size(p + ".wants"))
+    _STATE.update(path=p, at=now)
+    if sig == _STATE["sig"]:
+        return
+    got, wants = {}, {}
+    for line in _rows(p + ".got"):
+        r = json.loads(line)
+        got.setdefault(r["need"], set()).add(r["state"])
+    for line in _rows(p + ".wants"):
+        r = json.loads(line)
+        wants.setdefault(r["unit"], set()).add((r["need"], r["op"]))
+    _STATE.update(sig=sig, ready=set(_rows(p)), got=got, wants=wants)
+
+
+def version(now=None):
+    """Moves when the copy grew; 0 when off."""
     if not path():
-        return False
-    version()
-    if unit.get("kind") == "fetch" or unit.get("paper") in ("listener", "trove", "nationmag"):
-        return True
-    ready = _STATE["ready"]
-    return any(rel not in ready for rel in (unit["rel"], *(unit.get("needs") or ()), *wants().get(_key(unit), ())))
-
-
-class NotCopied(BaseException):
-    """A unit touched an edition not copied yet. A BaseException: no `except Exception` or `except OSError` between
-    here and unit_main may turn it into "that file is not there" and record a verdict."""
+        return 0
+    refresh(now)
+    return _STATE["sig"]
 
 
 def _key(unit):
     return "|".join((unit.get("kind") or "", unit.get("paper") or "", unit.get("rel") or ""))
 
 
-_WANTS = {"at": None, "rows": {}}
+def _edition_of(need):
+    """"<item>/<edition>" when `need` names an edition folder, else None."""
+    parts = need.split("/")
+    return "/".join(parts[1:]) if len(parts) == 3 and parts[0] == EDITIONS and "." not in parts[2] else None
 
 
-def wants():
-    """{unit key: editions it turned out to need beyond its own and its "needs"}, off <ready file>.wants."""
-    p = (path() or "") + ".wants"
-    try:
-        st = os.stat(p)
-    except FileNotFoundError:
-        return {}
-    if _WANTS["at"] != (p, st.st_size):
-        rows = {}
-        with open(p) as f:
-            for line in f:
-                if line.endswith("\n"):
-                    r = json.loads(line)
-                    rows.setdefault(r["unit"], set()).add(r["need"])
-        _WANTS.update(at=(p, st.st_size), rows=rows)
-    return _WANTS["rows"]
+def _satisfied(need, op):
+    if need.startswith("!"):
+        return False
+    edition = _edition_of(need)
+    if edition:
+        return edition in _STATE["ready"]
+    got = _STATE["got"].get(need, ())
+    if op == "list":
+        return "listed" in got or _gone(need)
+    return bool(got) or _gone(need)
 
 
-def want(unit, rel):
-    with open(path() + ".wants", "a") as f:
-        f.write(json.dumps({"unit": _key(unit), "need": rel}) + "\n")
+def _gone(rel):
+    parts = rel.split("/")
+    return any("gone" in _STATE["got"].get("/".join(parts[:n]), ()) for n in range(1, len(parts) + 1))
 
 
-def guard(root=None):
-    """In a unit's process: a refused access to an uncopied edition's placeholder raises NotCopied."""
+def waits(unit):
+    """Whether `unit` must wait for the copy."""
     if not path():
-        return
-    top = os.path.join(os.path.abspath(root or os.environ["CT_DOWNLOADS"]), "archive_org_editions") + os.sep
-
-    def wrap(mod, name):
-        real = getattr(mod, name)
-
-        def guarded(p, *a, **k):
-            try:
-                return real(p, *a, **k)
-            except PermissionError:
-                s = os.path.abspath(os.fsdecode(p)) if isinstance(p, (str, bytes, os.PathLike)) else ""
-                parts = s[len(top):].split(os.sep) if s.startswith(top) else []
-                if len(parts) < 2:
-                    raise
-                raise NotCopied("/".join(parts[:2])) from None
-        setattr(mod, name, guarded)
-    for mod, name in ((os, "stat"), (os, "lstat"), (os, "listdir"), (os, "scandir"), (os, "open"), (builtins, "open"), (io, "open")):
-        wrap(mod, name)
+        return False
+    refresh()
+    if unit.get("kind") == "fetch" or unit.get("paper") in ("listener", "trove", "nationmag"):
+        return True
+    ready = _STATE["ready"]
+    if any(rel not in ready for rel in (unit["rel"], *(unit.get("needs") or ()))):
+        return True
+    return not all(_satisfied(*w) for w in _STATE["wants"].get(_key(unit), ()))
 
 
 def ready_only(units):
     """`units` without those that wait."""
     return [u for u in units if not waits(u)] if path() else units
+
+
+class NotCopied(BaseException):
+    """A unit touched something not copied yet. A BaseException: no `except Exception` or `except OSError` between
+    here and unit_main may turn it into "that file is not there" and record a verdict. args: (need, op)."""
+
+
+def want(unit, need, op="read"):
+    with io.open(path() + ".wants", "a") as f:
+        f.write(json.dumps({"unit": _key(unit), "need": need, "op": op}) + "\n")
+    _STATE["sig"], _STATE["at"] = None, 0.0
+
+
+def check():
+    """Raise again a NotCopied something swallowed (a bare except, a thread): called before a unit writes."""
+    if _HIT[0] is not None:
+        raise _HIT[0]
+
+
+def _saved_names():
+    p = path() + ".keys"
+    if p not in _KEYS:
+        _KEYS[p] = set(_rows(p))
+    return _KEYS[p]
+
+
+def _need(rel, op, refused):
+    """What must be copied before `op` on `rel` (under the copy's root) can be answered, or None when the answer
+    the disk just gave stands."""
+    if rel.startswith("!"):
+        return rel
+    parts = rel.split("/")
+    if parts[0] in ("", ".", ".mirror"):
+        return None
+    refresh()
+    if parts[0] == EDITIONS:
+        if op == "list" and not refused:
+            return None  # every edition of the manifests has its folder or placeholder
+        if len(parts) >= 3 and "." not in parts[2]:
+            return "/".join(parts[:3]) if refused else None
+        if refused or len(parts) > 3 or "." not in parts[-1]:
+            return None
+    elif parts[0] == READINGS:
+        if op == "list":
+            return "!the-saved-readings-listed" if len(parts) == 1 else None
+        if len(parts) != 2 or parts[1] not in _saved_names():
+            return None
+    elif op == "list":
+        return None if "listed" in _STATE["got"].get(rel, ()) or _gone(rel) else rel
+    if _gone(rel) or "listed" in _STATE["got"].get("/".join(parts[:-1]), ()):
+        return None
+    return rel
+
+
+def guard(root=None):
+    """In a unit's process: raise NotCopied where the copy cannot answer. Returns a function undoing it."""
+    if not path():
+        return lambda: None
+    _HIT[0] = None
+    top = os.path.abspath(root or os.environ["CT_DOWNLOADS"])
+    gale = os.path.join(os.path.dirname(top), "Gale crosswords")
+    undo = []
+
+    def under(p, k):
+        if not isinstance(p, (str, bytes, os.PathLike)) or k.get("dir_fd") is not None:
+            return None
+        s = os.path.abspath(os.fsdecode(p))
+        if s == gale or s.startswith(gale + os.sep):
+            return GALE
+        return s[len(top) + 1:] if s.startswith(top + os.sep) else None
+
+    def judge(p, op, k, refused=False):
+        rel = under(p, k)
+        need = None if rel is None else _need(rel, op, refused)
+        if need is not None:
+            _HIT[0] = NotCopied(need, op)
+            raise _HIT[0]
+
+    def writes(name, a, k):
+        if name == "open_fd":
+            return bool((a[0] if a else k.get("flags", 0)) & os.O_CREAT)
+        mode = a[0] if a else k.get("mode", "r")
+        return name == "open" and any(c in mode for c in "wax")
+
+    def wrap(mod, attr, kind):
+        real = getattr(mod, attr)
+
+        def guarded(p=".", *a, **k):
+            try:
+                out = real(p, *a, **k)
+            except PermissionError:
+                judge(p, "list" if kind == "list" else "read", k, refused=True)
+                raise
+            except FileNotFoundError:
+                if kind == "list":
+                    judge(p, "list", k)
+                elif not (kind.startswith("open") and writes(kind, a, k)):
+                    judge(p, "read", k)
+                raise
+            if kind == "list":
+                judge(p, "list", k)  # a folder holding only what was asked for so far is not its listing
+            return out
+        setattr(mod, attr, guarded)
+        undo.append((mod, attr, real))
+    for mod, attr, kind in ((os, "stat", "stat"), (os, "lstat", "stat"), (os, "listdir", "list"), (os, "scandir", "list"),
+                            (os, "open", "open_fd"), (builtins, "open", "open"), (io, "open", "open")):
+        wrap(mod, attr, kind)
+    cv2 = sys.modules.get("cv2")
+    if cv2 is not None:  # it opens files itself and answers None for a missing one
+        imread = cv2.imread
+
+        def read_image(p, *a, **k):
+            out = imread(p, *a, **k)
+            if out is None and under(p, {}) is not None:
+                os.stat(p)
+            return out
+        cv2.imread = read_image
+        undo.append((cv2, "imread", imread))
+
+    def restore():
+        for mod, attr, real in reversed(undo):
+            setattr(mod, attr, real)
+    return restore
+
+
+_READ_AT = {}
+
+
+def _read_at(ledger):
+    """{edition: its latest "readAt"} of `ledger`, only the appended lines parsed (a rewritten file read whole)."""
+    try:
+        st = os.stat(ledger)
+    except FileNotFoundError:
+        return {}
+    ino, done, last = _READ_AT.get(ledger, (None, 0, {}))
+    if ino != st.st_ino or st.st_size < done:
+        done, last = 0, {}
+    with io.open(ledger, "rb") as f:
+        f.seek(done)
+        data = f.read()
+    end = data.rfind(b"\n") + 1
+    for line in data[:end].split(b"\n"):
+        try:
+            r = json.loads(line.replace(b"\x00", b""))
+            last[r["edition"]] = max(last.get(r["edition"], ""), r.get("readAt") or "")
+        except (ValueError, KeyError, TypeError):
+            pass
+    _READ_AT[ledger] = (st.st_ino, done + end, last)
+    return last
+
+
+def saved_plan(plan_file):
+    """(scans, reads, fetches) of the saved plan, without the reads a ledger row shows done since it was made.
+    Read directly: its key holds the cache's folder, which moved; its units name editions only."""
+    try:
+        with io.open(plan_file) as f:
+            kept = json.load(f)
+        scans, reads, fetches = kept["plan"]
+    except (FileNotFoundError, ValueError, KeyError):
+        raise SystemExit(f"CT_LOCAL_MIRROR: no saved plan at {plan_file}, and none is made against a partial copy")
+    since = datetime.datetime.fromtimestamp(kept.get("at") or 0, datetime.timezone.utc).isoformat(timespec="seconds")
+    top = os.path.join(os.environ["CT_DOWNLOADS"], EDITIONS)
+    done = {name: _read_at(os.path.join(top, name)) for name in ("filed.jsonl", "filed-gale.jsonl")}
+    left = [u for u in reads
+            if done["filed-gale.jsonl" if u.get("paper") == "gale" else "filed.jsonl"].get(u["rel"], "") <= since]
+    return scans, left, fetches

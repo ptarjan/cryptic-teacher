@@ -280,6 +280,8 @@ def append(ledger, rows):
     if not rows:
         return
     vlm_guard(f"{ledger.name} row")
+    import local_mirror
+    local_mirror.check()
     data = "".join(json.dumps(r) + "\n" for r in rows).encode()
     ledger.parent.mkdir(parents=True, exist_ok=True)
     with open(lock_path(ledger), "w") as f:
@@ -529,6 +531,8 @@ def file_puzzle(write_puzzle_file, generator, path, puzzle, verdict, blank_flawe
     repeated on a second light, holding a neighbour's words or a reader's stray mark) is made again with those
     clues blank, for the re-read, and files the rest (verdict "blank" and "blankedAtWrite"): the gate is asked
     of the puzzle as it is written, and a light the held file holds words for is never blanked."""
+    import local_mirror
+    local_mirror.check()
     vlm_guard(f"{puzzle.get('id')}")
     import ocr_clues
     import puzzle_integrity  # it imports the write path, so not at the top
