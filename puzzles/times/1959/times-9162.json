@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1036,9 +1037,46 @@
     "enumeration": "6"
    },
    "solution": "PAMPAS",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Father with a thousand fathers (6)', gives PA + M + PAS but has no definition of PAMPAS: words appear to be missing.",
-    "clue": "Father with a thousand fathers"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 7,
+       "note": "with means accompanied by, so one part is set next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Father",
+       "at": 0,
+       "gives": "PA",
+       "note": "pa is an informal word for a father"
+      },
+      {
+       "words": "a thousand",
+       "at": 12,
+       "gives": "M",
+       "note": "M is the Roman numeral for a thousand"
+      },
+      {
+       "words": "fathers",
+       "at": 23,
+       "gives": "PAS",
+       "note": "pas is an informal plural word for fathers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One dad stands in a crowd of a thousand others.",
+     "walkthrough": "No word in the clue defines the answer, which is the name of the grassy plains of South America; the wordplay stands alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Father"
+    }
    }
   },
   {
@@ -1292,27 +1330,22 @@
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "from",
-       "at": 13,
-       "note": "from here means made out of, so the letters are re-formed into something new"
-      }
-     ],
      "parts": [
       {
        "words": "shore",
-       "at": 22
+       "at": 22,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "Herbicides washed up from the coast.",
-     "walkthrough": "'Weed-killers' suggests chemicals; it is gardeners with hoes, and 'from' signals rearranging SHORE.",
-     "definitionFit": "Gardeners who chop weeds with a long-handled blade are killing them."
+     "surface": "Chemicals for destroying weeds come from the beach.",
+     "walkthrough": "'Weed-killers' suggests chemicals, or seaweed beside the shore; here they are gardeners with a tool.",
+     "definitionFit": "Gardeners who work with a long-handled blade kill weeds by cutting them down."
     },
     "features": {
-     "aptDefinition": false,
+     "aptDefinition": true,
+     "joke": "pun",
      "misdirectedWord": "Weed-killers"
     }
    }
