@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -345,9 +346,33 @@
     "enumeration": "5"
    },
    "solution": "PROBE",
-   "annotationWithheld": {
-    "why": "'Public Relations Officer to be' (5): PRO + BE build the letters, but no word of the clue defines PROBE, so the clue has no definition to annotate",
-    "clue": "Public Relations Officer to be"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Public Relations Officer",
+       "at": 0,
+       "gives": "PRO",
+       "note": "PRO is the abbreviation for public relations officer"
+      },
+      {
+       "words": "to be",
+       "at": 25,
+       "gives": "BE",
+       "note": "the infinitive 'to be' is the verb BE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is about to take up a job dealing with the press.",
+     "walkthrough": "No word defines the answer: in this old style of clue the wordplay alone gives it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Officer"
+    }
    }
   },
   {
@@ -819,9 +844,48 @@
     "enumeration": "9"
    },
    "solution": "NOMADISES",
-   "annotationWithheld": {
-    "why": "'Crazy I appear among noses' (9): MAD + I inside NOSES builds NOMADISES, but no clue word defines it ('appear' is not a sense of wander), so the clue has no definition",
-    "clue": "Crazy I appear among noses"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "appear among",
+       "at": 8,
+       "note": "to appear among things is to be found in the middle of them, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "noses",
+       "at": 21
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Crazy",
+         "at": 0,
+         "gives": "MAD",
+         "note": "crazy means mad"
+        },
+        {
+         "words": "I",
+         "at": 6
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone unhinged turns up in a crowd of noses.",
+     "walkthrough": "No word defines the answer: in this old style of clue the wordplay alone gives it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Crazy"
+    }
    }
   },
   {
@@ -1102,24 +1166,18 @@
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "in it",
-       "at": 21,
-       "note": "saying the letters are in it means they are present but in some other order, so they are rearranged"
-      }
-     ],
      "parts": [
       {
        "words": "merit",
-       "at": 15
+       "at": 15,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "A plea for forgiveness on the grounds that there is merit in the case.",
-     "walkthrough": "'in it' signals that the letters of MERIT are contained in the answer, rearranged.",
-     "definitionFit": "To remit a penalty or debt is to cancel it, so remit means forgive."
+     "surface": "Someone argues that forgiving people is a worthwhile thing to do.",
+     "walkthrough": "'Pardon' could be a polite request to repeat something; here it is a verb, to forgive.",
+     "definitionFit": "To forgive sins or cancel a penalty is an old sense of the verb, as in the Prayer Book."
     },
     "features": {
      "aptDefinition": false,
