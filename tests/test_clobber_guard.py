@@ -59,6 +59,7 @@ def passes(name, before):
 
 git("init", "-q", "--bare", f"{tmp}/origin.git")
 git("--git-dir", f"{tmp}/origin.git", "symbolic-ref", "HEAD", "refs/heads/master")
+git("--git-dir", f"{tmp}/origin.git", "config", "uploadpack.allowFilter", "true")      # as GitHub does
 git("clone", "-q", f"{tmp}/origin.git", f"{tmp}/work")
 os.chdir(f"{tmp}/work")
 git("symbolic-ref", "HEAD", "refs/heads/master")
@@ -144,6 +145,22 @@ at = git("rev-parse", "HEAD")
 commit("Re-date two", {"puzzles/x/1971/x-1.json": "x1\n", "puzzles/x/1971/x-2.json": "x2\n"},
        drop=["puzzles/x/1970/x-1.json", "puzzles/x/1970/x-2.json"])
 passes("recently added puzzles moved to another year pass", at)
+
+# A file a recent commit added: renamed with edits it passes (9086ade84f1), deleted it is red.
+body = "".join(f"line {i} of a fix\n" for i in range(20))
+commit("add a fix", {"code/20261231_fix.py": body, "code/helper.py": "helper\n" * 9})
+git("push", "-q", "-f", "origin", "HEAD:master")
+at = git("rev-parse", "HEAD")
+commit("Rename the fix", {"code/20261223_fix.py": body.replace("line 3 ", "row 3 ")}, drop=["code/20261231_fix.py"])
+git("push", "-q", "origin", "HEAD:master")
+passes("a recently added file renamed with edits passes", at)
+r = guard("--fetch", f"file://{tmp}/origin.git", at, git("rev-parse", "HEAD"))
+check("also through --fetch, which has to ask for the blobs", r.returncode == 0, r.stdout + r.stderr)
+at = git("rev-parse", "HEAD")
+commit("Tidy", {"code/note.py": "nothing like it\n"}, drop=["code/helper.py"])
+r = guard(at, "HEAD")
+check("a plain deletion of a recently added file is red", r.returncode == G.RED and "code/helper.py" in r.stdout,
+      r.stdout + r.stderr)
 
 # Too short a history is said, not passed.
 git("push", "-q", "-f", "origin", "HEAD:master")

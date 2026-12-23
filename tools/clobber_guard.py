@@ -13,12 +13,14 @@ commits; 456d5a0397, 10-16: 61 files).
 For every file that a commit of the range changes, this asks: is the new
 content exactly what the file held before one of the WINDOW commits behind it
 that changed it? A file one of them added and the commit deletes counts too.
-Reads `git log --raw` only (no blobs).
+Reads `git log --raw` only (no blobs), but for a commit that hits by deleting a
+file: git's rename detection (-M, 50%) then reads that commit's blobs, so that a
+file renamed and edited is not taken for one removed.
 
 Not counted, because they happen in normal work: tools/data/ (ledgers and
 queues) and *.blog (cached pages) going back; a clues_only/ file removed (its
 puzzle was promoted); a file moved, i.e. removed by a commit that adds one of
-the same name. One puzzle alone passes (a redo drops an annotation back to the
+the same name, or renamed by it. One puzzle alone passes (a redo drops an annotation back to the
 same bytes); PUZZLES_RED puzzle or clues-only files, or one file of any other
 kind, make the run red.
 
@@ -91,16 +93,19 @@ def history(repo, before, after):
 
 
 def fetched(url, before, after):
-    """history() of a clone of `url` made for it, deepened until it will do."""
+    """(a clone of `url` made for it, *history() of it), deepened until it will do."""
     repo = tempfile.mkdtemp()
     git(repo, "init", "-q", "--bare")
+    git(repo, "remote", "add", "origin", url)
+    git(repo, "config", "remote.origin.promisor", "true")      # a blob left out is fetched when asked for
+    git(repo, "config", "remote.origin.partialclonefilter", "blob:none")
     for depth in DEPTHS:
         try:
-            git(repo, "fetch", "-q", "--no-tags", "--filter=blob:none", f"--depth={depth}", url, after)
+            git(repo, "fetch", "-q", "--no-tags", "--filter=blob:none", f"--depth={depth}", "origin", after)
         except subprocess.CalledProcessError as e:
             raise Blind(f"the fetch of {after[:11]} failed: {e.stderr.strip()[-300:]}")
         try:
-            return history(repo, before, after)
+            return (repo, *history(repo, before, after))
         except Blind:
             if depth == DEPTHS[-1]:
                 raise
@@ -112,17 +117,27 @@ def counted(path, new, added):
     return new != ZERO or not (path.startswith("clues_only/") or os.path.basename(path) in added)
 
 
-def put_back(commits, pushed):
+def renamed(repo, sha):
+    """The paths `sha` moved elsewhere, edited or not, by git's rename detection."""
+    out = git(repo, "diff-tree", "-r", "-M", "--name-status", "--no-commit-id", "--diff-filter=R",
+              sha + "^", sha, "--")
+    return {line.split("\t")[1] for line in out.splitlines()}
+
+
+def put_back(repo, commits, pushed):
     """[(position, {path: the commit undone})] for the `pushed` newest of
     `commits` that put counted files back, oldest first."""
     found, seen = [], {}
     for i in range(len(commits) - 1, -1, -1):
-        _, _, subject, changes = commits[i]
+        sha, _, subject, changes = commits[i]
         if i < pushed and not subject.startswith(MEANT):
             added = {os.path.basename(path) for path, old, _ in changes if old == ZERO}
             hits = {path: seen[path, new][1] for path, old, new in changes
                     if old != new and (path, new) in seen and seen[path, new][0] - i <= WINDOW
                     and counted(path, new, added)}
+            if any(new == ZERO and path in hits for path, _, new in changes):
+                for path in renamed(repo, sha):
+                    hits.pop(path, None)
             if hits:
                 found.append((i, hits))
         for path, old, new in changes:
@@ -173,11 +188,11 @@ def main(argv):
         url, args = args[1], args[2:]
     before, after = args[0], args[1] if len(args) > 1 else "HEAD"
     try:
-        commits, pushed = fetched(url, before, after) if url else history(".", before, after)
+        repo, commits, pushed = fetched(url, before, after) if url else (".", *history(".", before, after))
     except Blind as why:
         print(f"::error::clobber_guard cannot see far enough back to judge {before[:11]}..{after[:11]}: {why}")
         return BLIND
-    found = put_back(commits, pushed)
+    found = put_back(repo, commits, pushed)
     for i, hits in found:
         print(f"::error::clobber_guard: {commits[i][0][:11]} put {len(hits)} file(s) back to older versions")
         print(report(commits, i, hits))
