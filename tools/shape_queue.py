@@ -160,8 +160,16 @@ def changed_files(old, new, folder=True):
 
 
 def stamp():
-    """A value that moves whenever any file of the list changes."""
-    return tuple((p.name, st.st_mtime_ns, st.st_size) for p in files() for st in [p.stat()])
+    """A value that moves whenever any file of the list changes. A shard removed between the
+    listing and its stat (put() drops an emptied one while a planner reads) is not in the list."""
+    out = []
+    for p in files():
+        try:
+            st = p.stat()
+        except FileNotFoundError:
+            continue
+        out.append((p.name, st.st_mtime_ns, st.st_size))
+    return tuple(out)
 
 
 def at_commit(commit, cwd=None):

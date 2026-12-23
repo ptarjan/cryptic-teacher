@@ -444,6 +444,11 @@ with Q.locked():
 check("drop_puzzle removes that puzzle's rows only",
       Q.drop_puzzle("nw-1") == ["nw-1#1a"] and [r["id"] for r in Q.load_all()] == ["nw-2#1a"])
 check("drop_orphans on an unreadable tree drops nothing", Q.drop_orphans(ref="no-such-ref") == [])
+# Another process empties a shard between the listing and its stat: the reader goes on without it.
+_files = Q.files
+Q.files = lambda: _files() + [Q.PATH / "gone-01.json"]
+check("a shard removed mid-read is skipped", [r["id"] for r in Q.rows()] == ["nw-2#1a"] and len(Q.stamp()) == 1)
+Q.files = _files
 Q.PATH = tmp / "shape_reannotate.json"
 
 print("FAILED" if fails else "shape queue: all pass")
