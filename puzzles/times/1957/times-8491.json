@@ -65,7 +65,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -272,11 +273,31 @@
     "enumeration": "8"
    },
    "solution": "GOSSAMER",
-   "annotationWithheld": {
-    "why": "So a germ's very light: 'So a germ's' is an anagram of the answer and 'very light' defines it, but no word of the clue signals the anagram",
-    "clue": "So a germ's very light",
-    "answer": "GOSSAMER",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very light",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "So a germ's",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone concludes that a microbe weighs next to nothing.",
+     "walkthrough": "The 's looks like 'is', joining the two halves, but its S is one of the letters to rearrange.",
+     "definitionFit": "As an adjective it describes something as flimsy as floating cobweb or fine gauze."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
