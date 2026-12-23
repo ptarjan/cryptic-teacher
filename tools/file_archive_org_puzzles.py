@@ -46176,6 +46176,7 @@ def _plan_paper_fresh(paper, cache, ledger, reread, asked, dirs, st=None):
             plural_memo.append(scans_plural(scans))
         return plural_memo[0]
     reads = {}
+    served = set()  # asked editions that keep their own solution reread (ask_serving_reasons)
     for d in dirs:
         rel, row = rels[d], known.get(rels[d]) or {}
         why = _edition_reason(st, paper, d, rel, row, fhs[d], d in stale_set, scans[rel], solutions, sources,
@@ -46183,9 +46184,12 @@ def _plan_paper_fresh(paper, cache, ledger, reread, asked, dirs, st=None):
         # An edition the annotation asked to have read again is read for that, whatever else is due of it (a first
         # read aside): under its other reason it was ranked 2 ("scan stale, answers missing"), dropped by
         # only_evidence, or skipped by unit_skip as "already held whole". 10-28: 23 of 24 archive.org Times
-        # requests (why ["annotatorNote"]) never ran so.
+        # requests (why ["annotatorNote"]) never ran so. A registered solution reread is kept (ask_serving_reasons).
         if rel in asked and why not in ("never read", "never read (Gale fetch)", "just laid out"):
-            why = "annotation asked"
+            if why in ask_serving_reasons():
+                served.add(d)
+            else:
+                why = "annotation asked"
         if why == "never read" and paper.key in NEWEST_FIRST:
             why = "never read (Gale fetch)"
         if why:
@@ -46195,7 +46199,7 @@ def _plan_paper_fresh(paper, cache, ledger, reread, asked, dirs, st=None):
     reads_before = len(reads)
     for d in list(reads):
         rel = rels[d]
-        label = None if d in stale_set and reads[d] != STALE_SCAN[1] else \
+        label = None if d in served or d in stale_set and reads[d] != STALE_SCAN[1] else \
             unit_skip(paper, d, scans[rel], known.get(rel) or {}, reads[d], held)
         # ISSUE_HELD: a first read of a page the scan has not (or not by today's code) named a puzzle of, whose issue date holds one.
         if label is None and reads[d] in ISSUE_FIRST_READS and rel not in asked \
@@ -46250,7 +46254,7 @@ def _plan_paper_fresh(paper, cache, ledger, reread, asked, dirs, st=None):
     gain = {d: sum(fixes.get(d, {}).values()) for d in reads}
     queue = sorted(sorted(reads, key=newest, reverse=True), key=lambda d: (rank_of_reason(reads[d]), -gain[d]))
     read_units = [{"kind": "read", "paper": paper.key, "rel": rels[d], "reason": reads[d], "rank": rank_of_reason(reads[d]),
-                   "date": day_of(d), "needs": needs(d), "force": reads[d] == "annotation asked",
+                   "date": day_of(d), "needs": needs(d), "force": reads[d] == "annotation asked" or d in served,
                    **({"heldPuzzles": True} if reads[d] in ("never read", "never read (Gale fetch)")
                       and puzzles_held(d, scans[rels[d]], held) else {}),
                    **({"again": known[rels[d]].get("readAt") or "0"} if unfiled_blank(known.get(rels[d]) or {}) else {}),
@@ -46688,6 +46692,17 @@ def unit_skip(paper, d, scan, row, reason, held):
     if refused_fix:
         return REFUSED_HELD if labels == {"already held whole"} else None
     return "/".join(sorted(labels))
+
+
+@functools.lru_cache(maxsize=None)
+def ask_serving_reasons():
+    """The registered solution rereads an edition the annotation asked for keeps as its reason: a full read, so it serves
+    the request too, at the solution tier. Under "annotation asked" independent-3869 and times-22815, both due for the
+    lopsided grid reread, stood thousands of places down the plan while the other pages listed with them were read. Not an
+    answers-only one (it reads no clue again), one that only corrects answers, or a check of a model's solve (both queued
+    behind or capped). Its unit is forced like an asked one: every clue read again, and unit_skip does not drop it."""
+    return frozenset(r.text for r in fix_reasons.registered().values()
+                     if r.solution and not (r.solution_fix or r.corrects or r.checks))
 
 
 @functools.lru_cache(maxsize=None)

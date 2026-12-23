@@ -5229,6 +5229,24 @@ def asked_reason(verdict):
 # reason ("scan stale, answers missing", rank 2) or skipped as already held whole.
 check("an edition the annotation asked for is read for that (rank 1, forced), not its other reason",
       [(1, "annotation asked", True)], asked_reason({"number": 15436}))
+# A registered solution reread serves the request and keeps its tier, forced, even where unit_skip would drop it; an
+# answers-only one, one that only corrects, and one that reads no solution give way to the request.
+def asked_due(flags):
+    r = next(r for r in f.fix_reasons.registered().values() if flags(r))
+    real = f._edition_reason, f.unit_skip
+    f._edition_reason = lambda *a: r.text
+    f.unit_skip = lambda paper, d, scan, row, reason, held: None if reason == "annotation asked" else "already held whole"
+    try:
+        return r.text, [(reason, force) for _, reason, force in asked_reason({"number": 15436})]
+    finally:
+        f._edition_reason, f.unit_skip = real
+text, got = asked_due(lambda r: r.solution and not (r.solution_fix or r.corrects or r.checks))
+check("an asked edition due a solution reread keeps it, forced and not skipped", [(text, True)], got)
+for label, flags in (("answers-only", lambda r: r.solution and r.solution_fix),
+                     ("correcting", lambda r: r.solution and r.corrects),
+                     ("clue-only", lambda r: r.blanket and not r.solution)):
+    check(f"an asked edition due a {label} reread is read for the request", [("annotation asked", True)],
+          asked_due(flags)[1])
 scan_queue.append(pl, [settled_row(e4)])
 check("an answered or refused one still ranks 3", [[(3, "scan stale")], [(3, "scan stale")]],
       [stale_fixed({"number": 15436, "solutionFrom": "x", "solution": {"accepted": 30, "lights": 30}}),
