@@ -97,6 +97,7 @@ import clue_types
 import definitions
 import groups
 import mend_cryptic_definition
+import mend_bare_signal
 import mend_crossref_words
 import mend_misprinted_clue
 import mend_run_on_clues
@@ -1752,6 +1753,24 @@ def mend_assembly_walkthroughs(path, pending):
     return changed
 
 
+def mend_bare_signals(path, pending):
+    """Free, in each clue written in the model's shape, a link word filed as the anagram indicator where the
+    anagram may go unsignalled and the clue reads one way (mend_bare_signal.mend_model): the bare anagram
+    with the standard note; the entry ids changed. Any other is left to the check's refusal."""
+    try:
+        ann = json.loads(pending.read_text(encoding="utf-8"))
+        puzzle = corrected_puzzle(path, ann)
+        entries = puzzle["entries"]
+    except (ValueError, OSError, KeyError):
+        return []
+    by_id = {entry_id(e): e for e in entries}
+    changed = [eid for eid, a in (ann.items() if isinstance(ann, dict) else ())
+               if eid in by_id and mend_bare_signal.mend_model(a, by_id[eid], entries, puzzle)]
+    if changed:
+        write_pending(pending, ann)
+    return changed
+
+
 def mend_thin_definition_notes(path, pending):
     """Drop, in each clue written in the model's shape with one `def`, the `notes` entry for the
     definition's words when it is under 25 characters (validate_annotations: "definition note ... is
@@ -2577,6 +2596,10 @@ def main(argv):
         if asm:
             print(f"walkthrough clauses that only placed the blocks' pieces (the app draws them), "
                   f"dropped in {pending.name}: {', '.join(asm)}\n")
+        bare = mend_bare_signals(path, pending)
+        if bare:
+            print(f"link words filed as anagram indicators, the anagram filed unsignalled with the standard "
+                  f"note in {pending.name}: {', '.join(bare)}\n")
         thin = mend_thin_definition_notes(path, pending)
         if thin:
             print(f"definition notes too thin to say anything, dropped in {pending.name}: "

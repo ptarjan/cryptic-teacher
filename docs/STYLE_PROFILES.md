@@ -305,7 +305,8 @@ times-12066, ftcryptic-373, ftcryptic-1467, listener-1039: each clue reads as he
 Where a band allows the bare form, an anagram whose indicators are only link words ("in", "for",
 "as", "use"; validate_shape_ops.BARE_SIGNAL_WORDS) is refused: runs had named one to pass the old
 refusal. "make", "may be", "might", "into" and "used" are not refused. Stored cases wait in the
-redo list as `bareAnagramSignal`.
+redo list as `bareAnagramSignal`. Where the clue reads one way, code mends it (tools/mend_bare_signal.py,
+on fresh annotations too). A walkthrough that explains the word as the signal is left to the model.
 
 ## 3. Profile design
 
