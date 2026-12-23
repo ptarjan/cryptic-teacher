@@ -23563,6 +23563,10 @@ def _cut_judged(d, hit, verdict, puzzle, named=()):
     """(verdict, puzzle) of a read once the cached readers have laid the cut lines (edge_extended, heads_restored, relaid_clues) and judged the
     clues still cut (cutClues): _read_page_routed's last steps, cheap beside a read (cached lines only). `named`: clues held cut besides the
     ones cuts_of finds (a ledger row's cutClues, when a held copy is judged again)."""
+    puzzle, filled_in = blank_relaid(d, hit, puzzle)  # BLANK_RELAY, first: the steps below judge what it lays as they judge the rest
+    if filled_in:
+        left = {k: why for k, why in (verdict.get("blank") or {}).items() if k not in filled_in}
+        verdict = {**{k: x for k, x in verdict.items() if k != "blank"}, **({"blank": left} if left else {}), "blankRelaid": filled_in}
     puzzle, longer = edge_extended(d, hit, puzzle)
     if longer:
         verdict = {**verdict, "edgeExtended": longer}
@@ -24229,8 +24233,8 @@ def _relay_chain(windows, number, head):
         counted = [w[2] for w in row if _COUNT_END.search(w[4])]
         if counted:  # a line that ends on a count ends there: what a variant holds past it is the print beside the column
             row = [w for w in row if w[2] <= max(counted) + 12]
-        reach = max(w[2] for w in row)
-        return [w for w in row if w[2] > reach - 12]  # a variant that stops short of another lost the line's end
+        reach = max((w[2] for w in row), default=ref[2])  # the column's margin can drop the row `ref` was taken from
+        return [w for w in row if w[2] > reach - 12] or [ref]  # a variant that stops short of another lost the line's end
     if best is None:
         return None
     out, cur = [near(best)], best
@@ -24711,6 +24715,126 @@ def relaid_clues(d, hit, puzzle, cut):
     if not done:
         return puzzle, []
     return {**puzzle, "entries": [entries.get(entry_id(e), e) for e in puzzle["entries"]]}, done
+
+
+#: BLANK_RELAY (read-time, any paper; cached lines only): a light every reading left with no clue is laid whole from the cached readers'
+#: lines as RELAY lays a cut one, where the vote's window lost the line that another window kept, or the list was refused whole. With no
+#: held words to say which line it is, the layout does: the light's number heads the line, the line stands after the clue before it of
+#: its direction and before the clue after it (down a column, then the next column to the right: _reads_after), its count fills the
+#: light, every word of it is a known one, every known word boxed on its rows is in it, and no other light holds those words. telegraph-10475 26-across, telegraph-8959's three.
+BLANK_RELAY = True
+
+
+def _reads_after(a, b, near):
+    """Whether the line starting at `b` (x, y) is read after the one at `a`: lower in the same column (starts within `near` across), else in
+    a column to the right."""
+    return b[1] > a[1] if abs(a[0] - b[0]) <= near else b[0] > a[0]
+
+
+def _relay_enum(chain, cells):
+    """The count a relay chain's last line ends on that fills `cells`, spelled as filed ("5,4", "3-6"), or None."""
+    for w in chain[-1]:
+        m = _COUNT_TAIL.search(w[4])
+        if m and sum(map(int, re.findall(r"\d+", m.group(1)))) == cells:
+            return ",".join("-".join(re.findall(r"\d+", part)) for part in re.split(r"[,.:;]", m.group(1)))
+    return None
+
+
+def _blank_word(word):
+    """Whether `word` may stand in a clue laid from lines alone: a figure or a mark, a known word, or one's possessive."""
+    if not re.search(r"[A-Za-z]", word):
+        return True
+    owner = re.match(r"(.+?)['\u2019]s\W*$", word)
+    return _known(word) or bool(owner) and _known(owner.group(1))
+
+
+def _blank_covered(readers, chain, text, geo):
+    """Whether `text` holds every known word the `readers`' windows box on the rows of `chain` (its lines), inside their column: a row
+    joined from a justified line's pieces can leave a piece out, and both readers' rows then agree on the rest ("Arranged claim on the
+    highest point" for "... on unit for the highest point", telegraph-10457). `geo`: (pitch, indent, indent tolerance)."""
+    pitch, indent, itol = geo
+    x0 = chain[0][0][0]
+    end = max([w[2] for row in chain for w in row] + [_column_edge(w, x0, indent, itol) or 0 for w in readers[:2]])
+    whole, ones = _squeeze(text), len(re.findall(r"(?<![\w'])[aAI](?![\w'])", text))
+    mids = [(row[0][1] + row[0][3]) / 2 for row in chain]
+    for windows in readers[:2]:
+        for _, found in windows:
+            alone = 0
+            for w in found:
+                if w[0] < x0 - 14 or w[0] > end or not any(abs((w[1] + w[3]) / 2 - mid) < pitch / 2 for mid in mids):
+                    continue
+                alone += len(re.findall(r"(?<![\w'])[aAI](?![\w'])", w[4]))
+                if any(len(t) > 1 and _known(t) and _squeeze(t) not in whole for t in re.findall(r"[A-Za-z]+", w[4])):
+                    return False
+            if alone > ones:
+                return False
+    return True
+
+
+def blank_relaid_text(readers, lines, entries, lid):
+    """(text, count) of the clue of light `lid` ("N-direction") the cached `readers` (their _cut_lines `lines`) print in its place among the
+    clues `entries` ({light: entry}) holds, or None where no line, or more than one, passes BLANK_RELAY."""
+    e, way = entries[lid], lid.split("-")[1]
+    number, cells = e["number"], e.get("length")
+    held = {k: str((x.get("clue") or {}).get("text") or "") for k, x in entries.items() if k != lid}
+    geo = next((g for g in (_pitch(w) for w in readers[:2]) if g), None)
+    if geo is None or not cells:
+        return None
+    near = geo[1] + geo[2]
+
+    def place(m):
+        mine = "".join(_clue_letters(held.get(f"{m}-{way}", "")))
+        seen = _cut_seen(lines, m, mine) if mine else []
+        return seen[0][8][:2] if seen else None
+    order = sorted(x["number"] for x in entries.values() if x.get("direction") == way)
+    at = order.index(number)
+    before = next((p for m in reversed(order[:at]) if (p := place(m))), None)
+    after = next((p for m in order[at + 1:] if (p := place(m))), None)
+    if before is None and after is None:
+        return None
+    heads = {_squeeze(" ".join(ws))[:8] for who in lines for ws, *_ in who.get(number, ())}
+    found = {}
+    for head in sorted(h for h in heads if len(h) >= 3):
+        text = relaid_text(readers, number, head, cells)
+        chain = _relay_chain(readers[0], number, head) if text else None
+        if not chain:
+            continue
+        here, count = chain[0][0][:2], _relay_enum(chain, cells)
+        if not count or before and not _reads_after(before, here, near) or after and not _reads_after(here, after, near):
+            continue
+        # a clue starts on a capital (or a quote, a figure): else the number's own line lost the clue's first words
+        if not re.match(r"[^A-Za-z0-9]*[A-Z0-9]", text) or re.search(r"[&*]", text) or not all(map(_blank_word, text.split())):
+            continue
+        a = _squeeze(text)
+        if not _blank_covered(readers, chain, text, geo) or _relay_doubt(text, "") or unfit_blanked({lid: (text, count, None)}, {}, {lid: cells})[1] \
+                or any(len(b) >= 8 and (b in a or a in b) for b in map(_squeeze, held.values())):
+            continue
+        found[a] = (text, count)
+    return next(iter(found.values())) if len(found) == 1 else None
+
+
+def blank_relaid(d, hit, puzzle):
+    """(puzzle, [the lights laid], BLANK_RELAY): each light of `puzzle` with no clue text, no part of a linked clue, given the clue
+    blank_relaid_text lays from the page's cached lines; two lights given the same words keep neither."""
+    if not BLANK_RELAY or not isinstance(puzzle, dict) or d is None or not hit or hit.get("number") is None:
+        return puzzle, []
+    entries = {entry_id(e): e for e in puzzle["entries"]}
+    empty = [lid for lid, e in entries.items() if not (e.get("clue") or {}).get("text") and len(e.get("group") or ()) < 2]
+    if not empty:
+        return puzzle, []
+    readers = cached_readers(d, hit)
+    if not any(readers):
+        return puzzle, []
+    lines = _cut_lines(readers)
+    got = {lid: new for lid in empty if (new := blank_relaid_text(readers, lines, entries, lid))}
+    words = collections.Counter(_squeeze(text) for text, _ in got.values())
+    got = {lid: (text, count) for lid, (text, count) in got.items() if words[_squeeze(text)] == 1}
+    if not got:
+        return puzzle, []
+    import dashes
+    out = [{**e, "clue": {"text": dashes.normal(got[lid][0]), "enumeration": got[lid][1]}} if (lid := entry_id(e)) in got else e
+           for e in puzzle["entries"]]
+    return {**puzzle, "entries": out}, sorted(got)
 
 
 def heads_restored(d, hit, puzzle):
