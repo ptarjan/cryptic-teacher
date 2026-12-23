@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -445,38 +446,10 @@
     "enumeration": "6"
    },
    "solution": "ROLAND",
-   "annotation": {
-    "definitions": [
-     {
-      "text": "Poetic child",
-      "at": 0
-     }
-    ],
-    "wordplay": {
-     "op": "anagram",
-     "indicators": [
-      {
-       "text": "was",
-       "at": 13,
-       "note": "what something was is its earlier form, so these letters are a former arrangement of it"
-      }
-     ],
-     "parts": [
-      {
-       "words": "Landor",
-       "at": 17
-      }
-     ]
-    },
-    "explanation": {
-     "surface": "A claim that the poet Walter Savage Landor was a precocious versifier.",
-     "walkthrough": "Landor was an English poet, which makes 'Poetic child was Landor' read as biography; 'was' says the letters of LANDOR were once arranged as the answer.",
-     "definitionFit": "Browning's poem 'Childe Roland to the Dark Tower Came' names this knight, a 'childe' being a youth of noble birth."
-    },
-    "features": {
-     "aptDefinition": false,
-     "misdirectedWord": "child"
-    }
+   "annotationWithheld": {
+    "why": "Poetic child was Landor (6): the letters are those of 'Landor' in a new order and 'Poetic child' is the definition, but 'was' cannot signal an anagram and is no part of the definition or the letters, so it has no job.",
+    "clue": "Poetic child was Landor",
+    "answer": "ROLAND"
    }
   },
   {
@@ -778,9 +751,52 @@
     "enumeration": "6"
    },
    "solution": "INDIAN",
-   "annotationWithheld": {
-    "why": "'Help back into the hostelry': AID reversed inside INN gives the letters, but no word in the clue as held defines the answer; the definition seems lost.",
-    "clue": "Help back into the hostelry"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 10,
+       "note": "going into something means ending up inside it, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the hostelry",
+       "at": 15,
+       "gives": "INN",
+       "note": "a hostelry is a pub or small hotel"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 5,
+         "note": "back means going the other way, so the letters it applies to are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Help",
+         "at": 0,
+         "gives": "AID",
+         "note": "to help is to give assistance or support"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone the worse for wear is assisted on returning to the pub.",
+     "walkthrough": "No word defines the answer, a person from Delhi, say; old Times clues sometimes gave the wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -836,9 +852,34 @@
     "enumeration": "8"
    },
    "solution": "STRINGED",
-   "annotationWithheld": {
-    "why": "'One aspect of a saint with a hula hoop!': ST + RINGED gives the letters, but no word in the clue defines the answer as held.",
-    "clue": "One aspect of a saint with a hula hoop!"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One aspect of a saint",
+       "at": 0,
+       "gives": "ST",
+       "note": "ST is one of the ways a saint appears in print, the usual abbreviation"
+      },
+      {
+       "words": "with a hula hoop",
+       "at": 22,
+       "gives": "RINGED",
+       "note": "someone spinning a hula hoop has a circle round the body, so is encircled"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holy person is seen in an unexpected light, twirling a plastic toy at the hips.",
+     "walkthrough": "No word defines the answer, which describes a violin or guitar; old Times clues sometimes gave the wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "aspect"
+    }
    }
   },
   {
@@ -854,9 +895,40 @@
     "enumeration": "8"
    },
    "solution": "EXTERNAL",
-   "annotationWithheld": {
-    "why": "'Everlastingly on about one little kiss': ETERNAL around X gives the letters, but no word in the clue as held can define the answer ('on' does not mean outside).",
-    "clue": "Everlastingly on about' one little kiss"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 17,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Everlastingly on",
+       "at": 0,
+       "gives": "ETERNAL",
+       "note": "something that is everlastingly on never stops, so it lasts for ever"
+      },
+      {
+       "words": "one little kiss",
+       "at": 24,
+       "gives": "X",
+       "note": "an X at the end of a letter stands for a kiss"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone will not stop talking about a single peck on the cheek.",
+     "walkthrough": "No word defines the answer, which means on the outside; old Times clues sometimes gave the wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
