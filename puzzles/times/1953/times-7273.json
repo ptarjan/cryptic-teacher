@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -434,9 +435,33 @@
     "enumeration": "5"
    },
    "solution": "CURES",
-   "annotationWithheld": {
-    "why": "Curse ! It's turned tail (5): the wordplay turns the last two letters of CURSE to give CURES, but no word in the clue defines CURES",
-    "clue": "Curse ! It's turned tail"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "It's turned tail",
+       "at": 8,
+       "note": "to turn tail is to run away; taken literally, only the tail end, the last two letters, turns round"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Curse",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A villain swears because something has run away from him.",
+     "walkthrough": "'Turned tail' normally means fled. No word of the clue defines the answer, remedies."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tail"
+    }
    }
   },
   {
@@ -1190,32 +1215,28 @@
     "definitions": [
      {
       "text": "trying to overcome friction",
-      "at": 15
+      "at": 15,
+      "note": "the phrase describes people by the job they are doing, so a plural noun answers it"
      }
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "when",
-       "at": 10,
-       "note": "marks the moment of change: the letters before it are taken as they would stand once altered"
-      }
-     ],
      "parts": [
       {
        "words": "Sages err",
-       "at": 0
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "Wise men slip up when attempting to smooth over a quarrel.",
-     "walkthrough": "'Friction' looks like a quarrel the sages are trying to calm; the letters of SAGES ERR rearrange to people applying lubricant, and 'err' fits the scrambled sense too.",
-     "definitionFit": "Workers who apply lubricant to machinery do so to stop parts rubbing."
+     "surface": "Wise people make mistakes in their attempts to settle quarrels.",
+     "walkthrough": "'Friction' suggests a quarrel that wise people are smoothing over, but it is the rubbing of machine parts.",
+     "definitionFit": "These workers put oil or lubricant on machinery so that its parts run smoothly."
     },
     "features": {
-     "aptDefinition": false,
+     "aptDefinition": true,
+     "joke": "pun",
      "misdirectedWord": "friction"
     }
    }
