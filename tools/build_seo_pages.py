@@ -87,6 +87,7 @@ import itertools
 import json
 import os
 import re
+import resource
 import subprocess
 import sys
 import time
@@ -2424,7 +2425,7 @@ def clue_blocks(blocks, puz, page):
 
 
 def clue_links(senses, blocks):
-    """word -> the URL of one annotated clue whose wordplay uses that convention.
+    """word -> the URL of one annotated clue whose wordplay uses that convention; `blocks` is glossary_blocks().
 
     A word matches a block when the block's letters are one of that word's
     senses and the block's clue fragment contains the word. Words no clue can be
@@ -2440,13 +2441,9 @@ def clue_links(senses, blocks):
     """
     used, out = {}, {}
     # Each letters' clues by fragment, so a fragment many clues share is searched once a word.
-    by_frag = {}
-    for key in {letters_of(k) for word in senses for k in senses[word]}:
-        for c in blocks.get(key, ()):
-            by_frag.setdefault(key, {}).setdefault(c[0], []).append(c)
     for word in sorted(senses):
         pat = fragment_re(word)
-        found = [c for k in senses[word] for frag, clues in by_frag.get(letters_of(k), {}).items()
+        found = [c for k in senses[word] for frag, clues in blocks.get(letters_of(k), {}).items()
                  if word in frag and pat.search(frag) for c in clues]
         if not found:
             continue
@@ -3671,13 +3668,22 @@ def render_page(i, mark):
 
 
 def glossary_blocks(pages):
-    """{letters: [candidate]} for the letters the glossary has, over every page's own clue_blocks(): item 2 both of a
-    stored entry and of a puzzle_page_job() result."""
+    """{letters: {fragment: [candidate]}} for the letters the glossary has, over every page's own clue_blocks(): item 2
+    both of a stored entry and of a puzzle_page_job() result. By fragment, so that clue_links() searches a fragment
+    many clues share once a word, and no second pass over the 1.9 million candidates groups them."""
     keys = {letters_of(k) for said in build_abbreviations.by_word().values() for k in said}
     blocks = {}
     for page in pages:
         for key in page[2].keys() & keys:
-            blocks.setdefault(key, []).extend(page[2][key])
+            frags = blocks.get(key)
+            if frags is None:
+                frags = blocks[key] = {}
+            for c in page[2][key]:
+                at = frags.get(c[0])
+                if at is None:
+                    frags[c[0]] = [c]
+                else:
+                    at.append(c)
     return blocks
 
 
@@ -3736,6 +3742,10 @@ def write_part(part, check):
             "puzzles/series" if rel[1] == "series" else "puzzles/<id>")
         spent[kind_of] += now - last
         last = now
+    # A forked part's own count, for the log: a part that is slow in wall and not in cpu waits for a core or for memory.
+    use = resource.getrusage(resource.RUSAGE_SELF)
+    print(f"build_seo_pages: part {part.__name__} ended: cpu {use.ru_utime:.1f}s user {use.ru_stime:.1f}s system, "
+          f"faults {use.ru_minflt} minor {use.ru_majflt} major", file=sys.stderr)
     return done, spent, {k: v for k, v in PAGE_CARDS.items() if k not in cards}
 
 
@@ -3892,13 +3902,18 @@ def outputs(check=False, first=False, limit=None, first_ids=None):
     def words():
         glossary = abbreviations_page(glossary_blocks(results))
         yield ROOT / "abbreviations" / "index.html", glossary
-        # Relative, like the puzzle pages: thousands of example links.
-        yield ROOT / "indicators" / "index.html", relative_links(indicators_page(best_found(results)), "../")
         if archive:
             ids = glossary_puzzles(glossary)
             if os.environ.get(LINKED):
                 Path(os.environ[LINKED]).expanduser().write_text("\n".join(ids), encoding="utf-8")
+            since = time.monotonic()
             opened_too(ids)
+            took("the carried pages the smoke test opens", since)
+
+    # A process of its own: behind the glossary it added its seconds to the longest of these.
+    def indicators():
+        # Relative, like the puzzle pages: thousands of example links.
+        yield ROOT / "indicators" / "index.html", relative_links(indicators_page(best_found(results)), "../")
 
     def picks():
         facts = [r[4] for r in results if r[4]["id"] in meta]
@@ -3955,7 +3970,7 @@ def outputs(check=False, first=False, limit=None, first_ids=None):
         ahead()
         took("the wait for the pages the glossary links", started)
     # The pages made of what the puzzle pages hold: that is gathered in their own processes, beside this one's walk.
-    made_of_pages = [parallel.aside(write_part, part, check) for part in (words, picks)]
+    made_of_pages = [parallel.aside(write_part, part, check) for part in (words, indicators, picks)]
     for path, stale, *_, kept in results:
         if kept:
             reused += kept[2]

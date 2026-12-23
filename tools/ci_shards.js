@@ -214,18 +214,101 @@ const SLICED = { "tests/test_edition_queue.py": 8, "tests/test_file_archive_org_
 const deal = (files) => files.flatMap((f) => (SLICED[f]
   ? Array.from({ length: SLICED[f] }, (_, i) => `${f} ${i}/${SLICED[f]}`) : [f]));
 
-// Scripts that keep several cores busy at once, by how many: a second of one is that many of another's. The fast tier's
-// shard that held test_code_facts had 250 core-seconds of work to its siblings' 140, and ended 20 to 30 s after them
-// (23 Dec); dealt so it has 107 to 137. Then the one with test_durable had 227 and 253, and ended last.
-const CORES = { "tests/test_code_facts.py": 4, "tests/test_durable.sh": 4 };
-const cost = (f) => (CORES[f] || 1) * (COST[f] || (COST[f.split(" ")[0]] || 0) / 2 || DEFAULT_COST);
+const cost = (f) => COST[f] || (COST[f.split(" ")[0]] || 0) / 2 || DEFAULT_COST;
+
+// The fast tier's scripts, [CPU seconds, wall seconds], which tools/ci_costs.py writes from runs' logs. Its shards are
+// saturated (eight scripts on four cores), so a shard ends when its CPU seconds are done: wall seconds at eight a time
+// say how crowded a runner was, not what a script costs, and dealt by them one shard had 260 core-seconds and another
+// 130 (23 Dec). A script missing here costs FAST_DEFAULT, the mean of those.
+const FAST_COST = {
+  "tests/test_light_index.py": [25.6, 43],
+  "tests/test_edition_queue.py 3/8": [25.1, 31],
+  "tests/test_code_facts.py": [23.3, 32],
+  "tests/test_blog_facts.sh": [19, 30],
+  "tests/test_edition_queue.py 0/8": [16.7, 38],
+  "tests/test_first_screen.js": [15, 27],
+  "tests/test_edition_queue.py 1/8": [14.8, 32],
+  "tests/test_solve_queue_clues.sh": [14.7, 26],
+  "tests/test_edition_queue.py 6/8": [14.5, 46],
+  "tests/test_edition_queue.py 4/8": [14.3, 42],
+  "tests/test_ocr_remote.py": [13.2, 27],
+  "tests/test_push_puzzle_commit.sh": [12.3, 32],
+  "tests/test_ocr_vote_checks.py": [11.9, 19],
+  "tests/test_edition_queue.py 7/8": [11.6, 28],
+  "tests/test_durable.sh": [10.6, 38],
+  "tests/test_edition_queue.py 5/8": [10.6, 22],
+  "tests/test_gale_inbox.py": [10.5, 16],
+  "tests/test_puzzle_integrity.py": [10.5, 26],
+  "tests/test_edition_queue.py 2/8": [10.1, 29],
+  "tests/test_own_rows.sh": [10.1, 19],
+  "tests/test_scan_keys.py": [8.9, 12],
+  "tests/test_failed_inputs.sh": [8.5, 15],
+  "tests/test_annotate_filed_rows.py": [7.4, 13],
+  "tests/test_picture_near.py": [7.4, 10],
+  "tests/test_ocr_text_central.py": [7, 11],
+  "tests/test_hidden_function.py": [6.9, 13],
+  "tests/test_nightly_worktree.sh": [6.5, 29],
+  "tests/test_own_lattice.py": [6.3, 10],
+  "tests/test_parse_timesforthetimes.sh": [6.2, 13],
+  "tests/test_json_merge.sh": [6, 14],
+  "tests/test_gale_mephisto_read.py": [5.5, 9],
+  "tests/test_listener_grid.py": [5.1, 11],
+  "tests/test_gale_fetch.py": [5, 9],
+  "tests/test_discard_clue_rows.sh": [4.9, 7],
+  "tests/test_annotate_disclosure.py": [4.5, 8],
+  "tests/test_frozen_usage.py": [4.2, 8],
+  "tests/test_vlm_reader.py": [4.2, 8],
+  "tests/test_vote_speed_same.py": [4.2, 8],
+  "tests/test_coverage.py": [4.1, 6],
+  "tests/test_acquire_book.py": [3.8, 6],
+  "tests/test_puzzle_worker.sh": [3.8, 25],
+  "tests/test_file_gale_listener.py": [3.5, 6],
+  "tests/test_doc_pointers.py": [3.4, 5],
+  "tests/test_grow_saturated.py": [3.2, 4],
+  "tests/test_push_batch.sh": [3.2, 12],
+  "tests/test_puzzle_format.py": [3.2, 9],
+  "tests/test_unit_queue.sh": [3.1, 19],
+  "tests/test_prereset_pool.sh 1/3": [3, 30],
+  "tests/test_sub_bands.py": [3, 5],
+  "tests/test_prereset_pool.sh 0/3": [2.9, 38],
+  "tests/test_worker_resume.sh": [2.9, 4],
+  "tests/test_clues_only.py": [2.8, 5],
+  "tests/test_privateeye_scans.py": [2.8, 3],
+  "tests/test_archive_org_jumbo.py": [2.7, 4],
+  "tests/test_reindex_changed.py": [2.7, 4],
+  "tests/test_sync_skip_published.sh": [2.7, 7],
+  "tests/test_agreed_block.py": [2.5, 4],
+  "tests/test_archive_org_listener.py": [2.5, 4],
+  "tests/test_gale_listener.py": [2.4, 4],
+  "tests/test_held_completion.py": [2.4, 4],
+  "tests/test_web_clue_proof.py": [2.4, 5],
+  "tests/test_abbreviation_notes.py": [2.3, 5],
+  "tests/test_annotate_retry.sh": [2.3, 6],
+  "tests/test_full_reindex_ban.py": [2.2, 6],
+  "tests/test_held_clues_reread.py": [2.2, 4],
+  "tests/test_inflate.js": [2.2, 6],
+  "tests/test_prereset_watch.sh": [2.2, 7],
+  "tests/test_slices.py": [2.2, 4],
+  "tests/test_desktop_offload.py": [2.1, 3],
+  "tests/test_ft_lattice.py": [2.1, 3],
+  "tests/test_gale_page_cap.py": [2.1, 4],
+  "tests/test_book_queue.sh": [2, 4],
+  "tests/test_neighbour_words.py": [2, 3],
+  "tests/test_touching_grid.py": [2, 3],
+  "tests/test_run_scripts.py": [0.9, 12],
+  "tests/test_alert_claimed.sh": [0.5, 18],
+  "tests/test_corpus_queue.py": [0.5, 36],
+};
+const FAST_DEFAULT = 0.45;
+const fastRow = (f) => FAST_COST[f] || (FAST_COST[f.split(" ")[0]] || [0, 0]).map((s) => s / 2);
+const fastCost = (f) => fastRow(f)[0] || FAST_DEFAULT;
 
 // `load`: what each shard already carries.
-function shards(files, count, load = []) {
+function shards(files, count, load = [], price = cost) {
   const bins = Array.from({ length: count }, (_, i) => ({ i, cost: load[i] || 0, files: [] }));
-  for (const f of [...files].sort((a, b) => cost(b) - cost(a) || (a < b ? -1 : 1))) {
+  for (const f of [...files].sort((a, b) => price(b) - price(a) || (a < b ? -1 : 1))) {
     const bin = bins.reduce((least, b) => (b.cost < least.cost ? b : least));
-    bin.cost += cost(f);
+    bin.cost += price(f);
     bin.files.push(f);
   }
   return bins.map((b) => b.files);
@@ -249,10 +332,12 @@ const INDEX_COST = 40;
 const CHROME = new Set(["tests/test_offline_library.js", "tests/test_phone_scroll.js"]);
 
 // The fast tier's shards: fast-tests.yml's, and the last is run by tests.yml's `tests-passed`, once it has built the early
-// index and before the others' verdicts are in, on a runner that did nothing meanwhile. Its scripts start some 24 s after
-// the others', in which a shard does this many script seconds.
-const VERDICT_LATE = 240;
-const fast = (files, count) => shards(deal(files), count, [...Array(count - 1).fill(0), VERDICT_LATE]);
+// index and before the others' verdicts are in, on a runner that did nothing meanwhile. Its scripts start some 20 s after
+// the others', in which a shard does this many CPU seconds. A shard's list is then longest first, so that none that
+// takes long on the clock and little of a core is left to start last.
+const VERDICT_LATE = 70;
+const fast = (files, count) => shards(deal(files), count, [...Array(count - 1).fill(0), VERDICT_LATE], fastCost)
+  .map((mine) => mine.sort((a, b) => fastRow(b)[1] - fastRow(a)[1] || fastCost(b) - fastCost(a) || (a < b ? -1 : 1)));
 
 // The two parts of tests.yml's shards. The late one is dealt first, since those scripts wait for the
 // index and end last; the early ones then level the shards.

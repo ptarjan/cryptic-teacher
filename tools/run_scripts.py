@@ -9,7 +9,7 @@ inside its own TMPDIR, which is a directory of its own here), so N of them run
 at once; the corpus tier's serial loop is the opposite and stays in the
 workflow. (tests.yml's corpus tier runs here too, with --late and --build below.)
 Each script's output is printed as one `::group::` when it ends, with
-its seconds, so a failure's log is whole and the slow scripts are visible. The
+its seconds and CPU seconds, so a failure's log is whole and the slow scripts are visible. The
 exit status is 1 when any failed, with each named on a FAILED line, and the
 tree is checked once at the end: a script that left a tracked or untracked file
 behind fails the run, as the corpus tier's per-script check does.
@@ -41,6 +41,20 @@ RUNNING, RUNNING_LOCK = set(), threading.Lock()
 STEP_BACK = 5
 
 
+class Counted(subprocess.Popen):
+    """A child whose CPU seconds, with those of every process it waited for, are kept when it is reaped (`cpu`)."""
+    cpu = 0.0
+
+    def _try_wait(self, wait_flags):
+        try:
+            pid, status, use = os.wait4(self.pid, wait_flags)
+        except ChildProcessError:
+            return self.pid, 0
+        if pid == self.pid:
+            self.cpu = use.ru_utime + use.ru_stime
+        return pid, status
+
+
 def run(item, building=False, lead=True):
     """(item, exit status, seconds, output) for one script; `building` while the index is being built
     beside it, `lead` for one that keeps its full share of the cores."""
@@ -58,16 +72,18 @@ def run(item, building=False, lead=True):
         RUNNING.add(script)
     with tempfile.TemporaryDirectory(prefix="fast-") as scratch:
         env["TMPDIR"] = scratch
-        try:
-            done = subprocess.run(cmd, cwd=ROOT, env=env, stdin=subprocess.DEVNULL, capture_output=True,
-                                  text=True, errors="replace", timeout=TIMEOUT_SECONDS)
-            status, out = done.returncode, done.stdout + done.stderr
-        except subprocess.TimeoutExpired as err:
-            status = 124
-            out = f"timed out after {TIMEOUT_SECONDS}s\n{(err.stdout or b'').decode(errors='replace')}"
+        with Counted(cmd, cwd=ROOT, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                     stderr=subprocess.PIPE, text=True, errors="replace") as child:
+            try:
+                out, err = child.communicate(timeout=TIMEOUT_SECONDS)
+                status, out = child.returncode, out + err
+            except subprocess.TimeoutExpired as late:
+                child.kill()
+                status = 124
+                out = f"timed out after {TIMEOUT_SECONDS}s\n{(late.stdout or b'').decode(errors='replace')}"
     with RUNNING_LOCK:
         RUNNING.discard(script)
-    return item, status, time.monotonic() - began, out
+    return item, status, time.monotonic() - began, child.cpu, out
 
 
 #: A line of a failed script's output that names what failed.
@@ -226,12 +242,12 @@ def main():
             item, building = got
             status = 1
             try:
-                _, status, secs, out = run(item, building, item in turns.lead)
+                _, status, secs, cpu, out = run(item, building, item in turns.lead)
             finally:  # the turn is given back even when the run itself raised (counted below as never run)
                 verdict = turns.ended(item, building, status)
             with say:
                 note = "" if verdict else ", failed before the index: run again after it"
-                print(f"::group::{item} ({secs:.0f}s, exit {status}{note})")
+                print(f"::group::{item} ({secs:.0f}s, exit {status}, cpu {cpu:.1f}s{note})")
                 print(out.rstrip()[-20000:])
                 print("::endgroup::", flush=True)
                 if not verdict:
