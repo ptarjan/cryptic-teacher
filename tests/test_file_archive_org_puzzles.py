@@ -1498,6 +1498,7 @@ check("a held file 1-2 short with a blank light's strip kept, read since REREAD_
       "where that is due; not 3+ short, nor with no such strip",
       [f.VLM_REJUDGED, None, None, f.VLM_FLOOR_SHORT, None, 2, True, True],
       vr + [f.RANKS[f.VLM_REJUDGED], f.VLM_REJUDGED in f.SOLUTION_FIXES, f.VLM_REJUDGED.startswith("solution short")])
+# ci-part: 2
 # rejudged: a VLM word vlm_lights threw away on the reading's misread crossing stands on the checked one.
 real_ca, real_lts = f.checked_answers, f.trove_solution_ocr.lights
 f.checked_answers = lambda entries, answers, grid, enums, info, crop=None, **k: (answers, info, {})
@@ -1516,6 +1517,7 @@ check("rejudged: the VLM's word stands on the checked crossings (DAD on D??), it
       [({"1-across": "DOE", "1-down": "DAD"}, {"accepted": 2, "vlmLights": ["1-down"], "rejudged": ["1-down"]}),
        ({"1-across": "DOE", "1-down": "DAD"}, {"accepted": 2, "vlmLights": ["1-down"], "rejudged": ["1-down"]}),
        ({"1-across": "DOE"}, {"accepted": 1})], rj)
+# ci-part-end
 # A held file 6+ short on a classified grid, read before REREAD_CANDIDATES (due nothing else): CANDIDATE_READS;
 # read since, or not so short, nothing.
 f.filed_state = lambda series, n: (False, True)
@@ -3033,11 +3035,13 @@ laid, blank = f.unfit_blanked({"1-across": ("Stop to0 late", "6", None), "2-down
 check("a suspect word, or a light no reading laid, is filed blank, a linked tail is not",
       ({"1-across": ("", "6", None), "2-down": ("Long", "4,3", ["2-down", "3-down"]), "4-down": ("", None, None)},
        ["1-across", "4-down"]), (laid, sorted(blank)))
+# ci-part: 2
 laid, blank = f.unfit_blanked({"1-across": ("Like ignis fatuus", "6", None), "3-across": ("Like ignis", "6", None)},
                                {}, {"1-across": 6, "3-across": 6}, {"1-across": ["ignis", "fatuus"]})
 check("a word the clue's asPrinted keeps is filed; the same word unvouched is not (mirror)",
       ({"1-across": ("Like ignis fatuus", "6", None), "3-across": ("", "6", None)}, ["3-across"]),
       (laid, sorted(blank)))
+# ci-part-end
 # A clue refused only for a stray mark or a no-word slip the mends clear is laid mended, not blanked first and so
 # never mended (Gale 1941-06-16's 25 down "Ne'er saw I,never felt,a"; Gale 1943-01-01's 21 down).
 laid, blank = f.unfit_blanked({"25-down": ("Ne'er saw I,never felt,a calm", "6", None),
@@ -6874,6 +6878,7 @@ f.checked_answers = lambda es, answers, grid, enums, info, crop, **k: (answers, 
 f.crop_cell_probs = lambda crop, grid: vf_probs("PLANET")
 vf_crop = type("Crop", (), {"exists": lambda self: True})()
 vf_enums = {(1, "across"): "6", (1, "down"): "3", (3, "down"): "3"}
+# ci-part: 2
 for vf_clue, vf_want in (("Where we live, in a word", {"1-across": "PLANET"}), ("Planet in orbit", {})):
     vf_es = [{"number": 1, "direction": "across", "solution": None, "clue": {"text": vf_clue, "enumeration": "6"}},
              {"number": 1, "direction": "down", "solution": "PIG", "clue": {"text": "Pet", "enumeration": "3"}},
@@ -6881,6 +6886,7 @@ for vf_clue, vf_want in (("Where we live, in a word", {"1-across": "PLANET"}), (
     vf_ans, vf_info = f.clue_solved_reads(vf_es, {}, {}, None, vf_enums, vf_crop)
     check(f"clue_solved_reads takes the crossings' one past answer as ours (clueSolved), not one its clue holds: {vf_clue!r}",
           (vf_want, vf_want or None), (vf_ans, vf_info.get("clueSolved")))
+# ci-part-end
 # WEAK_FILLS: the same light with a crossing that is our own earlier solve (not the print's letter), or blank, is left
 # blank by the past-answer route; with every crossing printed (or a crossing the reading gives) it is filled.
 vf_es = [{"number": 1, "direction": "across", "solution": None, "clue": {"text": "Where we live, in a word", "enumeration": "6"}},
@@ -8431,6 +8437,7 @@ stats_blocks = 0.9
 got, info = f.read_solution(f.page(ed, 3), sol, ["..."])
 check("...and a noisy print of the puzzle's grid gives its bounded lights", ({"1-across": "ABC"}, False),
       (got, "refused" in info))
+# ci-part: 2
 # A grid joined to a photo under it (1993: 344x426 ink, 103 refused for it) or to a
 # neighbour's text beside it is read as its square part, and refused only when no cut's
 # blocks are the puzzle's.
@@ -8453,6 +8460,7 @@ for name, rect, want in (("tall", (110, 160, 460, 640), 1), ("wide", (110, 160, 
     check(f"...and a {name} one no cut of which has the puzzle's blocks is refused", ({}, True, True),
           (got, "refused" in info, len(seen) >= 1))
     stats_blocks = 1.0
+# ci-part-end
 # A heading box that lost its first words (Gale 2012: 137px of a 357px grid) cuts the grid's
 # left and foot off the window: the window grows while the ink touches its edges.
 stats_blocks = 1.0
@@ -9659,6 +9667,7 @@ def located(name):
     pg.paste(region, (0, 0))
     box, side = f.locate_grid(pg, cases[name]["title"])
     return side, f.shaped_on(pg, box), box
+# ci-part: 0
 side, shaped, box = located("times-20117-below-far")
 check("a grid further under its title than the first crop reaches is read whole (Times 20,117)",
       ("below", True, True), (side, shaped, abs((box[3] - box[1]) - (box[2] - box[0])) < 30))
@@ -9710,6 +9719,7 @@ lines = [[tuple(w) for w in ws] for ws in cases["ftcryptic-8649-left"]["lines"]]
 text = f.column_text(f.columns(lines, gbox, left=f.left_columns(lines, gbox)))
 check("the clue columns left of the grid are read, across then down",
       (True, True), (text.startswith("ACROSS\nI Footwear"), "\nDOWN\n2 Fruit" in text))
+# ci-part-end
 # The 1983-86 FT: ACROSS and the first DOWN clues in a column under the title,
 # left of the grid; the rest of DOWN in two columns under the grid, a clue
 # running on from each column into the next (RapidOCR's words, 5,607).
@@ -9753,6 +9763,7 @@ check("every across and down clue of the layout parses",
 check("(mirror) read as two columns under the grid, no reading parses", None,
       f.parse(f.column_text(f.columns(lines, gbox, split=f.under_gutter(lines, gbox))))[0])
 
+# ci-part: 1
 side, shaped, box = located("times1930-54-fold")
 check("a grid is found when a fold in the paper runs down through its title and into it (1930 No 54)",
       ("below", True), (side, shaped))
@@ -9813,6 +9824,7 @@ check("one patch of lights, each with a neighbour, is a crossword's", None,
 side, shaped, box = located("times-16357-title")
 check("a grid whose top frame reaches into its title's box is the title's grid (Times 16,357)",
       ("below", True), (side, shaped))
+# ci-part-end
 
 # Real clue readings (tools/fixtures/archive-org-clues: each edition's
 # column texts as the readers read them and its scanned grid; times-16960
