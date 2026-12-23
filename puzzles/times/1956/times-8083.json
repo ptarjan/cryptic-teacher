@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -34,9 +35,53 @@
     "enumeration": "8"
    },
    "solution": "GLOSSARY",
-   "annotationWithheld": {
-    "why": "Clue 'The donkey turns in glory' is all wordplay (ASS turned inside GLORY) with no word left to define a word list; no honest definition.",
-    "clue": "The donkey turns in glory"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in puts one part of the wordplay within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "glory",
+       "at": 20,
+       "gives": "GLORY",
+       "note": "used exactly as printed, as the outer word"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns",
+         "at": 11,
+         "note": "turns means goes round to face the other way, so letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The donkey",
+         "at": 0,
+         "gives": "ASS",
+         "note": "an ass is another name for a donkey"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farm animal performs its twirls in a blaze of triumph.",
+     "walkthrough": "No word defines the answer, which is a list of explained terms, often found at the back of a book."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "turns"
+    }
    }
   },
   {
@@ -448,34 +493,29 @@
    "annotation": {
     "definitions": [
      {
-      "text": "Where are you from, Martin?",
-      "at": 0
+      "text": "Where are you from",
+      "at": 0,
+      "note": "a question answered by naming a place, here a county or town"
      }
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "from",
-       "at": 14,
-       "note": "something made from these letters is formed out of them in a new order"
-      }
-     ],
      "parts": [
       {
        "words": "Martin",
-       "at": 20
+       "at": 20,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
-    "andLit": true,
     "explanation": {
-     "surface": "Someone asks a man named Martin where he comes from.",
-     "walkthrough": "The answer to the question is a rearrangement of his own name: 'from' is the anagram signal, and the place is a county of Northern Ireland.",
-     "definitionFit": "Antrim is a county in Northern Ireland, so it is a place one might come from."
+     "surface": "A man called Martin is asked about his birthplace.",
+     "walkthrough": "The question expects a place name as its reply: a county and town in Northern Ireland.",
+     "definitionFit": "It is a county and town in Northern Ireland, so it could be somebody's reply about their home."
     },
     "features": {
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "Martin"
     }
    }
   },
@@ -492,9 +532,45 @@
     "enumeration": "7"
    },
    "solution": "PARAPET",
-   "annotationWithheld": {
-    "why": "Clue 'A monkey takes part in making it' gives APE in PART but no word defines a wall's guard; 'it' only points at the answer, so there is no honest definition.",
-    "clue": "A monkey takes part in making it"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 9,
+       "note": "takes means receives or accepts, so one word lets another inside itself"
+      },
+      {
+       "text": "in making it",
+       "at": 20,
+       "note": "this says that something goes in as the answer is put together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "part",
+       "at": 15,
+       "note": "used exactly as printed, as the outer word"
+      },
+      {
+       "words": "A monkey",
+       "at": 0,
+       "gives": "APE",
+       "note": "ape is loosely used for a monkey"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A primate lends a hand on a construction job.",
+     "walkthrough": "No word defines the answer, a low protective wall along the edge of a roof or bridge. 'Takes part' looks like one phrase but must be split."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "part"
+    }
    }
   },
   {
@@ -962,9 +1038,64 @@
     "enumeration": "6"
    },
    "solution": "AGNAME",
-   "annotationWithheld": {
-    "why": "Clue 'It could be a contracted anagram with me' is all wordplay (ANAG + ME rearranged); no word defines an extra name, 'It' only points at the answer.",
-    "clue": "It could be a contracted anagram with me"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 33,
+       "note": "with joins one part to another, side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "It could be a",
+         "at": 0,
+         "note": "could be tells you that this is one possible arrangement of the letters"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "contracted",
+           "at": 14,
+           "note": "contracted means made shorter, so letters are cut away to leave an abbreviation"
+          }
+         ],
+         "parts": [
+          {
+           "words": "anagram",
+           "at": 25
+          },
+          {
+           "gives": "RAM"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "me",
+       "at": 38,
+       "note": "used exactly as printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker suggests that a shortened word puzzle might involve them.",
+     "walkthrough": "No word defines the answer, an extra name given to an ancient Roman in addition to the usual ones."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "contracted"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -85,9 +86,30 @@
     "enumeration": "8"
    },
    "solution": "EGOMANIA",
-   "annotationWithheld": {
-    "why": "I am no age (anag.) (8): the clue is a bare anagram instruction with no word defining EGOMANIA",
-    "clue": "I am no age (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "the setter's abbreviation for an anagram, a plain order to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I am no age",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue offers no definition: it is a bare instruction to rearrange, a style The Times still allowed in the 1950s."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -208,30 +230,25 @@
    "annotation": {
     "definitions": [
      {
-      "text": "appetizing",
-      "at": 11
+      "text": "so appetizing",
+      "at": 8,
+      "note": "an adjective phrase standing for the thing it describes, a savoury nibble taken before a meal"
      }
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "so",
-       "at": 8,
-       "note": "here means treated thus, a loose old signal that the letters are rearranged"
-      }
-     ],
      "parts": [
       {
        "words": "Is love",
-       "at": 0
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "A romantic question: is being in love really so tempting?",
-     "walkthrough": "Rearrange ISLOVE; the definition 'appetizing' points to food served before a meal to whet the appetite.",
-     "definitionFit": "These small fruits are traditionally served as an appetiser, before the main meal."
+     "surface": "Someone wonders whether romance really whets the appetite that much.",
+     "walkthrough": "Setters of the 1950s often printed an anagram with no signal, so the only prompt here is that the first two words have the right number of letters.",
+     "definitionFit": "These small salty fruits are served with drinks to whet the appetite."
     },
     "features": {
      "aptDefinition": false,
@@ -353,9 +370,58 @@
     "enumeration": "7"
    },
    "solution": "FINICAL",
-   "annotationWithheld": {
-    "why": "It's a hundred to one in the last round (7): wordplay I + C inside FINAL gives FINICAL, but no clue word defines it (fussy)",
-    "clue": "It's a hundred to one in the last round"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in puts one part of the wordplay within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the last round",
+       "at": 25,
+       "gives": "FINAL",
+       "note": "the last round of a knockout competition is the final"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "to",
+         "at": 15,
+         "note": "to sets the two figures next to each other, side by side"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 18,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "It's a hundred",
+         "at": 0,
+         "gives": "C",
+         "note": "C is the Roman numeral for a hundred"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rank outsider has reached the deciding stage of a contest at very long odds.",
+     "walkthrough": "No word defines the answer, which means fussy. The betting odds are really two Roman numerals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -709,30 +775,22 @@
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "in",
-       "at": 9,
-       "note": "an old, loose signal that the letters are put into a fresh order"
-      }
-     ],
      "parts": [
       {
-       "words": "Her ma's",
+       "words": "Her ma",
        "at": 0,
-       "gives": "HERMA",
-       "note": "the 's only shows possession or stands for 'is', so it adds no letters: the word before it gives these letters as it is written"
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "A daughter's reassurance that mother is exactly where she belongs.",
-     "walkthrough": "Rearrange HERMA (the 's adds no letter); a mother belongs among the women's quarters of a household.",
-     "definitionFit": "The women's quarters of a Muslim household are where its female members properly live."
+     "surface": "A girl's mother is just where she ought to be.",
+     "walkthrough": "The definition depends on the clue's own subject: for a mother in a traditional Muslim household, this was the proper part of the house.",
+     "definitionFit": "The women's quarters of a traditional Muslim household were the proper place for a wife and mother."
     },
     "features": {
-     "aptDefinition": true,
-     "joke": "pun"
+     "aptDefinition": false,
+     "misdirectedWord": "right"
     }
    }
   },

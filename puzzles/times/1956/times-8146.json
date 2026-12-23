@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -517,29 +518,31 @@
    },
    "solution": "TRIFOLIUM",
    "annotation": {
-    "wordplayOnly": true,
+    "definitions": [
+     {
+      "text": "Limit four in this",
+      "at": 0
+     }
+    ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "in this",
-       "at": 11,
-       "note": "says the letters can all be found within the word you want, in some other order"
-      }
-     ],
      "parts": [
       {
        "words": "Limit four",
-       "at": 0
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
+    "andLit": true,
     "explanation": {
-     "surface": "A notice says that no more than four people may get in.",
-     "walkthrough": "There is no definition: 'in this' only says the letters of LIMIT FOUR, rearranged, are in the answer, the Latin name for clover."
+     "surface": "Somebody is told to allow no more than four of something.",
+     "walkthrough": "The whole clue also describes the answer: this is the clover genus, and four leaves are the most anyone hopes to find on a clover.",
+     "definitionFit": "It is the botanical name for clover, whose leaflets normally number three, with a lucky four as the limit."
     },
     "features": {
-     "aptDefinition": false
+     "aptDefinition": true,
+     "misdirectedWord": "Limit"
     }
    }
   },

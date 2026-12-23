@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -735,9 +736,51 @@
     "enumeration": "9"
    },
    "solution": "BATHORSES",
-   "annotationWithheld": {
-    "why": "Rose's confused after the bath (9): the wordplay is BATH + an anagram of ROSES, but no clue word defines the answer (pack horses carrying an officer's baggage).",
-    "clue": "Rose's confused after the bath"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 16,
+       "note": "after says that this part comes later than the other one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the bath",
+       "at": 22,
+       "gives": "BATH",
+       "note": "used as printed, without its article"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confused",
+         "at": 7,
+         "note": "confused means muddled, so letters are put into a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Rose's",
+         "at": 0,
+         "gives": "ROSES"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rose is in a muddle once she has had her soak.",
+     "walkthrough": "No word defines the answer: these were animals that carried an officer's baggage on campaign."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bath"
+    }
    }
   },
   {
@@ -803,34 +846,28 @@
     "definitions": [
      {
       "text": "here? He probably was once",
-      "at": 14
+      "at": 14,
+      "note": "'here' stands for a place, the sort where a Frenchman of the past would have spent time"
      }
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "in",
-       "at": 11,
-       "note": "the letters of the named words are in the place, rearranged to spell it"
-      }
-     ],
      "parts": [
       {
        "words": "Is Manette",
        "at": 0,
-       "note": "taken as written"
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "Asking whether Dickens's Doctor Manette is inside a French tavern he likely once visited.",
-     "walkthrough": "IS MANETTE is rearranged, signalled by 'in', to give the word for a small French café. Doctor Manette of 'A Tale of Two Cities' was a Frenchman, so he would have known one.",
-     "definitionFit": "An estaminet is a small café or bar in France, the kind of place a Parisian doctor would once have frequented."
+     "surface": "Someone looks round a room for a man called Manette, who used to go there.",
+     "walkthrough": "Dr Manette is the Paris physician in Dickens's A Tale of Two Cities, so the place he probably once visited is a French one.",
+     "definitionFit": "It is a small French cafe, the kind of place a Parisian doctor would probably have visited."
     },
     "features": {
      "aptDefinition": false,
-     "misdirectedWord": "Manette"
+     "misdirectedWord": "here"
     }
    }
   },
@@ -1214,9 +1251,62 @@
     "enumeration": "8"
    },
    "solution": "CYNOSURE",
-   "annotationWithheld": {
-    "why": "Make certain after Cyrano drops the artist (8): the wordplay is CYRANO less RA (artist) + SURE (certain), but no clue word defines the answer (a centre of attention or guiding star); 'Make' gives neither letters nor a definition.",
-    "clue": "Make certain after Cyrano drops the artist"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 13,
+       "note": "after says that this part comes later than the other one"
+      },
+      {
+       "text": "Make",
+       "at": 0,
+       "note": "make is an order to build the answer by putting the parts together"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "drops",
+         "at": 26,
+         "note": "drops means lets go of something, so letters are lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Cyrano",
+         "at": 19,
+         "note": "used exactly as printed, the long-nosed hero of Rostand's play"
+        },
+        {
+         "words": "the artist",
+         "at": 32,
+         "gives": "RA",
+         "note": "RA is the abbreviation for Royal Academician, a member of Britain's Royal Academy of Arts"
+        }
+       ]
+      },
+      {
+       "words": "certain",
+       "at": 5,
+       "gives": "SURE",
+       "note": "sure means certain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Once Cyrano has abandoned the painter, someone must check that all is well.",
+     "walkthrough": "No word defines the answer, which means a centre of attraction or a guiding star. 'Make certain' looks like one phrase but must be split."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drops"
+    }
    }
   },
   {
