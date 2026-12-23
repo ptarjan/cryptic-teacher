@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -132,9 +133,44 @@
     "enumeration": "7"
    },
    "solution": "NINEVEH",
-   "annotationWithheld": {
-    "why": "Clue held as '9 to 5, eh ?': the wordplay NINE + V + EH builds the answer, but no word of the clue defines the ancient Assyrian city, so there is no definition to annotate.",
-    "clue": "9 to 5, eh ?"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 2,
+       "note": "to means up against, so the first number is set next to what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "9",
+       "at": 0,
+       "gives": "NINE",
+       "note": "the figure is written out as a word"
+      },
+      {
+       "words": "5",
+       "at": 5,
+       "gives": "V",
+       "note": "V is the Roman numeral for five"
+      },
+      {
+       "words": "eh",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone queries the hours of an office working day.",
+     "walkthrough": "One figure is spelt out and the other is Roman. No part of the clue says what the whole word means; Times clues of this period sometimes gave the wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "5"
+    }
    }
   },
   {
@@ -1071,37 +1107,10 @@
     "enumeration": "6"
    },
    "solution": "EPIRUS",
-   "annotation": {
-    "definitions": [
-     {
-      "text": "Grecian port",
-      "at": 12
-     }
-    ],
-    "wordplay": {
-     "op": "anagram",
-     "indicators": [
-      {
-       "text": "How",
-       "at": 0,
-       "note": "'how' asks in what manner, so these letters are put into another arrangement"
-      }
-     ],
-     "parts": [
-      {
-       "words": "pure is",
-       "at": 4
-      }
-     ]
-    },
-    "explanation": {
-     "surface": "Asking how clean a Greek harbour really is.",
-     "walkthrough": "'How' rearranges PURE IS into the name of the region of north-west Greece.",
-     "definitionFit": "Epirus is a coastal region of north-western Greece on the Ionian Sea, here taken as a Greek harbour place."
-    },
-    "features": {
-     "aptDefinition": false
-    }
+   "annotationWithheld": {
+    "why": "How pure is Grecian port (6): the letters are an anagram of 'pure is' and 'Grecian port' defines the answer, but no word signals the anagram and 'How' has no job in the clue: it is neither a signal, nor letters, nor definition",
+    "clue": "How pure is Grecian port",
+    "answer": "EPIRUS"
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -210,13 +211,41 @@
    },
    "length": 7,
    "clue": {
-    "text": "Una has something sell",
+    "text": "Una has something to sell",
     "enumeration": "7"
    },
    "solution": "UNAWARE",
-   "annotationWithheld": {
-    "why": "'Una has something sell' (scan: 'Una has something to sell'): UNA + WARE builds the letters but no clue word defines the answer, meaning not knowing",
-    "clue": "Una has something sell"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 4,
+       "note": "has means possesses, so the first piece has the next one attached to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Una",
+       "at": 0
+      },
+      {
+       "words": "something to sell",
+       "at": 8,
+       "gives": "WARE",
+       "note": "a ware is an article offered for sale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman called Una is offering an item for sale.",
+     "walkthrough": "No part of the clue says what the whole word means; Times clues of this period sometimes gave the wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -834,30 +863,24 @@
    "annotation": {
     "definitions": [
      {
-      "text": "Circe, for instance",
+      "text": "Circe, for instance, in Aeaea",
       "at": 0
      }
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "or",
-       "at": 31,
-       "note": "or offers another way, so the letters given are to be taken in an alternative order"
-      }
-     ],
      "parts": [
       {
        "words": "in Crete",
-       "at": 34
+       "at": 34,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "The sorceress Circe on her island of Aeaea, or perhaps on Crete.",
-     "walkthrough": "'or' signals another arrangement of IN CRETE; 'in Aeaea' is Circe's island in the Odyssey, part of the picture only.",
-     "definitionFit": "Circe lured Odysseus's men to her and turned them to swine, a classic temptress who lures people."
+     "surface": "The enchantress Circe is placed on one Greek island or possibly another.",
+     "walkthrough": "Crete looks like an alternative home for Circe, but it is there for its letters. Aeaea is her island in Homer's Odyssey.",
+     "definitionFit": "Circe lured the crew of Odysseus into her house with food and drugged wine, so she is an example of a temptress."
     },
     "features": {
      "aptDefinition": false,

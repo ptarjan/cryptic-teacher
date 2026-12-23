@@ -19,7 +19,8 @@
   "previousOrigin": "model"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -287,9 +288,56 @@
     "7-down",
     "23-down"
    ],
-   "annotationWithheld": {
-    "why": "Hot in the post office before a chart (10): PO round HOT gives PHOTO, then GRAPH for chart, but no clue word defines the whole answer",
-    "clue": "Hot in the post office before a chart"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 23,
+       "note": "before means what has been made so far comes ahead of the next piece"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 4,
+         "note": "in shows that one piece sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the post office",
+         "at": 7,
+         "gives": "PO",
+         "note": "PO is the abbreviation for post office"
+        },
+        {
+         "words": "Hot",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "a chart",
+       "at": 30,
+       "gives": "GRAPH",
+       "note": "a diagram plotting figures against each other"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone swelters in a mail counter queue, facing a diagram on the wall.",
+     "walkthrough": "No part of the clue says what the whole word means; Times clues of this period sometimes gave the wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hot"
+    }
    }
   },
   {
@@ -753,40 +801,10 @@
     "enumeration": "6"
    },
    "solution": "AVOCET",
-   "annotation": {
-    "definitions": [
-     {
-      "text": "Bird",
-      "at": 0
-     }
-    ],
-    "wordplay": {
-     "op": "anagram",
-     "indicators": [
-      {
-       "text": "of",
-       "at": 5,
-       "note": "the answer is made of these letters, re-formed into a new order"
-      }
-     ],
-     "parts": [
-      {
-       "words": "eight notes",
-       "at": 8,
-       "gives": "OCTAVE",
-       "note": "an octave is the span of eight notes of a musical scale"
-      }
-     ]
-    },
-    "explanation": {
-     "surface": "A songbird is credited with a scale of eight notes.",
-     "walkthrough": "'eight notes' gives OCTAVE, and 'of' says the bird is made out of those letters rearranged.",
-     "definitionFit": "The black and white wader with an upturned bill is a bird of shores and lagoons."
-    },
-    "features": {
-     "aptDefinition": false,
-     "misdirectedWord": "notes"
-    }
+   "annotationWithheld": {
+    "why": "Bird of eight notes (6): the letters are an anagram of OCTAVE (eight notes), but OCTAVE is a synonym not printed in the clue and no word signals an anagram, 'of' being only a link",
+    "clue": "Bird of eight notes",
+    "answer": "AVOCET"
    }
   },
   {
@@ -802,9 +820,38 @@
     "enumeration": "7"
    },
    "solution": "VANILLA",
-   "annotationWithheld": {
-    "why": "An interruption in the house (7): AN inside VILLA gives the letters, but no clue word defines the answer, a spice flavouring",
-    "clue": "An interruption in the house"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "interruption in",
+       "at": 3,
+       "note": "an interruption breaks into something, so one piece cuts into another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the house",
+       "at": 19,
+       "gives": "VILLA",
+       "note": "a villa is a kind of house"
+      },
+      {
+       "words": "An",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something disturbs the peace of a household.",
+     "walkthrough": "'An' looks like a mere article but supplies letters. No part of the clue says what the whole word means; Times clues of this period sometimes gave the wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "An"
+    }
    }
   },
   {
